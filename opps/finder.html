@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مستكشف الفرص الذكي — بوابة عز للفرص</title>
+<meta name="description" content="أدخل معاييرك واعرف الفرص المناسبة مع سبب التطابق والشروط غير المنطبقة. لا يَعِد بالقبول.">
+<meta name="theme-color" content="#0A1A33">
+<meta property="og:title" content="مستكشف الفرص الذكي — بوابة عز للفرص">
+<meta property="og:description" content="أدخل معاييرك واعرف الفرص المناسبة مع سبب التطابق والشروط غير المنطبقة. لا يَعِد بالقبول.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="assets/opps.css">
+</head>
+<body data-page="finder">
+<a class="skip" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="بوابة عز للتدريب والمنح والفرص التعليمية">
+      <img src="../logo.svg" alt="" width="40" height="40">
+      <span class="brand-t"><strong data-ar="بوابة <span>عز</span> للفرص" data-en="Ezz <span>Opportunities</span>" data-html="1">بوابة <span>عز</span> للفرص</strong><small data-ar="تدريب · منح · زمالات" data-en="Training · Scholarships · Fellowships">تدريب · منح · زمالات</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a><a href="courses.html" data-ar="الدورات والتدريب" data-en="Courses">الدورات والتدريب</a><a href="scholarships.html" data-ar="المنح الدراسية" data-en="Scholarships">المنح الدراسية</a><a href="careers.html" data-ar="التوظيف والزمالات" data-en="Careers & fellowships">التوظيف والزمالات</a><a href="search.html" data-ar="البحث الشامل" data-en="Search">البحث الشامل</a><a href="finder.html" data-ar="مستكشف الفرص" data-en="Finder">مستكشف الفرص</a><a href="tracking.html" data-ar="مركز المتابعة" data-en="Tracking">مركز المتابعة</a><a href="alerts.html" data-ar="التنبيهات" data-en="Alerts">التنبيهات</a><a href="admin.html" data-ar="لوحة الإدارة" data-en="Admin">لوحة الإدارة</a>
+      <a href="../index.html" data-ar="مكتبة عز" data-en="Ezz Library">مكتبة عز</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="notice info" id="langNote" hidden style="max-width:1100px;margin:1rem auto">
+  English interface is in progress: navigation and key labels switch to English, opportunity names are shown in English where published, and the full English content is being added. The Arabic interface is complete.
+</div>
+<section class="hero" style="padding:1.8rem 0 1.5rem">
+  <div class="wrap hero-in">
+    <span class="kicker">مستكشف الفرص الذكي — Ezz Opportunity Finder</span>
+    <h1 style="font-size:clamp(1.3rem,2.6vw,1.9rem)">مستكشف <span>الفرص</span> الذكي</h1>
+    <p class="sub" style="margin:0">أدخل ما تعرفه عن نفسك، واعرف الفرص التي تناسبك مع سبب التطابق والشروط التي لا تنطبق عليك.</p>
+  </div>
+</section>
+<section class="block">
+  <div class="wrap">
+    <div class="notice warn"><b>تنبيه صريح:</b> المستكشف أداة ترشيح وليس وعدًا بالقبول. ظهور فرصة هنا لا يعني أنك مقبول فيها؛ القبول يعود للجهة المانحة وحدها بعد استيفاء الشروط وتقييم الملف. راجع دائمًا الإعلان الرسمي قبل التقديم.</div>
+    <div class="split">
+      <div class="panel">
+        <h3>بياناتك (كلها اختيارية)</h3>
+        <form id="finder">
+          <div class="form-grid">
+            <div><label for="d-country">الدولة</label><select id="d-country" name="country"></select></div>
+            <div><label for="d-level">المرحلة الدراسية</label><select id="d-level" name="level"></select></div>
+            <div><label for="d-field">مجال الاهتمام</label><select id="d-field" name="field"></select></div>
+            <div><label for="d-language">لغة الدراسة المفضلة</label><select id="d-language" name="language"></select></div>
+            <div><label for="d-funding">نوع التمويل المطلوب</label><select id="d-funding" name="funding"></select></div>
+            <div><label for="d-mode">طريقة الدراسة</label><select id="d-mode" name="mode"><option value="">لا يهم</option><option value="online">عن بُعد</option><option value="onsite">حضوري</option></select></div>
+            <div><label for="d-type">نوع الفرصة</label><select id="d-type" name="type"><option value="">لا يهم</option><option value="course">دورة/تدريب</option><option value="scholarship">منحة دراسية</option><option value="fellowship">زمالة/بعثة</option><option value="internship">تدريب مهني</option></select></div>
+            <div><label for="d-years">سنوات الخبرة</label><input id="d-years" name="years" type="number" min="0" max="40" step="1" placeholder="0"></div>
+          </div>
+          <div class="row" style="margin-top:.8rem">
+            <button class="btn btn-gold" type="submit">اعرض الفرص المناسبة</button>
+            <button class="btn btn-ghost" type="button" id="finderReset">مسح</button>
+          </div>
+        </form>
+        <p class="muted" style="font-size:.78rem;margin:.8rem 0 0">المستكشف لا يجمع بياناتك ولا يرسلها: كل المعالجة تجري في متصفحك، وما يُحفظ محفوظ على جهازك وحده.</p>
+      </div>
+      <div>
+        <div id="finderResults"><div class="empty">لم تُدخل معايير بعد. املأ ما تريد ثم اضغط «اعرض الفرص المناسبة».</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="../logo.svg" alt="" width="34" height="34"> <span>بوابة عز للفرص</span></div>
+        <p style="font-size:.85rem;margin:0" data-ar="فرصتك موجودة.. اكتشفها، تعلم، تقدم، وحقق طموحك." data-en="Your opportunity exists. Find it, learn, apply, and reach your ambition.">فرصتك موجودة.. اكتشفها، تعلم، تقدم، وحقق طموحك.</p>
+        <p style="font-size:.8rem;margin:.6rem 0 0" data-ar="كل فرصة تحمل مصدرها الرسمي وتاريخ آخر تحقق. لا ننشر فرصة لم نتأكد من إعلانها وشروطها ومواعيدها." data-en="Every opportunity carries its official source and last-verified date. Nothing unverified is published.">كل فرصة تحمل مصدرها الرسمي وتاريخ آخر تحقق. لا ننشر فرصة لم نتأكد من إعلانها وشروطها ومواعيدها.</p>
+      </div>
+      <div>
+        <h4 data-ar="أقسام البوابة" data-en="Sections">أقسام البوابة</h4>
+        <ul>
+          <li><a href="courses.html" data-ar="الدورات والتدريب" data-en="Courses">الدورات والتدريب</a></li>
+          <li><a href="scholarships.html" data-ar="المنح الدراسية" data-en="Scholarships">المنح الدراسية</a></li>
+          <li><a href="careers.html" data-ar="التوظيف والزمالات" data-en="Careers">التوظيف والزمالات</a></li>
+          <li><a href="tracking.html" data-ar="مركز المتابعة" data-en="Tracking">مركز المتابعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-ar="أدوات" data-en="Tools">أدوات</h4>
+        <ul>
+          <li><a href="search.html" data-ar="البحث الشامل" data-en="Search">البحث الشامل</a></li>
+          <li><a href="finder.html" data-ar="مستكشف الفرص الذكي" data-en="Opportunity finder">مستكشف الفرص الذكي</a></li>
+          <li><a href="alerts.html" data-ar="التنبيهات" data-en="Alerts">التنبيهات</a></li>
+          <li><a href="admin.html" data-ar="لوحة الإدارة" data-en="Admin">لوحة الإدارة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-ar="الشفافية" data-en="Transparency">الشفافية</h4>
+        <ul>
+          <li><a href="tracking.html#coverage" data-ar="ما هو موثق وما هو فارغ" data-en="What is verified and what is empty">ما هو موثق وما هو فارغ</a></li>
+          <li><a href="tracking.html#methods" data-ar="طرق المتابعة المسموحة" data-en="Allowed monitoring methods">طرق المتابعة المسموحة</a></li>
+          <li><a href="../index.html" data-ar="مكتبة عز للذكاء الاصطناعي" data-en="Ezz AI Library">مكتبة عز للذكاء الاصطناعي</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 بوابة عز للتدريب والمنح والفرص التعليمية — <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved">جميع الحقوق محفوظة</span></span>
+      <span data-ar="آخر مراجعة للبيانات: 15 ديسمبر 2026" data-en="Data last reviewed: 15 ديسمبر 2026">آخر مراجعة للبيانات: 15 ديسمبر 2026</span>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="notice warn" id="bootErr" hidden style="max-width:1100px;margin:1rem auto"></div>
+<script src="assets/opps.js" defer></script>
+
+</body>
+</html>

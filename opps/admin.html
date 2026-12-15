@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة إدارة الفرص — بوابة عز للفرص</title>
+<meta name="description" content="إضافة وتعديل وحذف الفرص، ضبط الحالة والمواعيد، مراجعة المصادر، اعتماد النشر، وتصدير البيانات.">
+<meta name="theme-color" content="#0A1A33">
+<meta property="og:title" content="لوحة إدارة الفرص — بوابة عز للفرص">
+<meta property="og:description" content="إضافة وتعديل وحذف الفرص، ضبط الحالة والمواعيد، مراجعة المصادر، اعتماد النشر، وتصدير البيانات.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="assets/opps.css">
+</head>
+<body data-page="admin">
+<a class="skip" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="بوابة عز للتدريب والمنح والفرص التعليمية">
+      <img src="../logo.svg" alt="" width="40" height="40">
+      <span class="brand-t"><strong data-ar="بوابة <span>عز</span> للفرص" data-en="Ezz <span>Opportunities</span>" data-html="1">بوابة <span>عز</span> للفرص</strong><small data-ar="تدريب · منح · زمالات" data-en="Training · Scholarships · Fellowships">تدريب · منح · زمالات</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a><a href="courses.html" data-ar="الدورات والتدريب" data-en="Courses">الدورات والتدريب</a><a href="scholarships.html" data-ar="المنح الدراسية" data-en="Scholarships">المنح الدراسية</a><a href="careers.html" data-ar="التوظيف والزمالات" data-en="Careers & fellowships">التوظيف والزمالات</a><a href="search.html" data-ar="البحث الشامل" data-en="Search">البحث الشامل</a><a href="finder.html" data-ar="مستكشف الفرص" data-en="Finder">مستكشف الفرص</a><a href="tracking.html" data-ar="مركز المتابعة" data-en="Tracking">مركز المتابعة</a><a href="alerts.html" data-ar="التنبيهات" data-en="Alerts">التنبيهات</a><a href="admin.html" data-ar="لوحة الإدارة" data-en="Admin">لوحة الإدارة</a>
+      <a href="../index.html" data-ar="مكتبة عز" data-en="Ezz Library">مكتبة عز</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="notice info" id="langNote" hidden style="max-width:1100px;margin:1rem auto">
+  English interface is in progress: navigation and key labels switch to English, opportunity names are shown in English where published, and the full English content is being added. The Arabic interface is complete.
+</div>
+<section class="hero" style="padding:1.8rem 0 1.5rem">
+  <div class="wrap hero-in">
+    <span class="kicker">لوحة الإدارة · تعديل ونشر ومراجعة</span>
+    <h1 style="font-size:clamp(1.3rem,2.6vw,1.9rem)">لوحة <span>الإدارة</span></h1>
+    <p class="sub" style="margin:0">إضافة وتعديل وحذف، ضبط الحالة والمواعيد، تسجيل المراجعة، اعتماد النشر، وتصدير البيانات.</p>
+  </div>
+</section>
+<section class="block">
+  <div class="wrap">
+    <div class="notice warn"><b>قبل أي تعديل:</b> هذه اللوحة تعمل بلا خادم. ما تحفظه يُخزَّن كمسودة في هذا المتصفح فقط، ثم تصدّره ملف JSON ليُدمج في ملفات البيانات ويُنشر. لا شيء يُنشر تلقائيًا، ولا يوجد نشر بضغطة واحدة بلا مراجعة. المصادقة الحقيقية متعددة المستخدمين تحتاج خادمًا أو خدمة مصادقة — الأدوار هنا للتدريب وضبط الصلاحيات داخل الجلسة.</div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <div class="row">
+          <label for="roleSel" style="font-size:.85rem;font-weight:700">الدور:</label>
+          <select id="roleSel" style="font-family:var(--font);padding:.35rem .6rem;border:1px solid #DCE2EA;border-radius:8px"></select>
+          <span id="permList" class="muted" style="font-size:.8rem"></span>
+        </div>
+        <div class="row">
+          <button class="btn btn-gold btn-sm" id="newBtn" type="button">فرصة جديدة</button>
+          <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">تصدير المسودات</button>
+          <label class="btn btn-ghost btn-sm" for="importInput">استيراد</label>
+          <input id="importInput" type="file" accept="application/json" hidden>
+          <button class="btn btn-ghost btn-sm" id="clearBtn" type="button">حذف المسودات</button>
+        </div>
+      </div>
+      <div class="fgroup" style="margin-top:.8rem"><input type="search" id="adminSearch" placeholder="ابحث بالمعرّف أو الاسم…"></div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:1rem">
+      <table class="grid">
+        <thead><tr><th>المعرّف</th><th>الاسم</th><th>القسم</th><th>الحالة</th><th>آخر تحقق</th><th>النشر</th><th>إجراءات</th></tr></thead>
+        <tbody id="adminBody"><tr><td colspan="7">جارٍ التحميل…</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="panel" style="margin-top:1.2rem" id="editFormWrap">
+      <form id="editForm" hidden>
+        <h3 id="editTitle">تعديل</h3>
+        <div class="form-grid">
+          <div><label for="e-id">المعرّف</label><input id="e-id" name="id" readonly></div>
+          <div><label for="e-status">حالة التسجيل</label><select id="e-status" name="status"><option value="open">مفتوح</option><option value="upcoming">لم يُفتح بعد</option><option value="closed">مغلق</option><option value="expired">منتهي</option><option value="pending">بانتظار تأكيد</option></select></div>
+          <div><label for="e-name-ar">الاسم بالعربية</label><input id="e-name-ar" name="name_ar"></div>
+          <div><label for="e-name-en">الاسم الأصلي</label><input id="e-name-en" name="name_en"></div>
+          <div><label for="e-deadline">آخر موعد</label><input id="e-deadline" name="deadline" type="date"></div>
+          <div><label for="e-verified">آخر تحقق</label><input id="e-verified" name="verified" type="date"></div>
+          <div><label for="e-apply">رابط التقديم</label><input id="e-apply" name="apply" type="url"></div>
+          <div><label for="e-ann">رابط الإعلان</label><input id="e-ann" name="announcement" type="url"></div>
+          <div class="full"><label for="e-json">السجل الكامل (JSON)</label><textarea id="e-json" name="json" spellcheck="false"></textarea></div>
+        </div>
+        <div class="row" style="margin-top:.8rem">
+          <button class="btn btn-gold" type="submit">حفظ كمسودة</button>
+          <button class="btn btn-ghost" type="button" id="cancelEdit">إلغاء</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="sec-head" style="margin-top:1.6rem"><div><h2>ما يحتاج مراجعة</h2><p>عناصر بموعد مراجعة مستحق، أو لم تُراجع منذ أكثر من 30 يومًا.</p></div></div>
+    <div class="table-wrap">
+      <table class="grid">
+        <thead><tr><th>الفرصة</th><th>السبب</th><th>موعد المراجعة</th><th>إجراء</th></tr></thead>
+        <tbody id="reviewQueue"><tr><td colspan="4">جارٍ التحميل…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="notice info" style="margin-top:1rem">الأدوار: مدير المكتبة (كل الصلاحيات) · محرر محتوى (إضافة وتعديل) · مراجع مصادر (مراجعة وتسجيل تاريخ التحقق) · مشرف قسم (تعديل واعتماد داخل القسم).</div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="../logo.svg" alt="" width="34" height="34"> <span>بوابة عز للفرص</span></div>
+        <p style="font-size:.85rem;margin:0" data-ar="فرصتك موجودة.. اكتشفها، تعلم، تقدم، وحقق طموحك." data-en="Your opportunity exists. Find it, learn, apply, and reach your ambition.">فرصتك موجودة.. اكتشفها، تعلم، تقدم، وحقق طموحك.</p>
+        <p style="font-size:.8rem;margin:.6rem 0 0" data-ar="كل فرصة تحمل مصدرها الرسمي وتاريخ آخر تحقق. لا ننشر فرصة لم نتأكد من إعلانها وشروطها ومواعيدها." data-en="Every opportunity carries its official source and last-verified date. Nothing unverified is published.">كل فرصة تحمل مصدرها الرسمي وتاريخ آخر تحقق. لا ننشر فرصة لم نتأكد من إعلانها وشروطها ومواعيدها.</p>
+      </div>
+      <div>
+        <h4 data-ar="أقسام البوابة" data-en="Sections">أقسام البوابة</h4>
+        <ul>
+          <li><a href="courses.html" data-ar="الدورات والتدريب" data-en="Courses">الدورات والتدريب</a></li>
+          <li><a href="scholarships.html" data-ar="المنح الدراسية" data-en="Scholarships">المنح الدراسية</a></li>
+          <li><a href="careers.html" data-ar="التوظيف والزمالات" data-en="Careers">التوظيف والزمالات</a></li>
+          <li><a href="tracking.html" data-ar="مركز المتابعة" data-en="Tracking">مركز المتابعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-ar="أدوات" data-en="Tools">أدوات</h4>
+        <ul>
+          <li><a href="search.html" data-ar="البحث الشامل" data-en="Search">البحث الشامل</a></li>
+          <li><a href="finder.html" data-ar="مستكشف الفرص الذكي" data-en="Opportunity finder">مستكشف الفرص الذكي</a></li>
+          <li><a href="alerts.html" data-ar="التنبيهات" data-en="Alerts">التنبيهات</a></li>
+          <li><a href="admin.html" data-ar="لوحة الإدارة" data-en="Admin">لوحة الإدارة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-ar="الشفافية" data-en="Transparency">الشفافية</h4>
+        <ul>
+          <li><a href="tracking.html#coverage" data-ar="ما هو موثق وما هو فارغ" data-en="What is verified and what is empty">ما هو موثق وما هو فارغ</a></li>
+          <li><a href="tracking.html#methods" data-ar="طرق المتابعة المسموحة" data-en="Allowed monitoring methods">طرق المتابعة المسموحة</a></li>
+          <li><a href="../index.html" data-ar="مكتبة عز للذكاء الاصطناعي" data-en="Ezz AI Library">مكتبة عز للذكاء الاصطناعي</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 بوابة عز للتدريب والمنح والفرص التعليمية — <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved">جميع الحقوق محفوظة</span></span>
+      <span data-ar="آخر مراجعة للبيانات: 15 ديسمبر 2026" data-en="Data last reviewed: 15 ديسمبر 2026">آخر مراجعة للبيانات: 15 ديسمبر 2026</span>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="notice warn" id="bootErr" hidden style="max-width:1100px;margin:1rem auto"></div>
+<script src="assets/opps.js" defer></script>
+<script src="assets/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز المتابعة والتنبيهات — بوابة عز للفرص</title>
+<meta name="description" content="مواعيد الإغلاق وحالة التسجيل وآخر تحقق وسجل التغييرات وقائمة المراجعة اليدوية لكل فرصة.">
+<meta name="theme-color" content="#0A1A33">
+<meta property="og:title" content="مركز المتابعة والتنبيهات — بوابة عز للفرص">
+<meta property="og:description" content="مواعيد الإغلاق وحالة التسجيل وآخر تحقق وسجل التغييرات وقائمة المراجعة اليدوية لكل فرصة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="assets/opps.css">
+</head>
+<body data-page="tracking">
+<a class="skip" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="بوابة عز للتدريب والمنح والفرص التعليمية">
+      <img src="../logo.svg" alt="" width="40" height="40">
+      <span class="brand-t"><strong data-ar="بوابة <span>عز</span> للفرص" data-en="Ezz <span>Opportunities</span>" data-html="1">بوابة <span>عز</span> للفرص</strong><small data-ar="تدريب · منح · زمالات" data-en="Training · Scholarships · Fellowships">تدريب · منح · زمالات</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a><a href="courses.html" data-ar="الدورات والتدريب" data-en="Courses">الدورات والتدريب</a><a href="scholarships.html" data-ar="المنح الدراسية" data-en="Scholarships">المنح الدراسية</a><a href="careers.html" data-ar="التوظيف والزمالات" data-en="Careers & fellowships">التوظيف والزمالات</a><a href="search.html" data-ar="البحث الشامل" data-en="Search">البحث الشامل</a><a href="finder.html" data-ar="مستكشف الفرص" data-en="Finder">مستكشف الفرص</a><a href="tracking.html" data-ar="مركز المتابعة" data-en="Tracking">مركز المتابعة</a><a href="alerts.html" data-ar="التنبيهات" data-en="Alerts">التنبيهات</a><a href="admin.html" data-ar="لوحة الإدارة" data-en="Admin">لوحة الإدارة</a>
+      <a href="../index.html" data-ar="مكتبة عز" data-en="Ezz Library">مكتبة عز</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="notice info" id="langNote" hidden style="max-width:1100px;margin:1rem auto">
+  English interface is in progress: navigation and key labels switch to English, opportunity names are shown in English where published, and the full English content is being added. The Arabic interface is complete.
+</div>
+<section class="hero" style="padding:1.8rem 0 1.5rem">
+  <div class="wrap hero-in">
+    <span class="kicker">القسم د · مركز المتابعة</span>
+    <h1 style="font-size:clamp(1.3rem,2.6vw,1.9rem)">مركز <span>المتابعة</span> والتنبيهات</h1>
+    <p class="sub" style="margin:0">كل فرصة: تاريخ إعلانها، فتحها، موعدها، حالتها، آخر تحقق، وقائمة المراجعة اليدوية.</p>
+  </div>
+</section>
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>جدول المتابعة</h2><p>مرتب حسب أقرب موعد نهائي. «آخر تحقق» هو تاريخ فحص المصدر الرسمي ورابط التقديم.</p></div></div>
+    <div class="table-wrap">
+      <table class="grid">
+        <thead><tr><th>الفرصة</th><th>الحالة</th><th>آخر موعد</th><th>المتبقي</th><th>آخر تحقق</th><th>المراجعة القادمة</th></tr></thead>
+        <tbody id="trackBody"><tr><td colspan="6">جارٍ التحميل…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>قائمة المراجعة اليدوية</h2><p>ما لا يوفّر RSS أو API رسميًا لا نتركه للحظ: يدخل هذه القائمة بموعد مراجعة محدد.</p></div></div>
+    <div class="table-wrap">
+      <table class="grid">
+        <thead><tr><th>الفرصة</th><th>سبب المراجعة</th><th>الطريقة</th><th>موعد المراجعة</th></tr></thead>
+        <tbody id="manualList"><tr><td colspan="4">جارٍ التحميل…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>سجل التغييرات</h2><p>كل تغيير في حالة فرصة أو موعدها يُسجَّل بتاريخه.</p></div></div>
+    <div class="panel"><ul class="log" id="changeList"><li>جارٍ التحميل…</li></ul></div>
+  </div>
+</section>
+
+<section class="block alt" id="methods">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>طرق المتابعة المسموحة فقط</h2><p>لا تجريف مواقع، ولا مخالفة شروط أي جهة.</p></div></div>
+    <div class="grid-sections">
+      <div class="scard"><h3>RSS الرسمي</h3><p>عندما تنشره الجهة نفسها، يُقرأ التغذية مباشرة ويُسجَّل مصدرها.</p></div>
+      <div class="scard"><h3>النشرات البريدية الرسمية</h3><p>الاشتراك في قائمة الجهة المانحة، وقراءة ما ترسله هي.</p></div>
+      <div class="scard"><h3>واجهات برمجية مسموحة</h3><p>فقط حين توفّر الجهة API رسميًا وبشروط استخدام واضحة.</p></div>
+      <div class="scard"><h3>صفحات الإعلانات الرسمية</h3><p>مراجعة دورية لصفحة الإعلانات على موقع الجهة.</p></div>
+      <div class="scard"><h3>مراجعة يدوية مجدولة</h3><p>عندما لا يوجد RSS أو API — الفرصة تُدرج في قائمة المراجعة اليدوية بموعد محدد.</p></div>
+      <div class="scard"><h3>ما لا نفعله</h3><p>لا نجمع بيانات شخصية من مواقع الآخرين، ولا نتجاوز شروط استخدامها، ولا نعتمد على مواقع إعادة النشر كدليل.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="coverage">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>ما هو موثق وما هو فارغ</h2><p>تقرير صريح بدلًا من ملء الصفحات.</p></div></div>
+    <div class="split">
+      <div class="panel">
+        <h3>موثق الآن (14 فرصة)</h3>
+        <ul style="font-size:.88rem">
+          <li>6 دورات ومسارات تدريبية، منها 3 بالعربية.</li>
+          <li>6 منح دراسية، منها 4 مفتوحة الآن.</li>
+          <li>2 فرصة توظيف/زمالة، إحداهما بانتظار تأكيد رسمي.</li>
+          <li>مصادر: 5 فرص من جهات حكومية (A)، 3 من جامعات (B)، 1 منظمة دولية (C)، 5 منصات تعليمية (E).</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>فارغ ولم يُملأ بعد</h3>
+        <ul style="font-size:.88rem">
+          <li>منح ما قبل المدرسة حتى الثانوي، والزمالات الأكاديمية، والتبادل الطلابي، ومنح ذوي الإعاقة.</li>
+          <li>المنح العربية (السعودية، الإمارات، قطر، الكويت، عمان، البحرين، الأردن، المغرب، تونس).</li>
+          <li>مسابقات الابتكار والجوائز العلمية، الحاضنات، التطوع الدولي.</li>
+          <li>الدورات الفردية داخل منصة مهارة-تك (بطاقة المنصة فقط حتى الآن).</li>
+          <li>مصادر مصرية رسمية أخرى: ITI، الأكاديمية الوطنية للتدريب، وزارة الشباب.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:1rem">
+      <h3>خطة الوصول إلى 100 فرصة دون خفض المعيار</h3>
+      <p style="font-size:.88rem;margin:0 0 .5rem">عشر فرص موثقة أسبوعيًا على مدى تسعة أسابيع، مع مراجعة أسبوعية لكل فرصة مفتوحة، ولا تُنشر فرصة بحالة «مفتوحة» إلا إذا ظهر موعدها أو حالة تسجيلها على مصدر رسمي خلال آخر 14 يومًا.</p>
+      <div class="table-wrap">
+        <table class="grid">
+          <thead><tr><th>الأسبوع</th><th>الهدف التراكمي</th><th>التركيز</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>10</td><td>منح مصرية رسمية (التعليم العالي، الأكاديمية الوطنية للتدريب، وزارة الشباب) + منح عربية</td></tr>
+            <tr><td>2</td><td>20</td><td>منح أوروبية مفتوحة (DAAD، Campus France، Erasmus Mundus متعدد) + منح آسيا</td></tr>
+            <tr><td>3</td><td>30</td><td>دورات عربية مجانية بالتفصيل (مهارة-تك، إدراك، رواق) وشهادات مجانية</td></tr>
+            <tr><td>4</td><td>40</td><td>زمالات بحثية ومنح دكتوراه + تبادل طلابي</td></tr>
+            <tr><td>5</td><td>50</td><td>تدريب صيفي وبرامج توظيف الخريجين في مصر</td></tr>
+            <tr><td>6</td><td>60</td><td>مسابقات الابتكار والجوائز العلمية + حاضنات الأعمال</td></tr>
+            <tr><td>7</td><td>70</td><td>منح ذوي الإعاقة والمنح المخصصة للفتيات بحسب شروط الجهات</td></tr>
+            <tr><td>8</td><td>80</td><td>التطوع الدولي والتبادل الثقافي ومنح اللغات</td></tr>
+            <tr><td>9</td><td>100</td><td>استكمال التغطية الجغرافية + مراجعة شاملة لكل الروابط والحالات</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="../logo.svg" alt="" width="34" height="34"> <span>بوابة عز للفرص</span></div>
+        <p style="font-size:.85rem;margin:0" data-ar="فرصتك موجودة.. اكتشفها، تعلم، تقدم، وحقق طموحك." data-en="Your opportunity exists. Find it, learn, apply, and reach your ambition.">فرصتك موجودة.. اكتشفها، تعلم، تقدم، وحقق طموحك.</p>
+        <p style="font-size:.8rem;margin:.6rem 0 0" data-ar="كل فرصة تحمل مصدرها الرسمي وتاريخ آخر تحقق. لا ننشر فرصة لم نتأكد من إعلانها وشروطها ومواعيدها." data-en="Every opportunity carries its official source and last-verified date. Nothing unverified is published.">كل فرصة تحمل مصدرها الرسمي وتاريخ آخر تحقق. لا ننشر فرصة لم نتأكد من إعلانها وشروطها ومواعيدها.</p>
+      </div>
+      <div>
+        <h4 data-ar="أقسام البوابة" data-en="Sections">أقسام البوابة</h4>
+        <ul>
+          <li><a href="courses.html" data-ar="الدورات والتدريب" data-en="Courses">الدورات والتدريب</a></li>
+          <li><a href="scholarships.html" data-ar="المنح الدراسية" data-en="Scholarships">المنح الدراسية</a></li>
+          <li><a href="careers.html" data-ar="التوظيف والزمالات" data-en="Careers">التوظيف والزمالات</a></li>
+          <li><a href="tracking.html" data-ar="مركز المتابعة" data-en="Tracking">مركز المتابعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-ar="أدوات" data-en="Tools">أدوات</h4>
+        <ul>
+          <li><a href="search.html" data-ar="البحث الشامل" data-en="Search">البحث الشامل</a></li>
+          <li><a href="finder.html" data-ar="مستكشف الفرص الذكي" data-en="Opportunity finder">مستكشف الفرص الذكي</a></li>
+          <li><a href="alerts.html" data-ar="التنبيهات" data-en="Alerts">التنبيهات</a></li>
+          <li><a href="admin.html" data-ar="لوحة الإدارة" data-en="Admin">لوحة الإدارة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-ar="الشفافية" data-en="Transparency">الشفافية</h4>
+        <ul>
+          <li><a href="tracking.html#coverage" data-ar="ما هو موثق وما هو فارغ" data-en="What is verified and what is empty">ما هو موثق وما هو فارغ</a></li>
+          <li><a href="tracking.html#methods" data-ar="طرق المتابعة المسموحة" data-en="Allowed monitoring methods">طرق المتابعة المسموحة</a></li>
+          <li><a href="../index.html" data-ar="مكتبة عز للذكاء الاصطناعي" data-en="Ezz AI Library">مكتبة عز للذكاء الاصطناعي</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 بوابة عز للتدريب والمنح والفرص التعليمية — <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved">جميع الحقوق محفوظة</span></span>
+      <span data-ar="آخر مراجعة للبيانات: 15 ديسمبر 2026" data-en="Data last reviewed: 15 ديسمبر 2026">آخر مراجعة للبيانات: 15 ديسمبر 2026</span>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="notice warn" id="bootErr" hidden style="max-width:1100px;margin:1rem auto"></div>
+<script src="assets/opps.js" defer></script>
+
+</body>
+</html>

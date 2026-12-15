@@ -1,0 +1,40 @@
+حزمة الدفعة الأولى — بوابة عز للتدريب والمنح والفرص التعليمية
+التاريخ: 15 ديسمبر 2026
+
+الملفات الجديدة (كلها تحت opps/):
+  opps/index.html               الصفحة الرئيسية للبوابة (بحث عام + كل كتل الرئيسية)
+  opps/courses.html             القسم أ: الدورات والتدريب
+  opps/scholarships.html        القسم ب: المنح الدراسية
+  opps/careers.html             القسم ج: التوظيف والزمالات
+  opps/search.html              البحث المركزي
+  opps/finder.html              مستكشف الفرص الذكي
+  opps/tracking.html            مركز المتابعة + تقرير التغطية + خطة 100
+  opps/alerts.html              التنبيهات (محفوظة على جهاز الزائر)
+  opps/admin.html               لوحة الإدارة
+  opps/opportunity.html         صفحة تفاصيل الفرصة
+  opps/assets/opps.css          الهوية البصرية (كحلي/ذهبي، RTL)
+  opps/assets/opps.js           منطق البيانات والبحث والفلاتر والمستكشف
+  opps/assets/admin.js          منطق لوحة الإدارة (مسودات محلية + تصدير/استيراد)
+  opps/assets/data/lookups.json             الدول، 40 مجالًا، المراحل، اللغات، التمويل، الجهات، المصادر
+  opps/assets/data/opps-courses-a.json      3 دورات
+  opps/assets/data/opps-courses-b.json      3 دورات
+  opps/assets/data/opps-scholarships-a.json 3 منح
+  opps/assets/data/opps-scholarships-b.json 3 منح
+  opps/assets/data/opps-careers.json        2 فرصة توظيف/زمالة
+  opps/assets/data/meta.json    سجل التغييرات، المراجعة اليدوية، فحص الروابط، التغطية، خطة 100
+  opps/tools/link-check.mjs     فحص الروابط (Node، بلا مكتبات)
+  opps/README.md                ما هو مبني وما هو فارغ وكيف يُحدَّث
+  opps/DATA-MODEL.md            الجداول والحقول ومقابل الحقول الـ29
+  opps/VERIFICATION.md          بروتوكول التحقق وتصنيف المصادر
+  opps/MANIFEST.txt             هذا الملف
+
+الملفات المعدّلة:
+  index.html                    إضافة رابط «بوابة الفرص» في التنقل الرئيسي + رابط في تذييل الصفحة
+
+ملف جديد خارج opps/:
+  .github/workflows/opps-link-check.yml   فحص أسبوعي لروابط الفرص (GitHub Actions، بلا تكلفة)
+
+ملاحظات للنشر:
+  - لا حاجة لأي تغيير في style.css أو fonts.css أو logo.svg: الصفحات تستخدم ../fonts.css و ../logo.svg.
+  - الملفات ثابتة بالكامل؛ لا خادم ولا قاعدة بيانات ولا مفاتيح.
+  - لوحة الإدارة تحفظ مسودات في متصفح المحرر ثم تُصدَّر JSON وتُدمج يدويًا — لا نشر تلقائي.
