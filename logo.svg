@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="شعار مكتبة عز">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1A33"/>
+      <stop offset="1" stop-color="#16375F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E7CE94"/>
+      <stop offset="1" stop-color="#C8A45C"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="url(#bg)"/>
+  <rect x="4.5" y="4.5" width="87" height="87" rx="19" fill="none" stroke="url(#gold)" stroke-opacity=".45"/>
+  <!-- open book -->
+  <path d="M48 34c-6-5-13-7-21-7v30c8 0 15 2 21 7 6-5 13-7 21-7V27c-8 0-15 2-21 7z" fill="none" stroke="url(#gold)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M48 34v30" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- AI circuit nodes -->
+  <circle cx="34" cy="41" r="3" fill="url(#gold)"/>
+  <circle cx="34" cy="52" r="2.2" fill="url(#gold)" opacity=".8"/>
+  <circle cx="62" cy="41" r="3" fill="url(#gold)"/>
+  <circle cx="62" cy="52" r="2.2" fill="url(#gold)" opacity=".8"/>
+  <path d="M34 41h8M54 41h8M34 52h8M54 52h8" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+  <path d="M48 20v8M48 64v6" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+  <circle cx="48" cy="17" r="2.4" fill="url(#gold)"/>
+  <circle cx="48" cy="73" r="2.4" fill="url(#gold)"/>
+</svg>

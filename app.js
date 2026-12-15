@@ -1,0 +1,302 @@
+/* مكتبة عز للذكاء الاصطناعي — app.js */
+(function () {
+  'use strict';
+  var SITE = { owner: 'mohamed-ezz-e', repo: 'ezz-ai-library' };
+  var FAV_KEY = 'ezz_favs_v1', USE_KEY = 'ezz_uses_v1', LANG_KEY = 'ezz_lang';
+
+  function $(s, c) { return (c || document).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+  function store(k, v) { try { if (v === undefined) { var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function norm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
+  function toast(msg) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ---------- favorites ---------- */
+  var favs = store(FAV_KEY) || [];
+  function isFav(id) { return favs.indexOf(id) > -1; }
+  function syncFavButtons() {
+    $$('[data-fav]').forEach(function (b) {
+      var on = isFav(b.getAttribute('data-fav'));
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.title = on ? 'إزالة من المفضلة' : 'إضافة للمفضلة';
+    });
+    var c = $('#favCount'); if (c) c.textContent = favs.length;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-fav]') : null;
+    if (b) {
+      e.preventDefault();
+      var id = b.getAttribute('data-fav');
+      if (isFav(id)) { favs = favs.filter(function (x) { return x !== id; }); toast('تم الحذف من المفضلة'); }
+      else { favs.push(id); toast('تمت الإضافة للمفضلة ★'); }
+      store(FAV_KEY, favs); syncFavButtons();
+      if (document.body.getAttribute('data-page') === 'favorites') renderFavorites();
+      return;
+    }
+    var open = e.target.closest ? e.target.closest('.js-open') : null;
+    if (open) {
+      var card = open.closest('[data-id]');
+      if (card) {
+        var uses = store(USE_KEY) || {};
+        var id2 = card.getAttribute('data-id');
+        uses[id2] = (uses[id2] || 0) + 1;
+        store(USE_KEY, uses);
+      }
+    }
+  });
+
+  /* ---------- language ---------- */
+  var I18N = {
+    skip: 'Skip to content', brand: 'Ezz Library', brandSub: 'for Artificial Intelligence',
+    nav0: 'Home', nav1: 'Sections', nav2: 'Newest', nav3: 'Favorites', nav4: 'About', navFav: 'Favorites ',
+    footTag: 'Knowledge is power.. and AI is your gateway to the future.',
+    footSections: 'Library sections', footLinks: 'Links', search: 'Search', newest: 'Newest',
+    favorites: 'Favorites', about: 'About', admin: 'Admin panel', rights: 'All rights reserved',
+    lastUpdate: 'Links last reviewed: December 15, 2026',
+    footDesc: 'An Arabic digital library of real, free resources in 11 sections, with links verified regularly.',
+    kicker: 'Arabic digital library · completely free',
+    h1: 'Ezz <span>AI</span> Library', tagline: 'Knowledge is available to everyone',
+    heroSub: 'Knowledge is power, and AI is your gateway to the future. Real resources and verified links across 11 sections, on phone or desktop.',
+    searchBtn: 'Search', statRes: 'verified resources', statSec: 'main sections', statSub: 'sub-categories', statFree: 'free or free plan',
+    secTitle: 'Main sections', secSub: 'Eleven specialised libraries, each a separate page with its own sub-categories.',
+    featTitle: 'Featured tools', featSub: 'Stable, tried tools for work, study and production.',
+    newTitle: 'Newest additions', newSub: 'The latest resources added and link-checked.',
+    freeTitle: 'Completely free', freeSub: 'No sign-up and no bank card.',
+    aiTitle: 'AI tools', aiSub: 'Writing, images, video, voice and data analysis.',
+    resTitle: 'Academic references', resSub: 'Open databases, citation and statistics tools.',
+    popTitle: 'Most used', popSub: 'The tools visitors open most.',
+    ctaTitle: 'Help the library grow', ctaSub: 'Send us a useful free tool or a broken link and we will review it.',
+    ctaBtn: 'Suggest a resource'
+  };
+  var PH = { searchPh: 'Search by tool, book or course…' };
+  var lang = store(LANG_KEY) || 'ar';
+  function applyLang() {
+    var en = lang === 'en';
+    document.documentElement.lang = en ? 'en' : 'ar';
+    document.documentElement.dir = en ? 'ltr' : 'rtl';
+    $$('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (!el._ar) el._ar = el.innerHTML;
+      var v = en ? I18N[k] : null;
+      el.innerHTML = v == null ? el._ar : v;
+    });
+    $$('[data-i18n-ph]').forEach(function (el) {
+      if (!el._ph) el._ph = el.getAttribute('placeholder');
+      el.setAttribute('placeholder', en ? (PH[el.getAttribute('data-i18n-ph')] || el._ph) : el._ph);
+    });
+    $$('.rcard h3').forEach(function (h) {
+      var ar = h.getAttribute('data-ar'), e = h.getAttribute('data-en');
+      if (!ar) return;
+      h.innerHTML = esc(en ? e : ar) + '<small>' + esc(en ? ar : e) + '</small>';
+    });
+    var btn = $('#langBtn'); if (btn) btn.textContent = en ? 'ع' : 'EN';
+  }
+
+  /* ---------- cards ---------- */
+  function cardHTML(r) {
+    var free = r.f === 'مجاني بالكامل' ? 'free' : 'plan';
+    var n = lang === 'en' ? r.e : r.n, sub = lang === 'en' ? r.n : r.e;
+    return '<article class="rcard" data-id="' + esc(r.id) + '"' +
+      ' data-name="' + esc(norm(r.n + ' ' + r.e + ' ' + r.d)) + '"' +
+      ' data-sub="' + esc(r.c) + '" data-free="' + esc(r.f) + '" data-sign="' + (r.r ? 1 : 0) + '"' +
+      ' data-lang="' + esc(r.l) + '" data-type="' + esc(r.t) + '">' +
+      '<div class="rcard-top"><h3 data-ar="' + esc(r.n) + '" data-en="' + esc(r.e) + '">' + esc(n) + '<small>' + esc(sub) + '</small></h3></div>' +
+      '<p>' + esc(r.d) + '</p>' +
+      '<div class="tags"><span class="tag ' + free + '">' + esc(r.f) + '</span>' +
+      (r.r ? '<span class="tag sign">يحتاج تسجيل</span>' : '<span class="tag">بدون تسجيل</span>') +
+      '<span class="tag">' + esc(r.t) + '</span><span class="tag">' + esc(r.l) + '</span>' +
+      (r.hot ? '<span class="tag hot">مميز</span>' : '') + '</div>' +
+      '<div class="rcard-foot"><a class="btn btn-primary js-open" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">فتح المصدر ↗</a>' +
+      '<button class="fav" type="button" aria-pressed="' + (isFav(r.id) ? 'true' : 'false') + '" aria-label="إضافة للمفضلة" data-fav="' + esc(r.id) + '">★</button></div></article>';
+  }
+  function renderCards(el, list) {
+    if (!el) return;
+    el.innerHTML = list.map(cardHTML).join('');
+    syncFavButtons();
+  }
+
+  /* ---------- data ---------- */
+  var DB = null;
+  function loadDB() {
+    if (DB) return Promise.resolve(DB);
+    return fetch('resources.json').then(function (r) { return r.json(); }).then(function (d) { DB = d; return d; });
+  }
+  function secOf(db, id) { return db.sections.filter(function (s) { return s.id === id; })[0]; }
+
+  /* ---------- section page ---------- */
+  function initSection(db) {
+    var grid = $('#grid'); if (!grid) return;
+    var sid = document.body.getAttribute('data-section');
+    var items = db.resources.filter(function (r) { return r.s === sid; });
+    var s = secOf(db, sid);
+
+    var chips = $('#chips');
+    if (chips && s) {
+      chips.innerHTML = '<button class="chip" data-sub="" aria-pressed="true">كل التصنيفات (' + items.length + ')</button>' +
+        s.subs.map(function (x) {
+          var n = items.filter(function (r) { return r.c === x.id; }).length;
+          return n ? '<button class="chip" data-sub="' + x.id + '" aria-pressed="false">' + esc(x.title) + ' (' + n + ')</button>' : '';
+        }).join('');
+    }
+    renderCards(grid, items);
+
+    var st = { q: '', sub: '', free: '', sign: '', lang: '' };
+    function apply() {
+      var q = norm(st.q), shown = 0;
+      $$('.rcard', grid).forEach(function (c) {
+        var ok = true;
+        if (q && c.getAttribute('data-name').indexOf(q) === -1) ok = false;
+        if (ok && st.sub && c.getAttribute('data-sub') !== st.sub) ok = false;
+        if (ok && st.free && c.getAttribute('data-free') !== st.free) ok = false;
+        if (ok && st.sign !== '' && c.getAttribute('data-sign') !== st.sign) ok = false;
+        if (ok && st.lang && c.getAttribute('data-lang') !== st.lang) ok = false;
+        c.hidden = !ok; if (ok) shown++;
+      });
+      var cl = $('#countLine'); if (cl) cl.textContent = 'عدد الموارد: ' + shown;
+      var em = $('#empty'); if (em) em.hidden = shown !== 0;
+    }
+    var fq = $('#fq'); if (fq) fq.addEventListener('input', function () { st.q = fq.value; apply(); });
+    var ff = $('#ffree'); if (ff) ff.addEventListener('change', function () { st.free = ff.value; apply(); });
+    var fs = $('#fsign'); if (fs) fs.addEventListener('change', function () { st.sign = fs.value; apply(); });
+    var fl = $('#flang'); if (fl) fl.addEventListener('change', function () { st.lang = fl.value; apply(); });
+    var fr = $('#freset'); if (fr) fr.addEventListener('click', function () {
+      st = { q: '', sub: '', free: '', sign: '', lang: '' };
+      if (fq) fq.value = ''; if (ff) ff.value = ''; if (fs) fs.value = ''; if (fl) fl.value = '';
+      $$('#chips .chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-sub') === '' ? 'true' : 'false'); });
+      apply();
+    });
+    if (chips) chips.addEventListener('click', function (e) {
+      var c = e.target.closest('.chip'); if (!c) return;
+      st.sub = c.getAttribute('data-sub');
+      $$('#chips .chip').forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      apply();
+    });
+    apply();
+  }
+
+  /* ---------- search page ---------- */
+  function initSearch(db) {
+    var form = $('#searchForm'); if (!form) return;
+    var q = $('#sq'), sec = $('#ssec'), sub = $('#ssub'), free = $('#sfree'), sign = $('#ssign');
+    var grid = $('#grid'), empty = $('#empty'), count = $('#countLine');
+    var params = new URLSearchParams(location.search);
+    if (params.get('q')) q.value = params.get('q');
+    if (params.get('s')) { sec.value = params.get('s'); }
+
+    function fillSubs() {
+      var s = secOf(db, sec.value);
+      sub.innerHTML = '<option value="">كل التصنيفات</option>' + (s ? s.subs.map(function (x) { return '<option value="' + x.id + '">' + esc(x.title) + '</option>'; }).join('') : '');
+    }
+    function run() {
+      var qq = norm(q.value), out = [];
+      db.resources.forEach(function (r) {
+        if (sec.value && r.s !== sec.value) return;
+        if (sub.value && r.c !== sub.value) return;
+        if (free.value && r.f !== free.value) return;
+        if (sign.value !== '' && String(r.r ? 1 : 0) !== sign.value) return;
+        var score = 0;
+        if (qq) {
+          var nn = norm(r.n + ' ' + r.e), dd = norm(r.d);
+          if (nn.indexOf(qq) === 0) score = 5;
+          else if (nn.indexOf(qq) > -1) score = 4;
+          else if (dd.indexOf(qq) > -1) score = 2;
+          else if (norm(r.t + ' ' + r.l + ' ' + r.f).indexOf(qq) > -1) score = 1;
+          if (!score) return;
+        } else { score = r.hot ? 2 : 1; }
+        out.push({ r: r, s: score });
+      });
+      out.sort(function (a, b) { return b.s - a.s || a.r.n.localeCompare(b.r.n, 'ar'); });
+      var limit = 60, list = out.slice(0, limit);
+      renderCards(grid, list.map(function (x) { return x.r; }));
+      count.textContent = (qq || sec.value || sub.value || free.value || sign.value !== '')
+        ? 'نتائج البحث: ' + out.length + (out.length > limit ? ' (نعرض أول ' + limit + ')' : '')
+        : 'كل الموارد: ' + db.resources.length;
+      empty.hidden = out.length !== 0;
+    }
+    sec.addEventListener('change', function () { fillSubs(); run(); });
+    sub.addEventListener('change', run);
+    free.addEventListener('change', run);
+    sign.addEventListener('change', run);
+    q.addEventListener('input', function () { clearTimeout(q._h); q._h = setTimeout(run, 120); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    fillSubs(); run();
+  }
+
+  /* ---------- favorites page ---------- */
+  function renderFavorites() {
+    var grid = $('#grid'); if (!grid) return;
+    loadDB().then(function (db) {
+      var list = db.resources.filter(function (r) { return isFav(r.id); });
+      renderCards(grid, list);
+      var c = $('#countLine'); if (c) c.textContent = 'عدد المفضلة: ' + list.length;
+      var e = $('#empty'); if (e) e.hidden = list.length !== 0;
+    });
+  }
+
+  /* ---------- latest page ---------- */
+  function initLatest(db) {
+    var grid = $('#grid'); if (!grid) return;
+    var list = db.resources.slice().reverse();
+    renderCards(grid, list.slice(0, 60));
+    var c = $('#countLine'); if (c) c.textContent = 'نعرض أحدث ' + Math.min(60, list.length) + ' من إجمالي ' + list.length + ' موردًا';
+  }
+
+  /* ---------- home ---------- */
+  function initHome(db) {
+    var hot = db.resources.filter(function (r) { return r.hot; });
+    renderCards($('#home-featured'), hot.slice(0, 8));
+    renderCards($('#home-latest'), db.resources.slice().reverse().slice(0, 4));
+    renderCards($('#home-free'), db.resources.filter(function (r) { return r.f === 'مجاني بالكامل' && !r.r; }).slice(0, 6));
+    renderCards($('#home-ai'), db.resources.filter(function (r) { return r.s === 'ai'; }).slice(0, 4));
+    renderCards($('#home-research'), db.resources.filter(function (r) { return r.s === 'research'; }).slice(0, 4));
+
+    var uses = store(USE_KEY) || {};
+    var pop = hot.slice(8, 16).concat(hot.slice(0, 8));
+    pop.sort(function (a, b) { return (uses[b.id] || 0) - (uses[a.id] || 0); });
+    renderCards($('#popularGrid'), pop.slice(0, 4));
+
+    db.sections.forEach(function (s) {
+      var el = document.querySelector('[data-count="' + s.id + '"]');
+      if (el) el.textContent = s.count + ' موردًا · ' + s.subs.length + ' تصنيفًا';
+    });
+    var tot = $('#totalCount'); if (tot) tot.textContent = db.resources.length;
+    var s = $('#suggestLink');
+    if (s) s.href = 'https://github.com/' + SITE.owner + '/' + SITE.repo + '/issues/new';
+  }
+
+  /* ---------- boot ---------- */
+  document.addEventListener('DOMContentLoaded', function () {
+    var mb = $('#menuBtn'), nav = $('#nav');
+    if (mb && nav) mb.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    var lb = $('#langBtn');
+    if (lb) lb.addEventListener('click', function () {
+      lang = lang === 'en' ? 'ar' : 'en'; store(LANG_KEY, lang); applyLang();
+    });
+    applyLang(); syncFavButtons();
+
+    var page = document.body.getAttribute('data-page');
+    if (page === 'favorites') { renderFavorites(); return; }
+    if (page === 'admin') return;
+    loadDB().then(function (db) {
+      if (page === 'home') initHome(db);
+      if (page === 'section') initSection(db);
+      if (page === 'search') initSearch(db);
+      if (page === 'latest') initLatest(db);
+    }).catch(function () {
+      var g = $('#grid');
+      if (g) g.innerHTML = '<div class="empty">تعذر تحميل بيانات المكتبة. حدّث الصفحة أو افتح الموقع من الإنترنت.</div>';
+    });
+  });
+})();
