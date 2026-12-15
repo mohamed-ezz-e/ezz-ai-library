@@ -300,3 +300,6 @@
     });
   });
 })();
+
+/* visit counter: plain hit count per page load, no cookies, no visitor IDs, no personal data (added 15 Dec 2026) */
+(function(){try{if(!window.fetch)return;var b="https://abacus.jasoncameron.dev/hit/ezz-ai-library/",d=new Date(),p=function(n){return(n<10?"0":"")+n},k="d"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());fetch(b+"total",{cache:"no-store"});fetch(b+k,{cache:"no-store"});}catch(e){}})();
