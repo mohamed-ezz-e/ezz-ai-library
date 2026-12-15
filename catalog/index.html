@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الفهرس الشامل — المكتبة الإلكترونية الشاملة | مكتبة عز</title>
+<meta name="description" content="قاعدة بيانات واحدة لـ٢٤ قسمًا: المعرفة والتعليم والتدريب والمنح والوظائف والقانون والاستثمار. كل مصدر بمعرف وبطاقة حقول كاملة وتاريخ تحقق.">
+<meta name="theme-color" content="#0A1A33">
+<meta property="og:title" content="الفهرس الشامل — المكتبة الإلكترونية الشاملة | مكتبة عز">
+<meta property="og:description" content="قاعدة بيانات واحدة لـ٢٤ قسمًا: المعرفة والتعليم والتدريب والمنح والوظائف والقانون والاستثمار. كل مصدر بمعرف وبطاقة حقول كاملة وتاريخ تحقق.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../catalog/assets/catalog.css">
+</head>
+<body data-root="." data-page="home">
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html" aria-label="مكتبة عز">
+      <img src="../logo.svg" alt="" width="40" height="40">
+      <span class="brand-t"><strong>مكتبة عز <span>الشاملة</span></strong><small>الفهرس الشامل للمصادر</small></span>
+    </a>
+    <nav class="nav" aria-label="التنقل"><a href="../index.html">الرئيسية</a><a href="../edu/index.html">المكتبة التعليمية</a><a href="../opps/index.html">بوابة الفرص</a><a href="index.html" aria-current="page">الفهرس الشامل</a><a href="search.html">البحث</a><a href="about.html">المنهجية</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-in">
+    <span class="kicker">الإصدار الأول · قاعدة بيانات موحدة</span>
+    <h1>الفهرس <span>الشامل</span></h1>
+    <p class="tagline">المعرفة · التعليم · التدريب · المنح · الوظائف · القانون · الاستثمار</p>
+    <p class="sub">٢٤ قسمًا في قاعدة بيانات واحدة. كل مصدر له معرف وبطاقة بحقول موحدة: الرابط الأصلي، الدولة واللغة، نوع الخدمة والتكلفة، الاعتماد، شروط التقديم وحقوق الاستخدام، وتاريخ التحقق وحالة الرابط. ما لم يُبنَ بعد معلَّم صريحًا بأنه قيد التعبئة.</p>
+    <form class="searchbox" action="search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="ابحث في كل الأقسام: أداة، منحة، تشريع، خدمة…" aria-label="بحث">
+      <button type="submit">ابحث</button>
+    </form>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">729</b><span>مصدرًا مسجلًا</span></div>
+      <div class="stat"><b id="statSections">14 / 24</b><span>قسمًا فيه مصادر</span></div>
+      <div class="stat"><b id="statVerified">571</b><span>متحقق في المكتبة</span></div>
+      <div class="stat"><b id="statChecked">158</b><span>رابط مفحوص اليوم</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="note"><b>من أين جاءت هذه البطاقات:</b> بنيت من وثيقة «المكتبة الإلكترونية الشاملة — التصور الكامل» (١٥ ديسمبر ٢٠٢٦)، وبُذرت بـ571 بطاقة متحققة من المكتبات القائمة: المكتبة التعليمية، ومكتبة الأدوات، وبوابة الفرص، والمكتبة القانونية. وأُضيفت 158 بطاقة من قوائم الوثيقة، كل واحدة بعد فحص رابطها في ١٥ ديسمبر ٢٠٢٦. البناء إضافي: صفحات المكتبة القائمة باقية كما هي ولم تُعدّل، والفهرس يضيف فوقها ولا يستبدلها.</div>
+  </div>
+</section>
+
+<section class="block" id="sections">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>خريطة الأقسام</h2><p>الأربعة والعشرون قسمًا كما وردت في القسم الثاني من الوثيقة، ولكل قسم صفحة مستقلة بعدد مصادره وحالته.</p></div>
+    </div>
+    <div class="secgrid" id="secgrid"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>كيف تُقرأ البطاقة</h2><p>عشرة حقول لكل مصدر، وكل حقل إما مسجَّل من مصدره أو معلَّم بأنه لم يُسجَّل بعد.</p></div></div>
+    <table class="tbl"><thead><tr><th>الحقل</th><th>ما يعنيه</th></tr></thead><tbody>
+    <tr><td><b>المعرف</b></td><td>معرف فريد لكل مصدر بادئة القسم: AI-0001، LAW-0001، JOB-0001</td></tr><tr><td><b>الاسم الرسمي</b></td><td>اسم المنصة أو الجهة كما تظهر في مصدرها</td></tr><tr><td><b>القسم</b></td><td>القسم الرئيسي والقسم الفرعي داخل خريطة الأقسام</td></tr><tr><td><b>الرابط الأصلي</b></td><td>صفحة المصدر الرسمية أو الإعلان الأصلي، لا صفحة تجميع</td></tr><tr><td><b>الدولة واللغة</b></td><td>دولة الجهة ولغات المحتوى</td></tr><tr><td><b>نوع الخدمة والتكلفة</b></td><td>تعليم أو وظيفة أو تشريع…، وتصنيف التكلفة من قسم التصنيف</td></tr><tr><td><b>المصداقية والاعتماد</b></td><td>نوع الجهة ونطاق الاعتماد إن وُجد</td></tr><tr><td><b>التقديم وحقوق الاستخدام</b></td><td>الشروط والمستندات وخطوات التقديم وترخيص المحتوى</td></tr><tr><td><b>تاريخ التحقق وحالة الرابط</b></td><td>تاريخ آخر فحص، ونتيجة الفحص (يعمل / تحذير شهادة / غير متاح)</td></tr><tr><td><b>الملاحظات</b></td><td>قيود الدولة أو التسجيل أو الأهلية، وأي تحذير قبل الاعتماد</td></tr>
+    </tbody></table>
+    <p class="statusnote" style="margin-top:.8rem">حالة الرابط تُقرأ كالتالي: <span class="pill pill-live">الرابط يعمل</span> فُتح اليوم ورجع ٢٠٠ · <span class="pill pill-partial">يعمل مع تحذير شهادة SSL</span> الصفحة فُتحت لكن شهادة الموقع غير مكتملة أو منتهية · <span class="pill pill-info">متحقق في المكتبة</span> بطاقة موروثة من مكتبة قائمة بتاريخ تحققها · <span class="pill pill-gold">نص كامل في المكتبة القانونية</span> لا رابط خارجي، النص داخل المكتبة. <a href="about.html" style="color:#1D4E89;font-weight:700">التفاصيل الكاملة في المنهجية</a>.</p>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div>الفهرس الشامل · المكتبة الإلكترونية الشاملة — التصور الكامل، 15 ديسمبر 2026 (35 فصلًا) · آخر بناء 2026-12-15</div>
+    <div class="fl"><a href="about.html">المنهجية وقواعد النشر</a><a href="../edu/index.html">المكتبة التعليمية</a><a href="../opps/index.html">بوابة الفرص</a><a href="../index.html">مكتبة عز</a></div>
+  </div>
+</footer>
+<script src="assets/catalog.js"></script>
+</body>
+</html>
