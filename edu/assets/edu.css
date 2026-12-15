@@ -236,3 +236,24 @@ html[lang="en"] .tbl{min-width:640px}
   .table-wrap{overflow:visible}
   a[href^="http"]:after{content:""}
 }
+
+/* units & lessons */
+.units{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1.2rem}
+.units-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.4rem}
+.units-head h2{margin:0;font-size:1.02rem;font-weight:900}
+.units-state{font-size:.72rem;font-weight:800;color:#9AA8BA;border:1px solid #E1E7EF;border-radius:999px;padding:.1rem .5rem}
+.units-state.ok{color:var(--ok);border-color:#C6E6D8;background:#E7F4EE}
+.units-note{margin:.2rem 0 0;font-size:.82rem;color:var(--muted)}
+.unit{border-top:1px solid #EEF2F7;padding:.6rem 0 0;margin-top:.6rem}
+.unit h3{margin:.2rem 0 .3rem;font-size:.9rem;font-weight:800;color:var(--navy3)}
+.unit ol{margin:0;padding-inline-start:1.2rem;font-size:.84rem;color:#33475E}
+
+/* ask AI */
+.ai-help{background:linear-gradient(160deg,#0A1A33,#12365F);color:#fff;border-radius:14px;padding:1.1rem}
+.ai-help h2{margin:0 0 .3rem;font-size:1.05rem;color:#fff}
+.ai-sub{margin:0 0 .8rem;font-size:.84rem;color:#B7C6DA}
+.ai-field{display:block;font-size:.76rem;font-weight:700;color:#D7E2F0;margin-bottom:.55rem}
+.ai-field input,.ai-field textarea{width:100%;margin-top:.25rem;background:#fff;color:var(--ink)}
+.ai-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.ai-msg{font-size:.78rem;color:var(--gold2)}
+.ai-note{margin:.7rem 0 0;font-size:.74rem;color:#9FB0C7}

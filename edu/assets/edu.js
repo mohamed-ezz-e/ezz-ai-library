@@ -209,3 +209,32 @@
     render();
   }
 })();
+
+/* ---------- ask-the-library prompt builder ---------- */
+(function () {
+  var btn = document.getElementById('aiCopy');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var box = document.getElementById('aiHelp');
+    var topic = (document.getElementById('aiTopic').value || '').trim();
+    var q = (document.getElementById('aiQ').value || '').trim();
+    var msg = document.getElementById('aiMsg');
+    if (!q && !topic) { msg.textContent = 'اكتب الموضوع أو سؤالك أولًا.'; return; }
+    var prompt = 'أنا طالب في ' + box.getAttribute('data-grade') + '، وأدرس ' + box.getAttribute('data-subject') +
+      ' (' + box.getAttribute('data-stage') + ')، المنهج: الحكومي العربي، الفصل الدراسي الأول.' +
+      (topic ? '\nالدرس/الموضوع: ' + topic + '.' : '') +
+      '\n' + (q || 'اشرح لي هذا الدرس ببساطة.') +
+      '\n\nالمطلوب: اشرح بالفهم لا بالحفظ، بمثال من الحياة اليومية، واذكر ثلاثة أخطاء شائعة، ثم ثلاثة أسئلة أتحقق بها من فهمي (بدون إجابات).' +
+      '\nاكتب بالعربية وبمستوى مناسب لصفّي. وذكّرني أنك مساعد للفهم وليس بديلًا عن المذاكرة أو المعلم.';
+    var done = function () { msg.textContent = 'تم النسخ. الصقه في أي أداة ذكاء اصطناعي تستخدمها.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(prompt).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = prompt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { msg.textContent = 'تعذّر النسخ تلقائيًا؛ انسخ النص يدويًا.'; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
