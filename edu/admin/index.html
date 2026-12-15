@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة المحتوى — مكتبة عز التعليمية الذكية</title>
+<meta name="description" content="إضافة وتعديل وحذف المصادر التعليمية وتصديرها كملف بيانات، بلا جمع أي بيانات شخصية.">
+<meta name="theme-color" content="#0A1A33">
+<meta property="og:title" content="لوحة المحتوى — مكتبة عز التعليمية الذكية">
+<meta property="og:description" content="إضافة وتعديل وحذف المصادر التعليمية وتصديرها كملف بيانات، بلا جمع أي بيانات شخصية.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../fonts.css">
+<link rel="stylesheet" href="../../edu/assets/edu.css">
+</head>
+<body data-page="admin/">
+<a class="skip" href="#main" data-en="Skip to content">تخطي إلى المحتوى</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../../edu/index.html" aria-label="مكتبة عز التعليمية الذكية">
+      <img src="../../logo.svg" alt="" width="40" height="40">
+      <span class="brand-t"><strong>مكتبة عز <span>التعليمية</span></strong><small data-en="Smart Educational Library">مكتبة تعليمية ذكية</small></span>
+    </a>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+  </div>
+  <nav class="nav nav-a" id="navA" aria-label="مراحل التعليم"><a href="../index.html" data-en="Home">الرئيسية</a><a href="../kg/" data-en="KG">الحضانة</a><a href="../primary/" data-en="Primary">الابتدائي</a><a href="../prep/" data-en="Preparatory">الإعدادي</a><a href="../secondary/" data-en="Secondary">الثانوي</a><a href="../curricula/" data-en="Curricula">أنواع المدارس</a></nav>
+  <nav class="nav nav-b" id="navB" aria-label="أقسام المكتبة"><a href="../platforms/" data-en="Free platforms">المنصات المجانية</a><a href="../library/" data-en="Libraries">المكتبات</a><a href="../teachers/" data-en="Teachers">المعلمون</a><a href="../parents/" data-en="Parents">أولياء الأمور</a><a href="../ai/" data-en="AI">الذكاء الاصطناعي</a><a href="../search/" data-en="Search">البحث</a><a href="../quality/" data-en="Quality">قواعد الجودة</a><a href="../admin/" aria-current="page" data-en="Admin">لوحة المحتوى</a></nav>
+</header>
+<main id="main">
+<div class="wrap crumb"><a href="../index.html">الرئيسية</a><span aria-hidden="true"> / </span><span aria-current="page">لوحة المحتوى</span></div>
+
+<section class="page-head"><div class="wrap">
+  <h1>لوحة المحتوى</h1>
+  <p>إضافة وتعديل وحذف المصادر: روابط مواقع، PDF، Word، PowerPoint، صور، فيديو، صوت، اختبارات، أوراق عمل، ملخصات. تُحفظ هنا في متصفحك، وتُصدَّر كملف بيانات يُراجع ثم يُنشر.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="notice">
+    <strong>كيف تعمل:</strong> هذه اللوحة لا ترسل شيئًا إلى أي خادم، ولا تجمع أي بيانات. ما تضيفه يبقى في متصفحك حتى تضغط «تصدير». لنشر ما أضفته على الموقع، يُسلَّم ملف JSON للمشرف ليُراجع كل رابط قبل إضافته — وهذا هو شرط الجودة: لا يُنشر رابط لم يُفتح.
+  </div>
+
+  <form class="admin-form" id="adminForm">
+    <h2>إضافة مصدر</h2>
+    <div class="af-grid">
+      <label>العنوان بالعربية *<input name="ar" required></label>
+      <label>العنوان بالإنجليزية<input name="en"></label>
+      <label class="wide">الرابط *<input name="url" type="url" required placeholder="https://…"></label>
+      <label class="wide">الوصف *<textarea name="desc" rows="3" required></textarea></label>
+      <label>نوع المدرسة / المنهج<select name="curric"><option value="">غير محدد</option><option value="gov-ar">حكومي عربي</option><option value="official-lang">مدارس اللغات الرسمية</option><option value="official-distinguished">المدارس الرسمية المتميزة للغات</option><option value="private-ar">خاص عربي</option><option value="private-en">خاص إنجليزي</option><option value="private-fr">خاص فرنسي أو لغات أخرى</option><option value="intl-british">بريطاني</option><option value="intl-american">أمريكي</option><option value="intl-ib">البكالوريا الدولية IB</option><option value="intl-french">فرنسي</option><option value="intl-german">ألماني</option><option value="intl-other">مناهج دولية أخرى</option></select></label>
+      <label>المرحلة<select name="stage"><option value="">غير محدد</option><option value="kg">مرحلة الحضانة</option><option value="primary">المرحلة الابتدائية</option><option value="prep">المرحلة الإعدادية</option><option value="secondary">المرحلة الثانوية</option></select></label>
+      <label>الصف<input name="grade" placeholder="مثال: الصف الثالث الابتدائي"></label>
+      <label>المادة<input name="subject" placeholder="مثال: الرياضيات"></label>
+      <label>الفصل الدراسي<select name="term"><option value="">الترمان</option><option value="1">الأول</option><option value="2">الثاني</option></select></label>
+      <label>الوحدة<input name="unit"></label>
+      <label>الدرس<input name="lesson"></label>
+      <label>نوع المورد<select name="type"><option value="book">الكتاب المدرسي</option><option value="ebook">كتاب إلكتروني</option><option value="explain">شرح درس بدرس</option><option value="video">فيديو تعليمي</option><option value="summary">ملخصات ومراجعة</option><option value="notes">مذكرات</option><option value="drill">تدريبات</option><option value="exam">امتحانات</option><option value="answers">نماذج إجابات</option><option value="aids">وسائل تعليمية</option><option value="game">ألعاب تعليمية</option><option value="extra">مصادر إضافية</option></select></label>
+      <label>اللغة<select name="lang"><option value="ar">عربي</option><option value="en">إنجليزي</option><option value="both">الاثنان</option></select></label>
+      <label>المجانية<select name="free"><option value="free">مجاني بالكامل</option><option value="limited">مجاني محدود</option><option value="paid">مدفوع</option></select></label>
+      <label>يحتاج تسجيلًا<select name="reg"><option value="none">لا</option><option value="optional">اختياري</option><option value="required">مطلوب</option></select></label>
+      <label>حقوق الاستخدام<select name="rights"><option value="official">رابط رسمي</option><option value="open">محتوى مفتوح الترخيص</option><option value="licensed">مرخّص</option></select></label>
+      <label>تاريخ آخر مراجعة<input name="reviewed" type="date"></label>
+      <label class="wide">ملاحظة القيد (إن وجد)<input name="note" placeholder="مثال: الجزء المجاني فقط، أو يحتاج حسابًا"></label>
+    </div>
+    <div class="af-actions">
+      <button class="btn-primary" type="submit">أضف إلى القائمة</button>
+      <button class="btn-ghost" type="button" id="expBtn">تصدير JSON</button>
+      <label class="btn-ghost file-btn">استيراد JSON<input type="file" id="impFile" accept="application/json" hidden></label>
+      <button class="btn-ghost danger" type="button" id="clrBtn">حذف كل ما أضفته</button>
+    </div>
+    <p class="af-msg" id="afMsg" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="sec-head"><div><h2>ما أضفته في هذا المتصفح</h2><p id="listCount">لا شيء بعد.</p></div></div>
+  <div class="table-wrap"><table class="tbl" id="adminTable"><thead><tr><th>العنوان</th><th>المرحلة</th><th>المادة</th><th>النوع</th><th>المجانية</th><th>الرابط</th><th></th></tr></thead><tbody></tbody></table></div>
+</div></section>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div>
+      <p class="ftr-brand">مكتبة عز التعليمية الذكية · Ezz Smart Educational Library</p>
+      <p class="ftr-slogan">من الحضانة إلى الجامعة.. المعرفة طريق التفوق</p>
+    </div>
+    <ul class="ftr-links">
+      <li><a href="../../edu/quality/index.html" data-en="Quality & method">قواعد الجودة والمنهجية</a></li>
+      <li><a href="../../edu/search/index.html" data-en="Search">البحث</a></li>
+      <li><a href="../../edu/admin/index.html" data-en="Content admin">لوحة المحتوى</a></li>
+      <li><a href="https://mohamed-ezz-e.github.io/ezz-ai-library/" data-en="Main library">المكتبة الأم</a></li>
+    </ul>
+    <p class="ftr-note">لا نجمع أي بيانات شخصية، ولا نطلب من الأطفال بيانات، ولا نستضيف كتبًا محمية بحقوق نشر. كل رابط هنا فُتح وتحقّق منه في تاريخ مذكور معه.</p>
+  </div>
+</footer>
+<script src="../../edu/assets/edu.js" defer></script>
+</body>
+</html>

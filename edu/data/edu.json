@@ -1,0 +1,1755 @@
+{
+ "meta": {
+  "title": "مكتبة عز التعليمية الذكية",
+  "en": "Ezz Smart Educational Library",
+  "version": "1.0",
+  "updated": "2026-12-15",
+  "count": 54,
+  "pages": 201,
+  "grades": 15,
+  "curricula": 12,
+  "note": "كل مورد هنا فُتح وتحقّق منه في تاريخ آخر مراجعة. لا تُضاف روابط غير متحقق منها."
+ },
+ "stages": [
+  {
+   "id": "kg",
+   "ar": "مرحلة الحضانة",
+   "en": "Kindergarten",
+   "grades": 3,
+   "subjects": 10
+  },
+  {
+   "id": "primary",
+   "ar": "المرحلة الابتدائية",
+   "en": "Primary",
+   "grades": 6,
+   "subjects": 9
+  },
+  {
+   "id": "prep",
+   "ar": "المرحلة الإعدادية",
+   "en": "Preparatory",
+   "grades": 3,
+   "subjects": 8
+  },
+  {
+   "id": "secondary",
+   "ar": "المرحلة الثانوية",
+   "en": "Secondary",
+   "grades": 3,
+   "subjects": 16
+  }
+ ],
+ "curricula": [
+  {
+   "id": "gov-ar",
+   "ar": "حكومي عربي",
+   "en": "Government — Arabic",
+   "group": "egypt",
+   "authority": "وزارة التربية والتعليم المصرية",
+   "lang": "العربية"
+  },
+  {
+   "id": "official-lang",
+   "ar": "مدارس اللغات الرسمية",
+   "en": "Official language schools",
+   "group": "egypt",
+   "authority": "وزارة التربية والتعليم المصرية",
+   "lang": "العربية + الإنجليزية"
+  },
+  {
+   "id": "official-distinguished",
+   "ar": "المدارس الرسمية المتميزة للغات",
+   "en": "Official distinguished language schools",
+   "group": "egypt",
+   "authority": "وزارة التربية والتعليم المصرية",
+   "lang": "العربية + الإنجليزية"
+  },
+  {
+   "id": "private-ar",
+   "ar": "خاص عربي",
+   "en": "Private — Arabic",
+   "group": "egypt",
+   "authority": "مدارس خاصة معتمدة من الوزارة",
+   "lang": "العربية"
+  },
+  {
+   "id": "private-en",
+   "ar": "خاص إنجليزي",
+   "en": "Private — English",
+   "group": "egypt",
+   "authority": "مدارس خاصة معتمدة من الوزارة",
+   "lang": "الإنجليزية"
+  },
+  {
+   "id": "private-fr",
+   "ar": "خاص فرنسي أو لغات أخرى",
+   "en": "Private — French / other languages",
+   "group": "egypt",
+   "authority": "مدارس خاصة معتمدة",
+   "lang": "الفرنسية أو غيرها"
+  },
+  {
+   "id": "intl-british",
+   "ar": "بريطاني",
+   "en": "British curriculum",
+   "group": "intl",
+   "authority": "Cambridge Assessment International Education / Pearson Edexcel",
+   "lang": "الإنجليزية"
+  },
+  {
+   "id": "intl-american",
+   "ar": "أمريكي",
+   "en": "American curriculum",
+   "group": "intl",
+   "authority": "معايير ولاية أو منظمة (Common Core في الرياضيات والقراءة غالبًا)",
+   "lang": "الإنجليزية"
+  },
+  {
+   "id": "intl-ib",
+   "ar": "البكالوريا الدولية IB",
+   "en": "International Baccalaureate",
+   "group": "intl",
+   "authority": "International Baccalaureate Organization (IBO)",
+   "lang": "الإنجليزية أو الفرنسية"
+  },
+  {
+   "id": "intl-french",
+   "ar": "فرنسي",
+   "en": "French curriculum",
+   "group": "intl",
+   "authority": "AEFE / Ministère de l'Éducation nationale",
+   "lang": "الفرنسية"
+  },
+  {
+   "id": "intl-german",
+   "ar": "ألماني",
+   "en": "German curriculum",
+   "group": "intl",
+   "authority": "Kultusministerkonferenz / DSD",
+   "lang": "الألمانية"
+  },
+  {
+   "id": "intl-other",
+   "ar": "مناهج دولية أخرى",
+   "en": "Other international curricula",
+   "group": "intl",
+   "authority": "جهات مانحة مختلفة",
+   "lang": "متعدد"
+  }
+ ],
+ "contentTypes": [
+  {
+   "id": "book",
+   "ar": "الكتاب المدرسي",
+   "en": "Textbook",
+   "note": "نسخة رسمية أو رابط رسمي للناشر"
+  },
+  {
+   "id": "ebook",
+   "ar": "كتاب إلكتروني",
+   "en": "E-book",
+   "note": "إصدار إلكتروني متاح قانونًا"
+  },
+  {
+   "id": "explain",
+   "ar": "شرح درس بدرس",
+   "en": "Lesson-by-lesson explanation",
+   "note": "شرح مرتب على وحدات المنهج"
+  },
+  {
+   "id": "video",
+   "ar": "فيديو تعليمي",
+   "en": "Video",
+   "note": "قناة أو منصة فيديو مجانية"
+  },
+  {
+   "id": "summary",
+   "ar": "ملخصات ومراجعة",
+   "en": "Summaries & revision",
+   "note": "ملخصات الوحدات والمراجعة النهائية"
+  },
+  {
+   "id": "notes",
+   "ar": "مذكرات",
+   "en": "Notes",
+   "note": "مذكرات مسموح بنشرها أو روابطها"
+  },
+  {
+   "id": "drill",
+   "ar": "تدريبات",
+   "en": "Drills",
+   "note": "تدريبات متنوعة بمستويات متدرجة"
+  },
+  {
+   "id": "exam",
+   "ar": "امتحانات",
+   "en": "Exams",
+   "note": "امتحانات شهرية وترم ونهاية العام"
+  },
+  {
+   "id": "answers",
+   "ar": "نماذج إجابات",
+   "en": "Model answers",
+   "note": "إجابات نموذجية وحلول خطوة بخطوة"
+  },
+  {
+   "id": "aids",
+   "ar": "وسائل تعليمية",
+   "en": "Teaching aids",
+   "note": "بطاقات ومطبوعات ووسائل للفصل"
+  },
+  {
+   "id": "game",
+   "ar": "ألعاب تعليمية",
+   "en": "Games",
+   "note": "ألعاب وتطبيقات تفاعلية"
+  },
+  {
+   "id": "extra",
+   "ar": "مصادر إضافية",
+   "en": "Extra sources",
+   "note": "مراجع وموسوعات ومكتبات مفتوحة"
+  }
+ ],
+ "resources": [
+  {
+   "id": "moe-eg",
+   "ar": "وزارة التربية والتعليم المصرية",
+   "en": "Egyptian Ministry of Education",
+   "url": "https://moe.gov.eg/",
+   "group": "egypt",
+   "types": [
+    "extra"
+   ],
+   "stages": [
+    "kg",
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar",
+    "private-en",
+    "private-fr"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الموقع الرسمي للوزارة: القرارات والامتحانات والجداول والأخبار الرسمية التي تُبنى عليها بقية المصادر.",
+   "note": "المحتوى يتغير بقرارات الوزارة؛ راجع تاريخ آخر تحقق قبل الاعتماد على أي قرار أو جدول.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · صفحة رئيسية كاملة · 2026-12-15"
+  },
+  {
+   "id": "madrasa",
+   "ar": "منصة مدرسة",
+   "en": "Madrasa",
+   "url": "https://madrasa.org/",
+   "group": "arabic",
+   "types": [
+    "video",
+    "explain"
+   ],
+   "stages": [
+    "kg",
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "arabic",
+    "english",
+    "math",
+    "science",
+    "social",
+    "religion",
+    "ict"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "منصة عربية مجانية بدروس مصورة مرتبة حسب الصف والمادة، من الابتدائي إلى الثانوي، مع مسارات للحضانة.",
+   "note": "منهجها عربي عام وليس نسخة حرفية من منهج وزارة التربية والتعليم المصرية؛ استخدمها كشرح مساند.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Madrasa · 2026-12-15"
+  },
+  {
+   "id": "edraak",
+   "ar": "منصة إدراك",
+   "en": "Edraak",
+   "url": "https://www.edraak.org/",
+   "group": "arabic",
+   "types": [
+    "explain",
+    "extra"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "math",
+    "science",
+    "english",
+    "skills"
+   ],
+   "curricula": [
+    "gov-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "required",
+   "desc": "دورات عربية مجانية في المواد الدراسية والمهارات، بمسارات مرتبة واختبارات قصيرة.",
+   "note": "التسجيل مجاني ومطلوب لمتابعة الدورة، وبعض المسارات قد تُغلق أو تتغير مواعيدها.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · 2026-12-15"
+  },
+  {
+   "id": "rwaq",
+   "ar": "منصة رواق",
+   "en": "Rwaq",
+   "url": "https://rwaq.org/",
+   "group": "arabic",
+   "types": [
+    "explain",
+    "extra"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "arabic",
+    "science",
+    "skills"
+   ],
+   "curricula": [],
+   "lang": "ar",
+   "free": "free",
+   "registration": "required",
+   "desc": "منصة عربية للتعليم المفتوح بدورات مسجلة في مواد أكاديمية ومهارات، مجانية بالكامل.",
+   "note": "التسجيل مطلوب لمتابعة المسار، والدورات تفتح وتُغلق على دفعات.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · 2026-12-15"
+  },
+  {
+   "id": "3asafeer",
+   "ar": "عصافير",
+   "en": "3asafeer",
+   "url": "https://www.3asafeer.com/",
+   "group": "arabic",
+   "types": [
+    "extra",
+    "ebook"
+   ],
+   "stages": [
+    "kg",
+    "primary"
+   ],
+   "subjects": [
+    "arabic",
+    "stories",
+    "worksheets"
+   ],
+   "curricula": [
+    "gov-ar",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "optional",
+   "desc": "قصص أطفال عربية متدرجة المستوى بالصوت والصورة، مناسبة لتأسيس القراءة في الحضانة والابتدائي.",
+   "note": "جزء من المكتبة مجاني بالكامل، وبعض المسارات تحتاج حسابًا أو اشتراكًا؛ افتح القصة وتأكد قبل الاعتماد عليها.",
+   "verified": "2026-12-15",
+   "evidence": "قراءة صفحة بالمتصفح · «عصافير | قصص أطفال وتعلم اللغة العربية» · 2026-12-15"
+  },
+  {
+   "id": "hindawi",
+   "ar": "مؤسسة هنداوي",
+   "en": "Hindawi Foundation",
+   "url": "https://www.hindawi.org/",
+   "group": "reading",
+   "types": [
+    "ebook",
+    "extra"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "arabic",
+    "history",
+    "philosophy",
+    "psychology"
+   ],
+   "curricula": [],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "آلاف الكتب العربية في الأدب والفكر والتاريخ والعلوم، تُنشر مجانًا بصيغ PDF وEPUB من المؤسسة نفسها.",
+   "note": "الكتب المنشورة هنا من إصدارات المؤسسة نفسها أو من الملك العام؛ لا تنسخ كتبًا من مصادر أخرى باسمها.",
+   "verified": "2026-12-15",
+   "evidence": "قراءة صفحة بالمتصفح · hindawi.org · 2026-12-15"
+  },
+  {
+   "id": "marefa",
+   "ar": "المعرفة — الموسوعة العربية",
+   "en": "Marefa Arabic Encyclopedia",
+   "url": "https://www.marefa.org/",
+   "group": "reading",
+   "types": [
+    "extra"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "social",
+    "history",
+    "geography",
+    "science"
+   ],
+   "curricula": [],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "موسوعة عربية مفتوحة بمقالات مرجعية في التاريخ والجغرافيا والعلوم، مفيدة للبحث المدرسي.",
+   "note": "موسوعة يحررها مستخدمون؛ استخدمها كبداية بحث ثم ارجع إلى مصدر أكاديمي.",
+   "verified": "2026-12-15",
+   "evidence": "قراءة صفحة بالمتصفح · الصفحة الرئيسية · 2026-12-15"
+  },
+  {
+   "id": "khan-ar",
+   "ar": "أكاديمية خان بالعربية",
+   "en": "Khan Academy Arabic",
+   "url": "https://ar.khanacademy.org/",
+   "group": "arabic",
+   "types": [
+    "video",
+    "explain",
+    "drill"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "math",
+    "science",
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "optional",
+   "desc": "نسخة عربية من دروس خان: فيديو وشرح وتمارين تفاعلية في الرياضيات والعلوم، مرتبة من الأساسيات إلى المستوى الأعلى.",
+   "note": "الترجمة العربية لا تغطي كل الدروس؛ بعض المسارات يفتح بالإنجليزية.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · ar.khanacademy.org · 2026-12-15"
+  },
+  {
+   "id": "khan",
+   "ar": "أكاديمية خان",
+   "en": "Khan Academy",
+   "url": "https://www.khanacademy.org/",
+   "group": "video",
+   "types": [
+    "video",
+    "explain",
+    "drill"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "math",
+    "science",
+    "english",
+    "physics",
+    "chemistry",
+    "biology"
+   ],
+   "curricula": [
+    "intl-american",
+    "intl-british",
+    "gov-ar"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "دروس فيديو وتمارين متدرجة مع تصحيح فوري في الرياضيات والعلوم والقراءة، من الحضانة إلى الجامعة.",
+   "note": "الحساب مجاني ويُستخدم لحفظ التقدم فقط؛ المحتوى نفسه مفتوح بدون تسجيل.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · 2026-12-15"
+  },
+  {
+   "id": "ck12",
+   "ar": "CK-12",
+   "en": "CK-12",
+   "url": "https://www.ck12.org/",
+   "group": "open",
+   "types": [
+    "book",
+    "ebook",
+    "explain",
+    "drill"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "math",
+    "science",
+    "physics",
+    "chemistry",
+    "biology"
+   ],
+   "curricula": [
+    "intl-american",
+    "gov-ar"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "كتب مدرسية مرنة (FlexBooks) ومحاكاة وتدريبات في العلوم والرياضيات، تُعدّل وتُطبع مجانًا.",
+   "note": "المحتوى مبني على معايير أمريكية، فاستخدمه كشرح مساند لا كبديل للكتاب المصري.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · CK12-Foundation · 2026-12-15"
+  },
+  {
+   "id": "openstax",
+   "ar": "OpenStax",
+   "en": "OpenStax",
+   "url": "https://openstax.org/",
+   "group": "open",
+   "types": [
+    "book",
+    "ebook"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "math",
+    "statistics"
+   ],
+   "curricula": [
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "كتب جامعية محكّمة مجانية في الفيزياء والكيمياء والأحياء والرياضيات والإحصاء، بصيغ PDF ونسخ ويب.",
+   "note": "مستوى الكتب جامعي؛ مناسب للثانوي المتفوق وللمراجعة المتقدمة.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · OpenStax · 2026-12-15"
+  },
+  {
+   "id": "libretexts",
+   "ar": "LibreTexts",
+   "en": "LibreTexts",
+   "url": "https://libretexts.org/",
+   "group": "open",
+   "types": [
+    "book",
+    "ebook",
+    "explain"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "math",
+    "physics",
+    "chemistry",
+    "biology",
+    "statistics"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "مكتبة كتب مفتوحة مقسمة بالمادة والمستوى، مع إمكانية تحميل نسخة PDF من كل كتاب.",
+   "note": "الترتيب يتبع مقررات جامعية أمريكية، وليس المنهج المصري.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · LibreTexts · 2026-12-15"
+  },
+  {
+   "id": "oercommons",
+   "ar": "OER Commons",
+   "en": "OER Commons",
+   "url": "https://www.oercommons.org/",
+   "group": "open",
+   "types": [
+    "extra",
+    "aids",
+    "explain"
+   ],
+   "stages": [
+    "kg",
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "محرك بحث لمصادر تعليمية مفتوحة الترخيص، يمكن تصفيتها بالمادة والمرحلة ونوع المورد والترخيص.",
+   "note": "كل مورد له ترخيص مختلف؛ افتح صفحة المورد واقرأ الترخيص قبل إعادة النشر.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · OER Commons · 2026-12-15"
+  },
+  {
+   "id": "saylor",
+   "ar": "أكاديمية سيلور",
+   "en": "Saylor Academy",
+   "url": "https://www.saylor.org/",
+   "group": "open",
+   "types": [
+    "explain",
+    "drill"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "math",
+    "science",
+    "english",
+    "skills"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "required",
+   "desc": "دورات مجانية كاملة بمنهج مرتب واختبارات، مع شهادة مجانية عند إتمام الدورة.",
+   "note": "التسجيل مجاني ومطلوب، والمستوى جامعي تمهيدي.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Saylor · 2026-12-15"
+  },
+  {
+   "id": "openlearn",
+   "ar": "OpenLearn — الجامعة المفتوحة",
+   "en": "OpenLearn (The Open University)",
+   "url": "https://www.open.edu/openlearn/",
+   "group": "open",
+   "types": [
+    "explain",
+    "extra"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "science",
+    "math",
+    "skills"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "مئات الدورات المجانية القصيرة من الجامعة المفتوحة البريطانية، بمواد قراءة وأنشطة واختبارات.",
+   "note": "الشهادة الرسمية مدفوعة، أما الدراسة والمحتوى فمجانيان.",
+   "verified": "2026-12-15",
+   "evidence": "قراءة صفحة · «The home of free learning» · 2026-12-15"
+  },
+  {
+   "id": "futurelearn",
+   "ar": "FutureLearn",
+   "en": "FutureLearn",
+   "url": "https://www.futurelearn.com/",
+   "group": "open",
+   "types": [
+    "explain",
+    "extra"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "science",
+    "skills",
+    "english"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "limited",
+   "registration": "required",
+   "desc": "دورات قصيرة من جامعات ومؤسسات، يمكن متابعتها مجانًا لمدة محددة لكل دورة.",
+   "note": "الوصول المجاني محدود بالمدة، والشهادة والوصول الدائم مدفوعان — لا نقدّمها هنا كمجانية كاملة.",
+   "verified": "2026-12-15",
+   "evidence": "قراءة صفحة · FutureLearn · 2026-12-15"
+  },
+  {
+   "id": "alison",
+   "ar": "Alison",
+   "en": "Alison",
+   "url": "https://alison.com/",
+   "group": "open",
+   "types": [
+    "explain",
+    "extra"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "skills",
+    "english",
+    "ict"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "required",
+   "desc": "دورات مجانية في المهارات والحاسب واللغات، مع اختبارات قصيرة بعد كل وحدة.",
+   "note": "الشهادة المطبوعة مدفوعة؛ الدراسة نفسها مجانية.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · «Free Online Courses» · 2026-12-15"
+  },
+  {
+   "id": "bbc-bitesize",
+   "ar": "BBC Bitesize",
+   "en": "BBC Bitesize",
+   "url": "https://www.bbc.co.uk/bitesize",
+   "group": "open",
+   "types": [
+    "explain",
+    "summary",
+    "drill",
+    "exam"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "math",
+    "science",
+    "english",
+    "history",
+    "geography"
+   ],
+   "curricula": [
+    "intl-british"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "مراجعة وشرح واختبارات قصيرة مرتبة على المراحل البريطانية من الابتدائي إلى GCSE.",
+   "note": "مبني على المنهج البريطاني؛ مفيد لمدارس المنهج البريطاني وللغة الإنجليزية عمومًا.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Home - BBC Bitesize · 2026-12-15"
+  },
+  {
+   "id": "mit-ocw",
+   "ar": "MIT OpenCourseWare",
+   "en": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/",
+   "group": "open",
+   "types": [
+    "explain",
+    "book"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "math",
+    "physics",
+    "chemistry",
+    "biology",
+    "ict"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "مواد مقررات معهد MIT كاملة: محاضرات وواجبات وامتحانات سابقة وحلولها، مجانًا وبدون تسجيل.",
+   "note": "مستوى جامعي؛ مناسب للطالب المتفوق في الثانوي وللمعلم الذي يريد تعميق المادة.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · MIT OpenCourseWare · 2026-12-15"
+  },
+  {
+   "id": "phet",
+   "ar": "PhET — محاكاة علمية",
+   "en": "PhET Interactive Simulations",
+   "url": "https://phet.colorado.edu/",
+   "group": "stem",
+   "types": [
+    "game",
+    "aids",
+    "explain"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "science",
+    "math"
+   ],
+   "curricula": [],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "محاكاة تفاعلية للفيزياء والكيمياء والأحياء والرياضيات، تعمل على المتصفح والهاتف، وبالعربية أيضًا.",
+   "note": "يمكن تشغيلها بلا تسجيل؛ بعض الأنشطة التعليمية المرافقة بالإنجليزية.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · PhET · 2026-12-15"
+  },
+  {
+   "id": "nasa",
+   "ar": "ناسا — مصادر التعلم",
+   "en": "NASA Learning Resources",
+   "url": "https://www.nasa.gov/learning-resources/",
+   "group": "stem",
+   "types": [
+    "extra",
+    "aids",
+    "video"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "science",
+    "physics",
+    "geography"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "أنشطة وصور وفيديوهات ومواد تعليمية مجانية من ناسا في الفضاء وعلوم الأرض.",
+   "note": "المحتوى بالإنجليزية ومستوياته متدرجة؛ الأنشطة العملية هي الأنفع منه للفصل.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Learning Resources - NASA · 2026-12-15"
+  },
+  {
+   "id": "teded",
+   "ar": "TED-Ed",
+   "en": "TED-Ed",
+   "url": "https://ed.ted.com/",
+   "group": "video",
+   "types": [
+    "video",
+    "explain"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "science",
+    "social",
+    "history",
+    "english"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "دروس مصورة قصيرة مع أسئلة ونقاش مرتبط بكل درس، في العلوم والاجتماعيات والفنون.",
+   "note": "الترجمة العربية متاحة لبعض الدروس فقط، والحساب اختياري.",
+   "verified": "2026-12-15",
+   "evidence": "قراءة صفحة · «Lessons Worth Sharing» · 2026-12-15"
+  },
+  {
+   "id": "sciencebuddies",
+   "ar": "Science Buddies",
+   "en": "Science Buddies",
+   "url": "https://www.sciencebuddies.org/",
+   "group": "stem",
+   "types": [
+    "aids",
+    "extra"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "science",
+    "physics",
+    "chemistry",
+    "biology"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "أفكار تجارب علمية بمستويات صعوبة وخطوات عملية وقوائم أدوات، صالحة لمعرض العلوم المنزلي أو المدرسي.",
+   "note": "بعض الأدوات مذكورة بأسماء أمريكية؛ استبدلها ببديل محلي عند التنفيذ.",
+   "verified": "2026-12-15",
+   "evidence": "قراءة صفحة · Science Fair Project Ideas · 2026-12-15"
+  },
+  {
+   "id": "natgeokids",
+   "ar": "ناشيونال جيوغرافيك كيدز",
+   "en": "National Geographic Kids",
+   "url": "https://kids.nationalgeographic.com/",
+   "group": "reading",
+   "types": [
+    "extra",
+    "video"
+   ],
+   "stages": [
+    "primary",
+    "prep"
+   ],
+   "subjects": [
+    "science",
+    "geography",
+    "english"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "مقالات مصورة وفيديوهات وألعاب مبسطة عن الحيوان والطبيعة والجغرافيا، مناسبة للابتدائي.",
+   "note": "بالإنجليزية وبأسلوب مبسط؛ جيد لتدريب القراءة العلمية.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · National Geographic Kids · 2026-12-15"
+  },
+  {
+   "id": "ducksters",
+   "ar": "Ducksters",
+   "en": "Ducksters",
+   "url": "https://www.ducksters.com/",
+   "group": "reading",
+   "types": [
+    "explain",
+    "extra"
+   ],
+   "stages": [
+    "primary",
+    "prep"
+   ],
+   "subjects": [
+    "social",
+    "history",
+    "geography",
+    "science"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "مقالات قصيرة مبسطة في التاريخ والجغرافيا والعلوم، مكتوبة لمستوى الابتدائي والإعدادي.",
+   "note": "أمثلة تاريخية أمريكية في بعض الصفحات؛ راجعها قبل الاستخدام في المنهج المصري.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Ducksters · 2026-12-15"
+  },
+  {
+   "id": "pbskids",
+   "ar": "PBS KIDS",
+   "en": "PBS KIDS",
+   "url": "https://pbskids.org/",
+   "group": "video",
+   "types": [
+    "game",
+    "video"
+   ],
+   "stages": [
+    "kg",
+    "primary"
+   ],
+   "subjects": [
+    "english",
+    "math",
+    "cognitive"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "ألعاب وفيديوهات تعليمية للأطفال الصغار في الحروف والأرقام والمهارات، مجانية بلا إعلانات تجارية.",
+   "note": "المحتوى إنجليزي، والأنسب منه للحضانة وأول ابتدائي.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · PBS KIDS · 2026-12-15"
+  },
+  {
+   "id": "storyline",
+   "ar": "Storyline Online",
+   "en": "Storyline Online",
+   "url": "https://storylineonline.net/",
+   "group": "reading",
+   "types": [
+    "video",
+    "extra"
+   ],
+   "stages": [
+    "kg",
+    "primary"
+   ],
+   "subjects": [
+    "english",
+    "stories"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "قصص أطفال مقروءة بصوت عالٍ مع الصور المتحركة، مناسبة لتأسيس الاستماع للإنجليزية.",
+   "note": "القصص إنجليزية ومدتها قصيرة؛ تُستخدم كجرعة استماع يومية.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Storyline Online · 2026-12-15"
+  },
+  {
+   "id": "starfall",
+   "ar": "Starfall",
+   "en": "Starfall",
+   "url": "https://www.starfall.com/",
+   "group": "reading",
+   "types": [
+    "game",
+    "explain"
+   ],
+   "stages": [
+    "kg",
+    "primary"
+   ],
+   "subjects": [
+    "english",
+    "math"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "limited",
+   "registration": "none",
+   "desc": "تأسيس الحروف والأصوات والقراءة المبكرة بألعاب وأناشيد بسيطة.",
+   "note": "جزء مجاني واضح، وباقي المكتبة باشتراك — لا يُقدَّم هنا إلا الجزء المجاني.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Starfall · 2026-12-15"
+  },
+  {
+   "id": "abcya",
+   "ar": "ABCya",
+   "en": "ABCya",
+   "url": "https://www.abcya.com/",
+   "group": "reading",
+   "types": [
+    "game"
+   ],
+   "stages": [
+    "kg",
+    "primary"
+   ],
+   "subjects": [
+    "english",
+    "math",
+    "cognitive"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "limited",
+   "registration": "none",
+   "desc": "ألعاب تعليمية مرتبة بالصف والمادة في الحروف والأرقام والمنطق.",
+   "note": "نسخة مجانية محدودة الألعاب، والكامل باشتراك.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · ABCya · 2026-12-15"
+  },
+  {
+   "id": "storyweaver",
+   "ar": "StoryWeaver",
+   "en": "StoryWeaver",
+   "url": "https://storyweaver.org.in/",
+   "group": "reading",
+   "types": [
+    "ebook",
+    "extra"
+   ],
+   "stages": [
+    "kg",
+    "primary"
+   ],
+   "subjects": [
+    "english",
+    "stories",
+    "arabic"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "مكتبة قصص أطفال مفتوحة الترخيص بعشرات اللغات، قابلة للقراءة والترجمة والطباعة.",
+   "note": "معظم القصص إنجليزية أو هندية؛ الترخيص مفتوح لكن راجع ترخيص كل قصة قبل إعادة النشر.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Storyweaver · 2026-12-15"
+  },
+  {
+   "id": "globalstorybooks",
+   "ar": "Global Storybooks",
+   "en": "Global Storybooks",
+   "url": "https://globalstorybooks.net/",
+   "group": "reading",
+   "types": [
+    "ebook"
+   ],
+   "stages": [
+    "kg",
+    "primary"
+   ],
+   "subjects": [
+    "arabic",
+    "stories"
+   ],
+   "curricula": [],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "بوابة قصص أطفال مفتوحة بلغات كثيرة منها العربية، مع نسخ صوتية في بعض اللغات.",
+   "note": "عدد القصص العربية محدود مقارنة بالإنجليزية.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Global Storybooks Portal · 2026-12-15"
+  },
+  {
+   "id": "gutenberg",
+   "ar": "مشروع جوتنبرج",
+   "en": "Project Gutenberg",
+   "url": "https://www.gutenberg.org/",
+   "group": "reading",
+   "types": [
+    "ebook",
+    "extra"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "english",
+    "arabic",
+    "history",
+    "philosophy"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "أكثر من 70 ألف كتاب في الملك العام بصيغ نصية وEPUB، للمطالعة والبحث.",
+   "note": "أغلب الكتب بالإنجليزية والفرنسية والألمانية؛ الكتب العربية فيه قليلة.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Free eBooks · 2026-12-15"
+  },
+  {
+   "id": "librivox",
+   "ar": "LibriVox",
+   "en": "LibriVox",
+   "url": "https://librivox.org/",
+   "group": "reading",
+   "types": [
+    "extra"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "english",
+    "arabic"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "كتب صوتية مجانية من الملك العام يقرأها متطوعون، مفيدة للاستماع والتدريب اللغوي.",
+   "note": "جودة القراءة تختلف من كتاب لآخر، والكتب العربية قليلة جدًا.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · free public domain audiobooks · 2026-12-15"
+  },
+  {
+   "id": "openlibrary",
+   "ar": "Open Library",
+   "en": "Open Library",
+   "url": "https://openlibrary.org/",
+   "group": "reading",
+   "types": [
+    "ebook"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "english",
+    "arabic",
+    "history"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "required",
+   "desc": "فهرس مكتبات ضخم مع إمكانية استعارة نسخ رقمية من كتب محفوظة قانونًا.",
+   "note": "الاستعارة تحتاج حسابًا مجانيًا، والكتب المحمية تُعار لمدة محددة — لا تُحمَّل ولا تُنسخ.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Welcome to Open Library · 2026-12-15"
+  },
+  {
+   "id": "geogebra",
+   "ar": "GeoGebra",
+   "en": "GeoGebra",
+   "url": "https://www.geogebra.org/",
+   "group": "stem",
+   "types": [
+    "aids",
+    "explain",
+    "game"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "math",
+    "physics",
+    "statistics"
+   ],
+   "curricula": [],
+   "lang": "ar",
+   "free": "free",
+   "registration": "optional",
+   "desc": "أدوات هندسة جبرية تفاعلية ورسوم بيانية وأنشطة جاهزة، وواجهتها متاحة بالعربية.",
+   "note": "الحساب اختياري لحفظ الأعمال؛ الأدوات نفسها تعمل بدون تسجيل.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · GeoGebra · 2026-12-15"
+  },
+  {
+   "id": "desmos",
+   "ar": "Desmos",
+   "en": "Desmos",
+   "url": "https://www.desmos.com/",
+   "group": "stem",
+   "types": [
+    "aids",
+    "explain"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "math",
+    "statistics"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "آلة حاسبة بيانية سريعة وأنشطة فصلية جاهزة، تُستخدم في تدريس الدوال والإحصاء.",
+   "note": "الواجهة إنجليزية، والحساب مطلوب فقط لحفظ الأنشطة ومشاركتها.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Desmos · 2026-12-15"
+  },
+  {
+   "id": "mathsisfun",
+   "ar": "Math is Fun",
+   "en": "Math is Fun",
+   "url": "https://www.mathsisfun.com/",
+   "group": "stem",
+   "types": [
+    "explain",
+    "drill"
+   ],
+   "stages": [
+    "primary",
+    "prep"
+   ],
+   "subjects": [
+    "math"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "شرح مبسط لكل موضوعات الرياضيات المدرسية مع أمثلة وتدريبات قصيرة.",
+   "note": "بالإنجليزية وبأسلوب سهل؛ الأنسب كشرح مساند للطالب الذي يقرأ بالإنجليزية.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Math is Fun · 2026-12-15"
+  },
+  {
+   "id": "coolmath4kids",
+   "ar": "CoolMath4Kids",
+   "en": "CoolMath4Kids",
+   "url": "https://www.coolmath4kids.com/",
+   "group": "stem",
+   "types": [
+    "game",
+    "explain"
+   ],
+   "stages": [
+    "kg",
+    "primary"
+   ],
+   "subjects": [
+    "math"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "دروس وألعاب حسابية للأطفال في الجمع والطرح والضرب والكسور.",
+   "note": "بالإنجليزية، ومناسب للتدريب الحر لا للتقييم.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · CoolMath4Kids · 2026-12-15"
+  },
+  {
+   "id": "mathplayground",
+   "ar": "Math Playground",
+   "en": "Math Playground",
+   "url": "https://www.mathplayground.com/",
+   "group": "stem",
+   "types": [
+    "game",
+    "drill"
+   ],
+   "stages": [
+    "primary",
+    "prep"
+   ],
+   "subjects": [
+    "math"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "ألعاب وتحديات رياضية مرتبة بالمهارة، مع مسائل كلامية.",
+   "note": "إعلانات في النسخة المجانية؛ استخدمها بإشراف ولي الأمر.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Math Playground · 2026-12-15"
+  },
+  {
+   "id": "mathdrills",
+   "ar": "Math-Drills",
+   "en": "Math-Drills",
+   "url": "https://www.math-drills.com/",
+   "group": "teachers",
+   "types": [
+    "aids",
+    "drill"
+   ],
+   "stages": [
+    "primary",
+    "prep"
+   ],
+   "subjects": [
+    "math"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "آلاف أوراق تدريب الرياضيات جاهزة للطباعة مع نماذج إجابات.",
+   "note": "أوراق إنجليزية؛ الأرقام والعمليات صالحة لأي منهج.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Free Math Worksheets · 2026-12-15"
+  },
+  {
+   "id": "commoncoresheets",
+   "ar": "Common Core Sheets",
+   "en": "Common Core Sheets",
+   "url": "https://www.commoncoresheets.com/",
+   "group": "teachers",
+   "types": [
+    "aids",
+    "drill",
+    "exam"
+   ],
+   "stages": [
+    "primary",
+    "prep"
+   ],
+   "subjects": [
+    "math",
+    "english"
+   ],
+   "curricula": [
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "مولّد أوراق عمل واختبارات قصيرة في الرياضيات والقراءة، مع إجابات.",
+   "note": "مبني على معايير أمريكية؛ مفيد للتدريب لا لمطابقة المنهج المصري.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · 2026-12-15"
+  },
+  {
+   "id": "worksheetworks",
+   "ar": "WorksheetWorks",
+   "en": "WorksheetWorks",
+   "url": "https://www.worksheetworks.com/",
+   "group": "teachers",
+   "types": [
+    "aids"
+   ],
+   "stages": [
+    "primary",
+    "prep"
+   ],
+   "subjects": [
+    "math",
+    "english",
+    "arabic"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "مولّد أوراق عمل قابل للتخصيص في الرياضيات واللغة والخرائط، تُطبع مباشرة.",
+   "note": "المحتوى إنجليزي، لكن مولّد الخط والنسخ يصلح للتدريب على الكتابة.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · WorksheetWorks.com · 2026-12-15"
+  },
+  {
+   "id": "k5learning",
+   "ar": "K5 Learning",
+   "en": "K5 Learning",
+   "url": "https://www.k5learning.com/",
+   "group": "teachers",
+   "types": [
+    "aids",
+    "drill"
+   ],
+   "stages": [
+    "kg",
+    "primary"
+   ],
+   "subjects": [
+    "math",
+    "english"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "limited",
+   "registration": "optional",
+   "desc": "أوراق عمل مجانية للقراءة والرياضيات من الحضانة إلى الخامس، مع برنامج مدفوع منفصل.",
+   "note": "الأوراق مجانية، والبرنامج التفاعلي مدفوع — نعرض هنا الأوراق فقط.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Free worksheets · 2026-12-15"
+  },
+  {
+   "id": "thatquiz",
+   "ar": "ThatQuiz",
+   "en": "ThatQuiz",
+   "url": "https://www.thatquiz.org/",
+   "group": "tests",
+   "types": [
+    "exam",
+    "drill"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "math",
+    "science",
+    "geography",
+    "english"
+   ],
+   "curricula": [],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "اختبارات قصيرة جاهزة ومصححة آليًا في الرياضيات والعلوم والجغرافيا، وبواجهة عربية.",
+   "note": "يمكن للمعلم إنشاء اختبار برابط للطلاب؛ لا يحتاج الطالب حسابًا.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · ThatQuiz · 2026-12-15"
+  },
+  {
+   "id": "kahoot",
+   "ar": "Kahoot!",
+   "en": "Kahoot!",
+   "url": "https://kahoot.com/",
+   "group": "tests",
+   "types": [
+    "game",
+    "exam"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [],
+   "curricula": [],
+   "lang": "en",
+   "free": "limited",
+   "registration": "required",
+   "desc": "مسابقات صفية تفاعلية على الهاتف، مع بنك أسئلة جاهز وإنشاء أسئلة خاصة.",
+   "note": "الخطة المجانية محدودة بعدد اللاعبين والأسئلة؛ بعض المزايا باشتراك.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Kahoot! · 2026-12-15"
+  },
+  {
+   "id": "wayground",
+   "ar": "Wayground (Quizizz)",
+   "en": "Wayground (Quizizz)",
+   "url": "https://wayground.com/",
+   "group": "tests",
+   "types": [
+    "exam",
+    "drill"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [],
+   "curricula": [],
+   "lang": "en",
+   "free": "limited",
+   "registration": "required",
+   "desc": "اختبارات وتدريبات تفاعلية بأسئلة متنوعة وتقارير مباشرة للمعلم.",
+   "note": "الخطة المجانية محدودة، والاسم تغيّر من Quizizz إلى Wayground.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · wayground.com · 2026-12-15"
+  },
+  {
+   "id": "codeorg",
+   "ar": "Code.org",
+   "en": "Code.org",
+   "url": "https://code.org/",
+   "group": "coding",
+   "types": [
+    "explain",
+    "game",
+    "aids"
+   ],
+   "stages": [
+    "kg",
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "ict"
+   ],
+   "curricula": [],
+   "lang": "ar",
+   "free": "free",
+   "registration": "optional",
+   "desc": "مناهج برمجة مجانية كاملة من الحضانة إلى الثانوي، ودروس «ساعة البرمجة» بالعربية.",
+   "note": "بعض المسارات مترجمة للعربية بالكامل، وبعضها إنجليزي.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Free K–12 Curriculum · 2026-12-15"
+  },
+  {
+   "id": "scratch",
+   "ar": "Scratch",
+   "en": "Scratch",
+   "url": "https://scratch.mit.edu/",
+   "group": "coding",
+   "types": [
+    "game",
+    "aids"
+   ],
+   "stages": [
+    "primary",
+    "prep"
+   ],
+   "subjects": [
+    "ict"
+   ],
+   "curricula": [],
+   "lang": "ar",
+   "free": "free",
+   "registration": "required",
+   "desc": "لغة برمجة بالكتل للأطفال، بواجهة عربية ومجتمع مشاريع مفتوح.",
+   "note": "الحساب مطلوب لحفظ المشاريع ومشاركتها؛ لا تسمح للطفل بنشر بيانات شخصية في الملف التعريفي.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Scratch · 2026-12-15"
+  },
+  {
+   "id": "tinkercad",
+   "ar": "Tinkercad",
+   "en": "Tinkercad",
+   "url": "https://www.tinkercad.com/",
+   "group": "coding",
+   "types": [
+    "aids",
+    "game"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "ict",
+    "science"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "required",
+   "desc": "تصميم ثلاثي الأبعاد ودوائر إلكترونية في المتصفح، مناسب لمشاريع التصميم والتكنولوجيا.",
+   "note": "الحساب مجاني؛ حساب الطفل يُنشأ بإشراف ولي الأمر.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Tinkercad · 2026-12-15"
+  },
+  {
+   "id": "blocklygames",
+   "ar": "Blockly Games",
+   "en": "Blockly Games",
+   "url": "https://blockly.games/",
+   "group": "coding",
+   "types": [
+    "game"
+   ],
+   "stages": [
+    "primary",
+    "prep"
+   ],
+   "subjects": [
+    "ict"
+   ],
+   "curricula": [],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "ألعاب برمجة متدرجة من المتاهة إلى الجمل، بدون حساب وبدون تثبيت.",
+   "note": "الواجهة متعددة اللغات وتعمل بالعربية.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Blockly Games · 2026-12-15"
+  },
+  {
+   "id": "duolingo",
+   "ar": "Duolingo",
+   "en": "Duolingo",
+   "url": "https://www.duolingo.com/",
+   "group": "langs",
+   "types": [
+    "game",
+    "drill"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "english",
+    "french",
+    "lang2"
+   ],
+   "curricula": [],
+   "lang": "ar",
+   "free": "limited",
+   "registration": "required",
+   "desc": "تدريب يومي قصير على اللغات بالقراءة والاستماع والنطق، من العربية إلى الإنجليزية أو الفرنسية.",
+   "note": "الخطة المجانية بها إعلانات وحدود يومية؛ النسخة الخالية من الإعلانات مدفوعة.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Duolingo · 2026-12-15"
+  },
+  {
+   "id": "teachingenglish",
+   "ar": "TeachingEnglish — المجلس الثقافي البريطاني",
+   "en": "TeachingEnglish (British Council)",
+   "url": "https://www.teachingenglish.org.uk/",
+   "group": "teachers",
+   "types": [
+    "aids",
+    "explain"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "خطط دروس وأوراق عمل وأنشطة صفية مجانية لمدرسي الإنجليزية، مع دورات تطوير مهني مجانية.",
+   "note": "التسجيل اختياري لتحميل بعض الملفات وحفظ الدورات.",
+   "verified": "2026-12-15",
+   "evidence": "قراءة صفحة · «Welcome to TeachingEnglish» · 2026-12-15"
+  },
+  {
+   "id": "slidescarnival",
+   "ar": "SlidesCarnival",
+   "en": "SlidesCarnival",
+   "url": "https://www.slidescarnival.com/",
+   "group": "teachers",
+   "types": [
+    "aids"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [],
+   "curricula": [],
+   "lang": "en",
+   "free": "free",
+   "registration": "none",
+   "desc": "قوالب عروض تقديمية مجانية متوافقة مع PowerPoint وGoogle Slides، بترخيص واضح لكل قالب.",
+   "note": "بعض القوالب تتطلب ذكر المصدر؛ اقرأ شرط كل قالب قبل النشر.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · SlidesCarnival · 2026-12-15"
+  },
+  {
+   "id": "slidesgo",
+   "ar": "Slidesgo",
+   "en": "Slidesgo",
+   "url": "https://www.slidesgo.com/",
+   "group": "teachers",
+   "types": [
+    "aids"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [],
+   "curricula": [],
+   "lang": "en",
+   "free": "limited",
+   "registration": "optional",
+   "desc": "قوالب عروض مجانية لمواضيع تعليمية، مع نسخة مدفوعة للمزايا الإضافية.",
+   "note": "القوالب المجانية تتطلب أحيانًا ذكر المصدر، والخطة المميزة مدفوعة.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · Slidesgo · 2026-12-15"
+  }
+ ]
+}
