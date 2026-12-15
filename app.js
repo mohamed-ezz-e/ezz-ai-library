@@ -57,7 +57,7 @@
   /* ---------- language ---------- */
   var I18N = {
     skip: 'Skip to content', brand: 'Ezz Library', brandSub: 'for Artificial Intelligence',
-    nav0: 'Home', nav1: 'Sections', nav2: 'Newest', nav3: 'Favorites', nav4: 'About', navOpps: 'Opportunities', navEdu: 'Educational library', navFav: 'Favorites ',
+    nav0: 'Home', nav1: 'Sections', nav2: 'Newest', nav3: 'Favorites', nav4: 'About', navOpps: 'Opportunities', navCatalog: 'Full catalog', navEdu: 'Educational library', navFav: 'Favorites ',
     footTag: 'Knowledge is power.. and AI is your gateway to the future.',
     footSections: 'Library sections', footLinks: 'Links', search: 'Search', newest: 'Newest',
     favorites: 'Favorites', about: 'About', admin: 'Admin panel', rights: 'All rights reserved',
