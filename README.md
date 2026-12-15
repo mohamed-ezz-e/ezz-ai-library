@@ -91,3 +91,35 @@ python3 -m http.server 8080
 ## ٧) الترخيص
 
 الكود: استخدام حر للاستخدام الشخصي والتعليمي. المحتوى والعلامات التجارية لكل مورد ملك لأصحابها.
+
+---
+
+## ٨) مزامنة المفضلة (اختيارية — مقفولة دلوقتي)
+
+التصفح مفتوح للجميع بدون تسجيل. تسجيل الدخول موجود لسبب واحد: إن مفضلة الزائر تفضل معاه على الموبايل والكمبيوتر.
+
+- الملف `firebase-config.js` فاضي حاليًا، ومعنى ده إن **مفيش أي زر دخول ولا أي تحميل خارجي**: المفضلة بتتحفظ في المتصفح زي ما هي بالظبط.
+- لما القيم تتملى (apiKey / authDomain / projectId / appId) بيظهر زر «دخول» في الهيدر وصندوق اختياري في صفحة المفضلة، ويشتغل التزامن.
+- اللي بيتحفظ: بريد حساب جوجل + قائمة أرقام الموارد المفضلة في مستند `users/{uid}`. مفيش أي حاجة تانية.
+
+### خطوات التشغيل (مرة واحدة، مجانية بدون بطاقة)
+1. Firebase Console → Add project (بدون Google Analytics لتقليل الحاجة لملفات تعريف الارتباط).
+2. Build → Authentication → Sign-in method → **Google** → Enable، وحط إيميل الدعم.
+3. Authentication → Settings → **Authorized domains**: ضيف `mohamed-ezz-e.github.io` و `ezz-ai-library.surge.sh`.
+4. Build → **Firestore Database** → Create database → Production mode → أقرب منطقة.
+5. Rules: الصق القواعد اللي تحت.
+6. Project settings → Your apps → Web app → انسخ قيم `firebaseConfig` في `firebase-config.js`.
+
+### قواعد Firestore
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+```
+
+> ملاحظة: مسار التزامن في الكود متكتب ومظبوط، لكنه **متجربش فعليًا** لأن المشروع لسه ما اتعملش. أول ما القيم تتملى هيتجرب من الطرفين (تسجيل دخول + تزامن بين متصفحين) قبل ما يتقال إنه شغال.

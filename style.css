@@ -174,3 +174,9 @@ table.admin th{font-size:.76rem;color:#63788F;font-weight:800;background:#F8FAFC
 /* English mode */
 html[dir="ltr"] body{font-family:var(--font)}
 html[dir="ltr"] .crumb,html[dir="ltr"] .rcard h3 small{text-align:start}
+
+/* optional favourites sync */
+#authChip.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.panel.sync{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:1rem;background:#fff}
+.panel.sync strong{display:block;margin-bottom:.15rem}
+.panel.sync .btn{white-space:nowrap}

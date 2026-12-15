@@ -38,7 +38,7 @@
       var id = b.getAttribute('data-fav');
       if (isFav(id)) { favs = favs.filter(function (x) { return x !== id; }); toast('تم الحذف من المفضلة'); }
       else { favs.push(id); toast('تمت الإضافة للمفضلة ★'); }
-      store(FAV_KEY, favs); syncFavButtons();
+      store(FAV_KEY, favs); syncFavButtons(); if (window.EzzSync) window.EzzSync.push(favs);
       if (document.body.getAttribute('data-page') === 'favorites') renderFavorites();
       return;
     }
@@ -272,6 +272,16 @@
     var s = $('#suggestLink');
     if (s) s.href = 'https://github.com/' + SITE.owner + '/' + SITE.repo + '/issues/new';
   }
+
+  /* ---------- optional cloud sync (Google sign-in) ---------- */
+  document.addEventListener('ezz:remote-favs', function (e) {
+    var remote = (e.detail && e.detail.ids) || [];
+    var merged = favs.slice();
+    remote.forEach(function (id) { if (merged.indexOf(id) === -1) merged.push(id); });
+    favs = merged; store(FAV_KEY, favs); syncFavButtons();
+    if (window.EzzSync) window.EzzSync.push(favs);
+    if (document.body.getAttribute('data-page') === 'favorites') renderFavorites();
+  });
 
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', function () {

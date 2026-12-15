@@ -32,6 +32,7 @@
       <a href="favorites.html" class="nav-fav" data-i18n="navFav">المفضلة <span class="badge-count" id="favCount">0</span></a>
     </nav>
     <div class="hdr-actions">
+      <button class="icon-btn" id="authChip" type="button" hidden>دخول</button>
       <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
       <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
     </div>
@@ -47,6 +48,14 @@
   </section>
   <section class="block" style="padding-top:1.6rem">
     <div class="wrap">
+      <div class="panel sync" id="syncBox" hidden>
+        <div>
+          <strong>مزامنة المفضلة بين الأجهزة</strong>
+          <p class="muted" id="syncState" style="margin:.2rem 0 .5rem;font-size:.86rem"></p>
+          <p class="muted" style="margin:0;font-size:.78rem">اللي بنحفظه: إيميل حساب جوجل اللي بتسجّل بيه + قائمة الموارد المفضلة. مفيش أي بيانات تانية، ومفيش تتبّع ولا إعلانات.</p>
+        </div>
+        <button class="btn btn-gold" id="syncBtn" type="button">تسجيل الدخول بجوجل</button>
+      </div>
       <p class="count-line" id="countLine">جارٍ التحميل…</p>
       <div class="grid-cards" id="grid"></div>
       <div class="empty" id="empty" hidden>لسه مفيش مفضلة. افتح أي قسم واضغط النجمة ★ بجوار المورد ليظهر هنا.</div>
@@ -87,6 +96,8 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
 <script src="app.js" defer></script>
 </body>
 </html>

@@ -32,6 +32,7 @@
       <a href="favorites.html" class="nav-fav" data-i18n="navFav">المفضلة <span class="badge-count" id="favCount">0</span></a>
     </nav>
     <div class="hdr-actions">
+      <button class="icon-btn" id="authChip" type="button" hidden>دخول</button>
       <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
       <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
     </div>
@@ -64,7 +65,7 @@
         <h2>حقوق الملكية</h2>
         <p>المكتبة لا تستضيف كتبًا محمية ولا دورات مدفوعة. كل ما فيها روابط رسمية لمصادر: الملكية العامة، المصادر المفتوحة، ما يسمح أصحابه بالتوزيع، أو المواد المرخصة للاستخدام المجاني. حقوق كل مورد لأصحابه.</p>
         <h2>الخصوصية</h2>
-        <p>المفضلة محفوظة في متصفحك فقط ولا تُرسل لأي خادم. المكتبة لا تطلب تسجيلًا ولا تجمع بيانات زوار. لا يوجد فيها أي بيانات شخصية لأحد.</p>
+        <p>التصفح مفتوح للجميع بدون أي تسجيل أو حجب. المفضلة تُحفظ افتراضيًا في متصفحك على الجهاز نفسه. ولو اخترت — اختياريًا بالكامل — تسجيل الدخول بحساب جوجل لحفظ المفضلة بين الموبايل والكمبيوتر، فالشيء الوحيد الذي يُحفظ هو بريد حساب جوجل وقائمة الموارد المفضلة، ولا شيء غير ذلك: لا تتبّع، ولا إعلانات، ولا بيع بيانات، ولا وصول لجهات اتصال أو ملفات. ولو ما سجّلتش الدخول، كل حاجة بتشتغل زي ما هي.</p>
         <h2>أضف موردًا</h2>
         <p>لو عندك أداة مجانية مفيدة أو لقيت رابطًا توقف، استخدم زر «اقترح موردًا» في الصفحة الرئيسية، أو أضفه من <a href="admin.html">لوحة التحكم</a> إن كنت تدير المكتبة.</p>
         <h2>كيف تعمل لوحة التحكم</h2>
@@ -107,6 +108,8 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
 <script src="app.js" defer></script>
 </body>
 </html>

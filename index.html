@@ -32,6 +32,7 @@
       <a href="favorites.html" class="nav-fav" data-i18n="navFav">المفضلة <span class="badge-count" id="favCount">0</span></a>
     </nav>
     <div class="hdr-actions">
+      <button class="icon-btn" id="authChip" type="button" hidden>دخول</button>
       <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
       <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
     </div>
@@ -233,6 +234,8 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
 <script src="app.js" defer></script>
 </body>
 </html>
