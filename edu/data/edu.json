@@ -4,8 +4,8 @@
   "en": "Ezz Smart Educational Library",
   "version": "1.0",
   "updated": "2026-12-15",
-  "count": 54,
-  "pages": 201,
+  "count": 91,
+  "pages": 202,
   "grades": 15,
   "curricula": 12,
   "note": "كل مورد هنا فُتح وتحقّق منه في تاريخ آخر مراجعة. لا تُضاف روابط غير متحقق منها."
@@ -213,6 +213,1079 @@
   }
  ],
  "resources": [
+  {
+   "id": "moe-book-arabic-prep1-t1",
+   "ar": "اللغة العربية — الصف الأول الإعدادي",
+   "en": "Arabic Prep1 T1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Arabic_Prep1_T1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "arabic"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-english-sec-lang-prep1-t1",
+   "ar": "اللغة الإنجليزية — الصف الأول الإعدادي",
+   "en": "English sec lang prep1 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/English_sec_lang_prep1_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-ict-arabic-prp1-tr1",
+   "ar": "تكنولوجيا المعلومات — الصف الأول الإعدادي",
+   "en": "ICT ARABIC Prp1 TR1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/ICT_ARABIC_Prp1_TR1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "ict"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-math-en-prp1-t1",
+   "ar": "الرياضيات — الصف الأول الإعدادي",
+   "en": "Math EN Prp1 T1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Math_EN_Prp1_T1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "math"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-math-prep1-t1",
+   "ar": "الرياضيات — الصف الأول الإعدادي",
+   "en": "Math Prep1 T1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Math_Prep1_T1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "math"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-christian-education-prep1-t1",
+   "ar": "التربية الدينية المسيحية — الصف الأول الإعدادي",
+   "en": "Christian Education Prep1 T1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Christian_Education_Prep1_T1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "religion"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-science-en-prp1-tr1-",
+   "ar": "العلوم — الصف الأول الإعدادي",
+   "en": "Science EN Prp1 TR1.",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_EN_Prp1_TR1..pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "science"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-science-prep1-t1",
+   "ar": "العلوم — الصف الأول الإعدادي",
+   "en": "Science Prep1 T1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_Prep1_T1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "science"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-arabic-language-prep2-t1",
+   "ar": "اللغة العربية — الصف الثاني الإعدادي",
+   "en": "Arabic language prep2 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Arabic_language_prep2_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "arabic"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثاني الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-english-sec-lang-prep2-t1",
+   "ar": "اللغة الإنجليزية — الصف الثاني الإعدادي",
+   "en": "English sec lang prep2 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/English_sec_lang_prep2_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثاني الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-ict-en-prp2-tr1",
+   "ar": "تكنولوجيا المعلومات — الصف الثاني الإعدادي",
+   "en": "ICT EN Prp2 Tr1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/ICT_EN_Prp2_Tr1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "ict"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثاني الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-math-en-prp2-t1",
+   "ar": "الرياضيات — الصف الثاني الإعدادي",
+   "en": "Math EN Prp2 T1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Math_EN_Prp2_T1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "math"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثاني الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-islamic-religion-prep2-t1",
+   "ar": "التربية الدينية — الصف الثاني الإعدادي",
+   "en": "Islamic religion prep2 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Islamic_religion_prep2_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "religion"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثاني الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-science-ar-prep2-t1",
+   "ar": "العلوم — الصف الثاني الإعدادي",
+   "en": "Science Ar prep2 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_Ar_prep2_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "science"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثاني الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-social-studies-prep2-t1",
+   "ar": "الدراسات الاجتماعية — الصف الثاني الإعدادي",
+   "en": "Social studies prep2 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Social_studies_prep2_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "social"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثاني الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-arabic-language-prep3-t1",
+   "ar": "اللغة العربية — الصف الثالث الإعدادي",
+   "en": "Arabic language prep3 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Arabic_language_prep3_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "arabic"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثالث الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-english-language-prep3-t1",
+   "ar": "اللغة الإنجليزية — الصف الثالث الإعدادي",
+   "en": "English language prep3 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/English_language_prep3_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثالث الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-ict-arabic-prp3-tr1",
+   "ar": "تكنولوجيا المعلومات — الصف الثالث الإعدادي",
+   "en": "ICT ARABIC Prp3 TR1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/ICT_ARABIC_Prp3_TR1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "ict"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثالث الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-math-en-prep3-t1",
+   "ar": "الرياضيات — الصف الثالث الإعدادي",
+   "en": "Math EN prep3 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Math_EN_prep3_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "math"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثالث الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-math-en-prep3-t1-assmt",
+   "ar": "الرياضيات — الصف الثالث الإعدادي",
+   "en": "Math en prep3 t1 Assmt",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/Book_of_Performance_and_Evaluations/Math_en_prep3_t1_Assmt.pdf",
+   "group": "egypt",
+   "types": [
+    "exam"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "math"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكراسة تقييم الرسمي من وزارة التربية والتعليم المصرية — الصف الثالث الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-islamic-religion-prep3-t1",
+   "ar": "التربية الدينية — الصف الثالث الإعدادي",
+   "en": "Islamic religion prep3 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Islamic_religion_prep3_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "religion"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثالث الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-social-studies-prep3-t1",
+   "ar": "الدراسات الاجتماعية — الصف الثالث الإعدادي",
+   "en": "Social studies prep3 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Social_studies_prep3_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "prep"
+   ],
+   "subjects": [
+    "social"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثالث الإعدادي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-islamic-ar-prim1-tr1-w2",
+   "ar": "التربية الدينية — الصف الأول الابتدائي",
+   "en": "Islamic AR Prim1 TR1 W2",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary1/Term1/ClassrHomeAssessmentsTest/Islamic_AR_Prim1_TR1_W2.pdf",
+   "group": "egypt",
+   "types": [
+    "exam"
+   ],
+   "stages": [
+    "primary"
+   ],
+   "subjects": [
+    "religion"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكراسة تقييم الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الابتدائي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-islamic-religion-prim1-t1",
+   "ar": "التربية الدينية — الصف الأول الابتدائي",
+   "en": "Islamic religion prim1 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary1/Term1/StudentBook/Islamic_religion_prim1_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "primary"
+   ],
+   "subjects": [
+    "religion"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الابتدائي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-arabic-language-prim2-t1",
+   "ar": "اللغة العربية — الصف الثاني الابتدائي",
+   "en": "Arabic language prim2 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary2/Term1/StudentBook/Arabic_language_prim2_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "primary"
+   ],
+   "subjects": [
+    "arabic"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثاني الابتدائي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-english-prim2-t1-assmt",
+   "ar": "اللغة الإنجليزية — الصف الثاني الابتدائي",
+   "en": "English prim2 t1 Assmt",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary2/Term1/Book_of_Performance_and_Evaluations/English_prim2_t1_Assmt.pdf",
+   "group": "egypt",
+   "types": [
+    "exam"
+   ],
+   "stages": [
+    "primary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكراسة تقييم الرسمي من وزارة التربية والتعليم المصرية — الصف الثاني الابتدائي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-arabic-language-prim3-t1",
+   "ar": "اللغة العربية — الصف الثالث الابتدائي",
+   "en": "Arabic language prim3 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary3/Term1/StudentBook/Arabic_language_prim3_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "primary"
+   ],
+   "subjects": [
+    "arabic"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثالث الابتدائي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-ict-arabic-prim6-tr1",
+   "ar": "تكنولوجيا المعلومات — الصف السادس الابتدائي",
+   "en": "ICT ARABIC Prim6 TR1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/ICT_ARABIC_Prim6_TR1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "primary"
+   ],
+   "subjects": [
+    "ict"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف السادس الابتدائي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-arabic-1sec-t1",
+   "ar": "اللغة العربية — الصف الأول الثانوي",
+   "en": "arabic 1sec t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/arabic_1sec_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "arabic"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الثانوي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-naho-general-tr1-1sec",
+   "ar": "اللغة العربية — الصف الأول الثانوي",
+   "en": "naho general TR1 1sec",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/naho_general_TR1_1sec.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "arabic"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الثانوي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-english-1sec-t1",
+   "ar": "اللغة الإنجليزية — الصف الأول الثانوي",
+   "en": "English 1sec t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_1sec_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الثانوي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-english-sec-lang-sec1-t1",
+   "ar": "اللغة الإنجليزية — الصف الأول الثانوي",
+   "en": "English sec lang sec1 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_sec_lang_sec1_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الثانوي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-english-second-language-secondary1",
+   "ar": "اللغة الإنجليزية — الصف الأول الثانوي",
+   "en": "English second language secondary1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_second_language_secondary1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الثانوي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-premiere-langue-francaise-story-sec1-tr1",
+   "ar": "اللغة الفرنسية — الصف الأول الثانوي",
+   "en": "Premiere langue francaise STORY Sec1 Tr1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Premiere_langue_francaise_STORY_Sec1_Tr1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "french"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الأول الثانوي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-english-language-2sec-t1",
+   "ar": "اللغة الإنجليزية — الصف الثاني الثانوي",
+   "en": "English language 2sec t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/English_language_2sec_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثاني الثانوي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-english-sec-lang-sec2-t1",
+   "ar": "اللغة الإنجليزية — الصف الثاني الثانوي",
+   "en": "English sec lang sec2 t1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/English_sec_lang_sec2_t1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثاني الثانوي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
+  {
+   "id": "moe-book-ict-en-sec2-tr1",
+   "ar": "تكنولوجيا المعلومات — الصف الثاني الثانوي",
+   "en": "ICT EN Sec2 tr1",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/ICT_EN_Sec2_tr1.pdf",
+   "group": "egypt",
+   "types": [
+    "book"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "ict"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar"
+   ],
+   "lang": "ar",
+   "free": "free",
+   "registration": "none",
+   "desc": "الكتاب المدرسي الرسمي من وزارة التربية والتعليم المصرية — الصف الثاني الثانوي — الفصل الدراسي الأول 2026/2027.",
+   "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، واسم الملف يحدد المادة والصف.",
+   "verified": "2026-12-15",
+   "evidence": "PDF كامل · HTTP 200 · روجع الغلاف بصريًا · 2026-12-15"
+  },
   {
    "id": "moe-eg",
    "ar": "وزارة التربية والتعليم المصرية",
