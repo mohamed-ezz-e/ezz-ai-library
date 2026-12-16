@@ -1,7 +1,7 @@
 /* مكتبة عز — لوحة التحكم admin.js */
 (function () {
   'use strict';
-  var KEY_DB = 'ezz_admin_db_v1', KEY_PASS = 'ezz_admin_pass_v1', KEY_GH = 'ezz_admin_gh_v1';
+  var KEY_DB = 'ezz_admin_db_v1', KEY_PASS = 'ezz_admin_pass_v1', KEY_LEGACY_GH = 'ezz_admin_gh_v1';
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var db = null, editing = null;
@@ -115,31 +115,13 @@
     fr.readAsText(file);
   }
 
-  /* ---------- GitHub publish ---------- */
-  async function publish() {
-    var gh = store(KEY_GH) || {};
-    gh.owner = $('#g_owner').value.trim(); gh.repo = $('#g_repo').value.trim();
-    gh.path = $('#g_path').value.trim() || 'resources.json'; gh.branch = $('#g_branch').value.trim() || 'main';
-    if ($('#g_token').value.trim()) gh.token = $('#g_token').value.trim();
-    store(KEY_GH, gh);
-    if (!gh.token) { toast('محتاج رمز الوصول (Token) مرة واحدة'); return; }
-    var st = $('#g_status'); st.textContent = 'جارٍ النشر…';
+  /* ---------- cleanup: older builds stored a GitHub token in this browser ---------- */
+  function purgeLegacyCredentials() {
     try {
-      var api = 'https://api.github.com/repos/' + gh.owner + '/' + gh.repo + '/contents/' + gh.path;
-      var headers = { Authorization: 'Bearer ' + gh.token, Accept: 'application/vnd.github+json' };
-      var cur = await fetch(api + '?ref=' + encodeURIComponent(gh.branch), { headers: headers });
-      var sha = null;
-      if (cur.ok) { var j = await cur.json(); sha = j.sha; }
-      var body = { message: 'تحديث بيانات المكتبة من لوحة التحكم — ' + new Date().toISOString().slice(0, 16).replace('T', ' '), branch: gh.branch, content: btoa(unescape(encodeURIComponent(JSON.stringify(db, null, 1)))) };
-      if (sha) body.sha = sha;
-      var res = await fetch(api, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
-      if (!res.ok) { var t = await res.text(); throw new Error(res.status + ' ' + t.slice(0, 140)); }
-      var out = await res.json();
-      st.innerHTML = 'تم النشر ✓ — <a href="' + out.commit.html_url + '" target="_blank" rel="noopener">شوف الـ commit</a>. الموقع هيتحدث خلال دقيقة تقريبًا.';
-      toast('تم النشر على GitHub');
-    } catch (err) {
-      st.textContent = 'فشل النشر: ' + err.message;
-    }
+      var raw = localStorage.getItem(KEY_LEGACY_GH);
+      localStorage.removeItem(KEY_LEGACY_GH);
+      if (raw) { toast('تم حذف رمز وصول قديم كان محفوظًا في المتصفح'); }
+    } catch (e) {}
   }
 
   /* ---------- boot ---------- */
@@ -148,10 +130,7 @@
       SECTIONS = d.sections || [];
       $('#stat').textContent = d.resources.length + ' موردًا في ' + SECTIONS.length + ' أقسام';
       renderTable(); fillSectionSelects();
-      var gh = store(KEY_GH) || {};
-      $('#g_owner').value = gh.owner || 'mohamed-ezz-e'; $('#g_repo').value = gh.repo || 'ezz-ai-library';
-      $('#g_path').value = gh.path || 'resources.json'; $('#g_branch').value = gh.branch || 'main';
-      $('#g_token').value = gh.token || '';
+      purgeLegacyCredentials();
     });
     $('#tq').addEventListener('input', renderTable);
     $('#btnNew').addEventListener('click', function () { openForm(null); });
@@ -161,7 +140,6 @@
     $('#btnExport').addEventListener('click', exportJSON);
     $('#btnImport').addEventListener('click', function () { $('#fileImport').click(); });
     $('#fileImport').addEventListener('change', function (e) { if (e.target.files[0]) importJSON(e.target.files[0]); });
-    $('#btnPublish').addEventListener('click', publish);
     $('#btnReset').addEventListener('click', function () {
       if (!confirm('حذف التعديلات المحلية والرجوع لملف الموقع الحالي؟')) return;
       localStorage.removeItem(KEY_DB); location.reload();
