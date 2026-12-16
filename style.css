@@ -272,4 +272,7 @@ footer .copy em{font-style:normal;direction:ltr}
 /* English mode: hide the duplicated static English sublines */
 html[lang="en"] .h1en,html[lang="en"] .tagline .en-sub,html[lang="en"] .stat span em,
 html[lang="en"] .sec-head--home h2 span,html[lang="en"] .rate-copy p em,html[lang="en"] .rate-copy h2 span{display:none}
-html[lang="en"] .grid-sections--home .scard p.sen,html[lang="en"] .grid-sections--home .scard .scnt em{display:none}
+html[lang="en"] .grid-sections--home .scard h3{display:none}
+html[lang="en"] .grid-sections--home .scard p.sen{display:block;font-size:.95rem;font-weight:800;color:var(--navy);direction:ltr;text-align:start;letter-spacing:0}
+html[lang="en"] .grid-sections--home .scard .scnt span{display:none}
+html[lang="en"] .grid-sections--home .scard .scnt em{display:block;font-size:.72rem;color:var(--muted-2);direction:ltr;text-align:start}
