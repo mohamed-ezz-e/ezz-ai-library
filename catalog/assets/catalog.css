@@ -143,3 +143,9 @@ ul.plain li{margin:.25rem 0}
   .hero{padding:1.9rem 0 1.6rem}
   .rec .more dt{min-width:auto}
 }
+
+/* نبض الفهرس — لوحة أرقام على خلفية فاتحة */
+#pulse .stats{justify-content:flex-start;gap:.8rem;margin-top:.2rem}
+#pulse .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.85rem 1.15rem;min-width:158px;text-align:center;box-shadow:var(--shadow)}
+#pulse .stat b{color:var(--navy);font-size:1.7rem}
+#pulse .stat span{color:var(--muted);font-size:.8rem}
