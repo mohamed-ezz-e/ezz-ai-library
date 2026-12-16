@@ -68,6 +68,8 @@
     heroSub: 'Knowledge is power, and AI is your gateway to the future. Real resources and verified links across 11 sections, on phone or desktop.',
     searchBtn: 'Search', statRes: 'verified resources', statSec: 'main sections', statSub: 'sub-categories', statFree: 'free or free plan',
     secTitle: 'Main sections', secSub: 'Eleven specialised libraries, each a separate page with its own sub-categories.',
+    pbPathsT: 'Ready-made paths', pbPathsD: 'Three practical step-by-step paths, each step linked to a card already in the catalog.', pbPathsM: '3 paths · 6 steps each',
+    pbStudT: 'Studies & research library', pbStudD: 'Five fields and fifteen gateways: free books, theses, journals and research tools.', pbStudM: '5 fields · 15 gateways',
     featTitle: 'Featured tools', featSub: 'Stable, tried tools for work, study and production.',
     newTitle: 'Newest additions', newSub: 'The latest resources added and link-checked.',
     freeTitle: 'Completely free', freeSub: 'No sign-up and no bank card.',
@@ -271,8 +273,10 @@
       if (en) en.textContent = s.count + ' resources · ' + s.subs.length + ' categories';
     });
     var tot = $('#totalCount'); if (tot) tot.textContent = db.resources.length;
-    var s = $('#suggestLink');
-    if (s) s.href = 'https://github.com/' + SITE.owner + '/' + SITE.repo + '/issues/new';
+    ['#suggestLink', '#suggestLinkFoot'].forEach(function (sel) {
+      var s = $(sel);
+      if (s) s.href = 'https://github.com/' + SITE.owner + '/' + SITE.repo + '/issues/new';
+    });
   }
 
   /* ---------- optional cloud sync (Google sign-in) ---------- */
