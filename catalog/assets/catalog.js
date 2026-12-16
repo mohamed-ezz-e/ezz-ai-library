@@ -5,13 +5,10 @@
   var SECKEY = document.body.getAttribute('data-section') || '';
   var DATA = null, RECS = [];
 
-  var LINK = {
-    ok:      {t:'الرابط يعمل', c:'pill-live'},
-    cert:    {t:'يعمل مع تحذير شهادة SSL', c:'pill-partial'},
-    carried: {t:'متحقق في المكتبة', c:'pill-info'},
-    library: {t:'نص كامل', c:'pill-gold'},
-    blocked: {t:'يمنع الفحص الآلي', c:'pill-partial'},
-    error:   {t:'خطأ في الاستجابة', c:'pill-empty'}
+  var STATUS3 = {
+    works:  {t:'يعمل', c:'pill-live'},
+    review: {t:'يحتاج مراجعة', c:'pill-partial'},
+    down:   {t:'متوقف', c:'pill-empty'}
   };
   var TIER = {verified:'متحقق', 'legal-library':'نص كامل', checked:'رابط مفحوص'};
   var STATUS = {live:{t:'متاح',c:'pill-live'}, partial:{t:'روابط مفحوصة فقط',c:'pill-partial'}, empty:{t:'قيد التعبئة',c:'pill-empty'}};
@@ -54,9 +51,10 @@
 
   /* ---------- record card ---------- */
   function card(r,showSec){
-    var lk=LINK[r.link]||LINK.carried;
+    var lk=STATUS3[r.status3]||STATUS3.review;
     var sec=showSec? secByKey(r.sec):null;
     var meta=[];
+    if(r.provider) meta.push('<b>'+esc(r.provider)+'</b>');
     if(r.type) meta.push(esc(r.type));
     if(r.cost && r.cost!=='unknown') meta.push(esc(r.cost_ar));
     if(r.country_ar) meta.push(esc(r.country_ar));
@@ -66,7 +64,9 @@
       ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener nofollow">'+esc(r.url.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a>'
       : '<span>النص الكامل داخل المكتبة القانونية، بلا رابط خارجي</span>';
     var more=[];
+    more.push('<div><dt>الجهة المقدمة</dt><dd>'+(r.provider?esc(r.provider):'<span style="color:#8A5D0A">لم تُسجَّل بعد</span>')+'</dd></div>');
     if(r.accr) more.push('<div><dt>الجهة والاعتماد</dt><dd>'+esc(r.accr)+'</dd></div>');
+    more.push('<div><dt>الوسوم</dt><dd>'+((r.tags&&r.tags.length)?r.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join(' '):'—')+'</dd></div>');
     if(r.terms) more.push('<div><dt>التقديم والشروط</dt><dd>'+esc(r.terms)+'</dd></div>');
     if(r.rights) more.push('<div><dt>حقوق الاستخدام</dt><dd>'+esc(r.rights)+'</dd></div>');
     if(r.notes) more.push('<div><dt>ملاحظات</dt><dd>'+esc(r.notes)+'</dd></div>');
@@ -78,7 +78,7 @@
       +'<div class="rec-h"><span class="rec-id">'+esc(r.id)+'</span><h3>'+esc(r.name)+'</h3></div>'
       +(r.desc?'<p class="rec-desc">'+esc(r.desc)+'</p>':'')
       +'<div class="rec-meta">'+meta.join('<span class="sep">·</span>')+'</div>'
-      +'<div class="rec-foot">'+linkHtml+'<span class="sep">·</span><span>آخر تحقق: '+esc(r.checked||'')+'</span><span class="pill '+lk.c+'">'+lk.t+'</span></div>'
+      +'<div class="rec-foot">'+linkHtml+'<span class="sep">·</span><span>آخر تحقق: '+esc(r.checked||'')+'</span><span class="pill '+lk.c+'">'+lk.t+'</span>'+(r.link_detail?'<span class="ldet">'+esc(r.link_detail)+'</span>':'')+'</div>'
       +'<details><summary>تفاصيل البطاقة</summary><dl class="more">'+more.join('')+'</dl></details>'
       +'</article>';
   }
@@ -86,6 +86,7 @@
   /* ---------- filters ---------- */
   function fillSelect(id,items,label){
     var s=el(id); if(!s) return;
+    if(!label) label='كل الوسوم';
     s.innerHTML='<option value="">'+label+'</option>'+items.map(function(x){
       return '<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>';
     }).join('');
@@ -100,6 +101,10 @@
     fillSelect('fCost',Object.keys(costs).map(function(k){return [k,costs[k]];}),'كل التكاليف');
     fillSelect('fCountry',Object.keys(countries).sort().map(function(k){return [k,countries[k]];}),'كل الدول');
     fillSelect('fLang',Object.keys(langs).map(function(k){return [k,langs[k]];}),'كل اللغات');
+    var tags={};
+    RECS.forEach(function(r){(r.tags||[]).forEach(function(t){tags[t]=(tags[t]||0)+1;});});
+    var tl=Object.keys(tags).filter(function(t){return tags[t]>2;}).sort(function(a,b){return tags[b]-tags[a];}).slice(0,80);
+    fillSelect('fTag',tl.map(function(t){return [t,t+' ('+tags[t]+')'];}));
     if(el('fSec')) fillSelect('fSec',DATA.sections.map(function(s){return [s.key,s.n+'. '+s.title];}),'كل الأقسام');
   }
 
@@ -109,7 +114,8 @@
       sec:(el('fSec')||{}).value||'',
       cost:(el('fCost')||{}).value||'',
       country:(el('fCountry')||{}).value||'',
-      lang:(el('fLang')||{}).value||''
+      lang:(el('fLang')||{}).value||'',
+      tag:(el('fTag')||{}).value||''
     };
   }
   function matches(r,f){
@@ -118,6 +124,7 @@
     if(f.cost && r.cost!==f.cost) return false;
     if(f.country && r.country!==f.country) return false;
     if(f.lang && r.lang!==f.lang) return false;
+    if(f.tag && (r.tags||[]).indexOf(f.tag)===-1) return false;
     if(f.q){
       var q=f.q.trim().toLowerCase();
       if(q){
@@ -141,20 +148,20 @@
     if(PAGE==='search'){
       var p=new URLSearchParams();
       if(f.q)p.set('q',f.q); if(f.sec)p.set('sec',f.sec); if(f.cost)p.set('cost',f.cost);
-      if(f.country)p.set('country',f.country); if(f.lang)p.set('lang',f.lang);
+      if(f.country)p.set('country',f.country); if(f.lang)p.set('lang',f.lang); if(f.tag)p.set('tag',f.tag);
       var qs=p.toString();
       history.replaceState(null,'',qs?('?'+qs):location.pathname);
     }
   }
 
   function wire(){
-    ['fQ','fSec','fCost','fCountry','fLang'].forEach(function(id){
+    ['fQ','fSec','fCost','fCountry','fLang','fTag'].forEach(function(id){
       var n=el(id); if(!n) return;
       n.addEventListener(id==='fQ'?'input':'change',renderList);
     });
     var b=el('fReset');
     if(b) b.addEventListener('click',function(){
-      ['fQ','fSec','fCost','fCountry','fLang'].forEach(function(id){var n=el(id); if(n) n.value='';});
+      ['fQ','fSec','fCost','fCountry','fLang','fTag'].forEach(function(id){var n=el(id); if(n) n.value='';});
       renderList();
     });
   }
@@ -169,11 +176,24 @@
       +'<div class="stat"><b>'+fmt(s.verified)+'</b><span>متحقق في المكتبة</span></div>'
       +'<div class="stat"><b>'+fmt(s.checked)+'</b><span>رابط مفحوص اليوم</span></div>'
       +'<div class="stat"><b>'+fmt(s.pending)+'</b><span>رابط لم يُنشر بعد</span></div>';
+    if(s.key==='EDU' && DATA.meta.edu && el('secStats')){
+      var e=DATA.meta.edu;
+      el('secStats').innerHTML += '<div class="stat"><b>'+fmt(e.sources)+'</b><span>مصدرًا في المكتبة التعليمية</span></div>'
+        + '<div class="stat"><b>'+fmt(e.books)+'</b><span>كتاب وزارة</span></div>';
+    }
     var fb=document.querySelector('.filters'), rl=document.querySelector('.resline');
     if(fb) fb.hidden=(s.count===0);
     if(rl) rl.hidden=(s.count===0);
     var note=el('secNote');
     if(note){
+      if(s.key==='EDU' && DATA.meta.edu){
+        var e2=DATA.meta.edu;
+        note.hidden=false; note.className='statusnote';
+        note.innerHTML='<b>أرقام المكتبة التعليمية المنشورة:</b> '+fmt(e2.sources)+' مصدرًا و'+fmt(e2.books)+' كتاب وزارة (آخر تحديث '+esc(e2.updated||'')+'). '
+          +'صفحة الكتب الرسمية داخل المكتبة التعليمية تعرض '+fmt(e2.ministry_books)+' لأنها كتب الوزارة فقط، والرقم هنا كلي ويشمل كتبًا أخرى موثقة. '
+          +'<a href="../edu/index.html" style="color:#1D4E89;font-weight:700">المكتبة التعليمية كاملة</a>';
+        return;
+      }
       if(s.status==='empty'){
         note.hidden=false; note.className='empty'; note.innerHTML='<b>هذا القسم قيد التعبئة</b>لم تُدرج فيه مصادر متحققة بعد. الوثيقة التأسيسية لا تتضمن قائمة مصادر لهذا القسم، وسيُبنى في مرحلة لاحقة بنفس القواعد: كل رابط يُفتح ويُسجَّل تاريخ فحصه قبل النشر.';
       } else if(s.pending){
@@ -189,7 +209,7 @@
     if(PAGE==='search'){
       var p=new URLSearchParams(location.search);
       if(el('fQ')&&p.get('q')) el('fQ').value=p.get('q');
-      ['sec','cost','country','lang'].forEach(function(k){
+      ['sec','cost','country','lang','tag'].forEach(function(k){
         var id='f'+k.charAt(0).toUpperCase()+k.slice(1);
         if(el(id)&&p.get(k)) el(id).value=p.get(k);
       });
