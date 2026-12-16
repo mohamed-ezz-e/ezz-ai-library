@@ -16,6 +16,7 @@
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function el(id){return document.getElementById(id);}
   function fmt(n){return (n||0).toLocaleString('ar-EG');}
+  function ad(x){return String(x==null?'':x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d);});}
 
   function load(cb){
     fetch(ROOT+'/data/catalog.json',{cache:'no-cache'}).then(function(r){
@@ -33,7 +34,7 @@
   function renderHome(){
     var s=DATA.meta;
     if(el('statTotal')) el('statTotal').textContent=fmt(s.total);
-    if(el('statSections')) el('statSections').textContent=fmt(s.sections_live)+' / 25';
+    if(el('statSections')) el('statSections').textContent=fmt(s.sections_live)+' / '+fmt(25);
     if(el('statVerified')) el('statVerified').textContent=fmt(s.verified);
     if(el('statChecked')) el('statChecked').textContent=fmt(s.checked);
     var qi=el('qHome');
@@ -45,7 +46,7 @@
       var st=STATUS[x.status];
       var sub = x.count? ('<span class="cnt">'+fmt(x.count)+'</span> مصدرًا') : 'لا مصادر منشورة';
       return '<a class="sec-card" href="s/'+x.slug+'.html">'
-        +'<span class="num">'+x.n+'</span>'
+        +'<span class="num">'+fmt(x.n)+'</span>'
         +'<h3>'+esc(x.title)+'</h3>'
         +'<p>'+esc(x.desc)+'</p>'
         +'<div class="foot">'+sub+'<span class="sep">·</span><span class="pill '+st.c+'">'+st.t+'</span></div>'
@@ -95,12 +96,12 @@
     if(r.title) more.push('<div><dt>عنوان الصفحة عند الفحص</dt><dd>'+esc(r.title)+'</dd></div>');
     if(r.sub) more.push('<div><dt>التصنيف الفرعي</dt><dd>'+esc(r.sub)+'</dd></div>');
     if(r.also&&r.also.length) more.push('<div><dt>أقسام أخرى</dt><dd>'+r.also.map(function(k){var s2=secByKey(k);return s2?('<a href="'+ROOT+'/s/'+s2.slug+'.html">'+esc(s2.title)+'</a>'):'';}).join(' · ')+'</dd></div>');
-    more.push('<div><dt>حالة البطاقة</dt><dd>'+esc(TIER[r.tier]||'')+' · آخر تحقق '+esc(r.checked||'')+'</dd></div>');
+    more.push('<div><dt>حالة البطاقة</dt><dd>'+esc(TIER[r.tier]||'')+' · آخر تحقق '+esc(ad(r.checked||''))+'</dd></div>');
     return '<article class="rec" data-sec="'+esc(r.sec)+'">'
       +'<div class="rec-h"><span class="rec-id">'+esc(r.id)+'</span><h3>'+esc(r.name)+'</h3></div>'
       +(r.desc?'<p class="rec-desc">'+esc(r.desc)+'</p>':'')
       +'<div class="rec-meta">'+meta.join('<span class="sep">·</span>')+'</div>'
-      +'<div class="rec-foot">'+linkHtml+'<span class="sep">·</span><span>آخر تحقق: '+esc(r.checked||'')+'</span><span class="pill '+lk.c+'">'+lk.t+'</span>'+(r.link_detail?'<span class="ldet">'+esc(r.link_detail)+'</span>':'')+'</div>'
+      +'<div class="rec-foot">'+linkHtml+'<span class="sep">·</span><span>آخر تحقق: '+esc(ad(r.checked||''))+'</span><span class="pill '+lk.c+'">'+lk.t+'</span>'+(r.link_detail?'<span class="ldet">'+esc(r.link_detail)+'</span>':'')+'</div>'
       +'<details><summary>تفاصيل البطاقة</summary><dl class="more">'+more.join('')+'</dl></details>'
       +'</article>';
   }
@@ -127,7 +128,7 @@
     RECS.forEach(function(r){(r.tags||[]).forEach(function(t){tags[t]=(tags[t]||0)+1;});});
     var tl=Object.keys(tags).filter(function(t){return tags[t]>2;}).sort(function(a,b){return tags[b]-tags[a];}).slice(0,80);
     fillSelect('fTag',tl.map(function(t){return [t,t+' ('+tags[t]+')'];}));
-    if(el('fSec')) fillSelect('fSec',DATA.sections.map(function(s){return [s.key,s.n+'. '+s.title];}),'كل الأقسام');
+    if(el('fSec')) fillSelect('fSec',DATA.sections.map(function(s){return [s.key,fmt(s.n)+'. '+s.title];}),'كل الأقسام');
   }
 
   function currentFilters(){
@@ -192,7 +193,7 @@
     var s=secByKey(SECKEY); if(!s) return;
     if(el('secTitle')) el('secTitle').textContent=s.title;
     if(el('secDesc')) el('secDesc').textContent=s.desc;
-    if(el('secNum')) el('secNum').textContent='القسم '+s.n+' من 25';
+    if(el('secNum')) el('secNum').textContent='القسم '+fmt(s.n)+' من '+fmt(25);
     if(el('secStats')) el('secStats').innerHTML=
       '<div class="stat"><b>'+fmt(s.count)+'</b><span>مصدرًا منشورًا</span></div>'
       +'<div class="stat"><b>'+fmt(s.verified)+'</b><span>متحقق في المكتبة</span></div>'
@@ -211,7 +212,7 @@
       if(s.key==='EDU' && DATA.meta.edu){
         var e2=DATA.meta.edu;
         note.hidden=false; note.className='statusnote';
-        note.innerHTML='<b>أرقام المكتبة التعليمية المنشورة:</b> '+fmt(e2.sources)+' مصدرًا و'+fmt(e2.books)+' كتاب وزارة (آخر تحديث '+esc(e2.updated||'')+'). '
+        note.innerHTML='<b>أرقام المكتبة التعليمية المنشورة:</b> '+fmt(e2.sources)+' مصدرًا و'+fmt(e2.books)+' كتاب وزارة (آخر تحديث '+esc(ad(e2.updated||''))+'). '
           +'صفحة الكتب الرسمية داخل المكتبة التعليمية تعرض '+fmt(e2.ministry_books)+' لأنها كتب الوزارة فقط، والرقم هنا كلي ويشمل كتبًا أخرى موثقة. '
           +'<a href="../edu/index.html" style="color:#1D4E89;font-weight:700">المكتبة التعليمية كاملة</a>';
         return;
