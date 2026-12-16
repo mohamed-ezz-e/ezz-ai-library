@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Generate both view files from the canonical database.
+
+  resources.json              <- data/canonical.json  (read by app.js)
+  catalog/data/catalog.json   <- data/canonical.json  (read by catalog/assets/catalog.js)
+
+Counts inside each view's meta are recomputed here so they can never drift from
+the records they describe. Everything else is copied verbatim.
+
+Usage (repo root):
+  python3 tools/gen_views.py            # write the files
+  python3 tools/gen_views.py --check    # compare only, exit 1 on any difference
+"""
+import collections
+import json
+import os
+import sys
+
+CANON = 'data/canonical.json'
+
+
+def build_outputs(canon):
+    lib_v = canon['views']['library']
+    cat_v = canon['views']['catalog']
+    entries = {e['eid']: e for e in canon['entries']}
+
+    lib_meta = dict(lib_v['meta'])
+    lib_meta['count'] = len(lib_v['order'])
+    library = {
+        "meta": lib_meta,
+        "sections": lib_v['sections'],
+        "resources": [entries[e]['views']['library'] for e in lib_v['order']],
+    }
+
+    cat_meta = dict(cat_v['meta'])
+    cat_meta['total'] = len(cat_v['order'])
+    tiers = collections.Counter(r.get('tier') for r in
+                                (entries[e]['views']['catalog'] for e in cat_v['order']))
+    cat_meta['verified'] = tiers.get('verified', 0) + tiers.get('legal-library', 0)
+    cat_meta['checked'] = tiers.get('checked', 0)
+    statuses = collections.Counter(s.get('status') for s in cat_v['sections'])
+    cat_meta['sections_live'] = statuses.get('live', 0)
+    cat_meta['sections_partial'] = statuses.get('partial', 0)
+    cat_meta['sections_empty'] = statuses.get('empty', 0)
+    catalog = {
+        "meta": cat_meta,
+        "sections": cat_v['sections'],
+        "records": [entries[e]['views']['catalog'] for e in cat_v['order']],
+    }
+    return library, catalog
+
+
+def dumps_library(obj):
+    return json.dumps(obj, ensure_ascii=False, indent=1)
+
+
+def dumps_catalog(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+
+
+def main(root, check=False):
+    os.chdir(root)
+    canon = json.load(open(CANON, encoding='utf-8'))
+    library, catalog = build_outputs(canon)
+    targets = [(canon['views']['library']['file'], dumps_library(library)),
+               (canon['views']['catalog']['file'], dumps_catalog(catalog))]
+    bad = []
+    for path, text in targets:
+        cur = open(path, encoding='utf-8').read() if os.path.exists(path) else None
+        if cur == text:
+            print('identical  %s' % path)
+            continue
+        bad.append(path)
+        if check:
+            print('DIFFERS    %s' % path)
+        else:
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(text)
+            print('regenerated %s' % path)
+    if check and bad:
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '.',
+                  check='--check' in sys.argv))

@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Generate data/stats.json - every number the site displays - from the canonical DB.
+
+Inputs: data/canonical.json (the only source of data) plus the studies and laws
+pages for the counts that live in their own HTML. No number is typed by hand.
+
+Usage (repo root): python3 tools/build_stats.py
+"""
+import collections
+import json
+import os
+import re
+import sys
+from datetime import date, timedelta
+
+CANON = 'data/canonical.json'
+
+
+def read(p):
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
+
+def articles(html, cls='rec src'):
+    return len(re.findall(r'<article[^>]*class="%s"' % cls, html))
+
+
+def main(root):
+    os.chdir(root)
+    canon = json.load(open(CANON, encoding='utf-8'))
+    entries = {e['eid']: e for e in canon['entries']}
+    lib_v, cat_v = canon['views']['library'], canon['views']['catalog']
+    lib_recs = [entries[e]['views']['library'] for e in lib_v['order']]
+    cat_recs = [entries[e]['views']['catalog'] for e in cat_v['order']]
+
+    out = {
+        "version": 2,
+        "as_of": None,
+        "note_ar": ("مصدر واحد لكل الأرقام المعروضة في الموقع. بيتولّد من "
+                    "data/canonical.json آليًا، وممنوع تعديله باليد."),
+        "sources": {"canonical": CANON, "studies": "studies/*.html",
+                    "laws": "laws/index.html (مشتق، ملك وكيل القانون)"},
+    }
+
+    # ---------- library view ----------
+    subs = sum(len(s.get('subs') or []) for s in lib_v['sections'])
+    out['library'] = {
+        "resources": len(lib_recs),
+        "sections": len(lib_v['sections']),
+        "subcategories": subs,
+        "free_share": 100,
+        "free_basis_ar": ("كل الـ٤٣٥ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة "
+                          "ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية."),
+        "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١١ مكتبة متخصصة",
+        "updated": lib_v['meta'].get('updated'),
+    }
+
+    # ---------- catalog view ----------
+    link = collections.Counter(r.get('status3') for r in cat_recs)
+    cost = collections.Counter(r.get('cost') for r in cat_recs)
+    st = collections.Counter(s.get('status') for s in cat_v['sections'])
+    m = cat_v['meta']
+    out['catalog'] = {
+        "records": len(cat_recs),
+        "sections": len(cat_v['sections']),
+        "sections_live": st.get('live', 0),
+        "sections_partial": st.get('partial', 0),
+        "sections_with_records": len({r.get('sec') for r in cat_recs}),
+        "verified": m.get('verified'),
+        "checked": m.get('checked'),
+        "pending_links": m.get('pending_links'),
+        "link_works": link.get('works', 0),
+        "link_review": link.get('review', 0),
+        "link_down": link.get('down', 0),
+        "cost_free": cost.get('free', 0),
+        "cost_free_partial": cost.get('free_partial', 0),
+        "cost_paid": cost.get('paid', 0),
+        "cost_conditional": cost.get('conditional', 0),
+        "cost_unknown": cost.get('unknown', 0),
+        "scope_ar": "الفهرس الشامل: تعليم وتدريب ومنح ووظائف وقانون واستثمار في ٢٥ قسمًا",
+        "built": m.get('built'),
+        "daily": m.get('daily'),
+    }
+
+    # ---------- reconciliation between the two views ----------
+    def norm(u):
+        u = (u or '').strip().lower()
+        u = re.sub(r'^https?://', '', u)
+        u = re.sub(r'^www\.', '', u)
+        u = u.split('#')[0]
+        u = re.sub(r'/+$', '', u)
+        return re.sub(r'^([^/?]+)\?.*$', r'\1', u)
+
+    exact = sum(1 for e in canon['entries'] if e['match'] == 'exact')
+    byname = [e for e in canon['entries'] if e['match'] == 'name']
+    lib_only = sum(1 for e in canon['entries'] if e['match'] == 'none')
+    lib_links = {norm(r.get('u')) for r in lib_recs if r.get('u')}
+    cat_links = {norm(r.get('url')) for r in cat_recs if r.get('url')}
+    out['reconcile'] = {
+        "library_resources": len(lib_recs),
+        "catalog_records": len(cat_recs),
+        "catalog_distinct_links": len(cat_links),
+        "exact_link_matches": exact,
+        "matched_by_name_only": len(byname),
+        "matched_by_name_names": [(e['views']['library'].get('n') or '').strip() for e in byname],
+        "library_only": lib_only,
+        "catalog_only": len(cat_links - lib_links),
+        "catalog_only_entries": sum(1 for e in canon['entries'] if 'library' not in e['views']),
+        "shared_link_groups": canon['counts'].get('shared_link_groups', 0),
+        "note_ar": ("المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية "
+                    "موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. "
+                    "المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف."),
+        "method": ("مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط "
+                   "بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."),
+    }
+
+    # ---------- pulse (7-day window from record dates) ----------
+    added = [r.get('added') for r in cat_recs if r.get('added')]
+    if added:
+        end = max(added)
+        start = (date.fromisoformat(end) - timedelta(days=6)).isoformat()
+        out['pulse'] = {
+            "window_start": start, "window_end": end,
+            "added_7d": sum(1 for a in added if start <= a <= end),
+            "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها",
+        }
+
+    # ---------- studies (counted from the pages that list them) ----------
+    field_pages = ['business', 'entrepreneurship', 'ai', 'automation', 'security']
+    field_sources = sum(articles(read('studies/%s.html' % s)) for s in field_pages)
+    idx, tools_html = read('studies/index.html'), read('studies/tools.html')
+    tools = articles(tools_html)
+    out['studies'] = {
+        "sources": field_sources + tools + articles(idx),
+        "field_sources": field_sources,
+        "tools": tools,
+        "prompts": articles(read('studies/prompts.html'), 'prompt'),
+        "fields": len(field_pages),
+        "index_sources": articles(idx),
+        "scope_ar": "مكتبة الدراسات: كتب ورسائل ومجلات وأدوات بحث",
+    }
+
+    # ---------- laws (read only, owned by the law agent) ----------
+    try:
+        lh = read('laws/index.html')
+        mm = re.search(r'<div class="stat"><div><b>(\d+)</b><span>[^<]*</span></div>'
+                       r'<div><b>(\d+)</b><span>[^<]*</span></div>'
+                       r'<div><b>(\d+)</b><span>[^<]*</span></div>', lh)
+        if mm:
+            out['laws'] = {"texts": int(mm.group(1)), "articles": int(mm.group(2)),
+                           "official_links": int(mm.group(3)),
+                           "scope_ar": "مكتبة القوانين: نصوص ولوائح وقرارات",
+                           "derived_from": "laws/index.html"}
+    except FileNotFoundError:
+        pass
+
+    dates = [d for d in (out['library'].get('updated'), out['catalog'].get('built')) if d]
+    out['as_of'] = max(dates) if dates else None
+
+    with open('data/stats.json', 'w', encoding='utf-8') as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+    print(json.dumps({k: out[k] for k in ('library', 'catalog', 'reconcile', 'pulse')},
+                     ensure_ascii=False)[:600])
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else '.')

@@ -34,7 +34,7 @@
   function renderHome(){
     var s=DATA.meta;
     if(el('statTotal')) el('statTotal').textContent=fmt((DATA.records||[]).length||s.total);
-    if(el('statSections')) el('statSections').textContent=fmt(s.sections_live)+' / '+fmt(25);
+    if(el('statSections')) el('statSections').textContent=fmt(s.sections_live)+' / '+fmt((DATA.sections||[]).length||s.sections_total||25);
     if(el('statVerified')) el('statVerified').textContent=fmt(s.verified);
     if(el('statChecked')) el('statChecked').textContent=fmt(s.checked);
     var qi=el('qHome');

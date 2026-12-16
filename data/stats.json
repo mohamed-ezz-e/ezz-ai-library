@@ -1,0 +1,88 @@
+{
+  "version": 2,
+  "as_of": "2026-12-16",
+  "note_ar": "مصدر واحد لكل الأرقام المعروضة في الموقع. بيتولّد من data/canonical.json آليًا، وممنوع تعديله باليد.",
+  "sources": {
+    "canonical": "data/canonical.json",
+    "studies": "studies/*.html",
+    "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
+  },
+  "library": {
+    "resources": 435,
+    "sections": 11,
+    "subcategories": 94,
+    "free_share": 100,
+    "free_basis_ar": "كل الـ٤٣٥ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
+    "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١١ مكتبة متخصصة",
+    "updated": "2026-12-16"
+  },
+  "catalog": {
+    "records": 807,
+    "sections": 25,
+    "sections_live": 14,
+    "sections_partial": 11,
+    "sections_with_records": 25,
+    "verified": 571,
+    "checked": 236,
+    "pending_links": 54,
+    "link_works": 774,
+    "link_review": 30,
+    "link_down": 3,
+    "cost_free": 462,
+    "cost_free_partial": 199,
+    "cost_paid": 32,
+    "cost_conditional": 11,
+    "cost_unknown": 103,
+    "scope_ar": "الفهرس الشامل: تعليم وتدريب ومنح ووظائف وقانون واستثمار في ٢٥ قسمًا",
+    "built": "2026-12-15",
+    "daily": {
+      "date": "2026-12-16",
+      "auto_checked": 725,
+      "browser_verified": 17,
+      "down": 2,
+      "review": 3,
+      "relinked": 4
+    }
+  },
+  "reconcile": {
+    "library_resources": 435,
+    "catalog_records": 807,
+    "catalog_distinct_links": 787,
+    "exact_link_matches": 431,
+    "matched_by_name_only": 4,
+    "matched_by_name_names": [
+      "سمارت شيت للتقارير",
+      "سمارت شيت للتخطيط",
+      "سمارت شيت لإدارة المشروعات",
+      "قوالب تقييم الأداء"
+    ],
+    "library_only": 0,
+    "catalog_only": 356,
+    "catalog_only_entries": 372,
+    "shared_link_groups": 2,
+    "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
+    "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
+  },
+  "pulse": {
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-16",
+    "added_7d": 807,
+    "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
+  },
+  "studies": {
+    "sources": 63,
+    "field_sources": 26,
+    "tools": 15,
+    "prompts": 71,
+    "fields": 5,
+    "index_sources": 22,
+    "scope_ar": "مكتبة الدراسات: كتب ورسائل ومجلات وأدوات بحث"
+  },
+  "laws": {
+    "texts": 35,
+    "articles": 5016,
+    "official_links": 12,
+    "scope_ar": "مكتبة القوانين: نصوص ولوائح وقرارات",
+    "derived_from": "laws/index.html"
+  }
+}
