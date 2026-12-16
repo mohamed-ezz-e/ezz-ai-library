@@ -305,3 +305,19 @@ html[lang="en"] .grid-sections--home .scard .scnt em{display:block;font-size:.72
 .ucard .tag.src-opps{background:#E8F6EF;color:#1F7A50;border-color:#CBEBD9}
 @media (max-width:640px){.scope{font-size:.78rem;padding:.4rem .7rem}}
 .scope-note{margin:-.4rem 0 1rem;font-size:.76rem;color:var(--muted-2);line-height:1.8}
+
+/* ---------- report / suggestion page ---------- */
+body[data-page="report"] .panel.sync{display:block;max-width:720px;margin-inline:auto}
+.rep-form{display:grid;gap:.9rem;width:100%}
+.rep-types{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem}
+.rep-type{display:flex;gap:.4rem;align-items:center;font-size:.92rem;font-weight:700;color:var(--ink)}
+.rep-field{display:grid;gap:.35rem}
+.rep-field span{font-size:.92rem;font-weight:700}
+.rep-field input,.rep-field textarea{font-family:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:.65rem .8rem;width:100%}
+.rep-field input:focus,.rep-field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,164,92,.18)}
+.rep-field textarea{resize:vertical;line-height:1.8}
+.rep-note{margin:0;font-size:.78rem;line-height:1.9;color:var(--muted-2)}
+.rep-warn{margin:.2rem 0 0;font-size:.85rem;line-height:1.85;color:#5c1f05;background:#fdf1e3;border:2px solid #b45309;border-radius:10px;padding:.7rem .9rem}
+.rep-warn strong{color:#8a2b06}
+.rep-actions{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+@media (max-width:560px){body[data-page="report"] .panel.sync{padding:1rem}.rep-form{gap:.8rem}}

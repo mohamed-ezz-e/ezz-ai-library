@@ -398,7 +398,7 @@
     var tot = $('#totalCount'); if (tot) tot.textContent = db.resources.length;
     ['#suggestLink', '#suggestLinkFoot'].forEach(function (sel) {
       var s = $(sel);
-      if (s) s.href = 'https://github.com/' + SITE.owner + '/' + SITE.repo + '/issues/new';
+      if (s) { s.href = 'report.html'; s.removeAttribute('target'); s.removeAttribute('rel'); }
     });
   }
 
