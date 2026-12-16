@@ -20,6 +20,9 @@
   var btn = document.getElementById('reportBtn');
   var urlEl = document.getElementById('reportUrl');
   var noteEl = document.getElementById('reportNote');
+  var mailEl = document.getElementById('reportEmail');
+  var repliesBox = document.getElementById('repliesBox');
+  var repliesList = document.getElementById('repliesList');
   var ready = null;
 
   function say(msg) { if (stateEl) stateEl.textContent = msg; }
@@ -77,6 +80,73 @@
     return { full: true };
   }
 
+  /* ---------- replies to this visitor's own reports ---------- */
+  function replyText(r) {
+    if (r == null) return '';
+    if (typeof r === 'string') return r;
+    return String(r.text || r.body || r.message || r.note || '');
+  }
+  function replyDate(r) {
+    if (r == null || typeof r === 'string') return null;
+    var v = r.at || r.date || r.createdAt || r.repliedAt || r.ts;
+    if (!v) return null;
+    try {
+      if (typeof v.toDate === 'function') return v.toDate();
+      var d = new Date(v);
+      return isNaN(d.getTime()) ? null : d;
+    } catch (e) { return null; }
+  }
+  function fmtDate(d) {
+    if (!d) return '';
+    try {
+      return new Intl.DateTimeFormat('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+    } catch (e) { return ''; }
+  }
+  function paintReplies(rows) {
+    if (!repliesBox || !repliesList || !rows.length) return;
+    repliesList.innerHTML = rows.map(function (x) {
+      var when = fmtDate(x.date);
+      return '<li><p>' + esc(x.text) + '</p>' + (when ? '<time>' + esc(when) + '</time>' : '') + '</li>';
+    }).join('');
+    repliesBox.hidden = false;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+    });
+  }
+  async function loadReplies() {
+    if (!enabled || !repliesBox) return;
+    try {
+      var c = await getClient();
+      if (!c.auth.currentUser) return;
+      var uid = c.auth.currentUser.uid;
+      var ids = [];
+      ['broken', 'suggestion'].forEach(function (t) {
+        for (var i = 1; i <= MAX_PER_TYPE; i++) ids.push(uid + '_' + t + '_' + i);
+      });
+      var snaps = await Promise.all(ids.map(function (id) {
+        return c.fs.getDoc(c.fs.doc(c.db, 'reports', id)).catch(function () { return null; });
+      }));
+      var rows = [];
+      snaps.forEach(function (s) {
+        if (!s || !s.exists()) return;
+        var data = s.data() || {};
+        var list = data.replies;
+        if (!list) return;
+        if (!Array.isArray(list)) list = [list];
+        list.forEach(function (r) {
+          var text = replyText(r).trim();
+          if (!text) return;
+          rows.push({ text: text, date: replyDate(r) });
+        });
+      });
+      rows.sort(function (a, b) { return (b.date ? b.date.getTime() : 0) - (a.date ? a.date.getTime() : 0); });
+      paintReplies(rows);
+    } catch (e) { /* keep the panel hidden */ }
+  }
+  loadReplies();
+
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     if (!enabled) { say('الإرسال مش متاح دلوقتي. جرّب تاني بعد شوية.'); return; }
@@ -114,12 +184,10 @@
       }
 
       var uid = c.auth.currentUser.uid;
-      await c.fs.setDoc(c.fs.doc(c.db, 'reports', uid + '_' + type + '_' + slot.index), {
-        type: type,
-        url: url,
-        note: note,
-        createdAt: c.fs.serverTimestamp()
-      });
+      var payload = { type: type, url: url, note: note, createdAt: c.fs.serverTimestamp() };
+      var mail = String((mailEl && mailEl.value) || '').trim().slice(0, 120);
+      if (mail && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) payload.email = mail;
+      await c.fs.setDoc(c.fs.doc(c.db, 'reports', uid + '_' + type + '_' + slot.index), payload);
       form.reset();
       say('تم الإرسال. شكرًا — هنراجعه ونحدّث المكتبة.');
     } catch (err) {

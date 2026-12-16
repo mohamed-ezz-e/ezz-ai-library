@@ -321,3 +321,14 @@ body[data-page="report"] .panel.sync{display:block;max-width:720px;margin-inline
 .rep-warn strong{color:#8a2b06}
 .rep-actions{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
 @media (max-width:560px){body[data-page="report"] .panel.sync{padding:1rem}.rep-form{gap:.8rem}}
+
+/* ---------- report page: optional email + replies panel ---------- */
+.rep-hint{font-size:.74rem;color:var(--muted-2);line-height:1.8}
+.rep-replies{max-width:720px;margin:0 auto 1.1rem;background:#fff;border:1px solid #E3E9F1;border-right:4px solid var(--gold);border-radius:14px;padding:1.1rem 1.2rem;box-shadow:0 6px 18px rgba(5,15,30,.06)}
+.rep-replies h2{margin:0;font-size:1.02rem;font-weight:800;color:var(--navy)}
+.rep-replies-sub{margin:.25rem 0 .8rem;font-size:.76rem;color:var(--muted-2)}
+.rep-replies ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.rep-replies li{background:#F7F9FC;border:1px solid #EDF1F6;border-radius:10px;padding:.7rem .85rem}
+.rep-replies li p{margin:0;font-size:.88rem;line-height:1.85;color:var(--ink);white-space:pre-wrap}
+.rep-replies li time{display:block;margin-top:.35rem;font-size:.7rem;font-weight:700;color:var(--muted-2)}
+@media (max-width:560px){.rep-replies{padding:.9rem}.rep-replies li p{font-size:.85rem}}
