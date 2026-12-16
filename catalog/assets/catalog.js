@@ -63,6 +63,12 @@
         +'<span class="pillar-meta">'+n+' أقسام · '+fmt(tot)+' مصدرًا</span></div>'
         +'<div class="secgrid">'+cards+'</div></div>';
     }).join('');
+    function jumpHash(){
+      var h=(location.hash||'').slice(1); if(!h) return;
+      var t=document.getElementById(h); if(t){t.scrollIntoView({block:'start',behavior:'instant'});}
+    }
+    setTimeout(jumpHash,0);setTimeout(jumpHash,120);
+    if(!window.__hashBound){window.__hashBound=1;window.addEventListener('hashchange',jumpHash);}
   }
 
   /* ---------- record card ---------- */

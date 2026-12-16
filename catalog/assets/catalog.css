@@ -167,3 +167,6 @@ ul.plain li{margin:.25rem 0}
   .hero .stats{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 1rem;justify-items:center}
   .hero .stat{min-width:0}
 }
+
+/* تثبيت موضع المحور عند القفز من الشريط */
+#secgrid .pillar{scroll-margin-top:92px}
