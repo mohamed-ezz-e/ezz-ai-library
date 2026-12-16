@@ -33,7 +33,7 @@
   /* ---------- home ---------- */
   function renderHome(){
     var s=DATA.meta;
-    if(el('statTotal')) el('statTotal').textContent=fmt(s.total);
+    if(el('statTotal')) el('statTotal').textContent=fmt((DATA.records||[]).length||s.total);
     if(el('statSections')) el('statSections').textContent=fmt(s.sections_live)+' / '+fmt(25);
     if(el('statVerified')) el('statVerified').textContent=fmt(s.verified);
     if(el('statChecked')) el('statChecked').textContent=fmt(s.checked);
@@ -61,7 +61,7 @@
       var cards=p.nums.map(function(k){var x=byNum[k]; if(!x) return ''; tot+=x.count; n++; return secCard(x);}).join('');
       return '<div class="pillar" id="'+p.id+'">'
         +'<div class="pillar-h"><h3>'+esc(p.title)+'</h3>'
-        +'<span class="pillar-meta">'+n+' أقسام · '+fmt(tot)+' مصدرًا</span></div>'
+        +'<span class="pillar-meta">'+fmt(n)+' أقسام · '+fmt(tot)+' مصدرًا</span></div>'
         +'<div class="secgrid">'+cards+'</div></div>';
     }).join('');
     function jumpHash(){
@@ -105,6 +105,7 @@
     if(r.title) more.push('<div><dt>عنوان الصفحة عند الفحص</dt><dd>'+esc(r.title)+'</dd></div>');
     if(r.sub) more.push('<div><dt>التصنيف الفرعي</dt><dd>'+esc(r.sub)+'</dd></div>');
     if(r.also&&r.also.length) more.push('<div><dt>أقسام أخرى</dt><dd>'+r.also.map(function(k){var s2=secByKey(k);return s2?('<a href="'+ROOT+'/s/'+s2.slug+'.html">'+esc(s2.title)+'</a>'):'';}).join(' · ')+'</dd></div>');
+    if(r.studies_page) more.push('<div><dt>الصفحة الكاملة</dt><dd><a href="'+ROOT+'/studies/'+r.studies_page+'.html">'+esc(r.studies_title||'مكتبة الدراسات')+'</a></dd></div>');
     more.push('<div><dt>حالة البطاقة</dt><dd>'+esc(TIER[r.tier]||'')+' · آخر تحقق '+esc(ad(r.checked||''))+'</dd></div>');
     return '<article class="rec" id="'+esc(r.id)+'" data-sec="'+esc(r.sec)+'">'
       +'<div class="rec-h"><span class="rec-id">'+esc(r.id)+'</span><h3>'+esc(r.name)+'</h3></div>'
@@ -136,7 +137,7 @@
     var tags={};
     RECS.forEach(function(r){(r.tags||[]).forEach(function(t){tags[t]=(tags[t]||0)+1;});});
     var tl=Object.keys(tags).filter(function(t){return tags[t]>2;}).sort(function(a,b){return tags[b]-tags[a];}).slice(0,80);
-    fillSelect('fTag',tl.map(function(t){return [t,t+' ('+tags[t]+')'];}));
+    fillSelect('fTag',tl.map(function(t){return [t,t+' ('+fmt(tags[t])+')'];}));
     if(el('fSec')) fillSelect('fSec',DATA.sections.map(function(s){return [s.key,fmt(s.n)+'. '+s.title];}),'كل الأقسام');
   }
 
@@ -176,6 +177,14 @@
       ? list.map(function(r){return card(r,showSec);}).join('')
       : (secEmpty ? '' : '<div class="empty"><b>لا نتائج مطابقة</b>جرّب كلمة أعم أو أزل بعض الفلاتر.</div>');
     if(el('resCount')) el('resCount').textContent=fmt(list.length);
+    if(PAGE==='search' && f.q && DATA.meta && DATA.meta.studies_pages){
+      var qq=f.q.trim().toLowerCase();
+      var sp=DATA.meta.studies_pages.filter(function(p){return (p.title+' '+p.desc).toLowerCase().indexOf(qq)>-1;});
+      if(sp.length){
+        box.innerHTML='<div class="spages"><b>صفحات في مكتبة الدراسات:</b> '+sp.map(function(p){
+          return '<a href="'+ROOT+'/studies/'+p.slug+'.html">'+esc(p.title)+'</a>';}).join(' ')+'</div>'+box.innerHTML;
+      }
+    }
     setTimeout(hashOpen,0);
     if(el('resOf')) el('resOf').textContent=fmt(SECKEY? RECS.filter(function(r){return r.sec===SECKEY;}).length : RECS.length);
     if(PAGE==='search'){
