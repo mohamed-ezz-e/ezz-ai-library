@@ -267,6 +267,8 @@
     db.sections.forEach(function (s) {
       var el = document.querySelector('[data-count="' + s.id + '"]');
       if (el) el.textContent = s.count + ' موردًا · ' + s.subs.length + ' تصنيفًا';
+      var en = document.querySelector('[data-count-en="' + s.id + '"]');
+      if (en) en.textContent = s.count + ' resources · ' + s.subs.length + ' categories';
     });
     var tot = $('#totalCount'); if (tot) tot.textContent = db.resources.length;
     var s = $('#suggestLink');
