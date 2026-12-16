@@ -72,6 +72,15 @@
     if(!window.__hashBound){window.__hashBound=1;window.addEventListener('hashchange',jumpHash);}
   }
 
+  function hashOpen(){
+    var h=(location.hash||'').slice(1); if(!h) return;
+    var t=document.getElementById(h); if(!t) return;
+    var d=t.querySelector('details'); if(d) d.open=true;
+    t.scrollIntoView({block:'start',behavior:'instant'});
+  }
+
+  if(!window.__hashRecBound){window.__hashRecBound=1;window.addEventListener('hashchange',function(){hashOpen();});}
+
   /* ---------- record card ---------- */
   function card(r,showSec){
     var lk=STATUS3[r.status3]||STATUS3.review;
@@ -97,7 +106,7 @@
     if(r.sub) more.push('<div><dt>التصنيف الفرعي</dt><dd>'+esc(r.sub)+'</dd></div>');
     if(r.also&&r.also.length) more.push('<div><dt>أقسام أخرى</dt><dd>'+r.also.map(function(k){var s2=secByKey(k);return s2?('<a href="'+ROOT+'/s/'+s2.slug+'.html">'+esc(s2.title)+'</a>'):'';}).join(' · ')+'</dd></div>');
     more.push('<div><dt>حالة البطاقة</dt><dd>'+esc(TIER[r.tier]||'')+' · آخر تحقق '+esc(ad(r.checked||''))+'</dd></div>');
-    return '<article class="rec" data-sec="'+esc(r.sec)+'">'
+    return '<article class="rec" id="'+esc(r.id)+'" data-sec="'+esc(r.sec)+'">'
       +'<div class="rec-h"><span class="rec-id">'+esc(r.id)+'</span><h3>'+esc(r.name)+'</h3></div>'
       +(r.desc?'<p class="rec-desc">'+esc(r.desc)+'</p>':'')
       +'<div class="rec-meta">'+meta.join('<span class="sep">·</span>')+'</div>'
@@ -167,6 +176,7 @@
       ? list.map(function(r){return card(r,showSec);}).join('')
       : (secEmpty ? '' : '<div class="empty"><b>لا نتائج مطابقة</b>جرّب كلمة أعم أو أزل بعض الفلاتر.</div>');
     if(el('resCount')) el('resCount').textContent=fmt(list.length);
+    setTimeout(hashOpen,0);
     if(el('resOf')) el('resOf').textContent=fmt(SECKEY? RECS.filter(function(r){return r.sec===SECKEY;}).length : RECS.length);
     if(PAGE==='search'){
       var p=new URLSearchParams();

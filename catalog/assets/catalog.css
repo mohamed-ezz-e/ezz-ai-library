@@ -170,3 +170,17 @@ ul.plain li{margin:.25rem 0}
 
 /* تثبيت موضع المحور عند القفز من الشريط */
 #secgrid .pillar{scroll-margin-top:92px}
+
+/* المسارات الجاهزة */
+.steps{list-style:none;margin:1.2rem 0 0;padding:0;counter-reset:step}
+.step{display:flex;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--shadow)}
+.step-n{flex:0 0 42px;height:42px;border-radius:50%;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem}
+.step-b{flex:1;min-width:0}
+.step-b h3{margin:.1rem 0 .35rem;font-size:1.02rem;color:var(--navy)}
+.step-b p{margin:0 0 .7rem;font-size:.88rem;color:#3B4A5E}
+.steplinks{display:flex;flex-wrap:wrap;gap:.5rem}
+.steplink{display:inline-flex;align-items:center;gap:.45rem;background:#F4F7FB;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.82rem;font-weight:700;color:var(--navy)}
+.steplink:hover,.steplink:focus-visible{background:var(--golddim);border-color:rgba(200,164,92,.5)}
+.steplink .sid{color:var(--muted);font-weight:700;font-size:.74rem}
+.missing{color:var(--bad);font-size:.82rem}
+@media(max-width:480px){.step{padding:.9rem}.step-n{flex:0 0 34px;height:34px;font-size:.9rem}}
