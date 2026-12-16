@@ -33,7 +33,7 @@
   function renderHome(){
     var s=DATA.meta;
     if(el('statTotal')) el('statTotal').textContent=fmt(s.total);
-    if(el('statSections')) el('statSections').textContent=fmt(s.sections_live)+' / 24';
+    if(el('statSections')) el('statSections').textContent=fmt(s.sections_live)+' / 25';
     if(el('statVerified')) el('statVerified').textContent=fmt(s.verified);
     if(el('statChecked')) el('statChecked').textContent=fmt(s.checked);
     var qi=el('qHome');
@@ -83,7 +83,7 @@
     if(r.lang) meta.push(esc(r.lang_ar));
     if(sec) meta.push('<a href="'+ROOT+'/s/'+sec.slug+'.html">'+esc(sec.title)+'</a>');
     var linkHtml = r.url
-      ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener nofollow">'+esc(r.url.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a>'
+      ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener nofollow">'+esc(r.url_label||r.url.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a>'
       : '<span>النص الكامل داخل المكتبة القانونية، بلا رابط خارجي</span>';
     var more=[];
     more.push('<div><dt>الجهة المقدمة</dt><dd>'+(r.provider?esc(r.provider):'<span style="color:#8A5D0A">لم تُسجَّل بعد</span>')+'</dd></div>');
@@ -192,7 +192,7 @@
     var s=secByKey(SECKEY); if(!s) return;
     if(el('secTitle')) el('secTitle').textContent=s.title;
     if(el('secDesc')) el('secDesc').textContent=s.desc;
-    if(el('secNum')) el('secNum').textContent='القسم '+s.n+' من 24';
+    if(el('secNum')) el('secNum').textContent='القسم '+s.n+' من 25';
     if(el('secStats')) el('secStats').innerHTML=
       '<div class="stat"><b>'+fmt(s.count)+'</b><span>مصدرًا منشورًا</span></div>'
       +'<div class="stat"><b>'+fmt(s.verified)+'</b><span>متحقق في المكتبة</span></div>'
