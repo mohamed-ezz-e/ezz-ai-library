@@ -149,3 +149,21 @@ ul.plain li{margin:.25rem 0}
 #pulse .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.85rem 1.15rem;min-width:158px;text-align:center;box-shadow:var(--shadow)}
 #pulse .stat b{color:var(--navy);font-size:1.7rem}
 #pulse .stat span{color:var(--muted);font-size:.8rem}
+
+/* المحاور الستة */
+.pillarwrap{display:block}
+.pillar{margin:1.8rem 0 0}
+.pillar-h{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap;
+  border-bottom:2px solid var(--gold);padding-bottom:.45rem;margin-bottom:.9rem}
+.pillar-h h3{margin:0;font-size:1.12rem;color:var(--navy)}
+.pillar-meta{font-size:.78rem;color:var(--muted);font-weight:700}
+.pillars{background:var(--navy2);border-top:1px solid rgba(231,206,148,.18)}
+.pillars-in{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem 0;scrollbar-width:thin}
+.pillars a{color:#D8E2F0;font-size:.8rem;font-weight:700;white-space:nowrap;padding:.3rem .7rem;border-radius:999px;border:1px solid rgba(216,226,240,.22)}
+.pillars a:hover,.pillars a:focus-visible{background:var(--golddim);color:var(--gold2);border-color:rgba(200,164,92,.45)}
+
+/* الموبايل: الإحصاءات شبكة ٢×٢ */
+@media(max-width:480px){
+  .hero .stats{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 1rem;justify-items:center}
+  .hero .stat{min-width:0}
+}

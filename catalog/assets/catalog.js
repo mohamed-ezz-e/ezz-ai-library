@@ -36,8 +36,12 @@
     if(el('statSections')) el('statSections').textContent=fmt(s.sections_live)+' / 24';
     if(el('statVerified')) el('statVerified').textContent=fmt(s.verified);
     if(el('statChecked')) el('statChecked').textContent=fmt(s.checked);
+    var qi=el('qHome');
+    if(qi){var mm=window.matchMedia('(max-width:480px)');
+      var up=function(){qi.placeholder=mm.matches?'ابحث في الأقسام…':'ابحث في كل الأقسام: أداة، منحة، تشريع، خدمة…';};
+      up(); if(mm.addEventListener) mm.addEventListener('change',up);}
     var g=el('secgrid'); if(!g) return;
-    g.innerHTML=DATA.sections.map(function(x){
+    function secCard(x){
       var st=STATUS[x.status];
       var sub = x.count? ('<span class="cnt">'+fmt(x.count)+'</span> مصدرًا') : 'لا مصادر منشورة';
       return '<a class="sec-card" href="s/'+x.slug+'.html">'
@@ -46,6 +50,18 @@
         +'<p>'+esc(x.desc)+'</p>'
         +'<div class="foot">'+sub+'<span class="sep">·</span><span class="pill '+st.c+'">'+st.t+'</span></div>'
         +'</a>';
+    }
+    var P=(s.pillars||[]);
+    var byNum={}; DATA.sections.forEach(function(x){byNum[x.n]=x;});
+    if(!P.length){ g.innerHTML=DATA.sections.map(secCard).join(''); return; }
+    g.className='pillarwrap';
+    g.innerHTML=P.map(function(p){
+      var tot=0, n=0;
+      var cards=p.nums.map(function(k){var x=byNum[k]; if(!x) return ''; tot+=x.count; n++; return secCard(x);}).join('');
+      return '<div class="pillar" id="'+p.id+'">'
+        +'<div class="pillar-h"><h3>'+esc(p.title)+'</h3>'
+        +'<span class="pillar-meta">'+n+' أقسام · '+fmt(tot)+' مصدرًا</span></div>'
+        +'<div class="secgrid">'+cards+'</div></div>';
     }).join('');
   }
 
