@@ -7,6 +7,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 echo "== 1/2 view files reproduce byte-for-byte from the canonical database"
 python3 tools/gen_views.py . --check
-echo "== 2/2 lossless roundtrip and every displayed number"
+echo "== 2/3 lossless roundtrip and every displayed number"
 python3 tools/verify_roundtrip.py .
+echo "== 3/3 sitemap matches the pages that exist"
+python3 tools/gen_sitemap.py . --check
 echo "OK: no drift"

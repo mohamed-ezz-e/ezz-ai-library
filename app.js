@@ -185,52 +185,175 @@
     apply();
   }
 
-  /* ---------- search page ---------- */
+  /* ---------- unified search: main library + full catalog + opportunities ---------- */
+  var EXTRA = null;
+  function loadExtras() {
+    if (EXTRA) return Promise.resolve(EXTRA);
+    var files = ['catalog/data/catalog.json',
+      'opps/assets/data/opps-scholarships-a.json', 'opps/assets/data/opps-scholarships-b.json',
+      'opps/assets/data/opps-courses-a.json', 'opps/assets/data/opps-courses-b.json',
+      'opps/assets/data/opps-careers.json'];
+    return Promise.all(files.map(function (f) {
+      return fetch(f).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    })).then(function (res) {
+      var opps = [];
+      res.slice(1).forEach(function (d) { if (d && d.opportunities) opps = opps.concat(d.opportunities); });
+      EXTRA = { catalog: res[0], opps: opps };
+      return EXTRA;
+    });
+  }
+  function plain(v) { return v == null ? '' : (typeof v === 'object' ? String(v.ar || v.en || '') : String(v)); }
+  function arr(v) { return Array.isArray(v) ? v : []; }
+  function nurl(u) {
+    return (u || '').toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('#')[0].replace(/\/+$/, '');
+  }
+  function uniCard(it) {
+    var tags = (it.tags || []).slice(0, 4).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+    return '<article class="rcard ucard" data-src="' + esc(it.src) + '">' +
+      '<div class="rcard-top"><h3>' + esc(it.name) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</h3></div>' +
+      '<p>' + esc(it.desc) + '</p>' +
+      '<div class="tags"><span class="tag src-' + esc(it.src) + '">' + esc(it.srcLabel) + '</span>' + tags + '</div>' +
+      '<div class="rcard-foot"><a class="btn btn-primary" href="' + esc(it.url) + '"' +
+      (it.external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>فتح المصدر ↗</a></div></article>';
+  }
+
   function initSearch(db) {
     var form = $('#searchForm'); if (!form) return;
     var q = $('#sq'), sec = $('#ssec'), sub = $('#ssub'), free = $('#sfree'), sign = $('#ssign');
+    var cost = $('#scost'), country = $('#scountry'), lang = $('#slang'), kind = $('#skind');
     var grid = $('#grid'), empty = $('#empty'), count = $('#countLine');
+    var row = $('#scopeRow'), libBox = $('#libFilters');
     var params = new URLSearchParams(location.search);
+    var scope = params.get('scope') || (params.get('s') ? 'library' : 'all');
     if (params.get('q')) q.value = params.get('q');
-    if (params.get('s')) { sec.value = params.get('s'); }
+    if (params.get('s')) sec.value = params.get('s');
 
+    var libByUrl = {}, libByName = {};
+    db.resources.forEach(function (r) { libByUrl[nurl(r.u)] = r; libByName[norm(r.n)] = r; });
+
+    var INDEX = null;
+    function buildIndex() {
+      return loadExtras().then(function (x) {
+        var items = [];
+        db.resources.forEach(function (r) {
+          items.push({ src: 'library', r: r, name: r.n, sub: r.e, desc: r.d, url: r.u, external: true,
+            srcLabel: 'المكتبة الرئيسية',
+            hay: norm(r.n + ' ' + r.e + ' ' + r.d + ' ' + r.t + ' ' + r.l + ' ' + r.f) });
+        });
+        var cat = x.catalog;
+        (cat && cat.records ? cat.records : []).forEach(function (c) {
+          var sameLib = libByUrl[nurl(c.url)] || libByName[norm(plain(c.name))];
+          if (sameLib) {
+            var it = items.filter(function (i) { return i.r === sameLib; })[0];
+            if (it) { it.tags = (it.tags || []).concat(['في الفهرس كذلك']); it.hay += ' ' + norm(plain(c.name) + ' ' + plain(c.desc)); }
+            return;
+          }
+          items.push({ src: 'catalog', name: plain(c.name), sub: plain(c.en), desc: plain(c.desc), url: c.url, external: true,
+            srcLabel: 'الفهرس الشامل', cost: plain(c.cost_ar), country: plain(c.country_ar), lang: plain(c.lang_ar),
+            tags: [plain(c.type), plain(c.cost_ar), plain(c.country_ar)].filter(Boolean),
+            hay: norm(plain(c.name) + ' ' + plain(c.en) + ' ' + plain(c.desc) + ' ' + plain(c.type) + ' ' + plain(c.cost_ar) + ' ' + plain(c.country_ar) + ' ' + plain(c.lang_ar) + ' ' + c.id) });
+        });
+        x.opps.forEach(function (o) {
+          var kindAr = { scholarship: 'منحة', course: 'دورة', career: 'وظيفة' }[o.kind] || plain(o.kind);
+          items.push({ src: 'opps', name: plain(o.name), sub: kindAr, desc: plain(o.summary), url: 'opps/opportunity.html?id=' + encodeURIComponent(o.id),
+            external: false, srcLabel: 'بوابة الفرص', kind: kindAr,
+            tags: [kindAr].concat(arr(o.specialisations).slice(0, 2).map(plain)).filter(Boolean),
+            hay: norm(plain(o.name) + ' ' + plain(o.summary) + ' ' + kindAr + ' ' + arr(o.specialisations).map(plain).join(' ')) });
+        });
+        INDEX = items;
+        var lib = items.filter(function (i) { return i.src === 'library'; }).length;
+        var catOnly = items.filter(function (i) { return i.src === 'catalog'; }).length;
+        var opp = items.filter(function (i) { return i.src === 'opps'; }).length;
+        var catInIndex = items.filter(function (i) { return i.src === 'catalog' || (i.src === 'library' && i.tags && i.tags.indexOf('في الفهرس كذلك') > -1); }).length;
+        if ($('#cntAll')) $('#cntAll').textContent = lib + catOnly + opp;
+        if ($('#cntLib')) $('#cntLib').textContent = lib;
+        if ($('#cntCat')) $('#cntCat').textContent = catInIndex;
+        if ($('#cntOpp')) $('#cntOpp').textContent = opp;
+        fillCatFilters(cat);
+        fillOppFilters(items);
+        return items;
+      });
+    }
+    function fillSel(el, values) {
+      if (!el || el.getAttribute('data-filled')) return;
+      var seen = {};
+      values.forEach(function (v) { if (v && !seen[v]) { seen[v] = 1; el.insertAdjacentHTML('beforeend', '<option value="' + esc(v) + '">' + esc(v) + '</option>'); } });
+      el.setAttribute('data-filled', '1');
+    }
+    function fillCatFilters(cat) {
+      var recs = (cat && cat.records) ? cat.records : [];
+      fillSel(cost, recs.map(function (c) { return plain(c.cost_ar); }).sort());
+      fillSel(country, recs.map(function (c) { return plain(c.country_ar); }).sort());
+      fillSel(lang, recs.map(function (c) { return plain(c.lang_ar); }).sort());
+    }
+    function fillOppFilters(items) {
+      fillSel(kind, items.filter(function (i) { return i.src === 'opps'; }).map(function (i) { return i.kind; }));
+    }
     function fillSubs() {
       var s = secOf(db, sec.value);
       sub.innerHTML = '<option value="">كل التصنيفات</option>' + (s ? s.subs.map(function (x) { return '<option value="' + x.id + '">' + esc(x.title) + '</option>'; }).join('') : '');
     }
+    function setScope(next) {
+      scope = next;
+      if (row) $$('.scope', row).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-scope') === scope ? 'true' : 'false'); });
+      if (libBox) libBox.hidden = scope !== 'library';
+      $$('.filters-cat').forEach(function (e) { e.hidden = scope !== 'catalog'; });
+      $$('.filters-opp').forEach(function (e) { e.hidden = scope !== 'opps'; });
+    }
     function run() {
+      if (!INDEX) return;
       var qq = norm(q.value), out = [];
-      db.resources.forEach(function (r) {
-        if (sec.value && r.s !== sec.value) return;
-        if (sub.value && r.c !== sub.value) return;
-        if (free.value && r.f !== free.value) return;
-        if (sign.value !== '' && String(r.r ? 1 : 0) !== sign.value) return;
+      INDEX.forEach(function (it) {
+        if (scope === 'library' && it.src !== 'library') return;
+        if (scope === 'catalog' && it.src !== 'catalog' && !(it.src === 'library' && it.tags && it.tags.indexOf('في الفهرس كذلك') > -1)) return;
+        if (scope === 'opps' && it.src !== 'opps') return;
+        if (scope === 'library') {
+          var r = it.r;
+          if (sec.value && r.s !== sec.value) return;
+          if (sub.value && r.c !== sub.value) return;
+          if (free.value && r.f !== free.value) return;
+          if (sign.value !== '' && String(r.r ? 1 : 0) !== sign.value) return;
+        }
+        if (scope === 'catalog') {
+          if (cost.value && it.cost !== cost.value) return;
+          if (country.value && it.country !== country.value) return;
+          if (lang.value && it.lang !== lang.value) return;
+        }
+        if (scope === 'opps' && kind.value && it.kind !== kind.value) return;
         var score = 0;
         if (qq) {
-          var nn = norm(r.n + ' ' + r.e), dd = norm(r.d);
+          var nn = norm(it.name + ' ' + (it.sub || ''));
           if (nn.indexOf(qq) === 0) score = 5;
           else if (nn.indexOf(qq) > -1) score = 4;
-          else if (dd.indexOf(qq) > -1) score = 2;
-          else if (norm(r.t + ' ' + r.l + ' ' + r.f).indexOf(qq) > -1) score = 1;
+          else if (it.hay.indexOf(qq) > -1) score = 2;
           if (!score) return;
-        } else { score = r.hot ? 2 : 1; }
-        out.push({ r: r, s: score });
+        } else { score = it.src === 'library' ? 2 : 1; }
+        out.push({ it: it, s: score });
       });
-      out.sort(function (a, b) { return b.s - a.s || a.r.n.localeCompare(b.r.n, 'ar'); });
+      out.sort(function (a, b) { return b.s - a.s || a.it.name.localeCompare(b.it.name, 'ar'); });
       var limit = 60, list = out.slice(0, limit);
-      renderCards(grid, list.map(function (x) { return x.r; }));
-      count.textContent = (qq || sec.value || sub.value || free.value || sign.value !== '')
+      grid.innerHTML = list.map(function (x) { return x.it.src === 'library' ? cardHTML(x.it.r) : uniCard(x.it); }).join('');
+      syncFavButtons();
+      var filtered = qq || (scope === 'library' && (sec.value || sub.value || free.value || sign.value !== '')) ||
+        (scope === 'catalog' && (cost.value || country.value || lang.value)) || (scope === 'opps' && kind.value);
+      count.textContent = filtered
         ? 'نتائج البحث: ' + out.length + (out.length > limit ? ' (نعرض أول ' + limit + ')' : '')
-        : 'كل الموارد: ' + db.resources.length;
+        : 'كل المصادر في النطاق: ' + out.length;
       empty.hidden = out.length !== 0;
     }
+    if (row) row.addEventListener('click', function (e) {
+      var b = e.target.closest('.scope'); if (!b) return;
+      setScope(b.getAttribute('data-scope')); run();
+    });
     sec.addEventListener('change', function () { fillSubs(); run(); });
     sub.addEventListener('change', run);
     free.addEventListener('change', run);
     sign.addEventListener('change', run);
+    [cost, country, lang, kind].forEach(function (el) { if (el) el.addEventListener('change', run); });
     q.addEventListener('input', function () { clearTimeout(q._h); q._h = setTimeout(run, 120); });
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
-    fillSubs(); run();
+    fillSubs(); setScope(scope);
+    buildIndex().then(run);
   }
 
   /* ---------- favorites page ---------- */

@@ -290,3 +290,18 @@ html[lang="en"] .grid-sections--home .scard h3{display:none}
 html[lang="en"] .grid-sections--home .scard p.sen{display:block;font-size:.95rem;font-weight:800;color:var(--navy);direction:ltr;text-align:start;letter-spacing:0}
 html[lang="en"] .grid-sections--home .scard .scnt span{display:none}
 html[lang="en"] .grid-sections--home .scard .scnt em{display:block;font-size:.72rem;color:var(--muted-2);direction:ltr;text-align:start}
+
+/* ---------- unified search page ---------- */
+.scope-row{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 .9rem}
+.scope{font-family:inherit;cursor:pointer;font-size:.82rem;font-weight:800;color:#22334A;background:#fff;border:1px solid #DCE3EC;border-radius:999px;padding:.45rem .85rem}
+.scope:hover{border-color:var(--gold)}
+.scope[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scope b{font-weight:800;color:var(--gold);margin-inline-start:.3rem}
+.scope[aria-pressed="true"] b{color:var(--gold-2)}
+.filters-lib{display:contents}
+.filters-cat[hidden],.filters-opp[hidden],.filters-lib[hidden]{display:none}
+.ucard .tag.src-library{background:#EEF2F7;color:#33475E}
+.ucard .tag.src-catalog{background:#F1ECFB;color:#4B3A86;border-color:#E0D7F6}
+.ucard .tag.src-opps{background:#E8F6EF;color:#1F7A50;border-color:#CBEBD9}
+@media (max-width:640px){.scope{font-size:.78rem;padding:.4rem .7rem}}
+.scope-note{margin:-.4rem 0 1rem;font-size:.76rem;color:var(--muted-2);line-height:1.8}

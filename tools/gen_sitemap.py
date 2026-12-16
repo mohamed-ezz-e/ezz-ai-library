@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Generate sitemap.xml from the pages that actually exist in the tree.
+
+Rules:
+  * every public .html page is listed once
+  * redirect stubs (meta refresh) are skipped: their target is listed instead
+  * admin tools, the 404 page and CI folders are never listed
+
+Usage (repo root):
+  python3 tools/gen_sitemap.py            # write sitemap.xml
+  python3 tools/gen_sitemap.py --check    # compare only, exit 1 on any difference
+"""
+import json
+import os
+import re
+import sys
+
+BASE = 'https://ezz-ai-library.surge.sh'
+SKIP_FILES = {'404.html', 'admin.html', 'opps/admin.html'}
+SKIP_DIRS = {'.git', '.github', '.surge', 'node_modules', 'tools', 'data'}
+
+
+def page_url(rel):
+    rel = rel.replace(os.sep, '/')
+    if rel == 'index.html':
+        return BASE + '/'
+    if rel.endswith('/index.html'):
+        return BASE + '/' + rel[:-len('index.html')]
+    return BASE + '/' + rel
+
+
+def collect(root):
+    pages = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        for name in filenames:
+            if not name.endswith('.html'):
+                continue
+            rel = os.path.relpath(os.path.join(dirpath, name), root)
+            if rel.replace(os.sep, '/') in SKIP_FILES:
+                continue
+            try:
+                head = open(os.path.join(dirpath, name), encoding='utf-8', errors='ignore').read(4000)
+            except OSError:
+                continue
+            if re.search(r'http-equiv=["\']refresh', head, re.I):
+                continue
+            if re.search(r'name=["\']robots["\'][^>]*noindex', head, re.I):
+                continue
+            pages.append(rel)
+    return sorted(set(pages))
+
+
+def build(root):
+    as_of = None
+    try:
+        as_of = json.load(open(os.path.join(root, 'data', 'stats.json'), encoding='utf-8')).get('as_of')
+    except Exception:
+        pass
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for rel in collect(root):
+        out.append('  <url>')
+        out.append('    <loc>%s</loc>' % page_url(rel))
+        if as_of:
+            out.append('    <lastmod>%s</lastmod>' % as_of)
+        out.append('  </url>')
+    out.append('</urlset>')
+    return '\n'.join(out) + '\n'
+
+
+def main(argv):
+    check = '--check' in argv
+    root = [a for a in argv[1:] if not a.startswith('--')]
+    root = root[0] if root else '.'
+    xml = build(root)
+    path = os.path.join(root, 'sitemap.xml')
+    if check:
+        try:
+            cur = open(path, encoding='utf-8').read()
+        except OSError:
+            cur = None
+        if cur != xml:
+            print('FAIL  sitemap.xml is out of date (run: python3 tools/gen_sitemap.py .)')
+            return 1
+        print('PASS  sitemap.xml is up to date')
+        return 0
+    open(path, 'w', encoding='utf-8').write(xml)
+    print('wrote %s (%d urls)' % (path, xml.count('<loc>')))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

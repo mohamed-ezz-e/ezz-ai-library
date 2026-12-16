@@ -42,19 +42,32 @@
     <div class="wrap">
       <div class="crumb"><a href="index.html">الرئيسية</a> / البحث الشامل</div>
       <h1>البحث الشامل</h1>
-      <p>ابحث باسم الأداة أو الكتاب أو الدورة، أو بالوصف، أو اختر القسم والتصنيف.</p>
+      <p>بحث واحد في المكتبة الرئيسية والفهرس الشامل وبوابة الفرص. اختر النطاق، أو اكتب كلمة وابحث في الكل.</p>
     </div>
   </section>
   <section class="block" style="padding-top:1.6rem">
     <div class="wrap">
+      <div class="scope-row" id="scopeRow" role="group" aria-label="نطاق البحث">
+        <button type="button" class="scope" data-scope="all" aria-pressed="true">كل المكتبة <b id="cntAll">—</b></button>
+        <button type="button" class="scope" data-scope="library" aria-pressed="false">المكتبة الرئيسية <b id="cntLib">—</b></button>
+        <button type="button" class="scope" data-scope="catalog" aria-pressed="false">الفهرس الشامل <b id="cntCat">—</b></button>
+        <button type="button" class="scope" data-scope="opps" aria-pressed="false">بوابة الفرص <b id="cntOpp">—</b></button>
+      </div>
+      <p class="scope-note">الأعداد دي بطاقات فريدة: المصدر اللي موجود في المكتبة وفي الفهرس بيظهر مرة واحدة، والفهرس فيه ٨٠٧ سجلًا مسجلًا.</p>
       <form class="filters" id="searchForm" role="search">
         <input type="search" id="sq" name="q" placeholder="اكتب كلمة البحث…" aria-label="بحث" autocomplete="off">
+        <span class="filters-lib" id="libFilters">
         <select id="ssec" aria-label="القسم"><option value="">كل الأقسام</option><option value="ai">مكتبة الذكاء الاصطناعي</option><option value="design">مكتبة التصميم والجرافيك</option><option value="dev">مكتبة البرمجة والتكنولوجيا</option><option value="marketing">مكتبة التسويق والأعمال</option><option value="management">مكتبة الإدارة والقيادة</option><option value="research">مكتبة البحث العلمي</option><option value="education">مكتبة التعليم والتدريب</option><option value="engineering">مكتبة الهندسة والعلوم</option><option value="languages">مكتبة اللغات والثقافة</option><option value="selfdev">مكتبة تطوير الذات والمهارات</option><option value="templates">مكتبة القوالب والموارد الجاهزة</option></select>
         <select id="ssub" aria-label="التصنيف"><option value="">كل التصنيفات</option></select>
         <select id="sfree" aria-label="المجانية"><option value="">المجانية: الكل</option><option value="مجاني بالكامل">مجاني بالكامل</option><option value="خطة مجانية">خطة مجانية</option></select>
         <select id="ssign" aria-label="التسجيل"><option value="">التسجيل: الكل</option><option value="0">بدون تسجيل</option><option value="1">يحتاج تسجيل</option></select>
+        </span>
+        <select id="scost" class="filters-cat" aria-label="التكلفة"><option value="">التكلفة: الكل</option></select>
+        <select id="scountry" class="filters-cat" aria-label="الدولة"><option value="">الدولة: الكل</option></select>
+        <select id="slang" class="filters-cat" aria-label="اللغة"><option value="">اللغة: الكل</option></select>
+        <select id="skind" class="filters-opp" aria-label="نوع الفرصة"><option value="">النوع: الكل</option></select>
       </form>
-      <p class="count-line" id="countLine">اكتب كلمة للبحث في 435 موردًا.</p>
+      <p class="count-line" id="countLine">اكتب كلمة للبحث في كل المكتبة.</p>
       <div class="grid-cards" id="grid"></div>
       <div class="empty" id="empty" hidden>لا توجد نتائج. جرّب كلمة أقصر أو بالإنجليزية.</div>
     </div>
