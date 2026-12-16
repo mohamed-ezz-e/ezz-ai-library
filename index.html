@@ -198,6 +198,35 @@
       <a class="btn btn-gold" id="suggestLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="ctaBtn">اقترح موردًا أو أبلغ عن رابط</a>
     </div>
   </section>
+
+  <section class="block" id="rating">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>قيّم المكتبة</h2><p>تقييمك بيساعدنا نعرف الخدمة بتنفع ولا لأ. التقييم من غير تسجيل، وبيتحفظ باسم مجهول.</p></div></div>
+      <div class="panel sync" id="rateBox" hidden>
+        <div>
+          <strong>من ١ لـ٥ نجوم</strong>
+          <p class="muted" id="rateState" style="margin:.2rem 0 0;font-size:.86rem">جارٍ تحميل التقييم…</p>
+          <p class="muted" style="margin:.4rem 0 0;font-size:.78rem">التقييم بيتحفظ باسم مجهول: مفيش بريد ولا اسم ولا صورة، واللي بيتخزن هو عدد النجوم بس.</p>
+        </div>
+        <div id="rateStars" style="display:flex;gap:.2rem;direction:ltr">
+          <button class="btn" type="button" data-star="1" aria-label="نجمة واحدة">★</button>
+          <button class="btn" type="button" data-star="2" aria-label="نجمتان">★</button>
+          <button class="btn" type="button" data-star="3" aria-label="ثلاث نجوم">★</button>
+          <button class="btn" type="button" data-star="4" aria-label="أربع نجوم">★</button>
+          <button class="btn" type="button" data-star="5" aria-label="خمس نجوم">★</button>
+        </div>
+      </div>
+      <div class="panel sync" id="syncBox" hidden>
+        <div>
+          <strong>مزامنة المفضلة بين الأجهزة (اختياري)</strong>
+          <p class="muted" id="syncState" style="margin:.2rem 0 .5rem;font-size:.86rem"></p>
+          <p class="muted" style="margin:0;font-size:.78rem">من غير ما تربط حساب، مفضلتك محفوظة على المتصفح ده لوحده. ربط جوجل غرضه الوحيد إن المفضلة تتنقل معاك على أي جهاز تدخل منه — مش تسجيل ومش مطلوب للتقييم.</p>
+          <p class="muted" id="googleState" style="margin:.4rem 0 0;font-size:.78rem" hidden></p>
+        </div>
+        <button class="btn btn-gold" id="googleBtn" type="button" hidden>اربط حساب جوجل للمزامنة بين الأجهزة</button>
+      </div>
+    </div>
+  </section>
 </main>
 <footer>
   <div class="wrap">

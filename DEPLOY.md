@@ -32,9 +32,8 @@
 - المفضلة بتتحفظ في متصفح الزائر فقط.
 - الروابط بتراجع دوريًا، ولو رابط اتوقف بيتشال أو بيتحدث.
 
-## و) تشغيل مزامنة المفضلة (اختياري)
-1. اعمل مشروع Firebase مجاني (بدون بطاقة).
-2. فعّل Google في Authentication، وضيف الدومينين في Authorized domains: `mohamed-ezz-e.github.io` و `ezz-ai-library.surge.sh`.
-3. اعمل Firestore database، والصق القواعد اللي في README.
-4. انسخ firebaseConfig في ملف `firebase-config.js`.
-5. ارفع الملفات تاني (أو اعمل push) — الزر هيظهر لوحده، ولو الملف فاضي مفيش أي حاجة بتتغير.
+## و) حفظ المفضلة في السحابة (مفعّل)
+1. المشروع `ezz-ai-library` على Firebase (خطة Spark، بدون بطاقة)، والقيم في `firebase-config.js`.
+2. Authentication: Anonymous (الأساس) + Google (اختياري للمزامنة بين الأجهزة)، والدومينين مضافين في Authorized domains. Firestore: قاعدة `(default)` في `eur3`، والقواعد في README.
+3. مفيش زر خروج — ده مقصود: الحساب المجهول هوية لكل متصفح، والربط بجوجل بيفضل على نفس الـuid (linkWithPopup) فالمفضلة بتتنقل معاه.
+4. التقييم: مجموعة `ratings/{uid}` فيها `stars` و`updatedAt` بس، والقراءة عامة لحساب المتوسط.

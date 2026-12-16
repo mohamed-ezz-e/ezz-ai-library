@@ -49,11 +49,26 @@
     <div class="wrap">
       <div class="panel sync" id="syncBox" hidden>
         <div>
-          <strong>مزامنة المفضلة بين الأجهزة</strong>
+          <strong>المفضلة محفوظة على المتصفح ده</strong>
           <p class="muted" id="syncState" style="margin:.2rem 0 .5rem;font-size:.86rem"></p>
-          <p class="muted" style="margin:0;font-size:.78rem">اللي بنحفظه: إيميل حساب جوجل اللي بتسجّل بيه + قائمة الموارد المفضلة. مفيش أي بيانات تانية: مش بنحفظ اسمك ولا صورك ولا جهات اتصالك ولا موقعك، ومفيش تتبّع ولا إعلانات.</p>
+          <p class="muted" style="margin:0;font-size:.78rem">من غير ربط حساب جوجل، المفضلة محفوظة على المتصفح ده لوحده. ولو مسحت بيانات المتصفح، المفضلة تروح. الربط اختياري وغرضه الوحيد المزامنة بين الأجهزة.</p>
+          <p class="muted" style="margin:.4rem 0 0;font-size:.78rem">اللي بنحفظه: قائمة أرقام الموارد المفضلة فقط. مفيش اسم ولا بريد ولا حساب جوجل ولا صورة ولا جهات اتصال ولا موقع، ومفيش تتبّع ولا إعلانات.</p>
+          <p class="muted" id="googleState" style="margin:.4rem 0 0;font-size:.78rem" hidden></p>
         </div>
-        <button class="btn btn-gold" id="syncBtn" type="button">تسجيل الدخول بجوجل</button>
+        <button class="btn btn-gold" id="googleBtn" type="button" hidden>اربط حساب جوجل للمزامنة بين الأجهزة</button>
+      </div>
+      <div class="panel sync" id="rateBox" hidden>
+        <div>
+          <strong>قيّم المكتبة</strong>
+          <p class="muted" id="rateState" style="margin:.2rem 0 0;font-size:.86rem">من ١ لـ٥ نجوم — التقييم بيتحفظ باسم مجهول، مفيش بريد ولا اسم.</p>
+        </div>
+        <div id="rateStars" style="display:flex;gap:.2rem;direction:ltr">
+          <button class="btn" type="button" data-star="1" aria-label="نجمة واحدة">★</button>
+          <button class="btn" type="button" data-star="2" aria-label="نجمتان">★</button>
+          <button class="btn" type="button" data-star="3" aria-label="ثلاث نجوم">★</button>
+          <button class="btn" type="button" data-star="4" aria-label="أربع نجوم">★</button>
+          <button class="btn" type="button" data-star="5" aria-label="خمس نجوم">★</button>
+        </div>
       </div>
       <p class="count-line" id="countLine">جارٍ التحميل…</p>
       <div class="grid-cards" id="grid"></div>

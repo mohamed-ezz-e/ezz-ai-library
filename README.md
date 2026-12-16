@@ -94,21 +94,23 @@ python3 -m http.server 8080
 
 ---
 
-## ٨) مزامنة المفضلة (اختيارية — مقفولة دلوقتي)
+## ٨) حفظ المفضلة في السحابة (مفعّل — حساب مجهول)
 
-التصفح مفتوح للجميع بدون تسجيل. تسجيل الدخول موجود لسبب واحد: إن مفضلة الزائر تفضل معاه على الموبايل والكمبيوتر.
+التصفح مفتوح للجميع بدون تسجيل. الحفظ في السحابة بيشتغل بهوية مجهولة: مفيش بريد، ولا اسم، ولا تسجيل بجوجل، والهوية لكل متصفح لوحده.
 
-- الملف `firebase-config.js` فاضي حاليًا، ومعنى ده إن **مفيش أي زر دخول ولا أي تحميل خارجي**: المفضلة بتتحفظ في المتصفح زي ما هي بالظبط.
-- لما القيم تتملى (apiKey / authDomain / projectId / appId) بيظهر زر «دخول» في الهيدر وصندوق اختياري في صفحة المفضلة، ويشتغل التزامن.
-- اللي بيتحفظ: بريد حساب جوجل + قائمة أرقام الموارد المفضلة في مستند `users/{uid}`. مفيش أي حاجة تانية.
+- المشروع شغال بالفعل: `ezz-ai-library` على خطة Spark المجانية (بدون بطاقة)، والقيم في `firebase-config.js`.
+- اللي بيتحفظ: قائمة أرقام الموارد المفضلة في مستند `users/{uid}`. مفيش أي حاجة تانية.
+- مفيش مزامنة بين الأجهزة، ومفيش زر خروج: الخروج بيعمل هوية جديدة والمفضلة القديمة تبقى مش قابلة للوصول. ولو الزائر مسح بيانات المتصفح، مفضلته تروح.
+- القواعد بتخلي كل مستخدم يوصل لمستنده هو بس، وأي مسار تاني مرفوض.
+- التقييم في مجموعة `ratings/{uid}`: كل مستخدم يكتب `{stars: 1..5, updatedAt}` لمستنده هو بس، والقراءة عامة عشان المتوسط والعدد يتحسبوا. مفيش بريد ولا اسم في المستند — الـuid هو معرف المستند.
 
-### خطوات التشغيل (مرة واحدة، مجانية بدون بطاقة)
-1. Firebase Console → Add project (بدون Google Analytics لتقليل الحاجة لملفات تعريف الارتباط).
-2. Build → Authentication → Sign-in method → **Google** → Enable، وحط إيميل الدعم.
-3. Authentication → Settings → **Authorized domains**: ضيف `mohamed-ezz-e.github.io` و `ezz-ai-library.surge.sh`.
-4. Build → **Firestore Database** → Create database → Production mode → أقرب منطقة.
-5. Rules: الصق القواعد اللي تحت.
-6. Project settings → Your apps → Web app → انسخ قيم `firebaseConfig` في `firebase-config.js`.
+### إعداد المشروع (تم بالفعل — للمرجع)
+1. Firebase Console → Add project بدون Google Analytics.
+2. Build → Authentication → Sign-in method → **Anonymous** → Enable (الأساس). و**Google** → Enable كخيار اختياري للمزامنة بين الأجهزة، مع Public-facing name وSupport email للمشروع.
+2ب. Authentication → Settings → **Authorized domains**: `mohamed-ezz-e.github.io` و `ezz-ai-library.surge.sh`.
+3. Build → **Firestore Database** → Create database → Standard edition → Production mode.
+4. Rules: الصق القواعد اللي تحت.
+5. Project settings → Your apps → Web app → انسخ قيم `firebaseConfig` في `firebase-config.js`.
 
 ### قواعد Firestore
 ```
