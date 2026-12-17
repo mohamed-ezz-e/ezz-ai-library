@@ -68,13 +68,13 @@ def main(root):
 
     expect = {
         ('library', 'resources'): 435, ('library', 'sections'): 11, ('library', 'subcategories'): 94,
-        ('catalog', 'records'): 807, ('catalog', 'sections'): 25, ('catalog', 'sections_live'): 14,
-        ('catalog', 'sections_partial'): 11, ('catalog', 'verified'): 571, ('catalog', 'checked'): 236,
-        ('catalog', 'link_works'): 774, ('catalog', 'link_review'): 30, ('catalog', 'link_down'): 3,
-        ('catalog', 'cost_free'): 462, ('catalog', 'cost_paid'): 32,
+        ('catalog', 'records'): 814, ('catalog', 'sections'): 25, ('catalog', 'sections_live'): 14,
+        ('catalog', 'sections_partial'): 11, ('catalog', 'verified'): 571, ('catalog', 'checked'): 243,
+        ('catalog', 'link_works'): 781, ('catalog', 'link_review'): 30, ('catalog', 'link_down'): 3,
+        ('catalog', 'cost_free'): 468, ('catalog', 'cost_paid'): 32,
         ('reconcile', 'exact_link_matches'): 431, ('reconcile', 'matched_by_name_only'): 4,
-        ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 356,
-        ('reconcile', 'catalog_only_entries'): 372, ('reconcile', 'catalog_distinct_links'): 787,
+        ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 363,
+        ('reconcile', 'catalog_only_entries'): 379, ('reconcile', 'catalog_distinct_links'): 794,
         ('studies', 'sources'): 64, ('studies', 'prompts'): 71, ('studies', 'tools'): 15,
         ('studies', 'fields'): 5,
     }
@@ -84,6 +84,30 @@ def main(root):
     laws = stats.get('laws', {})
     check('laws 35 / 5016 / 12', (laws.get('texts'), laws.get('articles'),
                                   laws.get('official_links')) == (35, 5016, 12))
+
+
+    # ---------- studies linkage: every source on the studies pages is a catalog record ----------
+    import re as _re
+    def _norm(u):
+        u = (u or '').strip().lower()
+        u = _re.sub(r'^https?://', '', u)
+        u = _re.sub(r'^www\.', '', u)
+        u = u.split('#')[0]
+        u = _re.sub(r'/+$', '', u)
+        return _re.sub(r'^([^/?]+)\?.*$', r'\1', u)
+    cat_urls = {_norm(r.get('url')) for r in cat['records'] if r.get('url')}
+    studies_missing = []
+    for f in ('studies/index.html', 'studies/business.html', 'studies/entrepreneurship.html',
+              'studies/ai.html', 'studies/automation.html', 'studies/security.html', 'studies/tools.html'):
+        page = open(f, encoding='utf-8').read()
+        for art in _re.findall(r'<article class="rec src".*?</article>', page, _re.S):
+            m = _re.search(r'href="(https?://[^"]+)"', art)
+            if m and _norm(m.group(1)) not in cat_urls:
+                studies_missing.append(m.group(1))
+    check('every studies-page source has a catalog record', not studies_missing,
+          '%d missing: %s' % (len(studies_missing), studies_missing[:3]))
+    linked = sum(1 for r in cat['records'] if r.get('studies_page'))
+    check('records linked to a studies page', linked >= 57, '%d records' % linked)
 
     print('\n%d passed, %d failed' % (len(OKS), len(FAILS)))
     return 1 if FAILS else 0

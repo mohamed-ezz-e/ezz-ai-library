@@ -42,10 +42,20 @@ def build_outputs(canon):
     cat_meta['sections_live'] = statuses.get('live', 0)
     cat_meta['sections_partial'] = statuses.get('partial', 0)
     cat_meta['sections_empty'] = statuses.get('empty', 0)
+    cat_recs = [entries[e]['views']['catalog'] for e in cat_v['order']]
+    sections = []
+    for s in cat_v['sections']:
+        rs = [r for r in cat_recs if r.get('sec') == s.get('key')]
+        s2 = dict(s)
+        s2['count'] = len(rs)
+        s2['verified'] = sum(1 for r in rs if r.get('tier') in ('verified', 'legal-library'))
+        s2['checked'] = sum(1 for r in rs if r.get('tier') == 'checked')
+        s2['cert_warn'] = sum(1 for r in rs if r.get('link') == 'cert')
+        sections.append(s2)
     catalog = {
         "meta": cat_meta,
-        "sections": cat_v['sections'],
-        "records": [entries[e]['views']['catalog'] for e in cat_v['order']],
+        "sections": sections,
+        "records": cat_recs,
     }
     return library, catalog
 

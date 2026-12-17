@@ -2402,7 +2402,14 @@
     "BOOK-0077",
     "SEC-0013",
     "AI-0105",
-    "AI-0106"
+    "AI-0106",
+    "BOOK-0078",
+    "BOOK-0079",
+    "BOOK-0080",
+    "BOOK-0081",
+    "DEV-0100",
+    "SEC-0014",
+    "BOOK-0082"
    ]
   }
  },
@@ -43290,6 +43297,314 @@
    ],
    "order": {
     "catalog": 806
+   }
+  },
+  {
+   "eid": "BOOK-0078",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "id": "BOOK-0078",
+     "sec": "BOOK",
+     "secn": 17,
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "نيوزيلندا للأعمال التطبيقية",
+     "url": "https://nzjabr.ac.nz/index.php/nzjabr",
+     "desc": "مجلة محكمة في الأبحاث التطبيقية للأعمال: استراتيجية وتسويق وسلاسل إمداد ومحاسبة وتمويل وتحليلات وقيادة وريادة أعمال وموارد بشرية. مصنفة C في قائمة ABDC ومفهرسة في EBSCO وInformIT، وأعدادها كاملة على الموقع.",
+     "country": "nz",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-17",
+     "link": "ok",
+     "tier": "checked",
+     "status3": "works",
+     "studies_page": "business",
+     "studies_title": "مكتبة الدراسات — إدارة الأعمال",
+     "added": "2026-12-17",
+     "cost_ar": "مجاني",
+     "country_ar": "نيوزيلندا",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "رابط مفحوص اليوم",
+     "tags": [
+      "مجلة محكمة",
+      "إدارة أعمال",
+      "أبحاث تطبيقية"
+     ],
+     "en": "New Zealand Journal of Applied Business Research"
+    }
+   },
+   "links": [
+    "https://nzjabr.ac.nz/index.php/nzjabr"
+   ],
+   "order": {
+    "catalog": 807
+   }
+  },
+  {
+   "eid": "BOOK-0079",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "id": "BOOK-0079",
+     "sec": "BOOK",
+     "secn": 17,
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "مجلة ريادة الأعمال والإدارة والابتكار",
+     "url": "https://freeapcjournals.com/journals/journal-of-entrepreneurship-management-and-innovation",
+     "desc": "مجلة محكمة مفتوحة في ريادة الأعمال والإدارة، ومدرجة في فهرس المجلات اللي ما بتاخدش رسوم نشر.",
+     "country": "global",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-17",
+     "link": "ok",
+     "tier": "checked",
+     "status3": "works",
+     "studies_page": "entrepreneurship",
+     "studies_title": "مكتبة الدراسات — ريادة الأعمال",
+     "added": "2026-12-17",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "رابط مفحوص اليوم",
+     "tags": [
+      "مجلة محكمة",
+      "ريادة أعمال",
+      "بدون رسوم نشر"
+     ],
+     "en": "Journal of Entrepreneurship, Management and Innovation"
+    }
+   },
+   "links": [
+    "https://freeapcjournals.com/journals/journal-of-entrepreneurship-management-and-innovation"
+   ],
+   "order": {
+    "catalog": 808
+   }
+  },
+  {
+   "eid": "BOOK-0080",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "id": "BOOK-0080",
+     "sec": "BOOK",
+     "secn": 17,
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "منصة دوريات بنك المعرفة",
+     "url": "https://journals.ekb.eg",
+     "desc": "مئات الدوريات العلمية المصرية والعربية بنصوصها الكاملة، منها 488 دورية عربية.",
+     "country": "eg",
+     "lang": "ar",
+     "type": "مكتبة",
+     "cost": "conditional",
+     "checked": "2026-12-17",
+     "link": "ok",
+     "tier": "checked",
+     "status3": "works",
+     "studies_page": "index",
+     "studies_title": "مكتبة الدراسات — نظرة عامة",
+     "added": "2026-12-17",
+     "cost_ar": "مجاني بشروط",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "رابط مفحوص اليوم",
+     "provider": "بنك المعرفة المصري (EKB)",
+     "tags": [
+      "دوريات",
+      "مصر",
+      "وصول وطني"
+     ],
+     "link_detail": "فحص ١٧ ديسمبر: الفحص الآلي رجع 429 (تحديد معدل)، والصفحة فُتحت واتقرأت في نفس اليوم من مسار تاني.",
+     "en": "EKB Journals"
+    }
+   },
+   "links": [
+    "https://journals.ekb.eg"
+   ],
+   "order": {
+    "catalog": 809
+   }
+  },
+  {
+   "eid": "BOOK-0081",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "id": "BOOK-0081",
+     "sec": "BOOK",
+     "secn": 17,
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "منصة المجلات العربية",
+     "url": "https://digitalcommons.aaru.edu.jo",
+     "desc": "منصة اتحاد الجامعات العربية: مئات المجلات العربية المحكمة بنصوص كاملة، ومنها المجلة العربية للإدارة.",
+     "country": "global",
+     "lang": "ar",
+     "type": "مكتبة",
+     "cost": "free",
+     "checked": "2026-12-17",
+     "link": "ok",
+     "tier": "checked",
+     "status3": "works",
+     "studies_page": "index",
+     "studies_title": "مكتبة الدراسات — نظرة عامة",
+     "added": "2026-12-17",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "رابط مفحوص اليوم",
+     "provider": "اتحاد الجامعات العربية (AARU)",
+     "tags": [
+      "مجلات عربية",
+      "مفتوح الوصول",
+      "اتحاد الجامعات العربية"
+     ],
+     "link_detail": "فحص ١٧ ديسمبر: اسم النطاق ما اتحلّش من شبكة الفحص والمتصفح، والصفحة فُتحت واتقرأت في نفس اليوم من مسار تاني.",
+     "en": "Arab Journals Platform"
+    }
+   },
+   "links": [
+    "https://digitalcommons.aaru.edu.jo"
+   ],
+   "order": {
+    "catalog": 810
+   }
+  },
+  {
+   "eid": "DEV-0100",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "id": "DEV-0100",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "وثائق نظام تشغيل الروبوتات",
+     "url": "https://docs.ros.org/en/rolling/",
+     "desc": "المرجع الرسمي لنظام تشغيل الروبوتات مفتوح المصدر، بوثائق ودروس كاملة.",
+     "country": "global",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-17",
+     "link": "ok",
+     "tier": "checked",
+     "status3": "works",
+     "studies_page": "automation",
+     "studies_title": "مكتبة الدراسات — الأتمتة",
+     "added": "2026-12-17",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "رابط مفحوص اليوم",
+     "tags": [
+      "روبوتات",
+      "وثائق تقنية",
+      "مفتوح المصدر"
+     ],
+     "link_detail": "الرابط القديم docs.ros.org كان بيطلع صفحة 404؛ اتغيّر لمسار الوثائق اللي بيفتح (rolling) في ١٧ ديسمبر ٢٠٢٦.",
+     "en": "ROS 2 Documentation"
+    }
+   },
+   "links": [
+    "https://docs.ros.org/en/rolling/"
+   ],
+   "order": {
+    "catalog": 811
+   }
+  },
+  {
+   "eid": "SEC-0014",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "id": "SEC-0014",
+     "sec": "SEC",
+     "secn": 3,
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "وكالة الأمن السيبراني الأوروبية",
+     "url": "https://www.enisa.europa.eu",
+     "desc": "تقارير وأدلة وإحصاءات مجانية عن التهديدات والسياسات.",
+     "country": "eu",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-17",
+     "link": "ok",
+     "tier": "checked",
+     "status3": "works",
+     "studies_page": "security",
+     "studies_title": "مكتبة الدراسات — الأمن السيبراني",
+     "added": "2026-12-17",
+     "cost_ar": "مجاني",
+     "country_ar": "أوروبا",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "رابط مفحوص اليوم",
+     "provider": "European Union Agency for Cybersecurity (ENISA)",
+     "tags": [
+      "أمن سيبراني",
+      "تقارير",
+      "سياسات"
+     ],
+     "en": "ENISA"
+    }
+   },
+   "links": [
+    "https://www.enisa.europa.eu"
+   ],
+   "order": {
+    "catalog": 812
+   }
+  },
+  {
+   "eid": "BOOK-0082",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "id": "BOOK-0082",
+     "sec": "BOOK",
+     "secn": 17,
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "مكتبة الدراسات والبحوث العلمية — دليل المكتبة",
+     "url": "/studies/index.html",
+     "desc": "دليل مكتبة الدراسات كامل: المجالات الدراسية الخمسة، ومصادرها من كتب ورسائل ومجلات، وأدوات البحث، والبرومبتات الجاهزة، وقواعد الاستخدام.",
+     "country": "global",
+     "lang": "ar",
+     "type": "مكتبة",
+     "cost": "free",
+     "checked": "2026-12-17",
+     "link": "internal",
+     "tier": "checked",
+     "status3": "works",
+     "studies_page": "index",
+     "studies_title": "مكتبة الدراسات — نظرة عامة",
+     "added": "2026-12-17",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "رابط مفحوص اليوم",
+     "tags": [
+      "دليل",
+      "مكتبة الدراسات",
+      "بحث علمي"
+     ],
+     "notes": "الصفحة الكاملة لمكتبة الدراسات على الموقع.",
+     "en": "Ezz Studies Library"
+    }
+   },
+   "links": [
+    "/studies/index.html"
+   ],
+   "order": {
+    "catalog": 813
    }
   }
  ],

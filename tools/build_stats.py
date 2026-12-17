@@ -58,6 +58,7 @@ def main(root):
     # ---------- catalog view ----------
     link = collections.Counter(r.get('status3') for r in cat_recs)
     cost = collections.Counter(r.get('cost') for r in cat_recs)
+    tiers = collections.Counter(r.get('tier') for r in cat_recs)
     st = collections.Counter(s.get('status') for s in cat_v['sections'])
     m = cat_v['meta']
     out['catalog'] = {
@@ -66,8 +67,8 @@ def main(root):
         "sections_live": st.get('live', 0),
         "sections_partial": st.get('partial', 0),
         "sections_with_records": len({r.get('sec') for r in cat_recs}),
-        "verified": m.get('verified'),
-        "checked": m.get('checked'),
+        "verified": tiers.get('verified', 0) + tiers.get('legal-library', 0),
+        "checked": tiers.get('checked', 0),
         "pending_links": m.get('pending_links'),
         "link_works": link.get('works', 0),
         "link_review": link.get('review', 0),
@@ -81,6 +82,16 @@ def main(root):
         "built": m.get('built'),
         "daily": m.get('daily'),
     }
+
+    # ---------- latest check date across the catalog ----------
+    checked = sorted(r.get('checked') for r in cat_recs if r.get('checked'))
+    if checked:
+        months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+        y, mo, d = checked[-1].split('-')
+        ar = str(int(d)).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')) + ' ' + months[int(mo) - 1] + ' ' + \
+             y.translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+        out['catalog']['last_check'] = checked[-1]
+        out['catalog']['last_check_ar'] = ar
 
     # ---------- reconciliation between the two views ----------
     def norm(u):
