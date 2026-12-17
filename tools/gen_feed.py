@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Build facebook-feed.xml - the RSS 2.0 feed Zapier reads to post to Facebook.
+
+One item per day that has library activity, newest first, the last 30 kept.
+Nothing is typed by hand: the counts and the example names come from
+data/canonical.json (every catalog record carries its own `added` date) and the
+totals come from data/stats.json.
+
+Each item needs an image, because Zapier's Photo field takes a direct PNG URL:
+    fb/YYYY-MM-DD.png must exist for every date in the feed, and its real byte
+    size goes into <enclosure length="...">.
+Render one with:      python3 tools/gen_fb_card.py 2026-12-18
+(that needs playwright; any 1200x630 PNG dropped in fb/ also works).
+
+A hand-written caption can replace the generated one for a given day: add
+    {"2026-12-18": "النص كامل هنا"}
+to data/feed_captions.json. Plain text only, real line breaks, no HTML.
+
+Usage:
+    python3 tools/gen_feed.py           # write facebook-feed.xml
+    python3 tools/gen_feed.py --check   # fail if facebook-feed.xml is stale
+"""
+import json
+import os
+import sys
+from datetime import date, datetime
+
+SITE = 'https://ezz-ai-library.netlify.app'
+FEED = 'facebook-feed.xml'
+CARDS = 'fb'
+KEEP = 30
+MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+          'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def ar(n):
+    return str(n).translate(AR)
+
+
+def ar_date(d):
+    y, m, day = (int(x) for x in d.split('-'))
+    return '%s %s %s' % (ar(day), MONTHS[m - 1], ar(y))
+
+
+def lib_names():
+    try:
+        res = json.load(open('resources.json', encoding='utf-8'))
+    except FileNotFoundError:
+        return set()
+    return {(r.get('n') or '').strip() for r in res.get('resources', [])}
+
+
+def load():
+    canon = json.load(open('data/canonical.json', encoding='utf-8'))
+    stats = json.load(open('data/stats.json', encoding='utf-8'))
+    days = {}
+    for e in canon['entries']:
+        cat = e['views'].get('catalog') or {}
+        added = cat.get('added')
+        if not added:
+            continue
+        d = days.setdefault(added, {'n': 0, 'names': []})
+        d['n'] += 1
+        name = (cat.get('name') or cat.get('en') or '').strip()
+        if name and name not in d['names']:
+            d['names'].append(name)
+    return days, stats
+
+
+def caption(d, info, stats):
+    try:
+        over = json.load(open('data/feed_captions.json', encoding='utf-8'))
+        if d in over and over[d].strip():
+            return over[d].strip()
+    except FileNotFoundError:
+        pass
+    n = info['n']
+    lib = lib_names()
+    ordered = sorted(info['names'], key=lambda x: (x not in lib, info['names'].index(x)))
+    names = ordered[:5]
+    lines = ['جديد مكتبة عز — %s' % ar_date(d), '']
+    lines.append('اتضاف النهارده %s مصدرًا جديدًا في الفهرس الشامل، منهم:' % ar(n))
+    lines += ['• %s' % x for x in names]
+    if n > len(names):
+        lines.append('• وغيرهم كتير')
+    lines += [
+        '',
+        'الفهرس الشامل بيجمع مصادر المكتبة كلها في قاعدة واحدة، وكل مصدر متحقق '
+        'منه بتاريخ فحص مسجل على بطاقته.',
+        '',
+        'إجمالي الفهرس: %s مصدرًا' % ar(stats['catalog']['records']),
+        'المكتبة الرئيسية: %s موردًا' % ar(stats['library']['resources']),
+        '',
+        'الجديد كله: %s/new/' % SITE,
+        'المكتبة: %s/' % SITE,
+    ]
+    return '\n'.join(lines)
+
+
+def pubdate(d):
+    dt = datetime.strptime(d, '%Y-%m-%d').replace(hour=20)
+    return dt.strftime('%a, %d %b %Y %H:%M:%S +0200')
+
+
+def build():
+    days, stats = load()
+    items = []
+    for d in sorted(days, reverse=True)[:KEEP]:
+        png = os.path.join(CARDS, '%s.png' % d)
+        if not os.path.exists(png):
+            raise SystemExit('missing %s - run: python3 tools/gen_fb_card.py %s' % (png, d))
+        items.append({
+            'date': d,
+            'title': 'جديد مكتبة عز — %s' % ar_date(d),
+            'guid': 'ezz-library-%s' % d,
+            'link': SITE + '/',
+            'desc': caption(d, days[d], stats),
+            'png': png,
+            'len': os.path.getsize(png),
+        })
+    if not items:
+        raise SystemExit('no dated records in data/canonical.json')
+
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+           '  <channel>',
+           '    <title>جديد مكتبة عز للذكاء الاصطناعي</title>',
+           '    <link>%s/</link>' % SITE,
+           '    <description>كل اللي بيتضاف لمكتبة عز: مصادر وأدوات ومراجع مجانية، '
+           'بفحص وتاريخ تحقق.</description>',
+           '    <language>ar-eg</language>',
+           '    <lastBuildDate>%s</lastBuildDate>' % pubdate(items[0]['date']),
+           '    <atom:link href="%s/%s" rel="self" type="application/rss+xml" />' % (SITE, FEED)]
+    for it in items:
+        out += [
+            '    <item>',
+            '      <title>%s</title>' % it['title'],
+            '      <link>%s</link>' % it['link'],
+            '      <guid isPermaLink="false">%s</guid>' % it['guid'],
+            '      <pubDate>%s</pubDate>' % pubdate(it['date']),
+            '      <description><![CDATA[%s]]></description>' % it['desc'],
+            '      <enclosure url="%s/%s/%s.png" type="image/png" length="%d" />'
+            % (SITE, CARDS, it['date'], it['len']),
+            '    </item>',
+        ]
+    out += ['  </channel>', '</rss>', '']
+    return '\n'.join(out)
+
+
+def main(argv):
+    xml = build()
+    check = '--check' in argv
+    if check:
+        try:
+            old = open(FEED, encoding='utf-8').read()
+        except FileNotFoundError:
+            old = None
+        if old != xml:
+            print('STALE: %s does not match data - run python3 tools/gen_feed.py' % FEED)
+            return 1
+        print('PASS %s is up to date' % FEED)
+        return 0
+    with open(FEED, 'w', encoding='utf-8') as f:
+        f.write(xml)
+    print('wrote %s' % FEED)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
