@@ -25,20 +25,22 @@ def refresh_fallbacks(path, stats):
     """Keep the no-JS text of every [data-stat] element equal to stats.json."""
     h = open(path, encoding='utf-8').read()
 
-    def rep(m):
-        attrs, val = m.group(1), m.group(2)
-        key = re.search(r'data-stat="([^"]+)"', attrs).group(1)
-        v = pick(stats, key)
-        if v is None or isinstance(v, (dict, list)):
-            return m.group(0)
-        txt = str(v)
-        if 'data-stat-fmt="ar"' in attrs:
-            txt = ar(v)
-        return '<b%s>%s</b>' % (attrs, txt)
+    def rep(tag):
+        def _rep(m):
+            attrs, val = m.group(1), m.group(2)
+            key = re.search(r'data-stat="([^"]+)"', attrs).group(1)
+            v = pick(stats, key)
+            if v is None or isinstance(v, (dict, list)):
+                return m.group(0)
+            txt = str(v)
+            if 'data-stat-fmt="ar"' in attrs:
+                txt = ar(v)
+            return '<%s%s>%s</%s>' % (tag, attrs, txt, tag)
+        return _rep
 
-    h2 = re.sub(r'<b([^>]*data-stat="[^"]+"[^>]*)>([^<]*)</b>', rep, h)
-    if h2 != h:
-        open(path, 'w', encoding='utf-8').write(h2)
+    for tag in ('b', 'strong'):
+        h = re.sub(r'<%s([^>]*data-stat="[^"]+"[^>]*)>([^<]*)</%s>' % (tag, tag), rep(tag), h)
+    open(path, 'w', encoding='utf-8').write(h)
 
 
 def main(root):
@@ -80,7 +82,7 @@ def main(root):
          '<b data-stat="library.sections">%d</b><span data-i18n="statSec">' % L['sections']),
         ('<b>89</b><span data-i18n="statSub">',
          '<b data-stat="library.subcategories">%d</b><span data-i18n="statSub">' % L['subcategories']),
-    ])
+    ], must=False)
     add_script('index.html', 'stats.js')
 
     # ---------- about: one place that explains what each number means ----------

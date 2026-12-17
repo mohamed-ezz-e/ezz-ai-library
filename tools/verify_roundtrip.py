@@ -109,6 +109,24 @@ def main(root):
     linked = sum(1 for r in cat['records'] if r.get('studies_page'))
     check('records linked to a studies page', linked >= 57, '%d records' % linked)
 
+
+    # ---------- group labels on the studies pages must match the cards under them ----------
+    import glob as _glob
+    label_bad = []
+    for f in sorted(_glob.glob('studies/*.html')):
+        page = open(f, encoding='utf-8').read()
+        for block in _re.split(r'(?=<section class="block")', page):
+            cards = len(_re.findall(r'<article class="rec src"', block))
+            if not cards:
+                continue
+            mm = _re.search(r'<h2>([^<]*)</h2><p>([^<]*)</p>', block)
+            if not mm:
+                continue
+            nums = _re.findall(r'\d+', mm.group(2))
+            if len(nums) == 1 and int(nums[0]) != cards:
+                label_bad.append('%s / %s: says %s, has %d' % (f, mm.group(1)[:24], nums[0], cards))
+    check('studies group labels match their cards', not label_bad, '; '.join(label_bad[:3]))
+
     print('\n%d passed, %d failed' % (len(OKS), len(FAILS)))
     return 1 if FAILS else 0
 
