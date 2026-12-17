@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "note_ar": "مصدر واحد لكل الأرقام المعروضة في الموقع. بيتولّد من data/canonical.json آليًا، وممنوع تعديله باليد.",
   "sources": {
     "canonical": "data/canonical.json",
@@ -8,28 +8,28 @@
     "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
   "library": {
-    "resources": 435,
+    "resources": 441,
     "sections": 11,
     "subcategories": 94,
     "free_share": 100,
-    "free_basis_ar": "كل الـ٤٣٥ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
+    "free_basis_ar": "كل الـ٤٤١ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
     "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١١ مكتبة متخصصة",
-    "updated": "2026-12-16"
+    "updated": "2026-12-17"
   },
   "catalog": {
-    "records": 814,
+    "records": 820,
     "sections": 25,
     "sections_live": 14,
     "sections_partial": 11,
     "sections_with_records": 25,
-    "verified": 571,
+    "verified": 577,
     "checked": 243,
     "pending_links": 54,
-    "link_works": 781,
+    "link_works": 787,
     "link_review": 30,
     "link_down": 3,
-    "cost_free": 468,
-    "cost_free_partial": 199,
+    "cost_free": 470,
+    "cost_free_partial": 203,
     "cost_paid": 32,
     "cost_conditional": 12,
     "cost_unknown": 103,
@@ -47,10 +47,10 @@
     "last_check_ar": "١٧ ديسمبر ٢٠٢٦"
   },
   "reconcile": {
-    "library_resources": 435,
-    "catalog_records": 814,
-    "catalog_distinct_links": 794,
-    "exact_link_matches": 431,
+    "library_resources": 441,
+    "catalog_records": 820,
+    "catalog_distinct_links": 800,
+    "exact_link_matches": 437,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -68,7 +68,7 @@
   "pulse": {
     "window_start": "2026-12-11",
     "window_end": "2026-12-17",
-    "added_7d": 814,
+    "added_7d": 820,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {

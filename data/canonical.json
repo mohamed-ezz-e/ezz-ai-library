@@ -8,8 +8,8 @@
    "meta": {
     "title": "مكتبة عز للذكاء الاصطناعي",
     "version": "1.0",
-    "updated": "2026-12-16",
-    "count": 435
+    "updated": "2026-12-17",
+    "count": 441
    },
    "sections": [
     {
@@ -923,7 +923,13 @@
     "PROD-0020",
     "PROD-0021",
     "PROD-0022",
-    "AI-0088"
+    "AI-0088",
+    "DEV-0101",
+    "DEV-0102",
+    "MEDIA-0039",
+    "MEDIA-0040",
+    "AI-0107",
+    "BOOK-0083"
    ]
   },
   "catalog": {
@@ -934,9 +940,9 @@
     "version": "1.0",
     "built": "2026-12-15",
     "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-    "total": 807,
-    "verified": 571,
-    "checked": 236,
+    "total": 820,
+    "verified": 577,
+    "checked": 243,
     "sections_live": 14,
     "sections_partial": 11,
     "sections_empty": 0,
@@ -1208,8 +1214,8 @@
      "chapters": [
       4
      ],
-     "count": 106,
-     "verified": 88,
+     "count": 107,
+     "verified": 89,
      "checked": 18,
      "cert_warn": 0,
      "pending": 1,
@@ -1224,9 +1230,9 @@
      "chapters": [
       5
      ],
-     "count": 99,
-     "verified": 95,
-     "checked": 4,
+     "count": 102,
+     "verified": 97,
+     "checked": 5,
      "cert_warn": 0,
      "pending": 2,
      "status": "live"
@@ -1240,9 +1246,9 @@
      "chapters": [
       6
      ],
-     "count": 13,
+     "count": 14,
      "verified": 0,
-     "checked": 13,
+     "checked": 14,
      "cert_warn": 0,
      "pending": 1,
      "status": "partial"
@@ -1466,9 +1472,9 @@
      "chapters": [
       21
      ],
-     "count": 65,
-     "verified": 44,
-     "checked": 21,
+     "count": 71,
+     "verified": 45,
+     "checked": 26,
      "cert_warn": 0,
      "pending": 3,
      "status": "live"
@@ -1498,8 +1504,8 @@
      "chapters": [
       23
      ],
-     "count": 38,
-     "verified": 36,
+     "count": 40,
+     "verified": 38,
      "checked": 2,
      "cert_warn": 0,
      "pending": 4,
@@ -2409,7 +2415,13 @@
     "BOOK-0081",
     "DEV-0100",
     "SEC-0014",
-    "BOOK-0082"
+    "BOOK-0082",
+    "DEV-0101",
+    "DEV-0102",
+    "MEDIA-0039",
+    "MEDIA-0040",
+    "AI-0107",
+    "BOOK-0083"
    ]
   }
  },
@@ -2538,9 +2550,9 @@
     "catalog": {
      "sec": "AI",
      "sub": "أدوات ومساعدات عامة",
-     "name": "نوتبوك إل إم",
+     "name": "نوتبوك إل إم (جيميناي نوتبوك)",
      "url": "https://notebooklm.google.com",
-     "desc": "مساعد يحلّل ملفاتك ويجيب منها وحدها مع ذكر المصدر.",
+     "desc": "نوتبوك إل إم، اللي بقى اسمه الرسمي Gemini Notebook: نفس المساعد البحثي اللي بيلخص ويشرح من ملفاتك ومصادرك. الصفحة القديمة لسه شغالة، والدومين الجديد notebook.google.com.",
      "country": "global",
      "lang": "multi",
      "type": "أداة",
@@ -2548,7 +2560,7 @@
      "checked": "2026-12-17",
      "link": "carried",
      "tier": "verified",
-     "en": "NotebookLM",
+     "en": "NotebookLM (Gemini Notebook)",
      "id": "AI-0003",
      "secn": 1,
      "cost_ar": "مجاني",
@@ -2565,17 +2577,17 @@
     },
     "library": {
      "id": "notebooklm-google-com",
-     "n": "نوتبوك إل إم",
-     "e": "NotebookLM",
+     "n": "نوتبوك إل إم (جيميناي نوتبوك)",
+     "e": "NotebookLM (Gemini Notebook)",
      "s": "ai",
      "c": "tools",
-     "d": "مساعد يحلّل ملفاتك ويجيب منها وحدها مع ذكر المصدر.",
+     "d": "نوتبوك إل إم، اللي بقى اسمه الرسمي Gemini Notebook: نفس المساعد البحثي اللي بيلخص ويشرح من ملفاتك ومصادرك. الصفحة القديمة لسه شغالة، والدومين الجديد notebook.google.com.",
      "u": "https://notebooklm.google.com",
      "t": "أداة",
      "l": "متعدد",
      "f": "مجاني بالكامل",
      "r": true,
-     "v": "2026-12-15",
+     "v": "2026-12-17",
      "st": "تم التحقق",
      "hot": true
     }
@@ -3236,9 +3248,9 @@
     "catalog": {
      "sec": "AI",
      "sub": "أدوات ومساعدات عامة",
-     "name": "NotebookLM",
+     "name": "جيميناي نوتبوك",
      "url": "https://notebook.google.com/",
-     "desc": "تحليل ملفات الدراسات والسؤال فيها.",
+     "desc": "المساعد البحثي من جوجل، والاسم الجديد لـNotebookLM: بيحوّل ملفاتك وفيديوهاتك وروابطك لعروض تقديمية وخرايط ذهنية وملخصات صوتية، ويرد على أسئلتك من المحتوى اللي ترفعه.",
      "country": "global",
      "lang": "en",
      "type": "أداة",
@@ -3246,7 +3258,7 @@
      "checked": "2026-12-17",
      "link": "carried",
      "tier": "verified",
-     "en": "NotebookLM",
+     "en": "Gemini Notebook",
      "id": "AI-0015",
      "secn": 1,
      "cost_ar": "مجاني جزئيًا",
@@ -3263,17 +3275,17 @@
     },
     "library": {
      "id": "notebook-google-com",
-     "n": "NotebookLM",
-     "e": "NotebookLM",
+     "n": "جيميناي نوتبوك",
+     "e": "Gemini Notebook",
      "s": "ai",
      "c": "tools",
-     "d": "تحليل ملفات الدراسات والسؤال فيها.",
+     "d": "المساعد البحثي من جوجل، والاسم الجديد لـNotebookLM: بيحوّل ملفاتك وفيديوهاتك وروابطك لعروض تقديمية وخرايط ذهنية وملخصات صوتية، ويرد على أسئلتك من المحتوى اللي ترفعه.",
      "u": "https://notebook.google.com/",
      "t": "أداة",
      "l": "إنجليزي",
      "f": "خطة مجانية",
      "r": false,
-     "v": "2026-12-15",
+     "v": "2026-12-17",
      "st": "تم التحقق",
      "hot": false
     }
@@ -43336,7 +43348,7 @@
     }
    },
    "links": [
-    "https://nzjabr.ac.nz/index.php/nzjabr"
+    "nzjabr.ac.nz/index.php/nzjabr"
    ],
    "order": {
     "catalog": 807
@@ -43379,7 +43391,7 @@
     }
    },
    "links": [
-    "https://freeapcjournals.com/journals/journal-of-entrepreneurship-management-and-innovation"
+    "freeapcjournals.com/journals/journal-of-entrepreneurship-management-and-innovation"
    ],
    "order": {
     "catalog": 808
@@ -43424,7 +43436,7 @@
     }
    },
    "links": [
-    "https://journals.ekb.eg"
+    "journals.ekb.eg"
    ],
    "order": {
     "catalog": 809
@@ -43469,7 +43481,7 @@
     }
    },
    "links": [
-    "https://digitalcommons.aaru.edu.jo"
+    "digitalcommons.aaru.edu.jo"
    ],
    "order": {
     "catalog": 810
@@ -43513,7 +43525,7 @@
     }
    },
    "links": [
-    "https://docs.ros.org/en/rolling/"
+    "docs.ros.org/en/rolling"
    ],
    "order": {
     "catalog": 811
@@ -43557,7 +43569,7 @@
     }
    },
    "links": [
-    "https://www.enisa.europa.eu"
+    "enisa.europa.eu"
    ],
    "order": {
     "catalog": 812
@@ -43606,13 +43618,361 @@
    "order": {
     "catalog": 813
    }
+  },
+  {
+   "eid": "DEV-0101",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "name": "جوجل أنتيجرافيتي",
+     "url": "https://antigravity.google/",
+     "desc": "منصة تطوير بالوكلاء من جوجل: تطبيق وطرفية وإضافات للمحررات، ووكلاء بيشتغلوا في الخلفية ويستخدموا المتصفح. الخطة الأساسية ٠ دولار بحصة وكلاء أسبوعية.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-17",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Google Antigravity",
+     "id": "DEV-0101",
+     "secn": 2,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "تطوير المواقع والتطبيقات",
+      "أداة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-17"
+    },
+    "library": {
+     "id": "google-antigravity",
+     "n": "جوجل أنتيجرافيتي",
+     "e": "Google Antigravity",
+     "s": "dev",
+     "c": "web",
+     "d": "منصة تطوير بالوكلاء من جوجل: تطبيق وطرفية وإضافات للمحررات، ووكلاء بيشتغلوا في الخلفية ويستخدموا المتصفح. الخطة الأساسية ٠ دولار بحصة وكلاء أسبوعية.",
+     "u": "https://antigravity.google/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-17",
+     "st": "تم التحقق",
+     "hot": true
+    }
+   },
+   "links": [
+    "antigravity.google"
+   ],
+   "order": {
+    "catalog": 814,
+    "library": 435
+   }
+  },
+  {
+   "eid": "DEV-0102",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "name": "بولت",
+     "url": "https://bolt.new/",
+     "desc": "بناء مواقع وتطبيقات بالكلام: توصف الفكرة وهو يكتب الكود ويشغّله ويستضيفه. خطة مجانية دائمة بدون بطاقة، بحد ٣٠٠ ألف توكن يوميًا ومليون شهريًا.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-17",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Bolt",
+     "id": "DEV-0102",
+     "secn": 2,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "تطوير المواقع والتطبيقات",
+      "أداة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-17"
+    },
+    "library": {
+     "id": "bolt-new",
+     "n": "بولت",
+     "e": "Bolt",
+     "s": "dev",
+     "c": "web",
+     "d": "بناء مواقع وتطبيقات بالكلام: توصف الفكرة وهو يكتب الكود ويشغّله ويستضيفه. خطة مجانية دائمة بدون بطاقة، بحد ٣٠٠ ألف توكن يوميًا ومليون شهريًا.",
+     "u": "https://bolt.new/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-17",
+     "st": "تم التحقق",
+     "hot": true
+    }
+   },
+   "links": [
+    "bolt.new"
+   ],
+   "order": {
+    "catalog": 815,
+    "library": 436
+   }
+  },
+  {
+   "eid": "MEDIA-0039",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "تحرير الصور وبدائل فوتوشوب",
+     "name": "كليب دروب",
+     "url": "https://clipdrop.co/",
+     "desc": "أدوات صور سريعة: إزالة الخلفية وتنظيف الصورة وتكبيرها وتوليد صورة من النص. مجانًا ٢٠ عملية كل ٢٤ ساعة لكل أداة.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-17",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Clipdrop",
+     "id": "MEDIA-0039",
+     "secn": 19,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "تحرير الصور وبدائل فوتوشوب",
+      "أداة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-17"
+    },
+    "library": {
+     "id": "clipdrop",
+     "n": "كليب دروب",
+     "e": "Clipdrop",
+     "s": "design",
+     "c": "photoshop",
+     "d": "أدوات صور سريعة: إزالة الخلفية وتنظيف الصورة وتكبيرها وتوليد صورة من النص. مجانًا ٢٠ عملية كل ٢٤ ساعة لكل أداة.",
+     "u": "https://clipdrop.co/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-17",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "clipdrop.co"
+   ],
+   "order": {
+    "catalog": 816,
+    "library": 437
+   }
+  },
+  {
+   "eid": "MEDIA-0040",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "تحرير الصور وبدائل فوتوشوب",
+     "name": "أبسكايل",
+     "url": "https://upscayl.org/",
+     "desc": "برنامج مفتوح المصدر (رخصة AGPLv3) لتكبير الصور بالذكاء الاصطناعي على ويندوز وماك ولينكس، مجاني بالكامل وبيشتغل على جهازك من غير رفع الصور.",
+     "country": "global",
+     "lang": "en",
+     "type": "برنامج",
+     "cost": "free",
+     "checked": "2026-12-17",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Upscayl",
+     "id": "MEDIA-0040",
+     "secn": 19,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "تحرير الصور وبدائل فوتوشوب",
+      "برنامج",
+      "مجاني"
+     ],
+     "added": "2026-12-17"
+    },
+    "library": {
+     "id": "upscayl",
+     "n": "أبسكايل",
+     "e": "Upscayl",
+     "s": "design",
+     "c": "photoshop",
+     "d": "برنامج مفتوح المصدر (رخصة AGPLv3) لتكبير الصور بالذكاء الاصطناعي على ويندوز وماك ولينكس، مجاني بالكامل وبيشتغل على جهازك من غير رفع الصور.",
+     "u": "https://upscayl.org/",
+     "t": "برنامج",
+     "l": "متعدد",
+     "f": "مفتوح المصدر",
+     "r": false,
+     "v": "2026-12-17",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "upscayl.org"
+   ],
+   "order": {
+    "catalog": 817,
+    "library": 438
+   }
+  },
+  {
+   "eid": "AI-0107",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "تحويل النص إلى صوت",
+     "name": "فوكسكرايب",
+     "url": "https://voxcribe.net/",
+     "desc": "تحويل الفيديو والصوت لنص جوه المتصفح: الصوت بيتفصل محليًا على جهازك، وأول ملف لحد ١٠ دقايق مجانًا وبدون تسجيل، مع تصدير TXT وSRT.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-17",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Voxcribe",
+     "id": "AI-0107",
+     "secn": 1,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "تحويل النص إلى صوت",
+      "أداة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-17"
+    },
+    "library": {
+     "id": "voxcribe",
+     "n": "فوكسكرايب",
+     "e": "Voxcribe",
+     "s": "ai",
+     "c": "voice",
+     "d": "تحويل الفيديو والصوت لنص جوه المتصفح: الصوت بيتفصل محليًا على جهازك، وأول ملف لحد ١٠ دقايق مجانًا وبدون تسجيل، مع تصدير TXT وSRT.",
+     "u": "https://voxcribe.net/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": false,
+     "v": "2026-12-17",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "voxcribe.net"
+   ],
+   "order": {
+    "catalog": 818,
+    "library": 439
+   }
+  },
+  {
+   "eid": "BOOK-0083",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "قواعد البيانات المفتوحة",
+     "name": "أوبن إير",
+     "url": "https://explore.openaire.eu/",
+     "desc": "بوابة أوروبية للبحث العلمي المفتوح: بتدوّر في أكثر من ٢٤٢ مليون بحث و١١٣ مليون مجموعة بيانات ومليون برنامج و٤ ملايين منحة، ومحتواها بترخيص CC BY.",
+     "country": "eu",
+     "lang": "en",
+     "type": "مكتبة",
+     "cost": "free",
+     "checked": "2026-12-17",
+     "link": "ok",
+     "tier": "verified",
+     "en": "OpenAIRE",
+     "id": "BOOK-0083",
+     "secn": 17,
+     "cost_ar": "مجاني",
+     "country_ar": "الاتحاد الأوروبي",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "قواعد البيانات المفتوحة",
+      "مكتبة",
+      "مجاني"
+     ],
+     "added": "2026-12-17"
+    },
+    "library": {
+     "id": "openaire",
+     "n": "أوبن إير",
+     "e": "OpenAIRE",
+     "s": "research",
+     "c": "databases",
+     "d": "بوابة أوروبية للبحث العلمي المفتوح: بتدوّر في أكثر من ٢٤٢ مليون بحث و١١٣ مليون مجموعة بيانات ومليون برنامج و٤ ملايين منحة، ومحتواها بترخيص CC BY.",
+     "u": "https://explore.openaire.eu/",
+     "t": "مكتبة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-17",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "explore.openaire.eu"
+   ],
+   "order": {
+    "catalog": 819,
+    "library": 440
+   }
   }
  ],
  "counts": {
-  "entries": 807,
-  "library_records": 435,
-  "catalog_records": 807,
-  "matched_exact": 431,
+  "entries": 820,
+  "library_records": 441,
+  "catalog_records": 820,
+  "matched_exact": 437,
   "matched_by_name": 4,
   "library_only": 0,
   "shared_link_groups": 2
