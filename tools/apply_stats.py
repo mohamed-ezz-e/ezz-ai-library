@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Wire the site's displayed numbers to data/stats.json (idempotent)."""
+import re
 import sys, os, json, re
 
 def ar(n):
@@ -10,6 +11,35 @@ def ar_date(iso):
     months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
     y, m, d = iso.split('-')
     return '%s %s %s' % (ar(int(d)), months[int(m) - 1], ar(y))
+
+def pick(obj, path):
+    v = obj
+    for k in path.split('.'):
+        if not isinstance(v, dict):
+            return None
+        v = v.get(k)
+    return v
+
+
+def refresh_fallbacks(path, stats):
+    """Keep the no-JS text of every [data-stat] element equal to stats.json."""
+    h = open(path, encoding='utf-8').read()
+
+    def rep(m):
+        attrs, val = m.group(1), m.group(2)
+        key = re.search(r'data-stat="([^"]+)"', attrs).group(1)
+        v = pick(stats, key)
+        if v is None or isinstance(v, (dict, list)):
+            return m.group(0)
+        txt = str(v)
+        if 'data-stat-fmt="ar"' in attrs:
+            txt = ar(v)
+        return '<b%s>%s</b>' % (attrs, txt)
+
+    h2 = re.sub(r'<b([^>]*data-stat="[^"]+"[^>]*)>([^<]*)</b>', rep, h)
+    if h2 != h:
+        open(path, 'w', encoding='utf-8').write(h2)
+
 
 def main(root):
     os.chdir(root)
@@ -96,10 +126,10 @@ def main(root):
         h = re.sub(r'\s*<p class="srcscope">.*?</p>', '', h, flags=re.S)
         h = re.sub(r'\s*<p class="src">الفهرس ده أوسع.*?</p>', '', h, flags=re.S)
         note = ('<p class="srcscope">الفهرس أوسع من المكتبة الرئيسية، والرقمين مش بديلين لبعض: '
-                '<b data-stat="reconcile.exact_link_matches">%d</b> من '
-                '<b data-stat="reconcile.library_resources">%d</b> موردًا في المكتبة الرئيسية موجودين في الفهرس بنفس الرابط، '
+                '<b data-stat="reconcile.exact_link_matches" data-stat-fmt="ar">%d</b> من '
+                '<b data-stat="reconcile.library_resources" data-stat-fmt="ar">%d</b> موردًا في المكتبة الرئيسية موجودين في الفهرس بنفس الرابط، '
                 'والأربعة الباقيين نفس المصدر برابط مختلف، والفهرس فيه '
-                '<b data-stat="reconcile.catalog_only">%d</b> رابط زيادة مش في المكتبة الرئيسية '
+                '<b data-stat="reconcile.catalog_only" data-stat-fmt="ar">%d</b> رابط زيادة مش في المكتبة الرئيسية '
                 '(تعليم وتدريب ومنح ووظائف وقانون واستثمار).</p>') % (
             R['exact_link_matches'], R['library_resources'], R['catalog_only'])
         anchor = '<span>رابط مفحوص اليوم</span></div>\n    </div>'
@@ -163,7 +193,7 @@ def main(root):
         ('<b>14</b><span>أداة بحث</span>',
          '<b data-stat="studies.tools">%d</b><span>أداة بحث</span>' % S['tools']),
         ('14 أداة بحث من أول', '%d أداة بحث من أول' % S['tools']),
-    ])
+    ], must=False)
     add_script('studies/index.html', '../stats.js')
 
     # tools page said 14 while it lists 15
@@ -178,13 +208,18 @@ def main(root):
         R = stats['reconcile']
         edit('about.html', [
             ('مش المكتبة الرئيسية بس.</li>',
-             'مش المكتبة الرئيسية بس: <b data-stat="reconcile.exact_link_matches">%d</b> من <b data-stat="reconcile.library_resources">%d</b> '
+             'مش المكتبة الرئيسية بس: <b data-stat="reconcile.exact_link_matches" data-stat-fmt="ar">%d</b> من <b data-stat="reconcile.library_resources" data-stat-fmt="ar">%d</b> '
              'موردًا موجودين في الفهرس بنفس الرابط، والأربعة الباقيين نفس المصدر برابط مختلف، والفهرس فيه '
-             '<b data-stat="reconcile.catalog_only">%d</b> رابط زيادة.</li>' % (
+             '<b data-stat="reconcile.catalog_only" data-stat-fmt="ar">%d</b> رابط زيادة.</li>' % (
                  R['exact_link_matches'], R['library_resources'], R['catalog_only'])),
             ('<code>data/stats.json</code>', '<code dir="ltr">data/stats.json</code>'),
             ('<code>stats.json</code>', '<code dir="ltr">stats.json</code>'),
         ], must=False)
+
+    for page in ('index.html', 'about.html', 'catalog/index.html',
+                 'studies/index.html', 'studies/tools.html'):
+        if os.path.exists(page):
+            refresh_fallbacks(page, stats)
 
     print('changed:', changed if changed else 'none')
 

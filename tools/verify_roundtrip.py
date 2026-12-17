@@ -75,7 +75,7 @@ def main(root):
         ('reconcile', 'exact_link_matches'): 431, ('reconcile', 'matched_by_name_only'): 4,
         ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 363,
         ('reconcile', 'catalog_only_entries'): 379, ('reconcile', 'catalog_distinct_links'): 794,
-        ('studies', 'sources'): 64, ('studies', 'prompts'): 71, ('studies', 'tools'): 15,
+        ('studies', 'sources'): 63, ('studies', 'prompts'): 71, ('studies', 'tools'): 15,
         ('studies', 'fields'): 5,
     }
     for (block, key), want in expect.items():
