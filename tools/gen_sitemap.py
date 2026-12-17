@@ -37,8 +37,11 @@ def collect(root):
             if not name.endswith('.html'):
                 continue
             rel = os.path.relpath(os.path.join(dirpath, name), root)
-            if rel.replace(os.sep, '/') in SKIP_FILES:
+            relposix = rel.replace(os.sep, '/')
+            if relposix in SKIP_FILES:
                 continue
+            if os.path.basename(relposix).startswith('google') and relposix.endswith('.html'):
+                continue  # search-engine verification files are not pages
             try:
                 head = open(os.path.join(dirpath, name), encoding='utf-8', errors='ignore').read(4000)
             except OSError:
