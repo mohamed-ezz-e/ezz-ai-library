@@ -70,13 +70,16 @@ def ar_date(d):
     return '%s %s %s' % (ar(day), MONTHS[m - 1], ar(y))
 
 
+FEED_START = '2026-12-17'
+
+
 def day_info():
     canon = json.load(open('data/canonical.json', encoding='utf-8'))
     days = {}
     for e in canon['entries']:
         cat = e['views'].get('catalog') or {}
         added = cat.get('added')
-        if not added:
+        if not added or added < FEED_START or not e['views'].get('library'):
             continue
         d = days.setdefault(added, {'n': 0, 'names': []})
         d['n'] += 1
@@ -97,7 +100,7 @@ def render(d, info, out_dir='fb'):
                                    key=lambda x: (x not in lib, info['names'].index(x))))
     html = (TEMPLATE
             .replace('__KICKER__', ar_date(d))
-            .replace('__COUNT__', '%s مصدرًا جديدًا' % ar(info['n']))
+            .replace('__COUNT__', ('%s مصادر جديدة في المكتبة' % ar(info['n'])) if info['n'] > 2 else ('%s مصدر جديد في المكتبة' % ar(info['n'])))
             .replace('__NAMES__', ' · '.join(info['names'][:3])))
     # the card lives inside the site tree so ../fonts.css and ../logo.svg resolve
     tmp = os.path.join('tools', '_card_%s.html' % d)

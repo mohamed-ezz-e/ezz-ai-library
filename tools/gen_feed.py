@@ -29,6 +29,9 @@ SITE = 'https://ezz-ai-library.netlify.app'
 FEED = 'facebook-feed.xml'
 CARDS = 'fb'
 KEEP = 30
+# Nothing before this date ever enters the feed: the first live Zapier run must
+# produce exactly one post (2026-12-17), and a rebuild must not re-add older days.
+FEED_START = '2026-12-17'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
           'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
@@ -58,7 +61,9 @@ def load():
     for e in canon['entries']:
         cat = e['views'].get('catalog') or {}
         added = cat.get('added')
-        if not added:
+        # count what the library itself gained that day - the same set /new/ lists -
+        # so the number on the post matches the page it links to
+        if not added or added < FEED_START or not e['views'].get('library'):
             continue
         d = days.setdefault(added, {'n': 0, 'names': []})
         d['n'] += 1
@@ -78,16 +83,17 @@ def caption(d, info, stats):
     n = info['n']
     lib = lib_names()
     ordered = sorted(info['names'], key=lambda x: (x not in lib, info['names'].index(x)))
-    names = ordered[:5]
+    names = ordered[:6]
     lines = ['جديد مكتبة عز — %s' % ar_date(d), '']
-    lines.append('اتضاف النهارده %s مصدرًا جديدًا في الفهرس الشامل، منهم:' % ar(n))
+    lines.append(('اتضاف النهارده %s مصادر جديدة للمكتبة:' % ar(n)) if n > 2
+                 else ('اتضاف النهارده %s مصدر جديد للمكتبة:' % ar(n)))
     lines += ['• %s' % x for x in names]
     if n > len(names):
         lines.append('• وغيرهم كتير')
     lines += [
         '',
-        'الفهرس الشامل بيجمع مصادر المكتبة كلها في قاعدة واحدة، وكل مصدر متحقق '
-        'منه بتاريخ فحص مسجل على بطاقته.',
+        'كل مصدر في المكتبة متحقق منه، وتاريخ فحصه مسجل على بطاقته، '
+        'والفهرس الشامل بيجمع المكتبة كلها في قاعدة واحدة.',
         '',
         'إجمالي الفهرس: %s مصدرًا' % ar(stats['catalog']['records']),
         'المكتبة الرئيسية: %s موردًا' % ar(stats['library']['resources']),
