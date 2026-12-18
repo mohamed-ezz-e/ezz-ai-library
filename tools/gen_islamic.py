@@ -361,12 +361,15 @@ SEARCH_JS = """
     out.innerHTML = hits.slice(0,40).map(function(h){
       var x = h.x;
       if (x.kind === 'sub') {
-        return '<article class="src"><div class="src-h"><span class="src-id">قسم</span><h3>'+esc(x.name)+'</h3></div>'+
+        return '<article class="src"><div class="src-h"><span class="src-id">قسم</span><h3>'+esc(x.name)+'</h3>'+
+          '<span class="en">'+esc(x.name_en)+'</span></div>'+
+          '<p>صفحة القسم تجمع مصادره الموثقة، وفيها عددها وتاريخ آخر فحص.</p>'+
           '<div class="src-meta"><span class="tag">'+esc(x.type)+'</span><span class="tag ok">'+esc(x.coverage)+'</span></div>'+
-          '<div class="src-foot"><a href="'+esc(x.url)+'">'+esc(x.url)+'</a></div></article>';
+          '<div class="src-foot"><a href="'+esc(x.url)+'">افتح القسم</a></div></article>';
       }
       return '<article class="src"><div class="src-h"><span class="src-id">'+esc(x.id)+'</span><h3>'+esc(x.name)+'</h3>'+
         (x.name_en ? '<span class="en">'+esc(x.name_en)+'</span>' : '')+'</div>'+
+        '<p>'+esc(x.coverage)+'</p>'+
         '<div class="src-meta"><span class="tag">'+esc(x.sub_ar)+'</span><span class="tag">'+esc(x.type)+'</span>'+
         (x.manual ? '<span class="tag manual">متحقق يدويًا</span>' : '')+'</div>'+
         '<div class="src-foot"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.url.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a>'+
