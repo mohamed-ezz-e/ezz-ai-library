@@ -108,7 +108,9 @@ CSS = """
 .tsf-card header b{color:#0A1A33;font-size:16px}
 .tsf-card header span{color:#7A8394;font-size:12px}
 .tsf-text{font-size:15px;line-height:1.95;color:#22334A;max-height:340px;overflow:auto;white-space:pre-wrap}
-.tsf-card footer{margin-top:10px;font-size:12px}
+.tsf-card footer{margin-top:10px;font-size:12px;background:none;border:0;padding:0}
+.tsf-card footer a{background:none;color:#0A1A33;text-decoration:underline;padding:0;border:0;border-radius:0;display:inline;font-size:12px}
+.tsf-card footer a:hover{color:#8A6A2A}
 .ai-box{margin:0 0 18px}
 .ai-answer{background:#F4F8FF;border:1px solid #CBDDF5;border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.9;color:#0A1A33}
 """
