@@ -1,0 +1,896 @@
+{
+ "checked": "2026-12-18",
+ "results": [
+  {
+   "id": "QUR-02",
+   "sub": "quran",
+   "url": "https://api.quran.com/api/v4/chapters?language=ar",
+   "status": 200,
+   "final_url": "https://api.quran.com/api/v4/chapters?language=ar",
+   "title": "{\"chapters\":[{\"id\":1,\"revelation_place\":\"makkah\",\"revelation_order\":5,\"bismillah_pre\":false,\"name_simple\":\"Al-Fatihah\",\"",
+   "error": ""
+  },
+  {
+   "id": "QUR-03",
+   "sub": "quran",
+   "url": "https://api.alquran.cloud/v1/meta",
+   "status": 200,
+   "final_url": "https://api.alquran.cloud/v1/meta",
+   "title": "{\"code\":200,\"status\":\"OK\",\"data\":{\"ayahs\":{\"count\":6236},\"surahs\":{\"count\":114,\"references\":[{\"number\":1,\"name\":\"سُورَةُ",
+   "error": ""
+  },
+  {
+   "id": "QUR-04",
+   "sub": "quran",
+   "url": "https://tanzil.net",
+   "status": 200,
+   "final_url": "https://tanzil.net/",
+   "title": "Maryam [19:1] - Tanzil Quran Navigator",
+   "error": ""
+  },
+  {
+   "id": "QUR-01",
+   "sub": "quran",
+   "url": "https://quran.com",
+   "status": 200,
+   "final_url": "https://quran.com/ar",
+   "title": "منصة قرآن.كوم: اقرأ واستمع وادرس القرآن الكريم في العربية",
+   "error": ""
+  },
+  {
+   "id": "QUR-05",
+   "sub": "quran",
+   "url": "https://qurancomplex.gov.sa",
+   "status": 200,
+   "final_url": "https://qurancomplex.gov.sa/",
+   "title": "مجمع الملك فهد لطباعة المصحف الشريف",
+   "error": ""
+  },
+  {
+   "id": "TAF-01",
+   "sub": "tafsir",
+   "url": "https://www.altafsir.com",
+   "status": 200,
+   "final_url": "https://www.altafsir.com/",
+   "title": "موقع التفسير:متخصص في القرآن الكريم وعلومه وكتب التفاسير",
+   "error": ""
+  },
+  {
+   "id": "QUR-07",
+   "sub": "quran",
+   "url": "https://nquran.com",
+   "status": 200,
+   "final_url": "https://www.nquran.com/ar/",
+   "title": "موقع ن للقرآن وعلومه - بوابة لتعلم القراءات العشر",
+   "error": ""
+  },
+  {
+   "id": "TAF-02",
+   "sub": "tafsir",
+   "url": "https://quran.com/tafsirs",
+   "status": 200,
+   "final_url": "https://quran.com/ar/tafsirs",
+   "title": "التفسيرات - منصة قرآن.كوم",
+   "error": ""
+  },
+  {
+   "id": "TAF-04",
+   "sub": "tafsir",
+   "url": "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/editions.json",
+   "status": 200,
+   "final_url": "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/editions.json",
+   "title": "[ { \"author_name\": \"AbdulRahman Bin Hasan Al-Alshaikh\", \"id\": 381, \"language_name\": \"bengali\", \"name\": \"Tafsir Fathul Ma",
+   "error": ""
+  },
+  {
+   "id": "QUR-06",
+   "sub": "quran",
+   "url": "https://quran.ksu.edu.sa",
+   "status": 0,
+   "final_url": "https://quran.ksu.edu.sa",
+   "title": "",
+   "error": "Error: page.goto: net::ERR_CONNECTION_RESET at https://quran.ksu.edu.sa/\nCall log:\n\u001b[2m  - navigating to \"https://quran."
+  },
+  {
+   "id": "HAD-02",
+   "sub": "hadith",
+   "url": "https://sunnah.com",
+   "status": 200,
+   "final_url": "https://sunnah.com/",
+   "title": "Sunnah.com - Sayings and Teachings of Prophet Muhammad (صلى الله عليه و سلم)",
+   "error": ""
+  },
+  {
+   "id": "TAF-05",
+   "sub": "tafsir",
+   "url": "https://www.islamweb.net/ar/library/",
+   "status": 200,
+   "final_url": "https://www.islamweb.net/ar/library/",
+   "title": "المكتبة الإسلامية - أضخم مكتبة إسلامية على الإنترنت - إسلام ويب",
+   "error": ""
+  },
+  {
+   "id": "HAD-01",
+   "sub": "hadith",
+   "url": "https://dorar.net",
+   "status": 200,
+   "final_url": "https://dorar.net/",
+   "title": "الدرر السنية",
+   "error": ""
+  },
+  {
+   "id": "TAF-03",
+   "sub": "tafsir",
+   "url": "https://quran.ksu.edu.sa/tafseer/",
+   "status": 0,
+   "final_url": "https://quran.ksu.edu.sa/tafseer/",
+   "title": "",
+   "error": "Error: page.goto: net::ERR_CONNECTION_RESET at https://quran.ksu.edu.sa/tafseer/\nCall log:\n\u001b[2m  - navigating to \"https:"
+  },
+  {
+   "id": "HAD-04",
+   "sub": "hadith",
+   "url": "https://shamela.ws",
+   "status": 200,
+   "final_url": "https://shamela.ws/",
+   "title": "المكتبة الشاملة",
+   "error": ""
+  },
+  {
+   "id": "HAD-03",
+   "sub": "hadith",
+   "url": "https://www.islamweb.net/ar/hadith/",
+   "status": 200,
+   "final_url": "https://www.islamweb.net/ar/hadith/",
+   "title": "إسلام ويب - سعادة تمتد",
+   "error": ""
+  },
+  {
+   "id": "HAD-07",
+   "sub": "hadith",
+   "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions.json",
+   "status": 200,
+   "final_url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions.json",
+   "title": "{ \"abudawud\": { \"name\": \"Sunan Abu Dawud\", \"collection\": [ { \"name\": \"ara-abudawud\", \"book\": \"abudawud\", \"author\": \"Unkn",
+   "error": ""
+  },
+  {
+   "id": "AQD-01",
+   "sub": "aqeedah",
+   "url": "https://dorar.net/aqeedah",
+   "status": 403,
+   "final_url": "https://dorar.net/aqeedah",
+   "title": "Attention Required! | Cloudflare",
+   "error": ""
+  },
+  {
+   "id": "HAD-05",
+   "sub": "hadith",
+   "url": "https://waqfeya.net",
+   "status": 200,
+   "final_url": "https://waqfeya.net/",
+   "title": "الرئيسية | المكتبة الوقفية",
+   "error": ""
+  },
+  {
+   "id": "AQD-03",
+   "sub": "aqeedah",
+   "url": "https://www.aliftaa.net",
+   "status": 0,
+   "final_url": "https://www.aliftaa.net",
+   "title": "",
+   "error": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.aliftaa.net/\nCall log:\n\u001b[2m  - navigating to \"https://www.al"
+  },
+  {
+   "id": "HAD-06",
+   "sub": "hadith",
+   "url": "https://al-maktaba.org",
+   "status": 403,
+   "final_url": "https://al-maktaba.org/?__cf_chl_rt_tk=ClXZrhMBtMV1l699JlK_J0gH1RZPSDyZLuZ2Ex9f-f--JEYLzEsAc3rEIrr6MeriljxbnDgGCooXcbPpclTH1a2UMdhwJJTSRUnJZCc_hGSZ-TzvcU1W2Iq5_zXxC_9C7Gq7NuiFkGsKRIABJoNVYYCDcBordi4af3w",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "AQD-02",
+   "sub": "aqeedah",
+   "url": "https://binbaz.org.sa",
+   "status": 200,
+   "final_url": "https://binbaz.org.sa/",
+   "title": "الصفحة الرئيسية",
+   "error": ""
+  },
+  {
+   "id": "PRP-01",
+   "sub": "prophets",
+   "url": "https://islamstory.com",
+   "status": 523,
+   "final_url": "https://islamstory.com/",
+   "title": "",
+   "error": ""
+  },
+  {
+   "id": "AQD-05",
+   "sub": "aqeedah",
+   "url": "https://islamhouse.com",
+   "status": 200,
+   "final_url": "https://islamhouse.com/ar",
+   "title": "دار الإسلام » جميع اللغات",
+   "error": ""
+  },
+  {
+   "id": "AQD-04",
+   "sub": "aqeedah",
+   "url": "https://binothaimeen.net",
+   "status": 200,
+   "final_url": "https://binothaimeen.net/",
+   "title": "الرئيسة - موقع الشيخ محمد بن صالح بن عثيمين رحمه الله تعالي",
+   "error": ""
+  },
+  {
+   "id": "PRP-02",
+   "sub": "prophets",
+   "url": "https://www.islamweb.net/ar/library/",
+   "status": 200,
+   "final_url": "https://www.islamweb.net/ar/library/",
+   "title": "المكتبة الإسلامية - أضخم مكتبة إسلامية على الإنترنت - إسلام ويب",
+   "error": ""
+  },
+  {
+   "id": "PRP-03",
+   "sub": "prophets",
+   "url": "https://shamela.ws",
+   "status": 403,
+   "final_url": "https://shamela.ws/?__cf_chl_rt_tk=Cpleyo-vZlah0fh0kR_Mc5rBSrv5J7hi141rqLGmr1eAVAZoOjyUCDUzcSyocfpqATJCvnCDStdhEwzSY4wBXFb8ascGP9YcqSE3cKclhdKKwkeXRSg6FzjKXoFKLePIJe87ieUyxxN9crIY2JkYQdntt7F9g2mb-mc",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "SHB-02",
+   "sub": "sahaba",
+   "url": "https://shamela.ws",
+   "status": 403,
+   "final_url": "https://shamela.ws/?__cf_chl_rt_tk=CkrsWKile5j76sBM1qzDk8B2PEO03hzgYsyLO-k8GWEowiTbbiDddt3cRXTmwhAGYCr9Cbg4DuYixOYIQiW-keZZ3_6cp7lv106o7aDXKdNqoSLSFcfjYzP06lj4D7zfgd5Pju6rTrRI4nzEjjRFFJ9FWgltyjQ9B5k",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "SHB-03",
+   "sub": "sahaba",
+   "url": "https://dorar.net",
+   "status": 403,
+   "final_url": "https://dorar.net/",
+   "title": "Attention Required! | Cloudflare",
+   "error": ""
+  },
+  {
+   "id": "FQH-01",
+   "sub": "fiqh",
+   "url": "https://dorar.net/fiqh",
+   "status": 403,
+   "final_url": "https://dorar.net/fiqh",
+   "title": "Attention Required! | Cloudflare",
+   "error": ""
+  },
+  {
+   "id": "FQH-03",
+   "sub": "fiqh",
+   "url": "https://shamela.ws",
+   "status": 403,
+   "final_url": "https://shamela.ws/?__cf_chl_rt_tk=CjpqbyOfn1EbTpTnV-R4-k2UIYvAmD2wDpTMqy4rEW7RtYWcOEfZaVxeuw-2RhZ7uHT0rVBIRiJbOWnlYP4vm_cr495LrtFIuTKjLimZFYOrgiJK5O8yvaJkt6dyn5K4hHNresCiGCK1dYQ6Cuc-ZcmH6TKUuhwM1Bw",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "FQH-02",
+   "sub": "fiqh",
+   "url": "https://www.islamweb.net/ar/fatwa/",
+   "status": 200,
+   "final_url": "https://www.islamweb.net/ar/fatwa/",
+   "title": "فتاوى - إسلام ويب - مركز الفتوى",
+   "error": ""
+  },
+  {
+   "id": "UNS-01",
+   "sub": "unseen",
+   "url": "https://dorar.net/aqeedah",
+   "status": 403,
+   "final_url": "https://dorar.net/aqeedah",
+   "title": "Attention Required! | Cloudflare",
+   "error": ""
+  },
+  {
+   "id": "FQH-04",
+   "sub": "fiqh",
+   "url": "https://islamqa.info/ar",
+   "status": 200,
+   "final_url": "https://islamqa.info/ar",
+   "title": "الإسلام سؤال وجواب",
+   "error": ""
+  },
+  {
+   "id": "MHD-01",
+   "sub": "mahdi",
+   "url": "https://dorar.net",
+   "status": 403,
+   "final_url": "https://dorar.net/",
+   "title": "Attention Required! | Cloudflare",
+   "error": ""
+  },
+  {
+   "id": "MHD-02",
+   "sub": "mahdi",
+   "url": "https://shamela.ws",
+   "status": 403,
+   "final_url": "https://shamela.ws/?__cf_chl_rt_tk=Cg2TqkzLpWzC7VlgYOWamly_U-ZWz8ZV4JSxx2dHPBMSCyzQpVv1std9rQfZIuiYB5_9w2GDpZMob_IsxFwh3hnq-gLZ44HzBC7NKXCClDQC10V0MBcl3_i-lY75fHYIbTFDpJI31I3i7fPUuBJLbmFjIGjmhDKZAa4",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "UNS-02",
+   "sub": "unseen",
+   "url": "https://www.islamweb.net/ar/library/",
+   "status": 200,
+   "final_url": "https://www.islamweb.net/ar/library/",
+   "title": "المكتبة الإسلامية - أضخم مكتبة إسلامية على الإنترنت - إسلام ويب",
+   "error": ""
+  },
+  {
+   "id": "HIS-02",
+   "sub": "history",
+   "url": "https://shamela.ws",
+   "status": 403,
+   "final_url": "https://shamela.ws/?__cf_chl_rt_tk=CroYmaPX-kD_MCSxkCwVOs8Hf8uDpUm5RKCANoJAEmM-hmx59DDqFeRtLKOsG7FoJvN6_kMQV2i_9ze_pCuJ0NtZdHJzncOw4iQRihsCSphxN3McY2t6GWArS4jRzryLroxAQmt2J30bj6frd5IdA9yZEnsLcS9takQ",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "HIS-03",
+   "sub": "history",
+   "url": "https://www.qdl.qa",
+   "status": 403,
+   "final_url": "https://www.qdl.qa/?__cf_chl_rt_tk=CjqiNarBNV2TVjnJU7sYUnqS0wXgI3MuFy9eYX8cSq7j0ufLUs_dVWEMrPkpQY_gKa79dle72w-a13OKCE4j8lZbWP19caRpMU4LubQZP6Ap9c0r0e9_flY4AJdJlR4dLkD-bD_q4c83Bu1jGbQDAiii4YhGAkIRLQ",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "HIS-04",
+   "sub": "history",
+   "url": "https://www.loc.gov/collections/islamic-manuscripts-from-north-africa/",
+   "status": 403,
+   "final_url": "https://www.loc.gov/collections/islamic-manuscripts-from-north-africa/?__cf_chl_rt_tk=ChB7s7fPOaKMyeE37WY5gfVv3VoPSZ_egvDAsPRt9eESPOnOeX_TJxyFBySekoehD3MUD--1cLVtgMWlUf5JovE5buVfSyV_6ufm2bKnY6JaBNrrEA7CKsYV_ywx70FtuOtSiFMunFaLkK90JQ4eJqy8qN5QxsqZxw",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "MSC-01",
+   "sub": "manuscripts",
+   "url": "https://www.qdl.qa/en",
+   "status": 403,
+   "final_url": "https://www.qdl.qa/en?__cf_chl_rt_tk=CtbSoOvonBpvMfBA_CTD-X5ymJA1ihdfYDaJBjDzsqQTa4rLxhswCv46hDjn6CiUojb9-IFyTBMV80KlFU5w4EHZVQbL0xmNgxitCtZ6f0WNyYCi1tT8r1fQhaLItGTSuFAxlENwPAxd0bD9Msn1v4gNCbM3AwVZfw",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "MSC-02",
+   "sub": "manuscripts",
+   "url": "https://www.loc.gov/collections/islamic-manuscripts-from-north-africa/about-this-collection/",
+   "status": 403,
+   "final_url": "https://www.loc.gov/collections/islamic-manuscripts-from-north-africa/about-this-collection/?__cf_chl_rt_tk=CjDcArHq5BKcuckwiYjC-RmFzzbjdsw7dHdiBaA4_9rTW0Co1zoALx7CEUFbwxbR-Ndp1Pvv2wPprZkC43wdkM_aKC2WXfTku4QHwjBaUyGtfg0_k9cstVfKSeK4lccaep3ZKNILaYG0ABoRwaBc6AxDwvoP6Hbcyg",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "MSC-03",
+   "sub": "manuscripts",
+   "url": "https://cudl.lib.cam.ac.uk/collections/islamic",
+   "status": 200,
+   "final_url": "https://cudl.lib.cam.ac.uk/collections/islamic",
+   "title": "Islamic Manuscripts",
+   "error": ""
+  },
+  {
+   "id": "MSC-04",
+   "sub": "manuscripts",
+   "url": "https://viewer.cbl.ie/viewer/",
+   "status": 200,
+   "final_url": "https://viewer.cbl.ie/viewer/",
+   "title": "Making sure you're not a bot!",
+   "error": ""
+  },
+  {
+   "id": "MED-01",
+   "sub": "media",
+   "url": "https://mp3quran.net/ar",
+   "status": 200,
+   "final_url": "https://www.mp3quran.net/ar",
+   "title": "المكتبة الصوتية للقرآن الكريم - تصفح واستماع وتحميل - MP3Quran.net",
+   "error": ""
+  },
+  {
+   "id": "MED-03",
+   "sub": "media",
+   "url": "https://ar.islamway.net",
+   "status": 200,
+   "final_url": "https://ar.islamway.net/",
+   "title": "",
+   "error": ""
+  },
+  {
+   "id": "MED-02",
+   "sub": "media",
+   "url": "https://www.tvquran.com",
+   "status": 200,
+   "final_url": "https://www.tvquran.com/",
+   "title": "القرآن الكريم تحميل و استماع",
+   "error": ""
+  },
+  {
+   "id": "MED-04",
+   "sub": "media",
+   "url": "https://quran.com/radio",
+   "status": 200,
+   "final_url": "https://quran.com/ar/radio",
+   "title": "راديو القرآن الكريم - منصة قرآن.كوم",
+   "error": ""
+  },
+  {
+   "id": "SIR-02",
+   "sub": "seerah",
+   "url": "https://shamela.ws",
+   "status": 403,
+   "final_url": "https://shamela.ws/?__cf_chl_rt_tk=Cl1FNzjopBfUc2qKpwwhLwJ3suUBXAXUl_3E9ol5-Gmm42CCBuxdloy6NIlH-wBuuJ3aueMkhcCTfghuzBKZzOofj_9O77pP66rR63sVzATU5c6DZ2Na5iZRpa9bB82fi65cp8tX7KcFQnL2KwM0OsGGjmjXkWsYIyY",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "SIR-03",
+   "sub": "seerah",
+   "url": "https://sunnah.com",
+   "status": 200,
+   "final_url": "https://sunnah.com/",
+   "title": "Sunnah.com - Sayings and Teachings of Prophet Muhammad (صلى الله عليه و سلم)",
+   "error": ""
+  },
+  {
+   "id": "FAM-01",
+   "sub": "family",
+   "url": "https://www.islamweb.net/ar/consult/",
+   "status": 200,
+   "final_url": "https://www.islamweb.net/ar/consult/",
+   "title": "موقع الاستشارات - طبية ونفسية وأسرية واجتماعية وثقافية",
+   "error": ""
+  },
+  {
+   "id": "FAM-02",
+   "sub": "family",
+   "url": "https://islamqa.info/ar",
+   "status": 200,
+   "final_url": "https://islamqa.info/ar",
+   "title": "الإسلام سؤال وجواب",
+   "error": ""
+  },
+  {
+   "id": "FAM-03",
+   "sub": "family",
+   "url": "https://dorar.net/fiqh",
+   "status": 403,
+   "final_url": "https://dorar.net/fiqh",
+   "title": "Attention Required! | Cloudflare",
+   "error": ""
+  },
+  {
+   "id": "AKH-01",
+   "sub": "akhlaq",
+   "url": "https://sunnah.com/adab",
+   "status": 200,
+   "final_url": "https://sunnah.com/adab",
+   "title": "Al-Adab Al-Mufrad - Sunnah.com - Sayings and Teachings of Prophet Muhammad (صلى الله عليه و سلم)",
+   "error": ""
+  },
+  {
+   "id": "AKH-02",
+   "sub": "akhlaq",
+   "url": "https://dorar.net",
+   "status": 403,
+   "final_url": "https://dorar.net/",
+   "title": "Attention Required! | Cloudflare",
+   "error": ""
+  },
+  {
+   "id": "AKH-03",
+   "sub": "akhlaq",
+   "url": "https://sunnah.com/riyadussalihin",
+   "status": 200,
+   "final_url": "https://sunnah.com/riyadussalihin",
+   "title": "Riyad as-Salihin - Sunnah.com - Sayings and Teachings of Prophet Muhammad (صلى الله عليه و سلم)",
+   "error": ""
+  },
+  {
+   "id": "DUA-01",
+   "sub": "dua",
+   "url": "https://dorar.net/azkar",
+   "status": 403,
+   "final_url": "https://dorar.net/azkar",
+   "title": "Attention Required! | Cloudflare",
+   "error": ""
+  },
+  {
+   "id": "DUA-02",
+   "sub": "dua",
+   "url": "https://www.hisnmuslim.com",
+   "status": 200,
+   "final_url": "https://www.hisnmuslim.com/",
+   "title": "حصن المسلم",
+   "error": ""
+  },
+  {
+   "id": "DUA-03",
+   "sub": "dua",
+   "url": "https://www.islamweb.net/ar/azkar/",
+   "status": 404,
+   "final_url": "https://www.islamweb.net/ar/azkar/",
+   "title": "404 - File or directory not found.",
+   "error": ""
+  },
+  {
+   "id": "HAJ-01",
+   "sub": "hajj",
+   "url": "https://www.haj.gov.sa",
+   "status": 403,
+   "final_url": "https://haj.gov.sa/?__cf_chl_rt_tk=ChLbvwMthnE4oiiut7vXoC9CTGWIqXNh446m6NMnpUb7XBI1emdaX5OiBxCE0i8xsAftfnjxoRFJ8b1jLmfNQG9zYnJ3XMM6_MLc2qbBe7Ey6t1UhDNGFeWnK7SAPrDsOlizj51u5P911jUeKII87e6bIP7h1ErM9BQ",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "SHB-01",
+   "sub": "sahaba",
+   "url": "https://islamstory.com",
+   "status": 0,
+   "final_url": "https://islamstory.com",
+   "title": "",
+   "error": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://islamstory.com/\", waiting un"
+  },
+  {
+   "id": "HAJ-02",
+   "sub": "hajj",
+   "url": "https://www.nusuk.sa",
+   "status": 200,
+   "final_url": "https://www.nusuk.sa/",
+   "title": "نسك | المنصة الرسمية للحج والعمرة وزيارة الروضة الشريفة",
+   "error": ""
+  },
+  {
+   "id": "HAJ-03",
+   "sub": "hajj",
+   "url": "https://www.islamweb.net/ar/fatwa/",
+   "status": 200,
+   "final_url": "https://www.islamweb.net/ar/fatwa/",
+   "title": "فتاوى - إسلام ويب - مركز الفتوى",
+   "error": ""
+  },
+  {
+   "id": "QA-01",
+   "sub": "qa",
+   "url": "https://islamqa.info/ar",
+   "status": 200,
+   "final_url": "https://islamqa.info/ar",
+   "title": "الإسلام سؤال وجواب",
+   "error": ""
+  },
+  {
+   "id": "QA-02",
+   "sub": "qa",
+   "url": "https://www.islamweb.net/ar/fatwa/",
+   "status": 200,
+   "final_url": "https://www.islamweb.net/ar/fatwa/",
+   "title": "فتاوى - إسلام ويب - مركز الفتوى",
+   "error": ""
+  },
+  {
+   "id": "QA-04",
+   "sub": "qa",
+   "url": "https://www.aliftaa.net",
+   "status": 0,
+   "final_url": "https://www.aliftaa.net",
+   "title": "",
+   "error": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.aliftaa.net/\nCall log:\n\u001b[2m  - navigating to \"https://www.al"
+  },
+  {
+   "id": "QA-03",
+   "sub": "qa",
+   "url": "https://binbaz.org.sa",
+   "status": 200,
+   "final_url": "https://binbaz.org.sa/",
+   "title": "الصفحة الرئيسية",
+   "error": ""
+  },
+  {
+   "id": "HIS-01",
+   "sub": "history",
+   "url": "https://islamstory.com",
+   "status": 0,
+   "final_url": "https://islamstory.com",
+   "title": "",
+   "error": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://islamstory.com/\", waiting un"
+  },
+  {
+   "id": "RES-01",
+   "sub": "research",
+   "url": "https://waqfeya.net",
+   "status": 200,
+   "final_url": "https://waqfeya.net/",
+   "title": "الرئيسية | المكتبة الوقفية",
+   "error": ""
+  },
+  {
+   "id": "RES-02",
+   "sub": "research",
+   "url": "https://shamela.ws",
+   "status": 403,
+   "final_url": "https://shamela.ws/?__cf_chl_rt_tk=CpkpCwIH56wmGIf7_XnzRqD11p-nCyqB4xeESfky1QBXFYr2kS4s4y_kphy-IaV3oJXrX0XTb3BzDwzap6tY7iKTN2MQ2xnKXLEwQuFukpM81hnJCgH8Cqf0n5bV_XPxbvWkpXrBVLEHkrhyRRe9ZeEt5SMvyhxGW9s",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "RES-05",
+   "sub": "research",
+   "url": "https://doaj.org",
+   "status": 403,
+   "final_url": "https://doaj.org/?__cf_chl_rt_tk=Cs1Cpd4FvlPpDYGqmbsx0ZrCZozniTQsrlOY3oHQDSEJXuypuAjlOZ8wfl9lGED3oMLirc05miUfwXeUgkRNhyiReOttdTUqmMOuPx6gv8PGk6bO-JRJAUr72KwH5hHEjaV9Iss5cbgQtKOWpg0gvYAjNt9i5Op6jw",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "RES-03",
+   "sub": "research",
+   "url": "https://core.ac.uk",
+   "status": 200,
+   "final_url": "https://core.ac.uk/",
+   "title": "The world’s largest collection of open access research papers",
+   "error": ""
+  },
+  {
+   "id": "LRN-01",
+   "sub": "learn",
+   "url": "https://madrasa.org",
+   "status": 200,
+   "final_url": "https://madrasa.org/",
+   "title": "مدرسة - Madrasa",
+   "error": ""
+  },
+  {
+   "id": "LRN-02",
+   "sub": "learn",
+   "url": "https://rawaq.org",
+   "status": 200,
+   "final_url": "https://rawaq.org/",
+   "title": "Home - Rawaq Institute of Islamic Research",
+   "error": ""
+  },
+  {
+   "id": "LRN-03",
+   "sub": "learn",
+   "url": "https://www.edraak.org",
+   "status": 200,
+   "final_url": "https://www.edraak.org/",
+   "title": "إدراك | دورات باللّغة العربيّة عبر الإنترنت",
+   "error": ""
+  },
+  {
+   "id": "LRN-04",
+   "sub": "learn",
+   "url": "https://quran.com/learn",
+   "status": 404,
+   "final_url": "https://quran.com/ar/learn",
+   "title": "منصة قرآن.كوم",
+   "error": ""
+  },
+  {
+   "id": "SIR-01",
+   "sub": "seerah",
+   "url": "https://islamstory.com",
+   "status": 0,
+   "final_url": "https://islamstory.com",
+   "title": "",
+   "error": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://islamstory.com/\", waiting un"
+  },
+  {
+   "id": "HIS-05",
+   "sub": "history",
+   "url": "https://www.alukah.net/culture/",
+   "status": 200,
+   "final_url": "https://www.alukah.net/culture/",
+   "title": "شبكة الألوكة - موقع ثقافة ومعرفة",
+   "error": ""
+  },
+  {
+   "id": "LRN-05",
+   "sub": "learn",
+   "url": "https://islamhouse.com",
+   "status": 200,
+   "final_url": "https://islamhouse.com/ar",
+   "title": "دار الإسلام » جميع اللغات",
+   "error": ""
+  },
+  {
+   "id": "HIS-06",
+   "sub": "history",
+   "url": "https://ar.islamway.net/",
+   "status": 200,
+   "final_url": "https://ar.islamway.net/",
+   "title": "",
+   "error": ""
+  },
+  {
+   "id": "SHB-04",
+   "sub": "sahaba",
+   "url": "https://www.alukah.net/sharia/",
+   "status": 403,
+   "final_url": "https://www.alukah.net/sharia/?__cf_chl_rt_tk=CoJydPjMDhAM90vSO2BGl3vYvuznFW_HETKqUd06yfvQdJpArWh_k7bKNAa2TTOEcGmyl-uaa676NkYgt3CMJVC2KhloL0DNx-LLrr6ttdpSoeqk2GJQIAlhEb2cgtsjFjC5OcTPvsxabDuvZB9uXLcSqHeql2BU",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "SHB-06",
+   "sub": "sahaba",
+   "url": "https://ar.islamway.net/",
+   "status": 200,
+   "final_url": "https://ar.islamway.net/",
+   "title": "",
+   "error": ""
+  },
+  {
+   "id": "SHB-05",
+   "sub": "sahaba",
+   "url": "https://sunnah.com/bukhari",
+   "status": 200,
+   "final_url": "https://sunnah.com/bukhari",
+   "title": "Sahih al-Bukhari - Sunnah.com - Sayings and Teachings of Prophet Muhammad (صلى الله عليه و سلم)",
+   "error": ""
+  },
+  {
+   "id": "MHD-03",
+   "sub": "mahdi",
+   "url": "https://sunnah.com/muslim",
+   "status": 200,
+   "final_url": "https://sunnah.com/muslim",
+   "title": "Sahih Muslim - Sunnah.com - Sayings and Teachings of Prophet Muhammad (صلى الله عليه و سلم)",
+   "error": ""
+  },
+  {
+   "id": "MHD-04",
+   "sub": "mahdi",
+   "url": "https://www.alukah.net/sharia/",
+   "status": 403,
+   "final_url": "https://www.alukah.net/sharia/?__cf_chl_rt_tk=CsUAxiEthkfTWtTtCVLiWHbNgTpCMQgOjx3suapjWxP0uYT9HPtxalindcWWTl4cXS-kBXAAKl8mu-C_tK35On2adgs_mMbJGOG1tPhXsliMHzN0A4jnzfWc0Bg0bmJwMDcT2lcULoUk6zbYCVX5cBFp9fk8IBee",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "UNS-03",
+   "sub": "unseen",
+   "url": "https://www.alukah.net/sharia/",
+   "status": 403,
+   "final_url": "https://www.alukah.net/sharia/?__cf_chl_rt_tk=Cs_kovWz2OP-bWmKUfKpovxR0upHOKH_yT6Zxwd7Jy31JVmOqEh0i_bqn-phqk-ADmMZrORHdGyxf9252DATPuh1UheCKD1TyEkvyuzrTBk8Rb-pbrw-3tBKGXLdw8k-88wpaPWzLxwO4wK1HdXkiwsEaKElGCz2",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "MSC-06",
+   "sub": "manuscripts",
+   "url": "https://archive.org/search?query=%D9%85%D8%AE%D8%B7%D9%88%D8%B7%D8%A7%D8%AA",
+   "status": 200,
+   "final_url": "https://archive.org/search?query=%D9%85%D8%AE%D8%B7%D9%88%D8%B7%D8%A7%D8%AA",
+   "title": "Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine",
+   "error": ""
+  },
+  {
+   "id": "UNS-04",
+   "sub": "unseen",
+   "url": "https://www.islamweb.net/ar/library/",
+   "status": 200,
+   "final_url": "https://www.islamweb.net/ar/library/",
+   "title": "المكتبة الإسلامية - أضخم مكتبة إسلامية على الإنترنت - إسلام ويب",
+   "error": ""
+  },
+  {
+   "id": "MSC-05",
+   "sub": "manuscripts",
+   "url": "https://www.alukah.net/manuscripts/",
+   "status": 403,
+   "final_url": "https://www.alukah.net/manuscripts/?__cf_chl_rt_tk=ClIMqcXRJYOYA4mbLdRXtrJj7qtPmIzWpwgY1xl2cZFNlnzxpANgzY21zaT06aKjih7jMaH9PtXgXhUAi-Bj2wo21DFCLoH9siAqJkFyU8Oa20rVKaeTmTYElFGGzCLDzUUrTY4X4TGOV9VxU3EPvc1TnS2iSytG",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "DUA-05",
+   "sub": "dua",
+   "url": "https://ar.islamway.net/",
+   "status": 200,
+   "final_url": "https://ar.islamway.net/",
+   "title": "",
+   "error": ""
+  },
+  {
+   "id": "DUA-04",
+   "sub": "dua",
+   "url": "https://www.alukah.net/sharia/",
+   "status": 403,
+   "final_url": "https://www.alukah.net/sharia/?__cf_chl_rt_tk=CmdwB8vBWdFoWYIqPyVuhQDMsi3auVBmGxqGU5hiXtrgfPzGgm0Of3dUHTzRnKFFakQI0w7jx2U5Z8SMSYlcDib5Mi0MwoPu2kxNXrotJe30yGKjLk2GZUoaOdHyz1ukhYXyrrBztSQVjwgo4UOkHzadSk9fkAnn",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "FQH-05",
+   "sub": "fiqh",
+   "url": "https://www.alukah.net/sharia/",
+   "status": 403,
+   "final_url": "https://www.alukah.net/sharia/?__cf_chl_rt_tk=CkC8ivFnt6ygmUhqcvoRts8eqXshTyl96IqFjW1eoZiyTs229Cz1bHceHmBSkQNMH2ZVRw8vULQuYNrOXQ5TAJfIBDIa4W6Y4jMFF7dsH67TzW6mtSu1Qq8XrOZHCVJB7PGBKdkLd8v8Pmn9VQZYinfVpIfR5JyI",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "FQH-06",
+   "sub": "fiqh",
+   "url": "https://www.islamweb.net/ar/library/",
+   "status": 200,
+   "final_url": "https://www.islamweb.net/ar/library/",
+   "title": "المكتبة الإسلامية - أضخم مكتبة إسلامية على الإنترنت - إسلام ويب",
+   "error": ""
+  },
+  {
+   "id": "SIR-04",
+   "sub": "seerah",
+   "url": "https://www.alukah.net/sharia/",
+   "status": 403,
+   "final_url": "https://www.alukah.net/sharia/?__cf_chl_rt_tk=Cq5q4Be_mcwvzFy807pmQa4hAmmSJ-AFtfyv-OSY0qhIrSCAkPpyWaYnUy6-dO1fu3Il4rUUChNwDejNZhqZc_r2f-5cvG5mDZyizuy-6K0U70_pPKId2N2Szj2wnh0kj1m-PqA5A_dlAtMYZR1BNx34ouNZiaO3",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "TAF-06",
+   "sub": "tafsir",
+   "url": "https://quran.com/2/255/tafsirs",
+   "status": 200,
+   "final_url": "https://quran.com/ar/2/255/tafsirs",
+   "title": "التفسير — سورة البقرة, آية ٢٥٥ - منصة قرآن.كوم",
+   "error": ""
+  },
+  {
+   "id": "QUR-08",
+   "sub": "quran",
+   "url": "https://quran.com/2",
+   "status": 200,
+   "final_url": "https://quran.com/ar/al-baqarah",
+   "title": "سورة البقرة — السورة كاملة، اقرأ واستمع وادرس - منصة قرآن.كوم",
+   "error": ""
+  },
+  {
+   "id": "LRN-06",
+   "sub": "learn",
+   "url": "https://www.alukah.net/",
+   "status": 403,
+   "final_url": "https://www.alukah.net/?__cf_chl_rt_tk=CmZiRQYAP6ZaTSjfJmyjz6qu7H5bcN4LVHfr0D_ERgL8lWnzGdRbc50fpMDgIXUir8t_5H4Cl2fG8CZ9WlPjtuuIwfPnIbOeVI0YVHLuR_Uc9JQye_sjDkQzDp9TPZWwVlnjC_83n-rzPwXwA1maTszSy_6wyAkV",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "RES-06",
+   "sub": "research",
+   "url": "https://www.alukah.net/",
+   "status": 403,
+   "final_url": "https://www.alukah.net/?__cf_chl_rt_tk=Cmrb0bmiVC45X9G50jKDGhaeQeZuPyykVfKKh7vhcGPum8zCd9JjklupLwcSvjzBmWsVcvt1KKVLoIKG-6SwoB98IM7-Y2un4njkkygInaNDgwvz9Ca9XGJ9lYCbH3fcKvUjNmUTUC7nLw29QWD6_zeiLvQrY5WY",
+   "title": "لحظة…",
+   "error": ""
+  },
+  {
+   "id": "RES-04",
+   "sub": "research",
+   "url": "https://www.ekb.eg",
+   "status": 0,
+   "final_url": "https://www.ekb.eg",
+   "title": "",
+   "error": "TimeoutError: page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.ekb.eg/\", waiting until "
+  }
+ ]
+}
