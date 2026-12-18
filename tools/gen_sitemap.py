@@ -15,7 +15,7 @@ import os
 import re
 import sys
 
-BASE = 'https://ezz-ai-library.netlify.app'
+BASE = 'https://mohamed-ezz-e.github.io/ezz-ai-library'
 SKIP_FILES = {'404.html', 'admin.html', 'opps/admin.html'}
 SKIP_DIRS = {'.git', '.github', '.surge', 'node_modules', 'tools', 'data'}
 

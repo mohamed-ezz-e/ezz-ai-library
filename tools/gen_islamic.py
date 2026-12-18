@@ -19,7 +19,7 @@ import sys
 
 DATA = 'data/islamic_sources.json'
 OUT = 'islamic'
-SITE = 'https://ezz-ai-library.netlify.app'
+SITE = 'https://mohamed-ezz-e.github.io/ezz-ai-library'
 
 NAV = [
     ('../index.html', 'الرئيسية', ''),

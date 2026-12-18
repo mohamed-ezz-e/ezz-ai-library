@@ -17,7 +17,7 @@ import subprocess
 import sys
 import tempfile
 
-SITE = 'https://ezz-ai-library.netlify.app'
+SITE = 'https://mohamed-ezz-e.github.io/ezz-ai-library'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
           'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
@@ -55,7 +55,7 @@ TEMPLATE = """<!doctype html>
   </div>
   <div class="bottom">
     <div class="names">__NAMES__</div>
-    <div class="url">ezz-ai-library.netlify.app</div>
+    <div class="url">mohamed-ezz-e.github.io/ezz-ai-library</div>
   </div>
 </div></body></html>
 """
