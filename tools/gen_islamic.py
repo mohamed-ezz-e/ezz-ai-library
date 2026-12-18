@@ -659,6 +659,7 @@ def build_assistant(d):
             '<p>أداة معرفية تعرض لك ما تجده في المصادر الموثقة ونص المصحف، وتربط كل نتيجة بمصدرها، وتقول بصراحة عندما لا تجد. ليست مفتيًا ولا تصدر حكمًا.</p>'
             '</div></section>'
             '<section class="isl-sec"><div class="wrap">'
+            '<div class=\"isl-note\" style=\"margin-bottom:14px\"><b>قبل ما تكتب:</b> سؤالك بيتبعت لخدمة ذكاء اصطناعي مجانية (Cloudflare) عشان تصيغ الإجابة، فما تكتبش بيانات شخصية ولا بيانات شغل (أسماء، أرقام، عناوين، مستندات، تفاصيل خاصة). البحث في مصادر القسم بيشتغل على جهازك من غير ما يتبعت أي حاجة لأي جهة.</div>'
             '<form id="aform" class="reader-row" style="margin-bottom:12px">'
             '<div style="flex:1"><label for="aq">سؤالك أو موضوعك</label>'
             '<input id="aq" type="search" placeholder="مثال: آيات عن الصبر، البخاري 1، تفسير 2:255"></div>'
