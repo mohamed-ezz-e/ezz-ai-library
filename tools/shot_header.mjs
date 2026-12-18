@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1280, height: 300 }, locale: 'ar-EG' })).newPage();
+await p.goto('https://mohamed-ezz-e.github.io/ezz-ai-library/index.html', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(1200);
+await (await p.$('header.hdr')).screenshot({ path: '/downloads/home-header-1280.png' });
+const p2 = await (await b.newContext({ viewport: { width: 1180, height: 400 }, locale: 'ar-EG' })).newPage();
+await p2.goto('https://mohamed-ezz-e.github.io/ezz-ai-library/index.html', { waitUntil: 'domcontentloaded' });
+await p2.waitForTimeout(1000);
+await (await p2.$('header.hdr')).screenshot({ path: '/downloads/home-header-1180.png' });
+console.log('ok');
+await b.close();
