@@ -101,6 +101,8 @@ CSS = """
 .ayah{background:#FBF8F1;border:1px solid #E8DFC9;border-radius:12px;padding:14px 16px;margin:10px 0}
 .ayah-t{font-size:20px;line-height:2;color:#0A1A33}
 .ayah-m{font-size:13px;color:#5B6577;margin-top:8px}
+.ai-box{margin:0 0 18px}
+.ai-answer{background:#F4F8FF;border:1px solid #CBDDF5;border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.9;color:#0A1A33}
 """
 
 
@@ -507,7 +509,7 @@ ASSISTANT_JS = """
     var STOP = {'عن':'1','في':'1','من':'1','على':'1','الى':'1','إلى':'1','ما':'1','هل':'1','ايات':'1','آيات':'1','ايه':'1','آية':'1','سوره':'1','سورة':'1','تفسير':'1','حديث':'1','احاديث':'1','أحاديث':'1','عن':'1','هو':'1','هي':'1','التي':'1','الذي':'1','مع':'1','او':'1','أو':'1','ثم':'1','قد':'1','لا':'1','كل':'1'};
     var tokens = norm(raw).split(' ').filter(function(t){ return t.length > 1 && !STOP[t]; });
     if (!tokens.length) tokens = norm(raw).split(' ').filter(function(t){ return t.length > 1; });
-    var parts = [], V = [], H = [], S = [];
+    var parts = [], V = [], H = [], S = [], CTX = [];
     out.innerHTML = note('جارٍ البحث في المصادر…');
     var jobs = [];
 
@@ -555,6 +557,7 @@ ASSISTANT_JS = """
         }).catch(function(){ return []; });
     }).then(function(verses){
       if (verses.length) {
+        verses.forEach(function(v){ CTX.push('آية ' + v.key + ' (' + v.surah + '): ' + v.text); });
         V.push(block('آيات مطابقة (نص المصحف كما ورد من Quran.com)',
           verses.map(verseCard).join('') + note('النص معروض كما ورد، والمكتبة لا تعدّل فيه. التفسير ليس جزءًا من الآية؛ لقراءة التفسير استخدم صفحة التفاسير.')));
       }
@@ -575,6 +578,7 @@ ASSISTANT_JS = """
         .then(function(d){
           var h = (d.hadiths && d.hadiths[0]) || {};
           if (!h.text) return;
+          CTX.push('حديث ' + bookName + ' رقم ' + n + ': ' + h.text);
           H.push(block('حديث من ' + esc(bookName) + ' رقم ' + esc(n),
             '<div class="hadith-text">' + esc(h.text) + '</div>' +
             note('النص من مجموعة hadith-api المفتوحة المنقولة عن Sunnah.com. درجة الحديث (صحيح/حسن/ضعيف) لا تُستنتج من هنا؛ تُطلب من كتب التخريج وأحكام العلماء، كالدرر السنية أو Sunnah.com.')));
@@ -586,6 +590,7 @@ ASSISTANT_JS = """
     // 3) sources from the verified index
     var srcs = findSources(tokens);
     if (srcs.length) {
+      srcs.forEach(function(x){ CTX.push('مصدر: ' + x.name + ' — ' + x.coverage + ' (الرابط: ' + x.url + '، ' + (x.manual ? 'تحقق يدويًا' : 'تحقق') + ': ' + x.verified + ')'); });
       S.push(block('مصادر موثقة في المكتبة', srcs.map(sourceCard).join('')));
     }
 
@@ -602,7 +607,28 @@ ASSISTANT_JS = """
              'ليست مفتيًا، ولا تصدر حكمًا شرعيًا، ولا تنسب حديثًا إلى النبي ﷺ بغير مصدره. ' +
              'في الفتاوى الشخصية والنزاعات الأسرية والمواريث راجع جهة إفتاء معتمدة، مثل المواقع المدرجة في قسم الأسئلة والأجوبة.')));
       out.innerHTML = parts.join('');
+      if (CTX.length) askModel(raw, CTX.join(' | '));
     });
+  }
+
+  var ENDPOINT = 'https://ezz-islamic-ai.dmohamedomar7.workers.dev/';
+  function askModel(question, ctx){
+    var box = document.createElement('div');
+    box.className = 'ai-box';
+    out.insertBefore(box, out.firstChild);
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: question, context: ctx })
+    }).then(function(r){
+      if (!r.ok) throw 0;
+      return r.json();
+    }).then(function(d){
+      if (!d || !d.answer) { box.remove(); return; }
+      box.innerHTML = block('إجابة المساعد الآلية',
+        '<p class="ai-answer">' + esc(d.answer) + '</p>' +
+        note('هذه صياغة آلية مبنية على المقتطفات المعروضة في هذه الصفحة فقط. راجعها في المصادر والآيات أدناه؛ المعتمد هو نص المصدر لا الصياغة.'));
+    }).catch(function(){ box.remove(); });
   }
   btn.addEventListener('click', run);
   document.getElementById('aform').addEventListener('submit', function(e){ e.preventDefault(); run(); });
