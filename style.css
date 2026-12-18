@@ -230,6 +230,15 @@ body[data-page="home"] .stat span em{display:block;font-style:normal;font-size:.
 .grid-sections--home .scard p.sen{margin:0;font-size:.66rem;font-weight:700;color:var(--gold);direction:ltr;text-align:right;letter-spacing:.03em;display:block;-webkit-line-clamp:unset;overflow:visible}
 .grid-sections--home .scard .scnt{margin-top:auto;padding-top:.65rem;border-top:1px solid #EFF2F7;font-size:.72rem;font-weight:600;color:var(--muted-2);letter-spacing:0}
 .grid-sections--home .scard .scnt em{display:block;font-style:normal;font-size:.63rem;color:#9AA7B8;direction:ltr;text-align:right}
+/* the home nav carries eleven links; tighten spacing below 1400px so the header cannot overflow */
+@media (max-width:1400px){
+  body[data-page="home"] .nav{gap:0}
+  body[data-page="home"] .nav a{font-size:.74rem;padding:.35rem .3rem}
+}
+/* below this width even the tightened row is wider than the viewport: let it wrap instead of overflowing */
+@media (max-width:1240px){
+  body[data-page="home"] .nav{flex-wrap:wrap;justify-content:flex-end;row-gap:.2rem}
+}
 @media (max-width:1000px){.grid-sections--home{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.grid-sections--home{grid-template-columns:1fr;gap:.75rem}.sec-head--home{flex-direction:column;align-items:flex-start;gap:.7rem}}
 /* quick access band: ready-made paths + studies library */
