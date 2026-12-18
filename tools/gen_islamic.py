@@ -31,6 +31,7 @@ NAV = [
     ('../catalog/index.html', 'الفهرس الشامل', ''),
     ('../laws/index.html', 'القوانين', ''),
     ('search.html', 'بحث في القسم', 'search'),
+    ('assistant.html', 'المساعد الذكي', 'assistant'),
     ('../catalog/search.html', 'البحث', ''),
 ]
 
@@ -420,6 +421,218 @@ def build_search(d):
                 body, script, path='islamic/search.html')
 
 
+
+ASSISTANT_JS = """
+<script>
+(function(){
+  var SRC = window.ISL_SRC || [];
+  var q = document.getElementById('aq'), out = document.getElementById('aout'), btn = document.getElementById('ago');
+  var BOOKS = {'البخاري':'bukhari','صحيح البخاري':'bukhari','مسلم':'muslim','صحيح مسلم':'muslim',
+    'أبو داود':'abudawud','ابو داود':'abudawud','الترمذي':'tirmidhi','النسائي':'nasai','ابن ماجه':'ibnmajah',
+    'مالك':'malik','الموطأ':'malik','النووية':'nawawi','القدسية':'qudsi'};
+  function norm(s){
+    return (s||'').toString().replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+      .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A')
+      .replace(/\u0629/g,'\u0647').replace(/\s+/g,' ').trim().toLowerCase();
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function block(title, inner){ return '<section class="ans-block"><h3>'+title+'</h3>'+inner+'</section>'; }
+  function note(t){ return '<p class="reader-note">'+t+'</p>'; }
+
+  var editions = null;
+  function getEditions(){
+    if (editions) return Promise.resolve(editions);
+    return fetch('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions.json')
+      .then(function(r){ return r.json(); })
+      .then(function(d){ editions = d; return d; });
+  }
+  var chapters = null;
+  function getChapters(){
+    if (chapters) return Promise.resolve(chapters);
+    return fetch('https://api.quran.com/api/v4/chapters?language=ar')
+      .then(function(r){ return r.json(); })
+      .then(function(d){ chapters = d.chapters || []; return chapters; });
+  }
+
+  function verseCard(v){
+    return '<div class="ayah"><div class="ayah-t">'+esc(v.text||'')+'</div>'+
+      '<div class="ayah-m">سورة '+esc(v.surah||'')+' — الآية '+esc(v.number||'')+
+      ' · <a href="https://quran.com/'+esc(v.key)+'" target="_blank" rel="noopener">النص والمصدر على Quran.com</a></div></div>';
+  }
+
+  function findSources(tokens){
+    var hits = [];
+    SRC.forEach(function(s){
+      var hay = norm([s.name, s.name_en, s.type, s.coverage, s.sub_ar].join(' '));
+      var score = 0;
+      tokens.forEach(function(t){
+        if (hay.indexOf(t) >= 0) { score += 2; if (norm(s.name).indexOf(t) >= 0) score += 3; }
+      });
+      if (score > 0 && score >= tokens.length * 2) hits.push({s: score, x: s});
+    });
+    hits.sort(function(a,b){ return b.s - a.s; });
+    return hits.slice(0, 6).map(function(h){ return h.x; });
+  }
+
+  function sourceCard(s){
+    return '<article class="src"><div class="src-h"><span class="src-id">'+esc(s.id)+'</span><h3>'+esc(s.name)+'</h3>'+
+      (s.name_en ? '<span class="en">'+esc(s.name_en)+'</span>' : '')+'</div>'+
+      '<p>'+esc(s.coverage)+'</p>'+
+      '<div class="src-meta"><span class="tag">'+esc(s.sub_ar)+'</span><span class="tag">'+esc(s.type)+'</span>'+
+      (s.manual ? '<span class="tag manual">متحقق يدويًا</span>' : '')+'</div>'+
+      '<div class="src-foot"><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.url.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a>'+
+      '<span class="chk">'+(s.manual?'تحقق يدويًا':'تحقق')+': '+esc(s.verified)+'</span></div></article>';
+  }
+
+  function run(){
+    var raw = q.value.trim();
+    if (raw.length < 3) { out.innerHTML = note('اكتب سؤالك أو موضوعك أولًا (٣ أحرف على الأقل).'); return; }
+    var STOP = {'عن':'1','في':'1','من':'1','على':'1','الى':'1','إلى':'1','ما':'1','هل':'1','ايات':'1','آيات':'1','ايه':'1','آية':'1','سوره':'1','سورة':'1','تفسير':'1','حديث':'1','احاديث':'1','أحاديث':'1','عن':'1','هو':'1','هي':'1','التي':'1','الذي':'1','مع':'1','او':'1','أو':'1','ثم':'1','قد':'1','لا':'1','كل':'1'};
+    var tokens = norm(raw).split(' ').filter(function(t){ return t.length > 1 && !STOP[t]; });
+    if (!tokens.length) tokens = norm(raw).split(' ').filter(function(t){ return t.length > 1; });
+    var parts = [], V = [], H = [], S = [];
+    out.innerHTML = note('جارٍ البحث في المصادر…');
+    var jobs = [];
+
+    // 1) verses
+    var refMatch = raw.match(/(\d{1,3})\s*[:\u0618\u066A]\s*(\d{1,3})/);
+    var surahHit = null;
+    var numMatch = raw.match(/(\d{1,3})/);
+    jobs.push(getChapters().then(function(chs){
+      if (refMatch) return {key: refMatch[1] + ':' + refMatch[2], q: null};
+      var nq = norm(raw);
+      for (var i = 0; i < chs.length; i++) {
+        if (nq.indexOf(norm(chs[i].name_arabic)) >= 0) { surahHit = chs[i]; break; }
+      }
+      if (surahHit && numMatch) return {key: surahHit.id + ':' + numMatch[1], q: null};
+      return {key: null, q: tokens.join(' ') || raw};
+    }).then(function(sel){
+      if (sel.key) {
+        return fetch('https://api.quran.com/api/v4/verses/by_key/' + sel.key + '?language=ar&fields=text_uthmani')
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            var v = d.verse; if (!v) return [];
+            var ch = (chapters||[]).filter(function(c){ return c.id === v.chapter_id; })[0] || {};
+            return [{key: v.verse_key, text: v.text_uthmani, surah: ch.name_arabic || v.verse_key.split(':')[0], number: v.verse_number}];
+          }).catch(function(){ return []; });
+      }
+      function qsearch(term){
+        return fetch('https://api.quran.com/api/v4/search?q=' + encodeURIComponent(term) + '&size=3&page=1')
+          .then(function(r){ return r.json(); })
+          .then(function(d){ return (d.search && d.search.results) || []; })
+          .catch(function(){ return []; });
+      }
+      return qsearch(sel.q).then(function(res){
+        if (res.length) return res;
+        var bare = sel.q.split(' ').map(function(w){ return w.replace(/^ال/, ''); }).join(' ').trim();
+        if (!bare || bare === sel.q) return res;
+        return qsearch(bare);
+      })
+        .then(function(res){
+          return res.slice(0,3).map(function(x){
+            var key = x.verse_key || '';
+            var chId = parseInt(key.split(':')[0], 10);
+            var ch = (chapters||[]).filter(function(c){ return c.id === chId; })[0] || {};
+            return {key: key, text: x.text, surah: ch.name_arabic || key.split(':')[0], number: key.split(':')[1]};
+          });
+        }).catch(function(){ return []; });
+    }).then(function(verses){
+      if (verses.length) {
+        V.push(block('آيات مطابقة (نص المصحف كما ورد من Quran.com)',
+          verses.map(verseCard).join('') + note('النص معروض كما ورد، والمكتبة لا تعدّل فيه. التفسير ليس جزءًا من الآية؛ لقراءة التفسير استخدم صفحة التفاسير.')));
+      }
+    }));
+
+    // 2) hadith by book + number
+    jobs.push((function(){
+      var bookKey = null, bookName = '';
+      Object.keys(BOOKS).forEach(function(k){ if (norm(raw).indexOf(norm(k)) >= 0) { bookKey = BOOKS[k]; bookName = k; } });
+      if (!bookKey || !numMatch) return Promise.resolve();
+      var n = numMatch[1];
+      return getEditions().then(function(ed){
+        var col = ((ed[bookKey] || {}).collection || []).filter(function(c){ return c.language === 'Arabic'; })[0];
+        if (!col) throw 0;
+        return fetch('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/' + col.name + '/' + n + '.min.json');
+      })
+        .then(function(r){ if (!r || !r.ok) throw 0; return r.json(); })
+        .then(function(d){
+          var h = (d.hadiths && d.hadiths[0]) || {};
+          if (!h.text) return;
+          H.push(block('حديث من ' + esc(bookName) + ' رقم ' + esc(n),
+            '<div class="hadith-text">' + esc(h.text) + '</div>' +
+            note('النص من مجموعة hadith-api المفتوحة المنقولة عن Sunnah.com. درجة الحديث (صحيح/حسن/ضعيف) لا تُستنتج من هنا؛ تُطلب من كتب التخريج وأحكام العلماء، كالدرر السنية أو Sunnah.com.')));
+        }).catch(function(){
+          H.push(block('حديث من ' + esc(bookName) + ' رقم ' + esc(n), note('لا يوجد حديث بهذا الرقم في هذا الكتاب في المجموعة المتاحة، أو تعذّر التحميل.')));
+        });
+    })());
+
+    // 3) sources from the verified index
+    var srcs = findSources(tokens);
+    if (srcs.length) {
+      S.push(block('مصادر موثقة في المكتبة', srcs.map(sourceCard).join('')));
+    }
+
+    Promise.all(jobs).then(function(){
+      parts = V.concat(H).concat(S);
+      if (!parts.length) {
+        parts.push(block('ما وجدته',
+          note('لم أجد في المصادر الموثقة داخل المكتبة، ولا في نص المصحف، ما يجيب عن هذا السؤال كما هو مكتوب. ' +
+               'جرّب صياغة أقصر أو كلمة مفتاحية واحدة (مثل: الصلاة، الصبر، المهدي، مخطوطات)، أو ابحث في صفحة البحث داخل القسم.') +
+          note('لا أخمّن ولا أُنشئ جوابًا من عندي: ما لا يوجد له مصدر عندي، لا أقدّمه.')));
+      }
+      parts.push(block('حدود هذه الأداة',
+        note('هذه أداة استرجاع معرفي: تعرض نصوصًا وآيات ومصادر موثقة، وتقول بصراحة عندما لا تجد. ' +
+             'ليست مفتيًا، ولا تصدر حكمًا شرعيًا، ولا تنسب حديثًا إلى النبي ﷺ بغير مصدره. ' +
+             'في الفتاوى الشخصية والنزاعات الأسرية والمواريث راجع جهة إفتاء معتمدة، مثل المواقع المدرجة في قسم الأسئلة والأجوبة.')));
+      out.innerHTML = parts.join('');
+    });
+  }
+  btn.addEventListener('click', run);
+  document.getElementById('aform').addEventListener('submit', function(e){ e.preventDefault(); run(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
+    c.addEventListener('click', function(){ q.value = c.textContent; run(); });
+  });
+})();
+</script>
+"""
+
+
+def build_assistant(d):
+    subs = d['subsections']
+    src = []
+    for s in subs:
+        for x in s['sources']:
+            src.append({'id': x['id'], 'name': x['name'], 'name_en': x.get('name_en',''),
+                        'sub_ar': s['ar'], 'type': x['type'], 'coverage': x['coverage'],
+                        'url': x['url'], 'manual': bool(x.get('manual')), 'verified': x['verified']})
+    data = json.dumps(src, ensure_ascii=False).replace('</', '<\\/')
+    chips = ['الصلاة', 'الصبر', 'المهدي', 'تفسير آية الكرسي', 'البخاري 1', 'أذكار الصباح']
+    body = ('<section class="isl-hero" style="padding:38px 0 30px"><div class="wrap">'
+            '<a class="isl-back" href="index.html" style="color:#C8A45C">→ رجوع إلى القسم الإسلامي</a>'
+            '<h1 style="font-size:30px">المساعد الإسلامي الذكي<span>Ezz Islamic AI Assistant</span></h1>'
+            '<p>معرفة موثوقة.. وفهم صحيح.. وهداية بالعلم.</p>'
+            '<p>أداة معرفية تعرض لك ما تجده في المصادر الموثقة ونص المصحف، وتربط كل نتيجة بمصدرها، وتقول بصراحة عندما لا تجد. ليست مفتيًا ولا تصدر حكمًا.</p>'
+            '</div></section>'
+            '<section class="isl-sec"><div class="wrap">'
+            '<form id="aform" class="reader-row" style="margin-bottom:12px">'
+            '<div style="flex:1"><label for="aq">سؤالك أو موضوعك</label>'
+            '<input id="aq" type="search" placeholder="مثال: آيات عن الصبر، البخاري 1، تفسير 2:255"></div>'
+            '<div><button id="ago" type="submit">ابحث</button></div></form>'
+            '<p class="reader-note">جرّب: ' + ''.join('<button type="button" class="chip">%s</button> ' % esc(c) for c in chips) + '</p>'
+            '<div id="aout"></div>'
+            '<div class="isl-note" style="margin-top:22px"><b>قواعد هذه الأداة:</b>'
+            '<ul><li>لا تختلق آية ولا حديثًا ولا مرجعًا؛ كل ما تعرضه إما نص من مصدره أو بطاقة مصدر موثقة.</li>'
+            '<li>تفصل بين نص الآية والتفسير والاجتهاد البشري.</li>'
+            '<li>لا تصدر فتوى ولا حكمًا، ولا تجزم في الغيب إلا بما ثبت بدليل.</li>'
+            '<li>حين لا تجد مصدرًا تقول ذلك صراحة ولا تخمّن.</li>'
+            '<li>درجة الحديث لا تُستنتج منها؛ تُنسب إلى العالم ومرجعه.</li></ul></div>'
+            '</div></section>')
+    script = '<script>window.ISL_SRC = %s;</script>%s' % (data, ASSISTANT_JS)
+    return page('المساعد الإسلامي الذكي — مكتبة عز',
+                'المساعد الإسلامي الذكي في مكتبة عز: بحث واسترجاع من مصادر موثقة، مع مصدر كل نتيجة وحالة تحققه.',
+                body, script, path='islamic/assistant.html')
+
+
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 
 
@@ -434,7 +647,8 @@ def ar_date(d):
 def main(argv):
     d = json.load(open(DATA, encoding='utf-8'))
     os.makedirs(OUT, exist_ok=True)
-    files = {'islamic.css': CSS, 'index.html': build_index(d), 'search.html': build_search(d)}
+    files = {'islamic.css': CSS, 'index.html': build_index(d), 'search.html': build_search(d),
+             'assistant.html': build_assistant(d)}
     for sub in d['subsections']:
         files['%s.html' % sub['key']] = build_sub(d, sub)
     check = '--check' in argv
