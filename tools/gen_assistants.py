@@ -209,6 +209,7 @@ def page(p, items):
         '<div class="isl-note" style="margin-bottom:18px"><b>رسالة الترحيب:</b><p>%s</p>'
         '<p class="reader-note">إجاباتي من مصادر هذا القسم الموثقة فقط، وباسم كل مصدر. لو مش موجود في مصادر القسم أقولك بصراحة، '
         'وأرشدك للمساعد المتخصص. مش بديل عن المفتي أو المحامي، ومش باخترع مرجعًا ولا رقم مادة ولا رابطًا.</p></div>'
+        '%s'
         '<form id="aform" class="reader-row" style="margin-bottom:12px">'
         '<div style="flex:1"><label for="aq">سؤالك في %s</label>'
         '<input id="aq" type="search" placeholder="اكتب سؤالك أو موضوعك"></div>'
@@ -223,7 +224,12 @@ def page(p, items):
         '<footer class="ftr"><div class="wrap ftr-in"><div>مكتبة عز للذكاء الاصطناعي · %s</div>'
         '<div class="fl"><a href="index.html">كل المساعدين</a><a href="../%s">صفحة القسم</a>'
         '<a href="../index.html">المكتبة</a></div></div></footer>'
-    ) % (esc(sec), esc(bot), esc(sec), esc(scope), greeting, esc(sec),
+    ) % (esc(sec), esc(bot), esc(sec), esc(scope), greeting,
+         ('<div class="isl-note" style="margin-bottom:16px"><b>قارئ القرآن والتفسير والحديث:</b> '
+          'للبحث في نص المصحف وآية برقمها وحديث بالكتاب والرقم، افتح '
+          '<a href="../islamic/assistant.html">المساعد الإسلامي الكامل</a> — نفس القسم، مع محركات الآيات والأحاديث.</div>'
+          if pid == 'islamic' else ''),
+         esc(sec),
          'القانوني يعرض نص المادة ومرجعها ولا يقدم رأيًا قانونيًا.' if pid == 'laws' else
          ('درجة الحديث تُنسب إلى العالم ومرجعه، ولا فتوى.' if pid == 'islamic' else
           'لا يقدم رأيًا قانونيًا ولا فتوى.'),
