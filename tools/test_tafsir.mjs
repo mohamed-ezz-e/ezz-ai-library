@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1280, height: 1100 }, locale: 'ar-EG' })).newPage();
+const errs=[]; p.on('pageerror', e=>errs.push(String(e).slice(0,140)));
+await p.goto('http://localhost:8074/islamic/tafsir.html', { waitUntil: 'domcontentloaded' });
+await p.waitForFunction(() => document.querySelectorAll('#ms option').length > 100, { timeout: 25000 });
+await p.selectOption('#ms','1'); await p.fill('#ma','1'); await p.click('#mgo');
+await p.waitForFunction(() => document.querySelectorAll('.tsf-card').length >= 7, { timeout: 45000 });
+const cards = await p.$$eval('.tsf-card', els => els.map(e => ({ name: e.querySelector('header b').innerText, author: e.querySelector('header span').innerText, chars: e.querySelector('.tsf-text').innerText.length, src: e.querySelector('footer a').href })));
+const stat = await p.innerText('#mstat');
+await p.screenshot({ path: '/downloads/tafsir-compare.png' });
+console.log(JSON.stringify({ errs, stat, count: cards.length, cards }, null, 1));
+await b.close();

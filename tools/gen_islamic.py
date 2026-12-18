@@ -101,6 +101,14 @@ CSS = """
 .ayah{background:#FBF8F1;border:1px solid #E8DFC9;border-radius:12px;padding:14px 16px;margin:10px 0}
 .ayah-t{font-size:20px;line-height:2;color:#0A1A33}
 .ayah-m{font-size:13px;color:#5B6577;margin-top:8px}
+.tsf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:820px){.tsf-grid{grid-template-columns:1fr}}
+.tsf-card{background:#fff;border:1px solid #E2E7EF;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column}
+.tsf-card header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid #EEF1F6;padding-bottom:8px;margin-bottom:8px}
+.tsf-card header b{color:#0A1A33;font-size:16px}
+.tsf-card header span{color:#7A8394;font-size:12px}
+.tsf-text{font-size:15px;line-height:1.95;color:#22334A;max-height:340px;overflow:auto;white-space:pre-wrap}
+.tsf-card footer{margin-top:10px;font-size:12px}
 .ai-box{margin:0 0 18px}
 .ai-answer{background:#F4F8FF;border:1px solid #CBDDF5;border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.9;color:#0A1A33}
 """
@@ -248,18 +256,99 @@ HADITH_JS = """
 </script>
 """
 
+
+MULTI_TAFSIR_HTML = ('<div class="reader"><div class="reader-row">'
+  '<div><label for="ms">السورة</label><select id="ms"></select></div>'
+  '<div><label for="ma">رقم الآية</label><input id="ma" type="number" min="1" value="1"></div>'
+  '<div><button id="mgo">اعرض التفاسير</button></div></div>'
+  '<div class="reader-note" id="mstat">اختر السورة ورقم الآية لعرض التفاسير السبعة جنبًا إلى جنب.</div>'
+  '<div id="mout" class="tsf-grid"></div>'
+  '<p class="reader-note">النصوص تُجلب لحظة الطلب من واجهة Quran.com المفتوحة (api.quran.com)، وتُعرض باسم كل تفسير ومؤلفه مع رابط مصدره، والحقوق لأصحابها. '
+  'تُخزَّن نسخة في متصفحك لتسريع العرض في المرات التالية، ولا تُرسل إلى أي جهة.</p>'
+  '<p class="reader-note"><b>تفسير الجلالين غير متاح بالنص العربي في هذه الواجهة</b>، فلم نستبدله بغيره ولم ننقل نصه من مصدر غير مرخّص؛ يمكن قراءته على Quran.com مباشرة.</p></div>')
+
+MULTI_TAFSIR_JS = """
+<script>
+(function(){
+  var TAFSIRS = [
+    {id:94, name:'تفسير البغوي', author:'الإمام البغوي'},
+    {id:16, name:'التفسير الميسر', author:'إصدار مجمع الملك فهد لطباعة المصحف الشريف'},
+    {id:93, name:'التفسير الوسيط', author:'كما يعرّفه المصدر: Waseet'},
+    {id:90, name:'تفسير القرطبي', author:'الإمام القرطبي'},
+    {id:15, name:'تفسير الطبري', author:'الإمام الطبري'},
+    {id:14, name:'تفسير ابن كثير', author:'الحافظ ابن كثير'},
+    {id:91, name:'تفسير السعدي', author:'الشيخ عبد الرحمن السعدي'}
+  ];
+  var sel=document.getElementById('ms'), num=document.getElementById('ma'), out=document.getElementById('mout'),
+      stat=document.getElementById('mstat'), btn=document.getElementById('mgo'), chapters=null;
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function toText(html){
+    var d=document.createElement('div'); d.innerHTML=html||'';
+    var t=(d.innerText||d.textContent||''); return t.split(String.fromCharCode(10)).join(String.fromCharCode(10)).trim();
+  }
+  function cached(key,id){
+    try{
+      var raw=localStorage.getItem('tsf2:'+key+':'+id);
+      if(!raw) return null;
+      var o=JSON.parse(raw);
+      if(Date.now()-o.t > 1000*60*60*24*30) return null;
+      return o.text;
+    }catch(e){ return null; }
+  }
+  function save(key,id,text){
+    try{ localStorage.setItem('tsf2:'+key+':'+id, JSON.stringify({t:Date.now(), text:text})); }catch(e){}
+  }
+  function card(t, key, text){
+    return '<article class="tsf-card"><header><b>'+esc(t.name)+'</b><span>'+esc(t.author)+'</span></header>'+
+      '<div class="tsf-text">'+esc(text).split(String.fromCharCode(10)).join('<br>')+'</div>'+
+      '<footer><a href="https://quran.com/'+key+'/tafsirs/'+t.id+'" target="_blank" rel="noopener">المصدر: Quran.com — '+esc(t.name)+'</a></footer></article>';
+  }
+  function load(){
+    var s=sel.value, a=num.value||1, key=s+':'+a;
+    stat.textContent='جارٍ تحميل التفاسير…';
+    out.innerHTML='';
+    var done=0, cards=[];
+    TAFSIRS.forEach(function(t){
+      var c=cached(key,t.id);
+      if(c!==null){ done++; cards.push({t:t,text:c}); if(done===TAFSIRS.length) render(cards,key); return; }
+      fetch('https://api.quran.com/api/v4/tafsirs/'+t.id+'/by_ayah/'+key)
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){
+          var text = d && d.tafsir ? toText(d.tafsir.text) : '';
+          if(text) save(key,t.id,text);
+          done++; cards.push({t:t,text:text||'لم يُرجِع المصدر نصًا لهذه الآية.'});
+          if(done===TAFSIRS.length) render(cards,key);
+        }).catch(function(){
+          done++; cards.push({t:t,text:'تعذّر التحميل من المصدر. جرّب تحديث الصفحة.'});
+          if(done===TAFSIRS.length) render(cards,key);
+        });
+    });
+  }
+  function render(cards,key){
+    cards.sort(function(a,b){ return TAFSIRS.findIndex(function(x){return x.id===a.t.id}) - TAFSIRS.findIndex(function(x){return x.id===b.t.id}); });
+    stat.textContent = 'الآية ' + key + ' — ' + cards.length + ' تفسيرًا، كل واحد بمصدره.';
+    out.innerHTML = cards.map(function(c){ return card(c.t,key,c.text); }).join('');
+  }
+  btn.addEventListener('click', load);
+  fetch('https://api.quran.com/api/v4/chapters?language=ar').then(function(r){return r.json()}).then(function(d){
+    chapters=d.chapters||[];
+    chapters.forEach(function(c){
+      var o=document.createElement('option'); o.value=c.id; o.textContent=c.id+' — '+c.name_arabic+' ('+c.verses_count+' آية)';
+      sel.appendChild(o);
+    });
+    sel.value='1';
+  }).catch(function(){ stat.textContent='تعذّر تحميل قائمة السور. جرّب تحديث الصفحة.'; });
+})();
+</script>
+"""
+
 READERS = {
     'quran': ('<div class="reader"><div class="reader-row">'
               '<div><label for="surah">اختر السورة</label><select id="surah"></select></div>'
               '<div><button id="qgo">اعرض</button></div></div>'
               '<div class="reader-out" id="qout"><p class="reader-note">اختر سورة ثم اضغط «اعرض». النص يُجلب لحظة الطلب من واجهة Quran.com، ولا يُخزَّن في المكتبة.</p></div>'
               '<p class="reader-note">نص المصحف يُعرض كما ورد من المصدر، والمكتبة لا تعدّل فيه ولا تختصر منه.</p></div>', QURAN_JS),
-    'tafsir': ('<div class="reader"><div class="reader-row">'
-               '<div><label for="ts">السورة</label><select id="ts"></select></div>'
-               '<div><label for="ta">رقم الآية</label><input id="ta" type="number" min="1" value="1"></div>'
-               '<div><button id="tgo">اعرض التفسير</button></div></div>'
-               '<div class="reader-out" id="tout"><p class="reader-note">اختر السورة ورقم الآية. التفسير المعروض هو «التفسير الميسر» من مجموعة مفتوحة، ويُعرض بجواره رابط لمقارنة التفاسير.</p></div>'
-               '<p class="reader-note">المكتبة تعرض التفسير المنسوب لصاحبه ولا تنسب رأيًا إلى عالم بغير مصدر، والخلاف بين المفسرين يُعرض بالرجوع إلى كتبهم.</p></div>', TAFSIR_JS),
+    'tafsir': (MULTI_TAFSIR_HTML, MULTI_TAFSIR_JS),
     'hadith': ('<div class="reader"><div class="reader-row">'
                '<div><label for="hb">الكتاب</label><select id="hb"><option value="">…</option></select></div>'
                '<div><label for="hn">رقم الحديث</label><input id="hn" type="number" min="1" value="1"></div>'
