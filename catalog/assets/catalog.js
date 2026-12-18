@@ -161,7 +161,7 @@
     if(f.q){
       var q=f.q.trim().toLowerCase();
       if(q){
-        var hay=(r.name+' '+(r.desc||'')+' '+(r.sub||'')+' '+(r.type||'')+' '+(r.id||'')).toLowerCase();
+        var hay=(r.name+' '+(r.en||'')+' '+(r.desc||'')+' '+(r.sub||'')+' '+(r.type||'')+' '+(r.id||'')+' '+(r.provider||'')+' '+(r.url||'')+' '+((r.tags||[]).join(' '))).toLowerCase();
         if(hay.indexOf(q)===-1) return false;
       }
     }

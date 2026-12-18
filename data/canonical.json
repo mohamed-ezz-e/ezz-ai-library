@@ -2421,7 +2421,8 @@
     "MEDIA-0039",
     "MEDIA-0040",
     "AI-0107",
-    "BOOK-0083"
+    "BOOK-0083",
+    "BOOK-0084"
    ]
   }
  },
@@ -43965,6 +43966,51 @@
    "order": {
     "catalog": 819,
     "library": 440
+   }
+  },
+  {
+   "eid": "BOOK-0084",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "id": "BOOK-0084",
+     "sec": "BOOK",
+     "secn": 17,
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "مستودع الرسائل الهندية",
+     "url": "https://shodhganga.inflibnet.ac.in",
+     "desc": "مستودع وطني للرسائل الجامعية الهندية (دكتوراه) بنصوصها الكاملة ومفتوحة الوصول، تديره INFLIBNET، وفيه أكتر من ٦٠٠ ألف رسالة.",
+     "country": "in",
+     "lang": "en",
+     "type": "مكتبة",
+     "cost": "free",
+     "checked": "2026-12-18",
+     "link": "ok",
+     "tier": "checked",
+     "status3": "works",
+     "studies_page": "index",
+     "studies_title": "مكتبة الدراسات — نظرة عامة",
+     "added": "2026-12-18",
+     "cost_ar": "مجاني",
+     "country_ar": "الهند",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "رابط مفحوص اليوم",
+     "provider": "INFLIBNET Centre (India)",
+     "tags": [
+      "رسائل جامعية",
+      "دكتوراه",
+      "الهند",
+      "مفتوح الوصول"
+     ],
+     "en": "Shodhganga (INFLIBNET)"
+    }
+   },
+   "links": [
+    "https://shodhganga.inflibnet.ac.in"
+   ],
+   "order": {
+    "catalog": 820
    }
   }
  ],

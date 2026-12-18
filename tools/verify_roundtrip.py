@@ -68,14 +68,14 @@ def main(root):
 
     expect = {
         ('library', 'resources'): 441, ('library', 'sections'): 11, ('library', 'subcategories'): 94,
-        ('catalog', 'records'): 820, ('catalog', 'sections'): 25, ('catalog', 'sections_live'): 14,
-        ('catalog', 'sections_partial'): 11, ('catalog', 'verified'): 577, ('catalog', 'checked'): 243,
-        ('catalog', 'link_works'): 787, ('catalog', 'link_review'): 30, ('catalog', 'link_down'): 3,
-        ('catalog', 'cost_free'): 470, ('catalog', 'cost_paid'): 32,
+        ('catalog', 'records'): 821, ('catalog', 'sections'): 25, ('catalog', 'sections_live'): 14,
+        ('catalog', 'sections_partial'): 11, ('catalog', 'verified'): 577, ('catalog', 'checked'): 244,
+        ('catalog', 'link_works'): 788, ('catalog', 'link_review'): 30, ('catalog', 'link_down'): 3,
+        ('catalog', 'cost_free'): 471, ('catalog', 'cost_paid'): 32,
         ('reconcile', 'exact_link_matches'): 437, ('reconcile', 'matched_by_name_only'): 4,
-        ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 363,
-        ('reconcile', 'catalog_only_entries'): 379, ('reconcile', 'catalog_distinct_links'): 800,
-        ('studies', 'sources'): 63, ('studies', 'prompts'): 71, ('studies', 'tools'): 15,
+        ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 364,
+        ('reconcile', 'catalog_only_entries'): 380, ('reconcile', 'catalog_distinct_links'): 801,
+        ('studies', 'sources'): 64, ('studies', 'prompts'): 71, ('studies', 'tools'): 15,
         ('studies', 'fields'): 5,
     }
     for (block, key), want in expect.items():
