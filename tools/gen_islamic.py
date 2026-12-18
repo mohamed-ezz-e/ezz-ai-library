@@ -114,33 +114,42 @@ FOOTER = ('<footer class="ftr"><div class="wrap ftr-in">'
           '</div></footer>')
 
 
-def page(title, desc, body, script=''):
+def page(title, desc, body, script='', path=''):
+    canon = ''
+    if path:
+        url = '%s/%s' % (SITE, path)
+        canon = ('<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n'
+                 % (url, url))
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             '<title>%s</title>\n<meta name="description" content="%s">\n'
             '<meta property="og:title" content="%s">\n'
             '<meta property="og:description" content="%s">\n'
+            '%s'
             '<link rel="icon" href="../favicon-32.png" sizes="32x32">\n'
             '<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n'
             '<link rel="stylesheet" href="../fonts.css">\n'
             '<link rel="stylesheet" href="../style.css">\n'
             '<link rel="stylesheet" href="islamic.css">\n</head><body>\n%s\n%s\n%s\n%s</body></html>\n'
-            % (esc(title), esc(desc), esc(title), esc(desc), header(), body, FOOTER, script))
+            % (esc(title), esc(desc), esc(title), esc(desc), canon, header(), body, FOOTER, script))
 
 
 def src_card(s):
     meta = [('tag', s['type']), ('tag', s['coverage']), ('tag ok', s['access'])]
     if s.get('license'):
         meta.append(('tag gold', s['license']))
+    if s.get('manual'):
+        meta.append(('tag manual', 'متحقق يدويًا'))
     tags = ''.join('<span class="%s">%s</span>' % (c, esc(t)) for c, t in meta)
     en = '<span class="en">%s</span>' % esc(s['name_en']) if s.get('name_en') else ''
     note = '<p>%s</p>' % esc(s['note']) if s.get('note') else ''
     return ('<article class="src"><div class="src-h"><span class="src-id">%s</span>'
             '<h3>%s</h3>%s</div>%s<div class="src-meta">%s</div>'
             '<div class="src-foot"><a href="%s" target="_blank" rel="noopener">%s</a>'
-            '<span class="chk">تحقق: %s</span></div></article>'
+            '<span class="chk">%s: %s</span></div></article>'
             % (esc(s['id']), esc(s['name']), en, note, tags, esc(s['url']),
-               esc(s['url'].replace('https://', '').replace('http://', '').rstrip('/')), esc(s['verified'])))
+               esc(s['url'].replace('https://', '').replace('http://', '').rstrip('/')),
+               'تحقق يدويًا' if s.get('manual') else 'تحقق', esc(s['verified'])))
 
 
 QURAN_JS = """
@@ -274,7 +283,7 @@ def build_index(d):
         '<section class="isl-sec"><div class="wrap">'
         '<h2>أقسام القسم العشرون</h2>'
         '<p class="lead">كل قسم صفحة مستقلة تجمع مصادره الموثقة، وكل مصدر يحمل نوعه وتغطيته وحقوق إتاحته وتاريخ تحقق فعلي. '
-        'المصادر التي لم تُفتح في الفحص الآلي اليوم لم تُدرَج، ومسجّلة في ملف المراجعة.</p>'
+        'التحقق آلي على الروابط التي تسمح به، ويدوي في متصفح لمواقع تحجب الفحص الآلي ويحمل وسم «متحقق يدويًا». ما لم يُفتح بأي من الطريقتين لم يُدرَج، ومسجّل في ملف المراجعة.</p>'
         '<div class="isl-grid">%s</div></div></section>'
         '<section class="isl-sec" style="padding-top:0"><div class="wrap">'
         '<div class="isl-note"><b>ضوابط هذا القسم — تُطبَّق على كل صفحة فيه:</b>'
@@ -291,7 +300,7 @@ def build_index(d):
            ''.join(cards)))
     return page('%s — مكتبة عز' % d['title_ar'],
                 'القسم الإسلامي والمعرفة الإيمانية في مكتبة عز: %s مصدرًا متحققًا في %s قسمًا، بفحص فعلي وتاريخ تحقق.'
-                % (arabic(t['verified']), arabic(t['subsections'])), body)
+                % (arabic(t['verified']), arabic(t['subsections'])), body, path='islamic/index.html')
 
 
 def build_sub(d, sub):
@@ -305,13 +314,13 @@ def build_sub(d, sub):
             '<p>%s مصدرًا متحققًا اليوم · آخر فحص %s</p></div></section>'
             '<section class="isl-sec"><div class="wrap">%s%s'
             '<h2 style="margin-top:26px">المصادر الموثقة</h2>'
-            '<p class="lead">كل مصدر فُتح فعليًا في متصفح اليوم وظهر بمحتواه. الروابط التي لم تُفتح لم تُدرَج هنا.</p>'
+            '<p class="lead">كل مصدر فُتح فعليًا وظهر بمحتواه: آليًا، أو يدويًا في متصفح مع وسم «متحقق يدويًا». الروابط التي لم تُفتح لم تُدرَج هنا.</p>'
             '%s</div></section>'
             % (esc(sub['ar']), esc(sub['en']), arabic(len(sub['sources'])), esc(ar_date(d['checked'])),
                reader_html, '', cards or '<div class="isl-note">لا يوجد مصدر متحقق لهذا القسم بعد.</div>'))
     return page('%s — القسم الإسلامي' % sub['ar'],
                 '%s: %s مصدرًا متحققًا في القسم الإسلامي بمكتبة عز.' % (sub['ar'], arabic(len(sub['sources']))),
-                body, reader_js)
+                body, reader_js, path='islamic/%s.html' % sub['key'])
 
 
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')

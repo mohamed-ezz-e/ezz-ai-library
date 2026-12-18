@@ -1,334 +1,292 @@
 {
- "checked": "2026-12-18",
- "rejected": [
-  {
-   "id": "QUR-06",
-   "sub": "quran",
-   "name": "مصحف المدينة الرقمي (جامعة الملك سعود)",
-   "url": "https://quran.ksu.edu.sa",
-   "status": 0
-  },
-  {
-   "id": "TAF-03",
-   "sub": "tafsir",
-   "name": "تفسير القرآن — جامعة الملك سعود",
-   "url": "https://quran.ksu.edu.sa/tafseer/",
-   "status": 0
-  },
-  {
-   "id": "HAD-06",
-   "sub": "hadith",
-   "name": "المكتبة العربية (al-maktaba)",
-   "url": "https://al-maktaba.org",
-   "status": 403
-  },
-  {
-   "id": "AQD-01",
-   "sub": "aqeedah",
-   "name": "العقيدة — الدرر السنية",
-   "url": "https://dorar.net/aqeedah",
-   "status": 403
-  },
-  {
-   "id": "AQD-03",
-   "sub": "aqeedah",
-   "name": "اللجنة الدائمة للبحوث العلمية والإفتاء",
-   "url": "https://www.aliftaa.net",
-   "status": 0
-  },
-  {
-   "id": "PRP-01",
-   "sub": "prophets",
-   "name": "قصة الإسلام — التاريخ الإسلامي",
-   "url": "https://islamstory.com",
-   "status": 523
-  },
-  {
-   "id": "PRP-03",
-   "sub": "prophets",
-   "name": "المكتبة الشاملة — كتب قصص الأنبياء",
-   "url": "https://shamela.ws",
-   "status": 403
-  },
-  {
-   "id": "SHB-01",
-   "sub": "sahaba",
-   "name": "الصحابة — قصة الإسلام",
-   "url": "https://islamstory.com",
-   "status": 0
-  },
-  {
-   "id": "SHB-02",
-   "sub": "sahaba",
-   "name": "سير أعلام النبلاء — المكتبة الشاملة",
-   "url": "https://shamela.ws",
-   "status": 403
-  },
-  {
-   "id": "SHB-03",
-   "sub": "sahaba",
-   "name": "الصحابة — الدرر السنية",
-   "url": "https://dorar.net",
-   "status": 403
-  },
-  {
-   "id": "FQH-01",
-   "sub": "fiqh",
-   "name": "الفقه — الدرر السنية",
-   "url": "https://dorar.net/fiqh",
-   "status": 403
-  },
-  {
-   "id": "FQH-03",
-   "sub": "fiqh",
-   "name": "كتب الفقه — المكتبة الشاملة",
-   "url": "https://shamela.ws",
-   "status": 403
-  },
-  {
-   "id": "UNS-01",
-   "sub": "unseen",
-   "name": "الغيبيات — الدرر السنية",
-   "url": "https://dorar.net/aqeedah",
-   "status": 403
-  },
-  {
-   "id": "MHD-01",
-   "sub": "mahdi",
-   "name": "أشراط الساعة — الدرر السنية",
-   "url": "https://dorar.net",
-   "status": 403
-  },
-  {
-   "id": "MHD-02",
-   "sub": "mahdi",
-   "name": "كتب الفتن والملاحم — المكتبة الشاملة",
-   "url": "https://shamela.ws",
-   "status": 403
-  },
-  {
-   "id": "HIS-01",
-   "sub": "history",
-   "name": "قصة الإسلام",
-   "url": "https://islamstory.com",
-   "status": 0
-  },
-  {
-   "id": "HIS-02",
-   "sub": "history",
-   "name": "البداية والنهاية — المكتبة الشاملة",
-   "url": "https://shamela.ws",
-   "status": 403
-  },
-  {
-   "id": "HIS-03",
-   "sub": "history",
-   "name": "المكتبة الرقمية القطرية",
-   "url": "https://www.qdl.qa",
-   "status": 403
-  },
-  {
-   "id": "HIS-04",
-   "sub": "history",
-   "name": "مكتبة الكونغرس — المخطوطات الإسلامية",
-   "url": "https://www.loc.gov/collections/islamic-manuscripts-from-north-africa/",
-   "status": 403
-  },
-  {
-   "id": "MSC-01",
-   "sub": "manuscripts",
-   "name": "المكتبة الرقمية القطرية — المخطوطات",
-   "url": "https://www.qdl.qa/en",
-   "status": 403
-  },
-  {
-   "id": "MSC-02",
-   "sub": "manuscripts",
-   "name": "مكتبة الكونغرس — عن المجموعة",
-   "url": "https://www.loc.gov/collections/islamic-manuscripts-from-north-africa/about-this-collection/",
-   "status": 403
-  },
-  {
-   "id": "MSC-04",
-   "sub": "manuscripts",
-   "name": "مكتبة تشيستر بيتي",
-   "url": "https://viewer.cbl.ie/viewer/",
-   "status": 200
-  },
-  {
-   "id": "MED-03",
-   "sub": "media",
-   "name": "طريق الإسلام",
-   "url": "https://ar.islamway.net",
-   "status": 200
-  },
-  {
-   "id": "SIR-01",
-   "sub": "seerah",
-   "name": "السيرة النبوية — قصة الإسلام",
-   "url": "https://islamstory.com",
-   "status": 0
-  },
-  {
-   "id": "SIR-02",
-   "sub": "seerah",
-   "name": "الرحيق المختوم — المكتبة الشاملة",
-   "url": "https://shamela.ws",
-   "status": 403
-  },
-  {
-   "id": "FAM-03",
-   "sub": "family",
-   "name": "فقه الأسرة — الدرر السنية",
-   "url": "https://dorar.net/fiqh",
-   "status": 403
-  },
-  {
-   "id": "AKH-02",
-   "sub": "akhlaq",
-   "name": "الأخلاق والآداب — الدرر السنية",
-   "url": "https://dorar.net",
-   "status": 403
-  },
-  {
-   "id": "DUA-01",
-   "sub": "dua",
-   "name": "الأذكار — الدرر السنية",
-   "url": "https://dorar.net/azkar",
-   "status": 403
-  },
-  {
-   "id": "DUA-03",
-   "sub": "dua",
-   "name": "الأذكار — إسلام ويب",
-   "url": "https://www.islamweb.net/ar/azkar/",
-   "status": 404
-  },
-  {
-   "id": "HAJ-01",
-   "sub": "hajj",
-   "name": "وزارة الحج والعمرة",
-   "url": "https://www.haj.gov.sa",
-   "status": 403
-  },
-  {
-   "id": "QA-04",
-   "sub": "qa",
-   "name": "اللجنة الدائمة للبحوث العلمية والإفتاء",
-   "url": "https://www.aliftaa.net",
-   "status": 0
-  },
-  {
-   "id": "RES-02",
-   "sub": "research",
-   "name": "المكتبة الشاملة",
-   "url": "https://shamela.ws",
-   "status": 403
-  },
-  {
-   "id": "RES-04",
-   "sub": "research",
-   "name": "بنك المعرفة المصري",
-   "url": "https://www.ekb.eg",
-   "status": 0
-  },
-  {
-   "id": "RES-05",
-   "sub": "research",
-   "name": "Directory of Open Access Journals",
-   "url": "https://doaj.org",
-   "status": 403
-  },
-  {
-   "id": "LRN-04",
-   "sub": "learn",
-   "name": "تعلّم القرآن — Quran.com",
-   "url": "https://quran.com/learn",
-   "status": 404
-  },
-  {
-   "id": "HIS-06",
-   "sub": "history",
-   "name": "طريق الإسلام — التاريخ",
-   "url": "https://ar.islamway.net/",
-   "status": 200
-  },
-  {
-   "id": "SHB-04",
-   "sub": "sahaba",
-   "name": "شبكة الألوكة — الشريعة",
-   "url": "https://www.alukah.net/sharia/",
-   "status": 403
-  },
-  {
-   "id": "SHB-06",
-   "sub": "sahaba",
-   "name": "طريق الإسلام — سير الصحابة",
-   "url": "https://ar.islamway.net/",
-   "status": 200
-  },
-  {
-   "id": "MHD-04",
-   "sub": "mahdi",
-   "name": "شبكة الألوكة — الشريعة",
-   "url": "https://www.alukah.net/sharia/",
-   "status": 403
-  },
-  {
-   "id": "UNS-03",
-   "sub": "unseen",
-   "name": "شبكة الألوكة — الشريعة",
-   "url": "https://www.alukah.net/sharia/",
-   "status": 403
-  },
-  {
-   "id": "MSC-05",
-   "sub": "manuscripts",
-   "name": "شبكة الألوكة — المخطوطات",
-   "url": "https://www.alukah.net/manuscripts/",
-   "status": 403
-  },
-  {
-   "id": "DUA-04",
-   "sub": "dua",
-   "name": "شبكة الألوكة — الشريعة",
-   "url": "https://www.alukah.net/sharia/",
-   "status": 403
-  },
-  {
-   "id": "DUA-05",
-   "sub": "dua",
-   "name": "طريق الإسلام — الأدعية والأذكار",
-   "url": "https://ar.islamway.net/",
-   "status": 200
-  },
-  {
-   "id": "FQH-05",
-   "sub": "fiqh",
-   "name": "شبكة الألوكة — الشريعة",
-   "url": "https://www.alukah.net/sharia/",
-   "status": 403
-  },
-  {
-   "id": "SIR-04",
-   "sub": "seerah",
-   "name": "شبكة الألوكة — السيرة",
-   "url": "https://www.alukah.net/sharia/",
-   "status": 403
-  },
-  {
-   "id": "LRN-06",
-   "sub": "learn",
-   "name": "شبكة الألوكة",
-   "url": "https://www.alukah.net/",
-   "status": 403
-  },
-  {
-   "id": "RES-06",
-   "sub": "research",
-   "name": "شبكة الألوكة — البحوث والدراسات",
-   "url": "https://www.alukah.net/",
-   "status": 403
-  }
- ]
+  "checked": "2026-12-18",
+  "rejected": [
+    {
+      "id": "QUR-06",
+      "sub": "quran",
+      "name": "مصحف المدينة الرقمي (جامعة الملك سعود)",
+      "url": "https://quran.ksu.edu.sa",
+      "status": 0
+    },
+    {
+      "id": "TAF-03",
+      "sub": "tafsir",
+      "name": "تفسير القرآن — جامعة الملك سعود",
+      "url": "https://quran.ksu.edu.sa/tafseer/",
+      "status": 0
+    },
+    {
+      "id": "HAD-06",
+      "sub": "hadith",
+      "name": "المكتبة العربية (al-maktaba)",
+      "url": "https://al-maktaba.org",
+      "status": 403
+    },
+    {
+      "id": "AQD-03",
+      "sub": "aqeedah",
+      "name": "اللجنة الدائمة للبحوث العلمية والإفتاء",
+      "url": "https://www.aliftaa.net",
+      "status": 0
+    },
+    {
+      "id": "PRP-01",
+      "sub": "prophets",
+      "name": "قصة الإسلام — التاريخ الإسلامي",
+      "url": "https://islamstory.com",
+      "status": 523
+    },
+    {
+      "id": "PRP-03",
+      "sub": "prophets",
+      "name": "المكتبة الشاملة — كتب قصص الأنبياء",
+      "url": "https://shamela.ws",
+      "status": 403
+    },
+    {
+      "id": "SHB-01",
+      "sub": "sahaba",
+      "name": "الصحابة — قصة الإسلام",
+      "url": "https://islamstory.com",
+      "status": 0
+    },
+    {
+      "id": "SHB-02",
+      "sub": "sahaba",
+      "name": "سير أعلام النبلاء — المكتبة الشاملة",
+      "url": "https://shamela.ws",
+      "status": 403
+    },
+    {
+      "id": "SHB-03",
+      "sub": "sahaba",
+      "name": "الصحابة — الدرر السنية",
+      "url": "https://dorar.net",
+      "status": 403
+    },
+    {
+      "id": "FQH-03",
+      "sub": "fiqh",
+      "name": "كتب الفقه — المكتبة الشاملة",
+      "url": "https://shamela.ws",
+      "status": 403
+    },
+    {
+      "id": "UNS-01",
+      "sub": "unseen",
+      "name": "الغيبيات — الدرر السنية",
+      "url": "https://dorar.net/aqeedah",
+      "status": 403
+    },
+    {
+      "id": "MHD-01",
+      "sub": "mahdi",
+      "name": "أشراط الساعة — الدرر السنية",
+      "url": "https://dorar.net",
+      "status": 403
+    },
+    {
+      "id": "MHD-02",
+      "sub": "mahdi",
+      "name": "كتب الفتن والملاحم — المكتبة الشاملة",
+      "url": "https://shamela.ws",
+      "status": 403
+    },
+    {
+      "id": "HIS-01",
+      "sub": "history",
+      "name": "قصة الإسلام",
+      "url": "https://islamstory.com",
+      "status": 0
+    },
+    {
+      "id": "HIS-02",
+      "sub": "history",
+      "name": "البداية والنهاية — المكتبة الشاملة",
+      "url": "https://shamela.ws",
+      "status": 403
+    },
+    {
+      "id": "HIS-04",
+      "sub": "history",
+      "name": "مكتبة الكونغرس — المخطوطات الإسلامية",
+      "url": "https://www.loc.gov/collections/islamic-manuscripts-from-north-africa/",
+      "status": 403
+    },
+    {
+      "id": "MSC-01",
+      "sub": "manuscripts",
+      "name": "المكتبة الرقمية القطرية — المخطوطات",
+      "url": "https://www.qdl.qa/en",
+      "status": 403
+    },
+    {
+      "id": "MSC-02",
+      "sub": "manuscripts",
+      "name": "مكتبة الكونغرس — عن المجموعة",
+      "url": "https://www.loc.gov/collections/islamic-manuscripts-from-north-africa/about-this-collection/",
+      "status": 403
+    },
+    {
+      "id": "MSC-04",
+      "sub": "manuscripts",
+      "name": "مكتبة تشيستر بيتي",
+      "url": "https://viewer.cbl.ie/viewer/",
+      "status": 200
+    },
+    {
+      "id": "MED-03",
+      "sub": "media",
+      "name": "طريق الإسلام",
+      "url": "https://ar.islamway.net",
+      "status": 200
+    },
+    {
+      "id": "SIR-01",
+      "sub": "seerah",
+      "name": "السيرة النبوية — قصة الإسلام",
+      "url": "https://islamstory.com",
+      "status": 0
+    },
+    {
+      "id": "SIR-02",
+      "sub": "seerah",
+      "name": "الرحيق المختوم — المكتبة الشاملة",
+      "url": "https://shamela.ws",
+      "status": 403
+    },
+    {
+      "id": "FAM-03",
+      "sub": "family",
+      "name": "فقه الأسرة — الدرر السنية",
+      "url": "https://dorar.net/fiqh",
+      "status": 403
+    },
+    {
+      "id": "DUA-03",
+      "sub": "dua",
+      "name": "الأذكار — إسلام ويب",
+      "url": "https://www.islamweb.net/ar/azkar/",
+      "status": 404
+    },
+    {
+      "id": "HAJ-01",
+      "sub": "hajj",
+      "name": "وزارة الحج والعمرة",
+      "url": "https://www.haj.gov.sa",
+      "status": 403
+    },
+    {
+      "id": "QA-04",
+      "sub": "qa",
+      "name": "اللجنة الدائمة للبحوث العلمية والإفتاء",
+      "url": "https://www.aliftaa.net",
+      "status": 0
+    },
+    {
+      "id": "RES-04",
+      "sub": "research",
+      "name": "بنك المعرفة المصري",
+      "url": "https://www.ekb.eg",
+      "status": 0
+    },
+    {
+      "id": "RES-05",
+      "sub": "research",
+      "name": "Directory of Open Access Journals",
+      "url": "https://doaj.org",
+      "status": 403
+    },
+    {
+      "id": "LRN-04",
+      "sub": "learn",
+      "name": "تعلّم القرآن — Quran.com",
+      "url": "https://quran.com/learn",
+      "status": 404
+    },
+    {
+      "id": "HIS-06",
+      "sub": "history",
+      "name": "طريق الإسلام — التاريخ",
+      "url": "https://ar.islamway.net/",
+      "status": 200
+    },
+    {
+      "id": "SHB-04",
+      "sub": "sahaba",
+      "name": "شبكة الألوكة — الشريعة",
+      "url": "https://www.alukah.net/sharia/",
+      "status": 403
+    },
+    {
+      "id": "SHB-06",
+      "sub": "sahaba",
+      "name": "طريق الإسلام — سير الصحابة",
+      "url": "https://ar.islamway.net/",
+      "status": 200
+    },
+    {
+      "id": "MHD-04",
+      "sub": "mahdi",
+      "name": "شبكة الألوكة — الشريعة",
+      "url": "https://www.alukah.net/sharia/",
+      "status": 403
+    },
+    {
+      "id": "UNS-03",
+      "sub": "unseen",
+      "name": "شبكة الألوكة — الشريعة",
+      "url": "https://www.alukah.net/sharia/",
+      "status": 403
+    },
+    {
+      "id": "MSC-05",
+      "sub": "manuscripts",
+      "name": "شبكة الألوكة — المخطوطات",
+      "url": "https://www.alukah.net/manuscripts/",
+      "status": 403
+    },
+    {
+      "id": "DUA-04",
+      "sub": "dua",
+      "name": "شبكة الألوكة — الشريعة",
+      "url": "https://www.alukah.net/sharia/",
+      "status": 403
+    },
+    {
+      "id": "DUA-05",
+      "sub": "dua",
+      "name": "طريق الإسلام — الأدعية والأذكار",
+      "url": "https://ar.islamway.net/",
+      "status": 200
+    },
+    {
+      "id": "FQH-05",
+      "sub": "fiqh",
+      "name": "شبكة الألوكة — الشريعة",
+      "url": "https://www.alukah.net/sharia/",
+      "status": 403
+    },
+    {
+      "id": "SIR-04",
+      "sub": "seerah",
+      "name": "شبكة الألوكة — السيرة",
+      "url": "https://www.alukah.net/sharia/",
+      "status": 403
+    },
+    {
+      "id": "LRN-06",
+      "sub": "learn",
+      "name": "شبكة الألوكة",
+      "url": "https://www.alukah.net/",
+      "status": 403
+    },
+    {
+      "id": "RES-06",
+      "sub": "research",
+      "name": "شبكة الألوكة — البحوث والدراسات",
+      "url": "https://www.alukah.net/",
+      "status": 403
+    }
+  ]
 }
