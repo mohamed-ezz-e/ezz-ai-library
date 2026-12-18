@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1280, height: 1000 }, locale: 'ar-EG' })).newPage();
+const errs=[]; p.on('pageerror', e=>errs.push(String(e).slice(0,120)));
+await p.goto('http://localhost:8072/islamic/booksearch.html', { waitUntil: 'domcontentloaded' });
+await p.fill('#bq', 'بر الوالدين'); await p.click('#bgo'); await p.waitForTimeout(400);
+const links = await p.$$eval('.bs-go', els => els.map(e => e.href));
+const stat = await p.innerText('#bstat');
+await p.screenshot({ path: '/downloads/booksearch.png' });
+console.log(JSON.stringify({ errs, stat, links }, null, 1));
+await b.close();

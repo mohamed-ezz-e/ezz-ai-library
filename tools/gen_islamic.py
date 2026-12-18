@@ -408,6 +408,8 @@ def build_index(d):
         '<p>Search the section</p><span class="c">٦٠ مصدرًا + ٢٠ قسمًا</span></a>'
         '<a class="isl-card" href="assistant.html"><span class="n">أداة</span><h3>المساعد الإسلامي الذكي</h3>'
         '<p>Ezz Islamic AI Assistant</p><span class="c">استرجاع موثق بمصدر لكل نتيجة</span></a>'
+        '<a class="isl-card" href="booksearch.html"><span class="n">أداة</span><h3>البحث في المتون</h3>'
+        '<p>Full-text at the source</p><span class="c">٤ مصادر متحقَّقة</span></a>'
         '<a class="isl-card" href="../assistants/index.html"><span class="n">جديد</span><h3>مساعدو مكتبة عز</h3>'
         '<p>Ezz Assistants</p><span class="c">١٤ مساعدًا متخصصًا</span></a>'
         '</div></section>'
@@ -772,6 +774,63 @@ def build_assistant(d):
                 body, script, path='islamic/assistant.html')
 
 
+
+BOOK_SOURCES = [
+    ('المكتبة الشاملة', 'شاملة', 'بحث في نصوص آلاف الكتب الشرعية واللغوية والتاريخية، مع اسم الكتاب والجزء والصفحة',
+     'https://shamela.ws/search?q=%s', 'تحقّق ٢٠٢٦-١٢-١٨: بحث «الصلاة» رجّع نتائج بأسماء الكتب والأجزاء والصفحات.'),
+    ('الإسلام سؤال وجواب', 'islamqa.info', 'بحث في الفتاوى والأجوبة الشرعية المنشورة على الموقع',
+     'https://islamqa.info/ar/search?q=%s', 'تحقّق ٢٠٢٦-١٢-١٨: بحث «الصلاة» رجّع «عدد النتائج: حوالى 34,200».'),
+    ('موقع الشيخ ابن باز', 'binbaz.org.sa', 'بحث في فتاوى ومقالات الشيخ عبد العزيز بن باز',
+     'https://binbaz.org.sa/search?q=%s', 'تحقّق ٢٠٢٦-١٢-١٨: بحث «الصلاة» رجّع صفحة «نتائج البحث» بنتائج مطابقة.'),
+    ('القرآن الكريم', 'quran.com', 'بحث في نص المصحف بالكلمات والموضوعات',
+     'https://quran.com/search?q=%s', 'تحقّق ٢٠٢٦-١٢-١٨: بحث «الصلاة» رجّع ١٥٩ نتيجة بآياتها.'),
+]
+
+BOOK_NOT_WIRED = [
+    ('الدرر السنية', 'بحثه يعمل عبر Google Custom Search داخل صفحة /gsearch، ولم أتحقق من رابط مباشر يعطي نتائج بنفسه، فلم أضف رابطًا مخترعًا.'),
+    ('إسلام ويب', 'نموذج البحث لا ينتج رابطًا مباشرًا متحقَّقًا بنتيجة؛ يحتاج فحصًا إضافيًا.'),
+    ('المكتبة الرقمية القطرية', 'الموقع ردّ 503 على البحث و502 على صفحات المواد اليوم (٢٠٢٦-١٢-١٨).'),
+]
+
+
+def build_booksearch(d):
+    cards = ''.join(
+        '<article class="src"><div class="src-h"><h3>%s</h3><span class="en">%s</span></div>'
+        '<p>%s</p>'
+        '<div class="src-meta"><span class="tag ok">بحث مباشر عند المصدر</span></div>'
+        '<div class="src-foot"><a class="bs-go" data-tpl="%s" href="%s">ابحث عند %s</a>'
+        '<span class="chk">%s</span></div></article>'
+        % (esc(n), esc(h), esc(desc), esc(tpl), esc(tpl % '%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9'), esc(n), esc(chk))
+        for n, h, desc, tpl, chk in BOOK_SOURCES)
+    notwired = ''.join('<li><b>%s:</b> %s</li>' % (esc(n), esc(w)) for n, w in BOOK_NOT_WIRED)
+    body = ('<section class="isl-hero" style="padding:38px 0 30px"><div class="wrap">'
+            '<a class="isl-back" href="index.html" style="color:#C8A45C">→ رجوع إلى القسم الإسلامي</a>'
+            '<h1 style="font-size:30px">البحث في المتون<span>Full-text search at the source</span></h1>'
+            '<p>تكتب كلمتك مرة واحدة، وتفتح بحث كل مصدر بنفسه على الكلمة نفسها. النتائج تُعرض على موقع المصدر، '
+            'ولا ننسخ نصوص الكتب عندنا.</p></div></section>'
+            '<section class="isl-sec"><div class="wrap">'
+            '<div class="reader-row" style="margin-bottom:10px">'
+            '<div style="flex:1"><label for="bq">الكلمة أو العبارة</label>'
+            '<input id="bq" type="search" placeholder="مثال: الصلاة، الزكاة، بر الوالدين"></div>'
+            '<div><button id="bgo" type="button">جهّز روابط البحث</button></div></div>'
+            '<p class="reader-note" id="bstat">اكتب كلمة ثم اضغط الزر؛ ستتحدث روابط المصادر أدناه بنفس الكلمة.</p>'
+            '<h2 style="margin-top:22px">مصادر موصولة</h2>'
+            '<div class="isl-grid">%s</div>'
+            '<div class="isl-note" style="margin-top:22px"><b>مصادر لم تُوصل، والسبب:</b><ul>%s</ul></div>'
+            '<div class="isl-note" style="margin-top:14px"><b>وضع البحث داخل نصوص الكتب عندنا (فهرسة محلية):</b> '
+            'لم يبدأ بعد. مسموح فقط للنصوص التراثية التي انتهت حقوقها والتي نسختها الرقمية مجانية الاستخدام؛ '
+            'وأي نص وضعه غير واضح يبقى خارج المشروع.</div>'
+            '</div></section>')
+    js = ('<script>(function(){var q=document.getElementById("bq"),b=document.getElementById("bgo"),st=document.getElementById("bstat");'
+          'function run(){var v=q.value.trim();if(v.length<2){st.textContent="اكتب حرفين على الأقل.";return;}'
+          'document.querySelectorAll(".bs-go").forEach(function(a){a.href=a.getAttribute("data-tpl").replace("%s",encodeURIComponent(v));});'
+          'st.textContent="جهّزت الروابط لـ«"+v+"». كل رابط يفتح بحث المصدر نفسه في تبويب جديد.";}'
+          'b.addEventListener("click",run);q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();run();}});})();</script>')
+    return page('البحث في المتون — القسم الإسلامي',
+                'البحث في نصوص الكتب والمصادر الإسلامية: يفتح بحث كل مصدر بنفسه على كلمتك، مع روابط متحقَّقة.',
+                body % (cards, notwired), js, path='islamic/booksearch.html')
+
+
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 
 
@@ -787,6 +846,7 @@ def main(argv):
     d = json.load(open(DATA, encoding='utf-8'))
     os.makedirs(OUT, exist_ok=True)
     files = {'islamic.css': CSS, 'index.html': build_index(d), 'search.html': build_search(d),
+             'booksearch.html': build_booksearch(d),
              'assistant.html': build_assistant(d)}
     for sub in d['subsections']:
         files['%s.html' % sub['key']] = build_sub(d, sub)
