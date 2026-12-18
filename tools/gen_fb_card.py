@@ -70,7 +70,7 @@ def ar_date(d):
     return '%s %s %s' % (ar(day), MONTHS[m - 1], ar(y))
 
 
-FEED_START = '2026-12-17'
+FEED_START = '2026-12-18'
 
 
 def day_info():
