@@ -8,8 +8,8 @@
    "meta": {
     "title": "مكتبة عز للذكاء الاصطناعي",
     "version": "1.0",
-    "updated": "2026-12-17",
-    "count": 441
+    "updated": "2026-12-18",
+    "count": 445
    },
    "sections": [
     {
@@ -929,7 +929,11 @@
     "MEDIA-0039",
     "MEDIA-0040",
     "AI-0107",
-    "BOOK-0083"
+    "BOOK-0083",
+    "DEV-0103",
+    "JOB-0013",
+    "AI-0108",
+    "AI-0109"
    ]
   },
   "catalog": {
@@ -940,9 +944,9 @@
     "version": "1.0",
     "built": "2026-12-15",
     "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-    "total": 820,
-    "verified": 577,
-    "checked": 243,
+    "total": 825,
+    "verified": 581,
+    "checked": 244,
     "sections_live": 14,
     "sections_partial": 11,
     "sections_empty": 0,
@@ -1214,8 +1218,8 @@
      "chapters": [
       4
      ],
-     "count": 107,
-     "verified": 89,
+     "count": 109,
+     "verified": 91,
      "checked": 18,
      "cert_warn": 0,
      "pending": 1,
@@ -1230,8 +1234,8 @@
      "chapters": [
       5
      ],
-     "count": 102,
-     "verified": 97,
+     "count": 103,
+     "verified": 98,
      "checked": 5,
      "cert_warn": 0,
      "pending": 2,
@@ -1342,8 +1346,8 @@
      "chapters": [
       12
      ],
-     "count": 12,
-     "verified": 2,
+     "count": 13,
+     "verified": 3,
      "checked": 10,
      "cert_warn": 1,
      "pending": 8,
@@ -1472,9 +1476,9 @@
      "chapters": [
       21
      ],
-     "count": 71,
+     "count": 72,
      "verified": 45,
-     "checked": 26,
+     "checked": 27,
      "cert_warn": 0,
      "pending": 3,
      "status": "live"
@@ -2422,7 +2426,11 @@
     "MEDIA-0040",
     "AI-0107",
     "BOOK-0083",
-    "BOOK-0084"
+    "BOOK-0084",
+    "DEV-0103",
+    "JOB-0013",
+    "AI-0108",
+    "AI-0109"
    ]
   }
  },
@@ -44024,18 +44032,250 @@
     }
    },
    "links": [
-    "https://shodhganga.inflibnet.ac.in"
+    "shodhganga.inflibnet.ac.in"
    ],
    "order": {
     "catalog": 820
    }
+  },
+  {
+   "eid": "DEV-0103",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "DEV",
+     "sub": "هندسة وعلوم تطبيقية",
+     "name": "كاد كرافت",
+     "url": "https://cadcraft.org/",
+     "desc": "برنامج رسم هندسي ثنائي الأبعاد مفتوح المصدر (MIT/Apache-2.0) بأسلوب أوتوكاد: بيفتح DWG وDXF ويصدّر PDF وSVG، بيشتغل أونلاين وعلى ويندوز وماك ولينكس، ووكلاء الذكاء الاصطناعي يقدروا يشتغلوا عليه.",
+     "country": "global",
+     "lang": "en",
+     "type": "برنامج",
+     "cost": "free",
+     "checked": "2026-12-18",
+     "link": "ok",
+     "tier": "verified",
+     "en": "CADCraft",
+     "id": "DEV-0103",
+     "secn": 2,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "هندسة وعلوم تطبيقية",
+      "برنامج",
+      "مجاني"
+     ],
+     "added": "2026-12-18"
+    },
+    "library": {
+     "id": "cadcraft",
+     "n": "كاد كرافت",
+     "e": "CADCraft",
+     "s": "engineering",
+     "c": "civil",
+     "d": "برنامج رسم هندسي ثنائي الأبعاد مفتوح المصدر (MIT/Apache-2.0) بأسلوب أوتوكاد: بيفتح DWG وDXF ويصدّر PDF وSVG، بيشتغل أونلاين وعلى ويندوز وماك ولينكس، ووكلاء الذكاء الاصطناعي يقدروا يشتغلوا عليه.",
+     "u": "https://cadcraft.org/",
+     "t": "برنامج",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": false,
+     "v": "2026-12-18",
+     "st": "تم التحقق",
+     "hot": true
+    }
+   },
+   "links": [
+    "cadcraft.org"
+   ],
+   "order": {
+    "catalog": 821,
+    "library": 441
+   }
+  },
+  {
+   "eid": "JOB-0013",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "JOB",
+     "sub": "الوظائف",
+     "name": "لوب سي في",
+     "url": "https://www.loopcv.pro/",
+     "desc": "بحث وتقديم آلي على الوظائف: ترفع سيرتك وتحدد شروطك، وهو بيدوّر على أكثر من ٢٠ موقع وظائف ويقدّم بدالك ويتابع الردود. خطة مجانية دائمة.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-18",
+     "link": "ok",
+     "tier": "verified",
+     "en": "LoopCV",
+     "id": "JOB-0013",
+     "secn": 9,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "الوظائف",
+      "أداة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-18"
+    },
+    "library": {
+     "id": "loopcv",
+     "n": "لوب سي في",
+     "e": "LoopCV",
+     "s": "selfdev",
+     "c": "jobs",
+     "d": "بحث وتقديم آلي على الوظائف: ترفع سيرتك وتحدد شروطك، وهو بيدوّر على أكثر من ٢٠ موقع وظائف ويقدّم بدالك ويتابع الردود. خطة مجانية دائمة.",
+     "u": "https://www.loopcv.pro/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-18",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "loopcv.pro"
+   ],
+   "order": {
+    "catalog": 822,
+    "library": 442
+   }
+  },
+  {
+   "eid": "AI-0108",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "هندسة الأوامر",
+     "name": "كوبي موم",
+     "url": "https://copy.mom/",
+     "desc": "مكتبة أوامر شخصية: بتحفظ الأمر الناجح مرة واحدة، وبعدها بتملا الأجزاء اللي بتتغير وتنسخه لأي مساعد ذكاء اصطناعي، مع قوالب جاهزة لأوامر شائعة.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-18",
+     "link": "ok",
+     "tier": "verified",
+     "en": "copy.mom",
+     "id": "AI-0108",
+     "secn": 1,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "هندسة الأوامر",
+      "أداة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-18"
+    },
+    "library": {
+     "id": "copy-mom",
+     "n": "كوبي موم",
+     "e": "copy.mom",
+     "s": "ai",
+     "c": "prompting",
+     "d": "مكتبة أوامر شخصية: بتحفظ الأمر الناجح مرة واحدة، وبعدها بتملا الأجزاء اللي بتتغير وتنسخه لأي مساعد ذكاء اصطناعي، مع قوالب جاهزة لأوامر شائعة.",
+     "u": "https://copy.mom/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-18",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "copy.mom"
+   ],
+   "order": {
+    "catalog": 823,
+    "library": 443
+   }
+  },
+  {
+   "eid": "AI-0109",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "تحويل النص إلى صوت",
+     "name": "فوكال ريموفر",
+     "url": "https://vocalremover.org/",
+     "desc": "فصل الصوت عن الموسيقى جوه المتصفح: بيعمل نسخة كاراوكي وأداة موسيقية من أي أغنية، مجاني وبدون تسجيل، ومفيد لصناعة المحتوى والمونتاج.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-18",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Vocal Remover",
+     "id": "AI-0109",
+     "secn": 1,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "تحويل النص إلى صوت",
+      "أداة",
+      "مجاني"
+     ],
+     "added": "2026-12-18"
+    },
+    "library": {
+     "id": "vocalremover-org",
+     "n": "فوكال ريموفر",
+     "e": "Vocal Remover",
+     "s": "ai",
+     "c": "voice",
+     "d": "فصل الصوت عن الموسيقى جوه المتصفح: بيعمل نسخة كاراوكي وأداة موسيقية من أي أغنية، مجاني وبدون تسجيل، ومفيد لصناعة المحتوى والمونتاج.",
+     "u": "https://vocalremover.org/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-18",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "vocalremover.org"
+   ],
+   "order": {
+    "catalog": 824,
+    "library": 444
+   }
   }
  ],
  "counts": {
-  "entries": 820,
-  "library_records": 441,
-  "catalog_records": 820,
-  "matched_exact": 437,
+  "entries": 825,
+  "library_records": 445,
+  "catalog_records": 825,
+  "matched_exact": 441,
   "matched_by_name": 4,
   "library_only": 0,
   "shared_link_groups": 2
