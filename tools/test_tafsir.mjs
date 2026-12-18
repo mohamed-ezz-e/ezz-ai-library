@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 const b = await chromium.launch();
 const p = await (await b.newContext({ viewport: { width: 1280, height: 1100 }, locale: 'ar-EG' })).newPage();
 const errs=[]; p.on('pageerror', e=>errs.push(String(e).slice(0,140)));
-await p.goto('http://localhost:8073/islamic/tafsir.html', { waitUntil: 'domcontentloaded' });
+await p.goto('http://https://mohamed-ezz-e.github.io/ezz-ai-library/islamic/tafsir.html', { waitUntil: 'domcontentloaded' });
 await p.waitForFunction(() => document.querySelectorAll('#ms option').length > 100, { timeout: 25000 });
 await p.selectOption('#ms','1'); await p.fill('#ma','1'); await p.click('#mgo');
 await p.waitForFunction(() => document.querySelectorAll('.tsf-card').length >= 7, { timeout: 45000 });
