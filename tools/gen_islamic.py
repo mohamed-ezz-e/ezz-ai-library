@@ -30,6 +30,7 @@ NAV = [
     ('../opps/index.html', 'بوابة الفرص', ''),
     ('../catalog/index.html', 'الفهرس الشامل', ''),
     ('../laws/index.html', 'القوانين', ''),
+    ('search.html', 'بحث في القسم', 'search'),
     ('../catalog/search.html', 'البحث', ''),
 ]
 
@@ -323,6 +324,99 @@ def build_sub(d, sub):
                 body, reader_js, path='islamic/%s.html' % sub['key'])
 
 
+
+SEARCH_JS = """
+<script>
+(function(){
+  var IDX = window.ISL_INDEX || [];
+  var q = document.getElementById('sq'), out = document.getElementById('sout'), st = document.getElementById('sstat');
+  function norm(s){
+    return (s||'').toString()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+      .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+      .replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
+      .replace(/\s+/g,' ').trim().toLowerCase();
+  }
+  var items = IDX.map(function(x){
+    return {x:x, hay: norm([x.name,x.name_en,x.type,x.coverage,x.sub_ar,x.note].join(' '))};
+  });
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function render(){
+    var raw = q.value.trim();
+    if (raw.length < 2) { out.innerHTML = ''; st.textContent = 'اكتب كلمتين على الأقل للبحث.'; return; }
+    var toks = norm(raw).split(' ').filter(Boolean);
+    var hits = [];
+    items.forEach(function(it){
+      var score = 0, all = true;
+      toks.forEach(function(t){
+        var i = it.hay.indexOf(t);
+        if (i < 0) { all = false; return; }
+        score += 1;
+        if (norm(it.x.name).indexOf(t) >= 0) score += 3;
+      });
+      if (all) hits.push({s:score, x:it.x});
+    });
+    hits.sort(function(a,b){ return b.s - a.s; });
+    st.textContent = hits.length ? (hits.length + ' نتيجة') : 'لا نتائج مطابقة.';
+    out.innerHTML = hits.slice(0,40).map(function(h){
+      var x = h.x;
+      if (x.kind === 'sub') {
+        return '<article class="src"><div class="src-h"><span class="src-id">قسم</span><h3>'+esc(x.name)+'</h3></div>'+
+          '<div class="src-meta"><span class="tag">'+esc(x.type)+'</span><span class="tag ok">'+esc(x.coverage)+'</span></div>'+
+          '<div class="src-foot"><a href="'+esc(x.url)+'">'+esc(x.url)+'</a></div></article>';
+      }
+      return '<article class="src"><div class="src-h"><span class="src-id">'+esc(x.id)+'</span><h3>'+esc(x.name)+'</h3>'+
+        (x.name_en ? '<span class="en">'+esc(x.name_en)+'</span>' : '')+'</div>'+
+        '<div class="src-meta"><span class="tag">'+esc(x.sub_ar)+'</span><span class="tag">'+esc(x.type)+'</span>'+
+        (x.manual ? '<span class="tag manual">متحقق يدويًا</span>' : '')+'</div>'+
+        '<div class="src-foot"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.url.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a>'+
+        '<span class="chk">'+(x.manual?'تحقق يدويًا':'تحقق')+': '+esc(x.verified)+'</span></div></article>';
+    }).join('');
+  }
+  q.addEventListener('input', render);
+  document.getElementById('sform').addEventListener('submit', function(e){ e.preventDefault(); render(); });
+  if (q.value) render();
+})();
+</script>
+"""
+
+
+def build_search(d):
+    subs = d['subsections']
+    idx = []
+    for s in subs:
+        idx.append({'kind': 'sub', 'name': s['ar'], 'name_en': s['en'], 'sub_ar': s['ar'],
+                    'type': 'قسم', 'coverage': '%s مصدرًا' % arabic(len(s['sources'])),
+                    'url': '%s.html' % s['key'], 'note': '', 'manual': False, 'verified': d['checked']})
+    for s in subs:
+        for x in s['sources']:
+            idx.append({'kind': 'src', 'id': x['id'], 'name': x['name'], 'name_en': x.get('name_en', ''),
+                        'sub_ar': s['ar'], 'type': x['type'], 'coverage': x['coverage'],
+                        'url': x['url'], 'note': x.get('note', ''), 'manual': bool(x.get('manual')),
+                        'verified': x['verified']})
+    data = json.dumps(idx, ensure_ascii=False).replace('</', '<\\/')
+    body = ('<section class="isl-hero" style="padding:38px 0 30px"><div class="wrap">'
+            '<a class="isl-back" href="index.html" style="color:#C8A45C">→ رجوع إلى القسم الإسلامي</a>'
+            '<h1 style="font-size:30px">البحث في القسم الإسلامي<span>Search</span></h1>'
+            '<p>بحث في المصادر الموثقة والأقسام العشرين. البحث يعمل في المتصفح على فهرس القسم، ولا يُرسل كلامك إلى أي خدمة خارجية.</p>'
+            '</div></section>'
+            '<section class="isl-sec"><div class="wrap">'
+            '<form id="sform" class="reader-row" style="margin-bottom:18px">'
+            '<div style="flex:1"><label for="sq">ابحث بالاسم أو الموضوع</label>'
+            '<input id="sq" type="search" placeholder="مثال: تفسير، حديث، أذكار، مخطوطات"></div>'
+            '<div><button type="submit">ابحث</button></div></form>'
+            '<p class="reader-note" id="sstat">اكتب كلمتين على الأقل للبحث.</p>'
+            '<div id="sout"></div>'
+            '<div class="isl-note" style="margin-top:22px"><b>حدود البحث:</b> البحث يطابق أسماء المصادر ووصفها ونوعها، '
+            'ولا يبحث داخل نصوص الكتب نفسها. النتائج تعرض المصدر ورابطه وتاريخ تحققه فقط؛ والمصادر الموسومة '
+            '«متحقق يدويًا» فُتحت في متصفح لأن مواقعها تحجب الفحص الآلي.</div>'
+            '</div></section>')
+    script = '<script>window.ISL_INDEX = %s;</script>%s' % (data, SEARCH_JS)
+    return page('البحث في القسم الإسلامي — مكتبة عز',
+                'بحث في مصادر القسم الإسلامي داخل مكتبة عز: %s مصدرًا موثقًا في ٢٠ قسمًا.' % arabic(d['totals']['verified']),
+                body, script, path='islamic/search.html')
+
+
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 
 
@@ -337,7 +431,7 @@ def ar_date(d):
 def main(argv):
     d = json.load(open(DATA, encoding='utf-8'))
     os.makedirs(OUT, exist_ok=True)
-    files = {'islamic.css': CSS, 'index.html': build_index(d)}
+    files = {'islamic.css': CSS, 'index.html': build_index(d), 'search.html': build_search(d)}
     for sub in d['subsections']:
         files['%s.html' % sub['key']] = build_sub(d, sub)
     check = '--check' in argv
