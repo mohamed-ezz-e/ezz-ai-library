@@ -91,6 +91,16 @@ CSS = """
 .isl-back{display:inline-block;margin:0 0 14px;font-size:13.5px;font-weight:700;color:#1D4E89;text-decoration:none}
 @media(max-width:1000px){.isl-grid{grid-template-columns:repeat(2,1fr)}.isl-stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.isl-grid{grid-template-columns:1fr}.isl-hero h1{font-size:28px}.ayah{font-size:20px}}
+
+.isl-cta{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.isl-cta{grid-template-columns:1fr}}
+.chip{background:#12294A;color:#F6F7F9;border:1px solid #2A4570;border-radius:999px;padding:6px 12px;margin:2px;font:inherit;cursor:pointer}
+.chip:hover{background:#1A3A66}
+.ans-block{margin:22px 0}
+.ans-block>h3{color:#0A1A33;font-size:20px;margin:0 0 10px;border-right:4px solid #C8A45C;padding-right:10px}
+.ayah{background:#FBF8F1;border:1px solid #E8DFC9;border-radius:12px;padding:14px 16px;margin:10px 0}
+.ayah-t{font-size:20px;line-height:2;color:#0A1A33}
+.ayah-m{font-size:13px;color:#5B6577;margin-top:8px}
 """
 
 
@@ -112,6 +122,7 @@ def header(current='page'):
 FOOTER = ('<footer class="ftr"><div class="wrap ftr-in">'
           '<div>القسم الإسلامي والمعرفة الإيمانية · مكتبة عز للذكاء الاصطناعي</div>'
           '<div class="fl"><a href="index.html">القسم الإسلامي</a>'
+          '<a href="search.html">بحث القسم</a><a href="assistant.html">المساعد الذكي</a>'
           '<a href="../catalog/about.html">المنهجية</a><a href="../index.html">المكتبة</a></div>'
           '</div></footer>')
 
@@ -297,6 +308,12 @@ def build_index(d):
         '<li>لا محتوى مقرصن أو مدفوع: كل مصدر مجاني الوصول وبطريق قانوني، وحقوقه مذكورة على بطاقته.</li>'
         '<li>لا يُعلَن اكتمال أي قسم قبل التحقق الفعلي من محتواه؛ والنواقص مكتوبة صريحة في كل صفحة.</li>'
         '</ul></div></div></section>'
+        '<section class="isl-sec" style="padding-top:0"><div class="wrap isl-cta">'
+        '<a class="isl-card" href="search.html"><span class="n">أداة</span><h3>بحث في القسم</h3>'
+        '<p>Search the section</p><span class="c">٦٠ مصدرًا + ٢٠ قسمًا</span></a>'
+        '<a class="isl-card" href="assistant.html"><span class="n">أداة</span><h3>المساعد الإسلامي الذكي</h3>'
+        '<p>Ezz Islamic AI Assistant</p><span class="c">استرجاع موثق بمصدر لكل نتيجة</span></a>'
+        '</div></section>'
         % (esc(d['title_ar']), esc('موسوعة إسلامية رقمية شاملة للقرآن الكريم والسنة النبوية والعلوم الشرعية والتراث الإسلامي.'),
            arabic(t['subsections']), arabic(t['verified']), arabic(t['rejected']), esc(ar_date(d['checked'])),
            ''.join(cards)))

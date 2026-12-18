@@ -54,3 +54,13 @@
 .isl-back{display:inline-block;margin:0 0 14px;font-size:13.5px;font-weight:700;color:#1D4E89;text-decoration:none}
 @media(max-width:1000px){.isl-grid{grid-template-columns:repeat(2,1fr)}.isl-stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.isl-grid{grid-template-columns:1fr}.isl-hero h1{font-size:28px}.ayah{font-size:20px}}
+
+.isl-cta{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.isl-cta{grid-template-columns:1fr}}
+.chip{background:#12294A;color:#F6F7F9;border:1px solid #2A4570;border-radius:999px;padding:6px 12px;margin:2px;font:inherit;cursor:pointer}
+.chip:hover{background:#1A3A66}
+.ans-block{margin:22px 0}
+.ans-block>h3{color:#0A1A33;font-size:20px;margin:0 0 10px;border-right:4px solid #C8A45C;padding-right:10px}
+.ayah{background:#FBF8F1;border:1px solid #E8DFC9;border-radius:12px;padding:14px 16px;margin:10px 0}
+.ayah-t{font-size:20px;line-height:2;color:#0A1A33}
+.ayah-m{font-size:13px;color:#5B6577;margin-top:8px}

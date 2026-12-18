@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const c = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'ar-EG', isMobile: true, hasTouch: true });
+const p = await c.newPage();
+await p.goto('https://ezz-ai-library.surge.sh/islamic/assistant.html', { waitUntil: 'domcontentloaded' });
+await p.fill('#aq', 'الصلاة'); await p.click('#ago');
+await p.waitForFunction(() => { const t = document.getElementById('aout').innerText; return t && !t.includes('جارٍ البحث'); }, { timeout: 20000 });
+await p.waitForTimeout(500);
+await p.screenshot({ path: '/downloads/isl-assistant-m.png' });
+const ov = await p.evaluate(() => ({ scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth }));
+console.log(JSON.stringify(ov));
+await b.close();
