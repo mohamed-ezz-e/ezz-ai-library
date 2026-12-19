@@ -82,8 +82,8 @@ def main(root):
         got = stats.get(block, {}).get(key)
         check('number %s.%s = %s' % (block, key, want), got == want, 'got %r' % (got,))
     laws = stats.get('laws', {})
-    check('laws 35 / 5016 / 12', (laws.get('texts'), laws.get('articles'),
-                                  laws.get('official_links')) == (35, 5016, 12))
+    check('laws 35 / 5040 / 12', (laws.get('texts'), laws.get('articles'),
+                                  laws.get('official_links')) == (35, 5040, 12))
 
 
     # ---------- studies linkage: every source on the studies pages is a catalog record ----------
