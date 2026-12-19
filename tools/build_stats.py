@@ -56,6 +56,14 @@ def main(root):
         "updated": lib_v['meta'].get('updated'),
     }
 
+    # ---------- sections shown in the UI = the cards the home page actually renders ----------
+    try:
+        home = read('index.html')
+        out['library']['ui_sections'] = len(re.findall(r'<a class="scard"', home))
+        out['library']['ui_sections_source'] = 'index.html (بطاقات الأقسام المرسومة)'
+    except FileNotFoundError:
+        pass
+
     # ---------- catalog view ----------
     link = collections.Counter(r.get('status3') for r in cat_recs)
     cost = collections.Counter(r.get('cost') for r in cat_recs)

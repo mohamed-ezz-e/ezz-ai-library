@@ -17,11 +17,9 @@
     for (i = 0; i < els.length; i++) {
       el = els[i];
       v = pick(data, el.getAttribute('data-stat'));
-      if (el.getAttribute('data-stat') === 'library.sections') {
+      if (el.getAttribute('data-stat') === 'library.ui_sections') {
         var cards = document.querySelectorAll('.scard').length;
-        var uiCount = Number(el.getAttribute('data-ui-count') || 0);
-        if (cards > 0) v = cards;
-        else if (uiCount > 0) v = uiCount;
+        if (cards > 0) v = cards;   /* the rendered cards win; the generated value is the fallback */
       }
       if (v === null || typeof v === 'object') continue;
       txt = (typeof v === 'number') ? v.toLocaleString('en-US') : String(v);
