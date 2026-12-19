@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Build feed.xml - the public RSS 2.0 feed of the newest library additions.
+
+Nothing is typed by hand: every item comes from data/canonical.json (each record
+carries its own `added` date and its own URL), plus the verified sources of the
+Islamic section (data/islamic_sources.json) and of the services directory
+(data/life_services.json), dated by their verification date.
+
+Run it after any data change, before publishing:
+    python3 tools/gen_feed_xml.py
+"""
+import json, io, html, os
+from datetime import datetime, timezone
+
+import sys
+SITE = 'https://mohamed-ezz-e.github.io/ezz-ai-library'
+OUT = 'feed.xml'
+LIMIT = 60
+CHECK = '--check' in sys.argv
+
+def esc(s):
+    return html.escape((s or '').strip(), quote=True)
+
+def short(s, n=180):
+    s = (s or '').strip()
+    return s if len(s) <= n else s[:n].rsplit(' ', 1)[0] + '…'
+
+def iso_to_rfc(date_str):
+    try:
+        d = datetime.strptime(date_str, '%Y-%m-%d').replace(hour=9, tzinfo=timezone.utc)
+        return d.strftime('%a, %d %b %Y %H:%M:%S +0000')
+    except Exception:
+        return datetime.now(timezone.utc).strftime('%a, %d %b %Y %H:%M:%S +0000')
+
+items = []
+
+canon = json.load(open('data/canonical.json', encoding='utf-8'))
+sections = {s['key']: s['title'] for s in canon.get('views', {}).get('catalog', {}).get('sections', [])} \
+    if isinstance(canon.get('views', {}).get('catalog'), dict) else {}
+cat = json.load(open('catalog/data/catalog.json', encoding='utf-8'))
+sec_titles = {s['key']: s['title'] for s in cat.get('sections', [])}
+for e in canon['entries']:
+    c = e['views'].get('catalog') or {}
+    url = c.get('url')
+    if not url:
+        continue
+    items.append(dict(
+        date=c.get('added') or '2026-12-15',
+        title='%s — %s' % (c.get('name', ''), sec_titles.get(c.get('sec'), '')),
+        link=url,
+        desc=short(c.get('desc', '')),
+        cat='الفهرس الشامل'))
+
+isl = json.load(open('data/islamic_sources.json', encoding='utf-8'))
+for sub in isl['subsections']:
+    for s in sub['sources']:
+        items.append(dict(date=s.get('verified') or isl['checked'], title='%s — %s' % (s['name'], sub['ar']),
+                          link=s['url'], desc=short(s.get('coverage', '')), cat='القسم الإسلامي'))
+
+life = json.load(open('data/life_services.json', encoding='utf-8'))
+for s in life['services']:
+    items.append(dict(date=s.get('verified') or life['checked'], title='%s — %s' % (s['name'], s['cat']),
+                      link=s['url'], desc=short(s['desc']), cat='دليل الخدمات اليومية'))
+
+items.sort(key=lambda x: (x['date'], x['title']), reverse=True)
+items = items[:LIMIT]
+
+now = datetime.now(timezone.utc).strftime('%a, %d %b %Y %H:%M:%S +0000')
+latest = items[0]['date'] if items else '2026-12-15'
+
+parts = ['<?xml version="1.0" encoding="UTF-8"?>',
+         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+         '<channel>',
+         '<title>مكتبة عز للذكاء الاصطناعي — أحدث الإضافات</title>',
+         '<link>%s/</link>' % SITE,
+         '<description>أحدث ما أُضيف إلى مكتبة عز: أدوات ومراجع ومصادر متحقق منها، مع رابط كل مصدر وتاريخ إضافته.</description>',
+         '<language>ar</language>',
+         '<lastBuildDate>%s</lastBuildDate>' % now,
+         '<pubDate>%s</pubDate>' % iso_to_rfc(latest),
+         '<atom:link href="%s/feed.xml" rel="self" type="application/rss+xml"/>' % SITE]
+
+for it in items:
+    parts += ['<item>',
+              '<title>%s</title>' % esc(it['title']),
+              '<link>%s</link>' % esc(it['link']),
+              '<guid isPermaLink="true">%s</guid>' % esc(it['link']),
+              '<pubDate>%s</pubDate>' % iso_to_rfc(it['date']),
+              '<category>%s</category>' % esc(it['cat']),
+              '<description>%s</description>' % esc(it['desc']),
+              '</item>']
+parts += ['</channel>', '</rss>']
+xml = '\n'.join(parts) + '\n'
+if CHECK:
+    cur = io.open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
+    import re
+    strip = lambda t: re.sub(r'<lastBuildDate>[^<]*</lastBuildDate>', '', t)
+    if strip(cur) != strip(xml):
+        raise SystemExit('FAIL  feed.xml is stale - run python3 tools/gen_feed_xml.py')
+    print('PASS  feed.xml is up to date (%d items)' % len(items))
+else:
+    io.open(OUT, 'w', encoding='utf-8').write(xml)
+    print('wrote %s with %d items (newest %s)' % (OUT, len(items), latest))

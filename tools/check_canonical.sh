@@ -11,4 +11,6 @@ echo "== 2/3 lossless roundtrip and every displayed number"
 python3 tools/verify_roundtrip.py .
 echo "== 3/3 sitemap matches the pages that exist"
 python3 tools/gen_sitemap.py . --check
+echo "== 4/4 feed.xml matches the current data"
+python3 tools/gen_feed_xml.py . --check
 echo "OK: no drift"
