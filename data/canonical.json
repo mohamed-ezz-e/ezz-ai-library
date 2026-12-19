@@ -944,9 +944,9 @@
     "version": "1.0",
     "built": "2026-12-15",
     "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-    "total": 825,
+    "total": 826,
     "verified": 581,
-    "checked": 244,
+    "checked": 245,
     "sections_live": 14,
     "sections_partial": 11,
     "sections_empty": 0,
@@ -1250,9 +1250,9 @@
      "chapters": [
       6
      ],
-     "count": 14,
+     "count": 15,
      "verified": 0,
-     "checked": 14,
+     "checked": 15,
      "cert_warn": 0,
      "pending": 1,
      "status": "partial"
@@ -2430,7 +2430,8 @@
     "DEV-0103",
     "JOB-0013",
     "AI-0108",
-    "AI-0109"
+    "AI-0109",
+    "SEC-0015"
    ]
   }
  },
@@ -44269,12 +44270,56 @@
     "catalog": 824,
     "library": 444
    }
+  },
+  {
+   "eid": "SEC-0015",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "id": "SEC-0015",
+     "sec": "SEC",
+     "secn": 3,
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "الأمن السيبراني والخصوصية — مجلة محكّمة (MDPI)",
+     "url": "https://www.mdpi.com/journal/jcp",
+     "desc": "مجلة محكمة في أمن الحاسوب والشبكات وحماية البيانات، القراءة مجانية بالكامل ورسوم النشر على الباحث.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورية علمية",
+     "cost": "free",
+     "provider": "MDPI",
+     "checked": "2026-12-19",
+     "link": "ok",
+     "tier": "checked",
+     "status3": "works",
+     "studies_page": "security",
+     "studies_title": "مكتبة الدراسات — الأمن السيبراني",
+     "added": "2026-12-19",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "رابط مفحوص اليوم",
+     "en": "Journal of Cybersecurity and Privacy (MDPI)",
+     "tags": [
+      "أمن سيبراني",
+      "خصوصية",
+      "دورية علمية"
+     ]
+    }
+   },
+   "links": [
+    "mdpi.com/journal/jcp"
+   ],
+   "order": {
+    "catalog": 825
+   }
   }
  ],
  "counts": {
-  "entries": 825,
+  "entries": 826,
   "library_records": 445,
-  "catalog_records": 825,
+  "catalog_records": 826,
   "matched_exact": 441,
   "matched_by_name": 4,
   "library_only": 0,
