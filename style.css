@@ -341,3 +341,11 @@ body[data-page="report"] .panel.sync{display:block;max-width:720px;margin-inline
 .rep-replies li p{margin:0;font-size:.88rem;line-height:1.85;color:var(--ink);white-space:pre-wrap}
 .rep-replies li time{display:block;margin-top:.35rem;font-size:.7rem;font-weight:700;color:var(--muted-2)}
 @media (max-width:560px){.rep-replies{padding:.9rem}.rep-replies li p{font-size:.85rem}}
+
+/* follow-the-channel button */
+.tg-follow{display:inline-flex;align-items:center;gap:8px;margin-inline-start:14px;padding:8px 16px;
+  background:#C8A45C;color:#0A1A33 !important;border-radius:999px;font-weight:700;font-size:14px;
+  text-decoration:none !important;border:1px solid #C8A45C;vertical-align:middle;line-height:1.2}
+.tg-follow:hover{background:#0A1A33;color:#C8A45C !important;border-color:#C8A45C}
+.tg-follow::before{content:"✈";font-size:14px}
+@media(max-width:620px){.tg-follow{margin:10px 0 0;font-size:13px;padding:7px 14px}}

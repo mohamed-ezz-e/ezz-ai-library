@@ -135,6 +135,7 @@ FOOTER = ('<footer class="ftr"><div class="wrap ftr-in">'
           '<div>القسم الإسلامي والمعرفة الإيمانية · مكتبة عز للذكاء الاصطناعي</div>'
           '<div class="fl"><a href="index.html">القسم الإسلامي</a>'
           '<a href="search.html">بحث القسم</a><a href="assistant.html">المساعد الذكي</a>'
+          '<a class="tg-follow" href="https://t.me/+dbfJlfywNroyOTE8" target="_blank" rel="noopener noreferrer">تابع القناة</a>'
           '<a href="../catalog/about.html">المنهجية</a><a href="../index.html">المكتبة</a></div>'
           '</div></footer>')
 
