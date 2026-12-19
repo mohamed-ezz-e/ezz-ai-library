@@ -63,6 +63,12 @@ for s in life['services']:
     items.append(dict(date=s.get('verified') or life['checked'], title='%s — %s' % (s['name'], s['cat']),
                       link=s['url'], desc=short(s['desc']), cat='دليل الخدمات اليومية'))
 
+def content_html(it):
+    # Clean, self-contained HTML for readers and automation (IFTTT/Zapier/Telegram):
+    # the two-line description, the section, and the link itself as a clickable anchor.
+    return ('<p>%s</p><p><b>%s</b> · %s</p><p><a href="%s">%s</a></p>'
+            % (esc(it['desc']), esc(it['cat']), esc(it['title'].split(' — ')[-1]), esc(it['link']), esc(it['link'])))
+
 items.sort(key=lambda x: (x['date'], x['title']), reverse=True)
 items = items[:LIMIT]
 
@@ -70,7 +76,7 @@ now = datetime.now(timezone.utc).strftime('%a, %d %b %Y %H:%M:%S +0000')
 latest = items[0]['date'] if items else '2026-12-15'
 
 parts = ['<?xml version="1.0" encoding="UTF-8"?>',
-         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
          '<channel>',
          '<title>مكتبة عز للذكاء الاصطناعي — أحدث الإضافات</title>',
          '<link>%s/</link>' % SITE,
@@ -88,6 +94,7 @@ for it in items:
               '<pubDate>%s</pubDate>' % iso_to_rfc(it['date']),
               '<category>%s</category>' % esc(it['cat']),
               '<description>%s</description>' % esc(it['desc']),
+              '<content:encoded><![CDATA[%s]]></content:encoded>' % content_html(it),
               '</item>']
 parts += ['</channel>', '</rss>']
 xml = '\n'.join(parts) + '\n'
