@@ -28,6 +28,8 @@ def refresh_fallbacks(path, stats):
     def rep(tag):
         def _rep(m):
             attrs, val = m.group(1), m.group(2)
+            if 'data-ui-count' in attrs:
+                return m.group(0)
             key = re.search(r'data-stat="([^"]+)"', attrs).group(1)
             v = pick(stats, key)
             if v is None or isinstance(v, (dict, list)):

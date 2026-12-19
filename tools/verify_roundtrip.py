@@ -127,6 +127,24 @@ def main(root):
                 label_bad.append('%s / %s: says %s, has %d' % (f, mm.group(1)[:24], nums[0], cards))
     check('studies group labels match their cards', not label_bad, '; '.join(label_bad[:3]))
 
+
+    # ---------- section counts must be derived, never typed twice ----------
+    import glob as _g2
+    stale_attr = []
+    for f in _g2.glob('*.html') + _g2.glob('*/*.html'):
+        if f.startswith(('law/', 'laws/', 'edu/', 'opps/')):
+            continue
+        if 'data-ui-count' in open(f, encoding='utf-8').read():
+            stale_attr.append(f)
+    check('no hand-written data-ui-count anywhere', not stale_attr, ', '.join(stale_attr[:4]))
+
+    home_cards = len(_re.findall(r'<a class="scard"', open('index.html', encoding='utf-8').read()))
+    check('library.ui_sections equals the rendered section cards',
+          stats['library'].get('ui_sections') == home_cards,
+          'ui_sections=%s cards=%d' % (stats['library'].get('ui_sections'), home_cards))
+    check('the 11 is not used as a section count on the home page',
+          'data-stat="library.sections"' not in open('index.html', encoding='utf-8').read())
+
     print('\n%d passed, %d failed' % (len(OKS), len(FAILS)))
     return 1 if FAILS else 0
 
