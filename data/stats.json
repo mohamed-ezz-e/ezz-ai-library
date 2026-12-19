@@ -17,18 +17,18 @@
     "updated": "2026-12-18"
   },
   "catalog": {
-    "records": 825,
+    "records": 826,
     "sections": 25,
     "sections_live": 14,
     "sections_partial": 11,
     "sections_with_records": 25,
     "verified": 581,
-    "checked": 244,
+    "checked": 245,
     "pending_links": 54,
-    "link_works": 790,
+    "link_works": 791,
     "link_review": 32,
     "link_down": 3,
-    "cost_free": 473,
+    "cost_free": 474,
     "cost_free_partial": 205,
     "cost_paid": 32,
     "cost_conditional": 12,
@@ -43,13 +43,13 @@
       "review": 2,
       "relinked": 0
     },
-    "last_check": "2026-12-18",
-    "last_check_ar": "١٨ ديسمبر ٢٠٢٦"
+    "last_check": "2026-12-19",
+    "last_check_ar": "١٩ ديسمبر ٢٠٢٦"
   },
   "reconcile": {
     "library_resources": 445,
-    "catalog_records": 825,
-    "catalog_distinct_links": 805,
+    "catalog_records": 826,
+    "catalog_distinct_links": 806,
     "exact_link_matches": 441,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
@@ -59,21 +59,21 @@
       "قوالب تقييم الأداء"
     ],
     "library_only": 0,
-    "catalog_only": 364,
-    "catalog_only_entries": 380,
+    "catalog_only": 365,
+    "catalog_only_entries": 381,
     "shared_link_groups": 2,
     "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
   },
   "pulse": {
-    "window_start": "2026-12-12",
-    "window_end": "2026-12-18",
-    "added_7d": 825,
+    "window_start": "2026-12-13",
+    "window_end": "2026-12-19",
+    "added_7d": 826,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
-    "sources": 64,
-    "field_sources": 27,
+    "sources": 65,
+    "field_sources": 28,
     "tools": 15,
     "prompts": 71,
     "fields": 5,
