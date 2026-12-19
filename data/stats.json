@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "note_ar": "مصدر واحد لكل الأرقام المعروضة في الموقع. بيتولّد من data/canonical.json آليًا، وممنوع تعديله باليد.",
   "sources": {
     "canonical": "data/canonical.json",
@@ -8,27 +8,27 @@
     "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
   "library": {
-    "resources": 445,
+    "resources": 447,
     "sections": 11,
     "subcategories": 94,
     "free_share": 100,
-    "free_basis_ar": "كل الـ٤٤٥ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
+    "free_basis_ar": "كل الـ٤٤٧ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
     "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١١ مكتبة متخصصة",
-    "updated": "2026-12-18"
+    "updated": "2026-12-19"
   },
   "catalog": {
-    "records": 825,
+    "records": 827,
     "sections": 25,
     "sections_live": 14,
     "sections_partial": 11,
     "sections_with_records": 25,
-    "verified": 581,
+    "verified": 583,
     "checked": 244,
     "pending_links": 54,
-    "link_works": 790,
+    "link_works": 792,
     "link_review": 32,
     "link_down": 3,
-    "cost_free": 473,
+    "cost_free": 475,
     "cost_free_partial": 205,
     "cost_paid": 32,
     "cost_conditional": 12,
@@ -43,14 +43,14 @@
       "review": 2,
       "relinked": 0
     },
-    "last_check": "2026-12-18",
-    "last_check_ar": "١٨ ديسمبر ٢٠٢٦"
+    "last_check": "2026-12-19",
+    "last_check_ar": "١٩ ديسمبر ٢٠٢٦"
   },
   "reconcile": {
-    "library_resources": 445,
-    "catalog_records": 825,
-    "catalog_distinct_links": 805,
-    "exact_link_matches": 441,
+    "library_resources": 447,
+    "catalog_records": 827,
+    "catalog_distinct_links": 807,
+    "exact_link_matches": 443,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -66,9 +66,9 @@
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
   },
   "pulse": {
-    "window_start": "2026-12-12",
-    "window_end": "2026-12-18",
-    "added_7d": 825,
+    "window_start": "2026-12-13",
+    "window_end": "2026-12-19",
+    "added_7d": 827,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
