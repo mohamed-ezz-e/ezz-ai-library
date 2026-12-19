@@ -2430,7 +2430,8 @@
     "DEV-0103",
     "JOB-0013",
     "AI-0108",
-    "AI-0109"
+    "AI-0109",
+    "SEC-0015"
    ]
   }
  },
@@ -44269,10 +44270,54 @@
     "catalog": 824,
     "library": 444
    }
+  },
+  {
+   "eid": "SEC-0015",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "id": "SEC-0015",
+     "sec": "SEC",
+     "secn": 3,
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "الأمن السيبراني والخصوصية — مجلة محكّمة (MDPI)",
+     "url": "https://www.mdpi.com/journal/jcp",
+     "desc": "مجلة محكمة في أمن الحاسوب والشبكات وحماية البيانات، القراءة مجانية بالكامل ورسوم النشر على الباحث.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورية علمية",
+     "cost": "free",
+     "provider": "MDPI",
+     "checked": "2026-12-19",
+     "link": "ok",
+     "tier": "checked",
+     "status3": "works",
+     "studies_page": "security",
+     "studies_title": "مكتبة الدراسات — الأمن السيبراني",
+     "added": "2026-12-19",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "رابط مفحوص اليوم",
+     "en": "Journal of Cybersecurity and Privacy (MDPI)",
+     "tags": [
+      "أمن سيبراني",
+      "خصوصية",
+      "دورية علمية"
+     ]
+    }
+   },
+   "links": [
+    "mdpi.com/journal/jcp"
+   ],
+   "order": {
+    "catalog": 825
+   }
   }
  ],
  "counts": {
-  "entries": 825,
+  "entries": 826,
   "library_records": 445,
   "catalog_records": 825,
   "matched_exact": 441,
