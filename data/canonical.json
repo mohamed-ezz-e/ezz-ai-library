@@ -8,8 +8,8 @@
    "meta": {
     "title": "مكتبة عز للذكاء الاصطناعي",
     "version": "1.0",
-    "updated": "2026-12-18",
-    "count": 445
+    "updated": "2026-12-19",
+    "count": 447
    },
    "sections": [
     {
@@ -933,7 +933,9 @@
     "DEV-0103",
     "JOB-0013",
     "AI-0108",
-    "AI-0109"
+    "AI-0109",
+    "LANG-039",
+    "AI-110"
    ]
   },
   "catalog": {
@@ -1206,7 +1208,8 @@
      "down": 0,
      "review": 2,
      "relinked": 0
-    }
+    },
+    "count": 828
    },
    "sections": [
     {
@@ -2431,7 +2434,9 @@
     "JOB-0013",
     "AI-0108",
     "AI-0109",
-    "SEC-0015"
+    "SEC-0015",
+    "LANG-039",
+    "AI-110"
    ]
   }
  },
@@ -44314,13 +44319,129 @@
    "order": {
     "catalog": 825
    }
+  },
+  {
+   "eid": "LANG-039",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الترجمة",
+     "name": "بالمصري",
+     "url": "https://belmasry.aic.gov.eg/",
+     "desc": "منصة مصرية مجانية من وزارة الاتصالات (مركز الابتكار التطبيقي) للعربية الفصحى والمصرية: قراءة الصوت وتحويله لنص وترجمة لأكثر من ٥٠ لغة، نسخة تجريبية.",
+     "country": "eg",
+     "lang": "ar",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-19",
+     "link": "ok",
+     "tier": "verified",
+     "en": "BelMasry",
+     "id": "LANG-039",
+     "secn": 16,
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "الترجمة",
+      "أداة",
+      "مجاني"
+     ],
+     "added": "2026-12-19"
+    },
+    "library": {
+     "id": "belmasry",
+     "n": "بالمصري",
+     "e": "BelMasry",
+     "s": "languages",
+     "c": "translation",
+     "d": "منصة مصرية مجانية من وزارة الاتصالات (مركز الابتكار التطبيقي) للعربية الفصحى والمصرية: قراءة الصوت وتحويله لنص وترجمة لأكثر من ٥٠ لغة، نسخة تجريبية.",
+     "u": "https://belmasry.aic.gov.eg/",
+     "t": "أداة",
+     "l": "عربي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-19",
+     "st": "تم التحقق",
+     "hot": true
+    }
+   },
+   "links": [
+    "belmasry.aic.gov.eg"
+   ],
+   "order": {
+    "catalog": 826,
+    "library": 445
+   }
+  },
+  {
+   "eid": "AI-110",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "name": "فنار",
+     "url": "https://chat.fanar.qa/",
+     "desc": "مساعد ذكاء اصطناعي عربي أولًا من معهد قطر لبحوث الحوسبة: محادثة بالعربية الفصحى واللهجات، مجاني على الويب، وموديلاته متاحة على Hugging Face للبحث.",
+     "country": "qa",
+     "lang": "ar",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-19",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Fanar",
+     "id": "AI-110",
+     "secn": 1,
+     "cost_ar": "مجاني",
+     "country_ar": "قطر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "أدوات ومساعدات عامة",
+      "أداة",
+      "مجاني"
+     ],
+     "added": "2026-12-19"
+    },
+    "library": {
+     "id": "fanar",
+     "n": "فنار",
+     "e": "Fanar",
+     "s": "ai",
+     "c": "tools",
+     "d": "مساعد ذكاء اصطناعي عربي أولًا من معهد قطر لبحوث الحوسبة: محادثة بالعربية الفصحى واللهجات، مجاني على الويب، وموديلاته متاحة على Hugging Face للبحث.",
+     "u": "https://chat.fanar.qa/",
+     "t": "أداة",
+     "l": "عربي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-19",
+     "st": "تم التحقق",
+     "hot": true
+    }
+   },
+   "links": [
+    "chat.fanar.qa"
+   ],
+   "order": {
+    "catalog": 827,
+    "library": 446
+   }
   }
  ],
  "counts": {
-  "entries": 826,
-  "library_records": 445,
-  "catalog_records": 826,
-  "matched_exact": 441,
+  "entries": 828,
+  "library_records": 447,
+  "catalog_records": 828,
+  "matched_exact": 443,
   "matched_by_name": 4,
   "library_only": 0,
   "shared_link_groups": 2
