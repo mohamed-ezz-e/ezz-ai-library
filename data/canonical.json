@@ -8,8 +8,8 @@
    "meta": {
     "title": "مكتبة عز للذكاء الاصطناعي",
     "version": "1.0",
-    "updated": "2026-12-19",
-    "count": 447
+    "updated": "2026-12-20",
+    "count": 451
    },
    "sections": [
     {
@@ -59,7 +59,7 @@
        "title": "هندسة الأوامر"
       }
      ],
-     "count": 88
+     "count": 93
     },
     {
      "id": "design",
@@ -100,7 +100,7 @@
        "title": "قوالب التصميم المجانية"
       }
      ],
-     "count": 36
+     "count": 38
     },
     {
      "id": "dev",
@@ -149,7 +149,7 @@
        "title": "أدوات مفتوحة المصدر"
       }
      ],
-     "count": 75
+     "count": 77
     },
     {
      "id": "marketing",
@@ -288,7 +288,7 @@
        "title": "النشر العلمي"
       }
      ],
-     "count": 44
+     "count": 45
     },
     {
      "id": "education",
@@ -362,7 +362,7 @@
        "title": "العلوم العامة"
       }
      ],
-     "count": 20
+     "count": 21
     },
     {
      "id": "languages",
@@ -395,7 +395,7 @@
        "title": "المعرفة العامة"
       }
      ],
-     "count": 28
+     "count": 29
     },
     {
      "id": "selfdev",
@@ -436,7 +436,7 @@
        "title": "مهارات سوق العمل"
       }
      ],
-     "count": 21
+     "count": 22
     },
     {
      "id": "templates",
@@ -936,7 +936,10 @@
     "AI-0109",
     "LANG-039",
     "AI-110",
-    "AI-111"
+    "AI-111",
+    "LANG-040",
+    "LANG-041",
+    "BOOK-085"
    ]
   },
   "catalog": {
@@ -947,9 +950,9 @@
     "version": "1.0",
     "built": "2026-12-15",
     "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-    "total": 828,
-    "verified": 583,
-    "checked": 245,
+    "total": 833,
+    "verified": 587,
+    "checked": 246,
     "sections_live": 14,
     "sections_partial": 11,
     "sections_empty": 0,
@@ -1222,8 +1225,8 @@
      "chapters": [
       4
      ],
-     "count": 110,
-     "verified": 92,
+     "count": 111,
+     "verified": 93,
      "checked": 18,
      "cert_warn": 0,
      "pending": 1,
@@ -1254,9 +1257,9 @@
      "chapters": [
       6
      ],
-     "count": 15,
+     "count": 16,
      "verified": 0,
-     "checked": 15,
+     "checked": 16,
      "cert_warn": 0,
      "pending": 1,
      "status": "partial"
@@ -1464,8 +1467,8 @@
      "chapters": [
       20
      ],
-     "count": 39,
-     "verified": 29,
+     "count": 41,
+     "verified": 31,
      "checked": 10,
      "cert_warn": 0,
      "pending": 0,
@@ -1480,8 +1483,8 @@
      "chapters": [
       21
      ],
-     "count": 72,
-     "verified": 45,
+     "count": 73,
+     "verified": 46,
      "checked": 27,
      "cert_warn": 0,
      "pending": 3,
@@ -2439,7 +2442,10 @@
     "LANG-039",
     "AI-110",
     "AI-111",
-    "SEC-0016"
+    "SEC-0016",
+    "LANG-040",
+    "LANG-041",
+    "BOOK-085"
    ]
   }
  },
@@ -44541,18 +44547,192 @@
     }
    },
    "links": [
-    "journals.uokerbala.edu.iq"
+    "journals.uokerbala.edu.iq/index.php/ijas"
    ],
    "order": {
     "catalog": 829
    }
+  },
+  {
+   "eid": "LANG-040",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الترجمة",
+     "name": "ترانسليت إكس",
+     "url": "https://translatex.lisan.com/",
+     "desc": "مترجم مستندات بيحافظ على نفس التنسيق: PDF ووورد وبوربوينت وإكسل وصور وشاشة، بين العربي والإنجليزي وأكثر من ٢٠ لغة، بدعم اتجاه RTL للعربي. خطة مجانية ٥٠ صفحة شهريًا بدون بطاقة.",
+     "country": "global",
+     "lang": "ar",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-20",
+     "link": "ok",
+     "tier": "verified",
+     "en": "TranslateX",
+     "id": "LANG-040",
+     "secn": 16,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "الترجمة",
+      "أداة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-20"
+    },
+    "library": {
+     "id": "translatex",
+     "n": "ترانسليت إكس",
+     "e": "TranslateX",
+     "s": "languages",
+     "c": "translation",
+     "d": "مترجم مستندات بيحافظ على نفس التنسيق: PDF ووورد وبوربوينت وإكسل وصور وشاشة، بين العربي والإنجليزي وأكثر من ٢٠ لغة، بدعم اتجاه RTL للعربي. خطة مجانية ٥٠ صفحة شهريًا بدون بطاقة.",
+     "u": "https://translatex.lisan.com/",
+     "t": "أداة",
+     "l": "عربي",
+     "f": "خطة مجانية",
+     "r": false,
+     "v": "2026-12-20",
+     "st": "تم التحقق",
+     "hot": true
+    }
+   },
+   "links": [
+    "translatex.lisan.com"
+   ],
+   "order": {
+    "catalog": 830,
+    "library": 448
+   }
+  },
+  {
+   "eid": "LANG-041",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "المعرفة العامة",
+     "name": "معجم الدوحة التاريخي",
+     "url": "https://www.dohadictionary.org/",
+     "desc": "معجم تاريخي للعربية: أكثر من ٣٠٠ ألف مدخل معجمي و١٠ آلاف جذر، مبني على مدونة فيها أكثر من مليار كلمة، ومجاني على الويب.",
+     "country": "qa",
+     "lang": "ar",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-20",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Doha Historical Dictionary of Arabic",
+     "id": "LANG-041",
+     "secn": 16,
+     "cost_ar": "مجاني",
+     "country_ar": "قطر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "المعرفة العامة",
+      "مرجع",
+      "مجاني"
+     ],
+     "added": "2026-12-20"
+    },
+    "library": {
+     "id": "doha-dictionary",
+     "n": "معجم الدوحة التاريخي",
+     "e": "Doha Historical Dictionary of Arabic",
+     "s": "languages",
+     "c": "general",
+     "d": "معجم تاريخي للعربية: أكثر من ٣٠٠ ألف مدخل معجمي و١٠ آلاف جذر، مبني على مدونة فيها أكثر من مليار كلمة، ومجاني على الويب.",
+     "u": "https://www.dohadictionary.org/",
+     "t": "مرجع",
+     "l": "عربي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-20",
+     "st": "تم التحقق",
+     "hot": true
+    }
+   },
+   "links": [
+    "dohadictionary.org"
+   ],
+   "order": {
+    "catalog": 831,
+    "library": 449
+   }
+  },
+  {
+   "eid": "BOOK-085",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "قواعد البيانات المفتوحة",
+     "name": "مكتبة قطر الرقمية",
+     "url": "https://www.qdl.qa/en",
+     "desc": "أرشيف رقمي مجاني للاستخدام وإعادة الاستخدام عن تاريخ الخليج والمنطقة: مخطوطات وخرايط ووثائق وصور، مع مقالات بحثية.",
+     "country": "qa",
+     "lang": "ar",
+     "type": "مكتبة",
+     "cost": "free",
+     "checked": "2026-12-20",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Qatar Digital Library",
+     "id": "BOOK-085",
+     "secn": 17,
+     "cost_ar": "مجاني",
+     "country_ar": "قطر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "قواعد البيانات المفتوحة",
+      "مكتبة",
+      "مجاني"
+     ],
+     "added": "2026-12-20"
+    },
+    "library": {
+     "id": "qatar-digital-library",
+     "n": "مكتبة قطر الرقمية",
+     "e": "Qatar Digital Library",
+     "s": "languages",
+     "c": "history",
+     "d": "أرشيف رقمي مجاني للاستخدام وإعادة الاستخدام عن تاريخ الخليج والمنطقة: مخطوطات وخرايط ووثائق وصور، مع مقالات بحثية.",
+     "u": "https://www.qdl.qa/en",
+     "t": "مكتبة",
+     "l": "متعدد",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-20",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "qdl.qa/en"
+   ],
+   "order": {
+    "catalog": 832,
+    "library": 450
+   }
   }
  ],
  "counts": {
-  "entries": 828,
-  "library_records": 447,
-  "catalog_records": 828,
-  "matched_exact": 443,
+  "entries": 833,
+  "library_records": 451,
+  "catalog_records": 833,
+  "matched_exact": 447,
   "matched_by_name": 4,
   "library_only": 0,
   "shared_link_groups": 2
