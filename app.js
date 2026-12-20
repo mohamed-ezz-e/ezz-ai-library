@@ -8,6 +8,7 @@
   function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
   function store(k, v) { try { if (v === undefined) { var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
   function norm(s) {
+    if (window.EzzAR) return window.EzzAR.normalize(s);
     return String(s || '').toLowerCase()
       .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
       .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه')
@@ -156,7 +157,8 @@
       var q = norm(st.q), shown = 0;
       $$('.rcard', grid).forEach(function (c) {
         var ok = true;
-        if (q && c.getAttribute('data-name').indexOf(q) === -1) ok = false;
+        if (q && !(window.EzzAR ? window.EzzAR.match(c.getAttribute('data-name'), st.q)
+                                : c.getAttribute('data-name').indexOf(q) > -1)) ok = false;
         if (ok && st.sub && c.getAttribute('data-sub') !== st.sub) ok = false;
         if (ok && st.free && c.getAttribute('data-free') !== st.free) ok = false;
         if (ok && st.sign !== '' && c.getAttribute('data-sign') !== st.sign) ok = false;
@@ -322,10 +324,14 @@
         if (scope === 'opps' && kind.value && it.kind !== kind.value) return;
         var score = 0;
         if (qq) {
-          var nn = norm(it.name + ' ' + (it.sub || ''));
-          if (nn.indexOf(qq) === 0) score = 5;
-          else if (nn.indexOf(qq) > -1) score = 4;
-          else if (it.hay.indexOf(qq) > -1) score = 2;
+          if (window.EzzAR) {
+            score = window.EzzAR.score(it.name + ' ' + (it.sub || ''), it.hay, q.value);
+          } else {
+            var nn = norm(it.name + ' ' + (it.sub || ''));
+            if (nn.indexOf(qq) === 0) score = 5;
+            else if (nn.indexOf(qq) > -1) score = 4;
+            else if (it.hay.indexOf(qq) > -1) score = 2;
+          }
           if (!score) return;
         } else { score = it.src === 'library' ? 2 : 1; }
         out.push({ it: it, s: score });
