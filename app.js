@@ -1,7 +1,6 @@
 /* مكتبة عز للذكاء الاصطناعي — app.js */
 (function () {
   'use strict';
-  var SITE = { owner: 'mohamed-ezz-e', repo: 'ezz-ai-library' };
   var FAV_KEY = 'ezz_favs_v1', USE_KEY = 'ezz_uses_v1', LANG_KEY = 'ezz_lang';
 
   function $(s, c) { return (c || document).querySelector(s); }

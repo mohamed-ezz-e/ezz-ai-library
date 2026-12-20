@@ -25,7 +25,7 @@ import os
 import sys
 from datetime import date, datetime
 
-SITE = 'https://mohamed-ezz-e.github.io/ezz-ai-library'
+SITE = 'https://ezz-library.pages.dev'
 FEED = 'facebook-feed.xml'
 CARDS = 'fb'
 KEEP = 30
