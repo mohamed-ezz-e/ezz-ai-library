@@ -5,14 +5,16 @@
 # recovery or migration only and is not part of this check.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-echo "== 1/5 view files reproduce byte-for-byte from the canonical database"
+echo "== 1/6 view files reproduce byte-for-byte from the canonical database"
 python3 tools/gen_views.py . --check
-echo "== 2/5 lossless roundtrip and every displayed number"
+echo "== 2/6 lossless roundtrip and every displayed number"
 python3 tools/verify_roundtrip.py .
-echo "== 3/5 sitemap matches the pages that exist"
+echo "== 3/6 sitemap matches the pages that exist"
 python3 tools/gen_sitemap.py . --check
-echo "== 4/5 feed.xml matches the current data"
+echo "== 4/6 feed.xml matches the current data"
 python3 tools/gen_feed_xml.py . --check
-echo "== 5/5 every displayed number comes from data/stats.json"
+echo "== 5/6 every displayed number comes from data/stats.json"
 python3 tools/sync_numbers.py . --check
+echo "== 6/6 section notice dates come from the data"
+python3 tools/sync_notes.py --check
 echo "OK: no drift"
