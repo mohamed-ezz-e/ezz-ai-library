@@ -100,9 +100,27 @@ def main(argv):
 
     good.sort(key=lambda r: (cand['order'].index(r['sub'])
                              if r['sub'] in cand['order'] else 99, r['id']))
+    cand_ids = {r['id'] for r in results}
+
+    # Records that were added by hand (not in the candidates file) are never
+    # removed by this script: only a candidate that fails its check is dropped.
+    old = {}
+    old_by_sub = {}
+    try:
+        prev = json.load(open(OUT, encoding='utf-8'))
+        for sub in prev.get('subsections', []):
+            for src in sub.get('sources', []):
+                old[src['id']] = src
+                if src['id'] not in cand_ids:
+                    old_by_sub.setdefault(sub['key'], []).append(src)
+    except FileNotFoundError:
+        pass
+
     subs = {}
     for r in good:
         subs.setdefault(r['sub'], []).append(r)
+    for k, recs in old_by_sub.items():
+        subs.setdefault(k, []).extend(recs)
 
     out = {
         'section': cand['section'],
@@ -116,20 +134,12 @@ def main(argv):
         ],
         'totals': {
             'candidates': len(results),
-            'verified': len(good),
+            'verified': sum(len(v) for v in subs.values()),
             'rejected': len(bad),
             'subsections_with_sources': len(subs),
         },
     }
-    old = {}
-    try:
-        prev = json.load(open(OUT, encoding='utf-8'))
-        for sub in prev.get('subsections', []):
-            for src in sub.get('sources', []):
-                old[src['id']] = src
-    except FileNotFoundError:
-        pass
-    new_ids = {r['id'] for r in good}
+    new_ids = {src['id'] for sub in out['subsections'] for src in sub['sources']}
     dropped = sorted(set(old) - new_ids)
     added = sorted(new_ids - set(old))
 
