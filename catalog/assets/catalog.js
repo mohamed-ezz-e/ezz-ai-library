@@ -116,6 +116,19 @@
       +'</article>';
   }
 
+  /* ---------- الفئة المستفيدة ----------
+     كل فئة بتحوّل لمجموعة أقسام في الفهرس. الفلتر بيشتغل مع باقي الفلاتر
+     (AND) ومش بيلغي أي واحد منها. */
+  var AUD = {
+    school:    {t:'طالب مدرسة',        sec:['EDU','CRS','ART','LANG','BOOK']},
+    uni:       {t:'طالب جامعة',        sec:['UNI','EDU','GRAD','STAT','LANG','BOOK','SEC']},
+    researcher:{t:'باحث',              sec:['SEC','BOOK','STAT','GRAD','UNI','LAW']},
+    employee:  {t:'موظف',              sec:['MGT','GOV','FIN','CRS','LANG','DEV']},
+    freelance: {t:'صاحب عمل حر',       sec:['MKT','SME','FIN','MEDIA','PROD','DEV','AI']},
+    home:      {t:'ربة منزل',          sec:['HLTH','EDU','MKT','SME','FIN','ART']},
+    senior:    {t:'كبير سن',           sec:['HLTH','GOV','DIS','LANG','BOOK']}
+  };
+
   /* ---------- filters ---------- */
   function fillSelect(id,items,label){
     var s=el(id); if(!s) return;
@@ -139,6 +152,7 @@
     var tl=Object.keys(tags).filter(function(t){return tags[t]>2;}).sort(function(a,b){return tags[b]-tags[a];}).slice(0,80);
     fillSelect('fTag',tl.map(function(t){return [t,t+' ('+fmt(tags[t])+')'];}));
     if(el('fSec')) fillSelect('fSec',DATA.sections.map(function(s){return [s.key,fmt(s.n)+'. '+s.title];}),'كل الأقسام');
+    if(el('fAud')) fillSelect('fAud',Object.keys(AUD).map(function(k){return [k,AUD[k].t];}),'كل الفئات');
   }
 
   function currentFilters(){
@@ -148,7 +162,8 @@
       cost:(el('fCost')||{}).value||'',
       country:(el('fCountry')||{}).value||'',
       lang:(el('fLang')||{}).value||'',
-      tag:(el('fTag')||{}).value||''
+      tag:(el('fTag')||{}).value||'',
+      aud:(el('fAud')||{}).value||''
     };
   }
   function matches(r,f){
@@ -158,6 +173,7 @@
     if(f.country && r.country!==f.country) return false;
     if(f.lang && r.lang!==f.lang) return false;
     if(f.tag && (r.tags||[]).indexOf(f.tag)===-1) return false;
+    if(f.aud && AUD[f.aud] && AUD[f.aud].sec.indexOf(r.sec)===-1) return false;
     if(f.q){
       var q=f.q.trim().toLowerCase();
       if(q){
@@ -251,7 +267,7 @@
     if(PAGE==='search'){
       var p=new URLSearchParams(location.search);
       if(el('fQ')&&p.get('q')) el('fQ').value=p.get('q');
-      ['sec','cost','country','lang','tag'].forEach(function(k){
+      ['sec','cost','country','lang','tag','aud'].forEach(function(k){
         var id='f'+k.charAt(0).toUpperCase()+k.slice(1);
         if(el(id)&&p.get(k)) el(id).value=p.get(k);
       });
