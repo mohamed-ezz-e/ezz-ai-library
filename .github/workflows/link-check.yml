@@ -1,0 +1,39 @@
+name: فحص الروابط اليومي
+
+# بيشتغل كل يوم الساعة 4 صباحًا بتوقيت UTC، أو يدويًا من تبويب Actions.
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+# صلاحيات قراءة بس للكود، وكتابة على الـissues عشان يفتح بلاغ.
+# الـworkflow ده مش بيدفع على main ومش بينشر: النشر يفضل فرع + PR.
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب الكود
+        uses: actions/checkout@v4
+
+      - name: فحص الروابط في صفحات الموقع
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-concurrency 8 --timeout 20 --retry-wait-time 2 --max-retries 2
+            --accept 200,206,301,302,403,429
+            './**/*.html'
+          fail: false
+          output: lychee-report.md
+
+      - name: فتح أو تحديث بلاغ بالروابط المتعطلة
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: "فحص الروابط اليومي: فيه روابط محتاجة مراجعة"
+          content-filepath: lychee-report.md
+          labels: link-check
