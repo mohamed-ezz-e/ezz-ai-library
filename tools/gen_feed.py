@@ -109,6 +109,34 @@ def pubdate(d):
     return dt.strftime('%a, %d %b %Y %H:%M:%S +0200')
 
 
+def manual_items():
+    """Hand-published items, newest first. data/feed_manual.json is a list of
+    {guid,title,link,pubDate,date,image,type,description}. `description` is used
+    verbatim, so a manual post can carry its exact caption. `image` is a repo
+    path; its real byte size goes into the enclosure length."""
+    try:
+        raw = json.load(open('data/feed_manual.json', encoding='utf-8'))
+    except FileNotFoundError:
+        return []
+    out = []
+    for it in raw:
+        img = it['image']
+        if not os.path.exists(img):
+            raise SystemExit('missing %s - the manual feed item needs its image' % img)
+        out.append({
+            'title': it['title'],
+            'guid': it['guid'],
+            'link': it.get('link') or (SITE + '/'),
+            'pubdate': it['pubDate'],
+            'date': it.get('date') or FEED_START,
+            'desc': it['description'],
+            'url': '%s/%s' % (SITE, img),
+            'type': it.get('type') or 'image/jpeg',
+            'len': os.path.getsize(img),
+        })
+    return out
+
+
 def build():
     days, stats = load()
     items = []
@@ -122,11 +150,16 @@ def build():
             'guid': 'ezz-library-%s' % d,
             'link': SITE + '/',
             'desc': caption(d, days[d], stats),
-            'png': png,
+            'url': '%s/%s/%s.png' % (SITE, CARDS, d),
+            'type': 'image/png',
             'len': os.path.getsize(png),
         })
     if not items:
         raise SystemExit('no dated records in data/canonical.json')
+    for d, it in enumerate(items):
+        it['pubdate'] = pubdate(it['date'])
+    # hand-published announcements ride in front, newest first
+    items = sorted(manual_items(), key=lambda x: x['pubdate'], reverse=True) + items
 
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
@@ -136,7 +169,7 @@ def build():
            '    <description>كل اللي بيتضاف لمكتبة عز: مصادر وأدوات ومراجع مجانية، '
            'بفحص وتاريخ تحقق.</description>',
            '    <language>ar-eg</language>',
-           '    <lastBuildDate>%s</lastBuildDate>' % pubdate(items[0]['date']),
+           '    <lastBuildDate>%s</lastBuildDate>' % items[0]['pubdate'],
            '    <atom:link href="%s/%s" rel="self" type="application/rss+xml" />' % (SITE, FEED)]
     for it in items:
         out += [
@@ -144,10 +177,10 @@ def build():
             '      <title>%s</title>' % it['title'],
             '      <link>%s</link>' % it['link'],
             '      <guid isPermaLink="false">%s</guid>' % it['guid'],
-            '      <pubDate>%s</pubDate>' % pubdate(it['date']),
+            '      <pubDate>%s</pubDate>' % it['pubdate'],
             '      <description><![CDATA[%s]]></description>' % it['desc'],
-            '      <enclosure url="%s/%s/%s.png" type="image/png" length="%d" />'
-            % (SITE, CARDS, it['date'], it['len']),
+            '      <enclosure url="%s" type="%s" length="%d" />'
+            % (it['url'], it['type'], it['len']),
             '    </item>',
         ]
     out += ['  </channel>', '</rss>', '']
