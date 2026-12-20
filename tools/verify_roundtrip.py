@@ -67,14 +67,14 @@ def main(root):
           and all(k in cat['records'][0] for k in ('id', 'sec', 'name', 'url', 'cost', 'status3')))
 
     expect = {
-        ('library', 'resources'): 451, ('library', 'sections'): 11, ('library', 'subcategories'): 94,
-        ('catalog', 'records'): 833, ('catalog', 'sections'): 25, ('catalog', 'sections_live'): 14,
-        ('catalog', 'sections_partial'): 11, ('catalog', 'verified'): 587, ('catalog', 'checked'): 246,
-        ('catalog', 'link_works'): 799, ('catalog', 'link_review'): 31, ('catalog', 'link_down'): 3,
-        ('catalog', 'cost_free'): 479, ('catalog', 'cost_paid'): 32,
-        ('reconcile', 'exact_link_matches'): 447, ('reconcile', 'matched_by_name_only'): 4,
+        ('library', 'resources'): 452, ('library', 'sections'): 11, ('library', 'subcategories'): 94,
+        ('catalog', 'records'): 834, ('catalog', 'sections'): 25, ('catalog', 'sections_live'): 14,
+        ('catalog', 'sections_partial'): 11, ('catalog', 'verified'): 588, ('catalog', 'checked'): 246,
+        ('catalog', 'link_works'): 800, ('catalog', 'link_review'): 31, ('catalog', 'link_down'): 3,
+        ('catalog', 'cost_free'): 480, ('catalog', 'cost_paid'): 32,
+        ('reconcile', 'exact_link_matches'): 448, ('reconcile', 'matched_by_name_only'): 4,
         ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 366,
-        ('reconcile', 'catalog_only_entries'): 382, ('reconcile', 'catalog_distinct_links'): 813,
+        ('reconcile', 'catalog_only_entries'): 382, ('reconcile', 'catalog_distinct_links'): 814,
         ('studies', 'sources'): 66, ('studies', 'prompts'): 71, ('studies', 'tools'): 15,
         ('studies', 'fields'): 5,
     }
