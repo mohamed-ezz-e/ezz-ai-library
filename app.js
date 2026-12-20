@@ -61,13 +61,13 @@
     footTag: 'Knowledge is power.. and AI is your gateway to the future.',
     footSections: 'Library sections', footLinks: 'Links', search: 'Search', newest: 'Newest',
     favorites: 'Favorites', about: 'About', admin: 'Admin panel', rights: 'All rights reserved',
-    lastUpdate: 'Links last reviewed: December 15, 2026',
-    footDesc: 'An Arabic digital library of real, free resources across 15 library and section cards, with links verified regularly.',
+    lastUpdate: 'Links last checked',
+    footDesc: 'An Arabic digital library of real, free resources across specialist libraries and sections, with links verified regularly.',
     kicker: 'Arabic digital library · completely free',
     h1: 'Ezz <span>AI</span> Library', tagline: 'Knowledge is available to everyone',
-    heroSub: 'Knowledge is power, and AI is your gateway to the future. Real resources and verified links across 15 library and section cards, on phone or desktop.',
-    searchBtn: 'Search', statRes: 'verified resources', statSec: 'main sections', statSub: 'sub-categories', statFree: 'free in the main library',
-    secTitle: 'Main sections', secSub: 'Fifteen library and section cards, each with its own page or destination.',
+    heroSub: 'Knowledge is power, and AI is your gateway to the future. Real resources and verified links across 15 section cards: 11 specialist libraries and four gateways, on phone or desktop.',
+    searchBtn: 'Search', statRes: 'verified resources', statSec: 'section cards', statSub: 'sub-categories', statFree: 'free in the main library',
+    secTitle: 'Main sections', secSub: 'Fifteen cards: eleven specialist libraries and four gateways, each with its own page.',
     pbPathsT: 'Ready-made paths', pbPathsD: 'Three practical step-by-step paths, each step linked to a card already in the catalog.', pbPathsM: '3 paths · 6 steps each',
     pbStudT: 'Studies & research library', pbStudD: 'Five fields and fifteen gateways: free books, theses, journals and research tools.', pbStudM: '5 fields · 15 gateways',
     featTitle: 'Featured tools', featSub: 'Stable, tried tools for work, study and production.',
@@ -389,11 +389,14 @@
     pop.sort(function (a, b) { return (uses[b.id] || 0) - (uses[a.id] || 0); });
     renderCards($('#popularGrid'), pop.slice(0, 4));
 
+    var bySec = {};
+    db.resources.forEach(function (r) { bySec[r.s] = (bySec[r.s] || 0) + 1; });
     db.sections.forEach(function (s) {
+      var n = bySec[s.id] || 0;   /* counted from the records, never from a stored total */
       var el = document.querySelector('[data-count="' + s.id + '"]');
-      if (el) el.textContent = s.count + ' موردًا · ' + s.subs.length + ' تصنيفًا';
+      if (el) el.textContent = n + ' موردًا · ' + s.subs.length + ' تصنيفًا';
       var en = document.querySelector('[data-count-en="' + s.id + '"]');
-      if (en) en.textContent = s.count + ' resources · ' + s.subs.length + ' categories';
+      if (en) en.textContent = n + ' resources · ' + s.subs.length + ' categories';
     });
     var tot = $('#totalCount'); if (tot) tot.textContent = db.resources.length;
     ['#suggestLink', '#suggestLinkFoot'].forEach(function (sel) {
