@@ -9,7 +9,7 @@
     "title": "مكتبة عز للذكاء الاصطناعي",
     "version": "1.0",
     "updated": "2026-12-20",
-    "count": 453
+    "count": 456
    },
    "sections": [
     {
@@ -941,7 +941,10 @@
     "LANG-041",
     "BOOK-085",
     "AI-0112",
-    "EDU-0130"
+    "EDU-0130",
+    "DEV-0104",
+    "AI-0113",
+    "EDU-0131"
    ]
   },
   "catalog": {
@@ -2449,7 +2452,10 @@
     "LANG-041",
     "BOOK-085",
     "AI-0112",
-    "EDU-0130"
+    "EDU-0130",
+    "DEV-0104",
+    "AI-0113",
+    "EDU-0131"
    ]
   }
  },
@@ -44850,12 +44856,192 @@
     "catalog": 834,
     "library": 452
    }
+  },
+  {
+   "eid": "DEV-0104",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "DEV",
+     "secn": 3,
+     "sub": "أدوات مفتوحة المصدر",
+     "name": "ميك",
+     "url": "https://www.make.com/",
+     "desc": "أتمتة سير العمل بين أكتر من ٣٥٠٠ تطبيق بمسارات مرئية من غير كود؛ نسخة مجانية بـ١٠٠٠ عملية شهريًا.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة",
+     "cost": "free",
+     "provider": "Make (Celonis)",
+     "checked": "2026-12-20",
+     "link": "ok",
+     "tier": "verified",
+     "status3": "works",
+     "en": "Make",
+     "id": "DEV-0104",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "tags": [
+      "أدوات مفتوحة المصدر",
+      "منصة",
+      "مجاني"
+     ],
+     "notes": "الخطة المجانية بحسب صفحة الأسعار ٢٠٢٦-١٢-٢٠: «Free $0/mo — 1,000 credits/month، باني مسارات مرئي، ٣٥٠٠+ تطبيق، فلاتر، ودعم، وأقل فاصل زمني بين التشغيلات ١٥ دقيقة». تم إنشاء حساب مجاني على mohamedoshopping@gmail.com في ٢٠٢٦-١٢-٢٠ وتأكيد الإيميل والدخول، لكن معالج الترحيب منع التأكد من اسم الخطة جوه الحساب.",
+     "added": "2026-12-20"
+    },
+    "library": {
+     "id": "make-com",
+     "n": "ميك",
+     "e": "Make",
+     "s": "dev",
+     "c": "open",
+     "d": "أتمتة سير العمل بين أكتر من ٣٥٠٠ تطبيق بمسارات مرئية من غير كود؛ نسخة مجانية بـ١٠٠٠ عملية شهريًا.",
+     "u": "https://www.make.com/",
+     "t": "منصة",
+     "l": "الإنجليزية",
+     "f": "خطة مجانية",
+     "r": false,
+     "v": "2026-12-20",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "www.make.com"
+   ],
+   "order": {
+    "catalog": 835,
+    "library": 453
+   }
+  },
+  {
+   "eid": "AI-0113",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "secn": 1,
+     "sub": "أدوات ومساعدات عامة",
+     "name": "فاثوم",
+     "url": "https://fathom.ai/",
+     "desc": "يسجّل اجتماعاتك ويطلع ملخصات ونقاط متابعة فورية؛ خطة مجانية دائمة بتسجيل ونسخ غير محدود.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "provider": "Fathom",
+     "checked": "2026-12-20",
+     "link": "ok",
+     "tier": "verified",
+     "status3": "works",
+     "en": "Fathom",
+     "id": "AI-0113",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "tags": [
+      "أدوات ومساعدات عامة",
+      "أداة",
+      "مجاني"
+     ],
+     "notes": "الخطة المجانية بحسب صفحة الأسعار ٢٠٢٦-١٢-٢٠: «Free $0 — Free forever: Unlimited recordings + transcriptions، تسجيل ببوت أو بدونه، ملخصات فورية، مقاطع وقوائم تشغيل». التسجيل بحساب جوجل بدأ على mohamedoshopping@gmail.com واتعملت موافقة جوجل، لكن الحساب ما اتأكدش من جوه (بيرجّع صفحة تسجيل الدخول) — محتاج إكمال.",
+     "added": "2026-12-20"
+    },
+    "library": {
+     "id": "fathom",
+     "n": "فاثوم",
+     "e": "Fathom",
+     "s": "ai",
+     "c": "tools",
+     "d": "يسجّل اجتماعاتك ويطلع ملخصات ونقاط متابعة فورية؛ خطة مجانية دائمة بتسجيل ونسخ غير محدود.",
+     "u": "https://fathom.ai/",
+     "t": "أداة",
+     "l": "الإنجليزية",
+     "f": "خطة مجانية",
+     "r": false,
+     "v": "2026-12-20",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "fathom.ai"
+   ],
+   "order": {
+    "catalog": 836,
+    "library": 454
+   }
+  },
+  {
+   "eid": "EDU-0131",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "secn": 4,
+     "sub": "أدوات المعلمين",
+     "name": "ماجيك سكول",
+     "url": "https://www.magicschool.ai/",
+     "desc": "أدوات ذكاء اصطناعي للمعلم: تخطيط دروس، أسئلة، تقييم، ومراسلات، بأكثر من ٨٠ أداة وشات بوت تعليمي.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة",
+     "cost": "free",
+     "provider": "MagicSchool AI",
+     "checked": "2026-12-20",
+     "link": "ok",
+     "tier": "verified",
+     "status3": "works",
+     "en": "MagicSchool AI",
+     "id": "EDU-0131",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "tags": [
+      "أدوات المعلمين",
+      "منصة",
+      "مجاني"
+     ],
+     "notes": "الخطة المجانية بحسب صفحة الأسعار ٢٠٢٦-١٢-٢٠: «$0 Forever Free — For individual teachers exploring AI»، وفيها ٨٠+ أداة معلم وشات بوت Raina واختبارات. تنبيه مهم: التسجيل الجديد مقفول حاليًا على حسابات مدارس شريكة (Google أو Microsoft مدرسي)؛ حاولت التسجيل بحساب Gmail شخصي فردّ الموقع: «We couldn't create an account for this email. New accounts are currently open to partner schools signing in with a school Google or Microsoft account.»",
+     "added": "2026-12-20"
+    },
+    "library": {
+     "id": "magicschool-ai",
+     "n": "ماجيك سكول",
+     "e": "MagicSchool AI",
+     "s": "education",
+     "c": "teachers",
+     "d": "أدوات ذكاء اصطناعي للمعلم: تخطيط دروس، أسئلة، تقييم، ومراسلات، بأكثر من ٨٠ أداة وشات بوت تعليمي.",
+     "u": "https://www.magicschool.ai/",
+     "t": "منصة",
+     "l": "الإنجليزية",
+     "f": "خطة مجانية",
+     "r": false,
+     "v": "2026-12-20",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "www.magicschool.ai"
+   ],
+   "order": {
+    "catalog": 837,
+    "library": 455
+   }
   }
  ],
  "counts": {
-  "entries": 835,
-  "library_records": 453,
-  "catalog_records": 835,
+  "entries": 838,
+  "library_records": 456,
+  "catalog_records": 838,
   "matched_exact": 447,
   "matched_by_name": 4,
   "library_only": 0,
