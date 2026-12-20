@@ -17,7 +17,7 @@ import subprocess
 import sys
 import tempfile
 
-SITE = 'https://mohamed-ezz-e.github.io/ezz-ai-library'
+SITE = 'https://ezz-library.surge.sh'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
           'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')

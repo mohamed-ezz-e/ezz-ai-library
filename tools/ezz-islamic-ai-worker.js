@@ -3,7 +3,7 @@
 // reference, book, article number or link. No fatwa, no legal opinion.
 // Bindings: Workers AI, variable name AI. Free tier, no card.
 
-const ALLOW = ['https://mohamed-ezz-e.github.io', 'https://ezz-ai-library.surge.sh'];
+const ALLOW = ['https://ezz-library.surge.sh', 'https://mohamed-ezz-e.github.io', 'https://ezz-ai-library.surge.sh'];
 const PERSONAS = {
   "islamic": {
     "bot": "مساعد عز الإسلامي",
