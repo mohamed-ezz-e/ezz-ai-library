@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Verify every candidate Islamic-section source and write the verified inventory.
 
-    python3 tools/check_islamic_sources.py            # check all, rewrite the data
-    python3 tools/check_islamic_sources.py --only id  # check one subsection
+    python3 tools/check_islamic_sources.py            # DRY RUN: check, write nothing
+    python3 tools/check_islamic_sources.py --write    # check, then rewrite the data
+    python3 tools/check_islamic_sources.py --only id  # check one subsection (still dry)
+
+Nothing is written without --write. A plain run prints what it would drop and add,
+because this script rebuilds data/islamic_sources.json from the candidates file and
+therefore deletes any record that is not a candidate.
 
 Input : data/islamic_candidates.json  (what we want to offer, per subsection)
 Output: data/islamic_sources.json     (what actually loads today, with the facts we
@@ -77,6 +82,7 @@ def check(item):
 
 
 def main(argv):
+    write = '--write' in argv
     cand = json.load(open(CAND, encoding='utf-8'))
     items = cand['sources']
     only = None
@@ -115,12 +121,33 @@ def main(argv):
             'subsections_with_sources': len(subs),
         },
     }
-    with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-    with open(REJ, 'w', encoding='utf-8') as f:
-        json.dump({'checked': today, 'rejected': bad}, f, ensure_ascii=False, indent=1)
+    old = {}
+    try:
+        prev = json.load(open(OUT, encoding='utf-8'))
+        for sub in prev.get('subsections', []):
+            for src in sub.get('sources', []):
+                old[src['id']] = src
+    except FileNotFoundError:
+        pass
+    new_ids = {r['id'] for r in good}
+    dropped = sorted(set(old) - new_ids)
+    added = sorted(new_ids - set(old))
+
+    if write:
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+        with open(REJ, 'w', encoding='utf-8') as f:
+            json.dump({'checked': today, 'rejected': bad}, f, ensure_ascii=False, indent=1)
+        print('WROTE %s and %s' % (OUT, REJ))
+    else:
+        print('DRY RUN - nothing written. Re-run with --write to persist.')
 
     print('checked %d candidates on %s' % (len(results), today))
+    if dropped:
+        print('would drop %d record(s) not in the candidates file: %s'
+              % (len(dropped), ', '.join(dropped[:20])))
+    if added:
+        print('would add %d record(s): %s' % (len(added), ', '.join(added[:20])))
     print('verified %d, rejected %d, subsections with sources %d/%d'
           % (len(good), len(bad), len(subs), len(cand['order'])))
     for r in bad:
