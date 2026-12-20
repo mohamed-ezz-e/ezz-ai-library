@@ -1,128 +1,539 @@
 {
-  "opportunities": [
-    {
-      "id": "eg-mahara-tech",
-      "kind": "course",
-      "section": "A",
-      "name": { "ar": "منصة مهارة-تك — مسارات تدريب تقني مجانية بالعربية", "en": "Mahara-Tech — free Arabic tech learning tracks" },
-      "org_id": "iti",
-      "country_ids": ["eg"],
-      "organizer_type": "gov",
-      "field_ids": ["ai", "data", "programming", "cybersecurity", "networks", "digital-marketing", "digital-basics", "soft"],
-      "language_ids": ["ar"],
-      "summary": { "ar": "منصة التعلم الإلكتروني الرسمية لمعهد تكنولوجيا المعلومات (ITI) التابع لوزارة الاتصالات وتكنولوجيا المعلومات: مسارات تعلم عربية مجانية من إنتاج مركز التعلم الإلكتروني بالمعهد، مع شهادات وشارات عند إتمام المسار." },
-      "objectives": { "ar": ["تأهيل المتعلم لمجال عمل محدد عبر مسار تعلم مرتب", "الوصول إلى محتوى عربي مجاني في تكنولوجيا المعلومات", "الحصول على شهادة معتمدة من ITI أو شهادة من شريك دولي عند إتمام المسار"] },
-      "skills": { "ar": ["مهارات تقنية بحسب المسار (ذكاء اصطناعي، أمن سيبراني، شبكات، برمجة، تحليل بيانات)", "مهارات عمل حر ومهارات شخصية في مسارات مخصصة"] },
-      "audience": { "ar": ["طلاب الجامعات", "الخريجون", "العاملون الراغبون في التحول لمجال تقني", "الباحثون عن عمل حر"] },
-      "qualification": { "ar": "غير محدد على مستوى المنصة؛ كل مسار يحدد متطلباته المسبقة." },
-      "conditions": { "ar": ["إنشاء حساب على المنصة", "إتمام وحدات المسار للوصول إلى الشهادة"] },
-      "age": { "ar": "غير معلن" },
-      "experience": { "ar": "غير مطلوبة في المسارات التأسيسية" },
-      "duration": { "ar": "بحسب المسار — دراسة ذاتية بوتيرتك" },
-      "hours": null,
-      "mode": "online",
-      "cost": { "type": "free_certificate", "amount": 0, "currency": "EGP", "note": { "ar": "المنصة مجانية وتُعلن شهادات معتمدة من ITI وشهادات من شركاء دوليين عند إتمام المسار. لم تُذكر رسوم على صفحات المنصة في مراجعة 15 ديسمبر 2026." } },
-      "certificate": { "available": true, "cost": 0, "note": { "ar": "شهادة/شارة عند إتمام المسار؛ قد يشترط المسار اجتياز أنشطة تقييم. تُراجع شروط الشهادة داخل صفحة كل مسار." } },
-      "dates": { "announced": null, "opens": null, "deadline": null, "next_round": null, "note": { "ar": "تسجيل مفتوح دائم — لا موعد نهائي معلن" } },
-      "status": "open",
-      "links": {
-        "announcement": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Mahara_Tech",
-        "apply": "https://maharatech.gov.eg/?lang=ar",
-        "organizer": "https://iti.gov.eg/"
-      },
-      "documents": { "ar": ["لا مستندات مطلوبة للتسجيل الإلكتروني"] },
-      "verified": "2026-12-15",
-      "source_id": "src-mahara-site",
-      "source_class": "A",
-      "evidence": [
-        { "id": "ev-mahara-1", "date": "2026-12-15", "fact_ar": "الصفحة الرئيسية تعرض مسارات تعلم وشهادات معتمدة من ITI وشركاء دوليين عند إتمام المسار، دون ذكر رسوم.", "url": "https://maharatech.gov.eg/?lang=ar" },
-        { "id": "ev-mahara-2", "date": "2026-12-15", "fact_ar": "وزارة الاتصالات تعرّف مهارة-تك كمنصة تعليمية تابعة لمعهد تكنولوجيا المعلومات.", "url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Mahara_Tech" }
-      ],
-      "caveats": { "ar": ["المنصة تقدم مسارات كثيرة؛ هذه بطاقة على مستوى المنصة وليست بطاقة دورة واحدة. إضافة دورات فردية من المنصة بمواعيدها وشروطها تأتي في الدفعة التالية.", "لم يُتحقق من مدة كل مسار أو ساعاته لأنها تختلف بحسب المسار."] },
-      "tags": ["free", "arabic", "egypt", "self-paced"],
-      "featured": true
-    },
-    {
-      "id": "cisco-intro-cybersecurity",
-      "kind": "course",
-      "section": "A",
-      "name": { "ar": "مقدمة في الأمن السيبراني — Cisco Networking Academy", "en": "Introduction to Cybersecurity — Cisco Networking Academy" },
-      "org_id": "cisco",
-      "country_ids": ["global"],
-      "organizer_type": "platform",
-      "field_ids": ["cybersecurity", "it", "digital-basics"],
-      "language_ids": ["ar", "en"],
-      "summary": { "ar": "دورة تمهيدية مجانية من أكاديمية سيسكو تشرح أساسيات الأمن السيبراني وحماية الحياة الرقمية الشخصية وأكبر التحديات الأمنية التي تواجه الشركات والحكومات، وهي جزء من مسار محلل أمن سيبراني مبتدئ." },
-      "objectives": { "ar": ["فهم المفاهيم الأساسية للأمن السيبراني", "التعرف على أنواع الهجمات والجهات المهاجمة", "بناء أساس لمهنة في الأمن السيبراني"] },
-      "skills": { "ar": ["حماية البيانات الشخصية", "فهم التهديدات الشائعة", "مصطلحات الأمن السيبراني"] },
-      "audience": { "ar": ["المبتدئون", "طلاب وخريجو الجامعات", "أي شخص يريد بدء مسار أمن سيبراني"] },
-      "qualification": { "ar": "غير مطلوب مؤهل سابق — دورة تمهيدية" },
-      "conditions": { "ar": ["إنشاء حساب في أكاديمية سيسكو للتسجيل في الدورة"] },
-      "age": { "ar": "غير معلن" },
-      "experience": { "ar": "غير مطلوبة" },
-      "duration": { "ar": "دراسة ذاتية بوتيرتك" },
-      "hours": null,
-      "mode": "online",
-      "cost": { "type": "free_content", "amount": 0, "currency": null, "note": { "ar": "الدورة مجانية بحسب صفحة الدورة وموقع سيسكو. الشهادة تُصدر من الأكاديمية؛ لم تُذكر رسوم على صفحة الدورة." } },
-      "certificate": { "available": true, "cost": null, "note": { "ar": "شهادة إتمام من الأكاديمية. لم تُنشر رسوم على صفحة الدورة؛ تُتحقق شروط الشهادة عند التسجيل." } },
-      "dates": { "announced": null, "opens": null, "deadline": null, "next_round": null, "note": { "ar": "متاحة دائمًا — لا موعد نهائي" } },
-      "status": "open",
-      "links": {
-        "announcement": "https://www.netacad.com/courses/cybersecurity/introduction-cybersecurity",
-        "apply": "https://www.netacad.com/courses/cybersecurity/introduction-cybersecurity",
-        "organizer": "https://www.netacad.com/"
-      },
-      "documents": { "ar": ["لا مستندات مطلوبة"] },
-      "verified": "2026-12-15",
-      "source_id": "src-cisco-cyber",
-      "source_class": "E",
-      "evidence": [
-        { "id": "ev-cisco-1", "date": "2026-12-15", "fact_ar": "صفحة الدورة تعرض الدورة كمجانية وتذكر توفرها بالعربية ضمن 20 لغة، وأكثر من 10 ملايين مسجل.", "url": "https://www.netacad.com/courses/cybersecurity/introduction-cybersecurity" }
-      ],
-      "caveats": { "ar": ["لم تُنشر ساعات الدورة على الصفحة التي روجعت، فتُركت فارغة بدلًا من تقديرها.", "الشهادة ليست شهادة مهنية معتمدة من Cisco (CCST) — هذه دورة إتمام."] },
-      "tags": ["free", "arabic", "cybersecurity", "self-paced"],
-      "featured": true
-    },
-    {
-      "id": "ms-learn-ai-concepts-ar",
-      "kind": "course",
-      "section": "A",
-      "name": { "ar": "مسار مفاهيم الذكاء الاصطناعي — Microsoft Learn (بالعربية)", "en": "AI concepts for developers and tech professionals — Microsoft Learn" },
-      "org_id": "microsoft",
-      "country_ids": ["global"],
-      "organizer_type": "platform",
-      "field_ids": ["ai", "data", "it"],
-      "language_ids": ["ar", "en"],
-      "summary": { "ar": "مسار تعلم مجاني مترجم رسميًا إلى العربية من Microsoft Learn، في 7 وحدات للمبتدئين: مقدمة في الذكاء الاصطناعي، الذكاء الاصطناعي التوليدي والوكلاء، رؤية الحاسوب، الكلام، معالجة اللغة الطبيعية، استخراج المعلومات، والجيل المعزز بالاسترداد (RAG)." },
-      "objectives": { "ar": ["فهم المفاهيم والمصطلحات الأساسية للذكاء الاصطناعي", "التعرف على أعباء العمل الشائعة مثل الرؤية واللغة وRAG"] },
-      "skills": { "ar": ["مفاهيم الذكاء الاصطناعي التوليدي", "الوكلاء", "رؤية الحاسوب", "معالجة اللغة الطبيعية"] },
-      "audience": { "ar": ["المطورون", "محترفو التقنية", "المبتدئون في الذكاء الاصطناعي"] },
-      "qualification": { "ar": "فهم أساسي لمفاهيم الحوسبة والرياضيات (متطلب مذكور في المسار)" },
-      "conditions": { "ar": ["حساب Microsoft Learn لإصدار رمز الإنجاز"] },
-      "age": { "ar": "غير معلن" },
-      "experience": { "ar": "غير مطلوبة — مستوى مبتدئ" },
-      "duration": { "ar": "7 وحدات نمطية، دراسة ذاتية" },
-      "hours": null,
-      "mode": "online",
-      "cost": { "type": "free_content", "amount": 0, "currency": null, "note": { "ar": "التدريب على Microsoft Learn مجاني؛ رمز الإنجاز (badge) يصدر من المنصة." } },
-      "certificate": { "available": true, "cost": 0, "note": { "ar": "رمز إنجاز للمسار — وليس شهادة معتمدة مهنيًا." } },
-      "dates": { "announced": null, "opens": null, "deadline": null, "next_round": null, "note": { "ar": "متاح دائمًا — لا موعد نهائي" } },
-      "status": "open",
-      "links": {
-        "announcement": "https://learn.microsoft.com/ar-sa/training/paths/ai-concepts/",
-        "apply": "https://learn.microsoft.com/ar-sa/training/paths/ai-concepts/",
-        "organizer": "https://learn.microsoft.com/ar-sa/training/"
-      },
-      "documents": { "ar": ["لا مستندات مطلوبة"] },
-      "verified": "2026-12-15",
-      "source_id": "src-ms-ai",
-      "source_class": "E",
-      "evidence": [
-        { "id": "ev-ms-1", "date": "2026-12-15", "fact_ar": "الصفحة العربية تعرض المسار في 7 وحدات، مستوى مبتدئ، ورمز إنجاز.", "url": "https://learn.microsoft.com/ar-sa/training/paths/ai-concepts/" }
-      ],
-      "caveats": { "ar": ["المحتوى مجاني لكن الشهادات المهنية المدفوعة من Microsoft (مثل Azure AI) ليست ضمن هذا المسار."] },
-      "tags": ["free", "arabic", "ai", "self-paced"],
-      "featured": false
+ "opportunities": [
+  {
+   "id": "eg-mahara-tech",
+   "kind": "course",
+   "section": "A",
+   "name": {
+    "ar": "منصة مهارة-تك — مسارات تدريب تقني مجانية بالعربية",
+    "en": "Mahara-Tech — free Arabic tech learning tracks"
+   },
+   "org_id": "iti",
+   "country_ids": [
+    "eg"
+   ],
+   "organizer_type": "gov",
+   "field_ids": [
+    "ai",
+    "data",
+    "programming",
+    "cybersecurity",
+    "networks",
+    "digital-marketing",
+    "digital-basics",
+    "soft"
+   ],
+   "language_ids": [
+    "ar"
+   ],
+   "summary": {
+    "ar": "منصة التعلم الإلكتروني الرسمية لمعهد تكنولوجيا المعلومات (ITI) التابع لوزارة الاتصالات وتكنولوجيا المعلومات: مسارات تعلم عربية مجانية من إنتاج مركز التعلم الإلكتروني بالمعهد، مع شهادات وشارات عند إتمام المسار."
+   },
+   "objectives": {
+    "ar": [
+     "تأهيل المتعلم لمجال عمل محدد عبر مسار تعلم مرتب",
+     "الوصول إلى محتوى عربي مجاني في تكنولوجيا المعلومات",
+     "الحصول على شهادة معتمدة من ITI أو شهادة من شريك دولي عند إتمام المسار"
+    ]
+   },
+   "skills": {
+    "ar": [
+     "مهارات تقنية بحسب المسار (ذكاء اصطناعي، أمن سيبراني، شبكات، برمجة، تحليل بيانات)",
+     "مهارات عمل حر ومهارات شخصية في مسارات مخصصة"
+    ]
+   },
+   "audience": {
+    "ar": [
+     "طلاب الجامعات",
+     "الخريجون",
+     "العاملون الراغبون في التحول لمجال تقني",
+     "الباحثون عن عمل حر"
+    ]
+   },
+   "qualification": {
+    "ar": "غير محدد على مستوى المنصة؛ كل مسار يحدد متطلباته المسبقة."
+   },
+   "conditions": {
+    "ar": [
+     "إنشاء حساب على المنصة",
+     "إتمام وحدات المسار للوصول إلى الشهادة"
+    ]
+   },
+   "age": {
+    "ar": "غير معلن"
+   },
+   "experience": {
+    "ar": "غير مطلوبة في المسارات التأسيسية"
+   },
+   "duration": {
+    "ar": "بحسب المسار — دراسة ذاتية بوتيرتك"
+   },
+   "hours": null,
+   "mode": "online",
+   "cost": {
+    "type": "free_certificate",
+    "amount": 0,
+    "currency": "EGP",
+    "note": {
+     "ar": "المنصة مجانية وتُعلن شهادات معتمدة من ITI وشهادات من شركاء دوليين عند إتمام المسار. لم تُذكر رسوم على صفحات المنصة في مراجعة 15 ديسمبر 2026."
     }
-  ]
+   },
+   "certificate": {
+    "available": true,
+    "cost": 0,
+    "note": {
+     "ar": "شهادة/شارة عند إتمام المسار؛ قد يشترط المسار اجتياز أنشطة تقييم. تُراجع شروط الشهادة داخل صفحة كل مسار."
+    }
+   },
+   "dates": {
+    "announced": null,
+    "opens": null,
+    "deadline": null,
+    "next_round": null,
+    "note": {
+     "ar": "تسجيل مفتوح دائم — لا موعد نهائي معلن"
+    }
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Mahara_Tech",
+    "apply": "https://maharatech.gov.eg/?lang=ar",
+    "organizer": "https://iti.gov.eg/"
+   },
+   "documents": {
+    "ar": [
+     "لا مستندات مطلوبة للتسجيل الإلكتروني"
+    ]
+   },
+   "verified": "2026-12-15",
+   "source_id": "src-mahara-site",
+   "source_class": "A",
+   "evidence": [
+    {
+     "id": "ev-mahara-1",
+     "date": "2026-12-15",
+     "fact_ar": "الصفحة الرئيسية تعرض مسارات تعلم وشهادات معتمدة من ITI وشركاء دوليين عند إتمام المسار، دون ذكر رسوم.",
+     "url": "https://maharatech.gov.eg/?lang=ar"
+    },
+    {
+     "id": "ev-mahara-2",
+     "date": "2026-12-15",
+     "fact_ar": "وزارة الاتصالات تعرّف مهارة-تك كمنصة تعليمية تابعة لمعهد تكنولوجيا المعلومات.",
+     "url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Mahara_Tech"
+    }
+   ],
+   "caveats": {
+    "ar": [
+     "المنصة تقدم مسارات كثيرة؛ هذه بطاقة على مستوى المنصة وليست بطاقة دورة واحدة. إضافة دورات فردية من المنصة بمواعيدها وشروطها تأتي في الدفعة التالية.",
+     "لم يُتحقق من مدة كل مسار أو ساعاته لأنها تختلف بحسب المسار."
+    ]
+   },
+   "tags": [
+    "free",
+    "arabic",
+    "egypt",
+    "self-paced"
+   ],
+   "featured": true
+  },
+  {
+   "id": "cisco-intro-cybersecurity",
+   "kind": "course",
+   "section": "A",
+   "name": {
+    "ar": "مقدمة في الأمن السيبراني — Cisco Networking Academy",
+    "en": "Introduction to Cybersecurity — Cisco Networking Academy"
+   },
+   "org_id": "cisco",
+   "country_ids": [
+    "global"
+   ],
+   "organizer_type": "platform",
+   "field_ids": [
+    "cybersecurity",
+    "it",
+    "digital-basics"
+   ],
+   "language_ids": [
+    "ar",
+    "en"
+   ],
+   "summary": {
+    "ar": "دورة تمهيدية مجانية من أكاديمية سيسكو تشرح أساسيات الأمن السيبراني وحماية الحياة الرقمية الشخصية وأكبر التحديات الأمنية التي تواجه الشركات والحكومات، وهي جزء من مسار محلل أمن سيبراني مبتدئ."
+   },
+   "objectives": {
+    "ar": [
+     "فهم المفاهيم الأساسية للأمن السيبراني",
+     "التعرف على أنواع الهجمات والجهات المهاجمة",
+     "بناء أساس لمهنة في الأمن السيبراني"
+    ]
+   },
+   "skills": {
+    "ar": [
+     "حماية البيانات الشخصية",
+     "فهم التهديدات الشائعة",
+     "مصطلحات الأمن السيبراني"
+    ]
+   },
+   "audience": {
+    "ar": [
+     "المبتدئون",
+     "طلاب وخريجو الجامعات",
+     "أي شخص يريد بدء مسار أمن سيبراني"
+    ]
+   },
+   "qualification": {
+    "ar": "غير مطلوب مؤهل سابق — دورة تمهيدية"
+   },
+   "conditions": {
+    "ar": [
+     "إنشاء حساب في أكاديمية سيسكو للتسجيل في الدورة"
+    ]
+   },
+   "age": {
+    "ar": "غير معلن"
+   },
+   "experience": {
+    "ar": "غير مطلوبة"
+   },
+   "duration": {
+    "ar": "دراسة ذاتية بوتيرتك"
+   },
+   "hours": null,
+   "mode": "online",
+   "cost": {
+    "type": "free_content",
+    "amount": 0,
+    "currency": null,
+    "note": {
+     "ar": "الدورة مجانية بحسب صفحة الدورة وموقع سيسكو. الشهادة تُصدر من الأكاديمية؛ لم تُذكر رسوم على صفحة الدورة."
+    }
+   },
+   "certificate": {
+    "available": true,
+    "cost": null,
+    "note": {
+     "ar": "شهادة إتمام من الأكاديمية. لم تُنشر رسوم على صفحة الدورة؛ تُتحقق شروط الشهادة عند التسجيل."
+    }
+   },
+   "dates": {
+    "announced": null,
+    "opens": null,
+    "deadline": null,
+    "next_round": null,
+    "note": {
+     "ar": "متاحة دائمًا — لا موعد نهائي"
+    }
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://www.netacad.com/courses/cybersecurity/introduction-cybersecurity",
+    "apply": "https://www.netacad.com/courses/cybersecurity/introduction-cybersecurity",
+    "organizer": "https://www.netacad.com/"
+   },
+   "documents": {
+    "ar": [
+     "لا مستندات مطلوبة"
+    ]
+   },
+   "verified": "2026-12-15",
+   "source_id": "src-cisco-cyber",
+   "source_class": "E",
+   "evidence": [
+    {
+     "id": "ev-cisco-1",
+     "date": "2026-12-15",
+     "fact_ar": "صفحة الدورة تعرض الدورة كمجانية وتذكر توفرها بالعربية ضمن 20 لغة، وأكثر من 10 ملايين مسجل.",
+     "url": "https://www.netacad.com/courses/cybersecurity/introduction-cybersecurity"
+    }
+   ],
+   "caveats": {
+    "ar": [
+     "لم تُنشر ساعات الدورة على الصفحة التي روجعت، فتُركت فارغة بدلًا من تقديرها.",
+     "الشهادة ليست شهادة مهنية معتمدة من Cisco (CCST) — هذه دورة إتمام."
+    ]
+   },
+   "tags": [
+    "free",
+    "arabic",
+    "cybersecurity",
+    "self-paced"
+   ],
+   "featured": true
+  },
+  {
+   "id": "ms-learn-ai-concepts-ar",
+   "kind": "course",
+   "section": "A",
+   "name": {
+    "ar": "مسار مفاهيم الذكاء الاصطناعي — Microsoft Learn (بالعربية)",
+    "en": "AI concepts for developers and tech professionals — Microsoft Learn"
+   },
+   "org_id": "microsoft",
+   "country_ids": [
+    "global"
+   ],
+   "organizer_type": "platform",
+   "field_ids": [
+    "ai",
+    "data",
+    "it"
+   ],
+   "language_ids": [
+    "ar",
+    "en"
+   ],
+   "summary": {
+    "ar": "مسار تعلم مجاني مترجم رسميًا إلى العربية من Microsoft Learn، في 7 وحدات للمبتدئين: مقدمة في الذكاء الاصطناعي، الذكاء الاصطناعي التوليدي والوكلاء، رؤية الحاسوب، الكلام، معالجة اللغة الطبيعية، استخراج المعلومات، والجيل المعزز بالاسترداد (RAG)."
+   },
+   "objectives": {
+    "ar": [
+     "فهم المفاهيم والمصطلحات الأساسية للذكاء الاصطناعي",
+     "التعرف على أعباء العمل الشائعة مثل الرؤية واللغة وRAG"
+    ]
+   },
+   "skills": {
+    "ar": [
+     "مفاهيم الذكاء الاصطناعي التوليدي",
+     "الوكلاء",
+     "رؤية الحاسوب",
+     "معالجة اللغة الطبيعية"
+    ]
+   },
+   "audience": {
+    "ar": [
+     "المطورون",
+     "محترفو التقنية",
+     "المبتدئون في الذكاء الاصطناعي"
+    ]
+   },
+   "qualification": {
+    "ar": "فهم أساسي لمفاهيم الحوسبة والرياضيات (متطلب مذكور في المسار)"
+   },
+   "conditions": {
+    "ar": [
+     "حساب Microsoft Learn لإصدار رمز الإنجاز"
+    ]
+   },
+   "age": {
+    "ar": "غير معلن"
+   },
+   "experience": {
+    "ar": "غير مطلوبة — مستوى مبتدئ"
+   },
+   "duration": {
+    "ar": "7 وحدات نمطية، دراسة ذاتية"
+   },
+   "hours": null,
+   "mode": "online",
+   "cost": {
+    "type": "free_content",
+    "amount": 0,
+    "currency": null,
+    "note": {
+     "ar": "التدريب على Microsoft Learn مجاني؛ رمز الإنجاز (badge) يصدر من المنصة."
+    }
+   },
+   "certificate": {
+    "available": true,
+    "cost": 0,
+    "note": {
+     "ar": "رمز إنجاز للمسار — وليس شهادة معتمدة مهنيًا."
+    }
+   },
+   "dates": {
+    "announced": null,
+    "opens": null,
+    "deadline": null,
+    "next_round": null,
+    "note": {
+     "ar": "متاح دائمًا — لا موعد نهائي"
+    }
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://learn.microsoft.com/ar-sa/training/paths/ai-concepts/",
+    "apply": "https://learn.microsoft.com/ar-sa/training/paths/ai-concepts/",
+    "organizer": "https://learn.microsoft.com/ar-sa/training/"
+   },
+   "documents": {
+    "ar": [
+     "لا مستندات مطلوبة"
+    ]
+   },
+   "verified": "2026-12-15",
+   "source_id": "src-ms-ai",
+   "source_class": "E",
+   "evidence": [
+    {
+     "id": "ev-ms-1",
+     "date": "2026-12-15",
+     "fact_ar": "الصفحة العربية تعرض المسار في 7 وحدات، مستوى مبتدئ، ورمز إنجاز.",
+     "url": "https://learn.microsoft.com/ar-sa/training/paths/ai-concepts/"
+    }
+   ],
+   "caveats": {
+    "ar": [
+     "المحتوى مجاني لكن الشهادات المهنية المدفوعة من Microsoft (مثل Azure AI) ليست ضمن هذا المسار."
+    ]
+   },
+   "tags": [
+    "free",
+    "arabic",
+    "ai",
+    "self-paced"
+   ],
+   "featured": false
+  },
+  {
+   "id": "eg-million-licenses",
+   "kind": "course",
+   "section": "A",
+   "name": {
+    "ar": "مبادرة «مليون رخصة دولية» — رخص سيسكو الدولية مجانًا لطلاب المدارس والجامعات",
+    "en": "One Million International Licenses initiative (Cisco)"
+   },
+   "org_id": "edf",
+   "country_ids": [
+    "eg"
+   ],
+   "organizer_type": "gov",
+   "field_ids": [
+    "networks",
+    "cybersecurity",
+    "data",
+    "it",
+    "languages"
+   ],
+   "language_ids": [
+    "ar"
+   ],
+   "summary": {
+    "ar": "مبادرة أعلنها صندوق تطوير التعليم (رئاسة مجلس الوزراء) بالتعاون مع سيسكو، ضمن مبادرات «صيفك رقمي» و«شتاء رقمي» و«كن مستعدًا»: تدريبات واختبارات دولية مجانية للطلاب في مسارات تكنولوجية، مع رخص سيسكو الدولية للمجتازين. أُطلقت في ١٤ مايو ٢٠٢٦ برعاية رئيس الجمهورية."
+   },
+   "objectives": {
+    "ar": [
+     "تأهيل الطلاب والخريجين بمهارات رقمية معتمدة دوليًا",
+     "الحصول على رخصة سيسكو الدولية بعد اجتياز التدريب والاختبار",
+     "ربط التدريب بسوق العمل المحلي والدولي ومهارات العمل الحر"
+    ]
+   },
+   "skills": {
+    "ar": [
+     "أساسيات الشبكات وإعداد الأجهزة واستكشاف الأعطال",
+     "الأمن السيبراني والتعامل مع التهديدات الرقمية",
+     "تحليل البيانات وأساسيات Python",
+     "الدعم الفني وصيانة الأجهزة وأنظمة التشغيل"
+    ]
+   },
+   "audience": {
+    "ar": [
+     "طلاب المدارس من سن ١٣ عامًا (عام — فني — تكنولوجيا تطبيقية — STEM)",
+     "طلاب الجامعات",
+     "الخريجون",
+     "ذوو الهمم (بحسب إعلان الإطلاق)"
+    ]
+   },
+   "qualification": {
+    "ar": "طالب مدرسي أو جامعي؛ المسارات المتاحة تختلف بحسب المرحلة والمديرية."
+   },
+   "conditions": {
+    "ar": [
+     "التسجيل من خلال مديرية التربية والتعليم أو مركز التطوير التكنولوجي التابع لها",
+     "اختيار مسار من المسارات الأربعة",
+     "إتمام التدريب واجتياز الاختبار للوصول إلى الرخصة"
+    ]
+   },
+   "age": {
+    "ar": "من ١٣ عامًا لطلاب المدارس (بحسب تعميم مديرية القاهرة، ٢ نوفمبر ٢٠٢٦)"
+   },
+   "experience": {
+    "ar": "غير مطلوبة"
+   },
+   "duration": {
+    "ar": "بحسب المسار والدفعة — تُعلن مواعيدها من المديرية أو مركز التطوير التكنولوجي"
+   },
+   "hours": null,
+   "mode": "blended",
+   "cost": {
+    "type": "free_certificate",
+    "amount": 0,
+    "currency": "EGP",
+    "note": {
+     "ar": "التدريبات والاختبارات الدولية مجانية بالكامل بحسب تعميم وزارة التربية والتعليم وصفحة الصندوق. البرنامج مجاني، وأي جهة تطلب رسومًا على التسجيل فيه ليست قناة رسمية."
+    }
+   },
+   "certificate": {
+    "available": true,
+    "cost": 0,
+    "note": {
+     "ar": "رخصة دولية معتمدة من سيسكو للطلاب الذين يجتازون التدريب والاختبار؛ سُلّمت ٢٠٠٠ رخصة في حفل الإطلاق ١٤ مايو ٢٠٢٦."
+    }
+   },
+   "dates": {
+    "announced": "2026-05-14",
+    "opens": null,
+    "deadline": null,
+    "next_round": null,
+    "note": {
+     "ar": "التسجيل متاح على دفعات عبر المديريات ومراكز التطوير التكنولوجي؛ لا موعد إغلاق معلن على المصادر الرسمية."
+    }
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://edf.edu.eg/ar/news/one-million-international-licenses-launch",
+    "apply": "https://edf.edu.eg/ar/projects/technology-skills",
+    "organizer": "https://edf.edu.eg/ar"
+   },
+   "documents": {
+    "ar": [
+     "لا مستندات معلنة على المصادر الرسمية للتسجيل في المسارات"
+    ]
+   },
+   "verified": "2026-12-20",
+   "source_id": "src-edf-skills",
+   "source_class": "A",
+   "evidence": [
+    {
+     "id": "ev-ml-1",
+     "date": "2026-12-20",
+     "fact_ar": "صفحة «المهارات التكنولوجية» تعرض مبادرات الصندوق ومنها «مليون رخصة دولية» بالتعاون مع سيسكو لطلاب الجامعات والمدارس وذوي الهمم، مع ٢٠٠٠ رخصة سُلّمت في ١٤ مايو ٢٠٢٦ في التكنولوجيا واللغات والعمل الحر.",
+     "url": "https://edf.edu.eg/ar/projects/technology-skills"
+    },
+    {
+     "id": "ev-ml-2",
+     "date": "2026-12-20",
+     "fact_ar": "خبر الإطلاق: رعاية رئيس الجمهورية، وحضور رئيس الوزراء، وتسليم ٢٠٠٠ رخصة معتمدة للطلاب والخريجين.",
+     "url": "https://edf.edu.eg/ar/news/one-million-international-licenses-launch"
+    },
+    {
+     "id": "ev-ml-3",
+     "date": "2026-12-20",
+     "fact_ar": "بوابة محافظة القاهرة: الوزارة أرسلت خطابًا لكل المديريات لتعميم رابط المبادرة، والمنح التدريبية مقدمة من سيسكو والشركاء الدوليين ومجانية.",
+     "url": "https://www.cairo.gov.eg/ar/news/2026/june/10/378a8695efb1493bb9328c5547319586"
+    },
+    {
+     "id": "ev-ml-4",
+     "date": "2026-12-20",
+     "fact_ar": "تعميم مديرية القاهرة (٢ نوفمبر ٢٠٢٦): ٤ مسارات (الشبكات، الأمن السيبراني، تحليل البيانات، الدعم الفني) لطلاب المدارس من سن ١٣ عامًا، والتدريبات والاختبارات مجانية بالكامل، والتسجيل عبر مراكز التطوير التكنولوجي.",
+     "url": "https://www.elwatannews.com/news/details/8389105"
+    }
+   ],
+   "caveats": {
+    "ar": [
+     "التقديم مش أونلاين من صفحة الصندوق: بيتم عن طريق مديرية التربية والتعليم أو مركز التطوير التكنولوجي.",
+     "تفاصيل سن ١٣ والمسارات الأربعة مصدرها تعميم مديرية القاهرة المنشور في الصحافة، مش صفحة الصندوق نفسها.",
+     "مفيش رقم واتساب أو رابط تسجيل فردي رسمي معلن؛ أي قناة بتطلب رسوم أو بيانات دفع ليست رسمية."
+    ]
+   },
+   "tags": [
+    "تدريب مجاني",
+    "سيسكو",
+    "رخصة دولية",
+    "طلاب المدارس",
+    "مصر"
+   ],
+   "featured": false
+  }
+ ]
 }

@@ -9,7 +9,7 @@
     "title": "مكتبة عز للذكاء الاصطناعي",
     "version": "1.0",
     "updated": "2026-12-20",
-    "count": 451
+    "count": 452
    },
    "sections": [
     {
@@ -939,7 +939,8 @@
     "AI-111",
     "LANG-040",
     "LANG-041",
-    "BOOK-085"
+    "BOOK-085",
+    "AI-0112"
    ]
   },
   "catalog": {
@@ -2445,7 +2446,8 @@
     "SEC-0016",
     "LANG-040",
     "LANG-041",
-    "BOOK-085"
+    "BOOK-085",
+    "AI-0112"
    ]
   }
  },
@@ -44727,12 +44729,71 @@
     "catalog": 832,
     "library": 450
    }
+  },
+  {
+   "eid": "AI-0112",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "secn": 1,
+     "sub": "المساعدات الذكية والأتمتة",
+     "name": "ووبي",
+     "url": "https://play.google.com/store/apps/details?id=ai.wabi.android.app",
+     "desc": "مساعد ذكي بيعمل شغل جوه محادثة جماعية مع أهلك وأصحابك: يخطط ويقسّم المهام ويعمل تطبيقات صغيرة داخل الشات (تقويم، خرائط، متتبع ميزانية)، وفيه مكالمات صوتية وفيديو من أي محادثة.",
+     "country": "global",
+     "lang": "en",
+     "type": "برنامج",
+     "cost": "free",
+     "provider": "Wabi, Inc.",
+     "checked": "2026-12-20",
+     "link": "ok",
+     "tier": "verified",
+     "status3": "works",
+     "en": "Wabi: AI Assistant",
+     "id": "AI-0112",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "tags": [
+      "المساعدات الذكية والأتمتة",
+      "برنامج",
+      "مجاني"
+     ],
+     "added": "2026-12-20"
+    },
+    "library": {
+     "id": "wabi",
+     "n": "ووبي",
+     "e": "Wabi",
+     "s": "ai",
+     "c": "assistants",
+     "d": "مساعد ذكي بيعمل شغل جوه محادثة جماعية مع أهلك وأصحابك: يخطط ويقسّم المهام ويعمل تطبيقات صغيرة داخل الشات (تقويم، خرائط، متتبع ميزانية)، وفيه مكالمات صوتية وفيديو من أي محادثة.",
+     "u": "https://play.google.com/store/apps/details?id=ai.wabi.android.app",
+     "t": "برنامج",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-20",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "play.google.com/store/apps/details?id=ai.wabi.android.app"
+   ],
+   "order": {
+    "catalog": 833,
+    "library": 451
+   }
   }
  ],
  "counts": {
-  "entries": 833,
-  "library_records": 451,
-  "catalog_records": 833,
+  "entries": 834,
+  "library_records": 452,
+  "catalog_records": 834,
   "matched_exact": 447,
   "matched_by_name": 4,
   "library_only": 0,
