@@ -117,7 +117,16 @@ def main(argv):
     else:
         browser_date = today
 
-    good, bad, need_browser = [], [], []
+    prev_by_id = {}
+    try:
+        _p = json.load(open(OUT, encoding='utf-8'))
+        for _s in _p.get('subsections', []):
+            for _r in _s.get('sources', []):
+                prev_by_id[_r['id']] = _r
+    except FileNotFoundError:
+        pass
+
+    good, bad, need_browser, blocked_kept = [], [], [], []
     for r in results:
         if not r['ok'] and r['id'] in browser:
             b = browser[r['id']]
@@ -132,6 +141,17 @@ def main(argv):
             r['verified'] = today if r['ok'] else ''
         if r['ok']:
             good.append(r)
+        elif r.get('browser_required') and prev_by_id.get(r['id'], {}).get('verified'):
+            prev = prev_by_id[r['id']]
+            last = prev.get('verified', '')
+            r['blocked'] = True
+            r['last_ok'] = last
+            r['verified'] = last
+            r['note'] = ('الرابط شغال على الأرجح، لكن ما اتأكدش منه النهاردة — الفحص الآلي '
+                         'والمتصفح من بيئتنا محجوب (%s). آخر تحقق ناجح: %s. %s'
+                         % (r['status'], last, r.get('note') or '')).strip()
+            good.append(r)
+            blocked_kept.append(r)
         elif r.get('browser_required'):
             need_browser.append(r)
         else:
@@ -203,8 +223,13 @@ def main(argv):
               % (len(dropped), ', '.join(dropped[:20])))
     if added:
         print('would add %d record(s): %s' % (len(added), ', '.join(added[:20])))
-    print('verified %d, browser-required %d, rejected %d, subsections with sources %d/%d'
-          % (len(good), len(need_browser), len(bad), len(subs), len(cand['order'])))
+    print('verified %d (of which blocked-but-kept %d), browser-required %d, rejected %d, '
+          'subsections with sources %d/%d'
+          % (len(good), len(blocked_kept), len(need_browser), len(bad), len(subs),
+             len(cand['order'])))
+    for r in blocked_kept:
+        print('  BLOCKED-KEPT %-9s %-40s %s last_ok=%s'
+              % (r['id'], r['url'][:40], r['status'], r.get('last_ok')))
     for r in need_browser:
         print('  NEEDS-BROWSER %-9s %-42s %s' % (r['id'], r['url'][:42], r['status']))
     for r in bad:
