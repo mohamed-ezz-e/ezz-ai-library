@@ -88,5 +88,60 @@
     "official_links": 12,
     "scope_ar": "مكتبة القوانين: نصوص ولوائح وقرارات",
     "derived_from": "laws/index.html"
+  },
+  "libraries": {
+    "count": 15,
+    "resources": 646,
+    "subcategories": 126,
+    "note_ar": "الـ15 مكتبة: ١١ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
+    "breakdown": [
+      {
+        "id": "core",
+        "name_ar": "المكتبات الأساسية",
+        "libraries": 11,
+        "resources": 456,
+        "subcategories": 94,
+        "source": "data/canonical.json"
+      },
+      {
+        "id": "islamic",
+        "name_ar": "المكتبة الإسلامية",
+        "libraries": 1,
+        "resources": 126,
+        "subcategories": 20,
+        "source": "data/islamic_sources.json"
+      },
+      {
+        "id": "life",
+        "name_ar": "دليل الخدمات اليومية",
+        "libraries": 1,
+        "resources": 14,
+        "subcategories": 12,
+        "source": "data/life_services.json"
+      },
+      {
+        "id": "laws",
+        "name_ar": "المكتبة القانونية",
+        "libraries": 1,
+        "resources": 35,
+        "subcategories": 0,
+        "source": "laws/index.html"
+      },
+      {
+        "id": "opps",
+        "name_ar": "بوابة الفرص",
+        "libraries": 1,
+        "resources": 15,
+        "subcategories": 0,
+        "kinds": [
+          "course",
+          "fellowship",
+          "internship",
+          "scholarship"
+        ],
+        "source": "opps/assets/data/opps-*.json"
+      }
+    ],
+    "method": "كل رقم بيتحسب من ملف بيانات المكتبة نفسها: المكتبات الأساسية من data/canonical.json، الإسلامية من data/islamic_sources.json، الخدمات من data/life_services.json، القانونية من عدّ نصوص laws/index.html، والفرص من opps/assets/data/opps-*.json. التصنيفات الفرعية بتُعدّ للمكتبات اللي بتعرّف تصنيفات فرعية في بياناتها."
   }
 }

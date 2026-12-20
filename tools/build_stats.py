@@ -174,6 +174,52 @@ def main(root):
     except FileNotFoundError:
         pass
 
+    # ---------- the fifteen libraries ----------
+    # Eleven come from the canonical library view; four live in their own data files
+    # and used to be presented as "sections". Their own records are counted here so
+    # the totals cover all fifteen - nothing is typed by hand.
+    isl = json.load(open('data/islamic_sources.json', encoding='utf-8'))
+    isl_res = isl['totals']['verified']
+    isl_subs = len(isl['subsections'])
+    life = json.load(open('data/life_services.json', encoding='utf-8'))
+    life_res = len(life.get('services') or [])
+    life_subs = len(life.get('subsections') or [])
+    laws_res = (out.get('laws') or {}).get('texts', 0)
+    opps_res = 0
+    opps_kinds = set()
+    import glob
+    for f in sorted(glob.glob('opps/assets/data/opps-*.json')):
+        d = json.load(open(f, encoding='utf-8'))
+        for o in d.get('opportunities') or []:
+            opps_res += 1
+            if o.get('kind'):
+                opps_kinds.add(o['kind'])
+    out['libraries'] = {
+        "count": len(lib_v['sections']) + 4,
+        "resources": len(lib_recs) + isl_res + life_res + laws_res + opps_res,
+        "subcategories": subs + isl_subs + life_subs,
+        "note_ar": ("الـ15 مكتبة: ١١ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات "
+                    "اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة."),
+        "breakdown": [
+            {"id": "core", "name_ar": "المكتبات الأساسية", "libraries": len(lib_v['sections']),
+             "resources": len(lib_recs), "subcategories": subs, "source": CANON},
+            {"id": "islamic", "name_ar": "المكتبة الإسلامية", "libraries": 1,
+             "resources": isl_res, "subcategories": isl_subs, "source": "data/islamic_sources.json"},
+            {"id": "life", "name_ar": "دليل الخدمات اليومية", "libraries": 1,
+             "resources": life_res, "subcategories": life_subs, "source": "data/life_services.json"},
+            {"id": "laws", "name_ar": "المكتبة القانونية", "libraries": 1,
+             "resources": laws_res, "subcategories": 0, "source": "laws/index.html"},
+            {"id": "opps", "name_ar": "بوابة الفرص", "libraries": 1,
+             "resources": opps_res, "subcategories": 0,
+             "kinds": sorted(opps_kinds), "source": "opps/assets/data/opps-*.json"},
+        ],
+        "method": ("كل رقم بيتحسب من ملف بيانات المكتبة نفسها: المكتبات الأساسية من "
+                   "data/canonical.json، الإسلامية من data/islamic_sources.json، الخدمات من "
+                   "data/life_services.json، القانونية من عدّ نصوص laws/index.html، والفرص من "
+                   "opps/assets/data/opps-*.json. التصنيفات الفرعية بتُعدّ للمكتبات اللي بتعرّف "
+                   "تصنيفات فرعية في بياناتها."),
+    }
+
     dates = [d for d in (out['library'].get('updated'), out['catalog'].get('built')) if d]
     out['as_of'] = max(dates) if dates else None
 

@@ -58,7 +58,7 @@
   /* ---------- language ---------- */
   var I18N = {
     skip: 'Skip to content', brand: 'Ezz Library', brandSub: 'for Artificial Intelligence',
-    nav0: 'Home', nav1: 'Sections', nav2: 'Newest', navNew: "What's new", navIsl: "Islamic section", nav3: 'Favorites', nav4: 'About', navOpps: 'Opportunities', navCatalog: 'Full catalog', navLaws: 'Laws', navEdu: 'Educational library', navFav: 'Favorites ',
+    nav0: 'Home', nav1: 'Libraries', nav2: 'Newest', navNew: "What's new", navIsl: "Islamic Library", nav3: 'Favorites', nav4: 'About', navOpps: 'Opportunities', navCatalog: 'Full catalog', navLaws: 'Laws', navEdu: 'Educational library', navFav: 'Favorites ',
     footTag: 'Knowledge is power.. and AI is your gateway to the future.',
     footSections: 'Library sections', footLinks: 'Links', search: 'Search', newest: 'Newest',
     favorites: 'Favorites', about: 'About', admin: 'Admin panel', rights: 'All rights reserved',
@@ -67,8 +67,8 @@
     kicker: 'Arabic digital library · completely free',
     h1: 'Ezz <span>AI</span> Library', tagline: 'Knowledge is available to everyone',
     heroSub: 'Knowledge is power, and AI is your gateway to the future. Real resources and verified links across 15 section cards: 11 specialist libraries and four gateways, on phone or desktop.',
-    searchBtn: 'Search', statRes: 'verified resources', statSec: 'section cards', statSub: 'sub-categories', statFree: 'free in the main library',
-    secTitle: 'Main sections', secSub: 'Fifteen cards: eleven specialist libraries and four gateways, each with its own page.',
+    searchBtn: 'Search', statRes: 'verified resources', statLibs: 'libraries', statSub: 'sub-categories', statFree: 'free in the main library',
+    secTitle: 'Libraries', secSub: 'Fifteen specialist libraries, each with its own page and its own verified records.',
     pbPathsT: 'Ready-made paths', pbPathsD: 'Three practical step-by-step paths, each step linked to a card already in the catalog.', pbPathsM: '3 paths · 6 steps each',
     pbStudT: 'Studies & research library', pbStudD: 'Five fields and fifteen gateways: free books, theses, journals and research tools.', pbStudM: '5 fields · 15 gateways',
     featTitle: 'Featured tools', featSub: 'Stable, tried tools for work, study and production.',
