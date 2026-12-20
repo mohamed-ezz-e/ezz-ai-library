@@ -935,7 +935,8 @@
     "AI-0108",
     "AI-0109",
     "LANG-039",
-    "AI-110"
+    "AI-110",
+    "AI-111"
    ]
   },
   "catalog": {
@@ -946,8 +947,8 @@
     "version": "1.0",
     "built": "2026-12-15",
     "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-    "total": 826,
-    "verified": 581,
+    "total": 828,
+    "verified": 583,
     "checked": 245,
     "sections_live": 14,
     "sections_partial": 11,
@@ -1221,8 +1222,8 @@
      "chapters": [
       4
      ],
-     "count": 109,
-     "verified": 91,
+     "count": 110,
+     "verified": 92,
      "checked": 18,
      "cert_warn": 0,
      "pending": 1,
@@ -1463,8 +1464,8 @@
      "chapters": [
       20
      ],
-     "count": 38,
-     "verified": 28,
+     "count": 39,
+     "verified": 29,
      "checked": 10,
      "cert_warn": 0,
      "pending": 0,
@@ -2436,7 +2437,8 @@
     "AI-0109",
     "SEC-0015",
     "LANG-039",
-    "AI-110"
+    "AI-110",
+    "AI-111"
    ]
   }
  },
@@ -35547,7 +35549,7 @@
      "lang": "en",
      "type": "أداة",
      "cost": "free_partial",
-     "checked": "2026-12-19",
+     "checked": "2026-12-20",
      "link": "carried",
      "tier": "verified",
      "en": "Canva",
@@ -35563,7 +35565,8 @@
       "أداة",
       "مجاني جزئيًا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "notes": "Dream Lab بقى بيعمل فيديو وصوت كمان مش صور بس، بموديلات Kling وSeedance وMiniMax، بس كل توليد بياكل من حصة الذكاء الاصطناعي المشتركة في الخطة، وحصة المجاني صغيرة وغير معلنة. (المصدر: canva.com/newsroom، ٢٠ ديسمبر ٢٠٢٦)"
     },
     "library": {
      "id": "canva-com",
@@ -44434,6 +44437,65 @@
    "order": {
     "catalog": 827,
     "library": 446
+   }
+  },
+  {
+   "eid": "AI-111",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "صناعة الفيديو",
+     "name": "Google Vids",
+     "url": "https://vids.new",
+     "desc": "تحويل النص أو الصور أو الصوت لفيديو قصير داخل محرر جوجل، مع تعليق صوتي وأفاتار.",
+     "country": "global",
+     "lang": "ar",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-20",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Google Vids",
+     "id": "AI-111",
+     "secn": 1,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "صناعة الفيديو",
+      "أداة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-20",
+     "notes": "٢٥ فيديو ذكاء اصطناعي مجانًا في الشهر على أي حساب جوجل شخصي بدل ٤، والعرض لحد ٣١ يناير ٢٠٢٧ وبعدها يرجع لسقفه القديم. (المصدر: blog.google، ٢٠ ديسمبر ٢٠٢٦)"
+    },
+    "library": {
+     "id": "google-vids",
+     "n": "Google Vids",
+     "e": "Google Vids",
+     "s": "ai",
+     "c": "video",
+     "d": "تحويل النص أو الصور أو الصوت لفيديو قصير داخل محرر جوجل، مع تعليق صوتي وأفاتار.",
+     "u": "https://vids.new",
+     "t": "أداة",
+     "l": "عربي",
+     "f": "خطة مجانية",
+     "r": false,
+     "v": "2026-12-20",
+     "st": "تم التحقق",
+     "hot": true
+    }
+   },
+   "links": [
+    "vids.new"
+   ],
+   "order": {
+    "catalog": 828,
+    "library": 447
    }
   }
  ],
