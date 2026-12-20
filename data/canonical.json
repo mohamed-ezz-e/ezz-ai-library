@@ -2438,7 +2438,8 @@
     "SEC-0015",
     "LANG-039",
     "AI-110",
-    "AI-111"
+    "AI-111",
+    "SEC-0016"
    ]
   }
  },
@@ -44499,6 +44500,51 @@
    "order": {
     "catalog": 828,
     "library": 447
+   }
+  },
+  {
+   "eid": "SEC-0016",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "id": "SEC-0016",
+     "sec": "SEC",
+     "secn": 3,
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "المجلة العراقية للعلوم الإدارية — مجلة عربية محكّمة",
+     "url": "https://journals.uokerbala.edu.iq/index.php/ijas/",
+     "desc": "مجلة عربية محكمة من كلية الإدارة والاقتصاد بجامعة كربلاء في العلوم الإدارية والمحاسبية والاقتصادية والمالية، فصلية (مارس/يونيو/سبتمبر/ديسمبر)، مفتوحة الوصول بالكامل تحت CC BY-NC-ND 4.0.",
+     "country": "iq",
+     "lang": "ar",
+     "type": "دورية علمية",
+     "cost": "free",
+     "provider": "جامعة كربلاء",
+     "checked": "2026-12-20",
+     "link": "ok",
+     "tier": "checked",
+     "status3": "works",
+     "studies_page": "business",
+     "studies_title": "مكتبة الدراسات — إدارة الأعمال",
+     "added": "2026-12-20",
+     "cost_ar": "مجاني",
+     "country_ar": "العراق",
+     "lang_ar": "العربية",
+     "tier_ar": "رابط مفحوص اليوم",
+     "en": "Iraqi Journal for Administrative Sciences (IJAS)",
+     "tags": [
+      "إدارة أعمال",
+      "مجلة محكمة",
+      "دورية علمية"
+     ],
+     "link_detail": "ISSN مطبوع 1818-1074 وe-ISSN 2958-6941؛ معتمدة للترقية العلمية بوزارة التعليم العالي العراقية (كتاب BT/71). فُتحت بالمتصفح 2026-12-20."
+    }
+   },
+   "links": [
+    "journals.uokerbala.edu.iq"
+   ],
+   "order": {
+    "catalog": 829
    }
   }
  ],
