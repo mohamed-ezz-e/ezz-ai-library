@@ -176,6 +176,7 @@ def main(argv):
             'verified': sum(len(v) for v in subs.values()),
             'rejected': len(bad),
             'subsections_with_sources': len(subs),
+            'subsections': len(cand['order']),
         },
     }
     new_ids = {src['id'] for sub in out['subsections'] for src in sub['sources']}
