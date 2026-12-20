@@ -19,18 +19,18 @@
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 829,
+    "records": 830,
     "sections": 25,
     "sections_live": 14,
     "sections_partial": 11,
     "sections_with_records": 25,
     "verified": 584,
-    "checked": 245,
+    "checked": 246,
     "pending_links": 54,
-    "link_works": 796,
+    "link_works": 797,
     "link_review": 30,
     "link_down": 3,
-    "cost_free": 476,
+    "cost_free": 477,
     "cost_free_partial": 206,
     "cost_paid": 32,
     "cost_conditional": 12,
@@ -50,8 +50,8 @@
   },
   "reconcile": {
     "library_resources": 448,
-    "catalog_records": 829,
-    "catalog_distinct_links": 809,
+    "catalog_records": 830,
+    "catalog_distinct_links": 810,
     "exact_link_matches": 444,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
@@ -61,8 +61,8 @@
       "قوالب تقييم الأداء"
     ],
     "library_only": 0,
-    "catalog_only": 365,
-    "catalog_only_entries": 381,
+    "catalog_only": 366,
+    "catalog_only_entries": 382,
     "shared_link_groups": 2,
     "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
@@ -70,12 +70,12 @@
   "pulse": {
     "window_start": "2026-12-14",
     "window_end": "2026-12-20",
-    "added_7d": 829,
+    "added_7d": 830,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
-    "sources": 65,
-    "field_sources": 28,
+    "sources": 66,
+    "field_sources": 29,
     "tools": 15,
     "prompts": 71,
     "fields": 5,
