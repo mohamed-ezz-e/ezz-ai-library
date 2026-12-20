@@ -1,0 +1,12 @@
+version: 2
+# تحديث أسبوعي لأي اعتماديات المستودع. الموقع نفسه HTML/CSS/JS خالص،
+# فاللي بيتحدّث فعليًا هو الـActions المستخدمة في الفحص اليومي.
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps"
