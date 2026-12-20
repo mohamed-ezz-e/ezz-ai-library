@@ -21,4 +21,5 @@ var q=document.getElementById("q"),fs=document.getElementById("fs"),fa=document.
 function render(){var t=(q.value||"").trim(),s=fs.value,a=fa.value;var r=S.filter(function(x){if(s&&x.sub!==s)return false;if(a&&x.aud.indexOf(a)<0)return false;if(!t)return true;var h=(x.n+" "+x.e+" "+x.d+" "+x.subar+" "+x.cat+" "+x.k+" "+x.aud.join(" ")).toLowerCase();var tk=t.toLowerCase().split(/\s+/).filter(Boolean);return tk.every(function(w){return h.indexOf(w)>=0;});});res.textContent="عدد النتائج: "+r.length;out.innerHTML=r.length?r.map(function(x){return '<article class="svc"><div class="svc-h"><h3>'+x.n+'</h3><span class="badge">'+x.subar+'</span></div><div class="ent">'+x.e+'</div><p class="dsc">'+x.d+'</p><a class="go" href="'+x.u+'" target="_blank" rel="noopener nofollow">فتح الموقع الرسمي</a></article>';}).join(""):'<div class="note">لا نتائج مطابقة. جرّب كلمة أعم، أو راجع المكتبات الفرعية من صفحة الدليل.</div>';}
 q.addEventListener("input",render);fs.addEventListener("change",render);fa.addEventListener("change",render);render();
 </script>
+<script src="../a11y.js" defer></script>
 </body></html>
