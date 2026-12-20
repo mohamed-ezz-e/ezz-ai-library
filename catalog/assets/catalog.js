@@ -206,20 +206,20 @@
     if(PAGE==='search'){
       var p=new URLSearchParams();
       if(f.q)p.set('q',f.q); if(f.sec)p.set('sec',f.sec); if(f.cost)p.set('cost',f.cost);
-      if(f.country)p.set('country',f.country); if(f.lang)p.set('lang',f.lang); if(f.tag)p.set('tag',f.tag);
+      if(f.country)p.set('country',f.country); if(f.lang)p.set('lang',f.lang); if(f.tag)p.set('tag',f.tag); if(f.aud)p.set('aud',f.aud);
       var qs=p.toString();
       history.replaceState(null,'',qs?('?'+qs):location.pathname);
     }
   }
 
   function wire(){
-    ['fQ','fSec','fCost','fCountry','fLang','fTag'].forEach(function(id){
+    ['fQ','fSec','fCost','fCountry','fLang','fTag','fAud'].forEach(function(id){
       var n=el(id); if(!n) return;
       n.addEventListener(id==='fQ'?'input':'change',renderList);
     });
     var b=el('fReset');
     if(b) b.addEventListener('click',function(){
-      ['fQ','fSec','fCost','fCountry','fLang','fTag'].forEach(function(id){var n=el(id); if(n) n.value='';});
+      ['fQ','fSec','fCost','fCountry','fLang','fTag','fAud'].forEach(function(id){var n=el(id); if(n) n.value='';});
       renderList();
     });
   }
