@@ -119,7 +119,22 @@ const { chromium } = require('playwright');
 })();
 """
     try:
-        subprocess.run(['node', '-e', script, os.path.abspath(tmp), target], check=True)
+        try:
+            subprocess.run(['node', '-e', script, os.path.abspath(tmp), target], check=True)
+        except (OSError, subprocess.CalledProcessError):
+            # No node playwright here: fall back to the chromium that playwright
+            # already downloaded, driven directly. Same viewport, same output.
+            import glob
+            cands = glob.glob(os.path.expanduser(
+                '~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome'))
+            if not cands:
+                raise SystemExit(
+                    'no renderer: install playwright (npm i playwright && npx playwright '
+                    'install chromium) or drop a 1200x630 PNG at fb/%s.png yourself' % d)
+            subprocess.run([sorted(cands)[-1], '--headless', '--no-sandbox', '--disable-gpu',
+                            '--hide-scrollbars', '--window-size=1200,630',
+                            '--screenshot=' + target, 'file://' + os.path.abspath(tmp)],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     finally:
         os.remove(tmp)
     print('%s  %d bytes' % (os.path.join(out_dir, '%s.png' % d), os.path.getsize(target)))
