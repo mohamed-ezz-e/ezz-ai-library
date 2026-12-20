@@ -71,6 +71,7 @@ CSS = """
 .tag{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;background:#F2F5F9;color:#3D4C63}
 .tag.ok{background:#E8F5EE;color:#1E7A4F}
 .tag.gold{background:#FBF3E0;color:#8A6A1E}
+.tag.warn{background:#FDECEC;color:#A33A3A}
 .src-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed #E2E8F0;flex-wrap:wrap}
 .src-foot a{color:#1D4E89;font-weight:700;font-size:13.5px;direction:ltr;text-decoration:none}
 .src-foot a:hover{text-decoration:underline}
@@ -166,6 +167,8 @@ def src_card(s):
         meta.append(('tag gold', s['license']))
     if s.get('manual'):
         meta.append(('tag manual', 'متحقق يدويًا'))
+    if s.get('blocked'):
+        meta.append(('tag warn', 'لم يُتحقق منه اليوم'))
     tags = ''.join('<span class="%s">%s</span>' % (c, esc(t)) for c, t in meta)
     en = '<span class="en">%s</span>' % esc(s['name_en']) if s.get('name_en') else ''
     note = '<p>%s</p>' % esc(s['note']) if s.get('note') else ''
