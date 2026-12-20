@@ -36,7 +36,7 @@ def header():
 FOOTER = ('<footer class="ftr"><div class="wrap ftr-in">'
           '<div>دليل الخدمات اليومية والحياتية · مكتبة عز للذكاء الاصطناعي</div>'
           '<div class="fl"><a href="index.html">الدليل</a><a href="search.html">البحث</a>'
-          '<a class="tg-follow" href="https://t.me/+dbfJlfywNroyOTE8" target="_blank" rel="noopener noreferrer">تابع القناة</a>'
+          '<a class="tg-follow" href="https://t.me/Ezz_library" target="_blank" rel="noopener noreferrer">تابع القناة</a>'
           '<a href="guide.html">المساعد الإرشادي</a><a href="../report.html">بلاغ عن رابط</a>'
           '<a href="../index.html">المكتبة</a></div></div></footer>')
 

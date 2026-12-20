@@ -26,10 +26,17 @@ def build_outputs(canon):
 
     lib_meta = dict(lib_v['meta'])
     lib_meta['count'] = len(lib_v['order'])
+    lib_recs = [entries[e]['views']['library'] for e in lib_v['order']]
+    # section counts are counted from the records, never carried from a stored total
+    lib_sections = []
+    for s in lib_v['sections']:
+        s2 = dict(s)
+        s2['count'] = sum(1 for r in lib_recs if r.get('s') == s.get('id'))
+        lib_sections.append(s2)
     library = {
         "meta": lib_meta,
-        "sections": lib_v['sections'],
-        "resources": [entries[e]['views']['library'] for e in lib_v['order']],
+        "sections": lib_sections,
+        "resources": lib_recs,
     }
 
     cat_meta = dict(cat_v['meta'])

@@ -1,6 +1,6 @@
 /* Generated statistics come from data/stats.json. The homepage section-card count
    comes from the rendered .scard elements; about.html provides the same UI count as a fallback.
-   Markup: <b data-stat="library.resources">435</b>  optional data-stat-fmt="ar" for Arabic-Indic digits. */
+   Markup: <b data-stat="library.resources">448</b>  optional data-stat-fmt="ar" for Arabic-Indic digits. */
 (function () {
   var cur = document.currentScript || (function () {
     var a = document.getElementsByTagName('script'); return a[a.length - 1];
