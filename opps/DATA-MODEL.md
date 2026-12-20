@@ -27,7 +27,7 @@
 ## 2. حقول الفرصة (موحّدة)
 
 ```
-id, kind (course|scholarship|fellowship|internship|competition|exchange), section (A|B|C)
+id, kind (course|scholarship|fellowship|internship|competition|exchange|platform), section (A|B|C)
 name{ar,en}, org_id, country_ids[], organizer_type, field_ids[], language_ids[]
 summary{ar,en}, objectives{ar[]}, skills{ar[]}, audience{ar[]}
 qualification, conditions{ar[]}, age, experience, duration, hours, mode

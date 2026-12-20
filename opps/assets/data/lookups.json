@@ -523,6 +523,11 @@
    "id": "paid",
    "ar": "مدفوع",
    "en": "Paid"
+  },
+  {
+   "id": "free",
+   "ar": "مجاني — بدون رسوم",
+   "en": "Free — no fees"
   }
  ],
  "organizations": [
@@ -637,6 +642,14 @@
    "type": "gov",
    "country": "eg",
    "url": "https://edf.edu.eg/ar"
+  },
+  {
+   "id": "caoa",
+   "ar": "الجهاز المركزي للتنظيم والإدارة",
+   "en": "Central Agency for Organization and Administration (CAOA)",
+   "type": "gov",
+   "country": "eg",
+   "url": "https://www.caoa.gov.eg/"
   }
  ],
  "sources": [
@@ -822,6 +835,22 @@
    "title_ar": "«مليون رخصة دولية» تفتح أبواب التكنولوجيا لطلاب مدارس القاهرة — ٤ مسارات (٢ نوفمبر ٢٠٢٦)",
    "url": "https://www.elwatannews.com/news/details/8389105",
    "publisher_ar": "الوطن",
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "src-careers-gov-eg",
+   "class": "A",
+   "title_ar": "المنصة الوطنية للتأهيل والتوظيف الحكومي — الصفحة الرئيسية وصفحة الإعداد والتأهيل للوظائف القيادية",
+   "url": "https://careers.gov.eg/",
+   "publisher_ar": "الجهاز المركزي للتنظيم والإدارة — مصر",
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "src-sis-careers-platform",
+   "class": "A",
+   "title_ar": "بيان إتاحة المنصة الوطنية للتأهيل والتوظيف الحكومي (20 ديسمبر 2026)",
+   "url": "https://sis.gov.eg/ar/المركز-الإعلامي/الأخبار-والتقارير/التنظيم-والإدارة-يعلن-إتاحة-المنصة-الوطنية-للتأهيل-والتوظيف-الحكومي-لحوكمة-منظومة-التوظيف-بالجهاز-الإداري-للدولة/",
+   "publisher_ar": "الهيئة العامة للاستعلامات — مصر",
    "checked": "2026-12-20"
   }
  ]
