@@ -15,7 +15,7 @@ import os
 import re
 import sys
 
-BASE = 'https://ezz-library.surge.sh'
+BASE = 'https://ezz-library.pages.dev'
 SKIP_FILES = {'404.html', 'admin.html', 'opps/admin.html'}
 SKIP_DIRS = {'.git', '.github', '.surge', 'node_modules', 'tools', 'data'}
 

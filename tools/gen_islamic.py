@@ -19,7 +19,7 @@ import sys
 
 DATA = 'data/islamic_sources.json'
 OUT = 'islamic'
-SITE = 'https://ezz-library.surge.sh'
+SITE = 'https://ezz-library.pages.dev'
 
 NAV = [
     ('../index.html', 'الرئيسية', ''),

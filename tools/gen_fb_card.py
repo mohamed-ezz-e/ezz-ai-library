@@ -17,7 +17,7 @@ import subprocess
 import sys
 import tempfile
 
-SITE = 'https://ezz-library.surge.sh'
+SITE = 'https://ezz-library.pages.dev'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
           'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
@@ -55,7 +55,7 @@ TEMPLATE = """<!doctype html>
   </div>
   <div class="bottom">
     <div class="names">__NAMES__</div>
-    <div class="url">mohamed-ezz-e.github.io/ezz-ai-library</div>
+    <div class="url">ezz-library.pages.dev</div>
   </div>
 </div></body></html>
 """

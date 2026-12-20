@@ -14,7 +14,7 @@ import json, io, html, os
 from datetime import datetime, timezone
 
 import sys
-SITE = 'https://ezz-library.surge.sh'
+SITE = 'https://ezz-library.pages.dev'
 OUT = 'feed.xml'
 LIMIT = 60
 CHECK = '--check' in sys.argv

@@ -2,7 +2,7 @@
 """Generate the section 15 directory (life/) from data/life_services.json."""
 import json, html, io, os, re
 
-SITE = 'https://ezz-library.surge.sh'
+SITE = 'https://ezz-library.pages.dev'
 D = json.load(open('data/life_services.json', encoding='utf-8'))
 OUT = 'life'
 

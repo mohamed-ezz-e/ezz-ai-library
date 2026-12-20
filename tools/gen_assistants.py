@@ -9,7 +9,7 @@ import io, json, os, html
 
 ROOT = '/tmp/ezz-site/site'
 OUT = os.path.join(ROOT, 'assistants')
-SITE = 'https://ezz-library.surge.sh'
+SITE = 'https://ezz-library.pages.dev'
 
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 
