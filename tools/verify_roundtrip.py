@@ -70,7 +70,7 @@ def main(root):
         ('library', 'resources'): 451, ('library', 'sections'): 11, ('library', 'subcategories'): 94,
         ('catalog', 'records'): 833, ('catalog', 'sections'): 25, ('catalog', 'sections_live'): 14,
         ('catalog', 'sections_partial'): 11, ('catalog', 'verified'): 587, ('catalog', 'checked'): 246,
-        ('catalog', 'link_works'): 800, ('catalog', 'link_review'): 30, ('catalog', 'link_down'): 3,
+        ('catalog', 'link_works'): 799, ('catalog', 'link_review'): 31, ('catalog', 'link_down'): 3,
         ('catalog', 'cost_free'): 479, ('catalog', 'cost_paid'): 32,
         ('reconcile', 'exact_link_matches'): 447, ('reconcile', 'matched_by_name_only'): 4,
         ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 366,
