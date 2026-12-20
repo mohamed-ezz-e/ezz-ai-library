@@ -14,8 +14,14 @@ Output: data/islamic_sources.json     (what actually loads today, with the facts
                                        could read from the page itself)
 
 A source is only carried into the output when the request returns 200 AND the page
-yields a title. Anything else is recorded in data/islamic_rejected.json with the
-reason, so nothing is silently dropped and nothing ships unverified.
+yields a title, or when a real browser opened it (data/islamic_browser.json, see
+tools/verify_islamic_browser.mjs) - that browser pass is the only way in for a site
+that answers 401/403/406/429 to a plain HTTP client. Those blocked statuses are NOT
+treated as dead: they go to the 'browser_required' bucket and stay out of the library
+until a browser has opened them, and their card then says it was checked in a browser
+on that date. Anything else (404, no DNS, no title) is recorded in
+data/islamic_rejected.json with the reason, so nothing is silently dropped and
+nothing ships unverified.
 """
 import concurrent.futures
 import json
@@ -28,6 +34,8 @@ from datetime import date
 
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/126.0 Safari/537.36')
+BOT_BLOCKED = (401, 403, 406, 429)   # the site refuses non-browser clients, not dead
+BROWSER = 'data/islamic_browser.json'
 CAND = 'data/islamic_candidates.json'
 OUT = 'data/islamic_sources.json'
 REJ = 'data/islamic_rejected.json'
@@ -77,12 +85,14 @@ def check(item):
         'access': item.get('access', 'مجاني'), 'license': item.get('license', ''),
         'note': item.get('note', ''),
         'status': status, 'ok': bool(ok and title), 'title': title,
+        'browser_required': status in BOT_BLOCKED,
         'content_type': ctype.split(';')[0],
     }
 
 
 def main(argv):
     write = '--write' in argv
+    merge_browser = '--merge-browser' in argv
     cand = json.load(open(CAND, encoding='utf-8'))
     items = cand['sources']
     only = None
@@ -93,10 +103,39 @@ def main(argv):
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
         results = list(ex.map(check, items))
 
-    good, bad = [], []
+    browser = {}
+    if merge_browser:
+        try:
+            bdata = json.load(open(BROWSER, encoding='utf-8'))
+            for b in bdata.get('results', []):
+                if b.get('status') == 200 and b.get('title'):
+                    browser[b['id']] = b
+            browser_date = bdata.get('checked', today)
+        except FileNotFoundError:
+            print('no %s - run tools/verify_islamic_browser.mjs first' % BROWSER)
+            return 1
+    else:
+        browser_date = today
+
+    good, bad, need_browser = [], [], []
     for r in results:
-        r['verified'] = today if r['ok'] else ''
-        (good if r['ok'] else bad).append(r)
+        if not r['ok'] and r['id'] in browser:
+            b = browser[r['id']]
+            r['ok'] = True
+            r['manual'] = True
+            r['verified'] = browser_date
+            r['note'] = ('فُحص بالمتصفح %s (الفحص الآلي محجوب: %s) — %s'
+                         % (browser_date, r['status'], r.get('note') or '')).strip()
+            r['title'] = b.get('title', '')[:160]
+            r['url'] = b.get('final_url') or r['url']
+        else:
+            r['verified'] = today if r['ok'] else ''
+        if r['ok']:
+            good.append(r)
+        elif r.get('browser_required'):
+            need_browser.append(r)
+        else:
+            bad.append(r)
 
     good.sort(key=lambda r: (cand['order'].index(r['sub'])
                              if r['sub'] in cand['order'] else 99, r['id']))
@@ -147,19 +186,26 @@ def main(argv):
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, indent=1)
         with open(REJ, 'w', encoding='utf-8') as f:
-            json.dump({'checked': today, 'rejected': bad}, f, ensure_ascii=False, indent=1)
+            json.dump({'checked': today, 'rejected': bad,
+                       'browser_required': need_browser}, f, ensure_ascii=False, indent=1)
         print('WROTE %s and %s' % (OUT, REJ))
     else:
-        print('DRY RUN - nothing written. Re-run with --write to persist.')
+        json.dump({'out': out, 'browser_required': need_browser, 'rejected': bad},
+                  open('/tmp/islamic_preview.json', 'w', encoding='utf-8'),
+                  ensure_ascii=False, indent=1)
+        print('DRY RUN - nothing written. Preview: /tmp/islamic_preview.json '
+              '(re-run with --write to persist)')
 
     print('checked %d candidates on %s' % (len(results), today))
     if dropped:
-        print('would drop %d record(s) not in the candidates file: %s'
+        print('would drop %d record(s) (failed today and not carried): %s'
               % (len(dropped), ', '.join(dropped[:20])))
     if added:
         print('would add %d record(s): %s' % (len(added), ', '.join(added[:20])))
-    print('verified %d, rejected %d, subsections with sources %d/%d'
-          % (len(good), len(bad), len(subs), len(cand['order'])))
+    print('verified %d, browser-required %d, rejected %d, subsections with sources %d/%d'
+          % (len(good), len(need_browser), len(bad), len(subs), len(cand['order'])))
+    for r in need_browser:
+        print('  NEEDS-BROWSER %-9s %-42s %s' % (r['id'], r['url'][:42], r['status']))
     for r in bad:
         print('  REJECT %-10s %-42s %s %s' % (r['id'], r['url'][:42], r['status'],
                                               (r['content_type'] or '')[:20]))
