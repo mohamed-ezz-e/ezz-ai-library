@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Publish the due post slot into facebook-feed.xml.
+
+data/post_queue.json holds every planned Facebook post: its caption, its image
+and the exact time it should go out. A GitHub Actions workflow runs this script
+every five minutes; when a slot comes due it appends that item to
+data/feed_manual.json, marks it published and rebuilds the feed, so the RSS Zap
+finds exactly one new item and posts it.
+
+A slot goes out `lead_minutes` before its time (default 10) because the Zapier
+Free plan polls the feed every 15 minutes: an item that appears at 07:50 is
+posted between 07:50 and 08:05, centred on the 08:00 slot.
+
+Dry run by default. --write does it.
+
+    python3 tools/queue_promote.py                  # what is due right now?
+    python3 tools/queue_promote.py --status         # every slot and its state
+    python3 tools/queue_promote.py --write          # publish what is due
+    python3 tools/queue_promote.py --now 2026-12-21T07:55:00+02:00 --write
+
+Exit code 0 whether or not something was due; non-zero only on a real error, so
+a broken queue stops the workflow instead of skipping a post in silence.
+"""
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+
+QUEUE = 'data/post_queue.json'
+MANUAL = 'data/feed_manual.json'
+
+
+def load_queue():
+    with open(QUEUE, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def load_manual():
+    try:
+        with open(MANUAL, encoding='utf-8') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+
+def slot_time(slot):
+    """Parse the slot's ISO time. A time without an offset is refused: the whole
+    point is that 08:00 means 08:00 in Cairo, not 08:00 UTC."""
+    raw = (slot.get('slot') or '').strip()
+    if not raw:
+        raise SystemExit('slot %s has no time' % slot.get('guid'))
+    try:
+        dt = datetime.fromisoformat(raw)
+    except ValueError:
+        raise SystemExit('slot %s has an unreadable time: %s' % (slot.get('guid'), raw))
+    if dt.tzinfo is None:
+        raise SystemExit('slot %s has no UTC offset (write +02:00): %s'
+                         % (slot.get('guid'), raw))
+    return dt
+
+
+def pubdate(dt):
+    return dt.strftime('%a, %d %b %Y %H:%M:%S %z')
+
+
+def entry_for(slot, dt):
+    img = slot['image']
+    if not os.path.exists(img):
+        raise SystemExit('slot %s: image missing from the repo: %s' % (slot['guid'], img))
+    desc = (slot.get('description') or '').strip()
+    if not desc:
+        raise SystemExit('slot %s has no description (the post text)' % slot['guid'])
+    return {
+        'guid': slot['guid'],
+        'title': (slot.get('title') or '').strip() or 'مكتبة عز للذكاء الاصطناعي',
+        'link': (slot.get('link') or '').strip(),
+        'pubDate': pubdate(dt),
+        'date': dt.strftime('%Y-%m-%d'),
+        'image': img,
+        'type': 'image/jpeg' if img.lower().endswith(('.jpg', '.jpeg')) else 'image/png',
+        'description': desc,
+    }
+
+
+def status(queue):
+    now = datetime.now(timezone.utc)
+    for s in queue['slots']:
+        dt = slot_time(s)
+        mark = 'published' if s.get('state') == 'published' else (
+            'DUE' if dt - timedelta(minutes=int(queue.get('lead_minutes', 10))) <= now else 'waiting')
+        print('%-10s %s  %s  %s' % (mark, dt.strftime('%Y-%m-%d %H:%M %z'),
+                                    s['guid'], s.get('image', '')))
+    print('%d slot(s), %d published' % (len(queue['slots']),
+                                        sum(1 for s in queue['slots'] if s.get('state') == 'published')))
+
+
+def main(argv):
+    queue = load_queue()
+    if '--status' in argv:
+        status(queue)
+        return 0
+
+    now = datetime.now(timezone.utc)
+    if '--now' in argv:
+        now = datetime.fromisoformat(argv[argv.index('--now') + 1])
+        if now.tzinfo is None:
+            raise SystemExit('--now needs an offset, e.g. 2026-12-21T07:55:00+02:00')
+
+    lead = timedelta(minutes=int(queue.get('lead_minutes', 10)))
+    write = '--write' in argv
+
+    due = [s for s in queue['slots']
+           if s.get('state') != 'published' and slot_time(s) - lead <= now]
+    if not due:
+        print('nothing due at %s (next: %s)' % (
+            now.strftime('%Y-%m-%d %H:%M %z'),
+            min((slot_time(s).strftime('%Y-%m-%d %H:%M %z')
+                 for s in queue['slots'] if s.get('state') != 'published'), default='none')))
+        return 0
+
+    manual = load_manual()
+    taken = {x.get('guid') for x in manual}
+    for slot in due:
+        dt = slot_time(slot)
+        if slot['guid'] in taken:
+            print('%s is already in %s - marking it published' % (slot['guid'], MANUAL))
+        else:
+            manual.append(entry_for(slot, dt))
+            taken.add(slot['guid'])
+            print('%s -> %s (%d chars, image %s)' % (
+                slot['guid'], dt.strftime('%Y-%m-%d %H:%M %z'),
+                len(slot['description']), slot['image']))
+        slot['state'] = 'published'
+        slot['published_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+    if not write:
+        print('dry run - nothing written. Add --write to publish.')
+        return 0
+
+    with open(MANUAL, 'w', encoding='utf-8') as f:
+        json.dump(manual, f, ensure_ascii=False, indent=1)
+    with open(QUEUE, 'w', encoding='utf-8') as f:
+        json.dump(queue, f, ensure_ascii=False, indent=1)
+
+    subprocess.run([sys.executable, 'tools/gen_feed.py'], check=True)
+    print('rebuilt facebook-feed.xml')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

@@ -109,6 +109,17 @@ def pubdate(d):
     return dt.strftime('%a, %d %b %Y %H:%M:%S +0200')
 
 
+def queue_config():
+    """data/post_queue.json decides whether the auto daily item is still on.
+    While the slot queue runs the campaign (suppress_daily_from), a day at or
+    after that date never adds the generated item - otherwise a day with library
+    activity would add a fifth, unplanned post. Earlier days stay untouched."""
+    try:
+        return json.load(open('data/post_queue.json', encoding='utf-8'))
+    except FileNotFoundError:
+        return {}
+
+
 def manual_items():
     """Hand-published items, newest first. data/feed_manual.json is a list of
     {guid,title,link,pubDate,date,image,type,description}. `description` is used
@@ -140,7 +151,8 @@ def manual_items():
 def build():
     days, stats = load()
     items = []
-    for d in sorted(days, reverse=True)[:KEEP]:
+    cut = queue_config().get('suppress_daily_from')
+    for d in [x for x in sorted(days, reverse=True)[:KEEP] if not cut or x < cut]:
         png = os.path.join(CARDS, '%s.png' % d)
         if not os.path.exists(png):
             raise SystemExit('missing %s - run: python3 tools/gen_fb_card.py %s' % (png, d))
@@ -154,12 +166,12 @@ def build():
             'type': 'image/png',
             'len': os.path.getsize(png),
         })
-    if not items:
-        raise SystemExit('no dated records in data/canonical.json')
     for d, it in enumerate(items):
         it['pubdate'] = pubdate(it['date'])
     # hand-published announcements ride in front, newest first
     items = sorted(manual_items(), key=lambda x: x['pubdate'], reverse=True) + items
+    if not items:
+        raise SystemExit('the feed would be empty: no daily records and no manual items')
 
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
