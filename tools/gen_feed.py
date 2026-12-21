@@ -203,7 +203,7 @@ def build():
            'بفحص وتاريخ تحقق.</description>',
            '    <language>ar-eg</language>',
            '    <lastBuildDate>%s</lastBuildDate>' % items[0]['pubdate'],
-           '    <atom:link href="%s/%s" rel="self" type="application/rss+xml" />' % (SITE, FEED)]
+           '    <atom:link href="%s/%s" rel="self" type="application/rss+xml" />' % (IMG_BASE, FEED)]
     for it in items:
         out += [
             '    <item>',

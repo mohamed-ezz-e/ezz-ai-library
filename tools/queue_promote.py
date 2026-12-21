@@ -27,6 +27,8 @@ import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 
+CAIRO = timezone(timedelta(hours=2))  # the feed's dates are written in Cairo time
+
 QUEUE = 'data/post_queue.json'
 MANUAL = 'data/feed_manual.json'
 
@@ -64,7 +66,7 @@ def pubdate(dt):
     return dt.strftime('%a, %d %b %Y %H:%M:%S %z')
 
 
-def entry_for(slot, dt):
+def entry_for(slot, dt, now):
     img = slot['image']
     if not os.path.exists(img):
         raise SystemExit('slot %s: image missing from the repo: %s' % (slot['guid'], img))
@@ -75,7 +77,7 @@ def entry_for(slot, dt):
         'guid': slot['guid'],
         'title': (slot.get('title') or '').strip() or 'مكتبة عز للذكاء الاصطناعي',
         'link': (slot.get('link') or '').strip(),
-        'pubDate': pubdate(dt),
+        'pubDate': pubdate(now.astimezone(CAIRO)),
         'date': dt.strftime('%Y-%m-%d'),
         'image': img,
         'type': 'image/jpeg' if img.lower().endswith(('.jpg', '.jpeg')) else 'image/png',
@@ -126,7 +128,7 @@ def main(argv):
         if slot['guid'] in taken:
             print('%s is already in %s - marking it published' % (slot['guid'], MANUAL))
         else:
-            manual.append(entry_for(slot, dt))
+            manual.append(entry_for(slot, dt, now))
             taken.add(slot['guid'])
             print('%s -> %s (%d chars, image %s)' % (
                 slot['guid'], dt.strftime('%Y-%m-%d %H:%M %z'),
