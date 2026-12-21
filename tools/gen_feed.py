@@ -36,7 +36,7 @@ CARDS = 'fb'
 KEEP = 30
 # Nothing before this date ever enters the feed: the first live Zapier run must
 # produce exactly one post (2026-12-17), and a rebuild must not re-add older days.
-FEED_START = '2026-12-20'
+FEED_START = '2026-12-21'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
           'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')

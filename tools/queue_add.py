@@ -68,6 +68,8 @@ def main(argv):
 
     with open(QUEUE, encoding='utf-8') as f:
         queue = json.load(f)
+    if slot['guid'] in set(queue.get('retired_guids', [])):
+        raise SystemExit('guid is retired and may never be reused: %s' % slot['guid'])
     if any(s.get('guid') == slot['guid'] for s in queue['slots']):
         raise SystemExit('guid already in the queue: %s' % slot['guid'])
     try:
