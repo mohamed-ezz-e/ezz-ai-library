@@ -26,6 +26,11 @@ import sys
 from datetime import date, datetime
 
 SITE = 'https://ezz-library.pages.dev'
+# Where the poster images are actually served from. The enclosure URL is what
+# Facebook fetches the picture from; it is never shown to a reader, and it has to
+# resolve, so it points at the host that serves every file in the repo. Keep the
+# caption links on SITE: those are the address people see.
+IMG_BASE = 'https://mohamed-ezz-e.github.io/ezz-ai-library'
 FEED = 'facebook-feed.xml'
 CARDS = 'fb'
 KEEP = 30
@@ -141,7 +146,7 @@ def manual_items():
             'pubdate': it['pubDate'],
             'date': it.get('date') or FEED_START,
             'desc': it['description'],
-            'url': '%s/%s' % (SITE, img),
+            'url': '%s/%s' % (IMG_BASE, img),
             'type': it.get('type') or 'image/jpeg',
             'len': os.path.getsize(img),
         })
@@ -162,7 +167,7 @@ def build():
             'guid': 'ezz-library-%s' % d,
             'link': SITE + '/',
             'desc': caption(d, days[d], stats),
-            'url': '%s/%s/%s.png' % (SITE, CARDS, d),
+            'url': '%s/%s/%s.png' % (IMG_BASE, CARDS, d),
             'type': 'image/png',
             'len': os.path.getsize(png),
         })
