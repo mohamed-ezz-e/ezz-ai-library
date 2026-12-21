@@ -19,18 +19,18 @@
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 885,
+    "records": 892,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 761,
+    "verified": 768,
     "checked": 124,
     "pending_links": 54,
-    "link_works": 859,
+    "link_works": 866,
     "link_review": 23,
     "link_down": 3,
-    "cost_free": 523,
+    "cost_free": 530,
     "cost_free_partial": 215,
     "cost_paid": 33,
     "cost_conditional": 12,
@@ -50,9 +50,9 @@
   },
   "reconcile": {
     "library_resources": 502,
-    "catalog_records": 885,
-    "catalog_distinct_links": 854,
-    "exact_link_matches": 498,
+    "catalog_records": 892,
+    "catalog_distinct_links": 861,
+    "exact_link_matches": 505,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -61,8 +61,8 @@
       "قوالب تقييم الأداء"
     ],
     "library_only": 0,
-    "catalog_only": 362,
-    "catalog_only_entries": 383,
+    "catalog_only": 369,
+    "catalog_only_entries": 390,
     "shared_link_groups": 13,
     "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
@@ -70,7 +70,7 @@
   "pulse": {
     "window_start": "2026-12-15",
     "window_end": "2026-12-21",
-    "added_7d": 885,
+    "added_7d": 892,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {

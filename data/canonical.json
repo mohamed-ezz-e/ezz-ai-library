@@ -2600,7 +2600,14 @@
     "EARN-0041",
     "EARN-0042",
     "EARN-0043",
-    "EARN-0044"
+    "EARN-0044",
+    "HLTH-0007",
+    "HLTH-0008",
+    "STAT-0008",
+    "STAT-0009",
+    "TRAV-0008",
+    "TRAV-0009",
+    "TRAV-0010"
    ]
   }
  },
@@ -48178,12 +48185,271 @@
     "catalog": 884
    },
    "group": "peopleperhour.com"
+  },
+  {
+   "eid": "HLTH-0007",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "HLTH",
+     "id": "HLTH-0007",
+     "name": "هيئة الدواء المصرية",
+     "en": "Egyptian Drug Authority",
+     "url": "https://www.edaegypt.gov.eg/ar/",
+     "desc": "الجهة الرقابية الرسمية على الأدوية والمستحضرات في مصر: تسجيل الأدوية، ونشرات السلامة والتحذيرات، وقرارات التسعير والتداول، وأخبار الهيئة.",
+     "sub": "مصادر القسم",
+     "type": "خدمة حكومية",
+     "cost": "free",
+     "country": "eg",
+     "lang": "ar",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "notes": "صفحة رسمية بالعربية تفتح؛ تُستخدم للتحقق من تسجيل دواء أو تحذير سلامة قبل الاعتماد على أي مصدر آخر.",
+     "title": "هيئة الدواء المصرية",
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-21",
+     "secn": 18,
+     "tags": [
+      "مصادر القسم",
+      "خدمة حكومية",
+      "مجاني"
+     ]
+    }
+   }
+  },
+  {
+   "eid": "HLTH-0008",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "HLTH",
+     "id": "HLTH-0008",
+     "name": "منظمة الصحة العالمية — المكتب الإقليمي لشرق المتوسط",
+     "en": "WHO EMRO",
+     "url": "https://www.emro.who.int/ar/",
+     "desc": "المكتب الإقليمي لمنظمة الصحة العالمية لشرق المتوسط بالعربية: بيانات صحة إقليمية، وإرشادات وتقارير ووثائق فنية، وأخبار صحة عامة تخص مصر والمنطقة.",
+     "sub": "مصادر القسم",
+     "type": "معلومات صحية",
+     "cost": "free",
+     "country": "global",
+     "lang": "ar",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "notes": "النسخة العربية من موقع المكتب الإقليمي تفتح مباشرة؛ مادة مرجعية مجانية بدون تسجيل.",
+     "title": "WHO EMRO - الصفحة الرئيسية",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-21",
+     "secn": 18,
+     "tags": [
+      "مصادر القسم",
+      "معلومات صحية",
+      "مجاني"
+     ]
+    }
+   }
+  },
+  {
+   "eid": "STAT-0008",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "STAT",
+     "id": "STAT-0008",
+     "name": "البنك الدولي — بيانات مفتوحة",
+     "en": "World Bank Open Data",
+     "url": "https://data.worldbank.org/",
+     "desc": "قاعدة بيانات التنمية العالمية مجانًا: مؤشرات اقتصادية واجتماعية لكل دولة ومنها مصر (السكان، الفقر، التعليم، الصحة، الطاقة) مع رسوم بيانية وتنزيل مباشر.",
+     "sub": "مصادر القسم",
+     "type": "تحليل بيانات",
+     "cost": "free",
+     "country": "global",
+     "lang": "en",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الموقع يعلن «Free and open access to global development data»؛ التنزيل متاح بصيغ CSV/Excel بدون تسجيل.",
+     "title": "World Bank Open Data | Data",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-21",
+     "secn": 21,
+     "tags": [
+      "مصادر القسم",
+      "تحليل بيانات",
+      "مجاني"
+     ]
+    }
+   }
+  },
+  {
+   "eid": "STAT-0009",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "STAT",
+     "id": "STAT-0009",
+     "name": "بيانات الأمم المتحدة — منصة بيانات المنظومة",
+     "en": "UN System Data Commons",
+     "url": "https://data.un.org/",
+     "desc": "بوابة تجمع بيانات ٢٦ كيانًا أمميًا في مكان واحد: مؤشرات سكانية وصحية وتعليمية وبيئية قابلة للمقارنة بين الدول، مع أسئلة جاهزة للاستعلام السريع.",
+     "sub": "مصادر القسم",
+     "type": "تحليل بيانات",
+     "cost": "free",
+     "country": "global",
+     "lang": "en",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الصفحة تعرض «26 UN system entities» وتفتح؛ بيانات مجانية بدون حساب.",
+     "title": "UN System Data Commons",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-21",
+     "secn": 21,
+     "tags": [
+      "مصادر القسم",
+      "تحليل بيانات",
+      "مجاني"
+     ]
+    }
+   }
+  },
+  {
+   "eid": "TRAV-0008",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "TRAV",
+     "id": "TRAV-0008",
+     "name": "نصيحة السفر إلى مصر — الحكومة البريطانية",
+     "en": "GOV.UK Egypt travel advice",
+     "url": "https://www.gov.uk/foreign-travel-advice/egypt",
+     "desc": "إرشادات سفر رسمية محدَّثة لمصر: تحذيرات الأمن والسلامة بحسب المنطقة، والتأشيرات والدخول، والصحة، وقواعد محلية تهم الزائر.",
+     "sub": "لاجئون وحماية",
+     "type": "سفر ودراسة بالخارج",
+     "cost": "free",
+     "country": "global",
+     "lang": "en",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الصفحة تذكر «Still current at: 21 December 2026» و«Updated: 4 December 2026» عند الفحص — مصدر حكومي مجاني بدون تسجيل.",
+     "title": "Egypt travel advice - GOV.UK",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-21",
+     "secn": 23,
+     "tags": [
+      "لاجئون وحماية",
+      "سفر ودراسة بالخارج",
+      "مجاني"
+     ]
+    }
+   }
+  },
+  {
+   "eid": "TRAV-0009",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "TRAV",
+     "id": "TRAV-0009",
+     "name": "اكتشف آثار مصر — وزارة السياحة والآثار",
+     "en": "Discover Egypt's Monuments",
+     "url": "https://egymonuments.gov.eg/",
+     "desc": "الموقع الرسمي لوزارة السياحة والآثار: بطاقات المواقع الأثرية والمتاحف في المحافظات، بمواعيد الزيارة والتذاكر ومعلومات الوصول، وأخبار الترميم والافتتاح.",
+     "sub": "لاجئون وحماية",
+     "type": "موقع",
+     "cost": "free",
+     "country": "eg",
+     "lang": "ar",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الموقع يعلن نفسه تابعًا لوزارة السياحة والآثار ويفتح؛ بيانات الزيارة الرسمية تُقرأ من هنا لا من مواقع وسطاء.",
+     "title": "Discover Egypt's Monuments - Ministry of Tourism and Antiquities",
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-21",
+     "secn": 23,
+     "tags": [
+      "لاجئون وحماية",
+      "موقع",
+      "مجاني"
+     ]
+    }
+   }
+  },
+  {
+   "eid": "TRAV-0010",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "TRAV",
+     "id": "TRAV-0010",
+     "name": "مصر للطيران",
+     "en": "EgyptAir",
+     "url": "https://www.egyptair.com/ar",
+     "desc": "الناقل الوطني الرسمي: جدول الرحلات ومتابعتها، والحجز والتعديل، وشروط الأمتعة والوثائق المطلوبة للسفر.",
+     "sub": "لاجئون وحماية",
+     "type": "خدمة",
+     "cost": "free",
+     "country": "eg",
+     "lang": "ar",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الصفحة العربية تفتح وتعرض جدول الرحلات؛ الاستخدام مجاني (الدفع فقط عند شراء تذكرة).",
+     "title": "مصر للطيران - الصفحة الرئيسية",
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-21",
+     "secn": 23,
+     "tags": [
+      "لاجئون وحماية",
+      "خدمة",
+      "مجاني"
+     ]
+    }
+   }
   }
  ],
  "counts": {
-  "entries": 885,
+  "entries": 892,
   "library_records": 502,
-  "catalog_records": 885,
+  "catalog_records": 892,
   "matched_exact": 498,
   "matched_by_name": 4,
   "library_only": 0,
