@@ -8,29 +8,29 @@
     "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
   "library": {
-    "resources": 456,
+    "resources": 458,
     "sections": 11,
     "subcategories": 94,
     "free_share": 100,
-    "free_basis_ar": "كل الـ٤٥٦ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
+    "free_basis_ar": "كل الـ٤٥٨ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
     "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١١ مكتبة متخصصة",
     "updated": "2026-12-20",
     "ui_sections": 15,
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 838,
+    "records": 840,
     "sections": 25,
     "sections_live": 14,
     "sections_partial": 11,
     "sections_with_records": 25,
-    "verified": 592,
+    "verified": 594,
     "checked": 246,
     "pending_links": 54,
-    "link_works": 804,
+    "link_works": 806,
     "link_review": 31,
     "link_down": 3,
-    "cost_free": 484,
+    "cost_free": 486,
     "cost_free_partial": 207,
     "cost_paid": 32,
     "cost_conditional": 12,
@@ -45,14 +45,14 @@
       "review": 1,
       "relinked": 0
     },
-    "last_check": "2026-12-20",
-    "last_check_ar": "٢٠ ديسمبر ٢٠٢٦"
+    "last_check": "2026-12-21",
+    "last_check_ar": "٢١ ديسمبر ٢٠٢٦"
   },
   "reconcile": {
-    "library_resources": 456,
-    "catalog_records": 838,
-    "catalog_distinct_links": 817,
-    "exact_link_matches": 452,
+    "library_resources": 458,
+    "catalog_records": 840,
+    "catalog_distinct_links": 819,
+    "exact_link_matches": 454,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -68,9 +68,9 @@
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
   },
   "pulse": {
-    "window_start": "2026-12-14",
-    "window_end": "2026-12-20",
-    "added_7d": 838,
+    "window_start": "2026-12-15",
+    "window_end": "2026-12-21",
+    "added_7d": 840,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
@@ -91,7 +91,7 @@
   },
   "libraries": {
     "count": 15,
-    "resources": 646,
+    "resources": 648,
     "subcategories": 126,
     "note_ar": "الـ15 مكتبة: ١١ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
     "breakdown": [
@@ -99,7 +99,7 @@
         "id": "core",
         "name_ar": "المكتبات الأساسية",
         "libraries": 11,
-        "resources": 456,
+        "resources": 458,
         "subcategories": 94,
         "source": "data/canonical.json"
       },
