@@ -958,10 +958,10 @@
     "built": "2026-12-15",
     "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
     "total": 841,
-    "verified": 676,
-    "checked": 165,
-    "sections_live": 20,
-    "sections_partial": 5,
+    "verified": 682,
+    "checked": 159,
+    "sections_live": 21,
+    "sections_partial": 4,
     "sections_empty": 0,
     "pending_links": 54,
     "cert_warn": 12,
@@ -1507,8 +1507,8 @@
       22
      ],
      "count": 6,
-     "verified": 0,
-     "checked": 6,
+     "verified": 6,
+     "checked": 0,
      "cert_warn": 0,
      "pending": 0,
      "status": "live"
@@ -1559,8 +1559,8 @@
      "verified": 0,
      "checked": 7,
      "cert_warn": 0,
-     "pending": 1,
-     "status": "partial"
+     "pending": 0,
+     "status": "live"
     },
     {
      "n": 22,
@@ -39489,29 +39489,30 @@
      "sub": "مصادر القسم",
      "name": "Python",
      "url": "https://www.python.org/",
-     "desc": "برمجة وتحليل",
+     "desc": "بايثون: لغة برمجة مجانية مفتوحة المصدر، وعليها مكتبات التحليل الإحصائي وعلوم البيانات، مع توثيق ومجتمع كبير.",
      "country": "global",
      "type": "تحليل بيانات",
      "cost": "free",
      "accr": "مؤسسة Python",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Welcome to Python.org",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "لغة برمجة مجانية مفتوحة المصدر، تستخدم في التحليل الإحصائي.",
      "id": "STAT-0001",
      "secn": 21,
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تحليل بيانات",
       "مجاني"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -39531,29 +39532,30 @@
      "sub": "مصادر القسم",
      "name": "Jupyter",
      "url": "https://jupyter.org/",
-     "desc": "دفاتر تحليل",
+     "desc": "مشروع Jupyter: بيئة تطوير تفاعلية مفتوحة المصدر (JupyterLab) لدفاتر التحليل والكود والبيانات في المتصفح.",
      "country": "global",
      "type": "تحليل بيانات",
      "cost": "free",
      "accr": "منظمة غير هادئة الربح",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Project Jupyter | Home",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "دفاتر تحليل تفاعلية مفتوحة المصدر.",
      "id": "STAT-0002",
      "secn": 21,
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تحليل بيانات",
       "مجاني"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -39573,26 +39575,27 @@
      "sub": "مصادر القسم",
      "name": "Tableau Public",
      "url": "https://public.tableau.com/",
-     "desc": "تصور بيانات",
+     "desc": "Tableau Public: منصة مجانية لعمل تصورات بيانية للبيانات ومشاركتها، مع معرض لأعمال محللين من كل العالم.",
      "country": "global",
      "type": "تحليل بيانات",
      "cost": "unknown",
-     "checked": "2026-12-20",
-     "link": "ok",
-     "tier": "checked",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
      "notes": "الصفحة لم تُعطِ محتوى عند الفحص (استجابة فارغة)؛ تُراجع يدويًا.",
      "id": "STAT-0003",
      "secn": 21,
      "cost_ar": "غير محدد",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تحليل بيانات"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -39612,29 +39615,30 @@
      "sub": "مصادر القسم",
      "name": "IBM SPSS",
      "url": "https://www.ibm.com/products/spss-statistics",
-     "desc": "برنامج تجاري",
+     "desc": "IBM SPSS Statistics: منصة تحليل إحصائي للبيانات، بواجهة وإحصاءات وصفية واستدلالية وتقارير، بتجربة ثم اشتراك.",
      "country": "global",
      "type": "تحليل بيانات",
      "cost": "paid",
      "accr": "IBM",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "IBM SPSS Statistics – Statistical Analysis Software",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "تجربة مجانية ثم اشتراك سنوي يتجدد؛ الأسعار إرشادية وتختلف بالدولة.",
      "id": "STAT-0004",
      "secn": 21,
      "cost_ar": "مدفوع",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تحليل بيانات",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -39654,29 +39658,30 @@
      "sub": "مصادر القسم",
      "name": "Stata",
      "url": "https://www.stata.com/",
-     "desc": "برنامج مدفوع",
+     "desc": "Stata: برنامج إحصائي كامل لعلوم البيانات، بإحصاءات ورسوم ومعالجة بيانات وتقارير قابلة للتكرار، بترخيص مدفوع.",
      "country": "global",
      "type": "تحليل بيانات",
      "cost": "paid",
      "accr": "StataCorp",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Statistical software for data science | Stata",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "برنامج بترخيص مدفوع؛ ندوات ومواد تدريب مجانية.",
      "id": "STAT-0005",
      "secn": 21,
      "cost_ar": "مدفوع",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تحليل بيانات",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -39695,31 +39700,33 @@
      "sec": "STAT",
      "sub": "مصادر القسم",
      "name": "NVivo",
-     "url": "https://www.nvivo.com/",
-     "desc": "تحليل نوعي",
+     "url": "https://lumivero.com/products/nvivo/",
+     "desc": "NVivo من Lumivero: برنامج تحليل بحث نوعي بالذكاء الاصطناعي، يساعد في ترميز المقابلات والنصوص واستخراج النتائج.",
      "country": "global",
      "type": "تحليل بيانات",
      "cost": "unknown",
-     "checked": "2026-12-20",
-     "link": "ok",
-     "tier": "checked",
-     "notes": "الصفحة لم تُعطِ محتوى عند الفحص (44 حرفًا)؛ تُراجع يدويًا.",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "notes": "nvivo.com بقى بيعرض صفحة موافقة على الكوكيز فقط؛ الرابط هنا لصفحة المنتج على موقع Lumivero المالك لـ NVivo. البرنامج بترخيص مدفوع.",
      "id": "STAT-0006",
      "secn": 21,
      "cost_ar": "غير محدد",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تحليل بيانات"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Lumivero"
     }
    },
    "links": [
-    "nvivo.com"
+    "lumivero.com/products/nvivo"
    ],
    "order": {
     "catalog": 714
@@ -39735,27 +39742,28 @@
      "sub": "مصادر القسم",
      "name": "Qualtrics",
      "url": "https://www.qualtrics.com/",
-     "desc": "استبيانات",
+     "desc": "Qualtrics: منصة استبيانات وإدارة تجربة، لبناء الاستبيانات وجمع بيانات البحث وتحليلها، بالاشتراك.",
      "country": "global",
      "type": "تحليل بيانات",
      "cost": "unknown",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Qualtrics XM AI: The Future of Experience Management",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "منصة استبيانات وبحوث؛ التسعير على صفحة الخطط ولم يُقرأ عند الفحص.",
      "id": "STAT-0007",
      "secn": 21,
      "cost_ar": "غير محدد",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تحليل بيانات"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [

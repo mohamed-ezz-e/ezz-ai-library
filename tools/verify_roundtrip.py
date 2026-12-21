@@ -68,8 +68,8 @@ def main(root):
 
     expect = {
         ('library', 'resources'): 458, ('library', 'sections'): 11, ('library', 'subcategories'): 94,
-        ('catalog', 'records'): 841, ('catalog', 'sections'): 25, ('catalog', 'sections_live'): 21,
-        ('catalog', 'sections_partial'): 4, ('catalog', 'verified'): 682, ('catalog', 'checked'): 159,
+        ('catalog', 'records'): 841, ('catalog', 'sections'): 25, ('catalog', 'sections_live'): 22,
+        ('catalog', 'sections_partial'): 3, ('catalog', 'verified'): 689, ('catalog', 'checked'): 152,
         ('catalog', 'link_works'): 815, ('catalog', 'link_review'): 23, ('catalog', 'link_down'): 3,
         ('catalog', 'cost_free'): 488, ('catalog', 'cost_paid'): 32,
         ('reconcile', 'exact_link_matches'): 454, ('reconcile', 'matched_by_name_only'): 4,
