@@ -19,4 +19,6 @@ echo "== 6/7 section notice dates come from the data"
 python3 tools/sync_notes.py --check
 echo "== 7/7 facebook feed matches the data and every card image exists"
 python3 tools/gen_feed.py --check
+echo "== 8/8 post_queue caption numbers come from the data"
+python3 tools/sync_queue_numbers.py --check
 echo "OK: no drift"
