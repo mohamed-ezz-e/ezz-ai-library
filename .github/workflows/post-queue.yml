@@ -5,10 +5,10 @@ name: Post queue
 # not limited by the Zapier task cap.
 #
 # Runs every five minutes, but GitHub sometimes coalesces scheduled runs to about
-# one an hour, so the lead window in data/post_queue.json is 45 minutes: a slot is
-# promoted by the first run that falls inside it, and the Zap (15-minute polling)
-# posts it around the slot. A run that lands just after the slot still publishes it,
-# late, rather than skipping it.
+# one an hour. A slot is never published before its time: the first run at or after
+# the slot time promotes it, and it stays eligible for late_grace_minutes (45) after
+# the slot, so a late run still publishes it. Past the grace it is reported as
+# MISSED and left pending rather than posted hours late.
 #
 # The commit it makes is derived entirely from data/post_queue.json, which is
 # merged through a PR with its posters and captions. This job flips the slot to

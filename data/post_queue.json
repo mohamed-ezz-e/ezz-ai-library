@@ -1,6 +1,5 @@
 {
  "mode": "slots",
- "lead_minutes": 45,
  "suppress_daily_from": "2026-12-21",
  "note": "Every planned Facebook post. tools/queue_promote.py (GitHub Actions, every 5 minutes) publishes a slot a few minutes before its time, so the RSS Zap finds exactly one new item. Slots are appended by tools/queue_add.py from the marketing agent's XML item - nothing is typed by hand. suppress_daily_from stops the auto daily 'new in the library' item from adding a fifth, unplanned post while the campaign runs; items dated before that day stay in the feed untouched.",
  "slots": [
@@ -168,5 +167,6 @@
   "ezz-islamic-library-2026-12-20",
   "ezz-library-2026-12-20",
   "ezz-section-islamic-2026-12-20"
- ]
+ ],
+ "late_grace_minutes": 45
 }

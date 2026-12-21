@@ -7,9 +7,11 @@ every five minutes; when a slot comes due it appends that item to
 data/feed_manual.json, marks it published and rebuilds the feed, so the RSS Zap
 finds exactly one new item and posts it.
 
-A slot goes out `lead_minutes` before its time (default 10) because the Zapier
-Free plan polls the feed every 15 minutes: an item that appears at 07:50 is
-posted between 07:50 and 08:05, centred on the 08:00 slot.
+A slot never goes out before its time. It is promoted by the first run that
+finds the slot time reached, and it stays eligible for `late_grace_minutes`
+(45) after that, so a late workflow run still publishes it instead of skipping
+it. Past that grace the slot stays pending and is reported as MISSED, never
+published hours late.
 
 Dry run by default. --write does it.
 
@@ -91,7 +93,8 @@ def status(queue):
         dt = slot_time(s)
         state = s.get('state', 'pending')
         mark = state if state in ('published', 'superseded') else (
-            'DUE' if dt - timedelta(minutes=int(queue.get('lead_minutes', 10))) <= now else 'waiting')
+            'DUE' if dt <= now <= dt + timedelta(minutes=int(queue.get('late_grace_minutes', 45)))
+            else ('MISSED' if now > dt else 'waiting'))
         print('%-10s %s  %s  %s' % (mark, dt.strftime('%Y-%m-%d %H:%M %z'),
                                     s['guid'], s.get('image', '')))
     print('%d slot(s), %d published' % (len(queue['slots']),
@@ -110,13 +113,18 @@ def main(argv):
         if now.tzinfo is None:
             raise SystemExit('--now needs an offset, e.g. 2026-12-21T07:55:00+02:00')
 
-    lead = timedelta(minutes=int(queue.get('lead_minutes', 10)))
+    grace = timedelta(minutes=int(queue.get('late_grace_minutes', 45)))
     write = '--write' in argv
 
     # only a pending slot can go out: published ones already did, and a
     # superseded one was replaced by a later slot with a fresh guid
     due = [s for s in queue['slots']
-           if s.get('state', 'pending') == 'pending' and slot_time(s) - lead <= now]
+           if s.get('state', 'pending') == 'pending' and slot_time(s) <= now <= slot_time(s) + grace]
+    for s in queue['slots']:
+        if s.get('state', 'pending') == 'pending' and now > slot_time(s) + grace:
+            print('MISSED  %s was due %s and its %d-minute grace has passed - not published'
+                  % (s['guid'], slot_time(s).strftime('%Y-%m-%d %H:%M %z'),
+                     int(queue.get('late_grace_minutes', 45))))
     if not due:
         print('nothing due at %s (next: %s)' % (
             now.strftime('%Y-%m-%d %H:%M %z'),
