@@ -1,0 +1,53 @@
+name: تدقيق إتاحة الوصول والأمان
+
+# كل يوم الساعة 4:30 صباحًا UTC، وعلى كل PR بيلمس صفحة، وعلى التشغيل اليدوي.
+# صلاحياته: قراءة الكود، وكتابة على الـissues عشان يفتح بلاغ. مش بيدفع ومش بينشر.
+on:
+  schedule:
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "tools/audit_a11y.py"
+      - "tools/audit_security.py"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: تشغيل التدقيقين
+        id: audit
+        run: |
+          set +e
+          {
+            echo "## إتاحة الوصول"
+            python3 tools/audit_a11y.py
+            a=$?
+            echo
+            echo "## الأمان"
+            python3 tools/audit_security.py
+            b=$?
+            echo
+            echo "a11y=$a security=$b"
+          } > audit-report.md 2>&1
+          cat audit-report.md
+          if [ "$a" -ne 0 ] || [ "$b" -ne 0 ]; then exit 1; fi
+
+      - name: فتح بلاغ لو فيه صفحات ناقصة
+        if: failure() && github.event_name != 'pull_request'
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: "تدقيق إتاحة الوصول/الأمان: فيه صفحات ناقصة"
+          content-filepath: audit-report.md
+          labels: site-audit
