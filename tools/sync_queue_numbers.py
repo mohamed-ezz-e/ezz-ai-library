@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Keep the numbers inside data/post_queue.json captions equal to the data files.
+
+Reads data/stats.json (library totals) and the opps data files (opportunity
+counts), then rewrites the caption lines that quote them. Run after any data
+change; `--check` fails instead of writing.
+"""
+import glob
+import json
+import re
+import sys
+
+ROOT = __file__.rsplit('/tools/', 1)[0]
+
+
+def load(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def numbers():
+    stats = load(ROOT + '/data/stats.json')
+    kinds = {}
+    for path in sorted(glob.glob(ROOT + '/opps/assets/data/opps-*.json')):
+        for o in load(path).get('opportunities', []):
+            kinds[o.get('kind')] = kinds.get(o.get('kind'), 0) + 1
+    return {
+        'libraries': stats['libraries']['count'],
+        'resources': stats['libraries']['resources'],
+        'subs': stats['libraries']['subcategories'],
+        'opps_total': sum(kinds.values()),
+        'opps_kinds': len(kinds),
+        'course': kinds.get('course', 0),
+        'scholarship': kinds.get('scholarship', 0),
+        'fellowship': kinds.get('fellowship', 0),
+        'internship': kinds.get('internship', 0),
+        'job': kinds.get('job', 0),
+    }
+
+
+def rewrite(text, n):
+    t = text
+    t = re.sub(r'\n*انضم لجروب المكتبة:\s*https://www\.facebook\.com/groups/2669027500204753/\s*$', '\n', t)
+    t = re.sub(r'في \d+ مكتبة متخصصة', f"في {n['libraries']} مكتبة متخصصة", t)
+    t = re.sub(r'\d+ مكتبة متخصصة', f"{n['libraries']} مكتبة متخصصة", t)
+    t = re.sub(r'✅ \d+ مورد(ًا)?( موثقًا)? في مكتبة عز كلها', f"✅ {n['resources']} مورد في مكتبة عز كلها", t)
+    t = re.sub(r'✅ \d+ مورد(ًا)?( موثقًا)?\.', f"✅ {n['resources']} مورد.", t)
+    t = re.sub(r'\d+ تصنيفًا فرعيًا', f"{n['subs']} تصنيفًا فرعيًا", t)
+    # opportunities block
+    t = re.sub(r'📖 \d+ أنواع من الفرص، \d+ فرصة موثقة:', f"📖 {n['opps_kinds']} أنواع من الفرص، {n['opps_total']} فرصة موثقة:", t)
+    t = re.sub(r'✅ \d+ فرصة موثقة في بوابة الفرص\.', f"✅ {n['opps_total']} فرصة موثقة في بوابة الفرص.", t)
+    if '🔹 دورات تدريبية.' in t or re.search(r'🔹 \d+ دورات تدريبية\.', t):
+        t = re.sub(r'🔹 \d+ دورات تدريبية\.', f"🔹 {n['course']} دورات تدريبية.", t)
+        t = re.sub(r'🔹 \d+ منح دراسية\.', f"🔹 {n['scholarship']} منح دراسية.", t)
+        t = re.sub(r'🔹 \d+ برنامجا تدريب\.', f"🔹 {n['internship']} برنامجا تدريب.", t)
+        if '🔹 وظيفة واحدة.' not in t and '🔹 وظائف.' not in t and n['job'] == 1:
+            t = t.replace('🔹 برنامجا تدريب.', '🔹 برنامجا تدريب.\n🔹 وظيفة واحدة.')
+    return t
+
+
+def main():
+    check = '--check' in sys.argv
+    n = numbers()
+    path = ROOT + '/data/post_queue.json'
+    data = load(path)
+    changed = 0
+    for slot in data['slots']:
+        if 'description' not in slot:
+            continue
+        new = rewrite(slot['description'], n)
+        if new != slot['description']:
+            changed += 1
+            slot['description'] = new
+    if check:
+        print('FAIL' if changed else 'OK', f'{changed} caption(s) out of sync with the data')
+        return 1 if changed else 0
+    if changed:
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+    print(f'updated {changed} caption(s)')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
