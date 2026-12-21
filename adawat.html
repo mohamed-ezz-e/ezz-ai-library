@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات تعمل على جهازك — مكتبة عز للذكاء الاصطناعي</title>
+<meta name="description" content="أدوات مجانية تعمل داخل المتصفح: ضغط الصور، توليد رمز QR، دمج وتقسيم ملفات PDF — من غير رفع أي ملف لأي خادم.">
+<meta name="theme-color" content="#0A1A33">
+<meta property="og:title" content="عن المكتبة — مكتبة عز للذكاء الاصطناعي">
+<meta property="og:description" content="عن مكتبة عز، سياسة الروابط والحقوق، وكيف تضيف موردًا جديدًا.">
+<meta property="og:type" content="website">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="fonts/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+
+  <link rel="canonical" href="https://mohamed-ezz-e.github.io/ezz-ai-library/adawat.html">
+</head>
+<body data-page="adawat">
+<a class="skip" href="#main" data-i18n="skip">تخطي إلى المحتوى</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="مكتبة عز للذكاء الاصطناعي">
+      <img src="logo.svg" alt="" width="42" height="42">
+      <span class="brand-t"><strong data-i18n="brand">مكتبة عز</strong><small data-i18n="brandSub">للذكاء الاصطناعي</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" data-i18n="nav0" >الرئيسية</a>
+      <a href="index.html#sections" data-i18n="nav1" >المكتبات</a>
+      <a href="latest.html" data-i18n="nav2" >أحدث الإضافات</a>
+      <a href="new/index.html" data-i18n="navNew">الجديد</a><a href="islamic/index.html" data-i18n="navIsl">المكتبة الإسلامية</a>
+      <a href="about.html" data-i18n="nav4" aria-current="page">عن المكتبة</a><a href="edu/index.html" data-i18n="navEdu">المكتبة التعليمية</a>
+      <a href="favorites.html" class="nav-fav" data-i18n="navFav">المفضلة <span class="badge-count" id="favCount">0</span></a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="icon-btn" id="authChip" type="button" hidden>دخول</button>
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+<style>
+.tools{display:grid;gap:1.1rem;margin:1.2rem 0}
+.tool{background:#fff;border:1px solid #E6EAF0;border-radius:16px;padding:1.1rem;box-shadow:0 6px 18px rgba(5,15,30,.06)}
+.tool h2{margin:0 0 .35rem;font-size:1.05rem}
+.tool p.tip{margin:0 0 .8rem;color:#6E819A;font-size:.85rem}
+.tool-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.5rem 0}
+.tool-row label{font-size:.85rem;font-weight:700;color:#22334A}
+.tool input[type=file]{font-family:inherit;font-size:.85rem}
+.tool input[type=text],.tool input[type=number],.tool select{border:1px solid #DDE4EE;border-radius:10px;padding:.5rem .6rem;font-family:inherit;font-size:.88rem;background:#fff;color:#0F1C2E}
+.tool input[type=range]{width:150px}
+.tool-note{font-size:.85rem;font-weight:700;color:#1D4E89;margin:.5rem 0 0}
+.tool-note.bad{color:#B3261E}
+.tool .btn{background:linear-gradient(135deg,#C8A45C,#B8903F);color:#1A1206;border:0;border-radius:10px;padding:.55rem 1rem;font-weight:800;font-size:.88rem;cursor:pointer;font-family:inherit}
+.tool .btn:hover{filter:brightness(1.05)}
+#qrOut svg,#qrOut img{max-width:100%;height:auto;background:#fff}
+.privacy{background:#FFFBF2;border:1px solid #F0E2C2;border-radius:12px;padding:.8rem 1rem;font-size:.86rem;color:#5A4A22;margin:1rem 0}
+</style>
+
+<main id="main">
+  <section class="block">
+    <div class="wrap">
+      <h1 style="margin:.2rem 0 .4rem">أدوات تعمل على جهازك</h1>
+      <p class="muted" style="max-width:70ch">ثلاث أدوات مجانية بتشتغل جوه المتصفح نفسه: ضغط الصور، توليد رمز QR، ودمج أو تقسيم ملفات PDF.</p>
+      <div class="privacy"><b>خصوصيتك:</b> الملفات اللي بتختارها ما بتترفعش على أي خادم — كل العملية بتحصل على جهازك، والصفحة ما بتحفظش أي حاجة بعد ما تقفلها.</div>
+
+      <div class="tools">
+        <section class="tool" id="img">
+          <h2>ضغط الصور</h2>
+          <p class="tip">بتصغّر أبعاد الصورة وتعيد ضغطها. مناسبة لصور الموبايل الكبيرة قبل رفعها أو إرسالها.</p>
+          <div class="tool-row">
+            <input type="file" id="imgFile" accept="image/*" aria-label="اختار صورة">
+          </div>
+          <div class="tool-row">
+            <label for="imgMax">أقصى عرض</label>
+            <select id="imgMax">
+              <option value="1600">1600 بكسل</option>
+              <option value="1200">1200 بكسل</option>
+              <option value="800">800 بكسل</option>
+              <option value="0">من غير تصغير</option>
+            </select>
+            <label for="imgQ">الجودة</label>
+            <input type="range" id="imgQ" min="40" max="90" value="75" step="5" aria-label="جودة الضغط">
+          </div>
+          <div class="tool-row"><button class="btn" id="imgRun" type="button">اضغط الصورة</button></div>
+          <p class="tool-note" id="imgInfo" role="status" aria-live="polite"></p>
+          <div class="tool-row" id="imgOut"></div>
+        </section>
+
+        <section class="tool" id="qr">
+          <h2>رمز QR</h2>
+          <p class="tip">اكتب رابطًا أو نصًا، والرمز بيتولّد على جهازك. تقدر تنزّله صورة PNG.</p>
+          <div class="tool-row">
+            <input type="text" id="qrText" placeholder="https://example.com" style="flex:1;min-width:220px" aria-label="النص أو الرابط">
+            <label for="qrSize">الحجم</label>
+            <select id="qrSize"><option value="240">240</option><option value="320" selected>320</option><option value="480">480</option></select>
+          </div>
+          <div class="tool-row"><button class="btn" id="qrRun" type="button">ولّد الرمز</button></div>
+          <p class="tool-note" id="qrInfo" role="status" aria-live="polite"></p>
+          <div id="qrOut" style="margin-top:.6rem"></div>
+        </section>
+
+        <section class="tool" id="pdf">
+          <h2>ملفات PDF</h2>
+          <p class="tip">دمج أكتر من ملف في ملف واحد، أو تقطيع صفحات معينة في ملف جديد. المكتبة بتتحمّل أول مرة تضغط فيها بس.</p>
+          <div class="tool-row">
+            <label for="pdfFiles">دمج:</label>
+            <input type="file" id="pdfFiles" accept="application/pdf" multiple aria-label="اختار ملفات PDF للدمج">
+            <button class="btn" id="pdfMerge" type="button">ادمج</button>
+          </div>
+          <div class="tool-row">
+            <label for="pdfFile">تقسيم:</label>
+            <input type="file" id="pdfFile" accept="application/pdf" aria-label="اختار ملف PDF للتقسيم">
+            <input type="text" id="pdfRange" placeholder="1-3 أو 2,5" style="width:120px" aria-label="نطاق الصفحات">
+            <button class="btn" id="pdfSplit" type="button">اقصص</button>
+          </div>
+          <p class="tool-note" id="pdfInfo" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="logo.svg" alt="" width="38" height="38"> <span data-i18n="brand">مكتبة عز</span></div>
+        <p class="muted" style="margin:0;font-size:.86rem" data-i18n="footTag">معرفتك قوة.. والذكاء الاصطناعي بوابتك للمستقبل.</p>
+        <p style="font-size:.82rem;margin:.6rem 0 0" data-i18n="footDesc">مكتبة رقمية عربية تجمع موارد حقيقية ومجانية في مكتبات متخصصة، مع روابط موثقة تُراجع دوريًا.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footSections">المكتبات</h4>
+        <ul><li><a href="ai.html">مكتبة الذكاء الاصطناعي</a></li><li><a href="design.html">مكتبة التصميم والجرافيك</a></li><li><a href="dev.html">مكتبة البرمجة والتكنولوجيا</a></li><li><a href="marketing.html">مكتبة التسويق والأعمال</a></li><li><a href="management.html">مكتبة الإدارة والقيادة</a></li></ul>
+      </div>
+      <div>
+        <h4>&nbsp;</h4>
+        <ul><li><a href="research.html">مكتبة البحث العلمي</a></li><li><a href="education.html">مكتبة التعليم والتدريب</a></li><li><a href="engineering.html">مكتبة الهندسة والعلوم</a></li><li><a href="languages.html">مكتبة اللغات والثقافة</a></li><li><a href="selfdev.html">مكتبة تطوير الذات والمهارات</a></li><li><a href="templates.html">مكتبة القوالب والموارد الجاهزة</a></li></ul>
+      </div>
+      <div>
+        <h4 data-i18n="footLinks">روابط</h4>
+        <ul>
+          <li><a href="search.html" data-i18n="search">البحث الشامل</a></li>
+          <li><a href="latest.html" data-i18n="newest">أحدث الإضافات</a></li>
+          <li><a href="favorites.html" data-i18n="favorites">المفضلة</a></li>
+          <li><a href="about.html" data-i18n="about">عن المكتبة</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© ٢٠٢٦ مكتبة عز — إعداد فريق مكتبة عز — جميع الحقوق محفوظة</span><a class="tg-follow" href="https://t.me/Ezz_library" target="_blank" rel="noopener noreferrer">تابع القناة على تيليجرام</a>
+      <span data-i18n="lastUpdate">آخر فحص موثق للروابط</span> <b data-stat="catalog.last_check_ar" data-stat-fmt="ar">٢٠ ديسمبر ٢٠٢٦</b>
+    </div>
+  </div>
+</footer>
+<script src="vendor/qrcode.min.js"></script>
+<script src="pdf-ops.js"></script>
+<script src="adawat.js" defer></script>
+<script src="a11y.js" defer></script>
+<script src="stats.js" defer></script>
+</body>
+</html>
