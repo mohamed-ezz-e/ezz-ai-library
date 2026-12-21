@@ -228,12 +228,15 @@
     var s=secByKey(SECKEY); if(!s) return;
     if(el('secTitle')) el('secTitle').textContent=s.title;
     if(el('secDesc')) el('secDesc').textContent=s.desc;
-    if(el('secNum')) el('secNum').textContent='القسم '+fmt(s.n)+' من '+fmt(25);
-    if(el('secStats')) el('secStats').innerHTML=
-      '<div class="stat"><b>'+fmt(s.count)+'</b><span>مصدرًا منشورًا</span></div>'
-      +'<div class="stat"><b>'+fmt(s.verified)+'</b><span>متحقق في المكتبة</span></div>'
-      +'<div class="stat"><b>'+fmt(s.checked)+'</b><span>رابط مفحوص اليوم</span></div>'
-      +'<div class="stat"><b>'+fmt(s.pending)+'</b><span>رابط لم يُنشر بعد</span></div>';
+    var totSec=(DATA.sections||[]).length||25;
+    if(el('secNum')) el('secNum').textContent='القسم '+fmt(s.n)+' من '+fmt(totSec);
+    if(el('secStats')){
+      var tiles='<div class="stat"><b>'+fmt(s.count)+'</b><span>مصدرًا منشورًا</span></div>'
+        +'<div class="stat"><b>'+fmt(s.verified)+'</b><span>متحقق في المكتبة</span></div>';
+      if(s.checked>0) tiles+='<div class="stat"><b>'+fmt(s.checked)+'</b><span>رابط مفحوص اليوم</span></div>';
+      if(s.pending>0) tiles+='<div class="stat"><b>'+fmt(s.pending)+'</b><span>رابط لم يُنشر بعد</span></div>';
+      el('secStats').innerHTML=tiles;
+    }
     if(s.key==='EDU' && DATA.meta.edu && el('secStats')){
       var e=DATA.meta.edu;
       el('secStats').innerHTML += '<div class="stat"><b>'+fmt(e.sources)+'</b><span>مصدرًا في المكتبة التعليمية</span></div>'
