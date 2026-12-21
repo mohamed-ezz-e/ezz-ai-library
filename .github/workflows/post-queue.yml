@@ -4,9 +4,11 @@ name: Post queue
 # the feed and posts whatever is new, so the whole schedule costs nothing and is
 # not limited by the Zapier task cap.
 #
-# Runs every five minutes; tools/queue_promote.py only acts on a slot that is due
-# within its lead time (10 minutes before the slot, so a 08:00 post lands between
-# 08:00 and 08:15 with the Free plan's 15-minute polling).
+# Runs every five minutes, but GitHub sometimes coalesces scheduled runs to about
+# one an hour, so the lead window in data/post_queue.json is 45 minutes: a slot is
+# promoted by the first run that falls inside it, and the Zap (15-minute polling)
+# posts it around the slot. A run that lands just after the slot still publishes it,
+# late, rather than skipping it.
 #
 # The commit it makes is derived entirely from data/post_queue.json, which is
 # merged through a PR with its posters and captions. This job flips the slot to
