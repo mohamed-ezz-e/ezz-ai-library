@@ -1268,8 +1268,8 @@
      "verified": 0,
      "checked": 16,
      "cert_warn": 0,
-     "pending": 1,
-     "status": "partial"
+     "pending": 0,
+     "status": "live"
     },
     {
      "n": 4,
@@ -1414,7 +1414,7 @@
      "verified": 30,
      "checked": 0,
      "cert_warn": 0,
-     "pending": 7,
+     "pending": 0,
      "status": "live"
     },
     {
@@ -13701,28 +13701,30 @@
      "sub": "مصادر القسم",
      "name": "Cisco Skills for All",
      "url": "https://skillsforall.com/",
-     "desc": "أساسيات الشبكات والأمن",
+     "desc": "أكاديمية Cisco للشبكات: دورات مجانية عبر الإنترنت في الأمن السيبراني والشبكات والذكاء الاصطناعي وبايثون، بمسارات مرتبطة بالشهادات المهنية.",
      "country": "global",
      "type": "تدريب أمني",
-     "cost": "unknown",
+     "cost": "free",
      "accr": "Cisco Networking Academy",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Cisco Networking Academy: Learn Cybersecurity, Python & More",
-     "tier": "checked",
-     "notes": "الصفحة تعمل بجافاسكربت ولم تُقرأ كاملة عند الفحص؛ تفاصيل التسجيل والتكلفة تُراجع على صفحة كل مسار.",
+     "tier": "verified",
+     "notes": "الدورات مجانية عبر الإنترنت، والمسارات مرتبطة بشهادات Cisco المهنية.",
      "id": "SEC-0001",
      "secn": 3,
-     "cost_ar": "غير محدد",
+     "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
-      "تدريب أمني"
+      "تدريب أمني",
+      "مجاني"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -13742,30 +13744,31 @@
      "sub": "مصادر القسم",
      "name": "ISC2 CC",
      "url": "https://www.isc2.org/certifications/cc",
-     "desc": "برنامج تأسيسي؛ راجع شروط الاختبار",
+     "desc": "شهادة CC من ISC2 للمبتدئين: تعليم أساسيات الأمن السيبراني ومبادئه ثم اختبار يمنح شهادة معترفًا بها عالميًا؛ التسجيل والاختبار برسوم.",
      "country": "global",
      "type": "تدريب أمني",
      "cost": "paid",
      "accr": "ISC2 — معتمد من ANAB وفق ISO/IEC 17024",
      "terms": "مستوى مبتدئ، ولا خبرة عمل مطلوبة؛ التسجيل للاختبار عبر حساب ISC2",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "CC Certified in Cybersecurity Certification | ISC2",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "الاختبار برسوم تُعرض عند التسجيل ولم تُنشر على الصفحة المفحوصة.",
      "id": "SEC-0002",
      "secn": 3,
      "cost_ar": "مدفوع",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تدريب أمني",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -13784,34 +13787,35 @@
      "sec": "SEC",
      "sub": "مصادر القسم",
      "name": "picoCTF",
-     "url": "https://picoctf.org/",
-     "desc": "تحديات تدريبية",
+     "url": "https://cylabacademy.org/",
+     "desc": "منصة تعلّم مجانية من جامعة كارنيجي ميلون (خلفًا لـ picoCTF): تحديات ومسارات من أساسيات الأمن إلى أمن الذكاء الاصطناعي وسلامة البلوكتشين.",
      "country": "global",
      "type": "تدريب أمني",
      "cost": "free",
      "accr": "جامعة كارنيجي ميلون — CyLab Security Academy",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "picoCTF.org is now CyLab Security Academy",
-     "tier": "checked",
-     "notes": "picoCTF انتقل إلى منصة CyLab Security Academy المجانية التابعة لجامعة كارنيجي ميلون.",
+     "tier": "verified",
+     "notes": "picoCTF انتقل إلى منصة CyLab Security Academy المجانية التابعة لجامعة كارنيجي ميلون، والرابط هنا يفتح المنصة الجديدة مباشرة.",
      "id": "SEC-0003",
      "secn": 3,
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تدريب أمني",
       "مجاني"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
-    "picoctf.org"
+    "cylabacademy.org"
    ],
    "order": {
     "catalog": 198
@@ -13827,30 +13831,31 @@
      "sub": "مصادر القسم",
      "name": "PortSwigger Academy",
      "url": "https://portswigger.net/web-security",
-     "desc": "أمن تطبيقات الويب",
+     "desc": "أكاديمية أمن الويب المجانية من مطوّري Burp Suite: شرح ومختبرات تفاعلية لأشهر ثغرات الويب مع تتبّع التقدّم؛ والشهادات المعتمدة برسوم منفصلة.",
      "country": "global",
      "type": "تدريب أمني",
      "cost": "free",
      "accr": "PortSwigger — شهادات Burp Suite منفصلة عن التدريب",
      "terms": "حساب مجاني لتتبع التقدم؛ المختبرات والمواد مفتوحة",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Web Security Academy: Free Online Training from PortSwigger",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "التدريب والمختبرات مجانية بالكامل؛ الاختبار المعتمد برسوم منفصلة.",
      "id": "SEC-0004",
      "secn": 3,
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تدريب أمني",
       "مجاني"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -13870,30 +13875,31 @@
      "sub": "مصادر القسم",
      "name": "Hack The Box Academy",
      "url": "https://academy.hackthebox.com/",
-     "desc": "تدريب عملي",
+     "desc": "أكاديمية Hack The Box: مسارات تدريب موجّهة في الأمن الهجومي والدفاعي بمختبرات عملية وشهادات مهنية، بخطط مجانية وأخرى مدفوعة.",
      "country": "global",
      "type": "تدريب أمني",
      "cost": "free_partial",
      "accr": "Hack The Box Academy — شهادات المنصة",
      "terms": "بدء مجاني بحساب؛ الاشتراكات السنوية Silver وGold مدفوعة",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Best Online Cybersecurity Courses & Certifications | HTB Academy",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "الأسعار تُعرض بالدولار مع خصومات موسمية.",
      "id": "SEC-0005",
      "secn": 3,
      "cost_ar": "مجاني جزئيًا",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تدريب أمني",
       "مجاني جزئيًا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -13913,23 +13919,23 @@
      "sub": "مصادر القسم",
      "name": "NIST",
      "url": "https://www.nist.gov/cyberframework",
-     "desc": "أطر ومعايير",
+     "desc": "إطار الأمن السيبراني NIST CSF 2.0: مرجع للحكومات والشركات لإدارة مخاطر الأمن السيبراني، مع أدلة بداية سريعة للمبتدئين.",
      "country": "global",
      "type": "تدريب أمني",
      "cost": "free",
      "accr": "NIST — جهة حكومية أمريكية",
      "terms": "لا تسجيل؛ الإطار منشور للاطلاع",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Cybersecurity Framework | NIST",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "إطار عمل لا شهادة؛ يُستخدم مرجعًا للمعايير.",
      "id": "SEC-0006",
      "secn": 3,
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
@@ -13938,7 +13944,8 @@
      ],
      "studies_page": "security",
      "studies_title": "مكتبة الدراسات — الأمن السيبراني",
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -13958,29 +13965,30 @@
      "sub": "مصادر القسم",
      "name": "CompTIA",
      "url": "https://www.comptia.org/",
-     "desc": "شهادات مدفوعة",
+     "desc": "شهادات CompTIA في تقنية المعلومات والأمن السيبراني (Security+ وNetwork+ وغيرهما) مع تدريب ومصادر تحضير؛ الاختبارات برسوم على صفحة كل شهادة.",
      "country": "global",
      "type": "تدريب أمني",
      "cost": "paid",
      "accr": "CompTIA — شهادات مهنية",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Information Technology (IT) Certifications & Tech Training | CompTIA",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "الاختبارات برسوم؛ المبالغ على صفحة كل شهادة.",
      "id": "SEC-0007",
      "secn": 3,
      "cost_ar": "مدفوع",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تدريب أمني",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -14000,29 +14008,30 @@
      "sub": "مصادر القسم",
      "name": "OffSec",
      "url": "https://www.offsec.com/",
-     "desc": "تدريب متقدم مدفوع",
+     "desc": "تدريب وشهادات OffSec المتقدمة في اختبار الاختراق والأمن الهجومي (مثل OSCP)، بأسعار بالدولار على الموقع وخصومات موسمية.",
      "country": "global",
      "type": "تدريب أمني",
      "cost": "paid",
      "accr": "OffSec — شهادات مثل OSCP",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Cybersecurity Skills That Matter",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "أسعار الاشتراك معروضة بالدولار (Learn One 2,199 دولارًا سنويًا بعد خصم عند الفحص).",
      "id": "SEC-0008",
      "secn": 3,
      "cost_ar": "مدفوع",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تدريب أمني",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -14042,30 +14051,31 @@
      "sub": "مصادر القسم",
      "name": "SANS",
      "url": "https://www.sans.org/",
-     "desc": "تدريب احترافي",
+     "desc": "معهد SANS: تدريب احترافي متقدم في الأمن السيبراني يقوده خبراء، مع شهادات GIAC، ومحتوى مجاني إلى جانب الدورات المدفوعة.",
      "country": "global",
      "type": "تدريب أمني",
      "cost": "free_partial",
      "accr": "SANS Institute — شهادات GIAC",
      "terms": "حساب مجاني؛ الدورات المدفوعة",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Cybersecurity Training, Degrees and Resources | SANS Institute",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "يوجد محتوى مجاني (ساعة تدريب وندوات) إلى جانب التدريب المدفوع.",
      "id": "SEC-0009",
      "secn": 3,
      "cost_ar": "مجاني جزئيًا",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تدريب أمني",
       "مجاني جزئيًا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -14085,29 +14095,30 @@
      "sub": "مصادر القسم",
      "name": "ISACA",
      "url": "https://www.isaca.org/",
-     "desc": "الحوكمة والمراجعة",
+     "desc": "ISACA: شهادات الحوكمة والمراجعة والأمن (CISA وCISM وCRISC) وأطر حوكمة تقنية المعلومات؛ العضوية تمنح ساعات CPE سنوية والاختبارات برسوم.",
      "country": "global",
      "type": "تدريب أمني",
      "cost": "paid",
      "accr": "ISACA — شهادات CISA وCISM وCRISC وغيرها",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "ISACA | Empowering Careers. Advancing Trust in Technology.",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "العضوية تمنح أكثر من 70 ساعة CPE مجانية سنويًا؛ الاختبارات برسوم.",
      "id": "SEC-0010",
      "secn": 3,
      "cost_ar": "مدفوع",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "تدريب أمني",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -42896,19 +42907,22 @@
      "sub": "مصادر مكتبة الدراسات",
      "name": "IACR ePrint — أرشيف أبحاث التشفير",
      "url": "https://eprint.iacr.org",
-     "desc": "أرشيف مفتوح لأحدث أبحاث التشفير والأمن قبل النشر.",
+     "desc": "أرشيف مفتوح لأحدث أبحاث التشفير والأمن قبل النشر، تنشره رابطة IACR ويُحدَّث بأوراق يرفعها المؤلفون مباشرة دون تحكيم.",
      "country": "global",
-     "lang": "ar",
+     "lang": "en",
      "type": "أرشيف بحثي",
      "cost": "free",
      "provider": "IACR",
-     "checked": "2026-12-20",
-     "link": "ok",
-     "tier": "checked",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
      "status3": "works",
      "studies_page": "security",
      "studies_title": "مكتبة الدراسات — الأمن السيبراني",
-     "added": "2026-12-16"
+     "added": "2026-12-16",
+     "tier_ar": "متحقق في المكتبة",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "lang_ar": "الإنجليزية"
     }
    },
    "links": [
@@ -42930,20 +42944,22 @@
      "sub": "مصادر مكتبة الدراسات",
      "name": "Journal of Cybersecurity — Oxford Academic",
      "url": "https://academic.oup.com/cybersecurity",
-     "desc": "مجلة محكّمة في الأمن السيبراني، وفيها مقالات مفتوحة.",
+     "desc": "مجلة محكّمة يصدرها Oxford Academic في الأمن السيبراني، جزء من مقالاتها مفتوح للقراءة والباقي باشتراك.",
      "country": "global",
      "lang": "en",
      "type": "دورية علمية",
      "cost": "unknown",
      "provider": "Oxford University Press",
-     "checked": "2026-12-20",
-     "link": "ok",
-     "tier": "checked",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
      "status3": "works",
      "notes": "جزء من المقالات مفتوح والباقي باشتراك — تُراجع على الموقع.",
      "studies_page": "security",
      "studies_title": "مكتبة الدراسات — الأمن السيبراني",
-     "added": "2026-12-16"
+     "added": "2026-12-16",
+     "tier_ar": "متحقق في المكتبة",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -43308,19 +43324,22 @@
      "sub": "مصادر مكتبة الدراسات",
      "name": "Cybersecurity — مجلة Springer",
      "url": "https://link.springer.com/journal/42400",
-     "desc": "مجلة محكّمة مفتوحة الوصول في الأمن السيبراني.",
+     "desc": "مجلة Cybersecurity من Springer Nature، مفتوحة الوصول بالكامل، تنشر أبحاثًا ومراجعات في أمن الفضاء السيبراني وتطبيقاته.",
      "country": "global",
-     "lang": "ar",
+     "lang": "en",
      "type": "دورية علمية",
      "cost": "free",
      "provider": "Springer Nature",
-     "checked": "2026-12-20",
-     "link": "ok",
-     "tier": "checked",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
      "status3": "works",
      "added": "2026-12-16",
      "studies_page": "security",
-     "studies_title": "مكتبة الدراسات — الأمن السيبراني"
+     "studies_title": "مكتبة الدراسات — الأمن السيبراني",
+     "tier_ar": "متحقق في المكتبة",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "lang_ar": "الإنجليزية"
     }
    },
    "links": [
@@ -43629,14 +43648,14 @@
      "sub": "مصادر مكتبة الدراسات",
      "name": "وكالة الأمن السيبراني الأوروبية",
      "url": "https://www.enisa.europa.eu",
-     "desc": "تقارير وأدلة وإحصاءات مجانية عن التهديدات والسياسات.",
+     "desc": "وكالة الاتحاد الأوروبي للأمن السيبراني: تقارير ودراسات وأدلة إرشادية وإحصاءات مجانية عن التهديدات والسياسات الأمنية الأوروبية.",
      "country": "eu",
      "lang": "en",
      "type": "مرجع",
      "cost": "free",
-     "checked": "2026-12-20",
-     "link": "ok",
-     "tier": "checked",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
      "status3": "works",
      "studies_page": "security",
      "studies_title": "مكتبة الدراسات — الأمن السيبراني",
@@ -43644,14 +43663,15 @@
      "cost_ar": "مجاني",
      "country_ar": "أوروبا",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "provider": "European Union Agency for Cybersecurity (ENISA)",
      "tags": [
       "أمن سيبراني",
       "تقارير",
       "سياسات"
      ],
-     "en": "ENISA"
+     "en": "ENISA",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -44348,9 +44368,9 @@
      "type": "دورية علمية",
      "cost": "free",
      "provider": "MDPI",
-     "checked": "2026-12-20",
-     "link": "ok",
-     "tier": "checked",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
      "status3": "works",
      "studies_page": "security",
      "studies_title": "مكتبة الدراسات — الأمن السيبراني",
@@ -44358,13 +44378,14 @@
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "en": "Journal of Cybersecurity and Privacy (MDPI)",
      "tags": [
       "أمن سيبراني",
       "خصوصية",
       "دورية علمية"
-     ]
+     ],
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -44567,9 +44588,9 @@
      "type": "دورية علمية",
      "cost": "free",
      "provider": "جامعة كربلاء",
-     "checked": "2026-12-20",
-     "link": "ok",
-     "tier": "checked",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
      "status3": "works",
      "studies_page": "business",
      "studies_title": "مكتبة الدراسات — إدارة الأعمال",
@@ -44577,14 +44598,15 @@
      "cost_ar": "مجاني",
      "country_ar": "العراق",
      "lang_ar": "العربية",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "en": "Iraqi Journal for Administrative Sciences (IJAS)",
      "tags": [
       "إدارة أعمال",
       "مجلة محكمة",
       "دورية علمية"
      ],
-     "link_detail": "ISSN مطبوع 1818-1074 وe-ISSN 2958-6941؛ معتمدة للترقية العلمية بوزارة التعليم العالي العراقية (كتاب BT/71). فُتحت بالمتصفح 2026-12-20."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: فُتحت في متصفح حقيقي بعد تجاوز تحقق Cloudflare وردّت بمحتوى صحيح.",
+     "notes": "مجلة فصلية محكّمة تصدر عن كلية الإدارة والاقتصاد بجامعة كربلاء، مفتوحة الوصول تحت CC BY-NC-ND 4.0."
     }
    },
    "links": [
