@@ -157,11 +157,6 @@ def manual_items():
     {guid,title,link,pubDate,date,image,type,description}. `description` is used
     verbatim, so a manual post can carry its exact caption. `image` is a repo
     path; its real byte size goes into the enclosure length.
-
-    An item may also carry `base`: the host its enclosure is served from. It is
-    for a post that has to go out while the main host is behind - the image is
-    read from the deploy that actually has it, and the item link is set to the
-    same host by hand. Omit it and the item uses IMG_BASE like everything else.
     """
     try:
         raw = json.load(open('data/feed_manual.json', encoding='utf-8'))
@@ -179,7 +174,7 @@ def manual_items():
             'pubdate': it['pubDate'],
             'date': it.get('date') or FEED_START,
             'desc': it['description'],
-            'url': '%s/%s' % (it.get('base') or IMG_BASE, img),
+            'url': '%s/%s' % (IMG_BASE, img),
             'type': it.get('type') or 'image/jpeg',
             'len': os.path.getsize(img),
         })
