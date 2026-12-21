@@ -89,7 +89,8 @@ def status(queue):
     now = datetime.now(timezone.utc)
     for s in queue['slots']:
         dt = slot_time(s)
-        mark = 'published' if s.get('state') == 'published' else (
+        state = s.get('state', 'pending')
+        mark = state if state in ('published', 'superseded') else (
             'DUE' if dt - timedelta(minutes=int(queue.get('lead_minutes', 10))) <= now else 'waiting')
         print('%-10s %s  %s  %s' % (mark, dt.strftime('%Y-%m-%d %H:%M %z'),
                                     s['guid'], s.get('image', '')))
@@ -112,13 +113,15 @@ def main(argv):
     lead = timedelta(minutes=int(queue.get('lead_minutes', 10)))
     write = '--write' in argv
 
+    # only a pending slot can go out: published ones already did, and a
+    # superseded one was replaced by a later slot with a fresh guid
     due = [s for s in queue['slots']
-           if s.get('state') != 'published' and slot_time(s) - lead <= now]
+           if s.get('state', 'pending') == 'pending' and slot_time(s) - lead <= now]
     if not due:
         print('nothing due at %s (next: %s)' % (
             now.strftime('%Y-%m-%d %H:%M %z'),
             min((slot_time(s).strftime('%Y-%m-%d %H:%M %z')
-                 for s in queue['slots'] if s.get('state') != 'published'), default='none')))
+                 for s in queue['slots'] if s.get('state', 'pending') == 'pending'), default='none')))
         return 0
 
     manual = load_manual()
