@@ -1,0 +1,97 @@
+name: Telegram post
+
+# Publishes the due queue slot to the Telegram channel @Ezz_library.
+#
+# Facebook keeps its own path: post-queue.yml promotes the slot into
+# facebook-feed.xml and the RSS Zap posts it. This workflow serves Telegram
+# directly through the Bot API, and tools/telegram_publish.py keeps its own
+# per-slot state (`telegram_state`), so neither channel consumes the other's
+# slots.
+#
+# Runs every fifteen minutes; GitHub sometimes delays or coalesces scheduled
+# runs, so the script takes the oldest due slot rather than only the current
+# one, posts at most one item per run, and treats a slot more than
+# `telegram_late_window_minutes` (180) late as MISSED instead of posting it
+# hours late. A slot that is already marked published is never sent twice.
+#
+# The token is a repository secret (TELEGRAM_BOT_TOKEN); it is never written in
+# the repo and never printed. The channel id defaults to @Ezz_library and can be
+# overridden with the TELEGRAM_CHAT_ID secret.
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Guid of a specific slot to post (empty = the slot that is due)'
+        required: false
+        default: ''
+      force:
+        description: 'Post that slot even if its time has not come yet (manual test)'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Do everything except the Bot API calls'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-queue
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: What is queued
+        run: python3 tools/telegram_publish.py --status
+
+      - name: Post the due slot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
+          SLOT: ${{ inputs.slot }}
+          FORCE: ${{ inputs.force }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args="--write"
+          if [ -n "${SLOT:-}" ]; then args="$args --slot $SLOT"; fi
+          if [ "${FORCE:-false}" = "true" ]; then args="--force $args"; fi
+          if [ "${DRY:-false}" = "true" ]; then args="$args --dry-run"; fi
+          echo "running: tools/telegram_publish.py $args"
+          python3 tools/telegram_publish.py $args
+
+      # runs even when the post step failed: a poster that did go out must be
+      # recorded, or the next run would send it a second time
+      - name: Commit the queue state
+        if: always()
+        run: |
+          if git diff --quiet -- data/post_queue.json; then
+            echo "no state change - no commit"
+            exit 0
+          fi
+          git config user.name "ezz-telegram-post"
+          git config user.email "telegram-post@users.noreply.github.com"
+          git add data/post_queue.json
+          git commit -m "chore(telegram): record the posted slot"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash && git push; then
+              echo "state pushed"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::the slot was posted but the state could not be pushed - check for a duplicate before the next run"
+          exit 1
