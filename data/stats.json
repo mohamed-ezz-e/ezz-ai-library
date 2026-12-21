@@ -21,14 +21,14 @@
   "catalog": {
     "records": 841,
     "sections": 25,
-    "sections_live": 18,
-    "sections_partial": 7,
+    "sections_live": 19,
+    "sections_partial": 6,
     "sections_with_records": 25,
-    "verified": 660,
-    "checked": 181,
+    "verified": 669,
+    "checked": 172,
     "pending_links": 54,
-    "link_works": 814,
-    "link_review": 24,
+    "link_works": 815,
+    "link_review": 23,
     "link_down": 3,
     "cost_free": 488,
     "cost_free_partial": 207,
@@ -51,7 +51,7 @@
   "reconcile": {
     "library_resources": 458,
     "catalog_records": 841,
-    "catalog_distinct_links": 820,
+    "catalog_distinct_links": 819,
     "exact_link_matches": 454,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
@@ -61,9 +61,9 @@
       "قوالب تقييم الأداء"
     ],
     "library_only": 0,
-    "catalog_only": 366,
+    "catalog_only": 365,
     "catalog_only_entries": 383,
-    "shared_link_groups": 3,
+    "shared_link_groups": 4,
     "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
   },

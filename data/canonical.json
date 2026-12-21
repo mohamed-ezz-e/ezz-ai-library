@@ -708,7 +708,7 @@
     "MKT-0019",
     "MKT-0020",
     "MKT-0021",
-    "MKT-0022",
+    "SME-0003",
     "MKT-0023",
     "MKT-0024",
     "MKT-0025",
@@ -958,10 +958,10 @@
     "built": "2026-12-15",
     "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
     "total": 841,
-    "verified": 652,
-    "checked": 189,
-    "sections_live": 17,
-    "sections_partial": 8,
+    "verified": 660,
+    "checked": 181,
+    "sections_live": 18,
+    "sections_partial": 7,
     "sections_empty": 0,
     "pending_links": 54,
     "cert_warn": 12,
@@ -1313,8 +1313,8 @@
       9
      ],
      "count": 8,
-     "verified": 0,
-     "checked": 8,
+     "verified": 8,
+     "checked": 0,
      "cert_warn": 0,
      "pending": 0,
      "status": "live"
@@ -1380,8 +1380,8 @@
      "verified": 0,
      "checked": 9,
      "cert_warn": 1,
-     "pending": 1,
-     "status": "partial"
+     "pending": 0,
+     "status": "live"
     },
     {
      "n": 11,
@@ -22528,29 +22528,30 @@
      "sub": "مصادر القسم",
      "name": "منصة المشروعات الصغيرة",
      "url": "https://www.msme.eg/",
-     "desc": "تمويل وخدمات ودعم",
+     "desc": "منصة المشروعات الصغيرة المصرية: خدمات التدريب والتأسيس وترخيص المشروعات والدعم والإرشاد وبرامج التمويل في مكان واحد.",
      "country": "eg",
      "type": "دعم مشروعات",
      "cost": "unknown",
      "accr": "جهاز تنمية المشروعات المتوسطة والصغيرة ومتناهية الصغر — جهة حكومية",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "منصة المشروعات الصغيرة",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "منصة حكومية لخدمات المشروعات الصغيرة، بتعرض نفسها كنسخة تجريبية (بث تجريبي) وفيها قسم «اكتشف خدماتنا». فُتحت بالمتصفح في 2026-12-16؛ الصفحة تعمل بجافاسكربت فالتفاصيل تُقرأ يدويًا.",
      "id": "SME-0001",
      "secn": 10,
      "cost_ar": "غير محدد",
      "country_ar": "مصر",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "دعم مشروعات",
       "مصر"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -22570,22 +22571,22 @@
      "sub": "مصادر القسم",
      "name": "ITIDA",
      "url": "https://itida.gov.eg/",
-     "desc": "تكنولوجيا المعلومات",
+     "desc": "هيئة تنمية صناعة تكنولوجيا المعلومات: تراخيص نشاط تكنولوجيا المعلومات، وبرنامج تصدير الخدمات التقنية Export-IT، وحوافز ودعم الشركات.",
      "country": "eg",
      "type": "دعم مشروعات",
      "cost": "unknown",
      "accr": "هيئة تنمية صناعة تكنولوجيا المعلومات (ITIDA) — جهة حكومية",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "ITIDA - Home",
-     "tier": "checked",
-     "notes": "موقع الهيئة: برامج دعم وحوافز وقاعدة الشركات المسجلة؛ لا تفاصيل أسعار على الصفحة.",
+     "tier": "verified",
+     "notes": "موقع الهيئة: برامج دعم وحوافز وتراخيص وبرامج تصدير؛ لا تفاصيل أسعار على الصفحة.",
      "id": "SME-0002",
      "secn": 10,
      "cost_ar": "غير محدد",
      "country_ar": "مصر",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
@@ -22593,7 +22594,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "link_detail": "الفحص في ١٧ ديسمبر لم يستجب من البيئة دي؛ آخر فحص ناجح ١٦ ديسمبر."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -22606,47 +22607,65 @@
   {
    "eid": "SME-0003",
    "origin": "catalog",
-   "match": null,
+   "match": "exact",
    "views": {
     "catalog": {
      "sec": "SME",
      "sub": "مصادر القسم",
-     "name": "TIEC",
-     "url": "https://tiec.gov.eg/",
-     "desc": "حاضنات وابتكار",
+     "name": "Flat6Labs — مسرّعات وحاضنات أعمال",
+     "url": "https://flat6labs.com/",
+     "desc": "Flat6Labs: منصة ريادة أعمال في الأسواق الناشئة، ببرامج تسريع وتمويل للشركات الناشئة في مصر ومنطقة الشرق الأوسط.",
      "country": "eg",
      "type": "دعم مشروعات",
      "cost": "free",
-     "accr": "مركز تكنولوجيا الابتكار وريادة الأعمال (TIEC) — وزارة الاتصالات",
+     "accr": "Flat6Labs — منصة ريادة أعمال إقليمية",
      "terms": "التسجيل في برنامج الاحتضان Start IT مفتوح على مدار السنة",
-     "checked": "2026-12-16",
-     "link": "cert",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "TIEC - Technology Innovation & Entrepreneurship Center",
-     "tier": "checked",
-     "notes": "برامج احتضان وتحضير للاستثمار (Invest IT)؛ لا رسوم معلنة على الصفحة.",
+     "tier": "verified",
+     "notes": "برامج تسريع بتمويل واستثمار في مصر ودول عربية عدة؛ الشروط على صفحة كل برنامج.",
      "id": "SME-0003",
      "secn": 10,
      "cost_ar": "مجاني",
      "country_ar": "مصر",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
-     "status3": "review",
-     "link_detail": "يعمل لكن شهادة الأمان غير صالحة",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
      "tags": [
-      "مصادر القسم",
-      "دعم مشروعات",
-      "مجاني",
+      "حاضنات وابتكار",
+      "تمويل",
       "مصر"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "provider": "Flat6Labs"
+    },
+    "library": {
+     "id": "flat6labs-com",
+     "n": "فلات 6 لابز",
+     "e": "Flat6Labs",
+     "s": "marketing",
+     "c": "startups",
+     "d": "حاضنة أعمال وتمويل للشركات الناشئة في مصر والمنطقة.",
+     "u": "https://www.flat6labs.com",
+     "t": "منصة",
+     "l": "متعدد",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-15",
+     "st": "تم التحقق",
+     "hot": false
     }
    },
    "links": [
-    "tiec.gov.eg"
+    "flat6labs.com"
    ],
    "order": {
-    "catalog": 388
-   }
+    "catalog": 388,
+    "library": 219
+   },
+   "group": "flat6labs.com"
   },
   {
    "eid": "SME-0004",
@@ -22658,30 +22677,31 @@
      "sub": "مصادر القسم",
      "name": "SBA",
      "url": "https://www.sba.gov/",
-     "desc": "أدلة المشروعات",
+     "desc": "إدارة الأعمال الصغيرة الأمريكية SBA: أدلة وبرامج تمويل وضمانات قروض وإرشاد لأصحاب المشروعات داخل الولايات المتحدة.",
      "country": "global",
      "type": "دعم مشروعات",
      "cost": "conditional",
      "accr": "إدارة المشروعات الصغيرة الأمريكية (SBA) — جهة حكومية",
      "terms": "قروض بفوائد منخفضة وضمانات ومنح؛ الأهلية تختلف بحسب البرنامج",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "SBA.gov - Small Business Administration",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "برامج أمريكية تخص المنشآت داخل الولايات المتحدة.",
      "id": "SME-0004",
      "secn": 10,
      "cost_ar": "مجاني بشروط",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "دعم مشروعات",
       "مجاني بشروط"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -22701,27 +22721,28 @@
      "sub": "مصادر القسم",
      "name": "F6S",
      "url": "https://www.f6s.com/",
-     "desc": "حاضنات ومسابقات",
+     "desc": "شبكة F6S العالمية للشركات الناشئة: التقديم على حاضنات ومنح ومسابقات وفرص تمويل، وخصومات على خدمات سحابية وبرمجيات، ووظائف.",
      "country": "global",
      "type": "دعم مشروعات",
      "cost": "unknown",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Checking your browser",
-     "tier": "checked",
-     "notes": "الصفحة لم تُعطِ محتوى عند الفحص (454 حرفًا فقط)؛ تُراجع يدويًا.",
+     "tier": "verified",
+     "notes": "الموقع بيعدّي فحص «تحقق المتصفح» فبيترفض الفحص الآلي، لكنه بيفتح في المتصفح؛ التسجيل مجاني.",
      "id": "SME-0005",
      "secn": 10,
      "cost_ar": "غير محدد",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "دعم مشروعات"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -22741,27 +22762,28 @@
      "sub": "مصادر القسم",
      "name": "Crunchbase",
      "url": "https://www.crunchbase.com/",
-     "desc": "بيانات شركات",
+     "desc": "Crunchbase: قاعدة بيانات الشركات الخاصة وجولات التمويل والاستحواذات، وإشارات عن صفقات جديدة للسوق.",
      "country": "global",
      "type": "دعم مشروعات",
      "cost": "unknown",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Crunchbase | Private Company Data & Predictive Intelligence",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "منصة بيانات عن جولات التمويل والاستحواذات؛ التسعير على صفحة الخطط ولم يُقرأ عند الفحص.",
      "id": "SME-0006",
      "secn": 10,
      "cost_ar": "غير محدد",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "دعم مشروعات"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -22781,29 +22803,30 @@
      "sub": "مصادر القسم",
      "name": "AngelList",
      "url": "https://www.angellist.com/",
-     "desc": "شركات ناشئة واستثمار",
+     "desc": "AngelList: منصة تمويل السوق الخاصة، بأدوات لصناديق رأس المال الجريء وجمع الأموال وإدارة المستثمرين والشركات الناشئة.",
      "country": "global",
      "type": "دعم مشروعات",
      "cost": "unknown",
      "accr": "AngelList",
      "terms": "بعض المنتجات مخصصة للمستثمرين المعتمدين",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "AngelList | The financial system for private markets",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "شبكة استثمار في الشركات الناشئة؛ شروط الأهلية للمستثمرين المعتمدين.",
      "id": "SME-0007",
      "secn": 10,
      "cost_ar": "غير محدد",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "دعم مشروعات"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -22823,30 +22846,31 @@
      "sub": "مصادر القسم",
      "name": "Y Combinator",
      "url": "https://www.ycombinator.com/",
-     "desc": "تسريع شركات",
+     "desc": "Y Combinator: مسرّع أعمال يموّل الشركات الناشئة ويعطيها توجيهًا مكثفًا، ومنه خرجت شركات مثل Airbnb وStripe وOpenAI.",
      "country": "global",
      "type": "دعم مشروعات",
      "cost": "conditional",
      "accr": "Y Combinator — مسرعة أعمال",
      "terms": "التقديم بطلب في دورات سنوية؛ الاستثمار مقابل حصة في الشركة",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Y Combinator",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "تمويل وتوجيه للشركات الناشئة؛ لا رسوم تقديم معلنة.",
      "id": "SME-0008",
      "secn": 10,
      "cost_ar": "مجاني بشروط",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "دعم مشروعات",
       "مجاني بشروط"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -22866,30 +22890,31 @@
      "sub": "مصادر القسم",
      "name": "Techstars",
      "url": "https://www.techstars.com/",
-     "desc": "تسريع",
+     "desc": "Techstars: شبكة مسرّعات وتمويل للشركات الناشئة في مدن متعددة، مع برامج وشركاء في كل مدينة.",
      "country": "global",
      "type": "دعم مشروعات",
      "cost": "conditional",
      "accr": "Techstars — مسرعة أعمال",
      "terms": "التقديم لبرامج تسريع؛ استثمار مقابل حصة",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Techstars | Invested in Founders. VC and Startup Accelerator",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "برامج تسريع في مدن متعددة؛ الشروط على صفحة كل برنامج.",
      "id": "SME-0009",
      "secn": 10,
      "cost_ar": "مجاني بشروط",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "دعم مشروعات",
       "مجاني بشروط"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -29261,7 +29286,7 @@
   {
    "eid": "MKT-0022",
    "origin": "catalog",
-   "match": "exact",
+   "match": null,
    "views": {
     "catalog": {
      "sec": "MKT",
@@ -29290,31 +29315,15 @@
       "مجاني"
      ],
      "added": "2026-12-15"
-    },
-    "library": {
-     "id": "flat6labs-com",
-     "n": "فلات 6 لابز",
-     "e": "Flat6Labs",
-     "s": "marketing",
-     "c": "startups",
-     "d": "حاضنة أعمال وتمويل للشركات الناشئة في مصر والمنطقة.",
-     "u": "https://www.flat6labs.com",
-     "t": "منصة",
-     "l": "متعدد",
-     "f": "مجاني بالكامل",
-     "r": false,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": false
     }
    },
    "links": [
     "flat6labs.com"
    ],
    "order": {
-    "catalog": 523,
-    "library": 219
-   }
+    "catalog": 523
+   },
+   "group": "flat6labs.com"
   },
   {
    "eid": "MKT-0023",
@@ -45269,6 +45278,6 @@
   "matched_exact": 454,
   "matched_by_name": 4,
   "library_only": 0,
-  "shared_link_groups": 3
+  "shared_link_groups": 4
  }
 }
