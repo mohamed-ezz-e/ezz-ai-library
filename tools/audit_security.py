@@ -12,6 +12,7 @@ CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src '
 
 def main():
     missing_csp, missing_rel = [], []
+    missing_wasm, stray_wasm = [], []
     pages = 0
     for base, dirs, files in os.walk('.'):
         if '.git' in base.split(os.sep):
@@ -26,17 +27,28 @@ def main():
                 continue   # ملف تحقق جوجل، نص خام مش صفحة
             if 'Content-Security-Policy' not in t:
                 missing_csp.append(p)
+            # wasm-unsafe-eval لازم يكون على صفحات البحث النصي بس، وما يتسرّبش لباقي الموقع
+            uses_pf = 'pagefind/pagefind.js' in t
+            has_wasm = "'wasm-unsafe-eval'" in t
+            if uses_pf and not has_wasm:
+                missing_wasm.append(p)
+            if has_wasm and not uses_pf:
+                stray_wasm.append(p)
             for m in re.finditer(r'<a\b[^>]*target="_blank"[^>]*>', t):
                 if 'noopener' not in m.group(0):
                     missing_rel.append(p)
                     break
-    print('pages: %d | without CSP: %d | anchors without noopener: %d'
-          % (pages, len(missing_csp), len(missing_rel)))
+    print('pages: %d | without CSP: %d | anchors without noopener: %d | pagefind pages missing wasm-unsafe-eval: %d | wasm-unsafe-eval outside pagefind pages: %d'
+          % (pages, len(missing_csp), len(missing_rel), len(missing_wasm), len(stray_wasm)))
     for p in missing_csp[:10]:
         print('  no CSP:', p)
     for p in missing_rel[:10]:
         print('  no noopener:', p)
-    return 1 if (missing_csp or missing_rel) else 0
+    for p in missing_wasm[:10]:
+        print('  pagefind without wasm-unsafe-eval:', p)
+    for p in stray_wasm[:10]:
+        print('  wasm-unsafe-eval outside a pagefind page:', p)
+    return 1 if (missing_csp or missing_rel or missing_wasm or stray_wasm) else 0
 
 
 if __name__ == '__main__':

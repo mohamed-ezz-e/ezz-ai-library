@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https: wss:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ابحث في كل صفحات المكتبة — مكتبة عز للذكاء الاصطناعي</title>
+<meta name="description" content="بحث نصي كامل في كل صفحات مكتبة عز: المكتبة والفهرس والدراسات والقوانين، بتطبيع عربي يتحمّل الهمزات والتاء المربوطة والأخطاء الإملائية البسيطة.">
+<meta name="theme-color" content="#0A1A33">
+<meta property="og:title" content="عن المكتبة — مكتبة عز للذكاء الاصطناعي">
+<meta property="og:description" content="عن مكتبة عز، سياسة الروابط والحقوق، وكيف تضيف موردًا جديدًا.">
+<meta property="og:type" content="website">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="fonts/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+
+  <link rel="canonical" href="https://mohamed-ezz-e.github.io/ezz-ai-library/search-all.html">
+</head>
+<body data-page="search-all">
+<a class="skip" href="#main" data-i18n="skip">تخطي إلى المحتوى</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="مكتبة عز للذكاء الاصطناعي">
+      <img src="logo.svg" alt="" width="42" height="42">
+      <span class="brand-t"><strong data-i18n="brand">مكتبة عز</strong><small data-i18n="brandSub">للذكاء الاصطناعي</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" data-i18n="nav0" >الرئيسية</a>
+      <a href="index.html#sections" data-i18n="nav1" >المكتبات</a>
+      <a href="latest.html" data-i18n="nav2" >أحدث الإضافات</a>
+      <a href="new/index.html" data-i18n="navNew">الجديد</a><a href="islamic/index.html" data-i18n="navIsl">المكتبة الإسلامية</a>
+      <a href="about.html" data-i18n="nav4" aria-current="page">عن المكتبة</a><a href="edu/index.html" data-i18n="navEdu">المكتبة التعليمية</a>
+      <a href="favorites.html" class="nav-fav" data-i18n="navFav">المفضلة <span class="badge-count" id="favCount">0</span></a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="icon-btn" id="authChip" type="button" hidden>دخول</button>
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+<style>
+.pf-box{display:flex;gap:.5rem;max-width:720px;margin:1rem 0 .6rem;background:#fff;border:1px solid #DDE4EE;border-radius:14px;padding:.4rem}
+.pf-box input{flex:1;border:0;background:transparent;padding:.8rem 1rem;font-family:inherit;font-size:1rem;color:#0F1C2E;min-width:0}
+.pf-box input:focus{outline:none}
+.pf-box button{background:linear-gradient(135deg,#C8A45C,#B8903F);color:#1A1206;border:0;border-radius:10px;padding:0 1.3rem;font-weight:800;font-family:inherit;cursor:pointer}
+.pf-status{font-size:.86rem;font-weight:700;color:#1D4E89;margin:.4rem 0 1rem}
+.pf-res{display:grid;gap:.8rem}
+.pf-res article{background:#fff;border:1px solid #E6EAF0;border-radius:14px;padding:.9rem 1rem;box-shadow:0 4px 14px rgba(5,15,30,.05)}
+.pf-res h3{margin:0 0 .3rem;font-size:1rem}
+.pf-res h3 a{color:#0A1A33;text-decoration:none}
+.pf-res h3 a:hover{text-decoration:underline}
+.pf-res p{margin:0 0 .4rem;font-size:.86rem;color:#3B4A5F;line-height:1.7}
+.pf-res .u{font-size:.75rem;color:#6E819A;direction:ltr;text-align:left;word-break:break-all}
+mark{background:#FFF1B8;color:inherit;padding:0 .1rem}
+</style>
+<main id="main">
+  <section class="block">
+    <div class="wrap">
+      <h1 style="margin:.2rem 0 .3rem">ابحث في كل صفحات المكتبة</h1>
+      <p class="muted" style="max-width:70ch">بحث نصي كامل في كل الصفحات: المكتبة الرئيسية، الفهرس الشامل، مكتبة الدراسات، نصوص القوانين، والخدمات. بيتحمّل جزء صغير من الفهرس عند أول بحث بس.</p>
+      <form class="pf-box" id="pfForm" role="search">
+        <input type="search" id="pfQ" placeholder="اكتب كلمة أو جملة… مثال: التأمينات، منح، ضغط الصور" aria-label="بحث في كل الصفحات" autocomplete="off">
+        <button type="submit">ابحث</button>
+      </form>
+      <p class="pf-status" id="pfStatus" role="status" aria-live="polite"></p>
+      <div class="pf-res" id="pfRes"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="logo.svg" alt="" width="38" height="38"> <span data-i18n="brand">مكتبة عز</span></div>
+        <p class="muted" style="margin:0;font-size:.86rem" data-i18n="footTag">معرفتك قوة.. والذكاء الاصطناعي بوابتك للمستقبل.</p>
+        <p style="font-size:.82rem;margin:.6rem 0 0" data-i18n="footDesc">مكتبة رقمية عربية تجمع موارد حقيقية ومجانية في مكتبات متخصصة، مع روابط موثقة تُراجع دوريًا.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footSections">المكتبات</h4>
+        <ul><li><a href="ai.html">مكتبة الذكاء الاصطناعي</a></li><li><a href="design.html">مكتبة التصميم والجرافيك</a></li><li><a href="dev.html">مكتبة البرمجة والتكنولوجيا</a></li><li><a href="marketing.html">مكتبة التسويق والأعمال</a></li><li><a href="management.html">مكتبة الإدارة والقيادة</a></li></ul>
+      </div>
+      <div>
+        <h4>&nbsp;</h4>
+        <ul><li><a href="research.html">مكتبة البحث العلمي</a></li><li><a href="education.html">مكتبة التعليم والتدريب</a></li><li><a href="engineering.html">مكتبة الهندسة والعلوم</a></li><li><a href="languages.html">مكتبة اللغات والثقافة</a></li><li><a href="selfdev.html">مكتبة تطوير الذات والمهارات</a></li><li><a href="templates.html">مكتبة القوالب والموارد الجاهزة</a></li></ul>
+      </div>
+      <div>
+        <h4 data-i18n="footLinks">روابط</h4>
+        <ul>
+          <li><a href="search.html" data-i18n="search">البحث الشامل</a></li>
+          <li><a href="latest.html" data-i18n="newest">أحدث الإضافات</a></li>
+          <li><a href="favorites.html" data-i18n="favorites">المفضلة</a></li>
+          <li><a href="about.html" data-i18n="about">عن المكتبة</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© ٢٠٢٦ مكتبة عز — إعداد فريق مكتبة عز — جميع الحقوق محفوظة</span><a class="tg-follow" href="https://t.me/Ezz_library" target="_blank" rel="noopener noreferrer">تابع القناة على تيليجرام</a>
+      <span data-i18n="lastUpdate">آخر فحص موثق للروابط</span> <b data-stat="catalog.last_check_ar" data-stat-fmt="ar">٢١ ديسمبر ٢٠٢٦</b>
+    </div>
+  </div>
+</footer>
+<script src="a11y.js" defer></script>
+<script src="search-ar.js"></script>
+<script>
+(function(){
+  var pf=null, form=document.getElementById('pfForm'), q=document.getElementById('pfQ'),
+      res=document.getElementById('pfRes'), st=document.getElementById('pfStatus');
+  function norm(s){ return window.EzzAR ? window.EzzAR.normalize(s) : String(s||'').toLowerCase(); }
+  async function load(){
+    if(pf) return pf;
+    pf = await import(new URL('pagefind/pagefind.js', location.href).href);
+    await pf.options({ excerptLength: 28 });
+    if (pf.init) await pf.init();
+    return pf;
+  }
+  function variants(term){
+    /* الفهرس بيخزّن الكلمة زي ما هي، فبنجرّب أشكال قريبة:
+       بدون «ال» التعريف، والتاء المربوطة/الهاء في آخر الكلمة. */
+    var raw = String(term||'').trim();
+    var out = [], seen = {};
+    function add(v){
+      v = (v||'').replace(/\s+/g,' ').trim();
+      if(!v || seen[v]) return;
+      seen[v]=1; out.push(v);
+    }
+    [raw, raw.replace(/(^|\s)ال/g, '$1')].forEach(function(v){
+      add(v);
+      add(v.replace(/ة/g,'ه'));
+      add(v.replace(/ه(?=$|\s)/g,'ة'));
+      if(window.EzzAR) add(window.EzzAR.normalize(v));
+    });
+    return out;
+  }
+  async function run(term){
+    if(!String(term||'').trim()){ st.textContent='اكتب كلمة الأول.'; res.innerHTML=''; return; }
+    st.textContent='ببحث…'; res.innerHTML='';
+    try{
+      var lib = await load();
+      var list = variants(term), found = null, used = term;
+      for(var i=0;i<list.length;i++){
+        var s = await lib.search(list[i]);
+        if(s && s.results && s.results.length){ found = s; used = list[i]; break; }
+      }
+      if(!found){
+        st.innerHTML='';
+        st.appendChild(document.createTextNode('مفيش نتيجة لـ«'+term+'» في الفهرس النصي. '));
+        var a=document.createElement('a');
+        a.href='search.html?q='+encodeURIComponent(term);
+        a.textContent='جرّب البحث العادي (بيتحمّل الأخطاء الإملائية)';
+        a.style.fontWeight='700';
+        st.appendChild(a);
+        return;
+      }
+      var top = found.results.slice(0,20);
+      st.textContent='لقيت '+found.results.length+' نتيجة'+(found.results.length>20?' (بعرض أول 20)':'')+(used!==term?' — دورت بـ«'+used+'»':'');
+      var data = await Promise.all(top.map(function(r){ return r.data(); }));
+      data.forEach(function(d){
+        var a = document.createElement('article');
+        var h = document.createElement('h3');
+        var link = document.createElement('a');
+        var ttl = (d.meta && d.meta.title) ? d.meta.title : d.url;
+        ttl = ttl.replace(/([A-Za-z])(?=[\u0600-\u06FF])/g, '$1 ')
+                 .replace(/([\u0600-\u06FF])(?=[A-Za-z])/g, '$1 ')
+                 .replace(/\s+/g,' ').trim();
+        link.href = d.url; link.textContent = ttl;
+        h.appendChild(link); a.appendChild(h);
+        var p = document.createElement('p'); p.innerHTML = d.excerpt || ''; a.appendChild(p);
+        var u = document.createElement('div'); u.className='u'; u.textContent = d.url; a.appendChild(u);
+        res.appendChild(a);
+      });
+    }catch(e){
+      st.textContent='فهرس البحث مش جاهز على النسخة دي. جرّب البحث العادي من صفحة «البحث الشامل».';
+    }
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); run(q.value); });
+  var params = new URLSearchParams(location.search);
+  if(params.get('q')){ q.value = params.get('q'); run(q.value); }
+})();
+</script>
+<script src="stats.js" defer></script>
+</body>
+</html>
