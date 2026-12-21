@@ -68,13 +68,13 @@ def main(root):
 
     expect = {
         ('library', 'resources'): 474, ('library', 'sections'): 12, ('library', 'subcategories'): 98,
-        ('catalog', 'records'): 856, ('catalog', 'sections'): 26, ('catalog', 'sections_live'): 26,
-        ('catalog', 'sections_partial'): 0, ('catalog', 'verified'): 732, ('catalog', 'checked'): 124,
-        ('catalog', 'link_works'): 830, ('catalog', 'link_review'): 23, ('catalog', 'link_down'): 3,
-        ('catalog', 'cost_free'): 499, ('catalog', 'cost_paid'): 32,
+        ('catalog', 'records'): 857, ('catalog', 'sections'): 26, ('catalog', 'sections_live'): 26,
+        ('catalog', 'sections_partial'): 0, ('catalog', 'verified'): 733, ('catalog', 'checked'): 124,
+        ('catalog', 'link_works'): 831, ('catalog', 'link_review'): 23, ('catalog', 'link_down'): 3,
+        ('catalog', 'cost_free'): 500, ('catalog', 'cost_paid'): 32,
         ('reconcile', 'exact_link_matches'): 470, ('reconcile', 'matched_by_name_only'): 4,
         ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 364,
-        ('reconcile', 'catalog_only_entries'): 382, ('reconcile', 'catalog_distinct_links'): 828,
+        ('reconcile', 'catalog_only_entries'): 383, ('reconcile', 'catalog_distinct_links'): 828,
         ('studies', 'sources'): 66, ('studies', 'prompts'): 71, ('studies', 'tools'): 15,
         ('studies', 'fields'): 5,
     }

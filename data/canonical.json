@@ -2531,7 +2531,8 @@
     "EARN-0012",
     "EARN-0013",
     "EARN-0014",
-    "EARN-0015"
+    "EARN-0015",
+    "EARN-0016"
    ]
   }
  },
@@ -22325,7 +22326,8 @@
    "order": {
     "catalog": 378,
     "library": 471
-   }
+   },
+   "group": "remoteok.com"
   },
   {
    "eid": "JOB-0006",
@@ -46344,15 +46346,64 @@
     "library": 473
    },
    "group": "bayt.com"
+  },
+  {
+   "eid": "EARN-0016",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "الوظائف عن بُعد",
+     "name": "Remote OK",
+     "url": "https://remoteok.com/",
+     "desc": "لوحة وظائف عن بعد: الوظائف منشورة برواتب معلنة، وبتقدّم على الوظيفة من صفحتها مباشرة عند صاحب العمل.",
+     "country": "global",
+     "lang": "en",
+     "type": "لوحة وظائف",
+     "cost": "free",
+     "accr": "Remote OK",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Remote OK",
+     "id": "EARN-0016",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Remote OK",
+     "notes": "مُدرج كذلك في قسم الوظائف (JOB-0005) لأنه لوحة وظائف؛ هنا في سياق الربح من الإنترنت. البحث والتقديم مجاني.",
+     "tags": [
+      "وظائف",
+      "عن بعد",
+      "برمجة"
+     ],
+     "added": "2026-12-21",
+     "also": [
+      "JOB"
+     ]
+    }
+   },
+   "links": [
+    "remoteok.com"
+   ],
+   "order": {
+    "catalog": 856
+   },
+   "group": "remoteok.com"
   }
  ],
  "counts": {
-  "entries": 856,
+  "entries": 857,
   "library_records": 474,
-  "catalog_records": 856,
+  "catalog_records": 857,
   "matched_exact": 470,
   "matched_by_name": 4,
   "library_only": 0,
-  "shared_link_groups": 10
+  "shared_link_groups": 11
  }
 }
