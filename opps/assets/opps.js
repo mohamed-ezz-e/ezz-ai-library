@@ -55,7 +55,7 @@
   function nameOf(kind, id) { var x = map(kind + ':' + id); return x ? t(x) : id; }
 
   /* ---------- boot ---------- */
-  var FILES = ['lookups', 'opps-courses-a', 'opps-courses-b', 'opps-scholarships-a', 'opps-scholarships-b', 'opps-careers', 'meta'];
+  var FILES = ['lookups', 'opps-courses-a', 'opps-courses-b', 'opps-scholarships-a', 'opps-scholarships-b', 'opps-careers', 'opps-week2-scholarships', 'opps-week2-courses', 'meta'];
 
   function fetchJSON(name) {
     return fetch('assets/data/' + name + '.json', { cache: 'no-cache' }).then(function (r) {
@@ -69,12 +69,12 @@
     var qlang = new URLSearchParams(location.search).get('lang');
     if (qlang === 'en' || qlang === 'ar') { lang = qlang; try { localStorage.setItem(LANG_KEY, lang); } catch (e) {} }
     Promise.all(FILES.map(fetchJSON)).then(function (res) {
-      L = res[0]; META = res[6];
+      L = res[0]; META = res[res.length - 1];
       L._maps = {};
       ['countries', 'fields', 'levels', 'languages', 'funding_types', 'course_cost_types', 'organizations', 'sources'].forEach(function (k) {
         (L[k] || []).forEach(function (x) { L._maps[k + ':' + x.id] = x; });
       });
-      for (var i = 1; i <= 5; i++) { (res[i].opportunities || []).forEach(function (o) { O.push(o); }); }
+      for (var i = 1; i < res.length - 1; i++) { (res[i].opportunities || []).forEach(function (o) { O.push(o); }); }
       O.forEach(function (o) { o._search = norm([t(o.name), t(o.name && o.name.en), t(o.summary), nameOf('organizations', o.org_id), (o.tags || []).join(' '), list(o.specialisations).join(' ')].join(' ')); });
       applyLang();
       var note = document.getElementById('langNote');

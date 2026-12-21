@@ -1,5 +1,5 @@
-حزمة الدفعة الأولى — بوابة عز للتدريب والمنح والفرص التعليمية
-التاريخ: 15 ديسمبر 2026
+حزمة كاملة (تشمل الدفعة الأولى + دفعة الأسبوع الثاني) — بوابة عز للتدريب والمنح والفرص التعليمية
+التاريخ: 21 ديسمبر 2026 — 21 فرصة موثقة
 
 الملفات الجديدة (كلها تحت opps/):
   opps/index.html               الصفحة الرئيسية للبوابة (بحث عام + كل كتل الرئيسية)
@@ -20,7 +20,9 @@
   opps/assets/data/opps-courses-b.json      3 دورات
   opps/assets/data/opps-scholarships-a.json 3 منح
   opps/assets/data/opps-scholarships-b.json 3 منح
-  opps/assets/data/opps-careers.json        2 فرصة توظيف/زمالة
+  opps/assets/data/opps-careers.json        3 فرص توظيف/زمالة
+  opps/assets/data/opps-week2-scholarships.json  5 منح (قطر، FEDS، المعهد السويدي، DEAI، GEM)
+  opps/assets/data/opps-week2-courses.json       2 دورة (Saylor، OpenLearn)
   opps/assets/data/meta.json    سجل التغييرات، المراجعة اليدوية، فحص الروابط، التغطية، خطة 100
   opps/tools/link-check.mjs     فحص الروابط (Node، بلا مكتبات)
   opps/README.md                ما هو مبني وما هو فارغ وكيف يُحدَّث
