@@ -1,0 +1,53 @@
+name: Post queue
+
+# Publishes the due Facebook post slot into facebook-feed.xml. The RSS Zap reads
+# the feed and posts whatever is new, so the whole schedule costs nothing and is
+# not limited by the Zapier task cap.
+#
+# Runs every five minutes; tools/queue_promote.py only acts on a slot that is due
+# within its lead time (10 minutes before the slot, so a 08:00 post lands between
+# 08:00 and 08:15 with the Free plan's 15-minute polling).
+#
+# The commit it makes is derived entirely from data/post_queue.json, which is
+# merged through a PR with its posters and captions. This job flips the slot to
+# published, appends it to data/feed_manual.json and rebuilds the feed - nothing
+# else, and it fails loudly rather than skip a post.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-queue
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: What is queued
+        run: python3 tools/queue_promote.py --status
+
+      - name: Promote the due slot
+        run: python3 tools/queue_promote.py --write
+
+      - name: Commit the feed change
+        run: |
+          if git diff --quiet; then
+            echo "nothing due - no commit"
+            exit 0
+          fi
+          git config user.name "ezz-post-queue"
+          git config user.email "post-queue@users.noreply.github.com"
+          git add data/post_queue.json data/feed_manual.json facebook-feed.xml
+          git commit -m "chore(queue): publish the due post slot"
+          git push
