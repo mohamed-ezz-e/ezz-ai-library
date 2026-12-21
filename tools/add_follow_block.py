@@ -21,6 +21,7 @@ PAGE = ('https://www.facebook.com/people/'
         '%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%89/61597504927658/')
 CHANNEL = 'https://t.me/Ezz_library'
 GROUP = 'https://www.facebook.com/groups/2669027500204753/'
+INSTA = 'https://www.instagram.com/ezzailibrary'
 
 FOOTER = '''
 <div class="ezz-follow" data-ezz-follow style="margin:18px auto 6px;max-width:980px;padding:14px 16px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:rgba(255,255,255,.03)">
@@ -30,9 +31,10 @@ FOOTER = '''
     <a href="{page}" target="_blank" rel="noopener noreferrer" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">صفحة فيسبوك</a>
     <a href="{channel}" target="_blank" rel="noopener noreferrer" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">قناة تليجرام</a>
     <a href="{group}" target="_blank" rel="noopener noreferrer" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">المجموعة</a>
+    <a href="{insta}" target="_blank" rel="noopener noreferrer" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">إنستجرام</a>
   </div>
 </div>
-'''.format(site=SITE, page=PAGE, channel=CHANNEL, group=GROUP)
+'''.format(site=SITE, page=PAGE, channel=CHANNEL, group=GROUP, insta=INSTA)
 
 HOME = '''
 <section class="ezz-follow-home" data-ezz-follow style="max-width:1100px;margin:34px auto;padding:22px 18px;border:1px solid rgba(212,175,55,.4);border-radius:18px;background:linear-gradient(180deg,rgba(212,175,55,.10),rgba(255,255,255,.02))">
@@ -43,9 +45,10 @@ HOME = '''
     <a href="{page}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">صفحة فيسبوك</strong><span style="font-size:13px;opacity:.8">مكتبة عز للذكاء الاصطناعى</span></a>
     <a href="{channel}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">قناة تليجرام</strong><span style="font-size:13px;opacity:.8">t.me/Ezz_library</span></a>
     <a href="{group}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">المجموعة</strong><span style="font-size:13px;opacity:.8">جروب مكتبة عز</span></a>
+    <a href="{insta}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">إنستجرام</strong><span style="font-size:13px;opacity:.8">ezzailibrary@</span></a>
   </div>
 </section>
-'''.format(site=SITE, page=PAGE, channel=CHANNEL, group=GROUP)
+'''.format(site=SITE, page=PAGE, channel=CHANNEL, group=GROUP, insta=INSTA)
 
 
 def pages(root='.'):
@@ -54,6 +57,31 @@ def pages(root='.'):
         for f in files:
             if f.endswith('.html'):
                 yield os.path.join(base, f)
+
+
+def strip_blocks(html):
+    """Remove every existing copy of the block, so a run moves it or replaces it
+    with a newer version instead of stacking a second one. Walks the div/section
+    nesting from the marker rather than matching the block text, which changes
+    whenever an address is added."""
+    while True:
+        i = html.find('data-ezz-follow')
+        if i == -1:
+            return html
+        start = html.rfind('<', 0, i)
+        if start == -1:
+            return html
+        depth, pos = 0, start
+        while True:
+            m = re.compile(r'<(/?)(div|section)\b', re.I).search(html, pos)
+            if not m:
+                return html
+            depth += -1 if m.group(1) else 1
+            pos = m.end()
+            if depth == 0:
+                end = html.find('>', pos) + 1
+                html = html[:start] + html[end:]
+                break
 
 
 def anchor(html):
@@ -84,12 +112,15 @@ def main(argv):
     for path in sorted(pages('.')):
         with open(path, encoding='utf-8') as f:
             html = f.read()
+        if check:
+            if '</body>' not in html and '</footer>' not in html:
+                continue
+            if 'data-ezz-follow' not in html or INSTA not in html:
+                missing.append(path)
+            continue
         before = html
         # drop an older copy of the block, so the run can move it
-        html = html.replace(FOOTER, '').replace(HOME, '')
-        if 'data-ezz-follow' in html:
-            skipped += 1
-            continue
+        html = strip_blocks(html)
         pos = anchor(html)
         if pos == -1:
             continue
