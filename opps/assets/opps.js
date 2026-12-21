@@ -77,6 +77,7 @@
       for (var i = 1; i < res.length - 1; i++) { (res[i].opportunities || []).forEach(function (o) { O.push(o); }); }
       O.forEach(function (o) { o._search = norm([t(o.name), t(o.name && o.name.en), t(o.summary), nameOf('organizations', o.org_id), (o.tags || []).join(' '), list(o.specialisations).join(' ')].join(' ')); });
       applyLang();
+      paintReviewDate();
       var note = document.getElementById('langNote');
     if (note) note.hidden = lang !== 'en';
     var page = document.body.getAttribute('data-page');
@@ -182,7 +183,7 @@
         '<span class="verified">' + (lang === 'ar' ? 'تحقق: ' : 'Checked: ') + esc(fmtDate(o.verified)) + '</span>' +
       '</div>' +
       '<div class="cta">' +
-        '<a class="btn btn-navy btn-sm" href="' + esc(o.links.apply) + '" target="_blank" rel="noopener noreferrer">' + (lang === 'ar' ? 'التقديم من المصدر الرسمي' : 'Apply at official source') + '</a>' +
+        '<a class="btn btn-navy btn-sm" href="' + esc(o.links.apply) + '" target="_blank" rel="noopener noreferrer">' + (o.status === 'open' || o.status === 'upcoming' ? (lang === 'ar' ? 'التقديم من المصدر الرسمي' : 'Apply at official source') : (lang === 'ar' ? 'المصدر الرسمي' : 'Official source')) + '</a>' +
         '<a class="btn btn-ghost btn-sm" href="opportunity.html?id=' + encodeURIComponent(o.id) + '">' + (lang === 'ar' ? 'التفاصيل والشروط' : 'Details') + '</a>' +
       '</div>' +
     '</article>';
@@ -195,6 +196,13 @@
       return;
     }
     container.innerHTML = list.map(cardHTML).join('');
+  }
+
+  function paintReviewDate() {
+    var d = L && L.meta && L.meta.last_full_review;
+    if (!d) return;
+    var txt = fmtDate(d);
+    ['lastReview', 'lastReviewTile'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = txt; });
   }
 
   /* ---------- home ---------- */
@@ -438,7 +446,7 @@
         '<h1>' + esc(t(o.name)) + '</h1>' +
         '<div class="org">' + esc(t(org)) + ' — ' + esc(countryNames(o)) + '</div>' +
         '<p style="margin:.6rem 0 .4rem">' + esc(t(o.summary)) + '</p>' +
-        '<div class="row"><a class="btn btn-gold" href="' + esc(o.links.apply) + '" target="_blank" rel="noopener noreferrer">' + (lang === 'ar' ? 'التقديم من المصدر الرسمي' : 'Apply at official source') + '</a>' +
+        '<div class="row"><a class="btn btn-gold" href="' + esc(o.links.apply) + '" target="_blank" rel="noopener noreferrer">' + (o.status === 'open' || o.status === 'upcoming' ? (lang === 'ar' ? 'التقديم من المصدر الرسمي' : 'Apply at official source') : (lang === 'ar' ? 'المصدر الرسمي — التقديم عبر الجهة' : 'Official source')) + '</a>' +
         '<a class="btn btn-ghost" href="' + esc(o.links.announcement) + '" target="_blank" rel="noopener noreferrer">' + (lang === 'ar' ? 'الإعلان الرسمي' : 'Official announcement') + '</a>' +
         '<span class="muted" style="font-size:.8rem">' + (lang === 'ar' ? 'آخر تحقق: ' : 'Last verified: ') + esc(fmtDate(o.verified)) + '</span></div>' +
       '</div>' +

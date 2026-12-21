@@ -27,10 +27,10 @@ Ezz Training, Scholarships & Opportunities Hub — قسم مستقل داخل م
 - `assets/data/opps-scholarships-a.json`, `opps-scholarships-b.json` — 6 منح.
 - `assets/data/opps-careers.json` — 3 فرص توظيف/زمالة.
 - `assets/data/opps-week2-scholarships.json` — 5 منح (قطر، FEDS، المعهد السويدي، DEAI، GEM).
-- `assets/data/opps-week2-courses.json` — دورتان (Saylor، OpenLearn).
+- `assets/data/opps-week2-courses.json` — 3 دورات/مبادرات (Saylor، OpenLearn، مبادرة مليون رخصة دولية).
 - `assets/data/meta.json` — سجل التغييرات، قائمة المراجعة اليدوية، نتائج فحص الروابط، تقرير التغطية، خطة الوصول إلى 100.
 
-**الإجمالي: 21 فرصة موثقة** (17 مفتوحة الآن، 3 لم تُفتح بعد، 1 بانتظار تأكيد رسمي)، كل واحدة بإعلان رسمي وتاريخ تحقق (15 ديسمبر 2026 للدفعة الأولى، 21 ديسمبر 2026 لدفعة الأسبوع الثاني).
+**الإجمالي: 22 فرصة موثقة** (18 مفتوحة الآن، 3 لم تُفتح بعد، 1 بانتظار تأكيد رسمي)، كل واحدة بإعلان رسمي وتاريخ تحقق (15 ديسمبر 2026 للدفعة الأولى، 21 ديسمبر 2026 لدفعتي الأسبوع الثاني).
 
 ---
 
@@ -82,5 +82,7 @@ opps/
   assets/admin.js        لوحة الإدارة (مسودات محلية + تصدير/استيراد)
   assets/data/*.json     قاعدة البيانات
   tools/link-check.mjs   فحص الروابط (Node، بلا مكتبات)
+  tools/opps-link-check.yml  ملف GitHub Actions الأسبوعي (يُنسخ إلى .github/workflows/)
+  DEPLOY-NOTES.txt       ما يجب تغييره خارج opps/ عند النشر
   README.md DATA-MODEL.md VERIFICATION.md
 ```

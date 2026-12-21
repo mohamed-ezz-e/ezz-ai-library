@@ -1,5 +1,5 @@
 حزمة كاملة (تشمل الدفعة الأولى + دفعة الأسبوع الثاني) — بوابة عز للتدريب والمنح والفرص التعليمية
-التاريخ: 21 ديسمبر 2026 — 21 فرصة موثقة
+التاريخ: 21 ديسمبر 2026 — 22 فرصة موثقة (كل ما تحت opps/ فقط؛ لا index.html)
 
 الملفات الجديدة (كلها تحت opps/):
   opps/index.html               الصفحة الرئيسية للبوابة (بحث عام + كل كتل الرئيسية)
@@ -22,7 +22,7 @@
   opps/assets/data/opps-scholarships-b.json 3 منح
   opps/assets/data/opps-careers.json        3 فرص توظيف/زمالة
   opps/assets/data/opps-week2-scholarships.json  5 منح (قطر، FEDS، المعهد السويدي، DEAI، GEM)
-  opps/assets/data/opps-week2-courses.json       2 دورة (Saylor، OpenLearn)
+  opps/assets/data/opps-week2-courses.json       3 دورات (Saylor، OpenLearn، مليون رخصة دولية)
   opps/assets/data/meta.json    سجل التغييرات، المراجعة اليدوية، فحص الروابط، التغطية، خطة 100
   opps/tools/link-check.mjs     فحص الروابط (Node، بلا مكتبات)
   opps/README.md                ما هو مبني وما هو فارغ وكيف يُحدَّث
@@ -33,8 +33,9 @@
 الملفات المعدّلة:
   index.html                    إضافة رابط «بوابة الفرص» في التنقل الرئيسي + رابط في تذييل الصفحة
 
-ملف جديد خارج opps/:
-  .github/workflows/opps-link-check.yml   فحص أسبوعي لروابط الفرص (GitHub Actions، بلا تكلفة)
+ملفات مساعدة داخل opps/:
+  opps/tools/opps-link-check.yml   فحص أسبوعي آلي (يُنسخ إلى .github/workflows/)
+  opps/DEPLOY-NOTES.txt            ما يجب تغييره خارج opps/
 
 ملاحظات للنشر:
   - لا حاجة لأي تغيير في style.css أو fonts.css أو logo.svg: الصفحات تستخدم ../fonts.css و ../logo.svg.

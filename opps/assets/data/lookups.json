@@ -4,7 +4,7 @@
     "name_en": "Ezz Training, Scholarships & Opportunities Hub",
     "version": "1.0.0",
     "generated": "2026-12-15",
-    "last_full_review": "2026-12-15",
+    "last_full_review": "2026-12-21",
     "default_lang": "ar",
     "note_ar": "قاعدة بيانات ثابتة بصيغة JSON تُقرأ من المتصفح مباشرة. لا خادم ولا قاعدة بيانات مدفوعة. التعديلات في لوحة الإدارة تُحفظ محليًا كمسودة حتى تُصدَّر وتُدمج في هذا الملف.",
     "note_en": "Static JSON database read directly by the browser. No server, no paid database. Admin edits are saved locally as a draft until exported and merged into this file."
@@ -695,6 +695,14 @@
       "type": "university",
       "country": "global",
       "url": "https://www.open.edu/openlearn/"
+    },
+    {
+      "id": "edf",
+      "ar": "صندوق تطوير التعليم — رئاسة مجلس الوزراء (مع وزارة التربية والتعليم وسيسكو)",
+      "en": "Education Development Fund — Egyptian Cabinet",
+      "type": "gov",
+      "country": "eg",
+      "url": "https://edf.edu.eg/"
     }
   ],
   "sources": [
@@ -904,6 +912,14 @@
       "title_ar": "صفحة التعريف بدورات OpenLearn",
       "url": "https://www.open.edu/openlearn/about-openlearn/try",
       "publisher_ar": "The Open University",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "src-edf-licenses",
+      "class": "A",
+      "title_ar": "صفحة المهارات التكنولوجية — مبادرات سيسكو ومبادرة مليون رخصة دولية",
+      "url": "https://edf.edu.eg/ar/projects/technology-skills",
+      "publisher_ar": "صندوق تطوير التعليم",
       "checked": "2026-12-21"
     }
   ]
