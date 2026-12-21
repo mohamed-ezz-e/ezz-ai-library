@@ -52,7 +52,7 @@ def main(root):
         "free_basis_ar": ("كل الـ%s مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة "
                           "ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية."
                           % ''.join('٠١٢٣٤٥٦٧٨٩'[int(ch)] for ch in str(len(lib_recs)))),
-        "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١١ مكتبة متخصصة",
+        "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٢ مكتبة متخصصة",
         "updated": lib_v['meta'].get('updated'),
     }
 
@@ -87,7 +87,7 @@ def main(root):
         "cost_paid": cost.get('paid', 0),
         "cost_conditional": cost.get('conditional', 0),
         "cost_unknown": cost.get('unknown', 0),
-        "scope_ar": "الفهرس الشامل: تعليم وتدريب ومنح ووظائف وقانون واستثمار في ٢٥ قسمًا",
+        "scope_ar": "الفهرس الشامل: تعليم وتدريب ومنح ووظائف وقانون واستثمار في ٢٦ قسمًا",
         "built": m.get('built'),
         "daily": m.get('daily'),
     }
@@ -198,7 +198,7 @@ def main(root):
         "count": len(lib_v['sections']) + 4,
         "resources": len(lib_recs) + isl_res + life_res + laws_res + opps_res,
         "subcategories": subs + isl_subs + life_subs,
-        "note_ar": ("الـ15 مكتبة: ١١ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات "
+        "note_ar": ("الـ16 مكتبة: ١١ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات "
                     "اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة."),
         "breakdown": [
             {"id": "core", "name_ar": "المكتبات الأساسية", "libraries": len(lib_v['sections']),
