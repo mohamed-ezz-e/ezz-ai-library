@@ -9,7 +9,7 @@
     "title": "مكتبة عز للذكاء الاصطناعي",
     "version": "1.0",
     "updated": "2026-12-20",
-    "count": 474
+    "count": 502
    },
    "sections": [
     {
@@ -508,9 +508,21 @@
       {
        "id": "remote",
        "title": "الوظائف عن بُعد"
+      },
+      {
+       "id": "affiliate",
+       "title": "التسويق بالعمولة"
+      },
+      {
+       "id": "testing",
+       "title": "اختبار المواقع والتطبيقات"
+      },
+      {
+       "id": "community",
+       "title": "مجتمعات ومراجع موثوقة"
       }
      ],
-     "count": 16
+     "count": 44
     }
    ],
    "order": [
@@ -987,7 +999,35 @@
     "EARN-0013",
     "JOB-0005",
     "EARN-0014",
-    "EARN-0015"
+    "EARN-0015",
+    "EARN-0017",
+    "JOB-0012",
+    "EARN-0018",
+    "EARN-0019",
+    "EARN-0020",
+    "EARN-0021",
+    "EARN-0022",
+    "EARN-0023",
+    "EARN-0024",
+    "EARN-0025",
+    "EARN-0026",
+    "EARN-0027",
+    "EARN-0028",
+    "EARN-0029",
+    "EARN-0030",
+    "EARN-0031",
+    "EARN-0032",
+    "EARN-0033",
+    "EARN-0034",
+    "EARN-0035",
+    "EARN-0036",
+    "EARN-0037",
+    "JOB-0006",
+    "EARN-0039",
+    "EARN-0040",
+    "EARN-0041",
+    "EARN-0042",
+    "EARN-0043"
    ]
   },
   "catalog": {
@@ -998,8 +1038,8 @@
     "version": "1.0",
     "built": "2026-12-15",
     "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-    "total": 856,
-    "verified": 732,
+    "total": 884,
+    "verified": 760,
     "checked": 124,
     "sections_live": 26,
     "sections_partial": 0,
@@ -1667,8 +1707,8 @@
      "title": "طرق الربح من الإنترنت",
      "desc": "طرق حقيقية للربح من الإنترنت: منصات عمل حر وبيع معرفة ومحتوى ووظائف عن بُعد، بشرح إزاي كل طريقة بتشتغل وروابط متحقَّقة — بلا وعود أرباح.",
      "chapters": [],
-     "count": 15,
-     "verified": 15,
+     "count": 43,
+     "verified": 43,
      "checked": 0,
      "cert_warn": 0,
      "pending": 0,
@@ -2532,7 +2572,35 @@
     "EARN-0013",
     "EARN-0014",
     "EARN-0015",
-    "EARN-0016"
+    "EARN-0016",
+    "EARN-0017",
+    "EARN-0018",
+    "EARN-0019",
+    "EARN-0020",
+    "EARN-0021",
+    "EARN-0022",
+    "EARN-0023",
+    "EARN-0024",
+    "EARN-0025",
+    "EARN-0026",
+    "EARN-0027",
+    "EARN-0028",
+    "EARN-0029",
+    "EARN-0030",
+    "EARN-0031",
+    "EARN-0032",
+    "EARN-0033",
+    "EARN-0034",
+    "EARN-0035",
+    "EARN-0036",
+    "EARN-0037",
+    "EARN-0038",
+    "EARN-0039",
+    "EARN-0040",
+    "EARN-0041",
+    "EARN-0042",
+    "EARN-0043",
+    "EARN-0044"
    ]
   }
  },
@@ -22332,7 +22400,7 @@
   {
    "eid": "JOB-0006",
    "origin": "catalog",
-   "match": null,
+   "match": "exact",
    "views": {
     "catalog": {
      "sec": "JOB",
@@ -22360,14 +22428,31 @@
       "مدفوع"
      ],
      "added": "2026-12-15"
+    },
+    "library": {
+     "id": "remotive",
+     "n": "Remotive",
+     "e": "Remotive",
+     "s": "earn",
+     "c": "remote",
+     "d": "لوحة وظائف عن بعد: إعلانات مفحوصة بأقسام تخصص، واشتراك مجاني بيوصلك الوظائف الجديدة بدري قبل نشرها للعموم.",
+     "u": "https://remotive.com/",
+     "t": "لوحة وظائف",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
     }
    },
    "links": [
     "remotive.com"
    ],
    "order": {
-    "catalog": 379
-   }
+    "catalog": 379,
+    "library": 496
+   },
+   "group": "remotive.com"
   },
   {
    "eid": "JOB-0007",
@@ -22570,7 +22655,7 @@
   {
    "eid": "JOB-0012",
    "origin": "catalog",
-   "match": null,
+   "match": "exact",
    "views": {
     "catalog": {
      "sec": "JOB",
@@ -22598,14 +22683,31 @@
       "مدفوع"
      ],
      "added": "2026-12-15"
+    },
+    "library": {
+     "id": "peopleperhour",
+     "n": "PeoplePerHour",
+     "e": "PeoplePerHour",
+     "s": "earn",
+     "c": "freelance",
+     "d": "سوق خدمات بريطاني: بتنشر «عرض خدمة» بسعر وتسليم، أو بتقدّم على مشاريع منشورة، والدفع بيمر عبر المنصة بعد قبول العميل.",
+     "u": "https://www.peopleperhour.com/",
+     "t": "منصة خدمات",
+     "l": "إنجليزي",
+     "f": "مجاني مع عمولة/رسوم",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
     }
    },
    "links": [
     "peopleperhour.com"
    ],
    "order": {
-    "catalog": 385
-   }
+    "catalog": 385,
+    "library": 475
+   },
+   "group": "peopleperhour.com"
   },
   {
    "eid": "SME-0001",
@@ -46395,15 +46497,1696 @@
     "catalog": 856
    },
    "group": "remoteok.com"
+  },
+  {
+   "eid": "EARN-0017",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "العمل الحر",
+     "name": "Toptal",
+     "url": "https://www.toptal.com/",
+     "desc": "شبكة عمل حر انتقائية: بتقدّم اختبارات ومقابلات تقبل نسبة صغيرة من المتقدمين، وبعد القبول بتتصل بمشاريع من عملاء عالميين بسعر أعلى من الأسواق المفتوحة.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة عمل حر",
+     "cost": "free",
+     "accr": "Toptal",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Toptal",
+     "id": "EARN-0017",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Toptal",
+     "notes": "التقديم مجاني؛ القبول مشروط باختبارات صعبة. مفيش رسوم على المستقل عشان يقدّم.",
+     "tags": [
+      "عمل حر",
+      "عالمي",
+      "انتقائي"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "toptal",
+     "n": "Toptal",
+     "e": "Toptal",
+     "s": "earn",
+     "c": "freelance",
+     "d": "شبكة عمل حر انتقائية: بتقدّم اختبارات ومقابلات تقبل نسبة صغيرة من المتقدمين، وبعد القبول بتتصل بمشاريع من عملاء عالميين بسعر أعلى من الأسواق المفتوحة.",
+     "u": "https://www.toptal.com/",
+     "t": "منصة عمل حر",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "toptal.com"
+   ],
+   "order": {
+    "catalog": 857,
+    "library": 474
+   }
+  },
+  {
+   "eid": "EARN-0018",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "العمل الحر",
+     "name": "99designs",
+     "url": "https://99designs.com/",
+     "desc": "مسابقات تصميم: العميل بينشر بريف بجائزة، والمصممين بيقدّموا تصاميم، والعميل بيختار الفايز اللي بياخد الجائزة، وبعدها ممكن شغل مباشر.",
+     "country": "global",
+     "lang": "en",
+     "type": "مسابقات تصميم",
+     "cost": "free",
+     "accr": "99designs",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "99designs",
+     "id": "EARN-0018",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "99designs",
+     "notes": "المشاركة في المسابقات مجانية والمقابل جائزة محددة سلفًا؛ المنصة بتاخد نسبة من قيمة الشغل المباشر.",
+     "tags": [
+      "تصميم",
+      "مسابقات",
+      "عالمي"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "99designs",
+     "n": "99designs",
+     "e": "99designs",
+     "s": "earn",
+     "c": "freelance",
+     "d": "مسابقات تصميم: العميل بينشر بريف بجائزة، والمصممين بيقدّموا تصاميم، والعميل بيختار الفايز اللي بياخد الجائزة، وبعدها ممكن شغل مباشر.",
+     "u": "https://99designs.com/",
+     "t": "مسابقات تصميم",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "99designs.com"
+   ],
+   "order": {
+    "catalog": 858,
+    "library": 476
+   }
+  },
+  {
+   "eid": "EARN-0019",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "العمل الحر",
+     "name": "Contra",
+     "url": "https://contra.com/",
+     "desc": "منصة عمل حر بدون عمولة على المستقل: بتعمل بروفايل ومحفظة، والعميل بيتعاقد ويدفع مباشرة، والمنصة بتكسب من أدوات مدفوعة اختيارية.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة عمل حر",
+     "cost": "free",
+     "accr": "Contra",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Contra",
+     "id": "EARN-0019",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Contra",
+     "notes": "التسجيل والتقديم مجاني، ومفيش عمولة على المستقل — ده الفرق الأساسي عن المنصات التانية.",
+     "tags": [
+      "عمل حر",
+      "بدون عمولة",
+      "عالمي"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "contra",
+     "n": "Contra",
+     "e": "Contra",
+     "s": "earn",
+     "c": "freelance",
+     "d": "منصة عمل حر بدون عمولة على المستقل: بتعمل بروفايل ومحفظة، والعميل بيتعاقد ويدفع مباشرة، والمنصة بتكسب من أدوات مدفوعة اختيارية.",
+     "u": "https://contra.com/",
+     "t": "منصة عمل حر",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "contra.com"
+   ],
+   "order": {
+    "catalog": 859,
+    "library": 477
+   }
+  },
+  {
+   "eid": "EARN-0020",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "العمل الحر",
+     "name": "بحر",
+     "url": "https://bahr.sa/",
+     "desc": "منصة سعودية وطنية للعمل الحر: بتنشر مشروعك أو بتقدّم على مشاريع، والمنصة بتوثّق الهوية وتدير التعاقد والدفع، وتعلن إنها بدون رسوم إضافية.",
+     "country": "sa",
+     "lang": "ar",
+     "type": "منصة عمل حر",
+     "cost": "free",
+     "accr": "Bahr",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Bahr",
+     "id": "EARN-0020",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "السعودية",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Bahr",
+     "notes": "منصة حكومية سعودية؛ التسجيل بيتطلب توثيق هوية، وتعلن على صفحتها «منصة آمنة، بدون أي رسوم إضافية».",
+     "tags": [
+      "عمل حر",
+      "السعودية",
+      "عربي"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "bahr",
+     "n": "بحر",
+     "e": "Bahr",
+     "s": "earn",
+     "c": "freelance",
+     "d": "منصة سعودية وطنية للعمل الحر: بتنشر مشروعك أو بتقدّم على مشاريع، والمنصة بتوثّق الهوية وتدير التعاقد والدفع، وتعلن إنها بدون رسوم إضافية.",
+     "u": "https://bahr.sa/",
+     "t": "منصة عمل حر",
+     "l": "عربي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "bahr.sa"
+   ],
+   "order": {
+    "catalog": 860,
+    "library": 478
+   }
+  },
+  {
+   "eid": "EARN-0021",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "بيع المعرفة والدورات",
+     "name": "Teachable",
+     "url": "https://teachable.com/",
+     "desc": "منصة كورسات: بتبني صفحات الكورس والدروس والفيديوهات، وتحدد السعر والاشتراك، والدفع بيوصلك من الطالب مباشرة عبر بوابة دفع.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة كورسات",
+     "cost": "free_partial",
+     "accr": "Teachable",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Teachable",
+     "id": "EARN-0021",
+     "secn": 26,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Teachable",
+     "notes": "فيه خطة مجانية للبدء، والخطط المدفوعة بتضيف ميزات؛ وفيها نسبة معاملات على البيع.",
+     "tags": [
+      "كورسات",
+      "تعليم",
+      "محتوى"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "teachable",
+     "n": "Teachable",
+     "e": "Teachable",
+     "s": "earn",
+     "c": "knowledge",
+     "d": "منصة كورسات: بتبني صفحات الكورس والدروس والفيديوهات، وتحدد السعر والاشتراك، والدفع بيوصلك من الطالب مباشرة عبر بوابة دفع.",
+     "u": "https://teachable.com/",
+     "t": "منصة كورسات",
+     "l": "إنجليزي",
+     "f": "مجاني مع عمولة/رسوم",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "teachable.com"
+   ],
+   "order": {
+    "catalog": 861,
+    "library": 479
+   }
+  },
+  {
+   "eid": "EARN-0022",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "بيع المعرفة والدورات",
+     "name": "Thinkific",
+     "url": "https://www.thinkific.com/",
+     "desc": "منصة كورسات: بتنشئ كورس أو مجتمع مدفوع على نطاقك، وتتحكم في السعر والوصول، والمنصة بتدير التسجيل والدفع.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة كورسات",
+     "cost": "free_partial",
+     "accr": "Thinkific",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Thinkific",
+     "id": "EARN-0022",
+     "secn": 26,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Thinkific",
+     "notes": "خطة مجانية محدودة الميزات، والمدفوعة بتوسّعها. راجع صفحة الأسعار قبل النشر.",
+     "tags": [
+      "كورسات",
+      "تعليم",
+      "محتوى"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "thinkific",
+     "n": "Thinkific",
+     "e": "Thinkific",
+     "s": "earn",
+     "c": "knowledge",
+     "d": "منصة كورسات: بتنشئ كورس أو مجتمع مدفوع على نطاقك، وتتحكم في السعر والوصول، والمنصة بتدير التسجيل والدفع.",
+     "u": "https://www.thinkific.com/",
+     "t": "منصة كورسات",
+     "l": "إنجليزي",
+     "f": "مجاني مع عمولة/رسوم",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "thinkific.com"
+   ],
+   "order": {
+    "catalog": 862,
+    "library": 480
+   }
+  },
+  {
+   "eid": "EARN-0023",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "بيع المعرفة والدورات",
+     "name": "Skillshare — التدريس",
+     "url": "https://www.skillshare.com/en/teach",
+     "desc": "منصة تعليم إبداعي بنظام اشتراك: بتنشر دروس قصيرة، وأرباحك بتتحسب من دقائق مشاهدة الطلاب لدروسك في البرنامج، مش من بيع مباشر.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة دروس",
+     "cost": "free",
+     "accr": "Skillshare",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Skillshare",
+     "id": "EARN-0023",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Skillshare",
+     "notes": "التقديم مجاني وقبول الدروس مشروط بمراجعة الجودة. الأرباح حسب مشاهدة أعضاء البرنامج، مش سعر ثابت للدرس.",
+     "tags": [
+      "تدريس",
+      "دروس",
+      "محتوى"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "skillshare",
+     "n": "Skillshare — التدريس",
+     "e": "Skillshare",
+     "s": "earn",
+     "c": "knowledge",
+     "d": "منصة تعليم إبداعي بنظام اشتراك: بتنشر دروس قصيرة، وأرباحك بتتحسب من دقائق مشاهدة الطلاب لدروسك في البرنامج، مش من بيع مباشر.",
+     "u": "https://www.skillshare.com/en/teach",
+     "t": "منصة دروس",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "skillshare.com/en/teach"
+   ],
+   "order": {
+    "catalog": 863,
+    "library": 481
+   }
+  },
+  {
+   "eid": "EARN-0024",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "بيع المعرفة والدورات",
+     "name": "Gumroad",
+     "url": "https://gumroad.com/",
+     "desc": "بيع منتجات رقمية مباشرة: بترفع ملف (كتاب، قالب، كورس، برنامج) وتحدد سعره، وبتوصلك روابط بيع وصفحة منتج من غير ما تبني موقع.",
+     "country": "global",
+     "lang": "en",
+     "type": "بيع منتجات رقمية",
+     "cost": "free",
+     "accr": "Gumroad",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Gumroad",
+     "id": "EARN-0024",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Gumroad",
+     "notes": "النشر مجاني، والمنصة بتاخد نسبة من كل عملية بيع تُعلن على موقعها.",
+     "tags": [
+      "منتجات رقمية",
+      "بيع",
+      "محتوى"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "gumroad",
+     "n": "Gumroad",
+     "e": "Gumroad",
+     "s": "earn",
+     "c": "knowledge",
+     "d": "بيع منتجات رقمية مباشرة: بترفع ملف (كتاب، قالب، كورس، برنامج) وتحدد سعره، وبتوصلك روابط بيع وصفحة منتج من غير ما تبني موقع.",
+     "u": "https://gumroad.com/",
+     "t": "بيع منتجات رقمية",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "gumroad.com"
+   ],
+   "order": {
+    "catalog": 864,
+    "library": 482
+   }
+  },
+  {
+   "eid": "EARN-0025",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "بيع المعرفة والدورات",
+     "name": "Ko-fi",
+     "url": "https://ko-fi.com/",
+     "desc": "دعم من الجمهور: صفحة بسيطة بتقبل «تبادل قهوة» واشتراكات شهرية وبيع منتجات رقمية، من غير عمولة على الدعم المباشر.",
+     "country": "global",
+     "lang": "en",
+     "type": "دعم الجمهور",
+     "cost": "free",
+     "accr": "Ko-fi",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Ko-fi",
+     "id": "EARN-0025",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Ko-fi",
+     "notes": "المنصة تعلن إن الدعم المباشر بدون عمولة؛ فيه ميزات مدفوعة اختيارية (Ko-fi Gold).",
+     "tags": [
+      "دعم",
+      "محتوى",
+      "مجتمع"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "kofi",
+     "n": "Ko-fi",
+     "e": "Ko-fi",
+     "s": "earn",
+     "c": "knowledge",
+     "d": "دعم من الجمهور: صفحة بسيطة بتقبل «تبادل قهوة» واشتراكات شهرية وبيع منتجات رقمية، من غير عمولة على الدعم المباشر.",
+     "u": "https://ko-fi.com/",
+     "t": "دعم الجمهور",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "ko-fi.com"
+   ],
+   "order": {
+    "catalog": 865,
+    "library": 483
+   }
+  },
+  {
+   "eid": "EARN-0026",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "بيع المعرفة والدورات",
+     "name": "Patreon",
+     "url": "https://www.patreon.com/",
+     "desc": "اشتراكات شهرية من الجمهور: بتعمل مستويات اشتراك بمزايا (محتوى حصري، مجتمع، ملفات)، والمعجبين بيدفعوا شهريًا أو لكل إصدار.",
+     "country": "global",
+     "lang": "en",
+     "type": "اشتراكات",
+     "cost": "free",
+     "accr": "Patreon",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Patreon",
+     "id": "EARN-0026",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Patreon",
+     "notes": "الإنشاء مجاني؛ المنصة بتاخد نسبة من الاشتراكات، وفيه نسبة إضافية على خطط معينة.",
+     "tags": [
+      "اشتراكات",
+      "محتوى",
+      "جمهور"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "patreon",
+     "n": "Patreon",
+     "e": "Patreon",
+     "s": "earn",
+     "c": "knowledge",
+     "d": "اشتراكات شهرية من الجمهور: بتعمل مستويات اشتراك بمزايا (محتوى حصري، مجتمع، ملفات)، والمعجبين بيدفعوا شهريًا أو لكل إصدار.",
+     "u": "https://www.patreon.com/",
+     "t": "اشتراكات",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "patreon.com"
+   ],
+   "order": {
+    "catalog": 866,
+    "library": 484
+   }
+  },
+  {
+   "eid": "EARN-0027",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "المحتوى والأصول الرقمية",
+     "name": "Medium Partner Program",
+     "url": "https://medium.com/creators",
+     "desc": "أرباح من الكتابة: بتنشر مقالات على Medium، والاشتراك في برنامج الشركاء بيفعّل حساب أرباح بيتوزع على الكتاب حسب تفاعل الأعضاء المشتركين مع مقالاتهم.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة كتابة",
+     "cost": "free_partial",
+     "accr": "Medium Partner Program",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Medium Partner Program",
+     "id": "EARN-0027",
+     "secn": 26,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Medium Partner Program",
+     "notes": "النشر مجاني؛ أرباح البرنامج مشروطة بأهلية الحساب وتفاعل قراء الاشتراك. مفيش سعر ثابت للمقال.",
+     "tags": [
+      "كتابة",
+      "محتوى",
+      "اشتراك"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "medium",
+     "n": "Medium Partner Program",
+     "e": "Medium Partner Program",
+     "s": "earn",
+     "c": "content",
+     "d": "أرباح من الكتابة: بتنشر مقالات على Medium، والاشتراك في برنامج الشركاء بيفعّل حساب أرباح بيتوزع على الكتاب حسب تفاعل الأعضاء المشتركين مع مقالاتهم.",
+     "u": "https://medium.com/creators",
+     "t": "منصة كتابة",
+     "l": "إنجليزي",
+     "f": "مجاني مع عمولة/رسوم",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "medium.com/creators"
+   ],
+   "order": {
+    "catalog": 867,
+    "library": 485
+   }
+  },
+  {
+   "eid": "EARN-0028",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "المحتوى والأصول الرقمية",
+     "name": "Substack",
+     "url": "https://substack.com/",
+     "desc": "نشرة بريدية بأرباح: بتفتح نشرة، والقراء بيشتركوا مجانًا أو بفلوس، والمنصة بتدير الاشتراكات المدفوعة والدفع.",
+     "country": "global",
+     "lang": "en",
+     "type": "نشرة بريدية",
+     "cost": "free",
+     "accr": "Substack",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Substack",
+     "id": "EARN-0028",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Substack",
+     "notes": "الإنشاء مجاني؛ المنصة بتاخد نسبة من الاشتراكات المدفوعة (تُعلن على موقعها).",
+     "tags": [
+      "نشرة",
+      "كتابة",
+      "اشتراكات"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "substack",
+     "n": "Substack",
+     "e": "Substack",
+     "s": "earn",
+     "c": "content",
+     "d": "نشرة بريدية بأرباح: بتفتح نشرة، والقراء بيشتركوا مجانًا أو بفلوس، والمنصة بتدير الاشتراكات المدفوعة والدفع.",
+     "u": "https://substack.com/",
+     "t": "نشرة بريدية",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "substack.com"
+   ],
+   "order": {
+    "catalog": 868,
+    "library": 486
+   }
+  },
+  {
+   "eid": "EARN-0029",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "المحتوى والأصول الرقمية",
+     "name": "Snapchat for Creators",
+     "url": "https://creators.snap.com/",
+     "desc": "برامج مبدعين سناب شات: قصص وSpotlight، وفيه برامج أرباح للمبدعين حسب الأداء والتفاعل، مع أدوات تعلّم النمو والمونتاج.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة محتوى",
+     "cost": "free",
+     "accr": "Snapchat Creators",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Snapchat Creators",
+     "id": "EARN-0029",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Snapchat Creators",
+     "notes": "الانضمام مجاني، والأرباح مشروطة بالأهلية والأداء ومتاحة في دول معينة — راجع الشروط على الموقع.",
+     "tags": [
+      "محتوى",
+      "فيديو",
+      "برامج مبدعين"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "snapcreators",
+     "n": "Snapchat for Creators",
+     "e": "Snapchat Creators",
+     "s": "earn",
+     "c": "content",
+     "d": "برامج مبدعين سناب شات: قصص وSpotlight، وفيه برامج أرباح للمبدعين حسب الأداء والتفاعل، مع أدوات تعلّم النمو والمونتاج.",
+     "u": "https://creators.snap.com/",
+     "t": "منصة محتوى",
+     "l": "متعدد",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "creators.snap.com"
+   ],
+   "order": {
+    "catalog": 869,
+    "library": 487
+   }
+  },
+  {
+   "eid": "EARN-0030",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "المحتوى والأصول الرقمية",
+     "name": "Creative Market",
+     "url": "https://creativemarket.com/",
+     "desc": "سوق أصول تصميم: بتبيع خطوط وقوالب وصور ومؤثرات، وكل منتج صفحة بسعر، والمشتري بيشتري ويحمّل مباشرة.",
+     "country": "global",
+     "lang": "en",
+     "type": "سوق أصول",
+     "cost": "free",
+     "accr": "Creative Market",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Creative Market",
+     "id": "EARN-0030",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Creative Market",
+     "notes": "فتح متجر مجاني؛ المنصة بتاخد نسبة من كل بيع. لازم تكون مالك حقوق المنتج.",
+     "tags": [
+      "تصميم",
+      "أصول",
+      "بيع"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "creativemarket",
+     "n": "Creative Market",
+     "e": "Creative Market",
+     "s": "earn",
+     "c": "content",
+     "d": "سوق أصول تصميم: بتبيع خطوط وقوالب وصور ومؤثرات، وكل منتج صفحة بسعر، والمشتري بيشتري ويحمّل مباشرة.",
+     "u": "https://creativemarket.com/",
+     "t": "سوق أصول",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "creativemarket.com"
+   ],
+   "order": {
+    "catalog": 870,
+    "library": 488
+   }
+  },
+  {
+   "eid": "EARN-0031",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "المحتوى والأصول الرقمية",
+     "name": "Redbubble",
+     "url": "https://www.redbubble.com/",
+     "desc": "طباعة عند الطلب: بترفع تصميمك، والمنصة تطبعه على تيشيرتات وأكواب وملصقات وتبيعه وتشحنه، وأرباحك نسبة على كل قطعة.",
+     "country": "global",
+     "lang": "en",
+     "type": "طباعة عند الطلب",
+     "cost": "free",
+     "accr": "Redbubble",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Redbubble",
+     "id": "EARN-0031",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Redbubble",
+     "notes": "الرفع مجاني ومفيش مخزون؛ أرباحك هامش تحدده فوق تكلفة الطباعة.",
+     "tags": [
+      "تصميم",
+      "منتجات",
+      "بدون مخزون"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "redbubble",
+     "n": "Redbubble",
+     "e": "Redbubble",
+     "s": "earn",
+     "c": "content",
+     "d": "طباعة عند الطلب: بترفع تصميمك، والمنصة تطبعه على تيشيرتات وأكواب وملصقات وتبيعه وتشحنه، وأرباحك نسبة على كل قطعة.",
+     "u": "https://www.redbubble.com/",
+     "t": "طباعة عند الطلب",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "redbubble.com"
+   ],
+   "order": {
+    "catalog": 871,
+    "library": 489
+   }
+  },
+  {
+   "eid": "EARN-0032",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "المحتوى والأصول الرقمية",
+     "name": "Printful",
+     "url": "https://www.printful.com/",
+     "desc": "طباعة عند الطلب للمتاجر: بتربط متجرك (Etsy أو متجرك) بالمنصة، وهي تطبع وتشحن الطلب باسمك، وبتدفع تكلفة التصنيع بس.",
+     "country": "global",
+     "lang": "en",
+     "type": "طباعة عند الطلب",
+     "cost": "free",
+     "accr": "Printful",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Printful",
+     "id": "EARN-0032",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Printful",
+     "notes": "التسجيل مجاني؛ بتدفع تكلفة الطباعة والشحن لكل طلب، وربحك من الفرق في السعر.",
+     "tags": [
+      "طباعة",
+      "متجر",
+      "بدون مخزون"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "printful",
+     "n": "Printful",
+     "e": "Printful",
+     "s": "earn",
+     "c": "content",
+     "d": "طباعة عند الطلب للمتاجر: بتربط متجرك (Etsy أو متجرك) بالمنصة، وهي تطبع وتشحن الطلب باسمك، وبتدفع تكلفة التصنيع بس.",
+     "u": "https://www.printful.com/",
+     "t": "طباعة عند الطلب",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "printful.com"
+   ],
+   "order": {
+    "catalog": 872,
+    "library": 490
+   }
+  },
+  {
+   "eid": "EARN-0033",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "المحتوى والأصول الرقمية",
+     "name": "AudioJungle — Envato",
+     "url": "https://audiojungle.net/",
+     "desc": "بيع موسيقى ومؤثرات صوتية: بترفع مقاطع بترخيص واضح، والمشترين (منتجو فيديو وشركات) بيرخّصوا المقطع، وأرباحك نسبة من كل ترخيص.",
+     "country": "global",
+     "lang": "en",
+     "type": "بيع أصول صوتية",
+     "cost": "free",
+     "accr": "AudioJungle",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "AudioJungle",
+     "id": "EARN-0033",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "AudioJungle",
+     "notes": "من أسواق Envato؛ الرفع مجاني والأرباح نسبة من الترخيص. لازم تمتلك حقوق الموسيقى والمؤثرات.",
+     "tags": [
+      "موسيقى",
+      "أصول",
+      "بيع"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "audiojungle",
+     "n": "AudioJungle — Envato",
+     "e": "AudioJungle",
+     "s": "earn",
+     "c": "content",
+     "d": "بيع موسيقى ومؤثرات صوتية: بترفع مقاطع بترخيص واضح، والمشترين (منتجو فيديو وشركات) بيرخّصوا المقطع، وأرباحك نسبة من كل ترخيص.",
+     "u": "https://audiojungle.net/",
+     "t": "بيع أصول صوتية",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "audiojungle.net"
+   ],
+   "order": {
+    "catalog": 873,
+    "library": 491
+   }
+  },
+  {
+   "eid": "EARN-0034",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "التسويق بالعمولة",
+     "name": "Amazon Associates",
+     "url": "https://affiliate-program.amazon.com/",
+     "desc": "تسويق بالعمولة الرسمي من أمازون: بتحط روابط منتجات في محتواك، ولو حد اشترى من الرابط بتاخد عمولة معلنة على سعر المنتج.",
+     "country": "global",
+     "lang": "en",
+     "type": "تسويق بالعمولة",
+     "cost": "free",
+     "accr": "Amazon Associates",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Amazon Associates",
+     "id": "EARN-0034",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Amazon Associates",
+     "notes": "الانضمام مجاني ومشروط بحد أدنى للمبيعات في أول فترة؛ العمولة نسب معلنة على الموقع ومختلفة بحسب القسم.",
+     "tags": [
+      "عمولة",
+      "أمازون",
+      "محتوى"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "amazonassoc",
+     "n": "Amazon Associates",
+     "e": "Amazon Associates",
+     "s": "earn",
+     "c": "affiliate",
+     "d": "تسويق بالعمولة الرسمي من أمازون: بتحط روابط منتجات في محتواك، ولو حد اشترى من الرابط بتاخد عمولة معلنة على سعر المنتج.",
+     "u": "https://affiliate-program.amazon.com/",
+     "t": "تسويق بالعمولة",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "affiliate-program.amazon.com"
+   ],
+   "order": {
+    "catalog": 874,
+    "library": 492
+   }
+  },
+  {
+   "eid": "EARN-0035",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "اختبار المواقع والتطبيقات",
+     "name": "UserTesting — اختبر مواقع",
+     "url": "https://www.usertesting.com/get-paid-to-test",
+     "desc": "اختبار مواقع وتطبيقات: بتسجّل كمختبِر، وبتنفّذ مهام مسجّلة بصوتك على مواقع العملاء، والعميل بيقبل أو يرفض التسجيل، والمقبول بياخد مقابل مالي.",
+     "country": "global",
+     "lang": "en",
+     "type": "اختبار مواقع",
+     "cost": "free",
+     "accr": "UserTesting",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "UserTesting",
+     "id": "EARN-0035",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "UserTesting",
+     "notes": "التسجيل مجاني ومفيش رسوم؛ الدفع لكل اختبار مقبول، والقبول مش مضمون. لازم مايك وإنترنت ومستوى إنجليزي.",
+     "tags": [
+      "اختبار",
+      "واجهات",
+      "دفع لكل مهمة"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "usertesting",
+     "n": "UserTesting — اختبر مواقع",
+     "e": "UserTesting",
+     "s": "earn",
+     "c": "testing",
+     "d": "اختبار مواقع وتطبيقات: بتسجّل كمختبِر، وبتنفّذ مهام مسجّلة بصوتك على مواقع العملاء، والعميل بيقبل أو يرفض التسجيل، والمقبول بياخد مقابل مالي.",
+     "u": "https://www.usertesting.com/get-paid-to-test",
+     "t": "اختبار مواقع",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "usertesting.com/get-paid-to-test"
+   ],
+   "order": {
+    "catalog": 875,
+    "library": 493
+   }
+  },
+  {
+   "eid": "EARN-0036",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "الوظائف عن بُعد",
+     "name": "FlexJobs",
+     "url": "https://www.flexjobs.com/",
+     "desc": "لوحة وظائف عن بعد مدفوعة: كل إعلان بيتم فحصه يدويًا لاستبعاد الوظائف الوهمية، والاشتراك الشهري أو السنوي هو اللي بيفتح التقديم.",
+     "country": "global",
+     "lang": "en",
+     "type": "لوحة وظائف",
+     "cost": "paid",
+     "accr": "FlexJobs",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "FlexJobs",
+     "id": "EARN-0036",
+     "secn": 26,
+     "cost_ar": "مدفوع",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "FlexJobs",
+     "notes": "الموقع مدفوع صريح: مفيش تقديم من غير اشتراك. الميزة إن الإعلانات مفحوصة ومفيش إعلانات مموّلة.",
+     "tags": [
+      "وظائف",
+      "عن بعد",
+      "مدفوع"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "flexjobs",
+     "n": "FlexJobs",
+     "e": "FlexJobs",
+     "s": "earn",
+     "c": "remote",
+     "d": "لوحة وظائف عن بعد مدفوعة: كل إعلان بيتم فحصه يدويًا لاستبعاد الوظائف الوهمية، والاشتراك الشهري أو السنوي هو اللي بيفتح التقديم.",
+     "u": "https://www.flexjobs.com/",
+     "t": "لوحة وظائف",
+     "l": "إنجليزي",
+     "f": "مدفوع",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "flexjobs.com"
+   ],
+   "order": {
+    "catalog": 876,
+    "library": 494
+   }
+  },
+  {
+   "eid": "EARN-0037",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "الوظائف عن بُعد",
+     "name": "Wellfound",
+     "url": "https://wellfound.com/",
+     "desc": "وظائف الشركات الناشئة: بروفايل واحد بيتقدّم بيه لشركات ناشئة، والإعلانات بتوضح المرحلة والراتب ونسبة الأسهم لو موجودة.",
+     "country": "global",
+     "lang": "en",
+     "type": "لوحة وظائف",
+     "cost": "free",
+     "accr": "Wellfound",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Wellfound",
+     "id": "EARN-0037",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Wellfound",
+     "notes": "التسجيل والتقديم مجاني؛ كتير من الوظائف عن بعد أو هجين.",
+     "tags": [
+      "وظائف",
+      "شركات ناشئة",
+      "عن بعد"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "wellfound",
+     "n": "Wellfound",
+     "e": "Wellfound",
+     "s": "earn",
+     "c": "remote",
+     "d": "وظائف الشركات الناشئة: بروفايل واحد بيتقدّم بيه لشركات ناشئة، والإعلانات بتوضح المرحلة والراتب ونسبة الأسهم لو موجودة.",
+     "u": "https://wellfound.com/",
+     "t": "لوحة وظائف",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "wellfound.com"
+   ],
+   "order": {
+    "catalog": 877,
+    "library": 495
+   }
+  },
+  {
+   "eid": "EARN-0038",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "الوظائف عن بُعد",
+     "name": "Remotive",
+     "url": "https://remotive.com/",
+     "desc": "لوحة وظائف عن بعد: إعلانات مفحوصة بأقسام تخصص، واشتراك مجاني بيوصلك الوظائف الجديدة بدري قبل نشرها للعموم.",
+     "country": "global",
+     "lang": "en",
+     "type": "لوحة وظائف",
+     "cost": "free",
+     "accr": "Remotive",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Remotive",
+     "id": "EARN-0038",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Remotive",
+     "notes": "التصفح والتقديم مجاني؛ فيه خدمة اشتراك اختيارية لتقديم الطلبات بدري.",
+     "tags": [
+      "وظائف",
+      "عن بعد",
+      "مفحوصة"
+     ],
+     "added": "2026-12-21"
+    }
+   },
+   "links": [
+    "remotive.com"
+   ],
+   "order": {
+    "catalog": 878
+   },
+   "group": "remotive.com"
+  },
+  {
+   "eid": "EARN-0039",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "الوظائف عن بُعد",
+     "name": "Himalayas",
+     "url": "https://himalayas.app/",
+     "desc": "لوحة وظائف عن بعد: بتجمع الوظائف العالمية مع فلترة بالدولة والمنطقة الزمنية، وأدوات مطابقة بالذكاء الاصطناعي للسيرة الذاتية.",
+     "country": "global",
+     "lang": "en",
+     "type": "لوحة وظائف",
+     "cost": "free",
+     "accr": "Himalayas",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Himalayas",
+     "id": "EARN-0039",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Himalayas",
+     "notes": "التصفح والتقديم مجاني؛ التقديم بيتم على موقع الشركة.",
+     "tags": [
+      "وظائف",
+      "عن بعد",
+      "عالمي"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "himalayas",
+     "n": "Himalayas",
+     "e": "Himalayas",
+     "s": "earn",
+     "c": "remote",
+     "d": "لوحة وظائف عن بعد: بتجمع الوظائف العالمية مع فلترة بالدولة والمنطقة الزمنية، وأدوات مطابقة بالذكاء الاصطناعي للسيرة الذاتية.",
+     "u": "https://himalayas.app/",
+     "t": "لوحة وظائف",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "himalayas.app"
+   ],
+   "order": {
+    "catalog": 879,
+    "library": 497
+   }
+  },
+  {
+   "eid": "EARN-0040",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "مجتمعات ومراجع موثوقة",
+     "name": "Indie Hackers",
+     "url": "https://www.indiehackers.com/",
+     "desc": "مجتمع مؤسسي المشاريع الصغيرة: قصص وأرقام حقيقية لمشاريع ومدخولات، ونقاشات عن التسعير والتسويق والبناء بأدوات بسيطة.",
+     "country": "global",
+     "lang": "en",
+     "type": "مجتمع",
+     "cost": "free",
+     "accr": "Indie Hackers",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Indie Hackers",
+     "id": "EARN-0040",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Indie Hackers",
+     "notes": "القراءة والمشاركة مجانية؛ مصدر للتعلّم والتحقق من الأفكار، مش مصدر دخل في حد ذاته.",
+     "tags": [
+      "مجتمع",
+      "مشاريع",
+      "تعلّم"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "indiehackers",
+     "n": "Indie Hackers",
+     "e": "Indie Hackers",
+     "s": "earn",
+     "c": "community",
+     "d": "مجتمع مؤسسي المشاريع الصغيرة: قصص وأرقام حقيقية لمشاريع ومدخولات، ونقاشات عن التسعير والتسويق والبناء بأدوات بسيطة.",
+     "u": "https://www.indiehackers.com/",
+     "t": "مجتمع",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "indiehackers.com"
+   ],
+   "order": {
+    "catalog": 880,
+    "library": 498
+   }
+  },
+  {
+   "eid": "EARN-0041",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "مجتمعات ومراجع موثوقة",
+     "name": "Product Hunt",
+     "url": "https://www.producthunt.com/",
+     "desc": "مجتمع إطلاق المنتجات: بتنشر منتجك، والمجتمع بيصوّت ويتعليق، والظهور في القائمة بيجيب زوار ومستخدمين أوليين.",
+     "country": "global",
+     "lang": "en",
+     "type": "مجتمع",
+     "cost": "free",
+     "accr": "Product Hunt",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "Product Hunt",
+     "id": "EARN-0041",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "Product Hunt",
+     "notes": "النشر مجاني؛ الفايدة تسويقية (زوار ومستخدمون أوليون) مش دخل مباشر.",
+     "tags": [
+      "مجتمع",
+      "تسويق",
+      "منتجات"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "producthunt",
+     "n": "Product Hunt",
+     "e": "Product Hunt",
+     "s": "earn",
+     "c": "community",
+     "d": "مجتمع إطلاق المنتجات: بتنشر منتجك، والمجتمع بيصوّت ويتعليق، والظهور في القائمة بيجيب زوار ومستخدمين أوليين.",
+     "u": "https://www.producthunt.com/",
+     "t": "مجتمع",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "producthunt.com"
+   ],
+   "order": {
+    "catalog": 881,
+    "library": 499
+   }
+  },
+  {
+   "eid": "EARN-0042",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "مجتمعات ومراجع موثوقة",
+     "name": "r/beermoney",
+     "url": "https://www.reddit.com/r/beermoney/",
+     "desc": "مجتمع على Reddit بيناقش طرق دخل صغيرة موثوقة (اختبارات، استبيانات، مهام مصغرة) وبيحذّر من النصب، وده مكان كويس لفحص أي موقع قبل التسجيل فيه.",
+     "country": "global",
+     "lang": "en",
+     "type": "مجتمع",
+     "cost": "free",
+     "accr": "r/beermoney",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "r/beermoney",
+     "id": "EARN-0042",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "r/beermoney",
+     "notes": "مجتمع مرجعي للنقاش والتحذير، مش منصة دفع. استخدمه للتحقق من أي موقع قبل ما تسجّل.",
+     "tags": [
+      "مجتمع",
+      "تحذيرات",
+      "مرجع"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "beermoney",
+     "n": "r/beermoney",
+     "e": "r/beermoney",
+     "s": "earn",
+     "c": "community",
+     "d": "مجتمع على Reddit بيناقش طرق دخل صغيرة موثوقة (اختبارات، استبيانات، مهام مصغرة) وبيحذّر من النصب، وده مكان كويس لفحص أي موقع قبل التسجيل فيه.",
+     "u": "https://www.reddit.com/r/beermoney/",
+     "t": "مجتمع",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "reddit.com/r/beermoney"
+   ],
+   "order": {
+    "catalog": 882,
+    "library": 500
+   }
+  },
+  {
+   "eid": "EARN-0043",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "مجتمعات ومراجع موثوقة",
+     "name": "r/freelance",
+     "url": "https://www.reddit.com/r/freelance/",
+     "desc": "مجتمع على Reddit للمستقلين: أسئلة عن التسعير والعقود والعملاء، وتجارب حقيقية مع المنصات، ونقاشات عن أفضل الممارسات.",
+     "country": "global",
+     "lang": "en",
+     "type": "مجتمع",
+     "cost": "free",
+     "accr": "r/freelance",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "r/freelance",
+     "id": "EARN-0043",
+     "secn": 26,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "r/freelance",
+     "notes": "مجتمع مرجعي مجاني؛ مفيد قبل اختيار منصة أو تسعير خدمة.",
+     "tags": [
+      "مجتمع",
+      "عمل حر",
+      "مرجع"
+     ],
+     "added": "2026-12-21"
+    },
+    "library": {
+     "id": "rfreelance",
+     "n": "r/freelance",
+     "e": "r/freelance",
+     "s": "earn",
+     "c": "community",
+     "d": "مجتمع على Reddit للمستقلين: أسئلة عن التسعير والعقود والعملاء، وتجارب حقيقية مع المنصات، ونقاشات عن أفضل الممارسات.",
+     "u": "https://www.reddit.com/r/freelance/",
+     "t": "مجتمع",
+     "l": "إنجليزي",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-21",
+     "st": "تم التحقق"
+    }
+   },
+   "links": [
+    "reddit.com/r/freelance"
+   ],
+   "order": {
+    "catalog": 883,
+    "library": 501
+   }
+  },
+  {
+   "eid": "EARN-0044",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "EARN",
+     "sub": "العمل الحر",
+     "name": "PeoplePerHour",
+     "url": "https://www.peopleperhour.com/",
+     "desc": "سوق خدمات بريطاني: بتنشر «عرض خدمة» بسعر وتسليم، أو بتقدّم على مشاريع منشورة، والدفع بيمر عبر المنصة بعد قبول العميل.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة خدمات",
+     "cost": "free_partial",
+     "accr": "PeoplePerHour",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
+     "en": "PeoplePerHour",
+     "id": "EARN-0044",
+     "secn": 26,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "provider": "PeoplePerHour",
+     "notes": "التسجيل مجاني؛ عدد العروض المجانية محدود شهريًا والخطط المدفوعة بتوسّعه، والمنصة بتاخد عمولة. مُدرج كذلك في قسم الوظائف (JOB-0012).",
+     "tags": [
+      "عمل حر",
+      "خدمات",
+      "عالمي"
+     ],
+     "added": "2026-12-21",
+     "also": [
+      "JOB"
+     ]
+    }
+   },
+   "links": [
+    "peopleperhour.com"
+   ],
+   "order": {
+    "catalog": 884
+   },
+   "group": "peopleperhour.com"
   }
  ],
  "counts": {
-  "entries": 857,
-  "library_records": 474,
-  "catalog_records": 857,
-  "matched_exact": 470,
+  "entries": 885,
+  "library_records": 502,
+  "catalog_records": 885,
+  "matched_exact": 498,
   "matched_by_name": 4,
   "library_only": 0,
-  "shared_link_groups": 11
+  "shared_link_groups": 13
  }
 }
