@@ -31,6 +31,8 @@ from datetime import datetime, timedelta, timezone
 
 CAIRO = timezone(timedelta(hours=2))  # the feed's dates are written in Cairo time
 
+from gen_feed import with_group_line
+
 QUEUE = 'data/post_queue.json'
 MANUAL = 'data/feed_manual.json'
 
@@ -75,6 +77,9 @@ def entry_for(slot, dt, now):
     desc = (slot.get('description') or '').strip()
     if not desc:
         raise SystemExit('slot %s has no description (the post text)' % slot['guid'])
+    # every post on the page ends with the group line, including a slot queued
+    # before that rule existed; with_group_line never adds it twice
+    desc = with_group_line(desc)
     return {
         'guid': slot['guid'],
         'title': (slot.get('title') or '').strip() or 'مكتبة عز للذكاء الاصطناعي',

@@ -23,6 +23,8 @@ import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime
 
+from gen_feed import with_group_line
+
 QUEUE = 'data/post_queue.json'
 MANUAL = 'data/feed_manual.json'
 
@@ -60,7 +62,9 @@ def main(argv):
         'title': field(item, 'title'),
         'link': field(item, 'link'),
         'image': image,
-        'description': field(item, 'description'),
+        # the caption as the marketing agent wrote it, plus the one fixed last
+        # line every post on the page ends with (the library group link)
+        'description': with_group_line(field(item, 'description')),
         'state': 'pending',
     }
     if not slot['guid'] or not slot['description']:
