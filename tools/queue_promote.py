@@ -124,6 +124,8 @@ def main(argv):
                  for s in queue['slots'] if s.get('state', 'pending') == 'pending'), default='none')))
         return 0
 
+    retired = set(queue.get('retired_guids', []))
+    due = [s for s in due if s['guid'] not in retired]
     manual = load_manual()
     taken = {x.get('guid') for x in manual}
     for slot in due:
