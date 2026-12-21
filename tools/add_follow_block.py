@@ -11,6 +11,7 @@ block is left alone.
     python3 tools/add_follow_block.py --check    # exit 1 if any page is missing it
 """
 import os
+import re
 import sys
 
 SITE = 'https://ezz-library.pages.dev/'
@@ -55,34 +56,59 @@ def pages(root='.'):
                 yield os.path.join(base, f)
 
 
+def anchor(html):
+    """Where the block goes: right before the copyright line, so the footer ends
+    on the copyright and not on the block. Falls back to the end of the footer,
+    then to the end of the body, for a page with no copyright line."""
+    i = html.rfind('\u00a9')
+    if i != -1:
+        # the block goes before the element that carries the copyright, not
+        # inside it: take the nearest block-level tag that opens before it
+        best = -1
+        for m in re.finditer(r'<(div|p|section)[\s>]', html[:i]):
+            best = m.start()
+        if best != -1:
+            return best
+        j = html.rfind('<', 0, i)
+        if j != -1:
+            return j
+    j = html.rfind('</footer>')
+    if j != -1:
+        return j
+    return html.rfind('</body>')
+
+
 def main(argv):
     check = '--check' in argv
     missing, done, skipped = [], 0, 0
     for path in sorted(pages('.')):
         with open(path, encoding='utf-8') as f:
             html = f.read()
+        before = html
+        # drop an older copy of the block, so the run can move it
+        html = html.replace(FOOTER, '').replace(HOME, '')
         if 'data-ezz-follow' in html:
             skipped += 1
             continue
-        missing.append(path)
-        if check:
+        pos = anchor(html)
+        if pos == -1:
             continue
         block = HOME if path == './index.html' else FOOTER
-        if '</footer>' in html:
-            html = html.replace('</footer>', block + '</footer>', 1)
-        elif '</body>' in html:
-            html = html.replace('</body>', block + '</body>', 1)
-        else:
+        html = html[:pos] + block + html[pos:]
+        if html == before:
+            continue
+        missing.append(path)
+        if check:
             continue
         with open(path, 'w', encoding='utf-8') as f:
             f.write(html)
         done += 1
     if check:
-        print('%d page(s) without the block' % len(missing))
+        print('%d page(s) would change' % len(missing))
         for m in missing[:20]:
             print('  ', m)
         return 1 if missing else 0
-    print('added to %d page(s), %d already had it' % (done, skipped))
+    print('placed the block on %d page(s)' % done)
     return 0
 
 
