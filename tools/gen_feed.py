@@ -109,6 +109,18 @@ def caption(d, info, stats):
     return '\n'.join(lines)
 
 
+def parsed_pubdate(text):
+    """'Mon, 21 Dec 2026 07:55:00 +0200' -> an aware datetime. The feed is sorted
+    on this, never on the string, and a bad date stops the build instead of
+    quietly landing the item in the wrong place."""
+    for fmt in ('%a, %d %b %Y %H:%M:%S %z', '%a, %d %b %Y %H:%M:%S'):
+        try:
+            return datetime.strptime(text.strip(), fmt)
+        except ValueError:
+            continue
+    raise SystemExit('unreadable pubDate: %r' % text)
+
+
 def pubdate(d):
     dt = datetime.strptime(d, '%Y-%m-%d').replace(hour=20)
     return dt.strftime('%a, %d %b %Y %H:%M:%S +0200')
@@ -173,8 +185,12 @@ def build():
         })
     for d, it in enumerate(items):
         it['pubdate'] = pubdate(it['date'])
-    # hand-published announcements ride in front, newest first
-    items = sorted(manual_items(), key=lambda x: x['pubdate'], reverse=True) + items
+    # one order for the whole feed: newest pubDate first. Sorting the raw pubDate
+    # strings put "Sun, 20 Dec" above "Mon, 21 Dec" (S before M), so a new item
+    # could land below yesterday's and an RSS trigger reading the top item would
+    # find nothing new. Parse the date and sort on it, every time, for every item.
+    items = items + manual_items()
+    items.sort(key=lambda it: parsed_pubdate(it['pubdate']), reverse=True)
     if not items:
         raise SystemExit('the feed would be empty: no daily records and no manual items')
 
