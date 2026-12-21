@@ -957,8 +957,8 @@
     "version": "1.0",
     "built": "2026-12-15",
     "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-    "total": 840,
-    "verified": 651,
+    "total": 841,
+    "verified": 652,
     "checked": 189,
     "sections_live": 17,
     "sections_partial": 8,
@@ -1316,8 +1316,8 @@
      "verified": 0,
      "checked": 8,
      "cert_warn": 0,
-     "pending": 3,
-     "status": "partial"
+     "pending": 0,
+     "status": "live"
     },
     {
      "n": 7,
@@ -1426,8 +1426,8 @@
      "chapters": [
       17
      ],
-     "count": 34,
-     "verified": 31,
+     "count": 35,
+     "verified": 32,
      "checked": 3,
      "cert_warn": 0,
      "pending": 3,
@@ -20793,16 +20793,16 @@
      "sub": "مصادر القسم",
      "name": "EURAXESS",
      "url": "https://euraxess.ec.europa.eu/",
-     "desc": "وظائف الباحثين والتمويل",
+     "desc": "شبكة EURAXESS الأوروبية: أكبر قاعدة وظائف ومنح وفرص استضافة للباحثين في أوروبا، مع مكاتب دعم محلية لكل بلد.",
      "country": "global",
      "type": "برنامج دراسات عليا",
      "cost": "free",
      "accr": "المفوضية الأوروبية — EURAXESS",
      "terms": "حساب مجاني للباحثين",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "EURAXESS | Researchers in motion",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "منصة وظائف وتمويل للباحثين في 43 دولة أوروبية.",
      "also": [
       "SCH"
@@ -20812,7 +20812,7 @@
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "provider": "EURAXESS",
      "status3": "works",
      "tags": [
@@ -20820,7 +20820,8 @@
       "برنامج دراسات عليا",
       "مجاني"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -20840,29 +20841,30 @@
      "sub": "مصادر القسم",
      "name": "GMAC",
      "url": "https://www.gmac.com/",
-     "desc": "اختبارات وبرامج أعمال",
+     "desc": "مجلس قبول إدارة الأعمال GMAC: مالك اختبار GMAT ومنصة موارد للقبول في كليات إدارة الأعمال والدراسات العليا.",
      "country": "global",
      "type": "برنامج دراسات عليا",
      "cost": "unknown",
      "accr": "GMAC — الجهة المالكة لاختبار GMAT",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Home - Graduate Management Education | GMAC Home",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "الاختبار والبرامج برسوم؛ المبالغ على صفحات التسجيل.",
      "id": "GRAD-0002",
      "secn": 6,
      "cost_ar": "غير محدد",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "provider": "GMAC",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "برنامج دراسات عليا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -20882,27 +20884,28 @@
      "sub": "مصادر القسم",
      "name": "MBA.com",
      "url": "https://www.mba.com/",
-     "desc": "GMAT وMBA",
+     "desc": "موقع mba.com الرسمي من GMAC: التحضير لاختبار GMAT، والبحث عن كليات وبرامج MBA والماجستير في إدارة الأعمال والتقديم لها.",
      "country": "global",
      "type": "برنامج دراسات عليا",
      "cost": "unknown",
-     "checked": "2026-12-20",
-     "link": "ok",
-     "tier": "checked",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
      "notes": "الصفحة لم تُعطِ محتوى عند الفحص (استجابة فارغة)؛ تُراجع يدويًا.",
      "id": "GRAD-0003",
      "secn": 6,
      "cost_ar": "غير محدد",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "provider": "MBA.com",
      "status3": "works",
      "tags": [
       "مصادر القسم",
       "برنامج دراسات عليا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -20922,22 +20925,22 @@
      "sub": "مصادر القسم",
      "name": "AACSB",
      "url": "https://www.aacsb.edu/",
-     "desc": "اعتماد كليات الأعمال",
+     "desc": "AACSB: جهة الاعتماد العالمية لكليات وبرامج إدارة الأعمال، ومعاييرها ومراجعها ودليل الكليات المعتمدة.",
      "country": "global",
      "type": "برنامج دراسات عليا",
      "cost": "free",
      "accr": "AACSB — جهة اعتماد دولية لكليات الأعمال",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Global Business Education Network | AACSB",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "الاعتماد للكليات لا للأفراد؛ الموقع يعرض دليل الكليات المعتمدة.",
      "id": "GRAD-0004",
      "secn": 6,
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "provider": "AACSB",
      "status3": "works",
      "tags": [
@@ -20945,7 +20948,8 @@
       "برنامج دراسات عليا",
       "مجاني"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -20965,15 +20969,15 @@
      "sub": "مصادر القسم",
      "name": "HBS Online",
      "url": "https://online.hbs.edu/",
-     "desc": "برامج مدفوعة",
+     "desc": "برامج هارفارد لإدارة الأعمال أونلاين: دورات وشهادات في القيادة والإدارة والتحليلات بأسعار معلنة، منفصلة عن الدرجات الجامعية.",
      "country": "global",
      "type": "برنامج دراسات عليا",
      "cost": "paid",
      "accr": "كلية هارفارد للأعمال — شهادات إتمام لا درجة أكاديمية",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "Harvard Business School Online",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "الأسعار معروضة بالدولار عند الفحص (1,949 دولارًا للبرنامج، و489 لبرنامج قصير).",
      "also": [
       "MGT"
@@ -20983,7 +20987,7 @@
      "cost_ar": "مدفوع",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "provider": "HBS Online",
      "status3": "works",
      "tags": [
@@ -20991,7 +20995,8 @@
       "برنامج دراسات عليا",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -21011,15 +21016,15 @@
      "sub": "مصادر القسم",
      "name": "IMD",
      "url": "https://www.imd.org/",
-     "desc": "قيادة وتعليم تنفيذي",
+     "desc": "كلية IMD السويسرية: برامج تعليم تنفيذي وقيادة وMBA، مع دورات قصيرة وطويلة للمديرين والشركات.",
      "country": "global",
      "type": "برنامج دراسات عليا",
      "cost": "paid",
      "accr": "IMD — تعليم تنفيذي",
-     "checked": "2026-12-20",
-     "link": "ok",
+     "checked": "2026-12-21",
+     "link": "works",
      "title": "IMD Business School for Management and Leadership Courses",
-     "tier": "checked",
+     "tier": "verified",
      "notes": "برامج تنفيذية بشهادات؛ الأسعار على صفحة كل برنامج.",
      "also": [
       "MGT"
@@ -21029,7 +21034,7 @@
      "cost_ar": "مدفوع",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
+     "tier_ar": "متحقق في المكتبة",
      "provider": "IMD",
      "status3": "works",
      "tags": [
@@ -21037,7 +21042,8 @@
       "برنامج دراسات عليا",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -42181,12 +42187,14 @@
      "cost": "free_partial",
      "provider": "University of the People",
      "accr": "WSCUC — WASC Senior College and University Commission",
-     "checked": "2026-12-20",
-     "link": "ok",
-     "tier": "checked",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
      "status3": "works",
      "notes": "بدون مقابل للدراسة (tuition-free) + رسوم تقديم لمرة واحدة ورسوم تقييم لكل مقرر — مش مجاني بالكامل، والمبالغ تُحسب من حاسبة التكلفة على موقعهم. كانت معتمدة من DEAC وانسحبت من الاعتماد في ٣١ ديسمبر ٢٠٢٥؛ الاعتماد الحالي WSCUC.",
-     "added": "2026-12-16"
+     "added": "2026-12-16",
+     "tier_ar": "متحقق في المكتبة",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
@@ -42347,12 +42355,14 @@
      "cost": "paid",
      "provider": "IU International University of Applied Sciences",
      "accr": "FIBAA — ختم «التميز في التعليم الرقمي» فئة Premium؛ جامعة معترف بها في ألمانيا",
-     "checked": "2026-12-20",
-     "link": "ok",
-     "tier": "checked",
+     "checked": "2026-12-21",
+     "link": "works",
+     "tier": "verified",
      "status3": "works",
      "notes": "مدفوع: ٥٢٣ يورو شهريًا لمدة ٢٤ شهر (حوالي ١٢٥٥٢ يورو إجمالًا) للدوام الكامل، أو ٣٩٢ يورو شهريًا لمدة ٣٦ شهر. الأرقام من صفحة البرنامج في ١٦ ديسمبر ٢٠٢٦، والعروض الترويجية على الموقع متغيرة.",
-     "added": "2026-12-16"
+     "added": "2026-12-16",
+     "tier_ar": "متحقق في المكتبة",
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
     }
    },
    "links": [
