@@ -4,82 +4,403 @@
       "id": "saylor-university-free-courses",
       "kind": "course",
       "section": "A",
-      "name": { "ar": "Saylor University — دورات جامعية مجانية بشهادة إتمام مجانية قابلة للتحقق", "en": "Saylor University — free courses with free verifiable certificates" },
+      "name": {
+        "ar": "Saylor University — دورات جامعية مجانية بشهادة إتمام مجانية قابلة للتحقق",
+        "en": "Saylor University — free courses with free verifiable certificates"
+      },
       "org_id": "saylor",
-      "country_ids": ["global"],
+      "country_ids": [
+        "global"
+      ],
       "organizer_type": "platform",
-      "field_ids": ["programming", "data", "business", "finance", "statistics", "marketing", "english", "languages", "public-admin", "it"],
-      "language_ids": ["en"],
-      "summary": { "ar": "منصة تعليمية غير ربحية تقدم دورات جامعية مجانية بالكامل. من يكمل الدورة يحصل على شهادة إتمام مجانية قابلة للتحقق برقم شهادة فريد، تتضمن الساعات التقديرية ووحدات التعليم المستمر والدرجة." },
-      "objectives": { "ar": ["دراسة مواد جامعية مجانًا", "الحصول على شهادة إتمام مجانية قابلة للتحقق"] },
-      "skills": { "ar": ["بحسب الدورة: البرمجة، تحليل البيانات، الإحصاء، الإدارة، المالية، التسويق"] },
-      "audience": { "ar": ["الطلاب", "الخريجون", "الموظفون الراغبون في تطوير مهاراتهم"] },
-      "qualification": { "ar": "غير مطلوب" },
-      "conditions": { "ar": ["إنشاء حساب مجاني", "إتمام الدورة والاختبارات"] },
-      "age": { "ar": "غير معلن" },
-      "experience": { "ar": "غير مطلوبة" },
-      "duration": { "ar": "دراسة ذاتية — كل دورة تحدد ساعاتها التقديرية" },
+      "field_ids": [
+        "programming",
+        "data",
+        "business",
+        "finance",
+        "statistics",
+        "marketing",
+        "english",
+        "languages",
+        "public-admin",
+        "it"
+      ],
+      "language_ids": [
+        "en"
+      ],
+      "summary": {
+        "ar": "منصة تعليمية غير ربحية تقدم دورات جامعية مجانية بالكامل. من يكمل الدورة يحصل على شهادة إتمام مجانية قابلة للتحقق برقم شهادة فريد، تتضمن الساعات التقديرية ووحدات التعليم المستمر والدرجة."
+      },
+      "objectives": {
+        "ar": [
+          "دراسة مواد جامعية مجانًا",
+          "الحصول على شهادة إتمام مجانية قابلة للتحقق"
+        ]
+      },
+      "skills": {
+        "ar": [
+          "بحسب الدورة: البرمجة، تحليل البيانات، الإحصاء، الإدارة، المالية، التسويق"
+        ]
+      },
+      "audience": {
+        "ar": [
+          "الطلاب",
+          "الخريجون",
+          "الموظفون الراغبون في تطوير مهاراتهم"
+        ]
+      },
+      "qualification": {
+        "ar": "غير مطلوب"
+      },
+      "conditions": {
+        "ar": [
+          "إنشاء حساب مجاني",
+          "إتمام الدورة والاختبارات"
+        ]
+      },
+      "age": {
+        "ar": "غير معلن"
+      },
+      "experience": {
+        "ar": "غير مطلوبة"
+      },
+      "duration": {
+        "ar": "دراسة ذاتية — كل دورة تحدد ساعاتها التقديرية"
+      },
       "hours": null,
       "mode": "online",
-      "cost": { "type": "free_certificate", "amount": 0, "currency": null, "note": { "ar": "الدورات وشهادات الإتمام مجانية بحسب صفحة الشهادات الرسمية." } },
-      "certificate": { "available": true, "cost": 0, "note": { "ar": "شهادة إتمام مجانية قابلة للتحقق، تتضمن الساعات ووحدات التعليم المستمر والدرجة." } },
-      "dates": { "announced": null, "opens": null, "deadline": null, "next_round": null, "note": { "ar": "متاح دائمًا — لا موعد نهائي" } },
+      "cost": {
+        "type": "free_certificate",
+        "amount": 0,
+        "currency": null,
+        "note": {
+          "ar": "الدورات وشهادات الإتمام مجانية بحسب صفحة الشهادات الرسمية."
+        }
+      },
+      "certificate": {
+        "available": true,
+        "cost": 0,
+        "note": {
+          "ar": "شهادة إتمام مجانية قابلة للتحقق، تتضمن الساعات ووحدات التعليم المستمر والدرجة."
+        }
+      },
+      "dates": {
+        "announced": null,
+        "opens": null,
+        "deadline": null,
+        "next_round": null,
+        "note": {
+          "ar": "متاح دائمًا — لا موعد نهائي"
+        }
+      },
       "status": "open",
       "links": {
         "announcement": "https://www.saylor.org/Certificates",
         "apply": "https://learn.saylor.org/",
         "organizer": "https://www.saylor.org/"
       },
-      "documents": { "ar": ["لا مستندات مطلوبة"] },
+      "documents": {
+        "ar": [
+          "لا مستندات مطلوبة"
+        ]
+      },
       "verified": "2026-12-21",
       "source_id": "src-saylor-certs",
       "source_class": "E",
       "evidence": [
-        { "id": "ev-saylor-1", "date": "2026-12-21", "fact_ar": "صفحة الشهادات: شهادة إتمام مجانية قابلة للتحقق لكل دورة مكتملة، برقم شهادة فريد وساعات وCEUs ودرجة.", "url": "https://www.saylor.org/Certificates" }
+        {
+          "id": "ev-saylor-1",
+          "date": "2026-12-21",
+          "fact_ar": "صفحة الشهادات: شهادة إتمام مجانية قابلة للتحقق لكل دورة مكتملة، برقم شهادة فريد وساعات وCEUs ودرجة.",
+          "url": "https://www.saylor.org/Certificates"
+        }
       ],
-      "caveats": { "ar": ["المنصة بالإنجليزية.", "الشهادة إتمام دورة وليست شهادة مهنية معتمدة من جهة تنظيمية."] },
-      "tags": ["free", "english", "certificate", "self-paced"],
+      "caveats": {
+        "ar": [
+          "المنصة بالإنجليزية.",
+          "الشهادة إتمام دورة وليست شهادة مهنية معتمدة من جهة تنظيمية."
+        ]
+      },
+      "tags": [
+        "free",
+        "english",
+        "certificate",
+        "self-paced"
+      ],
       "featured": false
     },
     {
       "id": "openlearn-open-university",
       "kind": "course",
       "section": "A",
-      "name": { "ar": "OpenLearn — الجامعة المفتوحة البريطانية: نحو 1000 دورة مجانية بشهادة مشاركة", "en": "OpenLearn — The Open University: around 1,000 free courses" },
+      "name": {
+        "ar": "OpenLearn — الجامعة المفتوحة البريطانية: نحو 1000 دورة مجانية بشهادة مشاركة",
+        "en": "OpenLearn — The Open University: around 1,000 free courses"
+      },
       "org_id": "openlearn",
-      "country_ids": ["global"],
+      "country_ids": [
+        "global"
+      ],
       "organizer_type": "university",
-      "field_ids": ["it", "data", "business", "health", "languages", "education", "law", "statistics", "soft"],
-      "language_ids": ["en"],
-      "summary": { "ar": "منصة الجامعة المفتوحة البريطانية: نحو 1000 دورة مجانية بلا مواعيد بداية أو نهاية، تُدرَس بالوتيرة التي تناسبك، ومع التسجيل يمكن تتبع تقدمك والحصول على شهادة مشاركة (statement of participation)." },
-      "objectives": { "ar": ["دراسة مجانية بلا مواعيد", "بناء ثقة ومهارات تمهيدية للتعليم العالي", "الحصول على شهادة مشاركة عند التسجيل وإتمام الدورة"] },
-      "skills": { "ar": ["بحسب الدورة: تقنية، إدارة، صحة، لغات، قانون، إحصاء"] },
-      "audience": { "ar": ["المتعلمون الذاتيون", "الطلاب قبل الجامعة", "الموظفون"] },
-      "qualification": { "ar": "غير مطلوب" },
-      "conditions": { "ar": ["لا حد أدنى للعمر للاستخدام العام", "التسجيل مطلوب لتتبع التقدم والحصول على شهادة المشاركة"] },
-      "age": { "ar": "لا حد أدنى للاستخدام العام (بحسب صفحة الأسئلة الشائعة)" },
-      "experience": { "ar": "غير مطلوبة" },
-      "duration": { "ar": "بلا مواعيد بداية أو نهاية — بالوتيرة التي تناسبك" },
+      "field_ids": [
+        "it",
+        "data",
+        "business",
+        "health",
+        "languages",
+        "education",
+        "law",
+        "statistics",
+        "soft"
+      ],
+      "language_ids": [
+        "en"
+      ],
+      "summary": {
+        "ar": "منصة الجامعة المفتوحة البريطانية: نحو 1000 دورة مجانية بلا مواعيد بداية أو نهاية، تُدرَس بالوتيرة التي تناسبك، ومع التسجيل يمكن تتبع تقدمك والحصول على شهادة مشاركة (statement of participation)."
+      },
+      "objectives": {
+        "ar": [
+          "دراسة مجانية بلا مواعيد",
+          "بناء ثقة ومهارات تمهيدية للتعليم العالي",
+          "الحصول على شهادة مشاركة عند التسجيل وإتمام الدورة"
+        ]
+      },
+      "skills": {
+        "ar": [
+          "بحسب الدورة: تقنية، إدارة، صحة، لغات، قانون، إحصاء"
+        ]
+      },
+      "audience": {
+        "ar": [
+          "المتعلمون الذاتيون",
+          "الطلاب قبل الجامعة",
+          "الموظفون"
+        ]
+      },
+      "qualification": {
+        "ar": "غير مطلوب"
+      },
+      "conditions": {
+        "ar": [
+          "لا حد أدنى للعمر للاستخدام العام",
+          "التسجيل مطلوب لتتبع التقدم والحصول على شهادة المشاركة"
+        ]
+      },
+      "age": {
+        "ar": "لا حد أدنى للاستخدام العام (بحسب صفحة الأسئلة الشائعة)"
+      },
+      "experience": {
+        "ar": "غير مطلوبة"
+      },
+      "duration": {
+        "ar": "بلا مواعيد بداية أو نهاية — بالوتيرة التي تناسبك"
+      },
       "hours": null,
       "mode": "online",
-      "cost": { "type": "free_certificate", "amount": 0, "currency": null, "note": { "ar": "الدورات مجانية وشهادة المشاركة متاحة عند التسجيل — لا رسوم مذكورة على صفحة التعريف." } },
-      "certificate": { "available": true, "cost": 0, "note": { "ar": "شهادة مشاركة (statement of participation) عند التسجيل وتتبع التقدم." } },
-      "dates": { "announced": null, "opens": null, "deadline": null, "next_round": null, "note": { "ar": "متاح دائمًا — لا مواعيد بداية أو نهاية" } },
+      "cost": {
+        "type": "free_certificate",
+        "amount": 0,
+        "currency": null,
+        "note": {
+          "ar": "الدورات مجانية وشهادة المشاركة متاحة عند التسجيل — لا رسوم مذكورة على صفحة التعريف."
+        }
+      },
+      "certificate": {
+        "available": true,
+        "cost": 0,
+        "note": {
+          "ar": "شهادة مشاركة (statement of participation) عند التسجيل وتتبع التقدم."
+        }
+      },
+      "dates": {
+        "announced": null,
+        "opens": null,
+        "deadline": null,
+        "next_round": null,
+        "note": {
+          "ar": "متاح دائمًا — لا مواعيد بداية أو نهاية"
+        }
+      },
       "status": "open",
       "links": {
         "announcement": "https://www.open.edu/openlearn/about-openlearn/try",
         "apply": "https://www.open.edu/openlearn/",
         "organizer": "https://www.open.ac.uk/"
       },
-      "documents": { "ar": ["لا مستندات مطلوبة"] },
+      "documents": {
+        "ar": [
+          "لا مستندات مطلوبة"
+        ]
+      },
       "verified": "2026-12-21",
       "source_id": "src-openlearn",
       "source_class": "B",
       "evidence": [
-        { "id": "ev-ol-1", "date": "2026-12-21", "fact_ar": "صفحة «لماذا تدرس دورة مجانية على OpenLearn»: الدورات متاحة فورًا بلا مواعيد، نحو 1000 دورة، وشهادة مشاركة عند التسجيل.", "url": "https://www.open.edu/openlearn/about-openlearn/try" }
+        {
+          "id": "ev-ol-1",
+          "date": "2026-12-21",
+          "fact_ar": "صفحة «لماذا تدرس دورة مجانية على OpenLearn»: الدورات متاحة فورًا بلا مواعيد، نحو 1000 دورة، وشهادة مشاركة عند التسجيل.",
+          "url": "https://www.open.edu/openlearn/about-openlearn/try"
+        }
       ],
-      "caveats": { "ar": ["المنصة بالإنجليزية.", "شهادة المشاركة ليست شهادة أكاديمية معتمدة."] },
-      "tags": ["free", "english", "certificate", "self-paced"],
+      "caveats": {
+        "ar": [
+          "المنصة بالإنجليزية.",
+          "شهادة المشاركة ليست شهادة أكاديمية معتمدة."
+        ]
+      },
+      "tags": [
+        "free",
+        "english",
+        "certificate",
+        "self-paced"
+      ],
+      "featured": false
+    },
+    {
+      "id": "eg-million-licenses",
+      "kind": "course",
+      "section": "A",
+      "name": {
+        "ar": "مبادرة مليون رخصة دولية — شهادات سيسكو مجانية لطلاب المدارس والجامعات وذوي الهمم",
+        "en": "One Million International Licenses — free Cisco certificates for students and graduates"
+      },
+      "org_id": "edf",
+      "country_ids": [
+        "eg"
+      ],
+      "organizer_type": "gov",
+      "field_ids": [
+        "cybersecurity",
+        "ai",
+        "networks",
+        "it",
+        "digital-basics",
+        "languages",
+        "soft",
+        "programming"
+      ],
+      "language_ids": [
+        "ar",
+        "en"
+      ],
+      "summary": {
+        "ar": "مبادرة حكومية أطلقتها وزارة التربية والتعليم والتعليم الفني وصندوق تطوير التعليم بالتعاون مع سيسكو، برعاية رئاسة الجمهورية، لتسليم مليون رخصة دولية معتمدة في التكنولوجيا واللغات الأجنبية والعمل الحر لطلاب المدارس والجامعات وذوي الهمم. أُعلن عن بدء التقديم لطلاب المدارس عبر مديريات التربية والتعليم في المحافظات."
+      },
+      "objectives": {
+        "ar": [
+          "حصول الطلاب والخريجين على رخص دولية معتمدة مجانًا",
+          "رفع جاهزية الشباب لسوق العمل المحلي والدولي"
+        ]
+      },
+      "skills": {
+        "ar": [
+          "الأمن السيبراني",
+          "الذكاء الاصطناعي",
+          "الشبكات",
+          "الدعم الفني",
+          "الإنجليزية التخصصية",
+          "مهارات العمل الحر"
+        ]
+      },
+      "audience": {
+        "ar": [
+          "طلاب المدارس الإعدادية والثانوية",
+          "طلاب الجامعات والخريجون",
+          "ذوو الهمم"
+        ]
+      },
+      "qualification": {
+        "ar": "طالب مدرسي أو جامعي أو خريج بحسب المسار؛ المبادرة تشمل طلاب المدارس والجامعات وذوي الهمم"
+      },
+      "conditions": {
+        "ar": [
+          "التسجيل عبر مديرية التربية والتعليم في المحافظة أو المدرسة التابعة لها",
+          "إتمام الكورس واجتياز الاختبار للحصول على الرخصة"
+        ]
+      },
+      "age": {
+        "ar": "المبادرة معلنة لطلاب المدارس والجامعات؛ لا حد أدنى منشور على صفحة الصندوق"
+      },
+      "experience": {
+        "ar": "غير مطلوبة"
+      },
+      "duration": {
+        "ar": "بحسب الكورس — تدريب أونلاين"
+      },
+      "hours": null,
+      "mode": "online",
+      "cost": {
+        "type": "funded_training",
+        "amount": 0,
+        "currency": "EGP",
+        "note": {
+          "ar": "الرخص والدورات مجانية بالكامل بحسب صفحة صندوق تطوير التعليم؛ لا رسوم مذكورة."
+        }
+      },
+      "certificate": {
+        "available": true,
+        "cost": 0,
+        "note": {
+          "ar": "رخصة دولية معتمدة من سيسكو عند إتمام الكورس واجتياز الاختبار."
+        }
+      },
+      "dates": {
+        "announced": "2026-05-14",
+        "opens": null,
+        "deadline": null,
+        "next_round": null,
+        "note": {
+          "ar": "أُعلن عن بدء التقديم لطلاب المدارس عبر مديريات التربية والتعليم في نوفمبر 2026، لكن لا رابط تقديم عام ولا موعد نهائي منشور على المصدر الرسمي — لذلك حالتها «بانتظار تأكيد» ولا تُعرض ضمن المفتوحة الآن."
+        }
+      },
+      "status": "pending",
+      "links": {
+        "announcement": "https://edf.edu.eg/ar/projects/technology-skills",
+        "apply": "https://edf.edu.eg/ar/projects/technology-skills",
+        "organizer": "https://edf.edu.eg/"
+      },
+      "documents": {
+        "ar": [
+          "بيانات الطالب المدرسية/الجامعية بحسب الجهة المنظمة للتسجيل"
+        ]
+      },
+      "steps": {
+        "ar": [
+          "التواصل مع مديرية التربية والتعليم في المحافظة أو المدرسة",
+          "التسجيل في المسار المناسب (أمن سيبراني، شبكات، ذكاء اصطناعي، لغات)",
+          "إتمام التدريب أونلاين واجتياز الاختبار للحصول على الرخصة"
+        ]
+      },
+      "selection": {
+        "ar": "الرخصة تُمنح لمن يُتم الكورس ويجتاز الاختبار؛ الأعداد محدودة بحسب الرخص المتاحة."
+      },
+      "verified": "2026-12-21",
+      "source_id": "src-edf-licenses",
+      "source_class": "A",
+      "evidence": [
+        {
+          "id": "ev-ml-1",
+          "date": "2026-12-21",
+          "fact_ar": "صفحة صندوق تطوير التعليم: إطلاق المبادرة 14 مايو 2026 برعاية رئاسة الجمهورية بالتعاون مع سيسكو لطلاب الجامعات والمدارس وذوي الهمم، وتسليم 2,000 رخصة في حفل الإطلاق.",
+          "url": "https://edf.edu.eg/ar/projects/technology-skills"
+        }
+      ],
+      "caveats": {
+        "ar": [
+          "التقديم ليس عبر رابط عام: المسار المعلن هو مديرية التربية والتعليم أو المدرسة. لذلك لا تُعرض كفرصة «مفتوحة الآن» حتى يُنشر رابط أو موعد رسمي.",
+          "لا يوجد رابط تقديم عام منشور على موقع الصندوق؛ التسجيل يتم عبر مديريات التربية والتعليم والمدارس بحسب إعلانات المحافظات.",
+          "لم يُنشر موعد نهائي أو عدد رخص متبقٍ — الأعداد المعلنة تخص دفعات سابقة (300 و600 و650 رخصة)."
+        ]
+      },
+      "tags": [
+        "free",
+        "egypt",
+        "cisco",
+        "certificate",
+        "arabic"
+      ],
       "featured": false
     }
   ]
