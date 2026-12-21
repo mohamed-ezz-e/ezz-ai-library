@@ -20,12 +20,17 @@
     signedIn: function () { return !!state.user; },
     linked: function () { return !!(state.user && state.user.providerData && state.user.providerData.length); },
     push: function (ids) {
-      if (!enabled || !state.user || !state.db) return;
-      state.db.setDoc(state.db.doc(state.db.db, 'users', state.user.uid), {
-        favs: ids,
-        updatedAt: Date.now()
-      }, { merge: true }).catch(function () { /* الشبكة وقعت — المفضلة المحلية زي ما هي */ });
+      if (!enabled) return;
+      /* المفضلة محفوظة محليًا على طول؛ الرفع للسحابة بيستنى الـSDK بس */
+      ensure().then(function () {
+        if (!state.user || !state.db) return;
+        state.db.setDoc(state.db.doc(state.db.db, 'users', state.user.uid), {
+          favs: ids,
+          updatedAt: Date.now()
+        }, { merge: true }).catch(function () { /* الشبكة وقعت — المفضلة المحلية زي ما هي */ });
+      });
     },
+    ensure: ensure,
     linkGoogle: linkGoogle,
     unlinkGoogle: unlinkGoogle
   };
@@ -33,7 +38,9 @@
   /* تقييم المكتبة: 1..5 نجوم، مستند لكل مستخدم فيه stars و updatedAt بس */
   window.EzzRate = {
     set: async function (stars) {
-      if (!enabled || !state.user || !state.db) throw new Error('sync-off');
+      if (!enabled) throw new Error('sync-off');
+      await ensure();
+      if (!state.user || !state.db) throw new Error('sync-off');
       var n = Number(stars);
       if (!(n === 1 || n === 2 || n === 3 || n === 4 || n === 5)) throw new Error('bad-stars');
       await state.db.setDoc(state.db.doc(state.db.db, 'ratings', state.user.uid), {
@@ -43,12 +50,16 @@
       return n;
     },
     mine: async function () {
-      if (!enabled || !state.user || !state.db) return null;
+      if (!enabled) return null;
+      await ensure();
+      if (!state.user || !state.db) return null;
       var snap = await state.db.getDoc(state.db.doc(state.db.db, 'ratings', state.user.uid));
       return snap.exists() ? snap.data() : null;
     },
     summary: async function () {
-      if (!enabled || !state.db || !state.db.aggregate) return null;
+      if (!enabled) return null;
+      await ensure();
+      if (!state.db || !state.db.aggregate) return null;
       var agg = await state.db.aggregate(state.db.collection(state.db.db, 'ratings'));
       var d = agg.data();
       return { count: d.n || 0, average: d.avg || 0 };
@@ -84,7 +95,8 @@
     }
     var rb = $('#rateBox');
     if (rb) rb.hidden = !enabled;
-    showSummary();
+    /* المتوسط بيتجاب بس لو الـSDK محمّل بالفعل — مش بنحمّله عشان رقم */
+    if (state.db) showSummary();
   }
 
   var summaryDone = false;
@@ -125,6 +137,12 @@
   async function unlinkGoogle() {
     if (!state.user || !window.EzzSync.linked()) return;
     await state.mod.unlink(state.user, state.mod.GoogleAuthProvider.providerId);
+  }
+
+  var bootPromise = null;
+  function ensure() {
+    if (!bootPromise) bootPromise = boot();
+    return bootPromise;
   }
 
   async function boot() {
@@ -197,18 +215,27 @@
             if (!state.user) { if (st) st.textContent = 'جارٍ تجهيز التقييم… جرّب بعد لحظة.'; return; }
             await window.EzzRate.set(n);
             if (st) st.textContent = 'شكرًا — سجّلنا تقييمك: ' + n + ' من ٥.';
+            window.EzzRate.summary().then(function (s) {
+              if (st && s && s.count) st.textContent += ' متوسط التقييم ' + (Math.round(s.average * 10) / 10) + ' من ٥ من ' + s.count + ' تقييمًا.';
+            }).catch(function () {});
           } catch (e) {
             if (st) st.textContent = 'تعذر حفظ التقييم. جرّب تاني.';
           }
         });
       });
-      window.EzzRate.summary().then(function (s) {
+    }
+
+    /* مش بنحمّل Firebase مع فتح الصفحة: بنستناه لأول لحظة محتاجينه فيها،
+       عشان الصفحة تفتح أسرع ومالكش داعي تحمّل SDK مش مستخدم. */
+    var page = document.body.getAttribute('data-page');
+    if (page === 'favorites') {
+      ensure().then(function () { return window.EzzRate.summary(); }).then(function (s) {
         var st = $('#rateState');
         if (!st || !s || !s.count) return;
         st.textContent = 'متوسط التقييم ' + (Math.round(s.average * 10) / 10) + ' من ٥، من ' + s.count + ' تقييمًا.';
       }).catch(function () {});
     }
-
-    boot();
+    /* على أي صفحة تانية مفيش تحميل لـFirebase خالص لحد ما الزائر يستخدم
+       المفضلة أو التقييم بنفسه — المتوسط بيظهر بعد ما يقيّم. */
   });
 })();
