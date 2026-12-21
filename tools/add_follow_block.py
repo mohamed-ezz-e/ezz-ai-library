@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Add the «تابعنا» block (site, page, channel, group) to every page.
+
+The four public addresses of the library belong on the site itself, not only in
+the posts: the site, the Facebook page, the Telegram channel and the Facebook
+group. This puts one compact block in the footer of every page, and a larger one
+on the homepage, and it is safe to run again - a page that already carries the
+block is left alone.
+
+    python3 tools/add_follow_block.py            # every *.html in the repo
+    python3 tools/add_follow_block.py --check    # exit 1 if any page is missing it
+"""
+import os
+import sys
+
+SITE = 'https://ezz-library.pages.dev/'
+PAGE = ('https://www.facebook.com/people/'
+        '%D9%85%D9%83%D8%AA%D8%A8%D8%A9-%D8%B9%D8%B2-'
+        '%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1-'
+        '%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%89/61597504927658/')
+CHANNEL = 'https://t.me/Ezz_library'
+GROUP = 'https://www.facebook.com/groups/2669027500204753/'
+
+FOOTER = '''
+<div class="ezz-follow" data-ezz-follow style="margin:18px auto 6px;max-width:980px;padding:14px 16px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:rgba(255,255,255,.03)">
+  <div style="font-weight:700;margin-bottom:10px;font-size:15px">تابعنا</div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <a href="{site}" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">المكتبة</a>
+    <a href="{page}" target="_blank" rel="noopener noreferrer" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">صفحة فيسبوك</a>
+    <a href="{channel}" target="_blank" rel="noopener noreferrer" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">قناة تليجرام</a>
+    <a href="{group}" target="_blank" rel="noopener noreferrer" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">المجموعة</a>
+  </div>
+</div>
+'''.format(site=SITE, page=PAGE, channel=CHANNEL, group=GROUP)
+
+HOME = '''
+<section class="ezz-follow-home" data-ezz-follow style="max-width:1100px;margin:34px auto;padding:22px 18px;border:1px solid rgba(212,175,55,.4);border-radius:18px;background:linear-gradient(180deg,rgba(212,175,55,.10),rgba(255,255,255,.02))">
+  <h2 style="margin:0 0 6px;font-size:22px">تابعنا</h2>
+  <p style="margin:0 0 16px;opacity:.85;font-size:15px">كل جديد في المكتبة بينزل الأول على القناة والصفحة والمجموعة.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+    <a href="{site}" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">المكتبة</strong><span style="font-size:13px;opacity:.8">ezz-library.pages.dev</span></a>
+    <a href="{page}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">صفحة فيسبوك</strong><span style="font-size:13px;opacity:.8">مكتبة عز للذكاء الاصطناعى</span></a>
+    <a href="{channel}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">قناة تليجرام</strong><span style="font-size:13px;opacity:.8">t.me/Ezz_library</span></a>
+    <a href="{group}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">المجموعة</strong><span style="font-size:13px;opacity:.8">جروب مكتبة عز</span></a>
+  </div>
+</section>
+'''.format(site=SITE, page=PAGE, channel=CHANNEL, group=GROUP)
+
+
+def pages(root='.'):
+    for base, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'pagefind')]
+        for f in files:
+            if f.endswith('.html'):
+                yield os.path.join(base, f)
+
+
+def main(argv):
+    check = '--check' in argv
+    missing, done, skipped = [], 0, 0
+    for path in sorted(pages('.')):
+        with open(path, encoding='utf-8') as f:
+            html = f.read()
+        if 'data-ezz-follow' in html:
+            skipped += 1
+            continue
+        missing.append(path)
+        if check:
+            continue
+        block = HOME if path == './index.html' else FOOTER
+        if '</footer>' in html:
+            html = html.replace('</footer>', block + '</footer>', 1)
+        elif '</body>' in html:
+            html = html.replace('</body>', block + '</body>', 1)
+        else:
+            continue
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(html)
+        done += 1
+    if check:
+        print('%d page(s) without the block' % len(missing))
+        for m in missing[:20]:
+            print('  ', m)
+        return 1 if missing else 0
+    print('added to %d page(s), %d already had it' % (done, skipped))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
