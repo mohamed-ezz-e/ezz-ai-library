@@ -26,11 +26,11 @@ import sys
 from datetime import date, datetime
 
 SITE = 'https://ezz-library.pages.dev'
-# Where the poster images are actually served from. The enclosure URL is what
-# Facebook fetches the picture from; it is never shown to a reader, and it has to
-# resolve, so it points at the host that serves every file in the repo. Keep the
-# caption links on SITE: those are the address people see.
-IMG_BASE = 'https://mohamed-ezz-e.github.io/ezz-ai-library'
+# Every public URL in the feed points at the one address: the site. The enclosure
+# is what Facebook fetches the picture from and the atom:link says where the feed
+# itself lives; both are served from the same deploy as the pages, and the old
+# github.io host must not appear in anything a reader or a crawler can see.
+IMG_BASE = SITE
 FEED = 'facebook-feed.xml'
 CARDS = 'fb'
 KEEP = 30
