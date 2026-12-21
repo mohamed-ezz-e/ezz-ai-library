@@ -1,926 +1,934 @@
 {
-  "meta": {
-    "name_ar": "بوابة عز للتدريب والمنح والفرص التعليمية",
-    "name_en": "Ezz Training, Scholarships & Opportunities Hub",
-    "version": "1.0.0",
-    "generated": "2026-12-15",
-    "last_full_review": "2026-12-21",
-    "default_lang": "ar",
-    "note_ar": "قاعدة بيانات ثابتة بصيغة JSON تُقرأ من المتصفح مباشرة. لا خادم ولا قاعدة بيانات مدفوعة. التعديلات في لوحة الإدارة تُحفظ محليًا كمسودة حتى تُصدَّر وتُدمج في هذا الملف.",
-    "note_en": "Static JSON database read directly by the browser. No server, no paid database. Admin edits are saved locally as a draft until exported and merged into this file."
+ "meta": {
+  "name_ar": "بوابة عز للتدريب والمنح والفرص التعليمية",
+  "name_en": "Ezz Training, Scholarships & Opportunities Hub",
+  "version": "1.0.0",
+  "generated": "2026-12-15",
+  "last_full_review": "2026-12-21",
+  "default_lang": "ar",
+  "note_ar": "قاعدة بيانات ثابتة بصيغة JSON تُقرأ من المتصفح مباشرة. لا خادم ولا قاعدة بيانات مدفوعة. التعديلات في لوحة الإدارة تُحفظ محليًا كمسودة حتى تُصدَّر وتُدمج في هذا الملف.",
+  "note_en": "Static JSON database read directly by the browser. No server, no paid database. Admin edits are saved locally as a draft until exported and merged into this file."
+ },
+ "source_classes": [
+  {
+   "id": "A",
+   "ar": "جهة حكومية رسمية",
+   "en": "Official government body"
   },
-  "source_classes": [
-    {
-      "id": "A",
-      "ar": "جهة حكومية رسمية",
-      "en": "Official government body"
-    },
-    {
-      "id": "B",
-      "ar": "جامعة أو مؤسسة تعليمية رسمية",
-      "en": "Official university or educational institution"
-    },
-    {
-      "id": "C",
-      "ar": "منظمة دولية رسمية",
-      "en": "Official international organisation"
-    },
-    {
-      "id": "D",
-      "ar": "مؤسسة أهلية أو خاصة موثقة",
-      "en": "Documented civil or private institution"
-    },
-    {
-      "id": "E",
-      "ar": "منصة تعليمية رسمية",
-      "en": "Official educational platform"
-    },
-    {
-      "id": "F",
-      "ar": "مصدر ثانوي — للاستدلال فقط",
-      "en": "Secondary source — inference only"
-    }
-  ],
-  "countries": [
-    {
-      "id": "eg",
-      "ar": "مصر",
-      "en": "Egypt",
-      "region": "egypt"
-    },
-    {
-      "id": "hu",
-      "ar": "المجر",
-      "en": "Hungary",
-      "region": "europe"
-    },
-    {
-      "id": "eu",
-      "ar": "أوروبا (متعدد الدول)",
-      "en": "Europe (multi-country)",
-      "region": "europe"
-    },
-    {
-      "id": "sa",
-      "ar": "السعودية",
-      "en": "Saudi Arabia",
-      "region": "arab"
-    },
-    {
-      "id": "cn",
-      "ar": "الصين",
-      "en": "China",
-      "region": "asia"
-    },
-    {
-      "id": "tr",
-      "ar": "تركيا",
-      "en": "Türkiye",
-      "region": "asia"
-    },
-    {
-      "id": "global",
-      "ar": "عالمي / عن بُعد",
-      "en": "Global / online",
-      "region": "global"
-    },
-    {
-      "id": "qa",
-      "ar": "قطر",
-      "en": "Qatar",
-      "region": "arab"
-    },
-    {
-      "id": "se",
-      "ar": "السويد",
-      "en": "Sweden",
-      "region": "europe"
-    },
-    {
-      "id": "fr",
-      "ar": "فرنسا",
-      "en": "France",
-      "region": "europe"
-    }
-  ],
-  "fields": [
-    {
-      "id": "ai",
-      "ar": "الذكاء الاصطناعي",
-      "en": "Artificial intelligence",
-      "group": "tech"
-    },
-    {
-      "id": "data",
-      "ar": "علم البيانات",
-      "en": "Data science",
-      "group": "tech"
-    },
-    {
-      "id": "programming",
-      "ar": "البرمجة",
-      "en": "Programming",
-      "group": "tech"
-    },
-    {
-      "id": "it",
-      "ar": "تقنية المعلومات",
-      "en": "Information technology",
-      "group": "tech"
-    },
-    {
-      "id": "cybersecurity",
-      "ar": "الأمن السيبراني",
-      "en": "Cybersecurity",
-      "group": "tech"
-    },
-    {
-      "id": "networks",
-      "ar": "الشبكات والسحابة",
-      "en": "Networks and cloud",
-      "group": "tech"
-    },
-    {
-      "id": "business",
-      "ar": "إدارة الأعمال",
-      "en": "Business administration",
-      "group": "management"
-    },
-    {
-      "id": "public-admin",
-      "ar": "الإدارة العامة",
-      "en": "Public administration",
-      "group": "management"
-    },
-    {
-      "id": "leadership",
-      "ar": "القيادة",
-      "en": "Leadership",
-      "group": "management"
-    },
-    {
-      "id": "pmo",
-      "ar": "إدارة المشروعات",
-      "en": "Project management",
-      "group": "management"
-    },
-    {
-      "id": "hr",
-      "ar": "الموارد البشرية",
-      "en": "Human resources",
-      "group": "management"
-    },
-    {
-      "id": "finance",
-      "ar": "المحاسبة والتمويل",
-      "en": "Accounting and finance",
-      "group": "management"
-    },
-    {
-      "id": "investment",
-      "ar": "الاستثمار والاقتصاد",
-      "en": "Investment and economics",
-      "group": "management"
-    },
-    {
-      "id": "marketing",
-      "ar": "التسويق الرقمي",
-      "en": "Digital marketing",
-      "group": "business"
-    },
-    {
-      "id": "ecommerce",
-      "ar": "التجارة الإلكترونية",
-      "en": "E-commerce",
-      "group": "business"
-    },
-    {
-      "id": "entrepreneurship",
-      "ar": "ريادة الأعمال",
-      "en": "Entrepreneurship",
-      "group": "business"
-    },
-    {
-      "id": "quality",
-      "ar": "الجودة والحوكمة",
-      "en": "Quality and governance",
-      "group": "management"
-    },
-    {
-      "id": "digital-tx",
-      "ar": "التحول الرقمي",
-      "en": "Digital transformation",
-      "group": "tech"
-    },
-    {
-      "id": "education",
-      "ar": "التعليم والتدريب",
-      "en": "Education and training",
-      "group": "social"
-    },
-    {
-      "id": "tot",
-      "ar": "تدريب المدربين TOT",
-      "en": "Training of trainers",
-      "group": "social"
-    },
-    {
-      "id": "research",
-      "ar": "مناهج البحث العلمي",
-      "en": "Research methods",
-      "group": "research"
-    },
-    {
-      "id": "statistics",
-      "ar": "الإحصاء",
-      "en": "Statistics",
-      "group": "research"
-    },
-    {
-      "id": "languages",
-      "ar": "اللغات والترجمة",
-      "en": "Languages and translation",
-      "group": "humanities"
-    },
-    {
-      "id": "media",
-      "ar": "الإعلام والعلاقات العامة",
-      "en": "Media and public relations",
-      "group": "humanities"
-    },
-    {
-      "id": "content",
-      "ar": "صناعة المحتوى",
-      "en": "Content creation",
-      "group": "humanities"
-    },
-    {
-      "id": "design",
-      "ar": "التصميم",
-      "en": "Design",
-      "group": "creative"
-    },
-    {
-      "id": "photo",
-      "ar": "التصوير والمونتاج",
-      "en": "Photography and editing",
-      "group": "creative"
-    },
-    {
-      "id": "engineering",
-      "ar": "الهندسة",
-      "en": "Engineering",
-      "group": "science"
-    },
-    {
-      "id": "energy",
-      "ar": "الطاقة والاستدامة",
-      "en": "Energy and sustainability",
-      "group": "science"
-    },
-    {
-      "id": "health",
-      "ar": "الطب والصحة",
-      "en": "Medical and health",
-      "group": "science"
-    },
-    {
-      "id": "law",
-      "ar": "القانون وحقوق الإنسان",
-      "en": "Law and human rights",
-      "group": "humanities"
-    },
-    {
-      "id": "soft",
-      "ar": "المهارات الشخصية",
-      "en": "Soft skills",
-      "group": "social"
-    },
-    {
-      "id": "community",
-      "ar": "التنمية المجتمعية",
-      "en": "Community development",
-      "group": "social"
-    },
-    {
-      "id": "volunteering",
-      "ar": "التطوع",
-      "en": "Volunteering",
-      "group": "social"
-    },
-    {
-      "id": "tourism",
-      "ar": "السياحة والفندقة",
-      "en": "Tourism and hospitality",
-      "group": "business"
-    },
-    {
-      "id": "agriculture",
-      "ar": "الزراعة والأمن الغذائي",
-      "en": "Agriculture and food security",
-      "group": "science"
-    },
-    {
-      "id": "crafts",
-      "ar": "الحرف والصناعات اليدوية",
-      "en": "Crafts",
-      "group": "creative"
-    },
-    {
-      "id": "digital-basics",
-      "ar": "المهارات الرقمية الأساسية",
-      "en": "Basic digital skills",
-      "group": "tech"
-    },
-    {
-      "id": "ngo",
-      "ar": "إدارة منظمات المجتمع المدني",
-      "en": "NGO management",
-      "group": "social"
-    },
-    {
-      "id": "public-inst",
-      "ar": "المؤسسات العامة",
-      "en": "Public institutions",
-      "group": "management"
-    }
-  ],
-  "levels": [
-    {
-      "id": "secondary",
-      "ar": "ثانوي",
-      "en": "Secondary"
-    },
-    {
-      "id": "bachelor",
-      "ar": "بكالوريوس",
-      "en": "Bachelor"
-    },
-    {
-      "id": "master",
-      "ar": "ماجستير",
-      "en": "Master"
-    },
-    {
-      "id": "phd",
-      "ar": "دكتوراه",
-      "en": "PhD"
-    },
-    {
-      "id": "postdoc",
-      "ar": "ما بعد الدكتوراه",
-      "en": "Postdoc"
-    },
-    {
-      "id": "research",
-      "ar": "بحث علمي",
-      "en": "Research"
-    },
-    {
-      "id": "fellowship",
-      "ar": "زمالة",
-      "en": "Fellowship"
-    },
-    {
-      "id": "exchange",
-      "ar": "تبادل طلابي",
-      "en": "Student exchange"
-    },
-    {
-      "id": "summer",
-      "ar": "تدريب صيفي",
-      "en": "Summer training"
-    },
-    {
-      "id": "language",
-      "ar": "تعلم لغة",
-      "en": "Language learning"
-    },
-    {
-      "id": "short-study",
-      "ar": "دراسة قصيرة",
-      "en": "Short study"
-    },
-    {
-      "id": "professional",
-      "ar": "تطوير مهني",
-      "en": "Professional development"
-    },
-    {
-      "id": "gifted",
-      "ar": "الموهوبون والمتفوقون",
-      "en": "Excellence and gifted"
-    },
-    {
-      "id": "any",
-      "ar": "كل المراحل",
-      "en": "All levels"
-    }
-  ],
-  "languages": [
-    {
-      "id": "ar",
-      "ar": "العربية",
-      "en": "Arabic"
-    },
-    {
-      "id": "en",
-      "ar": "الإنجليزية",
-      "en": "English"
-    },
-    {
-      "id": "zh",
-      "ar": "الصينية",
-      "en": "Chinese"
-    },
-    {
-      "id": "tr",
-      "ar": "التركية",
-      "en": "Turkish"
-    },
-    {
-      "id": "hu",
-      "ar": "المجرية",
-      "en": "Hungarian"
-    }
-  ],
-  "funding_types": [
-    {
-      "id": "fully_funded",
-      "ar": "تمويل كامل",
-      "en": "Fully funded"
-    },
-    {
-      "id": "partially_funded",
-      "ar": "تمويل جزئي",
-      "en": "Partially funded"
-    },
-    {
-      "id": "full_tuition_waiver",
-      "ar": "إعفاء كامل من المصروفات",
-      "en": "Full tuition waiver"
-    },
-    {
-      "id": "partial_waiver",
-      "ar": "إعفاء جزئي",
-      "en": "Partial waiver"
-    },
-    {
-      "id": "tuition_only",
-      "ar": "مصروفات دراسية فقط",
-      "en": "Tuition only"
-    },
-    {
-      "id": "tuition_living",
-      "ar": "مصروفات + معيشة",
-      "en": "Tuition plus living"
-    },
-    {
-      "id": "with_accommodation",
-      "ar": "مع إقامة",
-      "en": "With accommodation"
-    },
-    {
-      "id": "with_travel_insurance",
-      "ar": "مع سفر وتأمين",
-      "en": "With travel and insurance"
-    },
-    {
-      "id": "research_grant",
-      "ar": "منحة بحثية",
-      "en": "Research grant"
-    },
-    {
-      "id": "training_grant",
-      "ar": "منحة تدريبية",
-      "en": "Training grant"
-    },
-    {
-      "id": "financial_support_partial",
-      "ar": "دعم مالي غير مغطٍّ بالكامل",
-      "en": "Financial support, not full coverage"
-    },
-    {
-      "id": "none",
-      "ar": "بدون تمويل (مدفوع)",
-      "en": "No funding (paid)"
-    }
-  ],
-  "course_cost_types": [
-    {
-      "id": "free_content",
-      "ar": "محتوى مجاني",
-      "en": "Free content"
-    },
-    {
-      "id": "free_certificate",
-      "ar": "محتوى وشهادة مجانية",
-      "en": "Free content and certificate"
-    },
-    {
-      "id": "paid_certificate",
-      "ar": "محتوى مجاني وشهادة مدفوعة (اختيارية)",
-      "en": "Free content, optional paid certificate"
-    },
-    {
-      "id": "exam_fee",
-      "ar": "تسجيل مجاني مع رسوم اختبار",
-      "en": "Free enrolment with exam fee"
-    },
-    {
-      "id": "funded_training",
-      "ar": "تدريب ممول بالكامل",
-      "en": "Fully funded training"
-    },
-    {
-      "id": "partial_training",
-      "ar": "تدريب مدعوم جزئيًا",
-      "en": "Partially supported training"
-    },
-    {
-      "id": "paid",
-      "ar": "مدفوع",
-      "en": "Paid"
-    }
-  ],
-  "organizations": [
-    {
-      "id": "iti",
-      "ar": "معهد تكنولوجيا المعلومات (ITI) — وزارة الاتصالات وتكنولوجيا المعلومات",
-      "en": "Information Technology Institute (ITI) — MCIT Egypt",
-      "type": "gov",
-      "country": "eg",
-      "url": "https://iti.gov.eg/"
-    },
-    {
-      "id": "nti",
-      "ar": "المعهد القومي للاتصالات (NTI) — وزارة الاتصالات وتكنولوجيا المعلومات",
-      "en": "National Telecommunication Institute (NTI) — MCIT Egypt",
-      "type": "gov",
-      "country": "eg",
-      "url": "https://www.nti.sci.eg/"
-    },
-    {
-      "id": "mohesr",
-      "ar": "وزارة التعليم العالي والبحث العلمي — قطاع الشئون الثقافية والبعثات (الإدارة المركزية للبعثات)",
-      "en": "Ministry of Higher Education and Scientific Research — Cultural Affairs and Missions Sector",
-      "type": "gov",
-      "country": "eg",
-      "url": "https://cdm.mohesr.gov.eg/"
-    },
-    {
-      "id": "cisco",
-      "ar": "Cisco Networking Academy",
-      "en": "Cisco Networking Academy",
-      "type": "platform",
-      "country": "global",
-      "url": "https://www.netacad.com/"
-    },
-    {
-      "id": "ibm",
-      "ar": "IBM SkillsBuild",
-      "en": "IBM SkillsBuild",
-      "type": "platform",
-      "country": "global",
-      "url": "https://skillsbuild.org/"
-    },
-    {
-      "id": "hp",
-      "ar": "مؤسسة HP — HP LIFE",
-      "en": "HP Foundation — HP LIFE",
-      "type": "platform",
-      "country": "global",
-      "url": "https://www.life-global.org/"
-    },
-    {
-      "id": "microsoft",
-      "ar": "Microsoft Learn",
-      "en": "Microsoft Learn",
-      "type": "platform",
-      "country": "global",
-      "url": "https://learn.microsoft.com/"
-    },
-    {
-      "id": "alison",
-      "ar": "Alison",
-      "en": "Alison",
-      "type": "platform",
-      "country": "global",
-      "url": "https://alison.com/"
-    },
-    {
-      "id": "tempus",
-      "ar": "مؤسسة Tempus العامة (المجر) — برنامج Stipendium Hungaricum",
-      "en": "Tempus Public Foundation (Hungary) — Stipendium Hungaricum",
-      "type": "gov",
-      "country": "hu",
-      "url": "https://stipendiumhungaricum.hu/"
-    },
-    {
-      "id": "epog",
-      "ar": "اتحاد جامعات EPOG — برنامج Erasmus Mundus مشترك (بتمويل من الاتحاد الأوروبي)",
-      "en": "EPOG university consortium — Erasmus Mundus Joint Master (EU-funded)",
-      "type": "university",
-      "country": "eu",
-      "url": "https://www.epog.eu/"
-    },
-    {
-      "id": "kaust",
-      "ar": "جامعة الملك عبدالله للعلوم والتقنية (KAUST)",
-      "en": "King Abdullah University of Science and Technology (KAUST)",
-      "type": "university",
-      "country": "sa",
-      "url": "https://www.kaust.edu.sa/"
-    },
-    {
-      "id": "ytb",
-      "ar": "رئاسة الأتراك في الخارج والمجتمعات ذات الصلة (YTB) — منح تركيا",
-      "en": "Presidency for Turks Abroad and Related Communities (YTB) — Türkiye Scholarships",
-      "type": "gov",
-      "country": "tr",
-      "url": "https://turkiyeburslari.gov.tr/"
-    },
-    {
-      "id": "worldbank",
-      "ar": "مجموعة البنك الدولي",
-      "en": "World Bank Group",
-      "type": "intl",
-      "country": "global",
-      "url": "https://www.worldbank.org/"
-    },
-    {
-      "id": "qatar-university",
-      "ar": "جامعة قطر",
-      "en": "Qatar University",
-      "type": "university",
-      "country": "qa",
-      "url": "https://www.qu.edu.qa/"
-    },
-    {
-      "id": "swedish-institute",
-      "ar": "المعهد السويدي (Svenska institutet)",
-      "en": "Swedish Institute",
-      "type": "gov",
-      "country": "se",
-      "url": "https://si.se/en/"
-    },
-    {
-      "id": "deai-consortium",
-      "ar": "اتحاد جامعات DEAI — Erasmus Mundus",
-      "en": "DEAI consortium — Erasmus Mundus",
-      "type": "university",
-      "country": "eu",
-      "url": "https://deai.ulb.ac.be/"
-    },
-    {
-      "id": "gem-consortium",
-      "ar": "اتحاد جامعات GEM — Erasmus Mundus",
-      "en": "GEM consortium — Erasmus Mundus",
-      "type": "university",
-      "country": "eu",
-      "url": "https://www.gem-msc.eu/"
-    },
-    {
-      "id": "saylor",
-      "ar": "Saylor University (Saylor Academy سابقًا)",
-      "en": "Saylor University",
-      "type": "platform",
-      "country": "global",
-      "url": "https://www.saylor.org/"
-    },
-    {
-      "id": "openlearn",
-      "ar": "OpenLearn — الجامعة المفتوحة البريطانية",
-      "en": "OpenLearn — The Open University",
-      "type": "university",
-      "country": "global",
-      "url": "https://www.open.edu/openlearn/"
-    },
-    {
-      "id": "edf",
-      "ar": "صندوق تطوير التعليم — رئاسة مجلس الوزراء (مع وزارة التربية والتعليم وسيسكو)",
-      "en": "Education Development Fund — Egyptian Cabinet",
-      "type": "gov",
-      "country": "eg",
-      "url": "https://edf.edu.eg/"
-    }
-  ],
-  "sources": [
-    {
-      "id": "src-mahara",
-      "class": "A",
-      "title_ar": "صفحة منصة مهارة-تك على موقع وزارة الاتصالات",
-      "url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Mahara_Tech",
-      "publisher_ar": "وزارة الاتصالات وتكنولوجيا المعلومات — مصر",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-mahara-site",
-      "class": "A",
-      "title_ar": "الصفحة الرئيسية لمنصة مهارة-تك",
-      "url": "https://maharatech.gov.eg/?lang=ar",
-      "publisher_ar": "معهد تكنولوجيا المعلومات — ITI",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-cisco-cyber",
-      "class": "E",
-      "title_ar": "صفحة دورة Introduction to Cybersecurity",
-      "url": "https://www.netacad.com/courses/cybersecurity/introduction-cybersecurity",
-      "publisher_ar": "Cisco Networking Academy",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-ibm-catalog",
-      "class": "E",
-      "title_ar": "كتالوج الدورات المجانية",
-      "url": "https://skillsbuild.org/learning-catalog",
-      "publisher_ar": "IBM SkillsBuild",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-hp-courses",
-      "class": "E",
-      "title_ar": "صفحة كل الدورات",
-      "url": "https://www.life-global.org/allcourses",
-      "publisher_ar": "HP LIFE",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-ms-ai",
-      "class": "E",
-      "title_ar": "مسار مفاهيم الذكاء الاصطناعي (بالعربية)",
-      "url": "https://learn.microsoft.com/ar-sa/training/paths/ai-concepts/",
-      "publisher_ar": "Microsoft Learn",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-alison-pricing",
-      "class": "E",
-      "title_ar": "صفحة أسعار الشهادات",
-      "url": "https://alison.com/about/pricing",
-      "publisher_ar": "Alison",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-stipi-news",
-      "class": "A",
-      "title_ar": "إعلان فتح التقديم لدورة 2027/2028",
-      "url": "https://stipendiumhungaricum.hu/news/apply-for-the-2027-2028-stipendium-hungaricum-scholarship-programme/",
-      "publisher_ar": "Stipendium Hungaricum — Tempus Public Foundation",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-stipi-call",
-      "class": "A",
-      "title_ar": "دليل التقديم الرسمي 2027/2028 (PDF) — يذكر مصر ضمن شركاء الإرسال المؤهلين",
-      "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
-      "publisher_ar": "Tempus Public Foundation",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-epog-admission",
-      "class": "B",
-      "title_ar": "صفحة القبول والمواعيد",
-      "url": "https://www.epog.eu/admission-and-scholarships/admission/",
-      "publisher_ar": "EPOG — Erasmus Mundus Joint Master",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-epog-scholarships",
-      "class": "B",
-      "title_ar": "صفحة المنح والاحتياجات الخاصة",
-      "url": "https://www.epog.eu/admission-and-scholarships/scholarships/",
-      "publisher_ar": "EPOG — Erasmus Mundus Joint Master",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-kaust-timeline",
-      "class": "B",
-      "title_ar": "الجدول الزمني للقبول 2026-2027",
-      "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
-      "publisher_ar": "KAUST Admissions",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-kaust-funding",
-      "class": "B",
-      "title_ar": "الرسوم والتمويل — مكونات زمالة KAUST",
-      "url": "https://admissions.kaust.edu.sa/fees-funding",
-      "publisher_ar": "KAUST Admissions",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-cdm-list",
-      "class": "A",
-      "title_ar": "إعلانات المنح — قائمة قطاع الشئون الثقافية والبعثات",
-      "url": "https://cdm.mohesr.gov.eg/%D8%A7%D9%84%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A%D8%A9-%D9%84%D9%84%D8%A8%D8%B9%D8%AB%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%AA%D9%85%D8%AB%D9%8A%D9%84-%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D9%8A/%D8%A7%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%86%D8%AD",
-      "publisher_ar": "وزارة التعليم العالي والبحث العلمي — مصر",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-future-scholars-pdf",
-      "class": "B",
-      "title_ar": "إعلان بعثات برنامج علماء المستقبل 2026/2027 (نسخة منشورة على موقع جامعة جنوب الوادي)",
-      "url": "http://www.svu.edu.eg/ar/media_files/2026/11/alan_lma_almstqbl.pdf",
-      "publisher_ar": "قطاع الشئون الثقافية والبعثات — وزارة التعليم العالي (نُشر عبر جامعة جنوب الوادي)",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-turkiye-calendar",
-      "class": "A",
-      "title_ar": "التقويم الرسمي للتقديم",
-      "url": "https://turkiyeburslari.gov.tr/calendar/",
-      "publisher_ar": "Türkiye Scholarships",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-turkiye-benefits",
-      "class": "A",
-      "title_ar": "مزايا المنحة (الموقع الرسمي لرئاسة YTB)",
-      "url": "https://ytb.gov.tr/en/departments/international-students",
-      "publisher_ar": "YTB — Türkiye Scholarships",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-wbg-pioneers",
-      "class": "C",
-      "title_ar": "صفحة برنامج WBG Pioneers",
-      "url": "https://www.worldbank.org/ext/en/careers/talent-programs/wbg-pioneers",
-      "publisher_ar": "World Bank Group",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-nti-hireready",
-      "class": "A",
-      "title_ar": "صفحة مبادرة Digital Egypt Youth — HireReady",
-      "url": "https://www.nti.sci.eg/dey/HireReady.html",
-      "publisher_ar": "المعهد القومي للاتصالات (NTI)",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "src-qu-news",
-      "class": "B",
-      "title_ar": "إعلان منح الدراسات العليا لخريف 2027",
-      "url": "https://www.qu.edu.qa/en-us/newsroom/newsdetails/33938",
-      "publisher_ar": "Qatar University",
-      "checked": "2026-12-21"
-    },
-    {
-      "id": "src-feds",
-      "class": "A",
-      "title_ar": "دليل منح الدكتوراه المصرية الفرنسية FEDS",
-      "url": "https://cdm.mohesr.gov.eg/images/pdf/FEDS_scholarships.pdf",
-      "publisher_ar": "وزارة التعليم العالي والبحث العلمي — مصر",
-      "checked": "2026-12-21"
-    },
-    {
-      "id": "src-si-scholarship",
-      "class": "A",
-      "title_ar": "صفحة منحة المعهد السويدي للمهنيين العالميين",
-      "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
-      "publisher_ar": "Svenska institutet",
-      "checked": "2026-12-21"
-    },
-    {
-      "id": "src-deai",
-      "class": "B",
-      "title_ar": "صفحة التقديم — DEAI Erasmus Mundus",
-      "url": "https://deai.ulb.ac.be/emundus/index.php",
-      "publisher_ar": "DEAI consortium",
-      "checked": "2026-12-21"
-    },
-    {
-      "id": "src-gem-apply",
-      "class": "B",
-      "title_ar": "صفحة التقديم — GEM Erasmus Mundus",
-      "url": "https://www.gem-msc.eu/apply-to-gem/",
-      "publisher_ar": "GEM consortium",
-      "checked": "2026-12-21"
-    },
-    {
-      "id": "src-saylor-certs",
-      "class": "E",
-      "title_ar": "صفحة شهادات الإتمام",
-      "url": "https://www.saylor.org/Certificates",
-      "publisher_ar": "Saylor University",
-      "checked": "2026-12-21"
-    },
-    {
-      "id": "src-openlearn",
-      "class": "B",
-      "title_ar": "صفحة التعريف بدورات OpenLearn",
-      "url": "https://www.open.edu/openlearn/about-openlearn/try",
-      "publisher_ar": "The Open University",
-      "checked": "2026-12-21"
-    },
-    {
-      "id": "src-edf-licenses",
-      "class": "A",
-      "title_ar": "صفحة المهارات التكنولوجية — مبادرات سيسكو ومبادرة مليون رخصة دولية",
-      "url": "https://edf.edu.eg/ar/projects/technology-skills",
-      "publisher_ar": "صندوق تطوير التعليم",
-      "checked": "2026-12-21"
-    }
-  ]
+  {
+   "id": "B",
+   "ar": "جامعة أو مؤسسة تعليمية رسمية",
+   "en": "Official university or educational institution"
+  },
+  {
+   "id": "C",
+   "ar": "منظمة دولية رسمية",
+   "en": "Official international organisation"
+  },
+  {
+   "id": "D",
+   "ar": "مؤسسة أهلية أو خاصة موثقة",
+   "en": "Documented civil or private institution"
+  },
+  {
+   "id": "E",
+   "ar": "منصة تعليمية رسمية",
+   "en": "Official educational platform"
+  },
+  {
+   "id": "F",
+   "ar": "مصدر ثانوي — للاستدلال فقط",
+   "en": "Secondary source — inference only"
+  }
+ ],
+ "countries": [
+  {
+   "id": "eg",
+   "ar": "مصر",
+   "en": "Egypt",
+   "region": "egypt"
+  },
+  {
+   "id": "hu",
+   "ar": "المجر",
+   "en": "Hungary",
+   "region": "europe"
+  },
+  {
+   "id": "eu",
+   "ar": "أوروبا (متعدد الدول)",
+   "en": "Europe (multi-country)",
+   "region": "europe"
+  },
+  {
+   "id": "sa",
+   "ar": "السعودية",
+   "en": "Saudi Arabia",
+   "region": "arab"
+  },
+  {
+   "id": "cn",
+   "ar": "الصين",
+   "en": "China",
+   "region": "asia"
+  },
+  {
+   "id": "tr",
+   "ar": "تركيا",
+   "en": "Türkiye",
+   "region": "asia"
+  },
+  {
+   "id": "global",
+   "ar": "عالمي / عن بُعد",
+   "en": "Global / online",
+   "region": "global"
+  },
+  {
+   "id": "qa",
+   "ar": "قطر",
+   "en": "Qatar",
+   "region": "arab"
+  },
+  {
+   "id": "se",
+   "ar": "السويد",
+   "en": "Sweden",
+   "region": "europe"
+  },
+  {
+   "id": "fr",
+   "ar": "فرنسا",
+   "en": "France",
+   "region": "europe"
+  }
+ ],
+ "fields": [
+  {
+   "id": "ai",
+   "ar": "الذكاء الاصطناعي",
+   "en": "Artificial intelligence",
+   "group": "tech"
+  },
+  {
+   "id": "data",
+   "ar": "علم البيانات",
+   "en": "Data science",
+   "group": "tech"
+  },
+  {
+   "id": "programming",
+   "ar": "البرمجة",
+   "en": "Programming",
+   "group": "tech"
+  },
+  {
+   "id": "it",
+   "ar": "تقنية المعلومات",
+   "en": "Information technology",
+   "group": "tech"
+  },
+  {
+   "id": "cybersecurity",
+   "ar": "الأمن السيبراني",
+   "en": "Cybersecurity",
+   "group": "tech"
+  },
+  {
+   "id": "networks",
+   "ar": "الشبكات والسحابة",
+   "en": "Networks and cloud",
+   "group": "tech"
+  },
+  {
+   "id": "business",
+   "ar": "إدارة الأعمال",
+   "en": "Business administration",
+   "group": "management"
+  },
+  {
+   "id": "public-admin",
+   "ar": "الإدارة العامة",
+   "en": "Public administration",
+   "group": "management"
+  },
+  {
+   "id": "leadership",
+   "ar": "القيادة",
+   "en": "Leadership",
+   "group": "management"
+  },
+  {
+   "id": "pmo",
+   "ar": "إدارة المشروعات",
+   "en": "Project management",
+   "group": "management"
+  },
+  {
+   "id": "hr",
+   "ar": "الموارد البشرية",
+   "en": "Human resources",
+   "group": "management"
+  },
+  {
+   "id": "finance",
+   "ar": "المحاسبة والتمويل",
+   "en": "Accounting and finance",
+   "group": "management"
+  },
+  {
+   "id": "investment",
+   "ar": "الاستثمار والاقتصاد",
+   "en": "Investment and economics",
+   "group": "management"
+  },
+  {
+   "id": "marketing",
+   "ar": "التسويق الرقمي",
+   "en": "Digital marketing",
+   "group": "business"
+  },
+  {
+   "id": "ecommerce",
+   "ar": "التجارة الإلكترونية",
+   "en": "E-commerce",
+   "group": "business"
+  },
+  {
+   "id": "entrepreneurship",
+   "ar": "ريادة الأعمال",
+   "en": "Entrepreneurship",
+   "group": "business"
+  },
+  {
+   "id": "quality",
+   "ar": "الجودة والحوكمة",
+   "en": "Quality and governance",
+   "group": "management"
+  },
+  {
+   "id": "digital-tx",
+   "ar": "التحول الرقمي",
+   "en": "Digital transformation",
+   "group": "tech"
+  },
+  {
+   "id": "education",
+   "ar": "التعليم والتدريب",
+   "en": "Education and training",
+   "group": "social"
+  },
+  {
+   "id": "tot",
+   "ar": "تدريب المدربين TOT",
+   "en": "Training of trainers",
+   "group": "social"
+  },
+  {
+   "id": "research",
+   "ar": "مناهج البحث العلمي",
+   "en": "Research methods",
+   "group": "research"
+  },
+  {
+   "id": "statistics",
+   "ar": "الإحصاء",
+   "en": "Statistics",
+   "group": "research"
+  },
+  {
+   "id": "languages",
+   "ar": "اللغات والترجمة",
+   "en": "Languages and translation",
+   "group": "humanities"
+  },
+  {
+   "id": "media",
+   "ar": "الإعلام والعلاقات العامة",
+   "en": "Media and public relations",
+   "group": "humanities"
+  },
+  {
+   "id": "content",
+   "ar": "صناعة المحتوى",
+   "en": "Content creation",
+   "group": "humanities"
+  },
+  {
+   "id": "design",
+   "ar": "التصميم",
+   "en": "Design",
+   "group": "creative"
+  },
+  {
+   "id": "photo",
+   "ar": "التصوير والمونتاج",
+   "en": "Photography and editing",
+   "group": "creative"
+  },
+  {
+   "id": "engineering",
+   "ar": "الهندسة",
+   "en": "Engineering",
+   "group": "science"
+  },
+  {
+   "id": "energy",
+   "ar": "الطاقة والاستدامة",
+   "en": "Energy and sustainability",
+   "group": "science"
+  },
+  {
+   "id": "health",
+   "ar": "الطب والصحة",
+   "en": "Medical and health",
+   "group": "science"
+  },
+  {
+   "id": "law",
+   "ar": "القانون وحقوق الإنسان",
+   "en": "Law and human rights",
+   "group": "humanities"
+  },
+  {
+   "id": "soft",
+   "ar": "المهارات الشخصية",
+   "en": "Soft skills",
+   "group": "social"
+  },
+  {
+   "id": "community",
+   "ar": "التنمية المجتمعية",
+   "en": "Community development",
+   "group": "social"
+  },
+  {
+   "id": "volunteering",
+   "ar": "التطوع",
+   "en": "Volunteering",
+   "group": "social"
+  },
+  {
+   "id": "tourism",
+   "ar": "السياحة والفندقة",
+   "en": "Tourism and hospitality",
+   "group": "business"
+  },
+  {
+   "id": "agriculture",
+   "ar": "الزراعة والأمن الغذائي",
+   "en": "Agriculture and food security",
+   "group": "science"
+  },
+  {
+   "id": "crafts",
+   "ar": "الحرف والصناعات اليدوية",
+   "en": "Crafts",
+   "group": "creative"
+  },
+  {
+   "id": "digital-basics",
+   "ar": "المهارات الرقمية الأساسية",
+   "en": "Basic digital skills",
+   "group": "tech"
+  },
+  {
+   "id": "ngo",
+   "ar": "إدارة منظمات المجتمع المدني",
+   "en": "NGO management",
+   "group": "social"
+  },
+  {
+   "id": "public-inst",
+   "ar": "المؤسسات العامة",
+   "en": "Public institutions",
+   "group": "management"
+  }
+ ],
+ "levels": [
+  {
+   "id": "secondary",
+   "ar": "ثانوي",
+   "en": "Secondary"
+  },
+  {
+   "id": "bachelor",
+   "ar": "بكالوريوس",
+   "en": "Bachelor"
+  },
+  {
+   "id": "master",
+   "ar": "ماجستير",
+   "en": "Master"
+  },
+  {
+   "id": "phd",
+   "ar": "دكتوراه",
+   "en": "PhD"
+  },
+  {
+   "id": "postdoc",
+   "ar": "ما بعد الدكتوراه",
+   "en": "Postdoc"
+  },
+  {
+   "id": "research",
+   "ar": "بحث علمي",
+   "en": "Research"
+  },
+  {
+   "id": "fellowship",
+   "ar": "زمالة",
+   "en": "Fellowship"
+  },
+  {
+   "id": "exchange",
+   "ar": "تبادل طلابي",
+   "en": "Student exchange"
+  },
+  {
+   "id": "summer",
+   "ar": "تدريب صيفي",
+   "en": "Summer training"
+  },
+  {
+   "id": "language",
+   "ar": "تعلم لغة",
+   "en": "Language learning"
+  },
+  {
+   "id": "short-study",
+   "ar": "دراسة قصيرة",
+   "en": "Short study"
+  },
+  {
+   "id": "professional",
+   "ar": "تطوير مهني",
+   "en": "Professional development"
+  },
+  {
+   "id": "gifted",
+   "ar": "الموهوبون والمتفوقون",
+   "en": "Excellence and gifted"
+  },
+  {
+   "id": "any",
+   "ar": "كل المراحل",
+   "en": "All levels"
+  }
+ ],
+ "languages": [
+  {
+   "id": "ar",
+   "ar": "العربية",
+   "en": "Arabic"
+  },
+  {
+   "id": "en",
+   "ar": "الإنجليزية",
+   "en": "English"
+  },
+  {
+   "id": "zh",
+   "ar": "الصينية",
+   "en": "Chinese"
+  },
+  {
+   "id": "tr",
+   "ar": "التركية",
+   "en": "Turkish"
+  },
+  {
+   "id": "hu",
+   "ar": "المجرية",
+   "en": "Hungarian"
+  }
+ ],
+ "funding_types": [
+  {
+   "id": "fully_funded",
+   "ar": "تمويل كامل",
+   "en": "Fully funded"
+  },
+  {
+   "id": "partially_funded",
+   "ar": "تمويل جزئي",
+   "en": "Partially funded"
+  },
+  {
+   "id": "full_tuition_waiver",
+   "ar": "إعفاء كامل من المصروفات",
+   "en": "Full tuition waiver"
+  },
+  {
+   "id": "partial_waiver",
+   "ar": "إعفاء جزئي",
+   "en": "Partial waiver"
+  },
+  {
+   "id": "tuition_only",
+   "ar": "مصروفات دراسية فقط",
+   "en": "Tuition only"
+  },
+  {
+   "id": "tuition_living",
+   "ar": "مصروفات + معيشة",
+   "en": "Tuition plus living"
+  },
+  {
+   "id": "with_accommodation",
+   "ar": "مع إقامة",
+   "en": "With accommodation"
+  },
+  {
+   "id": "with_travel_insurance",
+   "ar": "مع سفر وتأمين",
+   "en": "With travel and insurance"
+  },
+  {
+   "id": "research_grant",
+   "ar": "منحة بحثية",
+   "en": "Research grant"
+  },
+  {
+   "id": "training_grant",
+   "ar": "منحة تدريبية",
+   "en": "Training grant"
+  },
+  {
+   "id": "financial_support_partial",
+   "ar": "دعم مالي غير مغطٍّ بالكامل",
+   "en": "Financial support, not full coverage"
+  },
+  {
+   "id": "none",
+   "ar": "بدون تمويل (مدفوع)",
+   "en": "No funding (paid)"
+  }
+ ],
+ "course_cost_types": [
+  {
+   "id": "free_content",
+   "ar": "محتوى مجاني",
+   "en": "Free content"
+  },
+  {
+   "id": "free_certificate",
+   "ar": "محتوى وشهادة مجانية",
+   "en": "Free content and certificate"
+  },
+  {
+   "id": "paid_certificate",
+   "ar": "محتوى مجاني وشهادة مدفوعة (اختيارية)",
+   "en": "Free content, optional paid certificate"
+  },
+  {
+   "id": "exam_fee",
+   "ar": "تسجيل مجاني مع رسوم اختبار",
+   "en": "Free enrolment with exam fee"
+  },
+  {
+   "id": "funded_training",
+   "ar": "تدريب ممول بالكامل",
+   "en": "Fully funded training"
+  },
+  {
+   "id": "partial_training",
+   "ar": "تدريب مدعوم جزئيًا",
+   "en": "Partially supported training"
+  },
+  {
+   "id": "paid",
+   "ar": "مدفوع",
+   "en": "Paid"
+  }
+ ],
+ "organizations": [
+  {
+   "id": "iti",
+   "ar": "معهد تكنولوجيا المعلومات (ITI) — وزارة الاتصالات وتكنولوجيا المعلومات",
+   "en": "Information Technology Institute (ITI) — MCIT Egypt",
+   "type": "gov",
+   "country": "eg",
+   "url": "https://iti.gov.eg/"
+  },
+  {
+   "id": "nti",
+   "ar": "المعهد القومي للاتصالات (NTI) — وزارة الاتصالات وتكنولوجيا المعلومات",
+   "en": "National Telecommunication Institute (NTI) — MCIT Egypt",
+   "type": "gov",
+   "country": "eg",
+   "url": "https://www.nti.sci.eg/"
+  },
+  {
+   "id": "mohesr",
+   "ar": "وزارة التعليم العالي والبحث العلمي — قطاع الشئون الثقافية والبعثات (الإدارة المركزية للبعثات)",
+   "en": "Ministry of Higher Education and Scientific Research — Cultural Affairs and Missions Sector",
+   "type": "gov",
+   "country": "eg",
+   "url": "https://cdm.mohesr.gov.eg/"
+  },
+  {
+   "id": "cisco",
+   "ar": "Cisco Networking Academy",
+   "en": "Cisco Networking Academy",
+   "type": "platform",
+   "country": "global",
+   "url": "https://www.netacad.com/"
+  },
+  {
+   "id": "ibm",
+   "ar": "IBM SkillsBuild",
+   "en": "IBM SkillsBuild",
+   "type": "platform",
+   "country": "global",
+   "url": "https://skillsbuild.org/"
+  },
+  {
+   "id": "hp",
+   "ar": "مؤسسة HP — HP LIFE",
+   "en": "HP Foundation — HP LIFE",
+   "type": "platform",
+   "country": "global",
+   "url": "https://www.life-global.org/"
+  },
+  {
+   "id": "microsoft",
+   "ar": "Microsoft Learn",
+   "en": "Microsoft Learn",
+   "type": "platform",
+   "country": "global",
+   "url": "https://learn.microsoft.com/"
+  },
+  {
+   "id": "alison",
+   "ar": "Alison",
+   "en": "Alison",
+   "type": "platform",
+   "country": "global",
+   "url": "https://alison.com/"
+  },
+  {
+   "id": "tempus",
+   "ar": "مؤسسة Tempus العامة (المجر) — برنامج Stipendium Hungaricum",
+   "en": "Tempus Public Foundation (Hungary) — Stipendium Hungaricum",
+   "type": "gov",
+   "country": "hu",
+   "url": "https://stipendiumhungaricum.hu/"
+  },
+  {
+   "id": "epog",
+   "ar": "اتحاد جامعات EPOG — برنامج Erasmus Mundus مشترك (بتمويل من الاتحاد الأوروبي)",
+   "en": "EPOG university consortium — Erasmus Mundus Joint Master (EU-funded)",
+   "type": "university",
+   "country": "eu",
+   "url": "https://www.epog.eu/"
+  },
+  {
+   "id": "kaust",
+   "ar": "جامعة الملك عبدالله للعلوم والتقنية (KAUST)",
+   "en": "King Abdullah University of Science and Technology (KAUST)",
+   "type": "university",
+   "country": "sa",
+   "url": "https://www.kaust.edu.sa/"
+  },
+  {
+   "id": "ytb",
+   "ar": "رئاسة الأتراك في الخارج والمجتمعات ذات الصلة (YTB) — منح تركيا",
+   "en": "Presidency for Turks Abroad and Related Communities (YTB) — Türkiye Scholarships",
+   "type": "gov",
+   "country": "tr",
+   "url": "https://turkiyeburslari.gov.tr/"
+  },
+  {
+   "id": "worldbank",
+   "ar": "مجموعة البنك الدولي",
+   "en": "World Bank Group",
+   "type": "intl",
+   "country": "global",
+   "url": "https://www.worldbank.org/"
+  },
+  {
+   "id": "qatar-university",
+   "ar": "جامعة قطر",
+   "en": "Qatar University",
+   "type": "university",
+   "country": "qa",
+   "url": "https://www.qu.edu.qa/"
+  },
+  {
+   "id": "swedish-institute",
+   "ar": "المعهد السويدي (Svenska institutet)",
+   "en": "Swedish Institute",
+   "type": "gov",
+   "country": "se",
+   "url": "https://si.se/en/"
+  },
+  {
+   "id": "deai-consortium",
+   "ar": "اتحاد جامعات DEAI — Erasmus Mundus",
+   "en": "DEAI consortium — Erasmus Mundus",
+   "type": "university",
+   "country": "eu",
+   "url": "https://deai.ulb.ac.be/"
+  },
+  {
+   "id": "gem-consortium",
+   "ar": "اتحاد جامعات GEM — Erasmus Mundus",
+   "en": "GEM consortium — Erasmus Mundus",
+   "type": "university",
+   "country": "eu",
+   "url": "https://www.gem-msc.eu/"
+  },
+  {
+   "id": "saylor",
+   "ar": "Saylor University (Saylor Academy سابقًا)",
+   "en": "Saylor University",
+   "type": "platform",
+   "country": "global",
+   "url": "https://www.saylor.org/"
+  },
+  {
+   "id": "openlearn",
+   "ar": "OpenLearn — الجامعة المفتوحة البريطانية",
+   "en": "OpenLearn — The Open University",
+   "type": "university",
+   "country": "global",
+   "url": "https://www.open.edu/openlearn/"
+  },
+  {
+   "id": "edf",
+   "ar": "صندوق تطوير التعليم — رئاسة مجلس الوزراء (مع وزارة التربية والتعليم وسيسكو)",
+   "en": "Education Development Fund — Egyptian Cabinet",
+   "type": "gov",
+   "country": "eg",
+   "url": "https://edf.edu.eg/"
+  },
+  {
+   "id": "careers-gov-eg",
+   "ar": "المنصة الوطنية للتأهيل والتوظيف الحكومي (careers.gov.eg)",
+   "en": "National Platform for Government Qualification and Employment (careers.gov.eg)",
+   "type": "gov",
+   "country": "eg",
+   "url": "https://careers.gov.eg/"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-mahara",
+   "class": "A",
+   "title_ar": "صفحة منصة مهارة-تك على موقع وزارة الاتصالات",
+   "url": "https://mcit.gov.eg/ar/Human_Capacity/ITI/Mahara_Tech",
+   "publisher_ar": "وزارة الاتصالات وتكنولوجيا المعلومات — مصر",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-mahara-site",
+   "class": "A",
+   "title_ar": "الصفحة الرئيسية لمنصة مهارة-تك",
+   "url": "https://maharatech.gov.eg/?lang=ar",
+   "publisher_ar": "معهد تكنولوجيا المعلومات — ITI",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-cisco-cyber",
+   "class": "E",
+   "title_ar": "صفحة دورة Introduction to Cybersecurity",
+   "url": "https://www.netacad.com/courses/cybersecurity/introduction-cybersecurity",
+   "publisher_ar": "Cisco Networking Academy",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-ibm-catalog",
+   "class": "E",
+   "title_ar": "كتالوج الدورات المجانية",
+   "url": "https://skillsbuild.org/learning-catalog",
+   "publisher_ar": "IBM SkillsBuild",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-hp-courses",
+   "class": "E",
+   "title_ar": "صفحة كل الدورات",
+   "url": "https://www.life-global.org/allcourses",
+   "publisher_ar": "HP LIFE",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-ms-ai",
+   "class": "E",
+   "title_ar": "مسار مفاهيم الذكاء الاصطناعي (بالعربية)",
+   "url": "https://learn.microsoft.com/ar-sa/training/paths/ai-concepts/",
+   "publisher_ar": "Microsoft Learn",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-alison-pricing",
+   "class": "E",
+   "title_ar": "صفحة أسعار الشهادات",
+   "url": "https://alison.com/about/pricing",
+   "publisher_ar": "Alison",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-stipi-news",
+   "class": "A",
+   "title_ar": "إعلان فتح التقديم لدورة 2027/2028",
+   "url": "https://stipendiumhungaricum.hu/news/apply-for-the-2027-2028-stipendium-hungaricum-scholarship-programme/",
+   "publisher_ar": "Stipendium Hungaricum — Tempus Public Foundation",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-stipi-call",
+   "class": "A",
+   "title_ar": "دليل التقديم الرسمي 2027/2028 (PDF) — يذكر مصر ضمن شركاء الإرسال المؤهلين",
+   "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+   "publisher_ar": "Tempus Public Foundation",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-epog-admission",
+   "class": "B",
+   "title_ar": "صفحة القبول والمواعيد",
+   "url": "https://www.epog.eu/admission-and-scholarships/admission/",
+   "publisher_ar": "EPOG — Erasmus Mundus Joint Master",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-epog-scholarships",
+   "class": "B",
+   "title_ar": "صفحة المنح والاحتياجات الخاصة",
+   "url": "https://www.epog.eu/admission-and-scholarships/scholarships/",
+   "publisher_ar": "EPOG — Erasmus Mundus Joint Master",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-kaust-timeline",
+   "class": "B",
+   "title_ar": "الجدول الزمني للقبول 2026-2027",
+   "url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
+   "publisher_ar": "KAUST Admissions",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-kaust-funding",
+   "class": "B",
+   "title_ar": "الرسوم والتمويل — مكونات زمالة KAUST",
+   "url": "https://admissions.kaust.edu.sa/fees-funding",
+   "publisher_ar": "KAUST Admissions",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-cdm-list",
+   "class": "A",
+   "title_ar": "إعلانات المنح — قائمة قطاع الشئون الثقافية والبعثات",
+   "url": "https://cdm.mohesr.gov.eg/%D8%A7%D9%84%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A%D8%A9-%D9%84%D9%84%D8%A8%D8%B9%D8%AB%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%AA%D9%85%D8%AB%D9%8A%D9%84-%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D9%8A/%D8%A7%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%86%D8%AD",
+   "publisher_ar": "وزارة التعليم العالي والبحث العلمي — مصر",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-future-scholars-pdf",
+   "class": "B",
+   "title_ar": "إعلان بعثات برنامج علماء المستقبل 2026/2027 (نسخة منشورة على موقع جامعة جنوب الوادي)",
+   "url": "http://www.svu.edu.eg/ar/media_files/2026/11/alan_lma_almstqbl.pdf",
+   "publisher_ar": "قطاع الشئون الثقافية والبعثات — وزارة التعليم العالي (نُشر عبر جامعة جنوب الوادي)",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-turkiye-calendar",
+   "class": "A",
+   "title_ar": "التقويم الرسمي للتقديم",
+   "url": "https://turkiyeburslari.gov.tr/calendar/",
+   "publisher_ar": "Türkiye Scholarships",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-turkiye-benefits",
+   "class": "A",
+   "title_ar": "مزايا المنحة (الموقع الرسمي لرئاسة YTB)",
+   "url": "https://ytb.gov.tr/en/departments/international-students",
+   "publisher_ar": "YTB — Türkiye Scholarships",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-wbg-pioneers",
+   "class": "C",
+   "title_ar": "صفحة برنامج WBG Pioneers",
+   "url": "https://www.worldbank.org/ext/en/careers/talent-programs/wbg-pioneers",
+   "publisher_ar": "World Bank Group",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-nti-hireready",
+   "class": "A",
+   "title_ar": "صفحة مبادرة Digital Egypt Youth — HireReady",
+   "url": "https://www.nti.sci.eg/dey/HireReady.html",
+   "publisher_ar": "المعهد القومي للاتصالات (NTI)",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "src-qu-news",
+   "class": "B",
+   "title_ar": "إعلان منح الدراسات العليا لخريف 2027",
+   "url": "https://www.qu.edu.qa/en-us/newsroom/newsdetails/33938",
+   "publisher_ar": "Qatar University",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "src-feds",
+   "class": "A",
+   "title_ar": "دليل منح الدكتوراه المصرية الفرنسية FEDS",
+   "url": "https://cdm.mohesr.gov.eg/images/pdf/FEDS_scholarships.pdf",
+   "publisher_ar": "وزارة التعليم العالي والبحث العلمي — مصر",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "src-si-scholarship",
+   "class": "A",
+   "title_ar": "صفحة منحة المعهد السويدي للمهنيين العالميين",
+   "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+   "publisher_ar": "Svenska institutet",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "src-deai",
+   "class": "B",
+   "title_ar": "صفحة التقديم — DEAI Erasmus Mundus",
+   "url": "https://deai.ulb.ac.be/emundus/index.php",
+   "publisher_ar": "DEAI consortium",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "src-gem-apply",
+   "class": "B",
+   "title_ar": "صفحة التقديم — GEM Erasmus Mundus",
+   "url": "https://www.gem-msc.eu/apply-to-gem/",
+   "publisher_ar": "GEM consortium",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "src-saylor-certs",
+   "class": "E",
+   "title_ar": "صفحة شهادات الإتمام",
+   "url": "https://www.saylor.org/Certificates",
+   "publisher_ar": "Saylor University",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "src-openlearn",
+   "class": "B",
+   "title_ar": "صفحة التعريف بدورات OpenLearn",
+   "url": "https://www.open.edu/openlearn/about-openlearn/try",
+   "publisher_ar": "The Open University",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "src-edf-licenses",
+   "class": "A",
+   "title_ar": "صفحة المهارات التكنولوجية — مبادرات سيسكو ومبادرة مليون رخصة دولية",
+   "url": "https://edf.edu.eg/ar/projects/technology-skills",
+   "publisher_ar": "صندوق تطوير التعليم",
+   "checked": "2026-12-21"
+  }
+ ]
 }
