@@ -9,7 +9,7 @@ import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(here, '..', 'assets', 'data');
-const FILES = ['opps-courses-a', 'opps-courses-b', 'opps-scholarships-a', 'opps-scholarships-b', 'opps-careers'];
+const FILES = ['opps-courses-a', 'opps-courses-b', 'opps-scholarships-a', 'opps-scholarships-b', 'opps-careers', 'opps-week2-scholarships', 'opps-week2-courses'];
 
 const UA = 'EzzOpportunitiesLinkCheck/1.0 (+https://mohamed-ezz-e.github.io/ezz-ai-library/)';
 const TIMEOUT_MS = 25000;

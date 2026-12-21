@@ -25,10 +25,12 @@ Ezz Training, Scholarships & Opportunities Hub — قسم مستقل داخل م
 - `assets/data/lookups.json` — الدول، 40 مجالًا تدريبيًا، المراحل، اللغات، أنواع التمويل، أنواع تكلفة الدورات، الجهات، المصادر وتصنيفها.
 - `assets/data/opps-courses-a.json`, `opps-courses-b.json` — 6 دورات/مسارات.
 - `assets/data/opps-scholarships-a.json`, `opps-scholarships-b.json` — 6 منح.
-- `assets/data/opps-careers.json` — فرصتا توظيف/زمالة.
+- `assets/data/opps-careers.json` — 3 فرص توظيف/زمالة.
+- `assets/data/opps-week2-scholarships.json` — 5 منح (قطر، FEDS، المعهد السويدي، DEAI، GEM).
+- `assets/data/opps-week2-courses.json` — دورتان (Saylor، OpenLearn).
 - `assets/data/meta.json` — سجل التغييرات، قائمة المراجعة اليدوية، نتائج فحص الروابط، تقرير التغطية، خطة الوصول إلى 100.
 
-**الإجمالي: 14 فرصة موثقة** (11 مفتوحة الآن، 2 لم تُفتح بعد، 1 بانتظار تأكيد رسمي)، كل واحدة بإعلان رسمي وتاريخ تحقق 15 ديسمبر 2026.
+**الإجمالي: 21 فرصة موثقة** (17 مفتوحة الآن، 3 لم تُفتح بعد، 1 بانتظار تأكيد رسمي)، كل واحدة بإعلان رسمي وتاريخ تحقق (15 ديسمبر 2026 للدفعة الأولى، 21 ديسمبر 2026 لدفعة الأسبوع الثاني).
 
 ---
 
