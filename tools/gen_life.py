@@ -5,6 +5,8 @@ import json, html, io, os, re
 SITE = 'https://ezz-library.pages.dev'
 D = json.load(open('data/life_services.json', encoding='utf-8'))
 OUT = 'life'
+CSP_META = """<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+"""
 
 def esc(s):
     return html.escape(s or '', quote=True)
@@ -46,6 +48,7 @@ def page(title, desc, body, script='', path=''):
         url = '%s/%s' % (SITE, path)
         canon = ('<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n' % (url, url))
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">\n'
+            '%s'
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             '<title>%s</title>\n<meta name="description" content="%s">\n'
             '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n%s'
@@ -53,8 +56,10 @@ def page(title, desc, body, script='', path=''):
             '<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n'
             '<link rel="stylesheet" href="../fonts.css">\n'
             '<link rel="stylesheet" href="../style.css">\n'
-            '<link rel="stylesheet" href="life.css">\n</head><body>\n%s\n%s\n%s\n</body></html>\n'
-            % (esc(title), esc(desc), esc(title), esc(desc), canon, header(), body, FOOTER + script))
+            '<link rel="stylesheet" href="life.css">\n</head><body>\n'
+            '<a class="skip" href="#main" data-i18n="skip">تخطي إلى المحتوى</a>\n<main id="main">\n%s\n%s\n</main>\n%s\n'
+            '<script src="../a11y.js" defer></script>\n</body></html>\n'
+            % (CSP_META, esc(title), esc(desc), esc(title), esc(desc), canon, header(), body, FOOTER + script))
 
 CSS = """
 .life-hero{background:linear-gradient(135deg,#0A1A33,#12294d);color:#fff;padding:46px 0 40px}
