@@ -349,3 +349,12 @@ body[data-page="report"] .panel.sync{display:block;max-width:720px;margin-inline
 .tg-follow:hover{background:#0A1A33;color:#C8A45C !important;border-color:#C8A45C}
 .tg-follow::before{content:"✈";font-size:14px}
 @media(max-width:620px){.tg-follow{margin:10px 0 0;font-size:13px;padding:7px 14px}}
+
+/* the two follow buttons share one row on the right of the copyright line */
+.f-follow{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fb-follow{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;
+  background:transparent;color:#C8A45C !important;border-radius:999px;font-weight:700;font-size:14px;
+  text-decoration:none !important;border:1px solid rgba(200,164,92,.55);vertical-align:middle;line-height:1.2}
+.fb-follow:hover{background:#C8A45C;color:#0A1A33 !important;border-color:#C8A45C}
+.fb-follow::before{content:"f";font:900 15px/1 Georgia,"Times New Roman",serif}
+@media(max-width:620px){.f-follow{gap:8px;margin:10px 0 0}.fb-follow{margin:0;font-size:13px;padding:7px 14px}}

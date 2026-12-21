@@ -37,6 +37,21 @@ KEEP = 30
 # Nothing before this date ever enters the feed: the first live Zapier run must
 # produce exactly one post (2026-12-17), and a rebuild must not re-add older days.
 FEED_START = '2026-12-21'
+# Every post that goes out on the page ends with this one line, after the post
+# text: the library's Facebook group. The fixed /groups/<id>/ address is used,
+# never a /share/ link, which can be a temporary invite. tools/queue_add.py and
+# tools/queue_promote.py import these so a queued slot carries the same line.
+GROUP_URL = 'https://www.facebook.com/groups/2669027500204753/'
+GROUP_LINE = 'انضم لجروب المكتبة: %s' % GROUP_URL
+
+
+def with_group_line(text):
+    """Append the group line unless the text already carries it, so a caption
+    that came with the line is never given a second one."""
+    text = (text or '').strip()
+    if GROUP_URL in text:
+        return text
+    return (text + '\n\n' + GROUP_LINE) if text else GROUP_LINE
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
           'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
@@ -82,7 +97,7 @@ def caption(d, info, stats):
     try:
         over = json.load(open('data/feed_captions.json', encoding='utf-8'))
         if d in over and over[d].strip():
-            return over[d].strip()
+            return with_group_line(over[d])
     except FileNotFoundError:
         pass
     n = info['n']
@@ -106,7 +121,7 @@ def caption(d, info, stats):
         'الجديد كله: %s/new/' % SITE,
         'المكتبة: %s/' % SITE,
     ]
-    return '\n'.join(lines)
+    return with_group_line('\n'.join(lines))
 
 
 def parsed_pubdate(text):
