@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Post the due queue slot to the Telegram channel.
+
+data/post_queue.json holds every planned post. Facebook is served by
+facebook-feed.xml (post-queue.yml -> the RSS Zap). Telegram is served from here
+straight through the Bot API, on its own per-slot state, so the two channels
+never consume each other's slots: a slot already published to Facebook is still
+waiting for Telegram, and the other way round.
+
+.github/workflows/telegram-post.yml runs this every 15 minutes. The queue's
+rules apply unchanged:
+
+  * a slot never goes out before its time,
+  * one post per run, oldest first, so a late run cannot flood the channel,
+  * a slot more than `telegram_late_window_minutes` (default 180) late is
+    reported MISSED and marked, never posted hours late,
+  * a slot already marked telegram_state=published is never sent twice.
+
+Every post is the poster with a short caption (title + site link), then the
+full post text as a second message. Nothing is ever sent as text alone: if the
+photo fails the run fails and the slot stays pending.
+
+Dry run by default; --write posts.
+
+    python3 tools/telegram_publish.py --status
+    python3 tools/telegram_publish.py --write --dry-run
+    python3 tools/telegram_publish.py --write
+    python3 tools/telegram_publish.py --write --slot ezz-lib-ai-2026-12-21 --force
+
+Exit code 0 whether or not something was due; non-zero on a real error, so a
+broken run shows up in the workflow log instead of skipping a post in silence.
+"""
+import json
+import os
+import sys
+import uuid
+from datetime import datetime, timedelta, timezone
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+QUEUE = 'data/post_queue.json'
+API = 'https://api.telegram.org/bot%s/%s'
+CAPTION_LIMIT = 1024
+MESSAGE_LIMIT = 4000  # Telegram's own limit is 4096; keep a margin
+
+
+# ---------------------------------------------------------------- the queue
+
+def load_queue():
+    with open(QUEUE, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def save_queue(queue):
+    with open(QUEUE, 'w', encoding='utf-8') as f:
+        json.dump(queue, f, ensure_ascii=False, indent=1)
+
+
+def slot_time(slot):
+    """Parse the slot's ISO time. A time without an offset is refused: the whole
+    point is that 20:00 means 20:00 in Cairo, not 20:00 UTC."""
+    raw = (slot.get('slot') or '').strip()
+    if not raw:
+        raise SystemExit('slot %s has no time' % slot.get('guid'))
+    try:
+        dt = datetime.fromisoformat(raw)
+    except ValueError:
+        raise SystemExit('slot %s has an unreadable time: %s' % (slot.get('guid'), raw))
+    if dt.tzinfo is None:
+        raise SystemExit('slot %s has no UTC offset (write +02:00): %s'
+                         % (slot.get('guid'), raw))
+    return dt
+
+
+def telegram_state(slot):
+    return slot.get('telegram_state', 'pending')
+
+
+def is_due(slot, now, window):
+    return telegram_state(slot) == 'pending' and slot_time(slot) <= now <= slot_time(slot) + window
+
+
+def is_late(slot, now, window):
+    return telegram_state(slot) == 'pending' and now > slot_time(slot) + window
+
+
+def status(queue, now, window):
+    for s in queue['slots']:
+        dt = slot_time(s)
+        st = telegram_state(s)
+        mark = st if st != 'pending' else (
+            'DUE' if is_due(s, now, window) else ('MISSED' if is_late(s, now, window) else 'waiting'))
+        print('%-10s %s  %s  %s' % (mark, dt.strftime('%Y-%m-%d %H:%M %z'), s['guid'],
+                                    s.get('telegram_message_id', '')))
+    print('%d slot(s), %d posted to Telegram' % (
+        len(queue['slots']),
+        sum(1 for s in queue['slots'] if telegram_state(s) == 'published')))
+
+
+# ------------------------------------------------------------- the messages
+
+def caption_for(slot):
+    """The short caption: the section title, then the page link. The poster
+    itself already carries the branding and the numbers."""
+    title = (slot.get('title') or '').strip()
+    link = (slot.get('link') or '').strip()
+    cap = title
+    if link:
+        cap = (cap + '\n\n' + link) if cap else link
+    return cap[:CAPTION_LIMIT]
+
+
+def full_text(slot):
+    """The post text exactly as queued, which already carries the group line and
+    the site link. Never re-typed here."""
+    return (slot.get('description') or '').strip()
+
+
+def chunks(text, limit=MESSAGE_LIMIT):
+    if len(text) <= limit:
+        return [text]
+    out, cur = [], ''
+    for para in text.split('\n\n'):
+        while len(para) > limit:
+            out.append(para[:limit])
+            para = para[limit:]
+        if len(cur) + len(para) + 2 > limit:
+            if cur:
+                out.append(cur)
+            cur = para
+        else:
+            cur = (cur + '\n\n' + para) if cur else para
+    if cur:
+        out.append(cur)
+    return out
+
+
+# ------------------------------------------------------------- the Bot API
+
+def _multipart(fields, files):
+    boundary = '----ezz' + uuid.uuid4().hex
+    parts = []
+    for name, value in fields.items():
+        parts.append(('--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n'
+                      % (boundary, name, value)).encode('utf-8'))
+    for name, (filename, data, ctype) in files.items():
+        parts.append(('--%s\r\nContent-Disposition: form-data; name="%s"; filename="%s"\r\n'
+                      'Content-Type: %s\r\n\r\n' % (boundary, name, filename, ctype)).encode('utf-8'))
+        parts.append(data)
+        parts.append(b'\r\n')
+    parts.append(('--%s--\r\n' % boundary).encode('utf-8'))
+    return b''.join(parts), 'multipart/form-data; boundary=%s' % boundary
+
+
+def call(token, method, fields, files=None):
+    """One Bot API call. The token is only ever inside the URL, never printed;
+    on failure the API's own description is what reaches the workflow log."""
+    url = API % (token, method)
+    if files:
+        body, ctype = _multipart(fields, files)
+    else:
+        body, ctype = json.dumps(fields, ensure_ascii=False).encode('utf-8'), 'application/json'
+    req = Request(url, data=body, headers={'Content-Type': ctype})
+    try:
+        with urlopen(req, timeout=120) as resp:
+            payload = json.loads(resp.read().decode('utf-8'))
+    except HTTPError as e:
+        raw = e.read().decode('utf-8', 'replace')
+        raise SystemExit('telegram %s failed: HTTP %s %s' % (method, e.code, raw[:600]))
+    except URLError as e:
+        raise SystemExit('telegram %s failed: %s' % (method, e.reason))
+    if not payload.get('ok'):
+        raise SystemExit('telegram %s failed: %s'
+                         % (method, json.dumps(payload, ensure_ascii=False)[:600]))
+    return payload['result']
+
+
+def send_photo(token, chat_id, path, caption, dry):
+    if dry:
+        print('[dry] sendPhoto %s (%d bytes) caption %d chars'
+              % (path, os.path.getsize(path), len(caption)))
+        return {'message_id': 0}
+    if not os.path.exists(path):
+        raise SystemExit('poster missing from the repo: %s' % path)
+    with open(path, 'rb') as f:
+        data = f.read()
+    ctype = 'image/png' if path.lower().endswith('.png') else 'image/jpeg'
+    return call(token, 'sendPhoto', {'chat_id': chat_id, 'caption': caption},
+                {'photo': (os.path.basename(path), data, ctype)})
+
+
+def send_text(token, chat_id, text, dry):
+    ids = []
+    for part in chunks(text):
+        if dry:
+            print('[dry] sendMessage %d chars' % len(part))
+            ids.append(0)
+        else:
+            ids.append(call(token, 'sendMessage', {'chat_id': chat_id, 'text': part})['message_id'])
+    return ids
+
+
+# ------------------------------------------------------------------- the run
+
+def main(argv):
+    token = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
+    chat_id = os.environ.get('TELEGRAM_CHAT_ID', '').strip() or '@Ezz_library'
+    dry = '--dry-run' in argv
+    write = '--write' in argv
+    force = '--force' in argv
+    only = None
+    if '--slot' in argv:
+        only = argv[argv.index('--slot') + 1].strip()
+
+    now = datetime.now(timezone.utc)
+    if '--now' in argv:
+        now = datetime.fromisoformat(argv[argv.index('--now') + 1])
+        if now.tzinfo is None:
+            raise SystemExit('--now needs an offset, e.g. 2026-12-21T19:55:00+02:00')
+
+    queue = load_queue()
+    window = timedelta(minutes=int(queue.get('telegram_late_window_minutes', 180)))
+
+    if '--status' in argv:
+        status(queue, now, window)
+        return 0
+
+    for s in queue['slots']:
+        if is_late(s, now, window):
+            print('MISSED  %s was due %s and is more than %d minutes late - not posted'
+                  % (s['guid'], slot_time(s).strftime('%Y-%m-%d %H:%M %z'),
+                     int(window.total_seconds() // 60)))
+            if write and not dry:
+                s['telegram_state'] = 'missed'
+                s['telegram_missed_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+    if only:
+        candidates = [s for s in queue['slots'] if s['guid'] == only]
+        if not candidates:
+            raise SystemExit('no slot with guid %s' % only)
+        slot = candidates[0]
+        if telegram_state(slot) == 'published' and not force:
+            print('%s is already posted to Telegram (%s) - nothing to do'
+                  % (slot['guid'], slot.get('telegram_message_id', '')))
+            return 0
+        if slot_time(slot) > now and not force:
+            raise SystemExit('%s is due at %s - not posting it early (use --force for a test)'
+                             % (slot['guid'], slot_time(slot).strftime('%Y-%m-%d %H:%M %z')))
+    else:
+        due = [s for s in queue['slots'] if is_due(s, now, window)]
+        if not due:
+            nxt = min((slot_time(s) for s in queue['slots'] if telegram_state(s) == 'pending'),
+                      default=None)
+            print('nothing due at %s (next: %s)'
+                  % (now.strftime('%Y-%m-%d %H:%M %z'),
+                     nxt.strftime('%Y-%m-%d %H:%M %z') if nxt else 'none'))
+            if write and not dry and any(s.get('telegram_state') == 'missed' for s in queue['slots']):
+                save_queue(queue)
+            return 0
+        slot = sorted(due, key=slot_time)[0]
+
+    if not token and not dry:
+        raise SystemExit('TELEGRAM_BOT_TOKEN is empty - set the repository secret first')
+
+    cap = caption_for(slot)
+    text = full_text(slot)
+    print('posting %s (%s) to %s' % (slot['guid'], slot_time(slot).strftime('%Y-%m-%d %H:%M %z'), chat_id))
+    print('poster %s, caption %d chars, text %d chars' % (slot.get('image'), len(cap), len(text)))
+
+    photo = send_photo(token, chat_id, slot['image'], cap, dry)
+    # the photo is what makes it a post: record it before anything else can fail,
+    # so a re-run can never send the same poster twice
+    slot['telegram_state'] = 'published'
+    slot['telegram_sent_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    slot['telegram_message_id'] = photo.get('message_id')
+    slot['telegram_chat'] = chat_id
+    if write and not dry:
+        save_queue(queue)
+
+    ids = send_text(token, chat_id, text, dry)
+    slot['telegram_text_message_ids'] = ids
+    slot.pop('telegram_text_error', None)
+    print('posted: photo message %s, %d text message(s) %s'
+          % (photo.get('message_id'), len(ids), ids))
+
+    if write and not dry:
+        save_queue(queue)
+    elif not write:
+        print('dry run - nothing written. Add --write to post.')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
