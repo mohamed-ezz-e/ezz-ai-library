@@ -203,6 +203,10 @@
     }
     setTimeout(hashOpen,0);
     if(el('resOf')) el('resOf').textContent=fmt(SECKEY? RECS.filter(function(r){return r.sec===SECKEY;}).length : RECS.length);
+    if(SECKEY && el('resOf') && el('resCount') && el('resOf').textContent===el('resCount').textContent){
+      var rl2=document.querySelector('.resline');
+      if(rl2 && rl2.firstElementChild){ rl2.firstElementChild.innerHTML='كل الـ<b>'+el('resOf').textContent+'</b> مصدرًا في هذا القسم منشورون ومتحقَّقون'; }
+    }
     if(PAGE==='search'){
       var p=new URLSearchParams();
       if(f.q)p.set('q',f.q); if(f.sec)p.set('sec',f.sec); if(f.cost)p.set('cost',f.cost);
