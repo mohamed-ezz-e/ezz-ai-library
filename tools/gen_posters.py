@@ -26,8 +26,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = __file__.rsplit('/tools/', 1)[0]
 FONT = '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf'
 ARABIC = '/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf'
-DATE_Y = 1514            # the small line under the site-link bar
-DATE_SIZE = 18
+DATE_STRIP = 48          # the clean band added under the artwork for the date
+DATE_SIZE = 28
 BASE = ROOT + '/fb/_base'
 OUT = ROOT + '/fb'
 REGISTRY = ROOT + '/data/post_images.json'
@@ -144,15 +144,30 @@ def date_line():
     return 'أرقام المكتبة بتاريخ %d %s %d' % (today.day, AR_MONTHS[today.month - 1], today.year)
 
 
-def draw_date(img, text=None):
+def add_date_strip(img, text=None):
+    """Add a clean band under the artwork and stamp the date in it.
+
+    The design has no free space between the CTA banner and the link bar, so the
+    date gets its own strip instead of being squeezed into 17 pixels.
+    """
+    import numpy as np
     text = text or date_line()
+    w, h = img.size
+    a = np.asarray(img).astype('float32')
+    base = a[h - 1].mean(0)
+    out = Image.new('RGB', (w, h + DATE_STRIP))
+    out.paste(img, (0, 0))
+    d = ImageDraw.Draw(out)
+    for y in range(h, h + DATE_STRIP):
+        t = (y - h) / DATE_STRIP
+        d.line([(0, y), (w, y)], fill=tuple(int(v * (1 - 0.3 * t)) for v in base))
     f = ImageFont.truetype(ARABIC, DATE_SIZE)
-    d = ImageDraw.Draw(img)
-    w = img.size[0]
     bb = d.textbbox((0, 0), text, font=f)
     x = (w - (bb[2] - bb[0])) / 2 - bb[0]
-    d.text((x + 1, DATE_Y + 1), text, font=f, fill=(0, 0, 0))
-    d.text((x, DATE_Y), text, font=f, fill=(255, 232, 150))
+    y = h + (DATE_STRIP - (bb[3] - bb[1])) / 2 - bb[1]
+    d.text((x + 1, y + 1), text, font=f, fill=(0, 0, 0))
+    d.text((x, y), text, font=f, fill=(255, 232, 150))
+    return out
 
 
 def render(section, nums, out_path):
@@ -170,8 +185,7 @@ def render(section, nums, out_path):
         if box:
             draw_card(img, box, text)
     draw_ribbon(img, str(nums['libraries']))
-    draw_date(img)
-    img.save(out_path, quality=93)
+    add_date_strip(img).save(out_path, quality=93)
 
 
 def sha256(path):
@@ -193,8 +207,7 @@ def build(write=True):
         if not os.path.exists(src):
             continue
         img = Image.open(src).convert('RGB')
-        draw_date(img)
-        img.save('%s/%s' % (OUT, name), quality=93)
+        add_date_strip(img).save('%s/%s' % (OUT, name), quality=93)
 
     for section, nums in sorted(table.items()):
         base = '%s/lib-%s.jpg' % (BASE, section)
