@@ -50,9 +50,24 @@ def main(root):
     lost = [r['id'] for r in cat['records'] if r not in cat_proj]
     check('no catalog record lost', not lost, str(lost[:5]))
 
-    prev = json.dumps(stats, ensure_ascii=False, sort_keys=True)
-    subprocess.run([sys.executable, 'tools/build_stats.py', '.'], capture_output=True, text=True)
-    now = json.dumps(load('data/stats.json'), ensure_ascii=False, sort_keys=True)
+    prev = json.dumps(stats, ensure_ascii=False, sort_keys=True, indent=1)
+    r = subprocess.run([sys.executable, 'tools/build_stats.py', '.'], capture_output=True, text=True)
+    now = json.dumps(load('data/stats.json'), ensure_ascii=False, sort_keys=True, indent=1)
+    if prev != now:
+        # Print exactly what differs, so a CI-only mismatch can be read off the log
+        # instead of guessed at. Kept to a bounded number of lines.
+        import difflib
+        print('---- stats.json rebuild diff (committed -> rebuilt) ----')
+        print('python %s | %s' % (sys.version.split()[0], sys.platform))
+        if r.returncode != 0:
+            print('build_stats.py exited %d: %s' % (r.returncode, (r.stderr or r.stdout).strip()[:800]))
+        diff = list(difflib.unified_diff(prev.splitlines(), now.splitlines(),
+                                         'committed', 'rebuilt', lineterm='', n=1))
+        for line in diff[:120]:
+            print(line)
+        if len(diff) > 120:
+            print('... %d more diff lines' % (len(diff) - 120))
+        print('---- end diff ----')
     check('stats.json reproducible from canonical', prev == now)
 
     appjs = open('app.js', encoding='utf-8').read()
