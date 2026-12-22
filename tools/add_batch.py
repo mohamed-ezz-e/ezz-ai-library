@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Add a batch of new resources to the canonical database, safely and idempotently.
+
+  python3 tools/add_batch.py data/taaft_batch_2026-12-22.json   # apply the batch
+  python3 tools/add_batch.py --sync-expect                      # after build_stats.py
+
+The batch file holds items shaped as {url, lib, cat}:
+  lib  - the library-view record (short keys) or null for a catalog-only resource
+  cat  - the catalog-view record (long keys, without id/secn/tags)
+
+Applying a batch
+  * skips any item whose link is already in the database (nothing is duplicated),
+  * assigns the next free eid inside the item's catalog section,
+  * appends the eid at the end of that section's block in both view orders,
+  * writes data/canonical.json back in its own byte-identical formatting.
+
+Full chain after a batch (run from the repo root, in this order):
+  python3 tools/add_batch.py data/<batch>.json
+  python3 tools/gen_views.py .
+  python3 tools/build_stats.py .
+  python3 tools/apply_stats.py .
+  python3 tools/sync_numbers.py .
+  python3 tools/sync_notes.py
+  python3 tools/add_batch.py --sync-expect        # verify_roundtrip expected numbers
+  python3 tools/gen_feed_xml.py .
+  python3 tools/gen_posters.py .
+  python3 tools/sync_queue_numbers.py .
+  python3 tools/gen_feed.py .                     # last: it reads the synced queue
+  bash tools/check_canonical.sh                   # must print OK: no drift
+"""
+import collections
+import json
+import os
+import re
+import sys
+
+CANON = 'data/canonical.json'
+
+
+def norm(u):
+    u = (u or '').strip().lower()
+    u = re.sub(r'^https?://', '', u)
+    u = re.sub(r'^www\.', '', u)
+    u = u.split('#')[0]
+    u = re.sub(r'/+$', '', u)
+    u = re.sub(r'^([^/?]+)\?.*$', r'\1', u)
+    return u
+
+
+def slug(u):
+    return re.sub(r'[^a-z0-9]+', '-', norm(u)).strip('-')
+
+
+def host(u):
+    return norm(u).split('/')[0]
+
+
+def sync_expect():
+    """Keep the numbers verify_roundtrip.py expects equal to data/stats.json."""
+    stats = json.load(open('data/stats.json', encoding='utf-8'))
+    path = 'tools/verify_roundtrip.py'
+    h = open(path, encoding='utf-8').read()
+    changed = []
+    for m in list(re.finditer(r"\('([a-z]+)', '([a-z_]+)'\): (\d+)", h)):
+        block, key, old = m.group(1), m.group(2), int(m.group(3))
+        new = stats.get(block, {}).get(key)
+        if isinstance(new, int) and new != old:
+            h = h.replace(m.group(0), "('%s', '%s'): %d" % (block, key, new), 1)
+            changed.append((block + '.' + key, old, new))
+    if changed:
+        open(path, 'w', encoding='utf-8').write(h)
+    for name, old, new in changed:
+        print('  expect %s: %d -> %d' % (name, old, new))
+    print('verify_roundtrip.py: %d expected number(s) synced' % len(changed))
+    return 0
+
+
+def apply_batch(batch_path):
+    canon = json.load(open(CANON, encoding='utf-8'))
+    batch = json.load(open(batch_path, encoding='utf-8'))
+
+    entries = {e['eid']: e for e in canon['entries']}
+    taken = set()
+    for e in canon['entries']:
+        for rec in e['views'].values():
+            if rec.get('url'):
+                taken.add(norm(rec['url']))
+            if rec.get('u'):
+                taken.add(norm(rec['u']))
+
+    secn = {s['key']: s['n'] for s in canon['views']['catalog']['sections']}
+    lib_ids = {entries[e]['views']['library']['id'] for e in canon['views']['library']['order']}
+    maxnum = collections.Counter()
+    for eid in entries:
+        m = re.match(r'^([A-Z]+)-(\d+)$', eid)
+        if m:
+            maxnum[m.group(1)] = max(maxnum[m.group(1)], int(m.group(2)))
+
+    def insert_after_block(order, eid, sec, view):
+        last = None
+        for i, other in enumerate(order):
+            rec = entries[other]['views'].get(view)
+            if rec and (rec.get('sec') == sec if view == 'catalog' else rec.get('s') == sec):
+                last = i
+        if last is None:
+            order.append(eid)
+        else:
+            order.insert(last + 1, eid)
+
+    added, skipped = [], []
+    for item in batch['items']:
+        url = item['url']
+        if norm(url) in taken:
+            skipped.append(url)
+            continue
+        sec = item['cat']['sec']
+        maxnum[sec] += 1
+        eid = '%s-%d' % (sec, maxnum[sec])
+
+        cat = dict(item['cat'])
+        cat['id'] = eid
+        cat['secn'] = secn[sec]
+        cat['tags'] = [cat['sub'], cat['type'], cat['cost_ar']]
+        cat.setdefault('added', '2026-12-22')
+
+        views = {'catalog': cat}
+        lib = item.get('lib')
+        if lib:
+            lib = dict(lib)
+            base = slug(url)
+            lid, n = base, 2
+            while lid in lib_ids:
+                lid = '%s-%d' % (base, n)
+                n += 1
+            lib_ids.add(lid)
+            lib['id'] = lid
+            views['library'] = lib
+
+        entry = {'eid': eid, 'origin': 'catalog',
+                 'match': 'exact' if lib else None,
+                 'views': views, 'links': [host(url)],
+                 'order': {'catalog': None}}
+        entries[eid] = entry
+        canon['entries'].append(entry)
+        taken.add(norm(url))
+
+        insert_after_block(canon['views']['catalog']['order'], eid, sec, 'catalog')
+        if lib:
+            insert_after_block(canon['views']['library']['order'], eid, lib['s'], 'library')
+        added.append((eid, item['cat']['en']))
+
+    for view in ('catalog', 'library'):
+        for i, eid in enumerate(canon['views'][view]['order']):
+            entries[eid]['order'][view] = i
+
+    open(CANON, 'w', encoding='utf-8').write(json.dumps(canon, ensure_ascii=False, indent=1))
+
+    print('added %d, skipped %d (already present)' % (len(added), len(skipped)))
+    for eid, en in added:
+        print('  +', eid, en)
+    for u in skipped:
+        print('  = already there:', u)
+    return 0
+
+
+def main(root, argv):
+    os.chdir(root)
+    if '--sync-expect' in argv:
+        return sync_expect()
+    paths = [a for a in argv if not a.startswith('-')]
+    if not paths:
+        raise SystemExit('usage: add_batch.py <batch.json> | add_batch.py --sync-expect')
+    return apply_batch(paths[0])
+
+
+if __name__ == '__main__':
+    sys.exit(main('.', sys.argv[1:]))
