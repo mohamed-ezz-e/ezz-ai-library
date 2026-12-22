@@ -48,7 +48,7 @@ DATE_SIZE = 28
 BASE = ROOT + '/fb/_base'
 OUT = ROOT + '/fb'
 REGISTRY = ROOT + '/data/post_images.json'
-COVERS = ('cover-2026-12-21.jpg', 'cover-655-2026-12-21.jpg')
+COVERS = ('cover-2026-12-21.jpg', 'cover-655-2026-12-21.jpg', 'cover-2026-12-22.jpg')
 
 CARDS = [(48, 352), (386, 694), (720, 1032)]   # the three number cards, x0..x1
 CARD_Y0, CARD_Y1 = 575, 695                     # the number band inside them
@@ -257,14 +257,22 @@ def build(write=True):
             registry['images'][path] = done
             continue
         img = Image.open(src).convert('RGB')
-        if name == 'cover-2026-12-21.jpg' and os.path.exists(BASE + '/cover-official.jpg'):
+        if name == 'cover-2026-12-22.jpg':
+            # Mohamed's own cover, re-exported with an empty number plate
+            import cover_official
+            art = cover_official.build_plate(stamp)
+        elif name == 'cover-2026-12-21.jpg' and os.path.exists(BASE + '/cover-official.jpg'):
             # the rebuilt cover: 4x4 grid and figures straight from the data
             import cover_official
             art = cover_official.build_art()
         else:
             art = poster_grid.compose(img)
         if write:
-            add_date_strip(art).save('%s/%s' % (OUT, name), quality=93)
+            if name == 'cover-2026-12-22.jpg':
+                # the plate artwork already carries its own date line
+                art.save('%s/%s' % (OUT, name), quality=93)
+            else:
+                add_date_strip(art).save('%s/%s' % (OUT, name), quality=93)
         entry = dict(meta)
         entry['sha256'] = sha256(ROOT + '/' + path) if write else ''
         registry['images'][path] = entry

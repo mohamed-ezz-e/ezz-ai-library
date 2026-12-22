@@ -12,7 +12,7 @@
 2. **New repository** → الاسم: `ezz-ai-library` → Public → Create.
 3. جوه المستودع: **Add file → Upload files** → اسحب كل ملفات مجلد `site` (مع مجلدات `assets` و`data`) → **Commit changes**.
 4. **Settings → Pages** → تحت Source اختار **Deploy from a branch** → Branch: **main** → Folder: **/ (root)** → **Save**.
-5. استنى دقيقة، وافتح: `https://<اسم-حسابك>.github.io/ezz-ai-library/`
+5. استنى دقيقة، وافتح: `https://ezz-library.pages.dev/`
 6. أي تحديث بعد كده: عدّل `resources.json` (من لوحة التحكم أو من GitHub) والموقع يتحدث لوحده.
 
 ## ج) التحديث من لوحة التحكم
