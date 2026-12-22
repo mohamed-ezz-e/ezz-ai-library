@@ -23,7 +23,7 @@ def ar_date(iso):
 NAV = [('../index.html','الرئيسية',''),('../latest.html','أحدث الإضافات',''),('../index.html#sections','الأقسام',''),
        ('../islamic/index.html','القسم الإسلامي',''),('../assistants/index.html','المساعدون',''),
        ('../catalog/index.html','الفهرس الشامل',''),('../studies/index.html','المكتبة التعليمية',''),
-       ('../opps/index.html','بوابة الفرص',''),('../laws/index.html','القوانين',''),
+       ('../opps/index.html','مكتبة الفرص',''),('../laws/index.html','القوانين',''),
        ('../catalog/about.html','عن المكتبة','')]
 
 def header():
@@ -32,11 +32,11 @@ def header():
             '<a class="brand" href="../index.html" aria-label="مكتبة عز">'
             '<img src="../logo.svg" alt="" width="40" height="40">'
             '<span class="brand-t"><strong>مكتبة عز <span>الشاملة</span></strong>'
-            '<small>دليل الخدمات اليومية</small></span></a>'
+            '<small>مكتبة الخدمات اليومية</small></span></a>'
             '<nav class="nav" aria-label="التنقل">%s</nav></div></header>' % links)
 
 FOOTER = ('<footer class="ftr"><div class="wrap ftr-in">'
-          '<div>دليل الخدمات اليومية والحياتية · مكتبة عز للذكاء الاصطناعي</div>'
+          '<div>مكتبة الخدمات اليومية والحياتية · مكتبة عز للذكاء الاصطناعي</div>'
           '<div class="fl"><a href="index.html">الدليل</a><a href="search.html">البحث</a>'
           '<span class="f-follow"><a class="tg-follow" href="https://t.me/Ezz_library" target="_blank" rel="noopener noreferrer">تابع القناة</a><a class="fb-follow" href="https://www.facebook.com/groups/2669027500204753/" target="_blank" rel="noopener noreferrer">جروب المكتبة على فيسبوك</a></span>'
           '<a href="guide.html">المساعد الإرشادي</a><a href="../report.html">بلاغ عن رابط</a>'
@@ -106,7 +106,9 @@ io.open(os.path.join(OUT, 'life.css'), 'w', encoding='utf-8').write(CSS)
 
 SUBS = D['subsections']
 SVCS = D['services']
-CHECKED = ar_date(D['checked'])
+# the newest verification date in the data: the index must never show an older
+# date than the service pages it links to
+CHECKED = ar_date(max([D['checked']] + [s['verified'] for s in D['services'] if s.get('verified')]))
 
 def sub_name(k):
     return next(s['ar'] for s in SUBS if s['key'] == k)
@@ -165,7 +167,7 @@ def build_index():
             '</div></section>' % (esc(D['title_ar']), esc(D['tagline']), arabic(len(SUBS)), arabic(len(SVCS)),
                                   arabic(len(D['countries'])), esc(CHECKED), cards, unv))
     return page('%s — مكتبة عز' % D['title_ar'],
-                'دليل الخدمات اليومية والحياتية: روابط رسمية متحقق منها للخدمات الحكومية والصحية والمرافق والمعاشات وغيرها.',
+                'مكتبة الخدمات اليومية والحياتية: روابط رسمية متحقق منها للخدمات الحكومية والصحية والمرافق والمعاشات وغيرها.',
                 body, path='life/index.html')
 
 def build_sub(s):
@@ -215,7 +217,7 @@ def build_search():
               'q.addEventListener("input",render);fs.addEventListener("change",render);fa.addEventListener("change",render);render();\n'
               '</script>' % json.dumps(data, ensure_ascii=False))
     return page('البحث في دليل الخدمات — مكتبة عز',
-                'بحث وتصفية في خدمات دليل الخدمات اليومية والحياتية.', body, script=script, path='life/search.html')
+                'بحث وتصفية في خدمات مكتبة الخدمات اليومية والحياتية.', body, script=script, path='life/search.html')
 
 def build_guide():
     data = [dict(n=s['name'], e=s['entity'], sub=sub_name(s['sub']), d=s['desc'], u=s['url'], id=s['id'], k=s.get('keywords','')) for s in SVCS]
