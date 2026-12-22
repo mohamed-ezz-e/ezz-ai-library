@@ -51,6 +51,12 @@ MAP = {
     'FlexJobs': None,
 }
 
+# professional certifications: the free alternative covers study and prep only
+CERT = {'CompTIA', 'ISC2 CC', 'OffSec', 'ISACA'}
+
+# records that are open source are free, never paid
+FREE_RECLASS = {'WordPress.org': 'مجاني — برنامج مفتوح المصدر'}
+
 
 def find_free(entries, name):
     for e in entries:
@@ -67,6 +73,21 @@ def find_free(entries, name):
 def main():
     canon = json.load(open(CANON, encoding='utf-8'))
     entries = canon['entries']
+    for e in entries:
+        cat = e['views'].get('catalog') or {}
+        note = FREE_RECLASS.get(cat.get('name') or '')
+        if note:
+            cat['cost'] = 'free'
+            cat['cost_ar'] = note
+            cat.pop('alt_free', None)
+            cat.pop('alt_none', None)
+            lib = e['views'].get('library')
+            if lib:
+                lib['f'] = 'مجاني بالكامل'
+                lib.pop('alt', None)
+                lib.pop('alt_none', None)
+            print('  free now: %s (%s)' % (cat.get('name'), e['eid']))
+
     paid = [e for e in entries if (e['views'].get('catalog') or {}).get('cost') == 'paid']
     got = none = 0
     for e in paid:
@@ -80,6 +101,8 @@ def main():
         lib = e['views'].get('library')
         if fe is not None:
             alt = {'n': fc.get('name'), 'u': fc.get('url'), 'eid': fe['eid']}
+            if name in CERT:
+                alt['kind'] = 'cert'
             cat['alt_free'] = alt
             cat.pop('alt_none', None)
             if lib:

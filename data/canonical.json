@@ -13994,7 +13994,8 @@
      "alt_free": {
       "n": "تراي هاك مي",
       "u": "https://tryhackme.com",
-      "eid": "DEV-0039"
+      "eid": "DEV-0039",
+      "kind": "cert"
      }
     }
    },
@@ -14219,7 +14220,8 @@
      "alt_free": {
       "n": "هاك ذا بوكس",
       "u": "https://www.hackthebox.com",
-      "eid": "DEV-0043"
+      "eid": "DEV-0043",
+      "kind": "cert"
      }
     }
    },
@@ -14267,7 +14269,8 @@
      "alt_free": {
       "n": "تراي هاك مي",
       "u": "https://tryhackme.com",
-      "eid": "DEV-0039"
+      "eid": "DEV-0039",
+      "kind": "cert"
      }
     }
    },
@@ -39487,7 +39490,7 @@
      "desc": "برنامج موقع؛ الاستضافة قد تكون مدفوعة",
      "country": "global",
      "type": "إنتاجية ومكتبية",
-     "cost": "paid",
+     "cost": "free",
      "accr": "منظمة غير هادئة الربح",
      "checked": "2026-12-22",
      "link": "ok",
@@ -39495,7 +39498,7 @@
      "tier": "checked",
      "id": "PROD-0030",
      "secn": 20,
-     "cost_ar": "مدفوع",
+     "cost_ar": "مجاني — برنامج مفتوح المصدر",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
      "tier_ar": "رابط مفحوص اليوم",
@@ -39505,8 +39508,7 @@
       "إنتاجية ومكتبية",
       "مدفوع"
      ],
-     "added": "2026-12-15",
-     "alt_none": true
+     "added": "2026-12-15"
     }
    },
    "links": [
