@@ -6779,7 +6779,9 @@
      ],
      "added": "2026-12-15",
      "link_detail": "الصفحة ترد 404 DEPLOYMENT_NOT_FOUND — المشروع نفسه اتوقف. فُتح بالمتصفح في 2026-12-16. البديل المتحقق: جاما — https://gamma.app/ (فُتح وتحقّق ٢٠٢٦-١٢-٢٠).",
-     "notes": "الموقع اتوقف: الصفحة ترد 404 (DEPLOYMENT_NOT_FOUND). **الرابط متوقف ومش بننصح بيه.** البديل المتحقق: جاما — https://gamma.app/ (فُتح وتحقّق ٢٠٢٦-١٢-٢٠)."
+     "notes": "الموقع اتوقف: الصفحة ترد 404 (DEPLOYMENT_NOT_FOUND). **الرابط متوقف ومش بننصح بيه.** البديل المتحقق: جاما — https://gamma.app/ (فُتح وتحقّق ٢٠٢٦-١٢-٢٠).",
+     "arch": "https://web.archive.org/web/20250607075715/https://tome.app/",
+     "arch_at": "2025-06-07"
     },
     "library": {
      "id": "tome-app",
@@ -6795,7 +6797,9 @@
      "r": true,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "arch": "https://web.archive.org/web/20250607075715/https://tome.app/",
+     "arch_at": "2025-06-07"
     }
    },
    "links": [
@@ -16371,7 +16375,9 @@
       "مجاني"
      ],
      "added": "2026-12-15",
-     "link_detail": "خطأ 522 من Cloudflare — الخادم مش بيستجيب. محاولتين بالمتصفح في 2026-12-16."
+     "link_detail": "خطأ 522 من Cloudflare — الخادم مش بيستجيب. محاولتين بالمتصفح في 2026-12-16.",
+     "arch": "https://web.archive.org/web/20241012001511/https://www.nafham.com/",
+     "arch_at": "2024-10-12"
     },
     "library": {
      "id": "nafham-com",
@@ -16387,7 +16393,9 @@
      "r": false,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "arch": "https://web.archive.org/web/20241012001511/https://www.nafham.com/",
+     "arch_at": "2024-10-12"
     }
    },
    "links": [
@@ -24754,7 +24762,9 @@
       "مصدر تشريعي",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "arch": "https://web.archive.org/web/20261219230604/https://www.alamiria.com/Sec/Home",
+     "arch_at": "2026-12-19"
     }
    },
    "links": [
@@ -24877,7 +24887,9 @@
       "مصدر تشريعي",
       "مصر"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "arch": "https://web.archive.org/web/20261025144531/https://www.parliament.gov.eg/",
+     "arch_at": "2026-10-25"
     }
    },
    "links": [
@@ -24919,7 +24931,9 @@
       "مصدر تشريعي",
       "مصر"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "arch": "https://web.archive.org/web/20260819084554/https://esc.gov.eg/",
+     "arch_at": "2026-08-19"
     }
    },
    "links": [
@@ -26624,47 +26638,47 @@
     "catalog": {
      "sec": "MGT",
      "sub": "الإدارة العامة",
-     "name": "SDG Learn",
-     "url": "https://www.sdglearn.org",
+     "name": "SDG Academy",
+     "url": "https://sdgacademy.org/",
      "desc": "دورات الأمم المتحدة المجانية في أهداف التنمية المستدامة.",
      "country": "global",
      "lang": "en",
      "type": "دورة",
      "cost": "free",
      "accr": "منظمة غير هادئة الربح",
-     "checked": "2026-12-16",
-     "link": "down",
+     "checked": "2026-12-22",
+     "link": "works",
      "tier": "verified",
-     "en": "UN SDG:Learn",
+     "en": "SDG Academy",
      "id": "MGT-0008",
      "secn": 13,
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "down",
+     "status3": "works",
      "tags": [
       "الإدارة العامة",
       "دورة",
       "مجاني"
      ],
      "added": "2026-12-15",
-     "link_detail": "الدومين مبقاش له وجود (no DNS record). فُتح بالمتصفح في 2026-12-16. البديل المتحقق: SDG Academy — https://sdgacademy.org/ (فُتح وتحقّق ٢٠٢٦-١٢-٢٠).",
-     "notes": "الدومين مبقاش له وجود (no DNS record). **الرابط متوقف ومش بننصح بيه.** البديل المتحقق: SDG Academy — https://sdgacademy.org/ (فُتح وتحقّق ٢٠٢٦-١٢-٢٠)."
+     "link_detail": "الرابط القديم (sdglearn.org) الدومين مبقاش له وجود. اتستبدل بـSDG Academy — https://sdgacademy.org/ (اتفتح وتأكد ٢٠٢٦-١٢-٢٢).",
+     "notes": "الرابط القديم (sdglearn.org) الدومين مبقاش له وجود. اتستبدل بـSDG Academy — https://sdgacademy.org/ (اتفتح وتأكد ٢٠٢٦-١٢-٢٢)."
     },
     "library": {
      "id": "sdglearn-org",
-     "n": "SDG Learn",
-     "e": "UN SDG:Learn",
+     "n": "SDG Academy",
+     "e": "SDG Academy",
      "s": "management",
      "c": "public",
      "d": "دورات الأمم المتحدة المجانية في أهداف التنمية المستدامة.",
-     "u": "https://www.sdglearn.org",
+     "u": "https://sdgacademy.org/",
      "t": "دورة",
      "l": "إنجليزي",
      "f": "مجاني بالكامل",
      "r": true,
-     "v": "2026-12-15",
+     "v": "2026-12-22",
      "st": "تم التحقق",
      "hot": false
     }
@@ -28582,7 +28596,9 @@
       "دورة",
       "مجاني"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "arch": "https://web.archive.org/web/20261219043016/https://www.facebook.com/business/learn",
+     "arch_at": "2026-12-19"
     },
     "library": {
      "id": "facebook-com-business-learn",
@@ -28598,7 +28614,9 @@
      "r": true,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "arch": "https://web.archive.org/web/20261219043016/https://www.facebook.com/business/learn",
+     "arch_at": "2026-12-19"
     }
    },
    "links": [
@@ -39025,46 +39043,46 @@
     "catalog": {
      "sec": "PROD",
      "sub": "دراسات الجدوى",
-     "name": "قوالب دراسة الجدوى",
-     "url": "https://www.smartsheet.com/content/feasibility-study-templates",
-     "desc": "نماذج دراسة جدوى جاهزة تشمل التكاليف والعائد.",
+     "name": "قالب دراسة جدوى — ProjectManager",
+     "url": "https://www.projectmanager.com/templates/feasibility-study-template",
+     "desc": "قالب دراسة جدوى مجاني بصيغة Word يشمل التكاليف والعائد.",
      "country": "global",
      "lang": "en",
      "type": "قالب",
      "cost": "free",
-     "checked": "2026-12-16",
-     "link": "down",
+     "checked": "2026-12-22",
+     "link": "works",
      "tier": "verified",
-     "en": "Feasibility Study Templates",
+     "en": "Feasibility Study Template (ProjectManager)",
      "id": "PROD-0022",
      "secn": 20,
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "down",
+     "status3": "works",
      "tags": [
       "دراسات الجدوى",
       "قالب",
       "مجاني"
      ],
      "added": "2026-12-15",
-     "link_detail": "صفحة قوالب دراسة الجدوى اتشالت من سمارت شيت ومفيش بديل مباشر ليها في معرض القوالب. فُتح بالمتصفح في 2026-12-16. البديل المتحقق: قالب دراسة جدوى من ProjectManager — https://www.projectmanager.com/templates/feasibility-study-template (فُتح وتحقّق ٢٠٢٦-١٢-٢٠).",
-     "notes": "الصفحة اتشالت من سمارت شيت ومفيش بديل مباشر ليها في معرض القوالب. **الرابط متوقف ومش بننصح بيه.** البديل المتحقق: قالب دراسة جدوى من ProjectManager — https://www.projectmanager.com/templates/feasibility-study-template (فُتح وتحقّق ٢٠٢٦-١٢-٢٠)."
+     "link_detail": "الرابط القديم (سمارت شيت) اتشال. اتستبدل بقالب ProjectManager المجاني — https://www.projectmanager.com/templates/feasibility-study-template (اتفتح وتأكد ٢٠٢٦-١٢-٢٢).",
+     "notes": "الرابط القديم (سمارت شيت) اتشال. اتستبدل بقالب ProjectManager المجاني — https://www.projectmanager.com/templates/feasibility-study-template (اتفتح وتأكد ٢٠٢٦-١٢-٢٢)."
     },
     "library": {
      "id": "smartsheet-com-content-feasibility-study-templates",
-     "n": "قوالب دراسة الجدوى",
-     "e": "Feasibility Study Templates",
+     "n": "قالب دراسة جدوى — ProjectManager",
+     "e": "Feasibility Study Template (ProjectManager)",
      "s": "templates",
      "c": "feasibility",
-     "d": "نماذج دراسة جدوى جاهزة تشمل التكاليف والعائد.",
-     "u": "https://www.smartsheet.com/content/feasibility-study-templates",
+     "d": "قالب دراسة جدوى مجاني بصيغة Word يشمل التكاليف والعائد.",
+     "u": "https://www.projectmanager.com/templates/feasibility-study-template",
      "t": "قالب",
      "l": "إنجليزي",
      "f": "مجاني بالكامل",
      "r": false,
-     "v": "2026-12-15",
+     "v": "2026-12-22",
      "st": "تم التحقق",
      "hot": false
     }
@@ -49113,7 +49131,9 @@
      ],
      "studies_page": "index",
      "studies_title": "مكتبة الدراسات — نظرة عامة",
-     "added": "2026-12-22"
+     "added": "2026-12-22",
+     "arch": "https://web.archive.org/web/20261212141125/https://ilostat.ilo.org/data/",
+     "arch_at": "2026-12-12"
     }
    },
    "links": [

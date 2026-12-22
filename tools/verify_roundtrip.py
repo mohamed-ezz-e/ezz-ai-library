@@ -87,7 +87,7 @@ def main(root):
         ('libraries', 'count'): 16, ('libraries', 'resources'): 764, ('libraries', 'subcategories'): 133,
         ('catalog', 'records'): 956, ('catalog', 'sections'): 26, ('catalog', 'sections_live'): 26,
         ('catalog', 'sections_partial'): 0, ('catalog', 'verified'): 829, ('catalog', 'checked'): 127,
-        ('catalog', 'link_works'): 932, ('catalog', 'link_review'): 21, ('catalog', 'link_down'): 3,
+        ('catalog', 'link_works'): 934, ('catalog', 'link_review'): 21, ('catalog', 'link_down'): 1,
         ('catalog', 'cost_free'): 570, ('catalog', 'cost_paid'): 33,
         ('reconcile', 'exact_link_matches'): 543, ('reconcile', 'matched_by_name_only'): 4,
         ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 387,
