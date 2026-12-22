@@ -138,17 +138,86 @@ def draw_card(img, box, text):
            stroke_width=max(2, int(size * 0.075)), stroke_fill=(70, 40, 0))
 
 
-def draw_ribbon(img, text):
-    size = 52
+def ribbon_band(a):
+    """The yellow banner's own rows and columns, found from its colour."""
+    import numpy as np
+    sub = a[700:900, 150:950]
+    m = (sub[:, :, 0] > 190) & (sub[:, :, 1] > 150) & (sub[:, :, 2] < 130)
+    rows, cols = m.sum(1), m.sum(0)
+    wide = [700 + i for i, v in enumerate(rows) if v > 250]
+    if not wide:
+        return None
+    # the banner is one contiguous run of wide yellow rows; ignore stray pixels
+    y0, y1 = wide[0], wide[0]
+    for y in wide[1:]:
+        if y - y1 <= 3:
+            y1 = y
+        else:
+            break
+    xs = [150 + i for i, v in enumerate(cols) if v > 10]
+    if not xs:
+        return None
+    return (y0, y1, xs[0], xs[-1])
+
+
+def ribbon_geom(a, band):
+    """The banner's true top and bottom, its flat middle, and its fill colour.
+
+    The baked text sits in the middle of the banner, so the vertical extent is
+    read from a column just inside the flat edge, where no letter reaches.
+    """
+    import numpy as np
+    import statistics
+    y0, y1, x0, x1 = band
+    lefts, rights = [], []
+    for y in range(y0, y1 + 1):
+        row = a[y]
+        m = (row[:, 0] > 190) & (row[:, 1] > 150) & (row[:, 2] < 130)
+        xs = np.nonzero(m[x0:x1])[0]
+        if len(xs) < 120:
+            continue
+        lefts.append(x0 + xs[0])
+        rights.append(x0 + xs[-1])
+    if not lefts:
+        return None
+    l, r = int(statistics.median(lefts)), int(statistics.median(rights))
+    cx = l + 14
+    col = a[:, cx]
+    m = (col[:, 0] > 190) & (col[:, 1] > 150) & (col[:, 2] < 130)
+    ys = np.nonzero(m[y0 - 20:y1 + 30])[0]
+    if not len(ys):
+        return None
+    top, bot = y0 - 20 + ys[0], y0 - 20 + ys[-1]
+    top_c = np.median(a[top + 5, l + 25:r - 25], axis=0)
+    bot_c = np.median(a[bot - 5, l + 25:r - 25], axis=0)
+    return {'l': l, 'r': r, 'top': int(top), 'bot': int(bot),
+            'top_c': top_c, 'bot_c': bot_c}
+
+
+def erase_ribbon(a, g):
+    """Paint the banner's old text out with its own vertical gradient."""
+    import numpy as np
+    l, r, top, bot = g['l'], g['r'], g['top'], g['bot']
+    h = bot - top
+    for y in range(top + 4, bot - 3):
+        t = (y - top) / h
+        a[y, l + 4:r - 3] = g['top_c'] * (1 - t) + g['bot_c'] * t
+
+
+def draw_ribbon(img, g, text):
+    """The phrase across the banner, in the banner's own dark ink."""
+    l, r, top, bot = g['l'], g['r'], g['top'], g['bot']
+    w, h = r - l, bot - top
+    d = ImageDraw.Draw(img)
+    size = int(h * 0.95)
     while size > 10:
-        f = ImageFont.truetype(FONT, size)
-        bb = f.getbbox(text)
-        if bb[3] - bb[1] <= RIBBON_H:
+        f = ImageFont.truetype(ARABIC, size)
+        bb = d.textbbox((0, 0), text, font=f)
+        if (bb[3] - bb[1]) <= h * 0.72 and (bb[2] - bb[0]) <= w * 0.92:
             break
         size -= 1
-    d = ImageDraw.Draw(img)
-    ox = RIBBON_CENTER[0] - (bb[0] + bb[2]) / 2
-    oy = RIBBON_CENTER[1] - (bb[1] + bb[3]) / 2
+    ox = (l + r) / 2 - (bb[0] + bb[2]) / 2
+    oy = (top + bot) / 2 - (bb[1] + bb[3]) / 2
     d.text((ox, oy), text, font=f, fill=(22, 28, 44))
 
 
@@ -189,6 +258,7 @@ def add_date_strip(img, text=None):
 
 
 LABELS = (None, 'مكتبة متخصصة', 'تصنيفًا فرعيًا')   # card 1 keeps its own baked label
+RIBBON_TEXT = 'مكتبات متخصصة في كل مجال'      # the ribbon carries no number any more
 LABEL_SCAN = (660, 780)          # where the baked label sits, below the number band
 
 
@@ -238,6 +308,8 @@ def render(section, nums, out_path):
     a = __import__('numpy').asarray(img).astype('float32')
     boxes = [card_box(a, x0, x1) for x0, x1 in CARDS]
     bands = [label_band(a, x0, x1) for x0, x1 in CARDS]
+    rband = ribbon_band(a)
+    rgeom = ribbon_geom(a, rband) if rband else None
     wanted = [str(nums['all']), str(nums['libraries']), str(nums['subcategories'])]
     for box, text in zip(boxes, wanted):
         if box:
@@ -245,7 +317,8 @@ def render(section, nums, out_path):
     for (x0, x1), label, band in zip(CARDS, LABELS, bands):
         if label and band:
             erase_band(a, x0, x1, band)
-    fill(a, RIBBON_BOX, pad=3, left=RIBBON_L, right=RIBBON_R)
+    if rgeom:
+        erase_ribbon(a, rgeom)
     img = Image.fromarray(__import__('numpy').clip(a, 0, 255).astype('uint8'))
     for box, text in zip(boxes, wanted):
         if box:
@@ -253,7 +326,8 @@ def render(section, nums, out_path):
     for (x0, x1), label, band in zip(CARDS, LABELS, bands):
         if label and band:
             draw_label(img, x0, x1, band, label)
-    draw_ribbon(img, str(nums['libraries']))
+    if rgeom:
+        draw_ribbon(img, rgeom, RIBBON_TEXT)
     add_date_strip(poster_grid.compose(img)).save(out_path, quality=93)
 
 
