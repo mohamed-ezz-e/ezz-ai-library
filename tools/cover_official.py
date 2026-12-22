@@ -30,6 +30,7 @@ def _font(name, fallback):
 
 ARABIC_BOLD = _font('NotoSansArabic-Bold.ttf', '/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf')
 LATIN_BOLD = _font('NotoSans-ExtraBold.ttf', '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf')
+LATIN_SEMI = _font('NotoSans-Bold.ttf', '/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf')
 
 # geometry of the fifteen tiles in the untouched design
 SRC_X = [790, 413, 30]          # left gold rim of each column (RTL reading order)
@@ -970,3 +971,76 @@ def build_art():
     img = rebuild_grid(img)
     w, h = img.size
     return img.resize((1080, round(h * 1080 / w)), Image.LANCZOS)
+
+# ---------------------------------------------------------------------------
+# Mohamed's own cover, re-exported with an empty number plate so the figures
+# and the date can be written by the generator instead of being baked in.
+PLATE = 'fb/_base/cover-2026-12-22.jpg'
+PLATE_RES_BOX = (609, 301, 727, 353)     # centre x=668, top 301, h=52, max w=118
+PLATE_LIB_BOX = (632, 369, 721, 416)     # centre x=676, top 369, h=47, max w=89
+PLATE_DATE_BAND = (196, 724, 974, 1024)  # the standing date line
+_AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
+              'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+
+def _ar_date(iso):
+    y, m, d = iso.split('-')
+    return '%d %s %s' % (int(d), _AR_MONTHS[int(m) - 1], y)
+
+
+def _gold(img, box, text, stroke=4, soff=(0, 0), sblur=0, salpha=0):
+    """Write a figure on the empty plate in the approved cover's own style:
+    NotoSans-Bold, flat gold (247,209,64), dark navy edge (16,20,44) 4px."""
+    out = img.convert('RGBA')
+    x0, y0, x1, y1 = box
+    size = 40
+    for cand in range(20, 200):
+        f = ImageFont.truetype(LATIN_SEMI, cand)
+        bb = ImageDraw.Draw(out).textbbox((0, 0), text, font=f)
+        if (bb[3] - bb[1]) <= (y1 - y0) and (bb[2] - bb[0]) <= (x1 - x0):
+            size = cand
+    f = ImageFont.truetype(LATIN_SEMI, size)
+    d = ImageDraw.Draw(out)
+    bb = d.textbbox((0, 0), text, font=f)
+    px = (x0 + x1) / 2 - (bb[2] + bb[0]) / 2
+    py = (y0 + y1) / 2 - (bb[3] + bb[1]) / 2
+    mask = Image.new('L', out.size, 0)
+    ImageDraw.Draw(mask).text((px, py), text, font=f, fill=255)
+    out.paste(Image.new('RGB', out.size, (247, 209, 64)), (0, 0), mask)
+    edge = Image.new('RGBA', out.size, (0, 0, 0, 0))
+    ImageDraw.Draw(edge).text((px, py), text, font=f, fill=(0, 0, 0, 0),
+                              stroke_width=stroke, stroke_fill=(16, 20, 44, 255))
+    return Image.alpha_composite(out, edge).convert('RGB')
+
+
+def build_plate(stamp=None):
+    """Mohamed's cover with the live figures and the generation date."""
+    import json
+    stats = json.load(open('data/stats.json', encoding='utf-8'))
+    n_res = str(stats['libraries']['resources'])
+    n_lib = str(stats['libraries']['count'])
+    img = Image.open(PLATE).convert('RGB')
+    img = _gold(img, PLATE_RES_BOX, n_res)
+    img = _gold(img, PLATE_LIB_BOX, n_lib)
+    if stamp:
+        x0, x1, y0, y1 = PLATE_DATE_BAND
+        a = np.asarray(img).copy()
+        for y in range(y0, y1):
+            left = a[y, x0:x0 + 18].astype(float).mean(axis=0)
+            right = a[y, x1 - 18:x1].astype(float).mean(axis=0)
+            a[y, x0:x1] = ((left + right) / 2).astype(np.uint8)
+        img = Image.fromarray(a)
+        d = ImageDraw.Draw(img)
+        txt = 'أرقام المكتبة بتاريخ ' + _ar_date(stamp)
+        size, bb = 18, None
+        for cand in range(18, 40):
+            f = ImageFont.truetype(ARABIC_BOLD, cand)
+            bb = d.textbbox((0, 0), txt, font=f, direction='rtl')
+            if bb[2] - bb[0] <= 470:
+                size = cand
+        f = ImageFont.truetype(ARABIC_BOLD, size)
+        bb = d.textbbox((0, 0), txt, font=f, direction='rtl')
+        px = (x0 + x1) / 2 - (bb[2] + bb[0]) / 2
+        py = 996 - (bb[3] + bb[1]) / 2
+        d.text((px, py), txt, font=f, fill=(246, 231, 193), direction='rtl')
+    return img

@@ -69,7 +69,7 @@ python3 -m http.server 8080
 1. أنشئ مستودعًا جديدًا باسم `ezz-ai-library` (Public).
 2. ارفع محتويات مجلد `site` كلها إلى الفرع `main`.
 3. من المستودع: **Settings → Pages → Source: Deploy from a branch → Branch: main / (root) → Save**.
-4. بعد دقيقة: `https://<اسم-حسابك>.github.io/ezz-ai-library/`
+4. بعد دقيقة: `https://ezz-library.pages.dev/`
 
 أي تعديل في `resources.json` (من لوحة التحكم أو من GitHub مباشرة) يظهر على الموقع تلقائيًا.
 
@@ -109,7 +109,7 @@ python3 -m http.server 8080
 ### إعداد المشروع (تم بالفعل — للمرجع)
 1. Firebase Console → Add project بدون Google Analytics.
 2. Build → Authentication → Sign-in method → **Anonymous** → Enable (الأساس). و**Google** → Enable كخيار اختياري للمزامنة بين الأجهزة، مع Public-facing name وSupport email للمشروع.
-2ب. Authentication → Settings → **Authorized domains**: `mohamed-ezz-e.github.io` و `ezz-ai-library.surge.sh`.
+2ب. Authentication → Settings → **Authorized domains**: `ezz-library.pages.dev` و `ezz-library.surge.sh`.
 3. Build → **Firestore Database** → Create database → Standard edition → Production mode.
 4. Rules: الصق القواعد اللي تحت.
 5. Project settings → Your apps → Web app → انسخ قيم `firebaseConfig` في `firebase-config.js`.
