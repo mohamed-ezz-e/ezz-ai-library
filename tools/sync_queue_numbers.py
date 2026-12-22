@@ -58,6 +58,24 @@ def rewrite(text, n):
     return t
 
 
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
+             'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+DATE_LINE = 'أرقام المكتبة بتاريخ'
+
+
+def ar_date(iso):
+    y, m, d = iso.split('-')
+    return '%d %s %s' % (int(d), AR_MONTHS[int(m) - 1], y)
+
+
+def with_date_line(text, iso_day):
+    """Every caption carries the date its figures belong to."""
+    line = '%s %s' % (DATE_LINE, ar_date(iso_day))
+    if DATE_LINE in text:
+        return re.sub(re.escape(DATE_LINE) + r'[^\n]*', line, text)
+    return text.rstrip() + '\n\n' + line
+
+
 def main():
     check = '--check' in sys.argv
     n = numbers()
@@ -67,7 +85,7 @@ def main():
     for slot in data['slots']:
         if 'description' not in slot:
             continue
-        new = rewrite(slot['description'], n)
+        new = with_date_line(rewrite(slot['description'], n), slot.get('slot', '')[:10])
         if new != slot['description']:
             changed += 1
             slot['description'] = new
