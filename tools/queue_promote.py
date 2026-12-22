@@ -97,6 +97,10 @@ def status(queue):
     for s in queue['slots']:
         dt = slot_time(s)
         state = s.get('state', 'pending')
+        if s.get('telegram_only'):
+            print('telegram-only %s %s  %s  %s' % (s.get('slot', ''), s.get('state', 'pending'),
+                                                   s.get('guid', ''), s.get('image', '')))
+            continue
         mark = state if state in ('published', 'superseded') else (
             'DUE' if dt <= now <= dt + timedelta(minutes=int(queue.get('late_grace_minutes', 45)))
             else ('MISSED' if now > dt else 'waiting'))
@@ -123,10 +127,13 @@ def main(argv):
 
     # only a pending slot can go out: published ones already did, and a
     # superseded one was replaced by a later slot with a fresh guid
+    # telegram_only slots are Telegram's own; they never enter the Facebook feed
     due = [s for s in queue['slots']
-           if s.get('state', 'pending') == 'pending' and slot_time(s) <= now <= slot_time(s) + grace]
+           if s.get('state', 'pending') == 'pending' and not s.get('telegram_only')
+           and slot_time(s) <= now <= slot_time(s) + grace]
     for s in queue['slots']:
-        if s.get('state', 'pending') == 'pending' and now > slot_time(s) + grace:
+        if (s.get('state', 'pending') == 'pending' and not s.get('telegram_only')
+                and now > slot_time(s) + grace):
             print('MISSED  %s was due %s and its %d-minute grace has passed - not published'
                   % (s['guid'], slot_time(s).strftime('%Y-%m-%d %H:%M %z'),
                      int(queue.get('late_grace_minutes', 45))))
@@ -134,7 +141,8 @@ def main(argv):
         print('nothing due at %s (next: %s)' % (
             now.strftime('%Y-%m-%d %H:%M %z'),
             min((slot_time(s).strftime('%Y-%m-%d %H:%M %z')
-                 for s in queue['slots'] if s.get('state', 'pending') == 'pending'), default='none')))
+                 for s in queue['slots']
+                 if s.get('state', 'pending') == 'pending' and not s.get('telegram_only')), default='none')))
         return 0
 
     retired = set(queue.get('retired_guids', []))
