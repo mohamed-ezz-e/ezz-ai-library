@@ -2619,7 +2619,10 @@
     "EDU-0140",
     "EDU-0141",
     "EDU-0142",
-    "EDU-0143"
+    "EDU-0143",
+    "STAT-0010",
+    "MGT-0204",
+    "AI-0114"
    ]
   }
  },
@@ -48911,6 +48914,138 @@
      "added": "2026-12-22",
      "en": "edX sign language courses"
     }
+   }
+  },
+  {
+   "eid": "STAT-0010",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "STAT",
+     "sub": "مصادر القسم",
+     "name": "ILOSTAT — بيانات العمل الدولية",
+     "url": "https://ilostat.ilo.org/data/",
+     "desc": "قاعدة بيانات منظمة العمل الدولية: مؤشرات العمل والتشغيل والبطالة والأجور، قابلة للتحميل والتصدير، ومنها بيانات مصر.",
+     "country": "global",
+     "lang": "en",
+     "type": "بيانات ومؤشرات",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "review",
+     "title": "ILOSTAT — بيانات العمل الدولية",
+     "tier": "checked",
+     "en": "ILOSTAT — بيانات العمل الدولية",
+     "id": "STAT-0010",
+     "secn": 21,
+     "cost_ar": "مجاني بالكامل",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "رابط مفحوص اليوم",
+     "status3": "review",
+     "tags": [
+      "مصادر القسم",
+      "بيانات ومؤشرات",
+      "مجاني بالكامل"
+     ],
+     "studies_page": "index",
+     "studies_title": "مكتبة الدراسات — نظرة عامة",
+     "added": "2026-12-22"
+    }
+   },
+   "links": [
+    "ilostat.ilo.org"
+   ],
+   "order": {
+    "catalog": 904
+   }
+  },
+  {
+   "eid": "MGT-0204",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "MGT",
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "Business Ready (B-READY) — البنك الدولي",
+     "url": "https://www.worldbank.org/en/businessready",
+     "desc": "التقرير اللي بدّل Doing Business: بيقيس الإطار التنظيمي والخدمات العامة للشركات وكفاءتها في التطبيق، على مستوى الدولة ومنها مصر، مع بيانات قابلة للتحميل.",
+     "country": "global",
+     "lang": "multi",
+     "type": "بيانات وتقارير",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "ok",
+     "title": "Business Ready (B-READY) — البنك الدولي",
+     "tier": "checked",
+     "en": "Business Ready (B-READY) — البنك الدولي",
+     "id": "MGT-0204",
+     "secn": 13,
+     "cost_ar": "مجاني بالكامل",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "رابط مفحوص اليوم",
+     "status3": "works",
+     "tags": [
+      "مصادر مكتبة الدراسات",
+      "بيانات وتقارير",
+      "مجاني بالكامل"
+     ],
+     "studies_page": "entrepreneurship",
+     "studies_title": "مكتبة الدراسات — ريادة الأعمال",
+     "added": "2026-12-22"
+    }
+   },
+   "links": [
+    "worldbank.org"
+   ],
+   "order": {
+    "catalog": 905
+   }
+  },
+  {
+   "eid": "AI-0114",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "التعلم والتدريب",
+     "name": "AI Exploratory Situation Builder",
+     "url": "https://articles87.com/ai-education/ai-exploratory-situation-builder/",
+     "desc": "إطار عملي لبناء «وضعية استكشافية» في أول دقيقة من الدرس بالذكاء الاصطناعي.",
+     "country": "global",
+     "lang": "ar",
+     "type": "إطار عملي",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "ok",
+     "title": "AI Exploratory Situation Builder",
+     "tier": "checked",
+     "en": "AI Exploratory Situation Builder",
+     "id": "AI-0114",
+     "secn": 1,
+     "cost_ar": "مجاني بالكامل",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "رابط مفحوص اليوم",
+     "status3": "works",
+     "tags": [
+      "التعلم والتدريب",
+      "إطار عملي",
+      "مجاني بالكامل"
+     ],
+     "studies_page": "ai",
+     "studies_title": "مكتبة الدراسات — الذكاء الاصطناعي",
+     "added": "2026-12-22"
+    }
+   },
+   "links": [
+    "articles87.com"
+   ],
+   "order": {
+    "catalog": 906
    }
   }
  ],
