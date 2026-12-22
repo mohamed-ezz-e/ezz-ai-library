@@ -7,11 +7,28 @@ size, and the artwork below it moves down to make room. Tiles are lifted from
 the untouched artwork (fb/_base) and the missing one is drawn here from the
 library's own name, icon and colour, so a new library is data, not design work.
 """
+import os
+
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 
-ARABIC_BOLD = '/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf'
-LATIN_BOLD = '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf'
+# The fonts live in the repo so every machine and every CI run draws the same
+# pixels: the poster hashes in data/post_images.json depend on it.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_FONT_DIRS = [os.path.join(_HERE, '..', 'fonts'), '/usr/share/fonts/truetype/noto',
+              '/usr/share/fonts/truetype/dejavu']
+
+
+def _font(name, fallback):
+    for d in _FONT_DIRS:
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return fallback
+
+
+ARABIC_BOLD = _font('NotoSansArabic-Bold.ttf', '/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf')
+LATIN_BOLD = _font('NotoSans-ExtraBold.ttf', '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf')
 
 # where the fifteen tiles sit in the untouched artwork
 SRC_COLS = [30, 240, 445, 650, 860]
