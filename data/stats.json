@@ -91,9 +91,9 @@
   },
   "libraries": {
     "count": 16,
-    "resources": 710,
+    "resources": 719,
     "subcategories": 133,
-    "note_ar": "الـ16 مكتبة: ١١ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
+    "note_ar": "الـ16 مكتبة: ١١ مكتبة من الفهرس الموحد + مكتبة إسلامية ودليل الخدمات اليومية ومكتبة قانونية ومكتبة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
     "breakdown": [
       {
         "id": "core",
@@ -105,7 +105,7 @@
       },
       {
         "id": "islamic",
-        "name_ar": "المكتبة الإسلامية",
+        "name_ar": "مكتبة إسلامية",
         "libraries": 1,
         "resources": 126,
         "subcategories": 20,
@@ -113,15 +113,15 @@
       },
       {
         "id": "life",
-        "name_ar": "دليل الخدمات اليومية",
+        "name_ar": "مكتبة الخدمات اليومية",
         "libraries": 1,
-        "resources": 24,
+        "resources": 33,
         "subcategories": 12,
         "source": "data/life_services.json"
       },
       {
         "id": "laws",
-        "name_ar": "المكتبة القانونية",
+        "name_ar": "مكتبة قانونية",
         "libraries": 1,
         "resources": 35,
         "subcategories": 0,
@@ -129,7 +129,7 @@
       },
       {
         "id": "opps",
-        "name_ar": "بوابة الفرص",
+        "name_ar": "مكتبة الفرص",
         "libraries": 1,
         "resources": 23,
         "subcategories": 0,
