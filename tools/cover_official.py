@@ -16,26 +16,24 @@ ARABIC_BOLD = '/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf'
 LATIN_BOLD = '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf'
 
 # geometry of the fifteen tiles in the untouched design
-SRC_X = [790, 400, 15]          # right, middle, left column (RTL reading order)
-SRC_Y0, SRC_PITCH, PILL_H = 569, 66, 62
+SRC_X = [790, 413, 30]          # left gold rim of each column (RTL reading order)
+SRC_Y = [558, 633, 707, 775, 842]   # top gold rim of each of the five rows
 PILL_W = 360
 
 # the rebuilt grid
-GRID_X0, GRID_X1 = 15, 1150
+GRID_X0, GRID_X1 = 2, 1168
 COLS, ROWS = 4, 4
-NEW_GAP_X, NEW_GAP_Y = 18, 46
+NEW_GAP_X, NEW_GAP_Y = 2, 8
 NEW_W = (GRID_X1 - GRID_X0 - (COLS - 1) * NEW_GAP_X) // COLS          # 270
-NEW_H = 47
-NEW_TOP = SRC_Y0
-BAND_TOP = SRC_Y0 - 4
-BAND_BOTTOM = SRC_Y0 + ROWS * NEW_H + (ROWS - 1) * NEW_GAP_Y + 4
-LABEL_SIZE = 13
+NEW_H = 75          # the design's own tile height: 6.4% of the image width
+NEW_TOP = SRC_Y[0]
+BAND_TOP = NEW_TOP - 8
+BAND_BOTTOM = 920            # the design's five tile rows end at 910
+LABEL_SIZE = 17
 TEXT_LEFT = 58
-TEXT_RIGHT = 9
+TEXT_RIGHT = 1
 ICON_LEFT, ICON_RIGHT = 8, 46
 
-ICON_BOX = (28, 6, 132, 58)   # the icon inside a source tile
-ICON_SCALE = 0.66
 PILL_FILL_TOP = (16, 76, 168)
 PILL_FILL_BOT = (3, 9, 46)
 PILL_BORDER = (232, 196, 70)
@@ -45,10 +43,10 @@ GOLD_DARK = (150, 96, 18)
 
 # reading order, right to left then down
 TILES = [
-    ('islamic',   'المكتبة الإسلامية'),
-    ('life',      'دليل الخدمات اليومية'),
-    ('laws',      'المكتبة القانونية'),
-    ('opps',      'بوابة الفرص'),
+    ('islamic',   'مكتبة إسلامية'),
+    ('life',      'مكتبة الخدمات اليومية'),
+    ('laws',      'مكتبة قانونية'),
+    ('opps',      'مكتبة الفرص'),
     ('ai',        'مكتبة الذكاء الاصطناعي'),
     ('design',    'مكتبة التصميم والجرافيك'),
     ('dev',       'مكتبة البرمجة والتكنولوجيا'),
@@ -61,7 +59,9 @@ TILES = [
     ('selfdev',   'مكتبة تطوير الذات والمهارات'),
     ('templates', 'مكتبة القوالب والموارد الجاهزة'),
 ]
-EARN_KEY, EARN_NAME = 'earn', 'مكتبة طرق الربح من الإنترنت'
+FORCE_TWO = {'design'}
+
+EARN_KEY, EARN_NAME = 'مكتبة الربح من الإنترنت', 'مكتبة الربح من الإنترنت'
 
 
 def col_x(i):
@@ -342,12 +342,548 @@ def fit_label(pill, text, right_pad=TEXT_RIGHT, left_pad=TEXT_LEFT):
     return pill
 
 
-def rebuild_grid(img):
-    """Lay the artwork's own tiles out four by four, plus the sixteenth library.
+def relabel(pill, text):
+    """Replace the artwork's label with the library's current name.
 
-    Every existing tile is carried over exactly as it was drawn - icon,
-    colours and label included - and only scaled as a whole. The one tile the
-    artwork lacks is built in the same colours with the design's own type.
+    The old glyphs are wiped row by row inside the tile's fill, between two
+    columns that are clear of both the icon and the gold rim, so the tile keeps
+    its own gradient and its icon exactly as drawn.
+    """
+    a = np.asarray(pill.convert('RGB')).astype('float32')
+    x0, x1 = ICON_RIGHT + 8, pill.width - 16
+    for y in range(4, pill.height - 4):
+        left = a[y, x0 - 3].copy()
+        right = a[y, x1 + 3].copy()
+        for x in range(x0, x1 + 1):
+            t = (x - x0) / float(x1 - x0)
+            a[y, x] = left * (1 - t) + right * t
+    out = Image.fromarray(np.clip(a, 0, 255).astype('uint8'))
+    return fit_label(out, text)
+
+
+def pill_icon(img, sx, sy):
+    """The library's own icon, lifted out of the artwork's tile."""
+    crop = img.crop((sx - 7 + ICON_BOX[0], sy + ICON_BOX[1],
+                     sx - 7 + ICON_BOX[2], sy + ICON_BOX[3])).convert('RGB')
+    w = ICON_RIGHT - ICON_LEFT
+    h = int(round(crop.height * w / float(crop.width)))
+    icon = crop.resize((w, h), Image.LANCZOS)
+    a = np.asarray(icon).astype('float32')
+    bg = np.median(np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]), axis=0)
+    dist = np.abs(a - bg).sum(2)
+    m = (dist > 90).astype('uint8') * 255
+    m = np.asarray(Image.fromarray(m).filter(ImageFilter.MaxFilter(3))).astype('float32') / 255.0
+    m = np.asarray(Image.fromarray((m * 255).astype('uint8')).filter(
+        ImageFilter.GaussianBlur(0.8))).astype('float32') / 255.0
+    return icon, m, h
+
+
+# ---- one clean tile of the design is the template for all sixteen ------
+# measured from the artwork: the gold rim of the «مكتبة البحث العلمي» tile,
+# which carries no correction of any kind
+TPL_SEARCH = (786, 774, 1142, 845)
+TPL_LABEL = 'مكتبة البحث العلمي'
+ICON_PAD_X = 5
+ICON_BOX = (14, 11, 100, 61)     # generous: the icon's own strokes are found
+                                # inside it, then trimmed to their bounds
+LABEL_PAD_R = 6
+
+
+def _row_fill(a, x0, x1, pct=45):
+    """The tile's own fill, row by row: the darkest part of each row, so the
+    glyphs, the icon and the gold rim never leak into it."""
+    fill = np.zeros((a.shape[0], 3), 'float32')
+    for y in range(a.shape[0]):
+        row = a[y, x0:x1]
+        lum = row.mean(1)
+        keep = row[lum <= np.percentile(lum, pct)]
+        fill[y] = np.median(keep, axis=0)
+    return fill
+
+
+def make_template(img):
+    """The clean tile at the grid's own size, with its fill measured."""
+    tpl = img.crop(TPL_SEARCH).convert('RGB').resize((NEW_W, NEW_H), Image.LANCZOS)
+    a = np.asarray(tpl).astype('float32')
+    return tpl, _row_fill(a, 6, NEW_W - 6)
+
+
+def template_label_size(img):
+    """The artwork's own label height, carried to the grid's tile height, so
+    every name is set at the size the design itself uses."""
+    a = np.asarray(img.crop(TPL_SEARCH).convert('RGB')).astype('int16')
+    white = (a[:, :, 0] > 205) & (a[:, :, 1] > 205) & (a[:, :, 2] > 195)
+    ys, xs = np.nonzero(white)
+    target = (ys.max() - ys.min() + 1) * NEW_H / float(a.shape[0])
+    d = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+    best, size = 1e9, 12
+    for s in range(9, 22):
+        bb = d.textbbox((0, 0), TPL_LABEL, font=ImageFont.truetype(ARABIC_BOLD, s))
+        diff = abs((bb[3] - bb[1]) - target)
+        if diff < best:
+            best, size = diff, s
+    return size
+
+
+def _keep_icon_blobs(alpha, thr=0.25, margin=4):
+    """Keep the icon and the details that belong to it, drop everything else.
+
+    Icons are drawn as a body plus small detached details (a bulb's rays, a
+    briefcase's clasp). A fragment of the artwork's old label can fall inside
+    the same crop box, so blobs are kept only when they sit next to the icon's
+    main body and dropped when they stand away from it.
+    """
+    m = alpha > thr
+    h, w = m.shape
+    seen = np.zeros_like(m, dtype=bool)
+    blobs = []
+    for y in range(h):
+        for x in range(w):
+            if not m[y, x] or seen[y, x]:
+                continue
+            stack, comp = [(y, x)], []
+            seen[y, x] = True
+            while stack:
+                cy, cx = stack.pop()
+                comp.append((cy, cx))
+                for dy in (-1, 0, 1):
+                    for dx in (-1, 0, 1):
+                        ny, nx = cy + dy, cx + dx
+                        if 0 <= ny < h and 0 <= nx < w and m[ny, nx] and not seen[ny, nx]:
+                            seen[ny, nx] = True
+                            stack.append((ny, nx))
+            ys = [c[0] for c in comp]
+            xs = [c[1] for c in comp]
+            blobs.append((len(comp), min(xs), max(xs), min(ys), max(ys), comp))
+    if not blobs:
+        return alpha
+    blobs.sort(key=lambda b: -b[0])
+    _, bx0, bx1, by0, by1, _ = blobs[0]
+    keep = np.zeros_like(m, dtype=bool)
+    for _, x0, x1, y0, y1, comp in blobs:
+        near = (x1 >= bx0 - margin and x0 <= bx1 + margin and
+                y1 >= by0 - margin and y0 <= by1 + margin)
+        if near:
+            for cy, cx in comp:
+                keep[cy, cx] = True
+    keep = np.asarray(Image.fromarray((keep * 255).astype('uint8'))
+                      .filter(ImageFilter.MaxFilter(5))) > 0
+    return alpha * keep
+
+
+def lift_icon(img, box):
+    """A library's icon out of the artwork: the tile's own fill is measured
+    row by row and subtracted, so only the strokes travel - never a block of
+    background - and the icon is trimmed to its own bounds."""
+    crop = img.crop(box).convert('RGB')
+    a = np.asarray(crop).astype('float32')
+    bg = _row_fill(a, 0, a.shape[1], pct=40)[:, None, :]
+    dist = np.sqrt(((a - bg) ** 2).sum(2))
+    alpha = np.clip((dist - 16.0) / 46.0, 0, 1)
+    alpha = _keep_icon_blobs(alpha)
+    ys, xs = np.nonzero(alpha > 0.3)
+    if len(ys) == 0:
+        return crop, alpha
+    return (crop.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)),
+            alpha[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
+
+
+def coin_icon(pill):
+    """The sixteenth icon: a gold coin, drawn in the same line style as the rest."""
+    d = ImageDraw.Draw(pill)
+    cx, cy, r = (ICON_LEFT + ICON_RIGHT) // 2, pill.height // 2, 15
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(247, 198, 63), width=3)
+    f = ImageFont.truetype(LATIN_BOLD, 19)
+    bb = d.textbbox((0, 0), '$', font=f)
+    d.text((cx - (bb[2] + bb[0]) / 2, cy - (bb[3] + bb[1]) / 2), '$', font=f, fill=(247, 198, 63))
+    return pill
+
+
+def fit_label(pill, text, right_pad=TEXT_RIGHT, left_pad=TEXT_LEFT):
+    """Write the library's name inside the tile, shrinking the type until it
+    fits, and centring it vertically like every other row."""
+    d = ImageDraw.Draw(pill)
+    max_w = pill.width - left_pad - right_pad
+    size, lines = 14, None
+    for cand in range(14, 8, -1):
+        f = ImageFont.truetype(ARABIC_BOLD, cand)
+        bb = d.textbbox((0, 0), text, font=f)
+        if (bb[2] - bb[0]) <= max_w:
+            size, lines = cand, [text]
+            break
+    if lines is None:
+        for cand in range(12, 7, -1):
+            f = ImageFont.truetype(ARABIC_BOLD, cand)
+            lines = wrap(text, f, max_w, d)
+            if len(lines) <= 2:
+                size = cand
+                break
+        f = ImageFont.truetype(ARABIC_BOLD, size)
+        lines = wrap(text, f, max_w, d)[:2]
+    f = ImageFont.truetype(ARABIC_BOLD, size)
+    boxes = [d.textbbox((0, 0), l, font=f) for l in lines]
+    hs = [b[3] - b[1] for b in boxes]
+    total = sum(hs) + (len(lines) - 1) * 2
+    y = (pill.height - total) / 2
+    for line, b, h in zip(lines, boxes, hs):
+        d.text((pill.width - right_pad - (b[2] - b[0]) - b[0], y - b[1]),
+               line, font=f, fill=(255, 255, 255))
+        y += h + 2
+    return pill
+
+
+def relabel(pill, text):
+    """Replace the artwork's label with the library's current name.
+
+    The old glyphs are wiped row by row inside the tile's fill, between two
+    columns that are clear of both the icon and the gold rim, so the tile keeps
+    its own gradient and its icon exactly as drawn.
+    """
+    a = np.asarray(pill.convert('RGB')).astype('float32')
+    x0, x1 = ICON_RIGHT + 8, pill.width - 16
+    for y in range(4, pill.height - 4):
+        left = a[y, x0 - 3].copy()
+        right = a[y, x1 + 3].copy()
+        for x in range(x0, x1 + 1):
+            t = (x - x0) / float(x1 - x0)
+            a[y, x] = left * (1 - t) + right * t
+    out = Image.fromarray(np.clip(a, 0, 255).astype('uint8'))
+    return fit_label(out, text)
+
+
+def pill_icon(img, sx, sy):
+    """The library's own icon, lifted out of the artwork's tile."""
+    crop = img.crop((sx - 7 + ICON_BOX[0], sy + ICON_BOX[1],
+                     sx - 7 + ICON_BOX[2], sy + ICON_BOX[3])).convert('RGB')
+    w = ICON_RIGHT - ICON_LEFT
+    h = int(round(crop.height * w / float(crop.width)))
+    icon = crop.resize((w, h), Image.LANCZOS)
+    a = np.asarray(icon).astype('float32')
+    bg = np.median(np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]), axis=0)
+    dist = np.abs(a - bg).sum(2)
+    m = (dist > 90).astype('uint8') * 255
+    m = np.asarray(Image.fromarray(m).filter(ImageFilter.MaxFilter(3))).astype('float32') / 255.0
+    m = np.asarray(Image.fromarray((m * 255).astype('uint8')).filter(
+        ImageFilter.GaussianBlur(0.8))).astype('float32') / 255.0
+    return icon, m, h
+
+
+# ---- one clean tile of the design is the template for all sixteen ------
+# measured from the artwork: the gold rim of the «مكتبة البحث العلمي» tile,
+# which carries no correction of any kind
+TPL_SEARCH = (786, 774, 1142, 845)
+TPL_LABEL = 'مكتبة البحث العلمي'
+ICON_PAD_X = 5
+ICON_BOX = (14, 11, 100, 61)     # generous: the icon's own strokes are found
+                                # inside it, then trimmed to their bounds
+LABEL_PAD_R = 6
+
+
+def _row_fill(a, x0, x1, pct=45):
+    """The tile's own fill, row by row: the darkest part of each row, so the
+    glyphs, the icon and the gold rim never leak into it."""
+    fill = np.zeros((a.shape[0], 3), 'float32')
+    for y in range(a.shape[0]):
+        row = a[y, x0:x1]
+        lum = row.mean(1)
+        keep = row[lum <= np.percentile(lum, pct)]
+        fill[y] = np.median(keep, axis=0)
+    return fill
+
+
+def make_template(img):
+    """The clean tile at the grid's own size, with its fill measured."""
+    tpl = img.crop(TPL_SEARCH).convert('RGB').resize((NEW_W, NEW_H), Image.LANCZOS)
+    a = np.asarray(tpl).astype('float32')
+    return tpl, _row_fill(a, 6, NEW_W - 6)
+
+
+def template_label_size(img):
+    """The artwork's own label height, carried to the grid's tile height, so
+    every name is set at the size the design itself uses."""
+    a = np.asarray(img.crop(TPL_SEARCH).convert('RGB')).astype('int16')
+    white = (a[:, :, 0] > 205) & (a[:, :, 1] > 205) & (a[:, :, 2] > 195)
+    ys, xs = np.nonzero(white)
+    target = (ys.max() - ys.min() + 1) * NEW_H / float(a.shape[0])
+    d = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+    best, size = 1e9, 12
+    for s in range(9, 22):
+        bb = d.textbbox((0, 0), TPL_LABEL, font=ImageFont.truetype(ARABIC_BOLD, s))
+        diff = abs((bb[3] - bb[1]) - target)
+        if diff < best:
+            best, size = diff, s
+    return size
+
+
+def _main_blob(alpha, thr=0.25):
+    """Keep only the icon's own connected strokes: a fragment of the artwork's
+    old label that fell inside the crop box is a separate blob and is dropped."""
+    m = alpha > thr
+    h, w = m.shape
+    seen = np.zeros_like(m, dtype=bool)
+    best = None
+    for y in range(h):
+        for x in range(w):
+            if not m[y, x] or seen[y, x]:
+                continue
+            stack, comp = [(y, x)], []
+            seen[y, x] = True
+            while stack:
+                cy, cx = stack.pop()
+                comp.append((cy, cx))
+                for dy in (-1, 0, 1):
+                    for dx in (-1, 0, 1):
+                        ny, nx = cy + dy, cx + dx
+                        if 0 <= ny < h and 0 <= nx < w and m[ny, nx] and not seen[ny, nx]:
+                            seen[ny, nx] = True
+                            stack.append((ny, nx))
+            if best is None or len(comp) > len(best):
+                best = comp
+    if not best:
+        return alpha
+    keep = np.zeros_like(m, dtype=bool)
+    for cy, cx in best:
+        keep[cy, cx] = True
+    # a small margin so the stroke edges survive
+    keep = np.asarray(Image.fromarray((keep * 255).astype('uint8'))
+                      .filter(ImageFilter.MaxFilter(5))) > 0
+    return alpha * keep
+
+
+def lift_icon(img, box):
+    """A library's icon out of the artwork: the tile's own fill is measured
+    row by row and subtracted, so only the strokes travel - never a block of
+    background - and only the icon's own strokes, trimmed to their bounds."""
+    crop = img.crop(box).convert('RGB')
+    a = np.asarray(crop).astype('float32')
+    bg = _row_fill(a, 0, a.shape[1], pct=40)[:, None, :]
+    dist = np.sqrt(((a - bg) ** 2).sum(2))
+    alpha = np.clip((dist - 16.0) / 46.0, 0, 1)
+    alpha = _main_blob(alpha)
+    ys, xs = np.nonzero(alpha > 0.3)
+    if len(ys) == 0:
+        return crop, alpha
+    return (crop.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)),
+            alpha[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
+
+
+def coin_icon(pill):
+    """The sixteenth icon: a gold coin, drawn in the same line style as the rest."""
+    d = ImageDraw.Draw(pill)
+    cx, cy, r = (ICON_LEFT + ICON_RIGHT) // 2, pill.height // 2, 15
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(247, 198, 63), width=3)
+    f = ImageFont.truetype(LATIN_BOLD, 19)
+    bb = d.textbbox((0, 0), '$', font=f)
+    d.text((cx - (bb[2] + bb[0]) / 2, cy - (bb[3] + bb[1]) / 2), '$', font=f, fill=(247, 198, 63))
+    return pill
+
+
+def fit_label(pill, text, right_pad=TEXT_RIGHT, left_pad=TEXT_LEFT):
+    """Write the library's name inside the tile, shrinking the type until it
+    fits, and centring it vertically like every other row."""
+    d = ImageDraw.Draw(pill)
+    max_w = pill.width - left_pad - right_pad
+    size, lines = 14, None
+    for cand in range(14, 8, -1):
+        f = ImageFont.truetype(ARABIC_BOLD, cand)
+        bb = d.textbbox((0, 0), text, font=f)
+        if (bb[2] - bb[0]) <= max_w:
+            size, lines = cand, [text]
+            break
+    if lines is None:
+        for cand in range(12, 7, -1):
+            f = ImageFont.truetype(ARABIC_BOLD, cand)
+            lines = wrap(text, f, max_w, d)
+            if len(lines) <= 2:
+                size = cand
+                break
+        f = ImageFont.truetype(ARABIC_BOLD, size)
+        lines = wrap(text, f, max_w, d)[:2]
+    f = ImageFont.truetype(ARABIC_BOLD, size)
+    boxes = [d.textbbox((0, 0), l, font=f) for l in lines]
+    hs = [b[3] - b[1] for b in boxes]
+    total = sum(hs) + (len(lines) - 1) * 2
+    y = (pill.height - total) / 2
+    for line, b, h in zip(lines, boxes, hs):
+        d.text((pill.width - right_pad - (b[2] - b[0]) - b[0], y - b[1]),
+               line, font=f, fill=(255, 255, 255))
+        y += h + 2
+    return pill
+
+
+def relabel(pill, text):
+    """Replace the artwork's label with the library's current name.
+
+    The old glyphs are wiped row by row inside the tile's fill, between two
+    columns that are clear of both the icon and the gold rim, so the tile keeps
+    its own gradient and its icon exactly as drawn.
+    """
+    a = np.asarray(pill.convert('RGB')).astype('float32')
+    x0, x1 = ICON_RIGHT + 8, pill.width - 16
+    for y in range(4, pill.height - 4):
+        left = a[y, x0 - 3].copy()
+        right = a[y, x1 + 3].copy()
+        for x in range(x0, x1 + 1):
+            t = (x - x0) / float(x1 - x0)
+            a[y, x] = left * (1 - t) + right * t
+    out = Image.fromarray(np.clip(a, 0, 255).astype('uint8'))
+    return fit_label(out, text)
+
+
+def pill_icon(img, sx, sy):
+    """The library's own icon, lifted out of the artwork's tile."""
+    crop = img.crop((sx - 7 + ICON_BOX[0], sy + ICON_BOX[1],
+                     sx - 7 + ICON_BOX[2], sy + ICON_BOX[3])).convert('RGB')
+    w = ICON_RIGHT - ICON_LEFT
+    h = int(round(crop.height * w / float(crop.width)))
+    icon = crop.resize((w, h), Image.LANCZOS)
+    a = np.asarray(icon).astype('float32')
+    bg = np.median(np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]), axis=0)
+    dist = np.abs(a - bg).sum(2)
+    m = (dist > 90).astype('uint8') * 255
+    m = np.asarray(Image.fromarray(m).filter(ImageFilter.MaxFilter(3))).astype('float32') / 255.0
+    m = np.asarray(Image.fromarray((m * 255).astype('uint8')).filter(
+        ImageFilter.GaussianBlur(0.8))).astype('float32') / 255.0
+    return icon, m, h
+
+
+# ---- one clean tile of the design is the template for all sixteen ------
+# measured from the artwork: the gold rim of the «مكتبة البحث العلمي» tile,
+# which carries no correction of any kind
+TPL_SEARCH = (786, 774, 1142, 845)
+TPL_LABEL = 'مكتبة البحث العلمي'
+ICON_PAD_X = 5
+ICON_BOX = (14, 11, 100, 61)     # generous: the icon's own strokes are found
+                                # inside it, then trimmed to their bounds
+LABEL_PAD_R = 6
+
+
+def _row_fill(a, x0, x1, pct=45):
+    """The tile's own fill, row by row: the darkest part of each row, so the
+    glyphs, the icon and the gold rim never leak into it."""
+    fill = np.zeros((a.shape[0], 3), 'float32')
+    for y in range(a.shape[0]):
+        row = a[y, x0:x1]
+        lum = row.mean(1)
+        keep = row[lum <= np.percentile(lum, pct)]
+        fill[y] = np.median(keep, axis=0)
+    return fill
+
+
+def make_template(img):
+    """The clean tile at the grid's own size, with its fill measured."""
+    tpl = img.crop(TPL_SEARCH).convert('RGB').resize((NEW_W, NEW_H), Image.LANCZOS)
+    a = np.asarray(tpl).astype('float32')
+    return tpl, _row_fill(a, 6, NEW_W - 6)
+
+
+def template_label_size(img):
+    """The artwork's own label height, carried to the grid's tile height, so
+    every name is set at the size the design itself uses."""
+    a = np.asarray(img.crop(TPL_SEARCH).convert('RGB')).astype('int16')
+    white = (a[:, :, 0] > 205) & (a[:, :, 1] > 205) & (a[:, :, 2] > 195)
+    ys, xs = np.nonzero(white)
+    target = (ys.max() - ys.min() + 1) * NEW_H / float(a.shape[0])
+    d = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+    best, size = 1e9, 12
+    for s in range(9, 22):
+        bb = d.textbbox((0, 0), TPL_LABEL, font=ImageFont.truetype(ARABIC_BOLD, s))
+        diff = abs((bb[3] - bb[1]) - target)
+        if diff < best:
+            best, size = diff, s
+    return size
+
+
+def lift_icon(img, box):
+    """A library's icon out of the artwork: the tile's own fill is measured
+    row by row and subtracted, so only the strokes travel - never a block of
+    background - and the strokes are trimmed to their own bounds."""
+    crop = img.crop(box).convert('RGB')
+    a = np.asarray(crop).astype('float32')
+    bg = _row_fill(a, 0, a.shape[1], pct=40)[:, None, :]
+    dist = np.sqrt(((a - bg) ** 2).sum(2))
+    alpha = np.clip((dist - 16.0) / 46.0, 0, 1)
+    ys, xs = np.nonzero(alpha > 0.3)
+    if len(ys) == 0:
+        return crop, alpha
+    return (crop.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)),
+            alpha[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
+
+
+def coin_icon(size, fill):
+    """The sixteenth icon, in the same gold line as the rest."""
+    icon = Image.new('RGB', (size, size), tuple(int(v) for v in fill))
+    d = ImageDraw.Draw(icon)
+    r = size // 2 - 2
+    c = size // 2
+    d.ellipse([c - r, c - r, c + r, c + r], outline=GOLD, width=3)
+    f = ImageFont.truetype(LATIN_BOLD, int(size * 0.5))
+    bb = d.textbbox((0, 0), '$', font=f)
+    d.text((c - (bb[2] + bb[0]) / 2, c - (bb[3] + bb[1]) / 2), '$', font=f, fill=GOLD)
+    a = np.asarray(icon).astype('float32')
+    dist = np.sqrt(((a - np.array(fill, 'float32')) ** 2).sum(2))
+    return icon, np.clip((dist - 12.0) / 40.0, 0, 1)
+
+
+def write_name(tile, text, size, left_pad, force_two=False):
+    """The library's name inside the tile at the design's own type size, on two
+    lines when one line cannot hold it - the way the design sets a long name.
+    The block of lines is centred on the tile by its own ink, so a name with a
+    descender sits exactly like one without."""
+    d = ImageDraw.Draw(tile)
+    avail = tile.width - left_pad - LABEL_PAD_R
+    f = ImageFont.truetype(ARABIC_BOLD, size)
+    bb = d.textbbox((0, 0), text, font=f)
+    # the design sets every name on one line and lets a long one run to two;
+    # a name a hair too wide is set a point smaller rather than wrapped, the
+    # way the design's own tiles fit theirs
+    floor = LABEL_SIZE - 3      # a long name steps down until it fits one line
+    while (bb[2] - bb[0]) > avail and size > floor:
+        size -= 1
+        f = ImageFont.truetype(ARABIC_BOLD, size)
+        bb = d.textbbox((0, 0), text, font=f)
+
+    if force_two and len(text.split()) > 1:
+        words = text.split()
+        best = None
+        for k in range(1, len(words)):
+            a1 = ' '.join(words[:k]); a2 = ' '.join(words[k:])
+            b1 = d.textbbox((0, 0), a1, font=f); b2 = d.textbbox((0, 0), a2, font=f)
+            wid = max(b1[2] - b1[0], b2[2] - b2[0])
+            if best is None or wid < best[0]:
+                best = (wid, [a1, a2])
+        lines = best[1]
+    else:
+        lines = [text] if (bb[2] - bb[0]) <= avail else wrap(text, f, avail, d)
+    while len(lines) > 2 and size > 10:
+        size -= 1
+        f = ImageFont.truetype(ARABIC_BOLD, size)
+        lines = wrap(text, f, avail, d)
+    boxes = [d.textbbox((0, 0), l, font=f) for l in lines]
+    ws = [b[2] - b[0] for b in boxes]
+    hs = [b[3] - b[1] for b in boxes]
+    gap = 3
+    bw = max(ws)
+    bh = sum(hs) + gap * (len(lines) - 1)
+    block = Image.new('RGBA', (bw + 6, bh + 6), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(block)
+    y = 3
+    for line, b, h in zip(lines, boxes, hs):
+        bd.text((3 - b[0], y - b[1]), line, font=f, fill=(255, 255, 255, 255))
+        y += h + gap
+    x = tile.width - LABEL_PAD_R - bw - 3
+    yy = int(round((tile.height - bh) / 2.0)) - 3
+    tile.paste(block, (x, yy), block)
+    return size
+
+
+def rebuild_grid(img):
+    """Draw all sixteen tiles from one clean tile of Mohamed's own design.
+
+    The template supplies the fill, the gold rim, the gloss and the rounded
+    ends at the grid's size. Every tile is that template with only its icon
+    and its name written in, at one size for all sixteen, so no tile differs
+    from another except in the icon and the words.
     """
     a = np.asarray(img.convert('RGB')).astype('float32')
     W = a.shape[1]
@@ -362,21 +898,46 @@ def rebuild_grid(img):
     out = img.copy()
     out.paste(Image.fromarray(band.astype('uint8')), (0, BAND_TOP))
 
-    for idx, (key, name) in enumerate(TILES + [(EARN_KEY, EARN_NAME)]):
-        i, j = idx % COLS, idx // COLS
+    tpl, fill = make_template(img)
+    entries = TILES + [(EARN_KEY, EARN_NAME)]
+
+    # every icon first, so the label column starts at the same x on all sixteen
+    icons = {}
+    for idx, (key, name) in enumerate(entries):
         if key == EARN_KEY:
-            tile = blank_pill().convert('RGB')
-            tile = coin_icon(tile).convert('RGB')
-            tile = fit_label(tile, name)
-            tile = tile.convert('RGBA')
-            tile.putalpha(rounded_mask(NEW_W, NEW_H, NEW_H // 2))
+            icon, alpha = coin_icon(int(round(NEW_H * 0.75)), fill[NEW_H // 2])
         else:
             r, p = divmod(idx, 3)
-            sx, sy = SRC_X[p], SRC_Y0 + r * SRC_PITCH
-            tile = img.crop((sx - 7, sy, sx + PILL_W + 7, sy + PILL_H)).resize(
-                (NEW_W, NEW_H), Image.LANCZOS).convert('RGBA')
-            tile.putalpha(rounded_mask(NEW_W, NEW_H, NEW_H // 2))
-        out.paste(tile, (col_x(i), row_y(j)), tile)
+            x0, y0 = SRC_X[p], SRC_Y[r]
+            icon, alpha = lift_icon(img, (x0 + ICON_BOX[0], y0 + ICON_BOX[1],
+                                          x0 + ICON_BOX[2], y0 + ICON_BOX[3]))
+            ih = max(1, int(round(NEW_H * 0.75)))
+            iw = max(1, int(round(icon.width * ih / float(icon.height))))
+            if iw > int(round(NEW_H * 0.75)):
+                iw = int(round(NEW_H * 0.75))
+                ih = max(1, int(round(icon.height * iw / float(icon.width))))
+            icon = icon.resize((iw, ih), Image.LANCZOS)
+            alpha = np.asarray(Image.fromarray((alpha * 255).astype('uint8'))
+                               .resize((iw, ih), Image.LANCZOS)).astype('float32') / 255.0
+        icons[key] = (icon, alpha)
+
+    left_pad = ICON_PAD_X + max(i[0].width for i in icons.values()) + 8
+    d = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+    avail = NEW_W - left_pad - LABEL_PAD_R
+    size = LABEL_SIZE
+
+    for idx, (key, name) in enumerate(entries):
+        i, j = idx % COLS, idx // COLS
+        ta = np.asarray(tpl).astype('float32').copy()
+        ta[3:NEW_H - 3, 4:NEW_W - 4] = fill[3:NEW_H - 3, None, :]
+        tile = Image.fromarray(np.clip(ta, 0, 255).astype('uint8'))
+        icon, alpha = icons[key]
+        im = Image.fromarray((alpha * 255).astype('uint8'))
+        tile.paste(icon, (ICON_PAD_X, (NEW_H - icon.height) // 2), im)
+        write_name(tile, name, size, left_pad, key in FORCE_TWO)
+        out.paste(tile, (col_x(i), row_y(j)))
+    print('grid: template %dx%d, label size %d, label column %d, widest name %dpx'
+          % (tpl.width, tpl.height, size, left_pad, avail))
     return out
 
 

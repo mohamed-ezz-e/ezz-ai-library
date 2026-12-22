@@ -29,7 +29,7 @@ ORDER = ['islamic', 'life', 'laws', 'opps', 'ai',
          'education', 'engineering', 'languages', 'selfdev', 'templates',
          'earn']
 
-EARN = {'name': ('مكتبة طرق الربح', 'من الإنترنت'), 'icon': '$',
+EARN = {'name': 'مكتبة الربح من الإنترنت', 'icon': '$',
         'top': (18, 165, 200), 'bottom': (10, 96, 140)}
 
 
@@ -50,23 +50,129 @@ def rounded_mask(w, h, r=16):
 
 
 def make_tile(spec, w=TILE_W, h=TILE_H):
-    tile = Image.new('RGB', (w, h), spec['bottom'])
-    d = ImageDraw.Draw(tile)
-    for y in range(h):
-        t = y / max(1, h - 1)
-        c = tuple(int(spec['top'][k] * (1 - t) + spec['bottom'][k] * t) for k in range(3))
-        d.line([(0, y), (w, y)], fill=c)
-    d.rounded_rectangle([1, 1, w - 2, h - 2], radius=15, outline=(255, 255, 255), width=2)
-    icon = ImageFont.truetype(LATIN_BOLD, 46)
-    bb = d.textbbox((0, 0), spec['icon'], font=icon)
-    d.text(((w - (bb[2] - bb[0])) / 2 - bb[0], 8 - bb[1]), spec['icon'], font=icon, fill=(255, 255, 255))
-    f = ImageFont.truetype(ARABIC_BOLD, 18)
-    for k, line in enumerate(spec['name']):
-        bb = d.textbbox((0, 0), line, font=f)
-        d.text(((w - (bb[2] - bb[0])) / 2 - bb[0], 70 + k * 23 - bb[1]), line, font=f, fill=(255, 255, 255))
+    tile = _gradient(spec['top'], spec['bottom'], w, h)
+    f = ImageFont.truetype(LATIN_BOLD, 40)
+    bb = ImageDraw.Draw(tile).textbbox((0, 0), spec['icon'], font=f)
+    icon = Image.new('RGBA', (bb[2] - bb[0] + 4, bb[3] - bb[1] + 4), (0, 0, 0, 0))
+    ImageDraw.Draw(icon).text((2 - bb[0], 2 - bb[1]), spec['icon'], font=f, fill=(255, 255, 255, 255))
+    tile = _place(tile, icon, spec['name'])
     out = tile.convert('RGBA')
     out.putalpha(rounded_mask(w, h))
     return out
+
+
+NAMES = {
+    'islamic': 'مكتبة إسلامية',
+    'life': 'مكتبة الخدمات اليومية',
+    'laws': 'مكتبة قانونية',
+    'opps': 'مكتبة الفرص',
+    'ai': 'مكتبة الذكاء الاصطناعي',
+    'design': 'مكتبة التصميم والجرافيك',
+    'dev': 'مكتبة البرمجة والتكنولوجيا',
+    'marketing': 'مكتبة التسويق والأعمال',
+    'management': 'مكتبة الإدارة والقيادة',
+    'research': 'مكتبة البحث العلمي',
+    'education': 'مكتبة التعليم والتدريب',
+    'engineering': 'مكتبة الهندسة والعلوم',
+    'languages': 'مكتبة اللغات والثقافة',
+    'selfdev': 'مكتبة تطوير الذات والمهارات',
+    'templates': 'مكتبة القوالب والموارد الجاهزة',
+    'earn': 'مكتبة الربح من الإنترنت',
+}
+
+LABEL_TOP = 58          # the tile's label band starts under the icon
+LABEL_SIZE, LABEL_PITCH = 16, 20
+
+
+def label_lines(text, f, max_w, d):
+    """The name on as few lines as the tile allows, split on word boundaries."""
+    bb = d.textbbox((0, 0), text, font=f)
+    if (bb[2] - bb[0]) <= max_w:
+        return [text]
+    lines, cur = [], ''
+    for word in text.split():
+        t = (cur + ' ' + word).strip()
+        bb = d.textbbox((0, 0), t, font=f)
+        if (bb[2] - bb[0]) <= max_w or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = word
+    lines.append(cur)
+    return lines
+
+
+def lift_icon(tile):
+    """The tile's own icon, lifted off the top of the artwork's tile."""
+    a = np.asarray(tile.convert('RGB')).astype('float32')
+    h, w = a.shape[:2]
+    fill = np.median(a[:, 14:w - 14], axis=1)
+    y0, y1 = 6, 58
+    x0, x1 = w // 2 - 48, w // 2 + 48   # the artwork sets every icon dead centre
+    sub = a[y0:y1, x0:x1]
+    d = np.sqrt(((sub - fill[y0:y1, None, :]) ** 2).sum(2))
+    alpha = np.clip((d - 14) / 45.0, 0, 1)
+    m = alpha > 0.35
+    ys, xs = np.nonzero(m)
+    if len(ys) < 12:
+        return None
+    rows = m.sum(axis=1).astype('float32')
+    keep = rows > 0.12 * rows.max()
+    last = int(np.nonzero(keep)[0].max())
+    ay0, ay1 = max(0, ys.min() - 1), min(y1 - y0, last + 2)
+    ax0, ax1 = max(0, xs.min() - 1), min(x1 - x0, xs.max() + 2)
+    icon = Image.fromarray(np.clip(sub[ay0:ay1, ax0:ax1], 0, 255).astype('uint8')).convert('RGBA')
+    icon.putalpha(Image.fromarray((alpha[ay0:ay1, ax0:ax1] * 255).astype('uint8')))
+    return icon
+
+
+def _gradient(top, bottom, w=TILE_W, h=TILE_H):
+    """The artwork's own tile body: a vertical gradient inside a white rim."""
+    tile = Image.new('RGB', (w, h), tuple(int(c) for c in bottom))
+    d = ImageDraw.Draw(tile)
+    for y in range(h):
+        t = y / max(1, h - 1)
+        c = tuple(int(top[k] * (1 - t) + bottom[k] * t) for k in range(3))
+        d.line([(0, y), (w, y)], fill=c)
+    d.rounded_rectangle([1, 1, w - 2, h - 2], radius=15, outline=(255, 255, 255), width=2)
+    return tile
+
+
+def _place(tile, icon, name):
+    """Icon on the right, the library's name on the left - the cover's layout."""
+    h, w = tile.size[1], tile.size[0]
+    if icon is not None:
+        tile.paste(icon, (w - 7 - icon.width, (h - icon.height) // 2), icon)
+    d = ImageDraw.Draw(tile)
+    right_edge = w - 7 - (icon.width if icon is not None else 0) - 7
+    max_w = max(56, right_edge - 8)
+    size = LABEL_SIZE
+    f = ImageFont.truetype(ARABIC_BOLD, size)
+    lines = label_lines(name, f, max_w, d)
+    while len(lines) > 2 and size > 12:
+        size -= 1
+        f = ImageFont.truetype(ARABIC_BOLD, size)
+        lines = label_lines(name, f, max_w, d)
+    boxes = [d.textbbox((0, 0), l, font=f) for l in lines]
+    hs = [b[3] - b[1] for b in boxes]
+    gap = 2
+    bh = sum(hs) + gap * (len(lines) - 1)
+    y = (h - bh) / 2.0
+    for line, b, hh in zip(lines, boxes, hs):
+        lw = b[2] - b[0]
+        d.text((right_edge - lw - b[0], y - b[1]), line, font=f, fill=(255, 255, 255))
+        y += hh + gap
+    return tile
+
+
+def relabel_tile(tile, name):
+    """Redraw a tile in the cover's layout, keeping the artwork's own colours."""
+    a = np.asarray(tile.convert('RGB')).astype('float32')
+    h, w = a.shape[:2]
+    icon = lift_icon(tile)
+    top = np.median(a[14, 16:w - 16], axis=0)
+    bottom = np.median(a[h - 15, 16:w - 16], axis=0)
+    return _place(_gradient(top, bottom, w, h), icon, name)
 
 
 def compose(img):
@@ -78,7 +184,8 @@ def compose(img):
         i = ORDER.index(key) % 5
         j = ORDER.index(key) // 5
         x, y = SRC_COLS[i], SRC_ROWS[j]
-        crop = img.crop((x, y, x + TILE_W, y + TILE_H)).convert('RGBA')
+        crop = relabel_tile(img.crop((x, y, x + TILE_W, y + TILE_H)), NAMES[key])
+        crop = crop.convert('RGBA')
         crop.putalpha(rounded_mask(TILE_W, TILE_H))
         tiles.append(crop)
     tiles.append(make_tile(EARN))
