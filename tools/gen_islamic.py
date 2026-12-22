@@ -27,7 +27,7 @@ NAV = [
     ('../index.html', 'الرئيسية', ''),
     ('../new/index.html', 'الجديد', ''),
     ('../edu/index.html', 'المكتبة التعليمية', ''),
-    ('index.html', 'القسم الإسلامي', 'page'),
+    ('index.html', 'المكتبة الإسلامية', 'page'),
     ('../studies/index.html', 'مكتبة الدراسات', ''),
     ('../opps/index.html', 'بوابة الفرص', ''),
     ('../catalog/index.html', 'الفهرس الشامل', ''),
@@ -130,13 +130,13 @@ def header(current='page'):
             '<a class="brand" href="../index.html" aria-label="مكتبة عز">'
             '<img src="../logo.svg" alt="" width="40" height="40">'
             '<span class="brand-t"><strong>مكتبة عز <span>الشاملة</span></strong>'
-            '<small>القسم الإسلامي</small></span></a>'
+            '<small>المكتبة الإسلامية</small></span></a>'
             '<nav class="nav" aria-label="التنقل">%s</nav></div></header>' % links)
 
 
 FOOTER = ('<footer class="ftr"><div class="wrap ftr-in">'
           '<div>القسم الإسلامي والمعرفة الإيمانية · مكتبة عز للذكاء الاصطناعي</div>'
-          '<div class="fl"><a href="index.html">القسم الإسلامي</a>'
+          '<div class="fl"><a href="index.html">المكتبة الإسلامية</a>'
           '<a href="search.html">بحث القسم</a><a href="assistant.html">المساعد الذكي</a>'
           '<span class="f-follow"><a class="tg-follow" href="https://t.me/Ezz_library" target="_blank" rel="noopener noreferrer">تابع القناة</a><a class="fb-follow" href="https://www.facebook.com/groups/2669027500204753/" target="_blank" rel="noopener noreferrer">جروب المكتبة على فيسبوك</a></span>'
           '<a href="../catalog/about.html">المنهجية</a><a href="../index.html">المكتبة</a></div>'

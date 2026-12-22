@@ -279,7 +279,7 @@ def hub():
             '<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../style.css">'
             '<link rel="stylesheet" href="../islamic/islamic.css"></head><body>' % SITE)
     foot = ('<footer class="ftr"><div class="wrap ftr-in"><div>مكتبة عز للذكاء الاصطناعي · مساعدون متخصصون</div>'
-            '<div class="fl"><a href="../index.html">المكتبة</a><a href="../islamic/index.html">القسم الإسلامي</a>'
+            '<div class="fl"><a href="../index.html">المكتبة</a><a href="../islamic/index.html">المكتبة الإسلامية</a>'
             '<a href="../laws/index.html">المكتبة القانونية</a></div></div></footer>')
     return head + body + foot + '</body></html>\n'
 
