@@ -27,8 +27,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import poster_grid  # noqa: E402
 
 ROOT = __file__.rsplit('/tools/', 1)[0]
-FONT = '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf'
-ARABIC = '/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf'
+# Fonts come from the repo so any machine or CI runner draws the same pixels.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_FONT_DIRS = [os.path.join(_HERE, '..', 'fonts'), '/usr/share/fonts/truetype/noto',
+              '/usr/share/fonts/truetype/dejavu']
+
+
+def _font(name, fallback):
+    for d in _FONT_DIRS:
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return fallback
+
+
+FONT = _font('NotoSans-ExtraBold.ttf', '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf')
+ARABIC = _font('NotoSansArabic-Bold.ttf', '/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf')
 DATE_STRIP = 48          # the clean band added under the artwork for the date
 DATE_SIZE = 28
 BASE = ROOT + '/fb/_base'
