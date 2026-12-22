@@ -982,6 +982,7 @@
     "AI-0112",
     "EDU-0130",
     "AI-0093",
+    "DEV-106",
     "AI-0113",
     "EDU-0131",
     "MGT-0201",
@@ -1038,6 +1039,15 @@
     "AI-119",
     "AI-120",
     "AI-121",
+    "AI-122",
+    "AI-123",
+    "AI-124",
+    "AI-125",
+    "AI-126",
+    "AI-127",
+    "AI-128",
+    "AI-129",
+    "AI-130",
     "LANG-043",
     "ART-0022",
     "MGT-0205",
@@ -1050,6 +1060,7 @@
     "BOOK-0087",
     "BOOK-88",
     "BOOK-89",
+    "BOOK-90",
     "EARN-0045",
     "MEDIA-0041",
     "MEDIA-42",
@@ -2677,6 +2688,15 @@
     "AI-119",
     "AI-120",
     "AI-121",
+    "AI-122",
+    "AI-123",
+    "AI-124",
+    "AI-125",
+    "AI-126",
+    "AI-127",
+    "AI-128",
+    "AI-129",
+    "AI-130",
     "LANG-043",
     "ART-0022",
     "MGT-0205",
@@ -2685,10 +2705,12 @@
     "MGT-0208",
     "MGT-0209",
     "DEV-0105",
+    "DEV-106",
     "BOOK-0086",
     "BOOK-0087",
     "BOOK-88",
     "BOOK-89",
+    "BOOK-90",
     "EARN-0045",
     "MEDIA-0041",
     "MEDIA-42",
@@ -22438,7 +22460,7 @@
    ],
    "order": {
     "catalog": 377,
-    "library": 473
+    "library": 474
    },
    "group": "remoteok.com"
   },
@@ -22495,7 +22517,7 @@
    ],
    "order": {
     "catalog": 378,
-    "library": 498
+    "library": 499
    },
    "group": "remotive.com"
   },
@@ -22750,7 +22772,7 @@
    ],
    "order": {
     "catalog": 384,
-    "library": 477
+    "library": 478
    },
    "group": "peopleperhour.com"
   },
@@ -45347,7 +45369,7 @@
    ],
    "order": {
     "catalog": 838,
-    "library": 456
+    "library": 457
    }
   },
   {
@@ -45407,7 +45429,7 @@
    ],
    "order": {
     "catalog": 839,
-    "library": 457
+    "library": 458
    }
   },
   {
@@ -45468,7 +45490,7 @@
    ],
    "order": {
     "catalog": 840,
-    "library": 458
+    "library": 459
    }
   },
   {
@@ -45528,7 +45550,7 @@
    ],
    "order": {
     "catalog": 841,
-    "library": 459
+    "library": 460
    }
   },
   {
@@ -45634,7 +45656,7 @@
    ],
    "order": {
     "catalog": 843,
-    "library": 460
+    "library": 461
    },
    "group": "khamsat.com"
   },
@@ -45696,7 +45718,7 @@
    ],
    "order": {
     "catalog": 844,
-    "library": 461
+    "library": 462
    },
    "group": "mostaql.com"
   },
@@ -45758,7 +45780,7 @@
    ],
    "order": {
     "catalog": 845,
-    "library": 462
+    "library": 463
    },
    "group": "fiverr.com"
   },
@@ -45820,7 +45842,7 @@
    ],
    "order": {
     "catalog": 846,
-    "library": 463
+    "library": 464
    },
    "group": "upwork.com"
   },
@@ -45882,7 +45904,7 @@
    ],
    "order": {
     "catalog": 847,
-    "library": 464
+    "library": 465
    },
    "group": "freelancer.com"
   },
@@ -45944,7 +45966,7 @@
    ],
    "order": {
     "catalog": 848,
-    "library": 465
+    "library": 466
    }
   },
   {
@@ -46005,7 +46027,7 @@
    ],
    "order": {
     "catalog": 849,
-    "library": 466
+    "library": 467
    }
   },
   {
@@ -46066,7 +46088,7 @@
    ],
    "order": {
     "catalog": 850,
-    "library": 467
+    "library": 468
    }
   },
   {
@@ -46127,7 +46149,7 @@
    ],
    "order": {
     "catalog": 851,
-    "library": 468
+    "library": 469
    }
   },
   {
@@ -46188,7 +46210,7 @@
    ],
    "order": {
     "catalog": 852,
-    "library": 469
+    "library": 470
    }
   },
   {
@@ -46249,7 +46271,7 @@
    ],
    "order": {
     "catalog": 853,
-    "library": 470
+    "library": 471
    }
   },
   {
@@ -46310,7 +46332,7 @@
    ],
    "order": {
     "catalog": 854,
-    "library": 471
+    "library": 472
    }
   },
   {
@@ -46371,7 +46393,7 @@
    ],
    "order": {
     "catalog": 855,
-    "library": 472
+    "library": 473
    }
   },
   {
@@ -46432,7 +46454,7 @@
    ],
    "order": {
     "catalog": 856,
-    "library": 474
+    "library": 475
    }
   },
   {
@@ -46493,7 +46515,7 @@
    ],
    "order": {
     "catalog": 857,
-    "library": 475
+    "library": 476
    },
    "group": "bayt.com"
   },
@@ -46604,7 +46626,7 @@
    ],
    "order": {
     "catalog": 859,
-    "library": 476
+    "library": 477
    }
   },
   {
@@ -46665,7 +46687,7 @@
    ],
    "order": {
     "catalog": 860,
-    "library": 478
+    "library": 479
    }
   },
   {
@@ -46726,7 +46748,7 @@
    ],
    "order": {
     "catalog": 861,
-    "library": 479
+    "library": 480
    }
   },
   {
@@ -46787,7 +46809,7 @@
    ],
    "order": {
     "catalog": 862,
-    "library": 480
+    "library": 481
    }
   },
   {
@@ -46848,7 +46870,7 @@
    ],
    "order": {
     "catalog": 863,
-    "library": 481
+    "library": 482
    }
   },
   {
@@ -46909,7 +46931,7 @@
    ],
    "order": {
     "catalog": 864,
-    "library": 482
+    "library": 483
    }
   },
   {
@@ -46970,7 +46992,7 @@
    ],
    "order": {
     "catalog": 865,
-    "library": 483
+    "library": 484
    }
   },
   {
@@ -47031,7 +47053,7 @@
    ],
    "order": {
     "catalog": 866,
-    "library": 484
+    "library": 485
    }
   },
   {
@@ -47092,7 +47114,7 @@
    ],
    "order": {
     "catalog": 867,
-    "library": 485
+    "library": 486
    }
   },
   {
@@ -47153,7 +47175,7 @@
    ],
    "order": {
     "catalog": 868,
-    "library": 486
+    "library": 487
    }
   },
   {
@@ -47214,7 +47236,7 @@
    ],
    "order": {
     "catalog": 869,
-    "library": 487
+    "library": 488
    }
   },
   {
@@ -47275,7 +47297,7 @@
    ],
    "order": {
     "catalog": 870,
-    "library": 488
+    "library": 489
    }
   },
   {
@@ -47336,7 +47358,7 @@
    ],
    "order": {
     "catalog": 871,
-    "library": 489
+    "library": 490
    }
   },
   {
@@ -47397,7 +47419,7 @@
    ],
    "order": {
     "catalog": 872,
-    "library": 490
+    "library": 491
    }
   },
   {
@@ -47458,7 +47480,7 @@
    ],
    "order": {
     "catalog": 873,
-    "library": 491
+    "library": 492
    }
   },
   {
@@ -47519,7 +47541,7 @@
    ],
    "order": {
     "catalog": 874,
-    "library": 492
+    "library": 493
    }
   },
   {
@@ -47580,7 +47602,7 @@
    ],
    "order": {
     "catalog": 875,
-    "library": 493
+    "library": 494
    }
   },
   {
@@ -47641,7 +47663,7 @@
    ],
    "order": {
     "catalog": 876,
-    "library": 494
+    "library": 495
    }
   },
   {
@@ -47702,7 +47724,7 @@
    ],
    "order": {
     "catalog": 877,
-    "library": 495
+    "library": 496
    }
   },
   {
@@ -47763,7 +47785,7 @@
    ],
    "order": {
     "catalog": 878,
-    "library": 496
+    "library": 497
    }
   },
   {
@@ -47824,7 +47846,7 @@
    ],
    "order": {
     "catalog": 879,
-    "library": 497
+    "library": 498
    }
   },
   {
@@ -47931,7 +47953,7 @@
    ],
    "order": {
     "catalog": 881,
-    "library": 499
+    "library": 500
    }
   },
   {
@@ -47992,7 +48014,7 @@
    ],
    "order": {
     "catalog": 882,
-    "library": 500
+    "library": 501
    }
   },
   {
@@ -48053,7 +48075,7 @@
    ],
    "order": {
     "catalog": 883,
-    "library": 501
+    "library": 502
    }
   },
   {
@@ -48114,7 +48136,7 @@
    ],
    "order": {
     "catalog": 884,
-    "library": 502
+    "library": 503
    }
   },
   {
@@ -48175,7 +48197,7 @@
    ],
    "order": {
     "catalog": 885,
-    "library": 503
+    "library": 504
    }
   },
   {
@@ -49244,7 +49266,7 @@
    ],
    "order": {
     "catalog": 909,
-    "library": 504
+    "library": 505
    }
   },
   {
@@ -49302,7 +49324,7 @@
    ],
    "order": {
     "catalog": 910,
-    "library": 505
+    "library": 506
    }
   },
   {
@@ -49359,8 +49381,8 @@
     "arabicacademy.gov.eg/ar"
    ],
    "order": {
-    "catalog": 917,
-    "library": 512
+    "catalog": 926,
+    "library": 522
    }
   },
   {
@@ -49416,8 +49438,8 @@
     "fs.blog"
    ],
    "order": {
-    "catalog": 918,
-    "library": 513
+    "catalog": 927,
+    "library": 523
    }
   },
   {
@@ -49473,8 +49495,8 @@
     "cipd.org/en/knowledge"
    ],
    "order": {
-    "catalog": 919,
-    "library": 514
+    "catalog": 928,
+    "library": 524
    }
   },
   {
@@ -49530,8 +49552,8 @@
     "betterevaluation.org"
    ],
    "order": {
-    "catalog": 920,
-    "library": 515
+    "catalog": 929,
+    "library": 525
    }
   },
   {
@@ -49587,8 +49609,8 @@
     "undrr.org"
    ],
    "order": {
-    "catalog": 921,
-    "library": 516
+    "catalog": 930,
+    "library": 526
    }
   },
   {
@@ -49644,8 +49666,8 @@
     "imf.org/en/topics/fiscal-policies"
    ],
    "order": {
-    "catalog": 922,
-    "library": 517
+    "catalog": 931,
+    "library": 527
    }
   },
   {
@@ -49701,8 +49723,8 @@
     "unssc.org"
    ],
    "order": {
-    "catalog": 923,
-    "library": 518
+    "catalog": 932,
+    "library": 528
    }
   },
   {
@@ -49758,8 +49780,8 @@
     "nist.gov"
    ],
    "order": {
-    "catalog": 924,
-    "library": 519
+    "catalog": 933,
+    "library": 529
    }
   },
   {
@@ -49815,8 +49837,8 @@
     "scribbr.com/category/methodology"
    ],
    "order": {
-    "catalog": 925,
-    "library": 520
+    "catalog": 935,
+    "library": 530
    }
   },
   {
@@ -49872,8 +49894,8 @@
     "scribbr.com/category/dissertation"
    ],
    "order": {
-    "catalog": 926,
-    "library": 521
+    "catalog": 936,
+    "library": 531
    }
   },
   {
@@ -49929,8 +49951,8 @@
     "maze.co"
    ],
    "order": {
-    "catalog": 929,
-    "library": 524
+    "catalog": 940,
+    "library": 535
    }
   },
   {
@@ -49986,8 +50008,8 @@
     "postermywall.com"
    ],
    "order": {
-    "catalog": 930,
-    "library": 525
+    "catalog": 941,
+    "library": 536
    }
   },
   {
@@ -50043,8 +50065,8 @@
     "tools4dev.org/resources"
    ],
    "order": {
-    "catalog": 933,
-    "library": 528
+    "catalog": 944,
+    "library": 539
    }
   },
   {
@@ -50100,8 +50122,8 @@
     "trainingforchange.org/tools"
    ],
    "order": {
-    "catalog": 934,
-    "library": 529
+    "catalog": 945,
+    "library": 540
    }
   },
   {
@@ -50157,8 +50179,8 @@
     "managementstudyguide.com"
    ],
    "order": {
-    "catalog": 935,
-    "library": 530
+    "catalog": 946,
+    "library": 541
    }
   },
   {
@@ -50214,8 +50236,8 @@
     "score.org/templates-resources"
    ],
    "order": {
-    "catalog": 936,
-    "library": 531
+    "catalog": 947,
+    "library": 542
    }
   },
   {
@@ -50271,8 +50293,8 @@
     "impact.com"
    ],
    "order": {
-    "catalog": 937,
-    "library": 532
+    "catalog": 948,
+    "library": 543
    }
   },
   {
@@ -50328,8 +50350,8 @@
     "exceljet.net"
    ],
    "order": {
-    "catalog": 938,
-    "library": 533
+    "catalog": 949,
+    "library": 544
    }
   },
   {
@@ -50385,8 +50407,8 @@
     "shrm.org/topics-tools/tools/forms"
    ],
    "order": {
-    "catalog": 939,
-    "library": 534
+    "catalog": 950,
+    "library": 545
    }
   },
   {
@@ -50442,8 +50464,8 @@
     "pon.harvard.edu/free-reports"
    ],
    "order": {
-    "catalog": 943,
-    "library": 535
+    "catalog": 954,
+    "library": 546
    }
   },
   {
@@ -50501,7 +50523,7 @@
    ],
    "order": {
     "catalog": 911,
-    "library": 506
+    "library": 507
    }
   },
   {
@@ -50559,7 +50581,7 @@
    ],
    "order": {
     "catalog": 912,
-    "library": 507
+    "library": 508
    }
   },
   {
@@ -50617,7 +50639,7 @@
    ],
    "order": {
     "catalog": 913,
-    "library": 508
+    "library": 509
    }
   },
   {
@@ -50675,7 +50697,7 @@
    ],
    "order": {
     "catalog": 914,
-    "library": 509
+    "library": 510
    }
   },
   {
@@ -50733,7 +50755,7 @@
    ],
    "order": {
     "catalog": 915,
-    "library": 510
+    "library": 511
    }
   },
   {
@@ -50791,7 +50813,7 @@
    ],
    "order": {
     "catalog": 916,
-    "library": 511
+    "library": 512
    }
   },
   {
@@ -50848,8 +50870,8 @@
     "veed.io"
    ],
    "order": {
-    "catalog": 931,
-    "library": 526
+    "catalog": 942,
+    "library": 537
    }
   },
   {
@@ -50906,8 +50928,8 @@
     "kapwing.com"
    ],
    "order": {
-    "catalog": 932,
-    "library": 527
+    "catalog": 943,
+    "library": 538
    }
   },
   {
@@ -51138,8 +51160,8 @@
     "scholarcy.com"
    ],
    "order": {
-    "catalog": 927,
-    "library": 522
+    "catalog": 937,
+    "library": 532
    }
   },
   {
@@ -51196,8 +51218,8 @@
     "inciteful.xyz"
    ],
    "order": {
-    "catalog": 928,
-    "library": 523
+    "catalog": 938,
+    "library": 533
    }
   },
   {
@@ -51238,7 +51260,7 @@
     "ilovepdf.com"
    ],
    "order": {
-    "catalog": 940
+    "catalog": 951
    }
   },
   {
@@ -51279,7 +51301,7 @@
     "stirlingpdf.com"
    ],
    "order": {
-    "catalog": 941
+    "catalog": 952
    }
   },
   {
@@ -51320,7 +51342,7 @@
     "getgrist.com"
    ],
    "order": {
-    "catalog": 942
+    "catalog": 953
    }
   },
   {
@@ -51361,7 +51383,645 @@
     "excalidraw.com"
    ],
    "order": {
-    "catalog": 944
+    "catalog": 955
+   }
+  },
+  {
+   "eid": "AI-122",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "name": "أوتر",
+     "url": "https://otter.ai/",
+     "desc": "تسجيل الاجتماعات (زووم وتيمز وميت) وتفريغها آليًا مع ملخص وأسئلة داخل الاجتماع. الخطة المجانية Basic بحدود: استيراد ٣ ملفات صوت/فيديو مدى الحياة ودقائق اجتماعات محدودة.",
+     "country": "global",
+     "lang": "multi",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Otter.ai",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "AI-122",
+     "secn": 1,
+     "tags": [
+      "أدوات ومساعدات عامة",
+      "أداة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "أوتر",
+     "e": "Otter.ai",
+     "s": "ai",
+     "c": "tools",
+     "d": "تسجيل الاجتماعات (زووم وتيمز وميت) وتفريغها آليًا مع ملخص وأسئلة داخل الاجتماع. الخطة المجانية Basic بحدود: استيراد ٣ ملفات صوت/فيديو مدى الحياة ودقائق اجتماعات محدودة.",
+     "u": "https://otter.ai/",
+     "t": "أداة",
+     "l": "متعدد",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "otter-ai"
+    }
+   },
+   "links": [
+    "otter.ai"
+   ],
+   "order": {
+    "catalog": 917,
+    "library": 513
+   }
+  },
+  {
+   "eid": "AI-123",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "الكتابة والتلخيص والترجمة",
+     "name": "ريتر",
+     "url": "https://rytr.me/",
+     "desc": "مساعد كتابة بعربي وإنجليزي وأكثر من ٤٠ لغة، بقوالب للإيميل والبوستات والوصف. صفحة الأسعار بتقول «Free forever» بحدود استخدام شهري.",
+     "country": "global",
+     "lang": "multi",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Rytr",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "AI-123",
+     "secn": 1,
+     "tags": [
+      "الكتابة والتلخيص والترجمة",
+      "أداة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "ريتر",
+     "e": "Rytr",
+     "s": "ai",
+     "c": "writing",
+     "d": "مساعد كتابة بعربي وإنجليزي وأكثر من ٤٠ لغة، بقوالب للإيميل والبوستات والوصف. صفحة الأسعار بتقول «Free forever» بحدود استخدام شهري.",
+     "u": "https://rytr.me/",
+     "t": "أداة",
+     "l": "متعدد",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "rytr-me"
+    }
+   },
+   "links": [
+    "rytr.me"
+   ],
+   "order": {
+    "catalog": 918,
+    "library": 514
+   }
+  },
+  {
+   "eid": "BOOK-90",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "إعداد الرسائل",
+     "name": "جيني إيه آي",
+     "url": "https://jenni.ai/",
+     "desc": "مساعد كتابة أكاديمية: إكمال تلقائي داخل النص وتوثيق مراجع. الخطة المجانية: ١٥ إكمال يوميًا، ٥ طلبات دردشة، و١٠ رفع PDF.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Jenni AI",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "BOOK-90",
+     "secn": 17,
+     "tags": [
+      "إعداد الرسائل",
+      "أداة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "جيني إيه آي",
+     "e": "Jenni AI",
+     "s": "research",
+     "c": "thesis",
+     "d": "مساعد كتابة أكاديمية: إكمال تلقائي داخل النص وتوثيق مراجع. الخطة المجانية: ١٥ إكمال يوميًا، ٥ طلبات دردشة، و١٠ رفع PDF.",
+     "u": "https://jenni.ai/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "jenni-ai"
+    }
+   },
+   "links": [
+    "jenni.ai"
+   ],
+   "order": {
+    "catalog": 939,
+    "library": 534
+   }
+  },
+  {
+   "eid": "AI-124",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "name": "جرانولا",
+     "url": "https://www.granola.ai/",
+     "desc": "مفكرة اجتماعات بتسمع معاك وتنضّف الملاحظات وتجمعها بعد كل اجتماع. صفحة الأسعار فيها خطة Basic مجانية جانب Business وEnterprise.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Granola",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "AI-124",
+     "secn": 1,
+     "tags": [
+      "أدوات ومساعدات عامة",
+      "أداة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "جرانولا",
+     "e": "Granola",
+     "s": "ai",
+     "c": "assistants",
+     "d": "مفكرة اجتماعات بتسمع معاك وتنضّف الملاحظات وتجمعها بعد كل اجتماع. صفحة الأسعار فيها خطة Basic مجانية جانب Business وEnterprise.",
+     "u": "https://www.granola.ai/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "granola-ai"
+    }
+   },
+   "links": [
+    "granola.ai"
+   ],
+   "order": {
+    "catalog": 919,
+    "library": 515
+   }
+  },
+  {
+   "eid": "AI-125",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "المساعدات الذكية والأتمتة",
+     "name": "بايب دريم",
+     "url": "https://pipedream.com/",
+     "desc": "منصة أتمتة بتربط تطبيقات وواجهات برمجية بكود أو بالذكاء الاصطناعي. خطة Free بـ٠ دولار ومن غير بطاقة للتجربة والبناء.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Pipedream",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "AI-125",
+     "secn": 1,
+     "tags": [
+      "المساعدات الذكية والأتمتة",
+      "أداة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "بايب دريم",
+     "e": "Pipedream",
+     "s": "ai",
+     "c": "assistants",
+     "d": "منصة أتمتة بتربط تطبيقات وواجهات برمجية بكود أو بالذكاء الاصطناعي. خطة Free بـ٠ دولار ومن غير بطاقة للتجربة والبناء.",
+     "u": "https://pipedream.com/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "pipedream-com"
+    }
+   },
+   "links": [
+    "pipedream.com"
+   ],
+   "order": {
+    "catalog": 920,
+    "library": 516
+   }
+  },
+  {
+   "eid": "AI-126",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "تحويل النص إلى صوت",
+     "name": "سبيتشما",
+     "url": "https://speechma.com/",
+     "desc": "تحويل نص لصوت بأكثر من ٢٣٠٠ صوت، مع رفع ملفات txt وdocx وsrt. مجاني على الموقع.",
+     "country": "global",
+     "lang": "multi",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Speechma",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "AI-126",
+     "secn": 1,
+     "tags": [
+      "تحويل النص إلى صوت",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "سبيتشما",
+     "e": "Speechma",
+     "s": "ai",
+     "c": "voice",
+     "d": "تحويل نص لصوت بأكثر من ٢٣٠٠ صوت، مع رفع ملفات txt وdocx وsrt. مجاني على الموقع.",
+     "u": "https://speechma.com/",
+     "t": "أداة",
+     "l": "متعدد",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "speechma-com"
+    }
+   },
+   "links": [
+    "speechma.com"
+   ],
+   "order": {
+    "catalog": 921,
+    "library": 517
+   }
+  },
+  {
+   "eid": "AI-127",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "name": "أو ترانسكرايب",
+     "url": "https://otranscribe.com/",
+     "desc": "أداة ويب مجانية للتفريغ اليدوي: مشغّل صوت مع محرر نص، اختصارات للإيقاف والرجوع، وتصدير. من غير تسجيل، لكن على الكمبيوتر بس.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "oTranscribe",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "AI-127",
+     "secn": 1,
+     "tags": [
+      "أدوات ومساعدات عامة",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "أو ترانسكرايب",
+     "e": "oTranscribe",
+     "s": "ai",
+     "c": "tools",
+     "d": "أداة ويب مجانية للتفريغ اليدوي: مشغّل صوت مع محرر نص، اختصارات للإيقاف والرجوع، وتصدير. من غير تسجيل، لكن على الكمبيوتر بس.",
+     "u": "https://otranscribe.com/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "otranscribe-com"
+    }
+   },
+   "links": [
+    "otranscribe.com"
+   ],
+   "order": {
+    "catalog": 922,
+    "library": 518
+   }
+  },
+  {
+   "eid": "DEV-106",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "DEV",
+     "sub": "أدوات مفتوحة المصدر",
+     "name": "لانج فلو",
+     "url": "https://www.langflow.org/",
+     "desc": "أداة مفتوحة المصدر لبناء تطبيقات ووكلاء ذكاء اصطناعي بشكل مرئي بالسحب والإفلات، وبتنشرها على سيرفرك أو على حساب سحابي مجاني.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Langflow",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "DEV-106",
+     "secn": 2,
+     "tags": [
+      "أدوات مفتوحة المصدر",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "لانج فلو",
+     "e": "Langflow",
+     "s": "dev",
+     "c": "open",
+     "d": "أداة مفتوحة المصدر لبناء تطبيقات ووكلاء ذكاء اصطناعي بشكل مرئي بالسحب والإفلات، وبتنشرها على سيرفرك أو على حساب سحابي مجاني.",
+     "u": "https://www.langflow.org/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "langflow-org"
+    }
+   },
+   "links": [
+    "langflow.org"
+   ],
+   "order": {
+    "catalog": 934,
+    "library": 456
+   }
+  },
+  {
+   "eid": "AI-128",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "name": "فيوتشر بيديا",
+     "url": "https://www.futurepedia.io/",
+     "desc": "دليل أدوات ذكاء اصطناعي كبير بمحررين ومراجعات ومسارات عمل جاهزة، ومجاني للتصفح.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Futurepedia",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "AI-128",
+     "secn": 1,
+     "tags": [
+      "أدوات ومساعدات عامة",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "فيوتشر بيديا",
+     "e": "Futurepedia",
+     "s": "ai",
+     "c": "tools",
+     "d": "دليل أدوات ذكاء اصطناعي كبير بمحررين ومراجعات ومسارات عمل جاهزة، ومجاني للتصفح.",
+     "u": "https://www.futurepedia.io/",
+     "t": "مرجع",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "futurepedia-io"
+    }
+   },
+   "links": [
+    "futurepedia.io"
+   ],
+   "order": {
+    "catalog": 923,
+    "library": 519
+   }
+  },
+  {
+   "eid": "AI-129",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "name": "أناليسيس أرتفشل",
+     "url": "https://artificialanalysis.ai/",
+     "desc": "مقارنات مستقلة لنماذج الذكاء الاصطناعي: السرعة والتكلفة والجودة لكل مزوّد — تفيدك تختار النموذج المناسب قبل ما تشترك.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Artificial Analysis",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "AI-129",
+     "secn": 1,
+     "tags": [
+      "أدوات ومساعدات عامة",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "أناليسيس أرتفشل",
+     "e": "Artificial Analysis",
+     "s": "ai",
+     "c": "tools",
+     "d": "مقارنات مستقلة لنماذج الذكاء الاصطناعي: السرعة والتكلفة والجودة لكل مزوّد — تفيدك تختار النموذج المناسب قبل ما تشترك.",
+     "u": "https://artificialanalysis.ai/",
+     "t": "مرجع",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "artificialanalysis-ai"
+    }
+   },
+   "links": [
+    "artificialanalysis.ai"
+   ],
+   "order": {
+    "catalog": 924,
+    "library": 520
+   }
+  },
+  {
+   "eid": "AI-130",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "name": "هاندلي تيك",
+     "url": "https://handlytech.com/",
+     "desc": "دليل أدوات ذكاء اصطناعي مبسّط: ٨٨٩ أداة و٣٢٢ دليل و٢٢٣ برومبت، وفيه صفحة مخصوصة للأدوات «المجانية فعلًا» (٦٨ أداة) مصنفة بالفيديو والصور والصوت والتصميم والدراسة.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "HandlyTech",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "AI-130",
+     "secn": 1,
+     "tags": [
+      "أدوات ومساعدات عامة",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "هاندلي تيك",
+     "e": "HandlyTech",
+     "s": "ai",
+     "c": "tools",
+     "d": "دليل أدوات ذكاء اصطناعي مبسّط: ٨٨٩ أداة و٣٢٢ دليل و٢٢٣ برومبت، وفيه صفحة مخصوصة للأدوات «المجانية فعلًا» (٦٨ أداة) مصنفة بالفيديو والصور والصوت والتصميم والدراسة.",
+     "u": "https://handlytech.com/",
+     "t": "مرجع",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "handlytech-com"
+    }
+   },
+   "links": [
+    "handlytech.com"
+   ],
+   "order": {
+    "catalog": 925,
+    "library": 521
    }
   }
  ],

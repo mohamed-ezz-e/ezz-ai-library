@@ -23,9 +23,9 @@ Full chain after a batch (run from the repo root, in this order):
   python3 tools/sync_notes.py
   python3 tools/add_batch.py --sync-expect        # verify_roundtrip expected numbers
   python3 tools/gen_feed_xml.py .
+  python3 tools/gen_feed.py .
   python3 tools/gen_posters.py .
   python3 tools/sync_queue_numbers.py .
-  python3 tools/gen_feed.py .                     # last: it reads the synced queue
   bash tools/check_canonical.sh                   # must print OK: no drift
 """
 import collections
