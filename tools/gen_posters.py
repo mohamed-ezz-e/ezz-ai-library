@@ -94,6 +94,7 @@ def numbers():
     for entry in table.values():
         entry['all'] = libs['resources']
         entry['libraries'] = libs['count']
+        entry['subcategories'] = libs['subcategories']
     return table
 
 
@@ -187,20 +188,71 @@ def add_date_strip(img, text=None):
     return out
 
 
+LABELS = (None, 'مكتبة متخصصة', 'تصنيفًا فرعيًا')   # card 1 keeps its own baked label
+LABEL_SCAN = (660, 780)          # where the baked label sits, below the number band
+
+
+def label_band(a, x0, x1):
+    """The baked label's own rows inside a card, so the new label lands in place."""
+    y0, y1 = LABEL_SCAN
+    sub = a[y0:y1, x0 + 10:x1 - 10]
+    m = (sub[:, :, 0] > 225) & (sub[:, :, 1] > 225) & (sub[:, :, 2] > 215)
+    rows = m.sum(1)
+    ys = [y0 + i for i, v in enumerate(rows) if v > 4]
+    if not ys:
+        return None
+    return (ys[0] - 6, ys[-1] + 6)
+
+
+def erase_band(a, x0, x1, band):
+    """Paint the old label out with the card's own gradient, top to bottom."""
+    y0, y1 = band
+    top = a[y0 - 3, x0:x1].copy()
+    bot = a[y1 + 3, x0:x1].copy()
+    n = y1 - y0 + 1
+    for i in range(n):
+        t = (i + 1) / (n + 1)
+        a[y0 + i, x0:x1] = top * (1 - t) + bot * t
+
+
+def draw_label(img, x0, x1, band, text):
+    y0, y1 = band
+    h = y1 - y0 + 1
+    size = int(h * 1.15)
+    d = ImageDraw.Draw(img)
+    while size > 10:
+        f = ImageFont.truetype(ARABIC, size)
+        bb = f.getbbox(text)
+        if bb[3] - bb[1] <= h * 1.05 and bb[2] - bb[0] <= (x1 - x0) * 0.9:
+            break
+        size -= 1
+    ox = (x0 + x1) / 2 - (bb[0] + bb[2]) / 2
+    oy = (y0 + y1) / 2 - (bb[1] + bb[3]) / 2
+    d.text((ox, oy), text, font=f, fill=(255, 255, 255),
+           stroke_width=max(2, int(size * 0.06)), stroke_fill=(35, 18, 55))
+
+
 def render(section, nums, out_path):
     src = '%s/lib-%s.jpg' % (BASE, section)
     img = Image.open(src).convert('RGB')
     a = __import__('numpy').asarray(img).astype('float32')
     boxes = [card_box(a, x0, x1) for x0, x1 in CARDS]
-    wanted = [str(nums['all']), str(nums['inside']), str(nums['verified'])]
+    bands = [label_band(a, x0, x1) for x0, x1 in CARDS]
+    wanted = [str(nums['all']), str(nums['libraries']), str(nums['subcategories'])]
     for box, text in zip(boxes, wanted):
         if box:
             fill(a, box)
+    for (x0, x1), label, band in zip(CARDS, LABELS, bands):
+        if label and band:
+            erase_band(a, x0, x1, band)
     fill(a, RIBBON_BOX, pad=3, left=RIBBON_L, right=RIBBON_R)
     img = Image.fromarray(__import__('numpy').clip(a, 0, 255).astype('uint8'))
     for box, text in zip(boxes, wanted):
         if box:
             draw_card(img, box, text)
+    for (x0, x1), label, band in zip(CARDS, LABELS, bands):
+        if label and band:
+            draw_label(img, x0, x1, band, label)
     draw_ribbon(img, str(nums['libraries']))
     add_date_strip(poster_grid.compose(img)).save(out_path, quality=93)
 
@@ -283,8 +335,7 @@ def build(write=True):
             continue
         path = 'fb/lib-%s.jpg' % section
         out = '%s/lib-%s.jpg' % (OUT, section)
-        meta = {k: nums[k] for k in ('all', 'inside', 'verified', 'libraries')}
-        meta['inside_label'] = nums['inside_label']
+        meta = {k: nums[k] for k in ('all', 'libraries', 'subcategories')}
         meta['date'] = stamp
         done = current(path, meta)
         if done:

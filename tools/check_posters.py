@@ -19,7 +19,7 @@ ROOT = __file__.rsplit('/tools/', 1)[0]
 sys.path.insert(0, ROOT + '/tools')
 import gen_posters  # noqa: E402
 
-KEYS = ('all', 'inside', 'verified', 'libraries')
+KEYS = ('all', 'libraries', 'subcategories')
 
 
 def main():
