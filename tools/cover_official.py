@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Rebuild the cover from Mohamed's own design (fb/_base/cover-official.jpg).
 
@@ -12,8 +13,23 @@ import numpy as np
 
 SRC = 'fb/_base/cover-official.jpg'
 
-ARABIC_BOLD = '/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf'
-LATIN_BOLD = '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf'
+# The fonts live in the repo so every machine and every CI run draws the same
+# pixels: the poster hashes in data/post_images.json depend on it.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_FONT_DIRS = [os.path.join(_HERE, '..', 'fonts'), '/usr/share/fonts/truetype/noto',
+              '/usr/share/fonts/truetype/dejavu']
+
+
+def _font(name, fallback):
+    for d in _FONT_DIRS:
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return fallback
+
+
+ARABIC_BOLD = _font('NotoSansArabic-Bold.ttf', '/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf')
+LATIN_BOLD = _font('NotoSans-ExtraBold.ttf', '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf')
 
 # geometry of the fifteen tiles in the untouched design
 SRC_X = [790, 413, 30]          # left gold rim of each column (RTL reading order)
