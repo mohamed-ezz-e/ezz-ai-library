@@ -10,5 +10,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: Install the drawing libraries
+        run: python3 -m pip install --quiet pillow numpy
+
       - name: Reject data drift
         run: bash tools/check_canonical.sh

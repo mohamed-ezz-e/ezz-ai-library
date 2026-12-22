@@ -29,6 +29,8 @@ def main():
         registry = json.load(f)['images']
 
     for path, entry in sorted(registry.items()):
+        if entry.get('kind') == 'cover':
+            continue
         section = path.split('lib-')[1].split('.jpg')[0]
         want = table.get(section)
         if not want:
@@ -57,8 +59,9 @@ def main():
         for b in bad:
             print(' -', b)
         return 1
+    posters = sum(1 for e in registry.values() if e.get('kind') != 'cover')
     print('OK: poster numbers, poster images and queue captions all match the data (%d posters)'
-          % len(registry))
+          % posters)
     return 0
 
 

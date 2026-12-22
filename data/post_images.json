@@ -2,12 +2,27 @@
  "note": "أرقام كل صورة منشورة، مولّدة من ملفات البيانات. لا تُكتب بيد ولا تُعدّل في التصميم. tools/gen_posters.py هي المصدر.",
  "source": "data/stats.json + resources.json + data/islamic_sources.json + data/life_services.json",
  "images": {
+  "fb/cover-2026-12-21.jpg": {
+   "kind": "cover",
+   "date": "2026-12-22",
+   "all": 700,
+   "libraries": 16,
+   "sha256": "e555ed3bc217b2038555c70aad6cba9737ce1a27d9afc80ec1a5543f770ac870"
+  },
+  "fb/cover-655-2026-12-21.jpg": {
+   "kind": "cover",
+   "date": "2026-12-22",
+   "all": 700,
+   "libraries": 16,
+   "sha256": "3675cb001b4f18620ebeebfe541f51b4b2765d1a5b5e79e5fe361e592763d927"
+  },
   "fb/lib-ai.jpg": {
    "all": 700,
    "inside": 10,
    "verified": 95,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "039d15ecf631908a6df50bca9f90a88801b4a1b8256194137445f56c7b18e699"
   },
   "fb/lib-design.jpg": {
@@ -16,6 +31,7 @@
    "verified": 38,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "b2d3fff36455cb0f3e18296a5d6bd7b68e26a5df6da6f0f0c5d1ee1bb24d3a64"
   },
   "fb/lib-dev.jpg": {
@@ -24,6 +40,7 @@
    "verified": 78,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "f29bc80173fd95fc96fd03d5a09605cb6e6b27d4be365790776fdfc115818f29"
   },
   "fb/lib-education.jpg": {
@@ -32,6 +49,7 @@
    "verified": 39,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "42ac27062034b909a3a2d1ee956f2785d6a85af152cf6fc4dc0958b215c0d894"
   },
   "fb/lib-engineering.jpg": {
@@ -40,6 +58,7 @@
    "verified": 21,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "bf649750874c20feef9dbc0b6c274b091a83dcf14805843e0b043b6b7501e7cb"
   },
   "fb/lib-islamic.jpg": {
@@ -48,6 +67,7 @@
    "verified": 126,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "b3724193705db312d26270f1472ce07cc55ad186559a8f9d5fbbae4f0f5879b3"
   },
   "fb/lib-languages.jpg": {
@@ -56,6 +76,7 @@
    "verified": 32,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "bb04e2ea90ed2dd305cc404adf5d1094ca488f3bd919d6b86fc656d02989a6cf"
   },
   "fb/lib-laws.jpg": {
@@ -64,6 +85,7 @@
    "verified": 35,
    "libraries": 16,
    "inside_label": "مادة قانونية",
+   "date": "2026-12-22",
    "sha256": "c0aee03e1a9fbcc56d5c3cc675fd189b253e7a66ec74d9d54c62340f2429375a"
   },
   "fb/lib-life.jpg": {
@@ -72,6 +94,7 @@
    "verified": 14,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "dde6782abd90b3aa21b158eafd34ad1d460c1e599bc91d22a2613ece3d9b2fe6"
   },
   "fb/lib-management.jpg": {
@@ -80,6 +103,7 @@
    "verified": 31,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "5ab06070d64069d85963dff1bf1811b6d4af4b82a127616f9b9901babb8e5e64"
   },
   "fb/lib-marketing.jpg": {
@@ -88,6 +112,7 @@
    "verified": 35,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "a945098e50ddad8338cdac7c042f2bbe290cf6a04e618f7d92d79dddfb06367b"
   },
   "fb/lib-opps.jpg": {
@@ -96,6 +121,7 @@
    "verified": 23,
    "libraries": 16,
    "inside_label": "أنواع الفرص",
+   "date": "2026-12-22",
    "sha256": "5397a6169ff27faa223efc47f52a285ba2756cfd6ac2d2b2999639b8d6576b66"
   },
   "fb/lib-research.jpg": {
@@ -104,6 +130,7 @@
    "verified": 45,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "a806dd6750efdafc20dbe9a6f764948c5eea7c714a34255526619d253ce76594"
   },
   "fb/lib-selfdev.jpg": {
@@ -112,6 +139,7 @@
    "verified": 22,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "c6a5ce633833c41033dc554c782d87323eb0848280fdb1ef6652176076bed412"
   },
   "fb/lib-templates.jpg": {
@@ -120,6 +148,7 @@
    "verified": 22,
    "libraries": 16,
    "inside_label": "قسمًا داخليًا",
+   "date": "2026-12-22",
    "sha256": "4f2100a0698981cbcd92f5e5417ea369455cbf4ea5be4a6133c8e4935062bdea"
   }
  }

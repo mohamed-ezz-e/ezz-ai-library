@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Every publish starts here.
+#
+# The posters and the cover are drawn from data/stats.json, so the numbers that
+# go out are the numbers the library has at that moment, and the date line under
+# them is the day they were drawn. An image whose numbers and date are unchanged
+# is not redrawn: the registry in data/post_images.json carries the sha256 of
+# what was drawn, and gen_posters.py skips it when that still matches.
+#
+# The feed is rebuilt afterwards because it carries each image's byte size, and
+# the drift check runs last: if any number, view or caption still disagrees with
+# the data, the run stops before anything is published.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+python3 tools/gen_posters.py
+python3 tools/gen_feed.py
+bash tools/check_canonical.sh

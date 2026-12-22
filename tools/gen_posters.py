@@ -201,13 +201,46 @@ def sha256(path):
 
 def build(write=True):
     table = numbers()
+    stamp = datetime.date.today().isoformat()
+    any_entry = next(iter(table.values()))
     registry = {'note': 'أرقام كل صورة منشورة، مولّدة من ملفات البيانات. لا تُكتب بيد ولا تُعدّل في التصميم. tools/gen_posters.py هي المصدر.',
                 'source': 'data/stats.json + resources.json + data/islamic_sources.json + data/life_services.json',
                 'images': {}}
+    try:
+        with open(REGISTRY, encoding='utf-8') as f:
+            previous = json.load(f)['images']
+    except (OSError, ValueError, KeyError):
+        previous = {}
     drift = []
+
+    def current(path, meta):
+        """The recorded entry when this image is already what meta describes.
+
+        The numbers and the date are the inputs; the sha256 on disk proves the
+        file was not touched since. When all three agree there is nothing to
+        draw, so the image is left alone instead of being re-encoded.
+        """
+        if not write:
+            return None
+        old = previous.get(path) or {}
+        if any(old.get(k) != v for k, v in meta.items()):
+            return None
+        if not os.path.exists(ROOT + '/' + path):
+            return None
+        if old.get('sha256') != sha256(ROOT + '/' + path):
+            return None
+        return old
+
     for name in COVERS:
         src = '%s/%s' % (BASE, name)
         if not os.path.exists(src):
+            continue
+        path = 'fb/%s' % name
+        meta = {'kind': 'cover', 'date': stamp,
+                'all': any_entry['all'], 'libraries': any_entry['libraries']}
+        done = current(path, meta)
+        if done:
+            registry['images'][path] = done
             continue
         img = Image.open(src).convert('RGB')
         if name == 'cover-2026-12-21.jpg' and os.path.exists(BASE + '/cover-official.jpg'):
@@ -216,19 +249,30 @@ def build(write=True):
             art = cover_official.build_art()
         else:
             art = poster_grid.compose(img)
-        add_date_strip(art).save('%s/%s' % (OUT, name), quality=93)
+        if write:
+            add_date_strip(art).save('%s/%s' % (OUT, name), quality=93)
+        entry = dict(meta)
+        entry['sha256'] = sha256(ROOT + '/' + path) if write else ''
+        registry['images'][path] = entry
 
     for section, nums in sorted(table.items()):
         base = '%s/lib-%s.jpg' % (BASE, section)
         if not os.path.exists(base):
             continue
+        path = 'fb/lib-%s.jpg' % section
         out = '%s/lib-%s.jpg' % (OUT, section)
+        meta = {k: nums[k] for k in ('all', 'inside', 'verified', 'libraries')}
+        meta['inside_label'] = nums['inside_label']
+        meta['date'] = stamp
+        done = current(path, meta)
+        if done:
+            registry['images'][path] = done
+            continue
         if write:
             render(section, nums, out)
-        entry = {k: nums[k] for k in ('all', 'inside', 'verified', 'libraries')}
-        entry['inside_label'] = nums['inside_label']
-        entry['sha256'] = sha256(out)
-        registry['images']['fb/lib-%s.jpg' % section] = entry
+        entry = dict(meta)
+        entry['sha256'] = sha256(out) if write else ''
+        registry['images'][path] = entry
     if write:
         with open(REGISTRY, 'w', encoding='utf-8') as f:
             json.dump(registry, f, ensure_ascii=False, indent=1)
