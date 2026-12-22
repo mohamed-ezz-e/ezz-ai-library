@@ -117,9 +117,19 @@
       (r.r ? '<span class="tag sign">يحتاج تسجيل</span>' : '<span class="tag">بدون تسجيل</span>') +
       '<span class="tag">' + esc(r.t) + '</span><span class="tag">' + esc(r.l) + '</span>' +
       (r.hot ? '<span class="tag hot">مميز</span>' : '') + '</div>' +
+      (r.dn ? '<div class="dead-note">الرابط الأصلي متوقف — استخدم النسخة المؤرشفة</div>' : '') +
       '<div class="rcard-foot"><a class="btn btn-primary js-open" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">فتح المصدر ↗</a>' +
+      (r.arch ? '<a class="btn btn-arch" href="' + esc(r.arch) + '" target="_blank" rel="noopener noreferrer" title="نسخة محفوظة على أرشيف الإنترنت">نسخة مؤرشفة</a>' : '') +
+      '<button class="wa" type="button" data-wa-name="' + esc(r.n) + '" data-wa-url="' + esc(r.u) + '" aria-label="مشاركة على واتساب">واتساب</button>' +
       '<button class="fav" type="button" aria-pressed="' + (isFav(r.id) ? 'true' : 'false') + '" aria-label="إضافة للمفضلة" data-fav="' + esc(r.id) + '">★</button></div></article>';
   }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.wa');
+    if (!b) return;
+    var msg = b.getAttribute('data-wa-name') + '\n' + b.getAttribute('data-wa-url') + '\nمن مكتبة عز: https://ezz-library.pages.dev';
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+
   function renderCards(el, list) {
     if (!el) return;
     el.innerHTML = list.map(cardHTML).join('');
@@ -450,3 +460,10 @@
 
 /* visit counter: plain hit count per page load, no cookies, no visitor IDs, no personal data (added 15 Dec 2026) */
 (function(){try{if(!window.fetch)return;var b="https://abacus.jasoncameron.dev/hit/ezz-ai-library/",d=new Date(),p=function(n){return(n<10?"0":"")+n},k="d"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());fetch(b+"total",{cache:"no-store"});fetch(b+k,{cache:"no-store"});}catch(e){}})();
+
+/* PWA: تسجيل الـservice worker عشان الصفحات اللي اتزارت تفتح أوفلاين */
+if (typeof navigator !== "undefined" && "serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/sw.js").catch(function () {});
+  });
+}

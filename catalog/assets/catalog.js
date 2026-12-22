@@ -111,6 +111,7 @@
       +'<div class="rec-h"><span class="rec-id">'+esc(r.id)+'</span><h3>'+esc(r.name)+'</h3></div>'
       +(r.desc?'<p class="rec-desc">'+esc(r.desc)+'</p>':'')
       +'<div class="rec-meta">'+meta.join('<span class="sep">·</span>')+'</div>'
+      +(r.arch?'<div class="rec-arch"><a href="'+esc(r.arch)+'" target="_blank" rel="noopener nofollow">نسخة مؤرشفة'+(r.arch_at?' ('+esc(r.arch_at)+')':'')+'</a></div>':'')
       +'<div class="rec-foot">'+linkHtml+'<span class="sep">·</span><span>آخر تحقق: '+esc(ad(r.checked||''))+'</span><span class="pill '+lk.c+'">'+lk.t+'</span>'+(r.link_detail?'<span class="ldet">'+esc(r.link_detail)+'</span>':'')+'</div>'
       +'<details><summary>تفاصيل البطاقة</summary><dl class="more">'+more.join('')+'</dl></details>'
       +'</article>';
