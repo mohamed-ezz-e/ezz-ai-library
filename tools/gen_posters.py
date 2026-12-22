@@ -15,6 +15,7 @@ script; nobody types a number into a design again.
 data/post_images.json records what each poster should say and the sha256 of the
 image that says it, so check_posters.py can catch a poster edited by hand.
 """
+import datetime
 import hashlib
 import json
 import os
@@ -24,9 +25,13 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = __file__.rsplit('/tools/', 1)[0]
 FONT = '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf'
+ARABIC = '/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf'
+DATE_Y = 1514            # the small line under the site-link bar
+DATE_SIZE = 18
 BASE = ROOT + '/fb/_base'
 OUT = ROOT + '/fb'
 REGISTRY = ROOT + '/data/post_images.json'
+COVERS = ('cover-2026-12-21.jpg', 'cover-655-2026-12-21.jpg')
 
 CARDS = [(48, 352), (386, 694), (720, 1032)]   # the three number cards, x0..x1
 CARD_Y0, CARD_Y1 = 575, 695                     # the number band inside them
@@ -129,6 +134,27 @@ def draw_ribbon(img, text):
     d.text((ox, oy), text, font=f, fill=(22, 28, 44))
 
 
+AR_MONTHS = ('يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
+             'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر')
+
+
+def date_line():
+    """The stamp under the site link: which day these numbers were true."""
+    today = datetime.date.today()
+    return 'أرقام المكتبة بتاريخ %d %s %d' % (today.day, AR_MONTHS[today.month - 1], today.year)
+
+
+def draw_date(img, text=None):
+    text = text or date_line()
+    f = ImageFont.truetype(ARABIC, DATE_SIZE)
+    d = ImageDraw.Draw(img)
+    w = img.size[0]
+    bb = d.textbbox((0, 0), text, font=f)
+    x = (w - (bb[2] - bb[0])) / 2 - bb[0]
+    d.text((x + 1, DATE_Y + 1), text, font=f, fill=(0, 0, 0))
+    d.text((x, DATE_Y), text, font=f, fill=(255, 232, 150))
+
+
 def render(section, nums, out_path):
     src = '%s/lib-%s.jpg' % (BASE, section)
     img = Image.open(src).convert('RGB')
@@ -144,6 +170,7 @@ def render(section, nums, out_path):
         if box:
             draw_card(img, box, text)
     draw_ribbon(img, str(nums['libraries']))
+    draw_date(img)
     img.save(out_path, quality=93)
 
 
@@ -161,6 +188,14 @@ def build(write=True):
                 'source': 'data/stats.json + resources.json + data/islamic_sources.json + data/life_services.json',
                 'images': {}}
     drift = []
+    for name in COVERS:
+        src = '%s/%s' % (BASE, name)
+        if not os.path.exists(src):
+            continue
+        img = Image.open(src).convert('RGB')
+        draw_date(img)
+        img.save('%s/%s' % (OUT, name), quality=93)
+
     for section, nums in sorted(table.items()):
         base = '%s/lib-%s.jpg' % (BASE, section)
         if not os.path.exists(base):
