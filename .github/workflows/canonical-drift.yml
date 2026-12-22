@@ -1,17 +1,58 @@
 name: canonical drift
+
+# The only thing this workflow may fail on is real drift between the canonical
+# data and the files generated from it. Installing the drawing libraries is a
+# separate, labelled step with its own timeout, and a step after it proves they
+# import - so a broken install shows up as "Install the drawing libraries" or
+# "Confirm the drawing libraries import", never as a drift failure.
+
 on:
   push:
   pull_request:
+
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .github/workflows/canonical-drift.yml
+
       - name: Install the drawing libraries
-        run: python3 -m pip install --quiet pillow numpy
+        timeout-minutes: 8
+        run: |
+          set -x
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --retries 5 --timeout 60 pillow numpy
+
+      - name: Confirm the drawing libraries import
+        timeout-minutes: 3
+        run: |
+          python3 -c "import sys, PIL, numpy; from PIL import Image, ImageDraw, ImageFont; assert Image.new('RGB', (4, 4)).size == (4, 4); print('python', sys.version.split()[0], '| Pillow', PIL.__version__, '| numpy', numpy.__version__, '| drawing libraries OK')"
 
       - name: Reject data drift
-        run: bash tools/check_canonical.sh
+        timeout-minutes: 12
+        run: |
+          set -o pipefail
+          bash tools/check_canonical.sh 2>&1 | tee /tmp/drift.log
+          if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+            echo "::error title=Drift::tools/check_canonical.sh reported drift - see the FAIL/STALE lines above."
+            exit 1
+          fi
+
+      - name: Upload the check log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: canonical-drift-log
+          path: /tmp/drift.log
+          if-no-files-found: ignore
+          retention-days: 7
