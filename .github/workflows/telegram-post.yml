@@ -57,6 +57,12 @@ jobs:
       - name: What is queued
         run: python3 tools/telegram_publish.py --status
 
+      # The gate: no post goes out while a poster or a caption number has
+      # drifted from data/stats.json. A failure here stops the run before the
+      # Bot API is touched.
+      - name: Verify every number before publishing
+        run: python3 tools/check_posters.py
+
       - name: Post the due slot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
