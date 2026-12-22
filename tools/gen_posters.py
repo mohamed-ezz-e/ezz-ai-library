@@ -23,6 +23,9 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import poster_grid  # noqa: E402
+
 ROOT = __file__.rsplit('/tools/', 1)[0]
 FONT = '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf'
 ARABIC = '/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf'
@@ -185,7 +188,7 @@ def render(section, nums, out_path):
         if box:
             draw_card(img, box, text)
     draw_ribbon(img, str(nums['libraries']))
-    add_date_strip(img).save(out_path, quality=93)
+    add_date_strip(poster_grid.compose(img)).save(out_path, quality=93)
 
 
 def sha256(path):
@@ -207,7 +210,13 @@ def build(write=True):
         if not os.path.exists(src):
             continue
         img = Image.open(src).convert('RGB')
-        add_date_strip(img).save('%s/%s' % (OUT, name), quality=93)
+        if name == 'cover-2026-12-21.jpg' and os.path.exists(BASE + '/cover-official.jpg'):
+            # the rebuilt cover: 4x4 grid and figures straight from the data
+            import cover_official
+            art = cover_official.build_art()
+        else:
+            art = poster_grid.compose(img)
+        add_date_strip(art).save('%s/%s' % (OUT, name), quality=93)
 
     for section, nums in sorted(table.items()):
         base = '%s/lib-%s.jpg' % (BASE, section)
