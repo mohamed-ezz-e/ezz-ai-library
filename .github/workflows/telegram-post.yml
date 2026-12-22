@@ -54,14 +54,18 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install the drawing libraries
+        run: python3 -m pip install --quiet pillow numpy
+
       - name: What is queued
         run: python3 tools/telegram_publish.py --status
 
-      # The gate: no post goes out while a poster or a caption number has
-      # drifted from data/stats.json. A failure here stops the run before the
-      # Bot API is touched.
-      - name: Verify every number before publishing
-        run: python3 tools/check_posters.py
+      # Every publish starts from the data: any poster or cover whose numbers or
+      # date changed is redrawn from data/stats.json, the feed is rebuilt from
+      # those images, and the drift check runs last. A failure there stops the
+      # run before the Bot API is touched.
+      - name: Generate the posters and the feed, then verify every number
+        run: bash tools/prepare_publish.sh
 
       - name: Post the due slot
         env:
@@ -80,18 +84,20 @@ jobs:
           python3 tools/telegram_publish.py $args
 
       # runs even when the post step failed: a poster that did go out must be
-      # recorded, or the next run would send it a second time
-      - name: Commit the queue state
+      # recorded, or the next run would send it a second time. Any image drawn
+      # in this run is committed with it, so the repo keeps the exact posters
+      # the numbers produced.
+      - name: Commit the queue state and any redrawn poster
         if: always()
         run: |
-          if git diff --quiet -- data/post_queue.json; then
+          if git diff --quiet; then
             echo "no state change - no commit"
             exit 0
           fi
           git config user.name "ezz-telegram-post"
           git config user.email "telegram-post@users.noreply.github.com"
-          git add data/post_queue.json
-          git commit -m "chore(telegram): record the posted slot"
+          git add data/post_queue.json data/post_images.json facebook-feed.xml fb/
+          git commit -m "chore(telegram): record the posted slot and redraw any poster whose numbers changed"
           for i in 1 2 3; do
             if git pull --rebase --autostash && git push; then
               echo "state pushed"

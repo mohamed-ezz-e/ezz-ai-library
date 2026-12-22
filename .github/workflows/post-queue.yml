@@ -36,8 +36,17 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install the drawing libraries
+        run: python3 -m pip install --quiet pillow numpy
+
       - name: What is queued
         run: python3 tools/queue_promote.py --status
+
+      # The feed the Zap reads carries each poster and its numbers, so the
+      # images are redrawn first when the data moved, and nothing is promoted
+      # while a number still disagrees with data/stats.json.
+      - name: Generate the posters and the feed, then verify every number
+        run: bash tools/prepare_publish.sh
 
       - name: Promote the due slot
         run: python3 tools/queue_promote.py --write
@@ -50,6 +59,6 @@ jobs:
           fi
           git config user.name "ezz-post-queue"
           git config user.email "post-queue@users.noreply.github.com"
-          git add data/post_queue.json data/feed_manual.json facebook-feed.xml
+          git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json
           git commit -m "chore(queue): publish the due post slot"
           git push
