@@ -49,6 +49,21 @@ def main():
         if section != 'earn' and path not in registry:
             bad.append('%s: صورة موجودة في البيانات وغير مسجّلة' % path)
 
+    # 3. nothing that was retired may come back: no old github.io address, no
+    #    figure from the retired 15-section design, and every queued image must
+    #    be a registered asset rather than an ad-hoc file.
+    RETIRED = ('github.io', '٤٤١', '441 مورد', '94 تصنيف', '٩٤ تصنيف', '15 قسم', '١٥ قسم')
+    with open(ROOT + '/data/post_queue.json', encoding='utf-8') as f:
+        q = json.load(f)
+    for slot in q.get('slots', []):
+        blob = ' '.join(str(slot.get(k, '')) for k in ('title', 'link', 'image', 'description'))
+        hit = [r for r in RETIRED if r in blob]
+        if hit:
+            bad.append('%s: عنصر طابور فيه محتوى متقاعد (%s)' % (slot.get('guid', '?'), '، '.join(hit)))
+        img = slot.get('image')
+        if img and not img.startswith('fb/') or (img and img not in registry):
+            bad.append('%s: صورة الطابور غير مسجّلة (%s)' % (slot.get('guid', '?'), img))
+
     queue = subprocess.run([sys.executable, ROOT + '/tools/sync_queue_numbers.py', '--check'],
                            cwd=ROOT, capture_output=True, text=True)
     if queue.returncode != 0:
