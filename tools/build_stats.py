@@ -220,7 +220,12 @@ def main(root):
                    "تصنيفات فرعية في بياناتها."),
     }
 
+    # as_of is the date the site actually shows the reader: the newest verification
+    # date in the catalog (same rule as the life guide's checked date), not the day
+    # the data file happened to be built.
     dates = [d for d in (out['library'].get('updated'), out['catalog'].get('built')) if d]
+    if checked:
+        dates.append(checked[-1])
     out['as_of'] = max(dates) if dates else None
 
     with open('data/stats.json', 'w', encoding='utf-8') as f:

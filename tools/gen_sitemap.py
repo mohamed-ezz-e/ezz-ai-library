@@ -57,7 +57,13 @@ def collect(root):
 def build(root):
     as_of = None
     try:
-        as_of = json.load(open(os.path.join(root, 'data', 'stats.json'), encoding='utf-8')).get('as_of')
+        _stats = json.load(open(os.path.join(root, 'data', 'stats.json'), encoding='utf-8'))
+        # lastmod follows the data's own build/update dates, not the newest
+        # verification date: as_of moves whenever any record is re-checked, and a
+        # site-wide lastmod bump every day is noise for crawlers.
+        _dates = [d for d in ((_stats.get('library') or {}).get('updated'),
+                              (_stats.get('catalog') or {}).get('built')) if d]
+        as_of = max(_dates) if _dates else _stats.get('as_of')
     except Exception:
         pass
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
