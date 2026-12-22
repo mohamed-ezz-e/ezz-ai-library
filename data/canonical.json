@@ -3791,14 +3791,14 @@
      "country": "global",
      "lang": "en",
      "type": "أداة",
-     "cost": "free_partial",
+     "cost": "paid",
      "checked": "2026-12-22",
      "link": "carried",
      "tier": "verified",
      "en": "Copy.ai",
      "id": "AI-0019",
      "secn": 1,
-     "cost_ar": "مجاني جزئيًا",
+     "cost_ar": "مدفوع",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
@@ -3808,7 +3808,13 @@
       "أداة",
       "مجاني جزئيًا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "اتأكد ٢٠٢٦-١٢-٢٢: مفيش خطة مجانية على صفحة الأسعار، أرخص خطة ٢٩ دولار/شهر. البديل المجاني في المكتبة: ChatGPT — بيكتب نفس نوع النصوص التسويقية.",
+     "alt_free": {
+      "n": "ChatGPT",
+      "u": "https://chatgpt.com/",
+      "eid": "AI-0004"
+     }
     },
     "library": {
      "id": "copy-ai",
@@ -3820,11 +3826,16 @@
      "u": "https://www.copy.ai",
      "t": "أداة",
      "l": "إنجليزي",
-     "f": "خطة مجانية",
+     "f": "مدفوع",
      "r": true,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "alt": {
+      "n": "ChatGPT",
+      "u": "https://chatgpt.com/",
+      "eid": "AI-0004"
+     }
     }
    },
    "links": [
