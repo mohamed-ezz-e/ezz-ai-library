@@ -30,6 +30,7 @@ def _font(name, fallback):
 
 ARABIC_BOLD = _font('NotoSansArabic-Bold.ttf', '/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf')
 LATIN_BOLD = _font('NotoSans-ExtraBold.ttf', '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf')
+LATIN_SEMI = _font('NotoSans-Bold.ttf', '/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf')
 
 # geometry of the fifteen tiles in the untouched design
 SRC_X = [790, 413, 30]          # left gold rim of each column (RTL reading order)
@@ -975,8 +976,8 @@ def build_art():
 # Mohamed's own cover, re-exported with an empty number plate so the figures
 # and the date can be written by the generator instead of being baked in.
 PLATE = 'fb/_base/cover-2026-12-22.jpg'
-PLATE_RES_BOX = (600, 292, 742, 362)     # 721, right of "مورد في"
-PLATE_LIB_BOX = (630, 358, 718, 418)     # 16,  right of "مكتبة"
+PLATE_RES_BOX = (609, 301, 727, 353)     # centre x=668, top 301, h=52, max w=118
+PLATE_LIB_BOX = (632, 369, 721, 416)     # centre x=676, top 369, h=47, max w=89
 PLATE_DATE_BAND = (196, 724, 974, 1024)  # the standing date line
 _AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
               'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
@@ -987,37 +988,28 @@ def _ar_date(iso):
     return '%d %s %s' % (int(d), _AR_MONTHS[int(m) - 1], y)
 
 
-def _gold(img, box, text, stroke=3, soff=(6, 7), sblur=6, salpha=210):
-    """Write a figure on the empty plate in the artwork's own gold style."""
+def _gold(img, box, text, stroke=4, soff=(0, 0), sblur=0, salpha=0):
+    """Write a figure on the empty plate in the approved cover's own style:
+    NotoSans-Bold, flat gold (247,209,64), dark navy edge (16,20,44) 4px."""
     out = img.convert('RGBA')
     x0, y0, x1, y1 = box
     size = 40
-    for cand in range(40, 200):
-        f = ImageFont.truetype(LATIN_BOLD, cand)
+    for cand in range(20, 200):
+        f = ImageFont.truetype(LATIN_SEMI, cand)
         bb = ImageDraw.Draw(out).textbbox((0, 0), text, font=f)
         if (bb[3] - bb[1]) <= (y1 - y0) and (bb[2] - bb[0]) <= (x1 - x0):
             size = cand
-    f = ImageFont.truetype(LATIN_BOLD, size)
+    f = ImageFont.truetype(LATIN_SEMI, size)
     d = ImageDraw.Draw(out)
     bb = d.textbbox((0, 0), text, font=f)
     px = (x0 + x1) / 2 - (bb[2] + bb[0]) / 2
     py = (y0 + y1) / 2 - (bb[3] + bb[1]) / 2
-    sh = Image.new('RGBA', out.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).text((px + soff[0], py + soff[1]), text, font=f, fill=(45, 25, 0, salpha))
-    out = Image.alpha_composite(out, sh.filter(ImageFilter.GaussianBlur(sblur)))
     mask = Image.new('L', out.size, 0)
     ImageDraw.Draw(mask).text((px, py), text, font=f, fill=255)
-    top, bot = py + bb[1], py + bb[3]
-    grad = Image.new('RGB', out.size)
-    gd = ImageDraw.Draw(grad)
-    for y in range(out.size[1]):
-        t = min(1.0, max(0.0, (y - top) / max(1.0, bot - top)))
-        gd.line([(0, y), (out.size[0], y)],
-                fill=(int(255 - 29 * t), int(224 - 66 * t), int(80 - 60 * t)))
-    out.paste(grad, (0, 0), mask)
+    out.paste(Image.new('RGB', out.size, (247, 209, 64)), (0, 0), mask)
     edge = Image.new('RGBA', out.size, (0, 0, 0, 0))
     ImageDraw.Draw(edge).text((px, py), text, font=f, fill=(0, 0, 0, 0),
-                              stroke_width=stroke, stroke_fill=(35, 20, 3, 255))
+                              stroke_width=stroke, stroke_fill=(16, 20, 44, 255))
     return Image.alpha_composite(out, edge).convert('RGB')
 
 
