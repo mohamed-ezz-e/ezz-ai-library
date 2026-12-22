@@ -2607,7 +2607,19 @@
     "STAT-0009",
     "TRAV-0008",
     "TRAV-0009",
-    "TRAV-0010"
+    "TRAV-0010",
+    "EDU-0132",
+    "EDU-0133",
+    "EDU-0134",
+    "EDU-0135",
+    "EDU-0136",
+    "EDU-0137",
+    "EDU-0138",
+    "EDU-0139",
+    "EDU-0140",
+    "EDU-0141",
+    "EDU-0142",
+    "EDU-0143"
    ]
   }
  },
@@ -48444,12 +48456,468 @@
      ]
     }
    }
+  },
+  {
+   "eid": "EDU-0132",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "لغة الإشارة",
+     "name": "كلمني إشارة",
+     "url": "https://isharty.com/",
+     "desc": "منصة مصرية عربية متخصصة في تعليم لغة الإشارة: دورات تفاعلية بمستويات مختلفة، ومدربون ومترجمو إشارة، ومسار تأهيل للتعامل مع الصم وضعاف السمع.",
+     "country": "eg",
+     "lang": "ar",
+     "type": "منصة تدريب",
+     "cost": "unknown",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الصفحة الرئيسية تفتح وتعرّف المنصة بأنها «أول وأقوى منصة مصرية وعربية في لغة الإشارة»؛ أسعار الدورات على صفحاتها ولم تُقرأ عند الفحص.",
+     "title": "كلمني إشارة – كورسات لغة الاشارة",
+     "id": "EDU-0132",
+     "secn": 4,
+     "cost_ar": "غير محدد",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "لغة الإشارة",
+      "منصة تدريب",
+      "غير محدد",
+      "مبتدئ ومتخصص"
+     ],
+     "added": "2026-12-22",
+     "en": "Isharty / Kalmny Ishara"
+    }
+   }
+  },
+  {
+   "eid": "EDU-0133",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "لغة الإشارة",
+     "name": "كلمني إشارة (الموقع الثاني)",
+     "url": "https://kalmnyishara.com/",
+     "desc": "موقع منصة كلمني إشارة: تعريف بخدمات تعليم وتدريب لغة الإشارة، ووسائل تواصل لحجز الدورات والاستفسار عن أجهزة مساعدة لذوي الإعاقة السمعية.",
+     "country": "eg",
+     "lang": "ar",
+     "type": "منصة تدريب",
+     "cost": "unknown",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الصفحة تفتح وتعرض وصف المنصة؛ الأسعار غير منشورة على الصفحة الرئيسية.",
+     "title": "كلمني اشارة – منصة مصرية متخصصة بلغة الاشارة",
+     "id": "EDU-0133",
+     "secn": 4,
+     "cost_ar": "غير محدد",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "لغة الإشارة",
+      "منصة تدريب",
+      "غير محدد",
+      "مبتدئ ومتخصص"
+     ],
+     "added": "2026-12-22",
+     "en": "Kalmny Ishara"
+    }
+   }
+  },
+  {
+   "eid": "EDU-0134",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "لغة الإشارة",
+     "name": "الأكاديمية الوطنية لتكنولوجيا المعلومات للأشخاص ذوي الإعاقة",
+     "url": "https://naid.gov.eg/",
+     "desc": "أكاديمية حكومية مصرية لتأهيل الأشخاص ذوي الإعاقة تقنيًا: منح تدريبية مجانية، وبرامج تطوير التكنولوجيات المساعدة، وأنشطة هاكاثون وحفلات تخرج لمتدربيها.",
+     "country": "eg",
+     "lang": "ar",
+     "type": "خدمة حكومية",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "موقع رسمي حكومي يفتح، ويعرض منحًا تدريبية مجانية؛ تُستخدم للتحقق من البرامج الرسمية المتاحة لذوي الإعاقة السمعية وغيرهم.",
+     "title": "الأكاديمية الوطنية لتكنولوجيا المعلومات للأشخاص ذوي الإعاقة",
+     "id": "EDU-0134",
+     "secn": 4,
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "لغة الإشارة",
+      "خدمة حكومية",
+      "مجاني",
+      "متخصص"
+     ],
+     "added": "2026-12-22",
+     "en": "NAID"
+    }
+   }
+  },
+  {
+   "eid": "EDU-0135",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "لغة الإشارة",
+     "name": "المؤسسة المصرية لكرامة الصم",
+     "url": "https://efd-deaf.org/",
+     "desc": "مؤسسة أهلية مصرية لخدمة الصم وضعاف السمع: تمكين وتأهيل ودورات لغة إشارة، وخدمات مجتمعية وتوعية بحقوق الصم.",
+     "country": "eg",
+     "lang": "ar",
+     "type": "دورات",
+     "cost": "unknown",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الصفحة الرئيسية تفتح وتعرض رسالة المؤسسة وخدماتها؛ تفاصيل الرسوم (إن وجدت) على صفحات الخدمات.",
+     "title": "المؤسسة المصرية لكرامة الصم",
+     "id": "EDU-0135",
+     "secn": 4,
+     "cost_ar": "غير محدد",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "لغة الإشارة",
+      "دورات",
+      "غير محدد",
+      "مبتدئ ومتخصص"
+     ],
+     "added": "2026-12-22",
+     "en": "Egyptian Foundation for Deaf Dignity"
+    }
+   }
+  },
+  {
+   "eid": "EDU-0136",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "لغة الإشارة",
+     "name": "SignWriting — كتابة لغات الإشارة",
+     "url": "https://www.signwriting.org/",
+     "desc": "نظام عالمي لكتابة لغات الإشارة وقراءتها، بمواد تعليمية وأدلة مجانية ومكتبة إشارات مكتوبة تُستخدم في تعليم الصم وتوثيق لغات الإشارة.",
+     "country": "global",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الموقع يفتح ويعرض نظام SignWriting ومواده؛ مادة مرجعية مجانية بدون تسجيل.",
+     "title": "SignWriting For Sign Languages",
+     "id": "EDU-0136",
+     "secn": 4,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "لغة الإشارة",
+      "مرجع",
+      "مجاني",
+      "متخصص"
+     ],
+     "added": "2026-12-22",
+     "en": "SignWriting"
+    }
+   }
+  },
+  {
+   "eid": "EDU-0137",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "لغة الإشارة",
+     "name": "HandSpeak — لغة الإشارة الأمريكية",
+     "url": "https://www.handspeak.com/",
+     "desc": "مرجع ودروس في لغة الإشارة الأمريكية: قاموس إشارات بالفيديو، ودروس من المبتدئ للمتقدم، ومواد عن ثقافة الصم وقواعد الإشارة.",
+     "country": "global",
+     "lang": "en",
+     "type": "قاموس إشارة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الدروس والقواميس على الويب متاحة مجانًا، وفيه تطبيق مدفوع اختياري؛ الموقع يفتح.",
+     "title": "HandSpeak | Sign Language • ASL",
+     "id": "EDU-0137",
+     "secn": 4,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "لغة الإشارة",
+      "قاموس إشارة",
+      "مجاني جزئيًا",
+      "مبتدئ ومتخصص"
+     ],
+     "added": "2026-12-22",
+     "en": "HandSpeak"
+    }
+   }
+  },
+  {
+   "eid": "EDU-0138",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "لغة الإشارة",
+     "name": "ASL University — دروس مجانية",
+     "url": "https://www.lifeprint.com/",
+     "desc": "منهج مجاني كامل للغة الإشارة الأمريكية من الدكتور بيل فيتشنر: دروس متدرجة، وقاموس إشارات، ومواد للمعلمين.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورات",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الصفحة تعلن «Free ASL lessons» والمنهج مفتوح؛ الموقع يفتح.",
+     "title": "ASL University: Learn American Sign Language (ASL) Online",
+     "id": "EDU-0138",
+     "secn": 4,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "لغة الإشارة",
+      "دورات",
+      "مجاني",
+      "مبتدئ"
+     ],
+     "added": "2026-12-22",
+     "en": "Lifeprint / ASL University"
+    }
+   }
+  },
+  {
+   "eid": "EDU-0139",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "لغة الإشارة",
+     "name": "SignASL — قاموس لغة الإشارة الأمريكية",
+     "url": "https://www.signasl.org/",
+     "desc": "قاموس بحث في آلاف الكلمات والعبارات بلغة الإشارة الأمريكية بفيديوهات، مع مقارنة الإشارات ومواد مساندة للتعلم.",
+     "country": "global",
+     "lang": "en",
+     "type": "قاموس إشارة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "القاموس مجاني ويبحث بدون حساب؛ الموقع يفتح.",
+     "title": "American Sign Language ASL Dictionary",
+     "id": "EDU-0139",
+     "secn": 4,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "لغة الإشارة",
+      "قاموس إشارة",
+      "مجاني",
+      "مبتدئ ومتخصص"
+     ],
+     "added": "2026-12-22",
+     "en": "SignASL.org"
+    }
+   }
+  },
+  {
+   "eid": "EDU-0140",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "لغة الإشارة",
+     "name": "SpreadTheSign — قاموس لغات الإشارة العالمي",
+     "url": "https://www.spreadthesign.com/",
+     "desc": "قاموس متعدد اللغات يجمع إشارات من لغات إشارة مختلفة حول العالم، لترجمة الكلمات ومقارنة الإشارات بين الدول ومنها مصر.",
+     "country": "global",
+     "lang": "multi",
+     "type": "قاموس إشارة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الصفحة الرئيسية تفتح وتشرح فكرة القاموس؛ النسخة الخاصة بمصر (ar.eg) رجّعت خطأ عند الفحص، فالرابط المعتمد هو الصفحة الرئيسية.",
+     "title": "Sign language dictionary | SpreadTheSign",
+     "id": "EDU-0140",
+     "secn": 4,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "لغة الإشارة",
+      "قاموس إشارة",
+      "مجاني",
+      "مبتدئ ومتخصص"
+     ],
+     "added": "2026-12-22",
+     "en": "SpreadTheSign"
+    }
+   }
+  },
+  {
+   "eid": "EDU-0141",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "لغة الإشارة",
+     "name": "وزارة التضامن الاجتماعي — خدمات ذوي الإعاقة",
+     "url": "https://moss.gov.eg/",
+     "desc": "الموقع الرسمي لوزارة التضامن الاجتماعي: خدمات الأشخاص ذوي الإعاقة، والتأهيل، والمؤسسات والجمعيات المعنية، وأخبار الوزارة وخدماتها للمواطنين.",
+     "country": "eg",
+     "lang": "ar",
+     "type": "خدمة حكومية",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "موقع حكومي رسمي يفتح؛ يُستخدم للتأكد من الخدمات الرسمية والجهات المعتمدة لذوي الإعاقة السمعية.",
+     "title": "وزارة التضامن الإجتماعى",
+     "id": "EDU-0141",
+     "secn": 4,
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "لغة الإشارة",
+      "خدمة حكومية",
+      "مجاني",
+      "متخصص"
+     ],
+     "added": "2026-12-22",
+     "en": "Ministry of Social Solidarity"
+    }
+   }
+  },
+  {
+   "eid": "EDU-0142",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "لغة الإشارة",
+     "name": "اليوم الدولي للغات الإشارة — الأمم المتحدة",
+     "url": "https://www.un.org/ar/observances/sign-languages-day",
+     "desc": "صفحة الأمم المتحدة الرسمية بالعربية عن اليوم الدولي للغات الإشارة: خلفية القرار، وحقوق الصم، ومواد توعوية عن لغات الإشارة واعتمادها رسميًا.",
+     "country": "global",
+     "lang": "ar",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "صفحة أممية رسمية بالعربية تفتح؛ مصدر مرجعي مجاني بدون تسجيل.",
+     "title": "اليوم الدولي للغات الإشارة | الأمم المتحدة",
+     "id": "EDU-0142",
+     "secn": 4,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "لغة الإشارة",
+      "مرجع",
+      "مجاني",
+      "مبتدئ ومتخصص"
+     ],
+     "added": "2026-12-22",
+     "en": "UN International Day of Sign Languages"
+    }
+   }
+  },
+  {
+   "eid": "EDU-0143",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "لغة الإشارة",
+     "name": "دورات لغة الإشارة على edX",
+     "url": "https://www.edx.org/learn/sign-language",
+     "desc": "صفحة تجميع دورات لغة الإشارة على منصة edX من جامعات ومؤسسات: دورات بمستويات مختلفة، معظمها بمسار استماع مجاني وشهادة اختيارية مدفوعة.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة كورسات",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الصفحة تفتح وتعرض الدورات؛ الاستماع مجاني والشهادة مدفوعة على حسب الدورة.",
+     "title": "Learn sign language | edX",
+     "id": "EDU-0143",
+     "secn": 4,
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "لغة الإشارة",
+      "منصة كورسات",
+      "مجاني جزئيًا",
+      "مبتدئ ومتخصص"
+     ],
+     "added": "2026-12-22",
+     "en": "edX sign language courses"
+    }
+   }
   }
  ],
  "counts": {
-  "entries": 892,
+  "entries": 904,
   "library_records": 502,
-  "catalog_records": 892,
+  "catalog_records": 904,
   "matched_exact": 498,
   "matched_by_name": 4,
   "library_only": 0,
