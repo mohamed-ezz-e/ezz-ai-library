@@ -92,6 +92,14 @@ CSS = """
 .svc td{color:#33415c}
 .svc .go{display:inline-block;margin-top:12px;background:#0A1A33;color:#fff;border-radius:10px;padding:9px 16px;text-decoration:none;font-size:13px}
 .svc .go:hover{background:#C8A45C;color:#0A1A33}
+.svc .go2{background:#fff;color:#0A1A33;border:1px solid #C8A45C;margin-right:8px}
+.svc .go2:hover{background:#C8A45C;color:#0A1A33}
+.aut{border:1px solid #E3E8F0;border-radius:16px;padding:18px;margin-bottom:14px;background:#fff}
+.aut h3{margin:0 0 4px;font-size:18px;color:#0A1A33}
+.aut table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.aut th,.aut td{border-top:1px dashed #E3E8F0;padding:7px 4px;text-align:right;vertical-align:top;line-height:1.7}
+.aut th{width:150px;color:#8a6a22;font-weight:600}
+.aut a{color:#0A1A33}
 .badge{font-size:12px;border-radius:999px;padding:3px 10px;background:#EAF6EC;color:#1d6b32;border:1px solid #cfe9d5}
 .badge.warn{background:#FBF5E6;color:#8a6a22;border-color:#EBDDB6}
 .note{background:#FBF7EC;border:1px solid #EBDDB6;border-radius:14px;padding:14px 16px;color:#5b4a1f;line-height:1.9;margin-top:18px;font-size:14px}
@@ -104,6 +112,7 @@ CSS = """
 """
 io.open(os.path.join(OUT, 'life.css'), 'w', encoding='utf-8').write(CSS)
 
+AUTS = {a['id']: a for a in json.load(io.open('data/life_authorities.json', encoding='utf-8'))['authorities']}
 SUBS = D['subsections']
 SVCS = D['services']
 # the newest verification date in the data: the index must never show an older
@@ -124,6 +133,16 @@ def svc_block(s):
             ('وسيلة تواصل رسمية', s['phone']), ('صفحة رسمية', s['social']),
             ('نوع الخدمة', s['cost']), ('آخر تحقق', ar_date(s['verified'])),
             ('حالة الرابط', 'يعمل ومتحقق منه' if s['status'] == 'ok' else s['status'])]
+    a = AUTS.get(s.get('authority') or '')
+    if a:
+        rows += [('الخط الساخن', a['hotline'] or 'الجهة لا تنشر'),
+                 ('خطوط خدمة أخرى', a['service_lines'] or 'الجهة لا تنشر'),
+                 ('البريد والشكاوى', a['complaints'] or 'الجهة لا تنشر'),
+                 ('عنوان الجهة', a['address'] or 'الجهة لا تنشر')]
+    if s.get('apply_url'):
+        rows += [('التقديم الإلكتروني', s['apply_url'])]
+    elif s.get('apply_note'):
+        rows += [('التقديم الإلكتروني', 'لا يوجد رابط مباشر — ' + s['apply_note'])]
     trs = ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(k), esc(v)) for k, v in rows)
     steps = ('<tr><th>خطوات الخدمة</th><td>%s</td></tr>' % esc(' ← '.join(s['steps']))) if s['steps'] else \
             '<tr><th>خطوات الخدمة</th><td>%s</td></tr>' % esc('غير متاح على مصدر متحقق بعد — تُقرأ من صفحة الجهة.')
@@ -132,10 +151,11 @@ def svc_block(s):
             '<span class="badge%s">%s</span></div>'
             '<div class="ent">%s · %s</div>'
             '<p class="dsc">%s</p><table>%s%s</table>%s'
-            '<a class="go" href="%s" target="_blank" rel="noopener nofollow">فتح الموقع الرسمي</a></article>'
+            '<a class="go" href="%s" target="_blank" rel="noopener nofollow">فتح الموقع الرسمي</a>%s</article>'
             % (esc(s['id']), esc(s['name']), '' if s['status'] == 'ok' else ' warn',
                'متحقق' if s['status'] == 'ok' else esc(s['status']),
-               esc(s['entity']), esc(sub_name(s['sub'])), esc(s['desc']), trs, steps, note, esc(s['url'])))
+               esc(s['entity']), esc(sub_name(s['sub'])), esc(s['desc']), trs, steps, note, esc(s['url']),
+               ('<a class="go go2" href="authorities.html#%s">بيانات الجهة والتواصل</a>' % esc(a['key'])) if a else ''))
 
 def build_index():
     cards = ''.join(
@@ -143,6 +163,8 @@ def build_index():
         '<span class="c">%s خدمة</span></a>' % (s['key'], s['icon'], esc(s['ar']), esc(s['desc']), arabic(count_in(s['key'])))
         for s in SUBS)
     unv = ''.join('<li><b>%s</b> — %s (%s)</li>' % (esc(u['name']), esc(u['reason']), esc(u['url'])) for u in D['unverified'])
+    aut_link = ('<div class="note" style="margin:14px 0 0">تحت كل خدمة لاقي خط الجهة الساخن وبواباتها ورابط الشكاوى. '
+                'وكل الجهات مجمّعة في صفحة واحدة: <a href="authorities.html">الجهات الرسمية والتواصل</a>.</div>')
     body = ('<section class="life-hero"><div class="wrap">'
             '<span class="kick">القسم ١٥ · Ezz Digital Life &amp; Citizen Services</span>'
             '<h1>%s<span>%s</span></h1>'
@@ -156,7 +178,7 @@ def build_index():
             '</div></div></section>'
             '<section class="life-sec"><div class="wrap"><h2>المكتبات الفرعية الاثنتا عشرة</h2>'
             '<p class="lead">كل مكتبة صفحة مستقلة. البداية بالمحتوى المصري الرسمي المتحقق، ثم الدول العربية بالتدريج.</p>'
-            '<div class="lgrid">%s</div>'
+            '<div class="lgrid">%s</div>%s'
             '<div class="note"><b>ما لم يكتمل بعد:</b> المكتبات التي عدد خدماتها صفر لم يُدرج فيها شيء بعد لأن مصدرها الرسمي لم يُتحقق منه في المتصفح، '
             'ولم تُملأ من الذاكرة. كذلك حقول «المستندات، الخطوات، الرسوم، المدة» تُقرأ من صفحة الجهة نفسها ولم تُستكمل بعد لكل خدمة؛ '
             'والمكتوب عليها «غير متاح» لم يُقرأ من مصدر رسمي حتى الآن.</div>'
@@ -165,7 +187,7 @@ def build_index():
             '<p class="lead">قاعدة العمل: لا يُدرج رابط لمجرد أنه يفتح؛ لازم الجهة المالكة تتأكد من صفحتها نفسها. '
             'ولا تُنشر أرقام هواتف أو رسوم أو خطوات من غير مصدر رسمي وتاريخ تحقق.</p>'
             '</div></section>' % (esc(D['title_ar']), esc(D['tagline']), arabic(len(SUBS)), arabic(len(SVCS)),
-                                  arabic(len(D['countries'])), esc(CHECKED), cards, unv))
+                                  arabic(len(D['countries'])), esc(CHECKED), cards, aut_link, unv))
     return page('%s — مكتبة عز' % D['title_ar'],
                 'مكتبة الخدمات اليومية والحياتية: روابط رسمية متحقق منها للخدمات الحكومية والصحية والمرافق والمعاشات وغيرها.',
                 body, path='life/index.html')
@@ -246,10 +268,41 @@ def build_guide():
     return page('المساعد الإرشادي — دليل الخدمات | مكتبة عز',
                 'مساعد إرشادي يوصلك للخدمة الرسمية المناسبة داخل دليل الخدمات.', body, script=script, path='life/guide.html')
 
+def build_authorities():
+    parts = []
+    for a in AUTS.values():
+        rows = [('الموقع الرسمي', a['site']), ('الخط الساخن', a['hotline'] or 'الجهة لا تنشر'),
+                ('خطوط خدمة أخرى', a['service_lines'] or 'الجهة لا تنشر'),
+                ('البريد الإلكتروني', a['email'] or 'الجهة لا تنشر'),
+                ('الشكاوى والمقترحات', a['complaints'] or 'الجهة لا تنشر'),
+                ('العنوان', a['address'] or 'الجهة لا تنشر')]
+        trs = ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(k), esc(v)) for k, v in rows)
+        portals = a['portals'] or ''
+        plist = ''.join('<li>%s</li>' % esc(x.strip()) for x in portals.split('؛') if x.strip())
+        parts.append('<article class="aut" id="%s"><h3>%s</h3>'
+                     '<div class="ent">آخر تحقق: %s</div><table>%s</table>'
+                     '%s'
+                     '<div class="note">الشكاوى الحكومية الموحدة: %s</div></article>'
+                     % (esc(a['key']), esc(a['name']), ar_date(a['verified']), trs,
+                        ('<p class="dsc" style="margin-top:12px"><b>بوابات الخدمات:</b></p><ul>%s</ul>' % plist) if plist else '',
+                        esc(a['unified'])))
+    body = ('<section class="life-hero"><div class="wrap"><div class="crumb"><a href="index.html">دليل الخدمات</a> / الجهات</div>'
+            '<h1>الجهات الرسمية والتواصل</h1>'
+            '<p>لكل جهة في الدليل: موقعها، وخطها الساخن، وبوابات خدماتها، ورابط الشكاوى والمقترحات. '
+            'اللي الجهة مش ناشرة له رقم أو بريد مكتوب عليه «الجهة لا تنشر» — مفيش أرقام مخترعة.</p></div></section>'
+            '<section class="block"><div class="wrap">%s</div></section>'
+            '<section class="block"><div class="wrap"><div class="note">'
+            'الشكاوى الحكومية الموحدة: <b>١٦٥٢٨</b> — وبوابة shakwa.gov.eg لم تفتح وقت الفحص بتاريخ ٢٢ ديسمبر ٢٠٢٦، فمكتوبة هنا كرقم فقط لحد ما ترجع تفتح.'
+            '</div></div></section>' % ''.join(parts))
+    return page('الجهات الرسمية والتواصل — دليل الخدمات | مكتبة عز',
+                'بيانات التواصل الرسمية لجهات دليل الخدمات: المواقع والخطوط الساخنة وبوابات الخدمات والشكاوى.',
+                body, path='life/authorities.html')
+
 os.makedirs(OUT, exist_ok=True)
 io.open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(build_index())
 for s in SUBS:
     io.open(os.path.join(OUT, '%s.html' % s['key']), 'w', encoding='utf-8').write(build_sub(s))
 io.open(os.path.join(OUT, 'search.html'), 'w', encoding='utf-8').write(build_search())
 io.open(os.path.join(OUT, 'guide.html'), 'w', encoding='utf-8').write(build_guide())
+io.open(os.path.join(OUT, 'authorities.html'), 'w', encoding='utf-8').write(build_authorities())
 print('wrote %d files in %s/ (%d services, %d subsections)' % (len(SUBS) + 4, OUT, len(SVCS), len(SUBS)))
