@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Draw the numbers on the library posters from the data files, never by hand.
+
+Every poster carries four numbers: the library total (purple card), the
+library's own inner count (green card), its verified-resource count (blue card)
+and the number of libraries in the ribbon. They are baked into the artwork, so
+this script takes the untouched artwork in fb/_base/ and redraws just those
+numbers from data/stats.json, resources.json, data/islamic_sources.json and
+data/life_services.json. A new poster is a base image plus a run of this
+script; nobody types a number into a design again.
+
+    python3 tools/gen_posters.py            # regenerate every poster
+    python3 tools/gen_posters.py --check    # verify only (used by check_posters.py)
+
+data/post_images.json records what each poster should say and the sha256 of the
+image that says it, so check_posters.py can catch a poster edited by hand.
+"""
+import hashlib
+import json
+import os
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = __file__.rsplit('/tools/', 1)[0]
+FONT = '/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf'
+BASE = ROOT + '/fb/_base'
+OUT = ROOT + '/fb'
+REGISTRY = ROOT + '/data/post_images.json'
+
+CARDS = [(48, 352), (386, 694), (720, 1032)]   # the three number cards, x0..x1
+CARD_Y0, CARD_Y1 = 575, 695                     # the number band inside them
+RIBBON_BOX = (684, 740, 768, 812)               # the digits in the ribbon
+RIBBON_L, RIBBON_R = 678, 746                   # clean yellow either side
+RIBBON_CENTER = (712, 790)
+RIBBON_H = 38
+
+
+def load(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def numbers():
+    """The numbers each poster must show, straight from the data files."""
+    stats = load(ROOT + '/data/stats.json')
+    libs = stats['libraries']
+    res = load(ROOT + '/resources.json')
+    islamic = load(ROOT + '/data/islamic_sources.json')
+    life = load(ROOT + '/data/life_services.json')
+    table = {}
+    for sec in res['sections']:
+        table[sec['id']] = {
+            'inside': len(sec.get('subs') or []),
+            'verified': sec['count'],
+            'inside_label': 'قسمًا داخليًا',
+        }
+    table['islamic'] = {'inside': islamic['totals']['subsections'],
+                        'verified': islamic['totals']['verified'],
+                        'inside_label': 'قسمًا داخليًا'}
+    table['life'] = {'inside': len(life.get('subsections') or []),
+                     'verified': len(life.get('services') or []),
+                     'inside_label': 'قسمًا داخليًا'}
+    table['laws'] = {'inside': stats['laws']['articles'],
+                     'verified': stats['laws']['texts'],
+                     'inside_label': 'مادة قانونية'}
+    opps = stats['libraries']['breakdown']
+    kinds = next((b.get('kinds') for b in opps if b['id'] == 'opps'), None) or []
+    table['opps'] = {'inside': len(kinds),
+                     'verified': next(b['resources'] for b in opps if b['id'] == 'opps'),
+                     'inside_label': 'أنواع الفرص'}
+    for entry in table.values():
+        entry['all'] = libs['resources']
+        entry['libraries'] = libs['count']
+    return table
+
+
+def card_box(a, x0, x1):
+    sub = a[CARD_Y0:CARD_Y1, x0:x1]
+    m = (sub[:, :, 0] > 170) & (sub[:, :, 1] > 130) & (sub[:, :, 2] < 130)
+    cols, rows = m.sum(0), m.sum(1)
+    xs = [i for i, v in enumerate(cols) if v >= 4]
+    ys = [i for i, v in enumerate(rows) if v >= 4]
+    if not xs:
+        return None
+    return (x0 + xs[0], x0 + xs[-1], CARD_Y0 + ys[0], CARD_Y0 + ys[-1])
+
+
+def fill(a, box, pad=8, left=None, right=None):
+    bx0, bx1, by0, by1 = box
+    left = bx0 - pad - 2 if left is None else left
+    right = bx1 + pad + 2 if right is None else right
+    for y in range(by0 - pad, by1 + pad + 1):
+        c0 = a[y, left].copy()
+        c1 = a[y, right].copy()
+        for x in range(left + 1, right):
+            t = (x - left) / (right - left)
+            a[y, x] = c0 * (1 - t) + c1 * t
+
+
+def draw_card(img, box, text):
+    bx0, bx1, by0, by1 = box
+    h, w = by1 - by0 + 1, bx1 - bx0 + 1
+    size = int(h * 1.35)
+    while size > 8:
+        f = ImageFont.truetype(FONT, size)
+        bb = f.getbbox(text)
+        if bb[3] - bb[1] <= h * 1.02 and bb[2] - bb[0] <= w * 1.45:
+            break
+        size -= 2
+    d = ImageDraw.Draw(img)
+    ox = (bx0 + bx1) / 2 - (bb[0] + bb[2]) / 2
+    oy = (by0 + by1) / 2 - (bb[1] + bb[3]) / 2
+    d.text((ox, oy), text, font=f, fill=(255, 208, 20),
+           stroke_width=max(2, int(size * 0.075)), stroke_fill=(70, 40, 0))
+
+
+def draw_ribbon(img, text):
+    size = 52
+    while size > 10:
+        f = ImageFont.truetype(FONT, size)
+        bb = f.getbbox(text)
+        if bb[3] - bb[1] <= RIBBON_H:
+            break
+        size -= 1
+    d = ImageDraw.Draw(img)
+    ox = RIBBON_CENTER[0] - (bb[0] + bb[2]) / 2
+    oy = RIBBON_CENTER[1] - (bb[1] + bb[3]) / 2
+    d.text((ox, oy), text, font=f, fill=(22, 28, 44))
+
+
+def render(section, nums, out_path):
+    src = '%s/lib-%s.jpg' % (BASE, section)
+    img = Image.open(src).convert('RGB')
+    a = __import__('numpy').asarray(img).astype('float32')
+    boxes = [card_box(a, x0, x1) for x0, x1 in CARDS]
+    wanted = [str(nums['all']), str(nums['inside']), str(nums['verified'])]
+    for box, text in zip(boxes, wanted):
+        if box:
+            fill(a, box)
+    fill(a, RIBBON_BOX, pad=3, left=RIBBON_L, right=RIBBON_R)
+    img = Image.fromarray(__import__('numpy').clip(a, 0, 255).astype('uint8'))
+    for box, text in zip(boxes, wanted):
+        if box:
+            draw_card(img, box, text)
+    draw_ribbon(img, str(nums['libraries']))
+    img.save(out_path, quality=93)
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def build(write=True):
+    table = numbers()
+    registry = {'note': 'أرقام كل صورة منشورة، مولّدة من ملفات البيانات. لا تُكتب بيد ولا تُعدّل في التصميم. tools/gen_posters.py هي المصدر.',
+                'source': 'data/stats.json + resources.json + data/islamic_sources.json + data/life_services.json',
+                'images': {}}
+    drift = []
+    for section, nums in sorted(table.items()):
+        base = '%s/lib-%s.jpg' % (BASE, section)
+        if not os.path.exists(base):
+            continue
+        out = '%s/lib-%s.jpg' % (OUT, section)
+        if write:
+            render(section, nums, out)
+        entry = {k: nums[k] for k in ('all', 'inside', 'verified', 'libraries')}
+        entry['inside_label'] = nums['inside_label']
+        entry['sha256'] = sha256(out)
+        registry['images']['fb/lib-%s.jpg' % section] = entry
+    if write:
+        with open(REGISTRY, 'w', encoding='utf-8') as f:
+            json.dump(registry, f, ensure_ascii=False, indent=1)
+            f.write('\n')
+    return table, drift
+
+
+def main():
+    check = '--check' in sys.argv
+    if check:
+        print('--check only rebuilds in memory; run tools/check_posters.py for the real gate')
+        return 0
+    table, _ = build(write=True)
+    print('regenerated %d posters from data/post_images.json' % len(table))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

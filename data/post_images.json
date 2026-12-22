@@ -1,0 +1,126 @@
+{
+ "note": "أرقام كل صورة منشورة، مولّدة من ملفات البيانات. لا تُكتب بيد ولا تُعدّل في التصميم. tools/gen_posters.py هي المصدر.",
+ "source": "data/stats.json + resources.json + data/islamic_sources.json + data/life_services.json",
+ "images": {
+  "fb/lib-ai.jpg": {
+   "all": 700,
+   "inside": 10,
+   "verified": 95,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "81bbc3cb76db6411dff0f3b7aa3af2fb7d7337198c842c2288a9953a0c889130"
+  },
+  "fb/lib-design.jpg": {
+   "all": 700,
+   "inside": 8,
+   "verified": 38,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "8cc0effc7e56ed31298fc00eede39813745f4e366c514465cc5583ff13496a2b"
+  },
+  "fb/lib-dev.jpg": {
+   "all": 700,
+   "inside": 10,
+   "verified": 78,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "ea90af4d4c72aa17fd432d31250b3382902bb1fda3bab78630230e3cf6d51a33"
+  },
+  "fb/lib-education.jpg": {
+   "all": 700,
+   "inside": 8,
+   "verified": 39,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "fa2dbcbe412d7dbebea21a240ed034a51a3348f91af9d2708e0b3e2ccfd47da3"
+  },
+  "fb/lib-engineering.jpg": {
+   "all": 700,
+   "inside": 6,
+   "verified": 21,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "907fbc620a4445c944140e24dcc7cd449a4febd9e4ae2d187c7ee6899d09f01f"
+  },
+  "fb/lib-islamic.jpg": {
+   "all": 700,
+   "inside": 20,
+   "verified": 126,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "1613409787f5d40ba7ed9c52b93cf7e213adf4918df6077607886ee2506ec1d8"
+  },
+  "fb/lib-languages.jpg": {
+   "all": 700,
+   "inside": 6,
+   "verified": 32,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "8c82d95f8e47ff4d829bd5c278efa6ac8b0ac7995fdf51559aa40774273ff557"
+  },
+  "fb/lib-laws.jpg": {
+   "all": 700,
+   "inside": 5040,
+   "verified": 35,
+   "libraries": 16,
+   "inside_label": "مادة قانونية",
+   "sha256": "2b0744f8b57126e203ec0f7cfdb28a3faf38cf6c6a16866213a5f50fc3243b99"
+  },
+  "fb/lib-life.jpg": {
+   "all": 700,
+   "inside": 12,
+   "verified": 14,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "ac725606335b45b39a633c78696247835d3a17588f0e88cfcff9147c4906ef8a"
+  },
+  "fb/lib-management.jpg": {
+   "all": 700,
+   "inside": 11,
+   "verified": 31,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "5ae9a3e354f062688fdef61910220b3dbd575292da9f96af758d0bae1ba157ba"
+  },
+  "fb/lib-marketing.jpg": {
+   "all": 700,
+   "inside": 9,
+   "verified": 35,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "29b6a1166f120418d026e6008576460e5debfb2b60831ce8561d2b0acffb2a41"
+  },
+  "fb/lib-opps.jpg": {
+   "all": 700,
+   "inside": 5,
+   "verified": 23,
+   "libraries": 16,
+   "inside_label": "أنواع الفرص",
+   "sha256": "356f4c5c29084462927a6e28e67092e9a741b3890f1988791e04384210555058"
+  },
+  "fb/lib-research.jpg": {
+   "all": 700,
+   "inside": 8,
+   "verified": 45,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "8660c9c5879dd4d30078eebc8bcc86907ce8dd368ac9108f8bff0c8bbdf0dbae"
+  },
+  "fb/lib-selfdev.jpg": {
+   "all": 700,
+   "inside": 8,
+   "verified": 22,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "da3da5deb245ad7b28563e8d413426e94c2e8d76fe54c2c6f82ef5b5840646b6"
+  },
+  "fb/lib-templates.jpg": {
+   "all": 700,
+   "inside": 10,
+   "verified": 22,
+   "libraries": 16,
+   "inside_label": "قسمًا داخليًا",
+   "sha256": "49222a91ec3159688baf77630f402d2535311a0988b7963ce0f7b77dda946d42"
+  }
+ }
+}
