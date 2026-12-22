@@ -1027,7 +1027,10 @@
     "EARN-0040",
     "EARN-0041",
     "EARN-0042",
-    "EARN-0043"
+    "EARN-0043",
+    "LANG-042",
+    "AI-115",
+    "LANG-043"
    ]
   },
   "catalog": {
@@ -2622,7 +2625,10 @@
     "EDU-0143",
     "STAT-0010",
     "MGT-0204",
-    "AI-0114"
+    "AI-0114",
+    "LANG-042",
+    "AI-115",
+    "LANG-043"
    ]
   }
  },
@@ -49047,12 +49053,186 @@
    "order": {
     "catalog": 906
    }
+  },
+  {
+   "eid": "LANG-042",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "المعرفة العامة",
+     "name": "سِوَار للمعاجم",
+     "url": "https://siwar.ksaa.gov.sa/",
+     "desc": "منصة مجمع الملك سلمان العالمي للغة العربية للبحث في المعاجم العربية المنشورة في مكان واحد، وتتيح للمؤلف حوسبة معجمه ونشره، ومجانية.",
+     "country": "sa",
+     "lang": "ar",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Siwar Arabic Dictionaries",
+     "id": "LANG-042",
+     "secn": 16,
+     "cost_ar": "مجاني",
+     "country_ar": "السعودية",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "المعرفة العامة",
+      "مرجع",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "id": "siwar-dictionaries",
+     "n": "سِوَار للمعاجم",
+     "e": "Siwar Arabic Dictionaries",
+     "s": "languages",
+     "c": "general",
+     "d": "منصة مجمع الملك سلمان العالمي للغة العربية للبحث في المعاجم العربية المنشورة في مكان واحد، وتتيح للمؤلف حوسبة معجمه ونشره، ومجانية.",
+     "u": "https://siwar.ksaa.gov.sa/",
+     "t": "مرجع",
+     "l": "عربي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": true
+    }
+   },
+   "links": [
+    "siwar.ksaa.gov.sa"
+   ],
+   "order": {
+    "catalog": 907,
+    "library": 502
+   }
+  },
+  {
+   "eid": "AI-115",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "name": "فالكون للتعرف على النص العربي",
+     "url": "https://ocr.arabic.aidrc.tii.ae/",
+     "desc": "أداة مجانية من معهد الابتكار التكنولوجي في الإمارات لاستخراج النص العربي من الصور والمستندات: مطبوع ومكتوب بخط اليد، مع دعم اتجاه الكتابة من اليمين لليسار وPDF متعدد الصفحات.",
+     "country": "ae",
+     "lang": "ar",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Falcon Arabic OCR",
+     "id": "AI-115",
+     "secn": 1,
+     "cost_ar": "مجاني",
+     "country_ar": "الإمارات",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "أدوات ومساعدات عامة",
+      "أداة",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "id": "falcon-arabic-ocr",
+     "n": "فالكون للتعرف على النص العربي",
+     "e": "Falcon Arabic OCR",
+     "s": "ai",
+     "c": "tools",
+     "d": "أداة مجانية من معهد الابتكار التكنولوجي في الإمارات لاستخراج النص العربي من الصور والمستندات: مطبوع ومكتوب بخط اليد، مع دعم اتجاه الكتابة من اليمين لليسار وPDF متعدد الصفحات.",
+     "u": "https://ocr.arabic.aidrc.tii.ae/",
+     "t": "أداة",
+     "l": "عربي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": true
+    }
+   },
+   "links": [
+    "ocr.arabic.aidrc.tii.ae"
+   ],
+   "order": {
+    "catalog": 908,
+    "library": 503
+   }
+  },
+  {
+   "eid": "LANG-043",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "المعرفة العامة",
+     "name": "مجمع اللغة العربية بالقاهرة",
+     "url": "https://www.arabicacademy.gov.eg/ar/",
+     "desc": "الموقع الرسمي لمجمع اللغة العربية بالقاهرة وفي معاجمه المنشورة مجانًا: المعجم الوسيط والمعجم الكبير ومعجم ألفاظ القرآن الكريم وغيرها.",
+     "country": "eg",
+     "lang": "ar",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Arabic Language Academy in Cairo",
+     "id": "LANG-043",
+     "secn": 16,
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "المعرفة العامة",
+      "مرجع",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "id": "arabic-language-academy",
+     "n": "مجمع اللغة العربية بالقاهرة",
+     "e": "Arabic Language Academy in Cairo",
+     "s": "languages",
+     "c": "general",
+     "d": "الموقع الرسمي لمجمع اللغة العربية بالقاهرة وفي معاجمه المنشورة مجانًا: المعجم الوسيط والمعجم الكبير ومعجم ألفاظ القرآن الكريم وغيرها.",
+     "u": "https://www.arabicacademy.gov.eg/ar/",
+     "t": "مرجع",
+     "l": "عربي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false
+    }
+   },
+   "links": [
+    "arabicacademy.gov.eg"
+   ],
+   "order": {
+    "catalog": 909,
+    "library": 504
+   }
   }
  ],
  "counts": {
-  "entries": 904,
-  "library_records": 502,
-  "catalog_records": 904,
+  "entries": 910,
+  "library_records": 505,
+  "catalog_records": 910,
   "matched_exact": 498,
   "matched_by_name": 4,
   "library_only": 0,
