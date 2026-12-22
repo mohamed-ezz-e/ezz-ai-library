@@ -111,7 +111,7 @@ def main(root):
         u = re.sub(r'/+$', '', u)
         return re.sub(r'^([^/?]+)\?.*$', r'\1', u)
 
-    exact = sum(1 for e in canon['entries'] if e['match'] == 'exact')
+    exact = sum(1 for e in canon['entries'] if e['match'] == 'exact' and 'library' in e['views'])
     byname = [e for e in canon['entries'] if e['match'] == 'name']
     lib_only = sum(1 for e in canon['entries'] if e['match'] == 'none')
     lib_links = {norm(r.get('u')) for r in lib_recs if r.get('u')}
