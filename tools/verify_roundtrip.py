@@ -84,7 +84,7 @@ def main(root):
     expect = {
         ('library', 'resources'): 686, ('library', 'sections'): 12, ('library', 'subcategories'): 102,
         # the totals the cover and the captions show: every library, not just the main one
-        ('libraries', 'count'): 16, ('libraries', 'resources'): 904, ('libraries', 'subcategories'): 134,
+        ('libraries', 'count'): 16, ('libraries', 'resources'): 916, ('libraries', 'subcategories'): 134,
         ('catalog', 'records'): 1086, ('catalog', 'sections'): 26, ('catalog', 'sections_live'): 26,
         ('catalog', 'sections_partial'): 0, ('catalog', 'verified'): 961, ('catalog', 'checked'): 125,
         ('catalog', 'link_works'): 1064, ('catalog', 'link_review'): 21, ('catalog', 'link_down'): 1,
