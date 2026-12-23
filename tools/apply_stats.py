@@ -221,7 +221,8 @@ def main(root):
         ], must=False)
 
     for page in ('index.html', 'about.html', 'catalog/index.html',
-                 'studies/index.html', 'studies/tools.html'):
+                 'studies/index.html', 'studies/tools.html',
+                 'why.html', 'compare.html'):
         if os.path.exists(page):
             refresh_fallbacks(page, stats)
 
