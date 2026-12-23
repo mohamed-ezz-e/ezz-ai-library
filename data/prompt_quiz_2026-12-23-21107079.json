@@ -1,0 +1,56 @@
+{
+ "batch": "Prompt record 1 — برومبت اختبار قصير بتصحيح آلي (2026-12-23)",
+ "note": "سجل برومبت واحد. نص البرومبت كامل في prompt_ar و prompt_en داخل الكارت، والشرط الأساسي إن المعلم يراجع المفتاح قبل التوزيع.",
+ "items": [
+  {
+   "url": "https://promptak.blogspot.com/2026/12/short-quiz-prompt-auto-grading.html",
+   "cat": {
+    "sec": "EDU",
+    "sub": "أدوات المعلمين",
+    "name": "برومبت اختبار قصير بتصحيح آلي وتقرير لكل تلميذ",
+    "en": "Short Quiz Prompt with Auto-Grading and Per-Student Report",
+    "desc": "سجل برومبت عربي جاهز للنسخ: يبني اختبارًا قصيرًا (اختيار من متعدد وصح/خطأ وإكمال فراغ) بدرجة وصعوبة ومهارة لكل سؤال، ويخرج مفتاح إجابة بصيغة JSON صحيحة، ثم يصحح إجابات التلاميذ بالمعرّفات ويصنّف كل خطأ (مفاهيمي/حسابي/قراءة/فارغة) ويكتب تقريرًا فرديًا وملخصًا للفصل. المجال: التعليم والتقويم. اللغة: العربية ونسخة إنجليزية. المدخلات: المادة والمستوى وعنوان الدرس وعدد الأسئلة وتوزيع الأنماط ثم إجابات التلاميذ بالمعرّفات. المخرجات: جدول أسئلة ومفتاح JSON وجدول درجات وأخطاء مصنّفة وتقارير فردية وملخص فصل. النسخة دي مصححة: قواعد تطبيع للإجابات (٧٥٪ = 75% = 0.75 = خمسة وسبعين) ومفتاح JSON سليم وتثبيت المفتاح بين الرسائل. المصدر: promptak.blogspot.com — أ.عبد الحميد. تحقق: ٢٣ ديسمبر ٢٠٢٦ بتجربة فعلية على Gemini.",
+    "country": "global",
+    "lang": "ar",
+    "type": "برومبت",
+    "cost": "free",
+    "terms": "مجاني بالكامل · بدون حساب · شغال على أي نموذج · راجع مفتاح الإجابة قبل التوزيع",
+    "checked": "2026-12-23",
+    "link": "works",
+    "tier": "verified",
+    "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: البرومبت اتنفّذ فعليًا على Gemini في اختبار من ٥ أسئلة (رياضيات، سنة ثانية متوسط، النسبة المئوية). التطبيع اشتغل: S01 أجاب 25% وS02 ٢٥٪ وS03 ب على نفس السؤال وكلهم اتقبلوا صح، وS04 بإجابة فارغة واتسجلت «فارغة» مش صفر صامت. المفتاح فضل ثابت بين الرسائل بعد إضافة قاعدة التثبيت. المصدر: https://promptak.blogspot.com/2026/12/short-quiz-prompt-auto-grading.html",
+    "cost_ar": "مجاني",
+    "country_ar": "عالمي / غير محدد",
+    "lang_ar": "العربية",
+    "tier_ar": "متحقق في المكتبة",
+    "status3": "works",
+    "prompt_ar": "أنت مساعد تربوي خبير في تصميم أدوات التقويم وتحليل نتائج التلاميذ. المطلوب:\n\n1. أنشئ اختباراً قصيراً من [عدد] أسئلة في مادة [المادة] للمستوى [المستوى الدراسي]، حول الدرس: [عنوان الدرس].\n2. نوّع الأسئلة: [عدد] اختيار من متعدد، و[عدد] صح أو خطأ، و[عدد] أسئلة إكمال فراغ.\n3. لكل سؤال اذكر: نص السؤال، الخيارات (إن وجدت)، الإجابة الصحيحة، الدرجة، مستوى الصعوبة (سهل/متوسط/صعب)، والمهارة التي يقيسها.\n4. اكتب الأسئلة بلغة واضحة تناسب المستوى، دون أخطاء علمية أو لغوية.\n5. أخرج مفتاح التصحيح بصيغة JSON صحيحة، كل عنصر فيه كائن بالمفاتيح question_id (نص) و correct_answer (نص) و points (رقم)، بهذا الشكل:\n[{\"question_id\": \"1\", \"correct_answer\": \"ج\", \"points\": 2}]\n6. ثبّت مفتاح الإجابة: استخدم نفس المفتاح اللي أنتجته في الخطوة 5 حرفياً في كل تصحيح لاحق، ومتعيدش اشتقاقه أو تعدّله. ولو لقيت خطأ في المفتاح، اذكر ملاحظة منفصلة بيه من غير ما تغيّر درجات التلاميذ.\n7. قبل أي مقارنة طبّق قواعد تطبيع الإجابات حرفياً:\n   - اعتبر «٧٥٪» و«75%» و«0.75» و«75» و«خمسة وسبعين بالمئة» إجابة واحدة.\n   - وحّد الأرقام العربية الهندية (٠١٢٣٤٥٦٧٨٩) مع الأرقام اللاتينية.\n   - وحّد الفاصلة العربية «٫» والنقطة «.» كفاصلة عشرية، واحذف فاصل الآلاف.\n   - تجاهل المسافات الزائدة، وحالة الحروف في الإنجليزية، والتشكيل في العربية.\n   - اعتبر «صح/خطأ» و«صحيح/خطأ» و«true/false» و«نعم/لا» مكافئة بحسب نوع السؤال.\n   - الإجابة الفارغة تُسجَّل «فارغة» ولا تُحسب صفراً صامتاً، وتُذكر صريحاً في التقرير.\n8. عندما أرسل إجابات التلاميذ بمعرّفات مجهولة (مثل S01 وS02)، قارنها بالمفتاح بعد التطبيع وأعطني: الدرجة النهائية والنسبة المئوية لكل تلميذ، ولكل إجابة خاطئة رقم السؤال والإجابة الصحيحة وإجابة التلميذ ونوع الخطأ (مفاهيمي، حسابي، قراءة، أو فارغة).\n9. أنشئ تقريراً فردياً لكل تلميذ لا يتجاوز خمسة أسطر: نقطة قوة، ونقطة ضعف، وتوصية مراجعة واحدة.\n10. أنشئ ملخصاً للفصل: المعدل العام، وأكثر ثلاثة أسئلة خطأً (واذكر التعادل صريحاً إن وجد)، وأكثر ثلاثة مفاهيم تحتاج إعادة شرح.\n\nالقيود: لا تذكر أسماء التلاميذ في أي مخرج، واعرض النتائج في جداول Markdown منظمة، واختم بتنبيه أن مفتاح الإجابة يجب أن يراجعه المعلم قبل التوزيع.",
+    "prompt_en": "You are an expert educational assessment assistant. Task:\n\n1. Create a short quiz of [number] questions for [subject], [grade level], based on the lesson \"[lesson title]\".\n2. Question mix: [X] multiple-choice, [Y] true/false, [Z] fill-in-the-blank.\n3. For each question provide: the question text, options (if any), the correct answer, points, difficulty (easy/medium/hard), and the skill it measures.\n4. Use clear, age-appropriate language with no factual or grammatical errors.\n5. Output the answer key as valid JSON: an array of objects with the keys question_id (string), correct_answer (string), points (number), for example:\n[{\"question_id\": \"1\", \"correct_answer\": \"C\", \"points\": 2}]\n6. Lock the answer key: use exactly the key you produced in step 5 for every later grading, and never re-derive or change it. If you spot an error in the key, note it separately without changing any student score.\n7. Before any comparison, apply these answer-normalisation rules exactly:\n   - Treat \"75%\", \"0.75\", \"75\", and \"seventy-five percent\" as the same answer.\n   - Convert Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩) to Latin digits.\n   - Treat the Arabic decimal separator \"٫\" and \".\" as the same decimal point, and strip thousands separators.\n   - Ignore extra whitespace, letter case in English, and Arabic diacritics.\n   - Treat \"true/false\", \"صح/خطأ\", and \"yes/no\" as equivalent according to the question type.\n   - Record a blank answer as \"blank\" rather than a silent zero, and state it explicitly in the report.\n8. When I send student answers identified only by codes (e.g., S01, S02), compare each against the key after normalisation and return: total score and percentage per student; for each wrong answer, the question number, correct answer, the student's answer, and the error type (conceptual, calculation, reading, or blank).\n9. Write a short individual report per student (max 5 lines): one strength, one weakness, and one recommended review topic.\n10. Write a class summary: average score, the three most-missed questions (state ties explicitly), and the three concepts that need re-teaching.\n\nConstraints: do not include student names in any output, present results in organised Markdown tables, and end by reminding the teacher to review the answer key before distributing the quiz.",
+    "fields": {
+     "المجال": "التعليم والتقويم",
+     "اللغة": "العربية (مع نسخة إنجليزية)",
+     "المدخلات": "المادة، المستوى الدراسي، عنوان الدرس، عدد الأسئلة وتوزيع الأنماط، ثم إجابات التلاميذ بمعرّفات مجهولة",
+     "المخرجات": "جدول أسئلة (نص/خيارات/إجابة/درجة/صعوبة/مهارة) + مفتاح إجابة JSON + جدول درجات ونسب + جدول أخطاء مصنّفة + تقرير فردي ٥ أسطر + ملخص فصل",
+     "المصدر": "promptak.blogspot.com — أ.عبد الحميد",
+     "تاريخ التحقق": "٢٣ ديسمبر ٢٠٢٦",
+     "الرابط": "https://promptak.blogspot.com/2026/12/short-quiz-prompt-auto-grading.html"
+    }
+   },
+   "lib": {
+    "n": "برومبت اختبار قصير بتصحيح آلي وتقرير لكل تلميذ",
+    "e": "Short Quiz Prompt with Auto-Grading and Per-Student Report",
+    "s": "education",
+    "c": "teachers",
+    "d": "سجل برومبت عربي لبناء اختبار قصير وتصحيحه آليًا: أسئلة متنوعة بمهارة ودرجة لكل سؤال، مفتاح JSON، تصنيف الأخطاء (مفاهيمي/حسابي/قراءة/فارغة)، تقرير لكل تلميذ وملخص فصل. النسخة مصححة بقواعد تطبيع (٧٥٪ = 75% = 0.75) ومفتاح JSON سليم.",
+    "u": "https://promptak.blogspot.com/2026/12/short-quiz-prompt-auto-grading.html",
+    "t": "برومبت",
+    "l": "عربي",
+    "f": "مجاني بالكامل",
+    "r": false,
+    "v": "2026-12-23",
+    "st": "تم التحقق",
+    "hot": false
+   }
+  }
+ ]
+}

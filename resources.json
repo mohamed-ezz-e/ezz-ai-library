@@ -3,7 +3,7 @@
   "title": "مكتبة عز للذكاء الاصطناعي",
   "version": "1.0",
   "updated": "2026-12-20",
-  "count": 698
+  "count": 699
  },
  "sections": [
   {
@@ -327,7 +327,7 @@
      "title": "الدورات المجانية والشهادات"
     }
    ],
-   "count": 71
+   "count": 72
   },
   {
    "id": "engineering",
@@ -11964,6 +11964,24 @@
    "id": "classcentral-com",
    "terms": "مجانية دائمة · شهادات مجانية متاحة",
    "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦ من classcentral.com: «Free courses from tech giants — 10,000+ free courses and certificates from Google, Microsoft, Amazon, IBM and Meta» + قسم Free certificates"
+  },
+  {
+   "n": "برومبت اختبار قصير بتصحيح آلي وتقرير لكل تلميذ",
+   "e": "Short Quiz Prompt with Auto-Grading and Per-Student Report",
+   "s": "education",
+   "c": "teachers",
+   "d": "سجل برومبت عربي لبناء اختبار قصير وتصحيحه آليًا: أسئلة متنوعة بمهارة ودرجة لكل سؤال، مفتاح JSON، تصنيف الأخطاء (مفاهيمي/حسابي/قراءة/فارغة)، تقرير لكل تلميذ وملخص فصل. النسخة مصححة بقواعد تطبيع (٧٥٪ = 75% = 0.75) ومفتاح JSON سليم.",
+   "u": "https://promptak.blogspot.com/2026/12/short-quiz-prompt-auto-grading.html",
+   "t": "برومبت",
+   "l": "عربي",
+   "f": "مجاني بالكامل",
+   "r": false,
+   "v": "2026-12-23",
+   "st": "تم التحقق",
+   "hot": false,
+   "id": "promptak-blogspot-com-2026-12-short-quiz-prompt-auto-grading-html",
+   "terms": "مجاني بالكامل · بدون حساب · شغال على أي نموذج · راجع مفتاح الإجابة قبل التوزيع",
+   "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: البرومبت اتنفّذ فعليًا على Gemini في اختبار من ٥ أسئلة (رياضيات، سنة ثانية متوسط، النسبة المئوية). التطبيع اشتغل: S01 أجاب 25% وS02 ٢٥٪ وS03 ب على نفس السؤال وكلهم اتقبلوا صح، وS04 بإجابة فارغة واتسجلت «فارغة» مش صفر صامت. المفتاح فضل ثابت بين الرسائل بعد إضافة قاعدة التثبيت. المصدر: https://promptak.blogspot.com/2026/12/short-quiz-prompt-auto-grading.html"
   },
   {
    "id": "management-study-guide",
