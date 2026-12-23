@@ -21,7 +21,10 @@ DATA = os.path.join(ROOT, 'catalog', 'data', 'catalog.json')
 PAGE = os.path.join(ROOT, 'catalog', 'about.html')
 
 AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
-STATE = {'live': 'متاح', 'partial': 'قيد التعبئة', 'empty': 'قيد التعبئة'}
+# «مكتمل» = ٢٠ مصدرًا فأكثر (هدف الطبقة أ)، وما دونه «قيد التعبئة». القرار من المالك
+# ٢٤ ديسمبر، والرقم مولَّد من البيانات لا مكتوب.
+TARGET = 20
+STATE = {'live': 'مكتمل', 'partial': 'قيد التعبئة', 'empty': 'قيد التعبئة'}
 
 
 def ar(n):
@@ -31,7 +34,7 @@ def ar(n):
 def rows(sections):
     out = []
     for s in sorted(sections, key=lambda x: x['n']):
-        state = STATE.get(s.get('status'), 'قيد التعبئة')
+        state = STATE.get(s.get('status'), 'قيد التعبئة') if s['count'] >= TARGET else 'قيد التعبئة'
         out.append(
             '<tr><td>%s</td><td><a href="s/%s.html">%s</a></td><td>%s</td><td>%s</td>'
             '<td>%s</td><td>%s</td><td>%s</td></tr>'
