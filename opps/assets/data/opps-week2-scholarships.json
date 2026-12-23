@@ -145,7 +145,8 @@
         "phd",
         "arab"
       ],
-      "featured": true
+      "featured": true,
+      "sector": "university"
     },
     {
       "id": "eg-feds-french-doctoral-2026-27",
@@ -295,7 +296,8 @@
         "phd",
         "research"
       ],
-      "featured": true
+      "featured": true,
+      "sector": "gov"
     },
     {
       "id": "si-global-professionals-2027",
@@ -443,7 +445,8 @@
         "upcoming",
         "egypt_eligible"
       ],
-      "featured": true
+      "featured": true,
+      "sector": "gov"
     },
     {
       "id": "deai-emjm-2027",
@@ -583,7 +586,8 @@
         "ai",
         "deadline_soon"
       ],
-      "featured": false
+      "featured": false,
+      "sector": "university"
     },
     {
       "id": "gem-emjm-2027",
@@ -726,7 +730,8 @@
         "master",
         "deadline_soon"
       ],
-      "featured": false
+      "featured": false,
+      "sector": "university"
     }
   ]
 }
