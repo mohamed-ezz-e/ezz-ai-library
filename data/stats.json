@@ -8,33 +8,33 @@
     "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
   "library": {
-    "resources": 770,
+    "resources": 767,
     "sections": 13,
     "subcategories": 122,
-    "free_count": 768,
+    "free_count": 765,
     "paid_count": 2,
     "unknown_cost_count": 0,
     "free_share": 99,
-    "free_basis_ar": "٧٦٨ من ٧٧٠ موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ و٢ مدفوع و٠ غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها.",
+    "free_basis_ar": "٧٦٥ من ٧٦٧ موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ و٢ مدفوع و٠ غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها.",
     "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٣ مكتبة متخصصة",
     "updated": "2026-12-20",
     "ui_sections": 17,
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 1197,
+    "records": 1194,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 1072,
+    "verified": 1069,
     "checked": 125,
     "pending_links": 54,
-    "link_works": 1175,
+    "link_works": 1172,
     "link_review": 21,
     "link_down": 1,
     "cost_free": 729,
-    "cost_free_partial": 324,
+    "cost_free_partial": 321,
     "cost_paid": 30,
     "cost_conditional": 12,
     "cost_unknown": 102,
@@ -69,10 +69,10 @@
     "scope_ar": "مكتبة الأدب والفكر والثقافة والإبداع: أعمال ومصادر أدبية وثقافية بلغات العالم"
   },
   "reconcile": {
-    "library_resources": 770,
-    "catalog_records": 1197,
-    "catalog_distinct_links": 1177,
-    "exact_link_matches": 766,
+    "library_resources": 767,
+    "catalog_records": 1194,
+    "catalog_distinct_links": 1174,
+    "exact_link_matches": 763,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -81,7 +81,7 @@
       "قوالب تقييم الأداء"
     ],
     "library_only": 0,
-    "catalog_only": 411,
+    "catalog_only": 412,
     "catalog_only_entries": 427,
     "shared_link_groups": 18,
     "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
@@ -111,7 +111,7 @@
   },
   "libraries": {
     "count": 17,
-    "resources": 1025,
+    "resources": 1022,
     "subcategories": 154,
     "note_ar": "١٧ مكتبة: ١٣ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
     "breakdown": [
@@ -119,7 +119,7 @@
         "id": "core",
         "name_ar": "المكتبات الأساسية",
         "libraries": 13,
-        "resources": 770,
+        "resources": 767,
         "subcategories": 122,
         "source": "data/canonical.json"
       },

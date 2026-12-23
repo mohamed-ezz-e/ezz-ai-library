@@ -665,10 +665,7 @@
     "AI-0045",
     "AI-0048",
     "AI-0049",
-    "AI-0050",
-    "AI-0051",
     "AI-0052",
-    "AI-0053",
     "AI-0054",
     "AI-0055",
     "AI-0056",
@@ -2133,10 +2130,7 @@
     "AI-0045",
     "AI-0048",
     "AI-0049",
-    "AI-0050",
-    "AI-0051",
     "AI-0052",
-    "AI-0053",
     "AI-0054",
     "AI-0055",
     "AI-0056",
@@ -4578,7 +4572,7 @@
      "sub": "إنشاء الصور",
      "name": "أدوبي فايرفلاي",
      "url": "https://firefly.adobe.com/",
-     "desc": "صور وتأثيرات من أدوبي، حساب جاهز.",
+     "desc": "صور وفيديو وصوت من أدوبي على نفس الحساب الجاهز: الخطة المجانية بتدي توليد يومي محدود للصور والفيديو (فيديو ٥ ثواني بحدود)، والتوليد بيستهلك كريديت، وفيه محرر فيديو متعدد المسارات وترجمة صوت وفيديو. متحقق ٢٣ ديسمبر ٢٠٢٦.",
      "country": "global",
      "lang": "en",
      "type": "أداة",
@@ -5223,7 +5217,7 @@
      "sec": "AI",
      "sub": "صناعة الفيديو",
      "name": "أوبس كليب",
-     "url": "https://www.opusclip.com",
+     "url": "https://www.opus.pro/",
      "desc": "تقطيع الفيديو الطويل إلى مقاطع قصيرة جاهزة للنشر.",
      "country": "global",
      "lang": "en",
@@ -5265,7 +5259,7 @@
     }
    },
    "links": [
-    "opusclip.com"
+    "opus.pro"
    ],
    "order": {
     "catalog": 33,
@@ -6035,122 +6029,6 @@
    }
   },
   {
-   "eid": "AI-0050",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "AI",
-     "sub": "صناعة الفيديو",
-     "name": "OpusClip",
-     "url": "https://www.opus.pro/",
-     "desc": "تقطيع الفيديوهات الطويلة لمقاطع قصيرة جاهزة للريلز مع ترجمة واضحة.",
-     "country": "global",
-     "lang": "en",
-     "type": "أداة",
-     "cost": "free_partial",
-     "checked": "2026-12-23",
-     "link": "carried",
-     "tier": "verified",
-     "en": "OpusClip",
-     "id": "AI-0050",
-     "secn": 1,
-     "cost_ar": "مجاني جزئيًا",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "صناعة الفيديو",
-      "أداة",
-      "مجاني جزئيًا"
-     ],
-     "added": "2026-12-15"
-    },
-    "library": {
-     "id": "opus-pro",
-     "n": "OpusClip",
-     "e": "OpusClip",
-     "s": "ai",
-     "c": "video",
-     "d": "تقطيع الفيديوهات الطويلة لمقاطع قصيرة جاهزة للريلز مع ترجمة واضحة.",
-     "u": "https://www.opus.pro/",
-     "t": "أداة",
-     "l": "إنجليزي",
-     "f": "خطة مجانية",
-     "r": true,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": false
-    }
-   },
-   "links": [
-    "opus.pro"
-   ],
-   "order": {
-    "catalog": 47,
-    "library": 47
-   }
-  },
-  {
-   "eid": "AI-0051",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "AI",
-     "sub": "صناعة الفيديو",
-     "name": "PixVerse",
-     "url": "https://app.pixverse.ai/",
-     "desc": "فيديو سريع بقوالب وتأثيرات جاهزة للريلز.",
-     "country": "global",
-     "lang": "en",
-     "type": "أداة",
-     "cost": "free_partial",
-     "checked": "2026-12-23",
-     "link": "carried",
-     "tier": "verified",
-     "en": "PixVerse",
-     "id": "AI-0051",
-     "secn": 1,
-     "cost_ar": "مجاني جزئيًا",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "صناعة الفيديو",
-      "أداة",
-      "مجاني جزئيًا"
-     ],
-     "added": "2026-12-15"
-    },
-    "library": {
-     "id": "app-pixverse-ai",
-     "n": "PixVerse",
-     "e": "PixVerse",
-     "s": "ai",
-     "c": "video",
-     "d": "فيديو سريع بقوالب وتأثيرات جاهزة للريلز.",
-     "u": "https://app.pixverse.ai/",
-     "t": "أداة",
-     "l": "إنجليزي",
-     "f": "خطة مجانية",
-     "r": true,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": false
-    }
-   },
-   "links": [
-    "app.pixverse.ai"
-   ],
-   "order": {
-    "catalog": 48,
-    "library": 48
-   }
-  },
-  {
    "eid": "AI-0052",
    "origin": "catalog",
    "match": "exact",
@@ -6206,64 +6084,6 @@
    "order": {
     "catalog": 49,
     "library": 49
-   }
-  },
-  {
-   "eid": "AI-0053",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "AI",
-     "sub": "صناعة الفيديو",
-     "name": "Vidogrid",
-     "url": "https://vidogrid.com/",
-     "desc": "منصة واحدة فيها Veo 3.1 وGrok وSeedance وKling وNano Banana برصيد واحد.",
-     "country": "global",
-     "lang": "en",
-     "type": "أداة",
-     "cost": "free_partial",
-     "checked": "2026-12-23",
-     "link": "carried",
-     "tier": "verified",
-     "en": "Vidogrid",
-     "id": "AI-0053",
-     "secn": 1,
-     "cost_ar": "مجاني جزئيًا",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "صناعة الفيديو",
-      "أداة",
-      "مجاني جزئيًا"
-     ],
-     "added": "2026-12-15"
-    },
-    "library": {
-     "id": "vidogrid-com",
-     "n": "Vidogrid",
-     "e": "Vidogrid",
-     "s": "ai",
-     "c": "video",
-     "d": "منصة واحدة فيها Veo 3.1 وGrok وSeedance وKling وNano Banana برصيد واحد.",
-     "u": "https://vidogrid.com/",
-     "t": "أداة",
-     "l": "إنجليزي",
-     "f": "خطة مجانية",
-     "r": true,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": false
-    }
-   },
-   "links": [
-    "vidogrid.com"
-   ],
-   "order": {
-    "catalog": 50,
-    "library": 50
    }
   },
   {
@@ -68191,10 +68011,10 @@
   }
  ],
  "counts": {
-  "entries": 1197,
-  "library_records": 770,
-  "catalog_records": 1197,
-  "matched_exact": 766,
+  "entries": 1194,
+  "library_records": 767,
+  "catalog_records": 1194,
+  "matched_exact": 763,
   "matched_by_name": 4,
   "library_only": 0,
   "shared_link_groups": 18
