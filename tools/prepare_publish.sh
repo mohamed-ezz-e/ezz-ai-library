@@ -14,4 +14,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 tools/gen_posters.py
 python3 tools/gen_feed.py
+# captions quote the same numbers as the posters, so they are rebuilt from the
+# data here too: a caption can never go out with yesterday's totals.
+python3 tools/sync_queue_numbers.py
 bash tools/check_canonical.sh
