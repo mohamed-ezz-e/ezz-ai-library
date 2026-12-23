@@ -8,30 +8,30 @@
     "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
   "library": {
-    "resources": 681,
+    "resources": 686,
     "sections": 12,
     "subcategories": 102,
     "free_share": 100,
-    "free_basis_ar": "كل الـ٦٨١ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
+    "free_basis_ar": "كل الـ٦٨٦ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
     "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٢ مكتبة متخصصة",
     "updated": "2026-12-20",
     "ui_sections": 16,
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 1081,
+    "records": 1086,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 956,
+    "verified": 961,
     "checked": 125,
     "pending_links": 54,
-    "link_works": 1059,
+    "link_works": 1064,
     "link_review": 21,
     "link_down": 1,
-    "cost_free": 620,
-    "cost_free_partial": 313,
+    "cost_free": 624,
+    "cost_free_partial": 314,
     "cost_paid": 33,
     "cost_conditional": 12,
     "cost_unknown": 103,
@@ -49,10 +49,10 @@
     "last_check_ar": "٢٣ ديسمبر ٢٠٢٦"
   },
   "reconcile": {
-    "library_resources": 681,
-    "catalog_records": 1081,
+    "library_resources": 686,
+    "catalog_records": 1086,
     "catalog_distinct_links": 954,
-    "exact_link_matches": 677,
+    "exact_link_matches": 682,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -70,7 +70,7 @@
   "pulse": {
     "window_start": "2026-12-16",
     "window_end": "2026-12-22",
-    "added_7d": 338,
+    "added_7d": 343,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
@@ -91,7 +91,7 @@
   },
   "libraries": {
     "count": 16,
-    "resources": 898,
+    "resources": 903,
     "subcategories": 134,
     "note_ar": "الـ16 مكتبة: ١١ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
     "breakdown": [
@@ -99,7 +99,7 @@
         "id": "core",
         "name_ar": "المكتبات الأساسية",
         "libraries": 12,
-        "resources": 681,
+        "resources": 686,
         "subcategories": 102,
         "source": "data/canonical.json"
       },
