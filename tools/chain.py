@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""The one regeneration order. Run this before every publish.
+
+Order matters: the feed is rebuilt after the posters and the queue captions (the
+feed carries their byte sizes and numbers), and the JSON-LD is written after the
+cards are prerendered (it counts them).
+
+    python3 tools/chain.py
+"""
+import subprocess
+import sys
+
+STEPS = [
+    ['python3', 'tools/gen_free_alt.py'],
+    ['python3', 'tools/gen_views.py', '.'],
+    ['python3', 'tools/build_stats.py', '.'],
+    ['python3', 'tools/apply_stats.py', '.'],
+    ['python3', 'tools/sync_numbers.py', '.'],
+    ['python3', 'tools/sync_notes.py'],
+    ['python3', 'tools/add_batch.py', '--sync-expect'],
+    ['python3', 'tools/gen_og.py'],
+    ['python3', 'tools/gen_posters.py'],
+    ['python3', 'tools/sync_queue_numbers.py'],
+    ['python3', 'tools/gen_feed_xml.py'],
+    ['python3', 'tools/gen_feed.py'],
+    ['python3', 'tools/gen_changelog.py'],
+    ['python3', 'tools/prerender_lists.py'],
+    ['python3', 'tools/gen_jsonld.py'],
+    ['python3', 'tools/gen_sitemap.py'],
+    ['python3', 'tools/gen_laws_index.py'],
+    ['python3', 'tools/gen_tasks.py'],
+    ['python3', 'tools/gen_lit.py'],
+]
+
+
+def main():
+    bad = 0
+    for cmd in STEPS:
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        tail = (r.stdout.strip().splitlines() or [''])[-1][:120]
+        print('%-34s rc=%d %s' % (' '.join(cmd[1:2]), r.returncode, tail))
+        if r.returncode:
+            bad += 1
+            print((r.stderr or r.stdout)[-400:])
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

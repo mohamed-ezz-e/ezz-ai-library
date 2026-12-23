@@ -5,35 +5,35 @@
 # recovery or migration only and is not part of this check.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-echo "== 1/17 view files reproduce byte-for-byte from the canonical database"
+echo "== 1/18 view files reproduce byte-for-byte from the canonical database"
 python3 tools/gen_views.py . --check
-echo "== 2/17 lossless roundtrip and every displayed number"
+echo "== 2/18 lossless roundtrip and every displayed number"
 python3 tools/verify_roundtrip.py .
-echo "== 3/17 sitemap matches the pages that exist"
+echo "== 3/18 sitemap matches the pages that exist"
 python3 tools/gen_sitemap.py . --check
-echo "== 4/17 feed.xml matches the current data"
+echo "== 4/18 feed.xml matches the current data"
 python3 tools/gen_feed_xml.py . --check
-echo "== 5/17 every displayed number comes from data/stats.json"
+echo "== 5/18 every displayed number comes from data/stats.json"
 python3 tools/sync_numbers.py . --check
-echo "== 6/17 section notice dates come from the data"
+echo "== 6/18 section notice dates come from the data"
 python3 tools/sync_notes.py --check
-echo "== 7/17 facebook feed matches the data and every card image exists"
+echo "== 7/18 facebook feed matches the data and every card image exists"
 python3 tools/gen_feed.py --check
-echo "== 8/17 post_queue caption numbers come from the data"
+echo "== 8/18 post_queue caption numbers come from the data"
 python3 tools/sync_queue_numbers.py --check
-echo "== 9/17 poster numbers come from the data and the images were not hand-edited"
+echo "== 9/18 poster numbers come from the data and the images were not hand-edited"
 python3 tools/check_posters.py
-echo "== 10/17 every paid card names its free alternative"
+echo "== 10/18 every paid card names its free alternative"
 python3 tools/check_free_alt.py
-echo "== 11/17 no resource is repeated across the library or the catalog"
+echo "== 11/18 no resource is repeated across the library or the catalog"
 python3 tools/check_dupes.py .
-echo "== 12/17 changelog.json matches the additions in the data"
+echo "== 12/18 changelog.json matches the additions in the data"
 python3 tools/gen_changelog.py . --check
-echo "== 13/17 every section has a share card and Open Graph tags"
+echo "== 13/18 every section has a share card and Open Graph tags"
 python3 tools/gen_og.py . --check
-echo "== 14/17 a partial-free card that states its limits states them with a source"
+echo "== 14/18 a partial-free card that states its limits states them with a source"
 python3 tools/check_free_facts.py .
-echo "== 15/17 the feeds and the runtime data files are never served from a cache"
+echo "== 15/18 the feeds and the runtime data files are never served from a cache"
 python3 - <<'CHK'
 import io, sys
 h = io.open('_headers', encoding='utf-8').read()
@@ -57,8 +57,10 @@ if stale:
     print('FAIL these data files can be cached: %s' % ', '.join(stale)); sys.exit(1)
 print('PASS both feeds are no-store and the runtime data files are no-cache on the CDN')
 CHK
-echo "== 16/17 every list page ships its cards in the HTML, not only in JS"
+echo "== 16/18 every list page ships its cards in the HTML, not only in JS"
 python3 tools/prerender_lists.py --check
-echo "== 17/17 every education path count equals the cards on its page"
+echo "== 17/18 every education path count equals the cards on its page"
 python3 tools/gen_edu_paths.py --check
+echo "== 18/18 every list page carries JSON-LD built from its own cards"
+python3 tools/gen_jsonld.py --check
 echo "OK: no drift"
