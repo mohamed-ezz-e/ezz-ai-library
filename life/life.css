@@ -29,6 +29,14 @@
 .svc td{color:#33415c}
 .svc .go{display:inline-block;margin-top:12px;background:#0A1A33;color:#fff;border-radius:10px;padding:9px 16px;text-decoration:none;font-size:13px}
 .svc .go:hover{background:#C8A45C;color:#0A1A33}
+.svc .go2{background:#fff;color:#0A1A33;border:1px solid #C8A45C;margin-right:8px}
+.svc .go2:hover{background:#C8A45C;color:#0A1A33}
+.aut{border:1px solid #E3E8F0;border-radius:16px;padding:18px;margin-bottom:14px;background:#fff}
+.aut h3{margin:0 0 4px;font-size:18px;color:#0A1A33}
+.aut table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.aut th,.aut td{border-top:1px dashed #E3E8F0;padding:7px 4px;text-align:right;vertical-align:top;line-height:1.7}
+.aut th{width:150px;color:#8a6a22;font-weight:600}
+.aut a{color:#0A1A33}
 .badge{font-size:12px;border-radius:999px;padding:3px 10px;background:#EAF6EC;color:#1d6b32;border:1px solid #cfe9d5}
 .badge.warn{background:#FBF5E6;color:#8a6a22;border-color:#EBDDB6}
 .note{background:#FBF7EC;border:1px solid #EBDDB6;border-radius:14px;padding:14px 16px;color:#5b4a1f;line-height:1.9;margin-top:18px;font-size:14px}
