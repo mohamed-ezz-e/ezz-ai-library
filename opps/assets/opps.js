@@ -55,7 +55,7 @@
   function nameOf(kind, id) { var x = map(kind + ':' + id); return x ? t(x) : id; }
 
   /* ---------- boot ---------- */
-  var FILES = ['lookups', 'opps-courses-a', 'opps-courses-b', 'opps-scholarships-a', 'opps-scholarships-b', 'opps-careers', 'opps-week2-scholarships', 'opps-week2-courses', 'opps-jobs', 'opps-jobs-2', 'opps-jobs-3', 'meta'];
+  var FILES = ['lookups', 'opps-courses-a', 'opps-courses-b', 'opps-scholarships-a', 'opps-scholarships-b', 'opps-careers', 'opps-week2-scholarships', 'opps-week2-courses', 'opps-jobs', 'opps-jobs-2', 'opps-jobs-3', 'opps-jobs-4', 'meta'];
 
   function fetchJSON(name) {
     return fetch('assets/data/' + name + '.json', { cache: 'no-cache' }).then(function (r) {
@@ -193,6 +193,8 @@
       '<h3><a href="opportunity.html?id=' + encodeURIComponent(o.id) + '">' + esc(t(o.name)) + '</a></h3>' +
       '<div class="org">' + esc(org ? t(org) : '') + ' — ' + esc(o.city || countryNames(o)) + '</div>' +
       '<p class="sum">' + esc(t(o.summary)) + '</p>' +
+      (o.kind === 'job' ? '<div class="pay">' + (lang === 'ar' ? 'الراتب: ' : 'Salary: ') +
+        (t(o.salary) ? esc(t(o.salary)) : '<span class="na">' + (lang === 'ar' ? 'غير معلن على المصدر' : 'Not stated at source') + '</span>') + '</div>' : '') +
       '<div class="foot">' +
         '<span class="deadline' + (soon ? ' soon' : '') + '">' + esc(deadlineText(o)) + '</span>' +
         '<span class="verified">' + (lang === 'ar' ? 'تحقق: ' : 'Checked: ') + esc(fmtDate(o.verified)) + '</span>' +

@@ -775,6 +775,62 @@
    "type": "intl",
    "country": null,
    "url": "https://careers.un.org/"
+  },
+  {
+   "id": "plastic-advanced",
+   "ar": "شركة تصنيع البلاستيك المتطورة",
+   "en": "Advanced Plastic Manufacturing Co.",
+   "type": "private",
+   "country": "eg",
+   "url": "https://egywork.labour.gov.eg/jobs"
+  },
+  {
+   "id": "top-red-line",
+   "ar": "توب ريد لاين للملابس والمنسوجات والتريكو الدائري",
+   "en": "Top Red Line for Garments & Knitwear",
+   "type": "private",
+   "country": "eg",
+   "url": "https://egywork.labour.gov.eg/jobs"
+  },
+  {
+   "id": "aman-microfinance",
+   "ar": "شركة أمان لتمويل المشروعات المتناهية الصغر",
+   "en": "Aman for Microfinance",
+   "type": "private",
+   "country": "eg",
+   "url": "https://egywork.labour.gov.eg/jobs"
+  },
+  {
+   "id": "city-stars",
+   "ar": "سيتي ستارز للإدارة والاستشارات العقارية",
+   "en": "City Stars for Real Estate Management & Consultancy",
+   "type": "private",
+   "country": "eg",
+   "url": "https://egywork.labour.gov.eg/jobs"
+  },
+  {
+   "id": "global-detergents",
+   "ar": "العالمية للمنظفات",
+   "en": "Global Detergents",
+   "type": "private",
+   "country": "eg",
+   "url": "https://egywork.labour.gov.eg/jobs"
+  },
+  {
+   "id": "sweet-girl",
+   "ar": "سويت جيرل للملابس",
+   "en": "Sweet Girl Garments",
+   "type": "private",
+   "country": "eg",
+   "url": "https://egywork.labour.gov.eg/jobs"
+  },
+  {
+   "id": "egywork-employer",
+   "ar": "جهة عمل غير معلنة على المنصة",
+   "en": "Employer not published on the platform",
+   "type": "private",
+   "country": "eg",
+   "url": "https://egywork.labour.gov.eg/jobs"
   }
  ],
  "sources": [
@@ -1056,6 +1112,14 @@
    "title_ar": "نظام التوظيف الرسمي للأمم المتحدة (UN Careers)",
    "url": "https://careers.un.org/",
    "publisher_ar": "الأمم المتحدة",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "src-egywork",
+   "class": "A",
+   "title_ar": "منصة العمل المصرية — وزارة العمل (إعلانات الوظائف الرسمية)",
+   "url": "https://egywork.labour.gov.eg/jobs",
+   "publisher_ar": "وزارة العمل — جمهورية مصر العربية",
    "checked": "2026-12-23"
   }
  ]
