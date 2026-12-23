@@ -2425,6 +2425,10 @@
     "UNI-13",
     "UNI-14",
     "UNI-15",
+    "UNI-16",
+    "UNI-17",
+    "UNI-18",
+    "UNI-19",
     "GRAD-0001",
     "GRAD-0002",
     "GRAD-0003",
@@ -2467,6 +2471,8 @@
     "SCH-20",
     "SCH-21",
     "SCH-22",
+    "SCH-23",
+    "SCH-24",
     "JOB-0001",
     "JOB-0002",
     "JOB-0003",
@@ -2490,6 +2496,10 @@
     "SME-0009",
     "SME-10",
     "SME-11",
+    "SME-12",
+    "SME-13",
+    "SME-14",
+    "SME-15",
     "LAW-0001",
     "LAW-0002",
     "LAW-0003",
@@ -2601,6 +2611,14 @@
     "FIN-8",
     "FIN-9",
     "FIN-10",
+    "FIN-11",
+    "FIN-12",
+    "FIN-13",
+    "FIN-14",
+    "FIN-15",
+    "FIN-16",
+    "FIN-17",
+    "FIN-18",
     "MKT-0001",
     "MKT-0002",
     "MKT-0003",
@@ -2824,6 +2842,10 @@
     "ENV-11",
     "ENV-12",
     "ENV-13",
+    "ENV-14",
+    "ENV-15",
+    "ENV-16",
+    "ENV-17",
     "TRAV-0001",
     "TRAV-0002",
     "TRAV-0003",
@@ -2875,6 +2897,7 @@
     "DIS-17",
     "DIS-18",
     "DIS-19",
+    "DIS-20",
     "GRAD-0007",
     "LANG-0035",
     "LANG-0036",
@@ -2887,6 +2910,12 @@
     "GRAD-12",
     "GRAD-13",
     "GRAD-14",
+    "GRAD-15",
+    "GRAD-16",
+    "GRAD-17",
+    "GRAD-18",
+    "GRAD-19",
+    "GRAD-20",
     "BOOK-0061",
     "BOOK-0062",
     "BOOK-0063",
@@ -2935,6 +2964,10 @@
     "JOB-0013",
     "JOB-14",
     "JOB-15",
+    "JOB-16",
+    "JOB-17",
+    "JOB-18",
+    "JOB-19",
     "AI-0108",
     "AI-0109",
     "SEC-0015",
@@ -2945,6 +2978,7 @@
     "SEC-17",
     "SEC-18",
     "SEC-19",
+    "SEC-20",
     "LANG-040",
     "LANG-041",
     "BOOK-085",
@@ -2999,6 +3033,13 @@
     "HLTH-0008",
     "HLTH-9",
     "HLTH-10",
+    "HLTH-11",
+    "HLTH-12",
+    "HLTH-13",
+    "HLTH-14",
+    "HLTH-15",
+    "HLTH-16",
+    "HLTH-17",
     "STAT-0008",
     "STAT-0009",
     "TRAV-0008",
@@ -3006,6 +3047,13 @@
     "TRAV-0010",
     "TRAV-11",
     "TRAV-12",
+    "TRAV-13",
+    "TRAV-14",
+    "TRAV-15",
+    "TRAV-16",
+    "TRAV-17",
+    "TRAV-18",
+    "TRAV-19",
     "EDU-0132",
     "EDU-0133",
     "EDU-0134",
@@ -3020,6 +3068,10 @@
     "STAT-0010",
     "STAT-11",
     "STAT-12",
+    "STAT-13",
+    "STAT-14",
+    "STAT-15",
+    "STAT-16",
     "MGT-0204",
     "AI-0114",
     "LANG-042",
@@ -21383,7 +21435,7 @@
     "euraxess.ec.europa.eu"
    ],
    "order": {
-    "catalog": 343
+    "catalog": 347
    }
   },
   {
@@ -21426,7 +21478,7 @@
     "gmac.com"
    ],
    "order": {
-    "catalog": 344
+    "catalog": 348
    }
   },
   {
@@ -21467,7 +21519,7 @@
     "mba.com"
    ],
    "order": {
-    "catalog": 345
+    "catalog": 349
    }
   },
   {
@@ -21511,7 +21563,7 @@
     "aacsb.edu"
    ],
    "order": {
-    "catalog": 346
+    "catalog": 350
    }
   },
   {
@@ -21563,7 +21615,7 @@
     "online.hbs.edu"
    ],
    "order": {
-    "catalog": 347
+    "catalog": 351
    }
   },
   {
@@ -21615,7 +21667,7 @@
     "imd.org"
    ],
    "order": {
-    "catalog": 348
+    "catalog": 352
    }
   },
   {
@@ -21659,7 +21711,7 @@
     "skillsbuild.org/learning-catalog"
    ],
    "order": {
-    "catalog": 349
+    "catalog": 353
    }
   },
   {
@@ -21703,7 +21755,7 @@
     "life-global.org/allcourses"
    ],
    "order": {
-    "catalog": 350
+    "catalog": 354
    }
   },
   {
@@ -21746,7 +21798,7 @@
     "alison.com/courses"
    ],
    "order": {
-    "catalog": 351
+    "catalog": 355
    }
   },
   {
@@ -21789,7 +21841,7 @@
     "netacad.com/courses/introduction-to-cybersecurity"
    ],
    "order": {
-    "catalog": 352
+    "catalog": 356
    }
   },
   {
@@ -21831,7 +21883,7 @@
     "learn.microsoft.com/ar-sa/training/paths/ai-concepts"
    ],
    "order": {
-    "catalog": 353
+    "catalog": 357
    }
   },
   {
@@ -21870,7 +21922,7 @@
     "accaglobal.com"
    ],
    "order": {
-    "catalog": 354
+    "catalog": 358
    }
   },
   {
@@ -21909,7 +21961,7 @@
     "cimaglobal.com"
    ],
    "order": {
-    "catalog": 355
+    "catalog": 359
    }
   },
   {
@@ -21948,7 +22000,7 @@
     "franklincovey.com"
    ],
    "order": {
-    "catalog": 356
+    "catalog": 360
    }
   },
   {
@@ -21995,7 +22047,7 @@
     "campuschina.org"
    ],
    "order": {
-    "catalog": 363
+    "catalog": 367
    }
   },
   {
@@ -22040,7 +22092,7 @@
     "eservices.cdm.edu.eg"
    ],
    "order": {
-    "catalog": 364
+    "catalog": 368
    }
   },
   {
@@ -22085,7 +22137,7 @@
     "turkiyeburslari.gov.tr"
    ],
    "order": {
-    "catalog": 365
+    "catalog": 369
    }
   },
   {
@@ -22130,7 +22182,7 @@
     "apply.stipendiumhungaricum.hu"
    ],
    "order": {
-    "catalog": 366
+    "catalog": 370
    }
   },
   {
@@ -22175,7 +22227,7 @@
     "application.epog.eu"
    ],
    "order": {
-    "catalog": 367
+    "catalog": 371
    }
   },
   {
@@ -22221,7 +22273,7 @@
     "apply.kaust.edu.sa/apply"
    ],
    "order": {
-    "catalog": 368
+    "catalog": 372
    }
   },
   {
@@ -22263,7 +22315,7 @@
     "fulbright.org"
    ],
    "order": {
-    "catalog": 369
+    "catalog": 373
    }
   },
   {
@@ -22303,7 +22355,7 @@
     "erasmus-plus.ec.europa.eu"
    ],
    "order": {
-    "catalog": 370
+    "catalog": 374
    }
   },
   {
@@ -22343,7 +22395,7 @@
     "education.ec.europa.eu/study-in-europe"
    ],
    "order": {
-    "catalog": 371
+    "catalog": 375
    }
   },
   {
@@ -22385,7 +22437,7 @@
     "campusfrance.org/en"
    ],
    "order": {
-    "catalog": 372
+    "catalog": 376
    }
   },
   {
@@ -22426,7 +22478,7 @@
     "studyinjapan.go.jp/en"
    ],
    "order": {
-    "catalog": 373
+    "catalog": 377
    }
   },
   {
@@ -22468,7 +22520,7 @@
     "studyinkorea.go.kr"
    ],
    "order": {
-    "catalog": 374
+    "catalog": 378
    }
   },
   {
@@ -22510,7 +22562,7 @@
     "cscuk.fcdo.gov.uk"
    ],
    "order": {
-    "catalog": 375
+    "catalog": 379
    }
   },
   {
@@ -22552,7 +22604,7 @@
     "educationusa.state.gov"
    ],
    "order": {
-    "catalog": 376
+    "catalog": 380
    }
   },
   {
@@ -22595,7 +22647,7 @@
     "worldbank.org/ext/en/careers/talent-programs/wbg-pioneers"
    ],
    "order": {
-    "catalog": 385
+    "catalog": 391
    }
   },
   {
@@ -22638,7 +22690,7 @@
     "nti.sci.eg"
    ],
    "order": {
-    "catalog": 386
+    "catalog": 392
    }
   },
   {
@@ -22683,7 +22735,7 @@
     "linkedin.com/jobs"
    ],
    "order": {
-    "catalog": 387
+    "catalog": 393
    }
   },
   {
@@ -22728,7 +22780,7 @@
     "wellfound.com/jobs"
    ],
    "order": {
-    "catalog": 388
+    "catalog": 394
    }
   },
   {
@@ -22793,7 +22845,7 @@
     "remoteok.com"
    ],
    "order": {
-    "catalog": 389,
+    "catalog": 395,
     "library": 470
    },
    "group": "remoteok.com"
@@ -22860,7 +22912,7 @@
     "remotive.com"
    ],
    "order": {
-    "catalog": 390,
+    "catalog": 396,
     "library": 494
    },
    "group": "remotive.com"
@@ -22903,7 +22955,7 @@
     "egywork.labour.gov.eg"
    ],
    "order": {
-    "catalog": 391
+    "catalog": 397
    }
   },
   {
@@ -22943,7 +22995,7 @@
     "eures.europa.eu"
    ],
    "order": {
-    "catalog": 392
+    "catalog": 398
    }
   },
   {
@@ -22983,7 +23035,7 @@
     "careers.un.org"
    ],
    "order": {
-    "catalog": 393
+    "catalog": 399
    }
   },
   {
@@ -23021,7 +23073,7 @@
     "reliefweb.int/jobs"
    ],
    "order": {
-    "catalog": 394
+    "catalog": 400
    }
   },
   {
@@ -23060,7 +23112,7 @@
     "gulftalent.com"
    ],
    "order": {
-    "catalog": 395
+    "catalog": 401
    }
   },
   {
@@ -23125,7 +23177,7 @@
     "peopleperhour.com"
    ],
    "order": {
-    "catalog": 396,
+    "catalog": 402,
     "library": 474
    },
    "group": "peopleperhour.com"
@@ -23170,7 +23222,7 @@
     "msme.eg"
    ],
    "order": {
-    "catalog": 397
+    "catalog": 403
    }
   },
   {
@@ -23213,7 +23265,7 @@
     "itida.gov.eg"
    ],
    "order": {
-    "catalog": 398
+    "catalog": 404
    }
   },
   {
@@ -23274,7 +23326,7 @@
     "flat6labs.com"
    ],
    "order": {
-    "catalog": 399,
+    "catalog": 405,
     "library": 207
    },
    "group": "flat6labs.com"
@@ -23320,7 +23372,7 @@
     "sba.gov"
    ],
    "order": {
-    "catalog": 400
+    "catalog": 406
    }
   },
   {
@@ -23361,7 +23413,7 @@
     "f6s.com"
    ],
    "order": {
-    "catalog": 401
+    "catalog": 407
    }
   },
   {
@@ -23402,7 +23454,7 @@
     "crunchbase.com"
    ],
    "order": {
-    "catalog": 402
+    "catalog": 408
    }
   },
   {
@@ -23445,7 +23497,7 @@
     "angellist.com"
    ],
    "order": {
-    "catalog": 403
+    "catalog": 409
    }
   },
   {
@@ -23489,7 +23541,7 @@
     "ycombinator.com"
    ],
    "order": {
-    "catalog": 404
+    "catalog": 410
    }
   },
   {
@@ -23533,7 +23585,7 @@
     "techstars.com"
    ],
    "order": {
-    "catalog": 405
+    "catalog": 411
    }
   },
   {
@@ -23577,7 +23629,7 @@
     "/law/labour.html"
    ],
    "order": {
-    "catalog": 408
+    "catalog": 418
    }
   },
   {
@@ -23621,7 +23673,7 @@
     "/law/social.html"
    ],
    "order": {
-    "catalog": 409
+    "catalog": 419
    }
   },
   {
@@ -23665,7 +23717,7 @@
     "/law/socialer.html"
    ],
    "order": {
-    "catalog": 410
+    "catalog": 420
    }
   },
   {
@@ -23706,7 +23758,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 411
+    "catalog": 421
    }
   },
   {
@@ -23747,7 +23799,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 412
+    "catalog": 422
    }
   },
   {
@@ -23788,7 +23840,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 413
+    "catalog": 423
    }
   },
   {
@@ -23829,7 +23881,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 414
+    "catalog": 424
    }
   },
   {
@@ -23873,7 +23925,7 @@
     "/law/localreg.html"
    ],
    "order": {
-    "catalog": 415
+    "catalog": 425
    }
   },
   {
@@ -23917,7 +23969,7 @@
     "/law/civil.html"
    ],
    "order": {
-    "catalog": 416
+    "catalog": 426
    }
   },
   {
@@ -23961,7 +24013,7 @@
     "/law/civilreg.html"
    ],
    "order": {
-    "catalog": 417
+    "catalog": 427
    }
   },
   {
@@ -24002,7 +24054,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 418
+    "catalog": 428
    }
   },
   {
@@ -24043,7 +24095,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 419
+    "catalog": 429
    }
   },
   {
@@ -24084,7 +24136,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 420
+    "catalog": 430
    }
   },
   {
@@ -24128,7 +24180,7 @@
     "/law/childreg.html"
    ],
    "order": {
-    "catalog": 421
+    "catalog": 431
    }
   },
   {
@@ -24169,7 +24221,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 422
+    "catalog": 432
    }
   },
   {
@@ -24213,7 +24265,7 @@
     "/law/financereg.html"
    ],
    "order": {
-    "catalog": 423
+    "catalog": 433
    }
   },
   {
@@ -24254,7 +24306,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 424
+    "catalog": 434
    }
   },
   {
@@ -24298,7 +24350,7 @@
     "/law/vatreg.html"
    ],
    "order": {
-    "catalog": 425
+    "catalog": 435
    }
   },
   {
@@ -24339,7 +24391,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 426
+    "catalog": 436
    }
   },
   {
@@ -24383,7 +24435,7 @@
     "/law/incometaxreg.html"
    ],
    "order": {
-    "catalog": 427
+    "catalog": 437
    }
   },
   {
@@ -24424,7 +24476,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 428
+    "catalog": 438
    }
   },
   {
@@ -24465,7 +24517,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 429
+    "catalog": 439
    }
   },
   {
@@ -24506,7 +24558,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 430
+    "catalog": 440
    }
   },
   {
@@ -24550,7 +24602,7 @@
     "/law/shopsreg.html"
    ],
    "order": {
-    "catalog": 431
+    "catalog": 441
    }
   },
   {
@@ -24591,7 +24643,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 432
+    "catalog": 442
    }
   },
   {
@@ -24635,7 +24687,7 @@
     "/law/taxprocreg.html"
    ],
    "order": {
-    "catalog": 433
+    "catalog": 443
    }
   },
   {
@@ -24679,7 +24731,7 @@
     "/law/labourdecrees.html"
    ],
    "order": {
-    "catalog": 434
+    "catalog": 444
    },
    "group": "/law/labourdecrees.html"
   },
@@ -24724,7 +24776,7 @@
     "/law/labourdecrees.html"
    ],
    "order": {
-    "catalog": 435
+    "catalog": 445
    },
    "group": "/law/labourdecrees.html"
   },
@@ -24769,7 +24821,7 @@
     "/law/socialdecrees.html"
    ],
    "order": {
-    "catalog": 436
+    "catalog": 446
    },
    "group": "/law/socialdecrees.html"
   },
@@ -24814,7 +24866,7 @@
     "/law/socialdecrees.html"
    ],
    "order": {
-    "catalog": 437
+    "catalog": 447
    },
    "group": "/law/socialdecrees.html"
   },
@@ -24859,7 +24911,7 @@
     "/law/socialdecrees.html"
    ],
    "order": {
-    "catalog": 438
+    "catalog": 448
    },
    "group": "/law/socialdecrees.html"
   },
@@ -24904,7 +24956,7 @@
     "/law/socialdecrees.html"
    ],
    "order": {
-    "catalog": 439
+    "catalog": 449
    },
    "group": "/law/socialdecrees.html"
   },
@@ -24949,7 +25001,7 @@
     "/law/labourdecrees.html"
    ],
    "order": {
-    "catalog": 440
+    "catalog": 450
    },
    "group": "/law/labourdecrees.html"
   },
@@ -24991,7 +25043,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 441
+    "catalog": 451
    }
   },
   {
@@ -25033,7 +25085,7 @@
     "elpai.idsc.gov.eg"
    ],
    "order": {
-    "catalog": 442
+    "catalog": 452
    }
   },
   {
@@ -25074,7 +25126,7 @@
     "elpai.idsc.gov.eg/generalsearch/legaldatabases?tab=legislation"
    ],
    "order": {
-    "catalog": 443
+    "catalog": 453
    }
   },
   {
@@ -25118,7 +25170,7 @@
     "alamiria.com/sec/home"
    ],
    "order": {
-    "catalog": 444
+    "catalog": 454
    }
   },
   {
@@ -25159,7 +25211,7 @@
     "mof.gov.eg/ar/legislation/legislation"
    ],
    "order": {
-    "catalog": 445
+    "catalog": 455
    }
   },
   {
@@ -25200,7 +25252,7 @@
     "laweg.net"
    ],
    "order": {
-    "catalog": 446
+    "catalog": 456
    }
   },
   {
@@ -25244,7 +25296,7 @@
     "parliament.gov.eg"
    ],
    "order": {
-    "catalog": 447
+    "catalog": 457
    }
   },
   {
@@ -25288,7 +25340,7 @@
     "esc.gov.eg"
    ],
    "order": {
-    "catalog": 448
+    "catalog": 458
    }
   },
   {
@@ -25328,7 +25380,7 @@
     "dar-alifta.org/ar"
    ],
    "order": {
-    "catalog": 449
+    "catalog": 459
    }
   },
   {
@@ -25369,7 +25421,7 @@
     "cc.gov.eg"
    ],
    "order": {
-    "catalog": 450
+    "catalog": 460
    }
   },
   {
@@ -25409,7 +25461,7 @@
     "elpai.idsc.gov.eg/services"
    ],
    "order": {
-    "catalog": 451
+    "catalog": 461
    }
   },
   {
@@ -25457,7 +25509,7 @@
     "sis.gov.eg"
    ],
    "order": {
-    "catalog": 453
+    "catalog": 463
    }
   },
   {
@@ -25502,7 +25554,7 @@
     "cabinet.gov.eg"
    ],
    "order": {
-    "catalog": 454
+    "catalog": 464
    }
   },
   {
@@ -25546,7 +25598,7 @@
     "momp.gov.eg"
    ],
    "order": {
-    "catalog": 455
+    "catalog": 465
    }
   },
   {
@@ -25590,7 +25642,7 @@
     "moj.gov.eg"
    ],
    "order": {
-    "catalog": 456
+    "catalog": 466
    }
   },
   {
@@ -25635,7 +25687,7 @@
     "msit.gov.eg"
    ],
    "order": {
-    "catalog": 457
+    "catalog": 467
    }
   },
   {
@@ -25680,7 +25732,7 @@
     "mcit.gov.eg"
    ],
    "order": {
-    "catalog": 458
+    "catalog": 468
    }
   },
   {
@@ -25725,7 +25777,7 @@
     "petroleum.gov.eg"
    ],
    "order": {
-    "catalog": 459
+    "catalog": 469
    }
   },
   {
@@ -25769,7 +25821,7 @@
     "mhuc.gov.eg"
    ],
    "order": {
-    "catalog": 460
+    "catalog": 470
    }
   },
   {
@@ -25814,7 +25866,7 @@
     "civilaviation.gov.eg"
    ],
    "order": {
-    "catalog": 461
+    "catalog": 471
    }
   },
   {
@@ -25859,7 +25911,7 @@
     "moa.gov.eg"
    ],
    "order": {
-    "catalog": 462
+    "catalog": 472
    }
   },
   {
@@ -25905,7 +25957,7 @@
     "moss.gov.eg"
    ],
    "order": {
-    "catalog": 463
+    "catalog": 473
    },
    "group": "moss.gov.eg"
   },
@@ -25950,7 +26002,7 @@
     "moc.gov.eg"
    ],
    "order": {
-    "catalog": 464
+    "catalog": 474
    }
   },
   {
@@ -25995,7 +26047,7 @@
     "mota.gov.eg"
    ],
    "order": {
-    "catalog": 465
+    "catalog": 475
    }
   },
   {
@@ -26040,7 +26092,7 @@
     "emys.gov.eg"
    ],
    "order": {
-    "catalog": 466
+    "catalog": 476
    }
   },
   {
@@ -26085,7 +26137,7 @@
     "mld.gov.eg"
    ],
    "order": {
-    "catalog": 467
+    "catalog": 477
    }
   },
   {
@@ -26130,7 +26182,7 @@
     "eeaa.gov.eg"
    ],
    "order": {
-    "catalog": 468
+    "catalog": 478
    }
   },
   {
@@ -26179,7 +26231,7 @@
     "psm.gov.eg"
    ],
    "order": {
-    "catalog": 469
+    "catalog": 479
    }
   },
   {
@@ -26225,7 +26277,7 @@
     "digital.gov.eg"
    ],
    "order": {
-    "catalog": 470
+    "catalog": 480
    }
   },
   {
@@ -26271,7 +26323,7 @@
     "jobs.caoa.gov.eg"
    ],
    "order": {
-    "catalog": 471
+    "catalog": 481
    }
   },
   {
@@ -26317,7 +26369,7 @@
     "shakwa.eg"
    ],
    "order": {
-    "catalog": 472
+    "catalog": 482
    }
   },
   {
@@ -26362,7 +26414,7 @@
     "mfa.gov.eg/ar"
    ],
    "order": {
-    "catalog": 473
+    "catalog": 483
    }
   },
   {
@@ -26407,7 +26459,7 @@
     "moi.gov.eg"
    ],
    "order": {
-    "catalog": 474
+    "catalog": 484
    }
   },
   {
@@ -26452,7 +26504,7 @@
     "mohp.gov.eg"
    ],
    "order": {
-    "catalog": 475
+    "catalog": 485
    }
   },
   {
@@ -26497,7 +26549,7 @@
     "mot.gov.eg"
    ],
    "order": {
-    "catalog": 476
+    "catalog": 486
    }
   },
   {
@@ -26543,7 +26595,7 @@
     "stdf.eg"
    ],
    "order": {
-    "catalog": 477
+    "catalog": 487
    }
   },
   {
@@ -26606,7 +26658,7 @@
     "coursera.org"
    ],
    "order": {
-    "catalog": 478,
+    "catalog": 488,
     "library": 225
    }
   },
@@ -26669,7 +26721,7 @@
     "ocw.mit.edu"
    ],
    "order": {
-    "catalog": 479,
+    "catalog": 489,
     "library": 226
    }
   },
@@ -26732,7 +26784,7 @@
     "edx.org"
    ],
    "order": {
-    "catalog": 480,
+    "catalog": 490,
     "library": 227
    }
   },
@@ -26794,7 +26846,7 @@
     "open.edu/openlearn"
    ],
    "order": {
-    "catalog": 481,
+    "catalog": 491,
     "library": 228
    }
   },
@@ -26856,7 +26908,7 @@
     "saylor.org"
    ],
    "order": {
-    "catalog": 482,
+    "catalog": 492,
     "library": 229
    }
   },
@@ -26915,7 +26967,7 @@
     "olc.worldbank.org"
    ],
    "order": {
-    "catalog": 483,
+    "catalog": 493,
     "library": 230
    }
   },
@@ -26974,7 +27026,7 @@
     "unitar.org"
    ],
    "order": {
-    "catalog": 484,
+    "catalog": 494,
     "library": 231
    }
   },
@@ -27035,7 +27087,7 @@
     "sdglearn.org"
    ],
    "order": {
-    "catalog": 485,
+    "catalog": 495,
     "library": 232
    }
   },
@@ -27095,7 +27147,7 @@
     "capmas.gov.eg"
    ],
    "order": {
-    "catalog": 486,
+    "catalog": 496,
     "library": 233
    }
   },
@@ -27157,7 +27209,7 @@
     "egypt.gov.eg"
    ],
    "order": {
-    "catalog": 487,
+    "catalog": 497,
     "library": 234
    }
   },
@@ -27220,7 +27272,7 @@
     "mped.gov.eg"
    ],
    "order": {
-    "catalog": 488,
+    "catalog": 498,
     "library": 235
    }
   },
@@ -27279,7 +27331,7 @@
     "ccl.org"
    ],
    "order": {
-    "catalog": 489,
+    "catalog": 499,
     "library": 236
    }
   },
@@ -27341,7 +27393,7 @@
     "shrm.org"
    ],
    "order": {
-    "catalog": 490,
+    "catalog": 500,
     "library": 237
    }
   },
@@ -27403,7 +27455,7 @@
     "ilo.org"
    ],
    "order": {
-    "catalog": 491,
+    "catalog": 501,
     "library": 238
    }
   },
@@ -27462,7 +27514,7 @@
     "asq.org"
    ],
    "order": {
-    "catalog": 492,
+    "catalog": 502,
     "library": 239
    }
   },
@@ -27521,7 +27573,7 @@
     "iso.org"
    ],
    "order": {
-    "catalog": 493,
+    "catalog": 503,
     "library": 240
    }
   },
@@ -27580,7 +27632,7 @@
     "nist.gov/baldrige"
    ],
    "order": {
-    "catalog": 494,
+    "catalog": 504,
     "library": 241
    }
   },
@@ -27639,7 +27691,7 @@
     "efqm.org"
    ],
    "order": {
-    "catalog": 495,
+    "catalog": 505,
     "library": 242
    }
   },
@@ -27698,7 +27750,7 @@
     "balancedscorecard.org"
    ],
    "order": {
-    "catalog": 496,
+    "catalog": 506,
     "library": 243
    }
   },
@@ -27757,7 +27809,7 @@
     "coso.org"
    ],
    "order": {
-    "catalog": 497,
+    "catalog": 507,
     "library": 244
    }
   },
@@ -27816,7 +27868,7 @@
     "iso.org/iso-31000-risk-management.html"
    ],
    "order": {
-    "catalog": 498,
+    "catalog": 508,
     "library": 245
    }
   },
@@ -27880,7 +27932,7 @@
     "mof.gov.eg"
    ],
    "order": {
-    "catalog": 499,
+    "catalog": 509,
     "library": 246
    }
   },
@@ -27938,7 +27990,7 @@
     "bernardmarr.com"
    ],
    "order": {
-    "catalog": 500,
+    "catalog": 510,
     "library": 247
    }
   },
@@ -27997,7 +28049,7 @@
     "data.oecd.org"
    ],
    "order": {
-    "catalog": 501,
+    "catalog": 511,
     "library": 248
    }
   },
@@ -28056,7 +28108,7 @@
     "kpi.org"
    ],
    "order": {
-    "catalog": 502,
+    "catalog": 512,
     "library": 249
    }
   },
@@ -28115,7 +28167,7 @@
     "transparency.org"
    ],
    "order": {
-    "catalog": 503,
+    "catalog": 513,
     "library": 250
    }
   },
@@ -28174,7 +28226,7 @@
     "publicadministration.un.org/egovkb"
    ],
    "order": {
-    "catalog": 504,
+    "catalog": 514,
     "library": 251
    }
   },
@@ -28233,7 +28285,7 @@
     "theiia.org"
    ],
    "order": {
-    "catalog": 505,
+    "catalog": 515,
     "library": 252
    }
   },
@@ -28292,7 +28344,7 @@
     "oecd.org"
    ],
    "order": {
-    "catalog": 506,
+    "catalog": 516,
     "library": 253
    }
   },
@@ -28333,7 +28385,7 @@
     "hbr.org"
    ],
    "order": {
-    "catalog": 507
+    "catalog": 517
    }
   },
   {
@@ -28372,7 +28424,7 @@
     "atlassian.com/team-playbook"
    ],
    "order": {
-    "catalog": 508
+    "catalog": 518
    }
   },
   {
@@ -28416,7 +28468,7 @@
     "cbe.org.eg"
    ],
    "order": {
-    "catalog": 509
+    "catalog": 519
    }
   },
   {
@@ -28458,7 +28510,7 @@
     "egx.com.eg"
    ],
    "order": {
-    "catalog": 510
+    "catalog": 520
    }
   },
   {
@@ -28502,7 +28554,7 @@
     "fra.gov.eg"
    ],
    "order": {
-    "catalog": 511
+    "catalog": 521
    }
   },
   {
@@ -28545,7 +28597,7 @@
     "worldbank.org"
    ],
    "order": {
-    "catalog": 512
+    "catalog": 522
    }
   },
   {
@@ -28588,7 +28640,7 @@
     "investor.gov"
    ],
    "order": {
-    "catalog": 513
+    "catalog": 523
    }
   },
   {
@@ -28630,7 +28682,7 @@
     "tradingview.com"
    ],
    "order": {
-    "catalog": 514
+    "catalog": 524
    }
   },
   {
@@ -28674,7 +28726,7 @@
     "lseg.com/en/data-analytics/products/workspace"
    ],
    "order": {
-    "catalog": 515
+    "catalog": 525
    }
   },
   {
@@ -28734,7 +28786,7 @@
     "skillshop.withgoogle.com"
    ],
    "order": {
-    "catalog": 519,
+    "catalog": 537,
     "library": 191
    }
   },
@@ -28792,7 +28844,7 @@
     "analytics.google.com/analytics/academy"
    ],
    "order": {
-    "catalog": 520,
+    "catalog": 538,
     "library": 192
    }
   },
@@ -28850,7 +28902,7 @@
     "semrush.com/academy"
    ],
    "order": {
-    "catalog": 521,
+    "catalog": 539,
     "library": 193
    }
   },
@@ -28908,7 +28960,7 @@
     "ahrefs.com/blog"
    ],
    "order": {
-    "catalog": 522,
+    "catalog": 540,
     "library": 194
    }
   },
@@ -28972,7 +29024,7 @@
     "facebook.com/business/learn"
    ],
    "order": {
-    "catalog": 523,
+    "catalog": 541,
     "library": 195
    }
   },
@@ -29033,7 +29085,7 @@
     "academy.hubspot.com"
    ],
    "order": {
-    "catalog": 524,
+    "catalog": 542,
     "library": 196
    }
   },
@@ -29091,7 +29143,7 @@
     "google.com/business"
    ],
    "order": {
-    "catalog": 525,
+    "catalog": 543,
     "library": 197
    }
   },
@@ -29149,7 +29201,7 @@
     "woocommerce.com"
    ],
    "order": {
-    "catalog": 526,
+    "catalog": 544,
     "library": 198
    }
   },
@@ -29207,7 +29259,7 @@
     "wix.com"
    ],
    "order": {
-    "catalog": 527,
+    "catalog": 545,
     "library": 199
    }
   },
@@ -29265,7 +29317,7 @@
     "buffer.com"
    ],
    "order": {
-    "catalog": 528,
+    "catalog": 546,
     "library": 200
    }
   },
@@ -29323,7 +29375,7 @@
     "business.facebook.com"
    ],
    "order": {
-    "catalog": 529,
+    "catalog": 547,
     "library": 201
    }
   },
@@ -29381,7 +29433,7 @@
     "metricool.com"
    ],
    "order": {
-    "catalog": 530,
+    "catalog": 548,
     "library": 202
    }
   },
@@ -29439,7 +29491,7 @@
     "copyblogger.com"
    ],
    "order": {
-    "catalog": 531,
+    "catalog": 549,
     "library": 203
    }
   },
@@ -29497,7 +29549,7 @@
     "blog.hubspot.com"
    ],
    "order": {
-    "catalog": 532,
+    "catalog": 550,
     "library": 204
    }
   },
@@ -29555,7 +29607,7 @@
     "neilpatel.com"
    ],
    "order": {
-    "catalog": 533,
+    "catalog": 551,
     "library": 205
    }
   },
@@ -29613,7 +29665,7 @@
     "payoneer.com"
    ],
    "order": {
-    "catalog": 534,
+    "catalog": 552,
     "library": 206
    }
   },
@@ -29675,7 +29727,7 @@
     "startupschool.org"
    ],
    "order": {
-    "catalog": 535,
+    "catalog": 553,
     "library": 208
    }
   },
@@ -29733,7 +29785,7 @@
     "wamda.com"
    ],
    "order": {
-    "catalog": 536,
+    "catalog": 554,
     "library": 209
    }
   },
@@ -29793,7 +29845,7 @@
     "investinegypt.gov.eg"
    ],
    "order": {
-    "catalog": 537,
+    "catalog": 555,
     "library": 210
    }
   },
@@ -29857,7 +29909,7 @@
     "gafi.gov.eg"
    ],
    "order": {
-    "catalog": 538,
+    "catalog": 556,
     "library": 211
    }
   },
@@ -29916,7 +29968,7 @@
     "msmeda.org.eg"
    ],
    "order": {
-    "catalog": 539,
+    "catalog": 557,
     "library": 212
    }
   },
@@ -29977,7 +30029,7 @@
     "notion.com"
    ],
    "order": {
-    "catalog": 540,
+    "catalog": 558,
     "library": 213
    }
   },
@@ -30038,7 +30090,7 @@
     "asana.com"
    ],
    "order": {
-    "catalog": 541,
+    "catalog": 559,
     "library": 214
    }
   },
@@ -30099,7 +30151,7 @@
     "trello.com"
    ],
    "order": {
-    "catalog": 542,
+    "catalog": 560,
     "library": 215
    }
   },
@@ -30160,7 +30212,7 @@
     "clickup.com"
    ],
    "order": {
-    "catalog": 543,
+    "catalog": 561,
     "library": 216
    }
   },
@@ -30221,7 +30273,7 @@
     "mindtools.com"
    ],
    "order": {
-    "catalog": 544,
+    "catalog": 562,
     "library": 217
    }
   },
@@ -30279,7 +30331,7 @@
     "bcg.com/publications"
    ],
    "order": {
-    "catalog": 545,
+    "catalog": 563,
     "library": 218
    }
   },
@@ -30337,7 +30389,7 @@
     "www2.deloitte.com/insights"
    ],
    "order": {
-    "catalog": 546,
+    "catalog": 564,
     "library": 219
    }
   },
@@ -30395,7 +30447,7 @@
     "mckinsey.com/featured-insights"
    ],
    "order": {
-    "catalog": 547,
+    "catalog": 565,
     "library": 220
    }
   },
@@ -30435,7 +30487,7 @@
     "ads.tiktok.com/business/learn"
    ],
    "order": {
-    "catalog": 548
+    "catalog": 566
    }
   },
   {
@@ -30477,7 +30529,7 @@
     "analytics.google.com"
    ],
    "order": {
-    "catalog": 549
+    "catalog": 567
    }
   },
   {
@@ -30515,7 +30567,7 @@
     "trends.google.com"
    ],
    "order": {
-    "catalog": 550
+    "catalog": 568
    }
   },
   {
@@ -30555,7 +30607,7 @@
     "semrush.com"
    ],
    "order": {
-    "catalog": 551
+    "catalog": 569
    }
   },
   {
@@ -30595,7 +30647,7 @@
     "ahrefs.com"
    ],
    "order": {
-    "catalog": 552
+    "catalog": 570
    }
   },
   {
@@ -30640,7 +30692,7 @@
     "shopify.com"
    ],
    "order": {
-    "catalog": 553
+    "catalog": 571
    }
   },
   {
@@ -30679,7 +30731,7 @@
     "hootsuite.com"
    ],
    "order": {
-    "catalog": 554
+    "catalog": 572
    }
   },
   {
@@ -30736,7 +30788,7 @@
     "engvid.com"
    ],
    "order": {
-    "catalog": 559,
+    "catalog": 577,
     "library": 355
    }
   },
@@ -30794,7 +30846,7 @@
     "perfect-english-grammar.com"
    ],
    "order": {
-    "catalog": 560,
+    "catalog": 578,
     "library": 356
    }
   },
@@ -30853,7 +30905,7 @@
     "dictionary.cambridge.org"
    ],
    "order": {
-    "catalog": 561,
+    "catalog": 579,
     "library": 357
    }
   },
@@ -30911,7 +30963,7 @@
     "youglish.com"
    ],
    "order": {
-    "catalog": 562,
+    "catalog": 580,
     "library": 358
    }
   },
@@ -30969,7 +31021,7 @@
     "talkpal.ai"
    ],
    "order": {
-    "catalog": 563,
+    "catalog": 581,
     "library": 359
    }
   },
@@ -31027,7 +31079,7 @@
     "busuu.com"
    ],
    "order": {
-    "catalog": 564,
+    "catalog": 582,
     "library": 360
    }
   },
@@ -31085,7 +31137,7 @@
     "learngerman.dw.com"
    ],
    "order": {
-    "catalog": 565,
+    "catalog": 583,
     "library": 361
    }
   },
@@ -31143,7 +31195,7 @@
     "loecsen.com"
    ],
    "order": {
-    "catalog": 566,
+    "catalog": 584,
     "library": 362
    }
   },
@@ -31201,7 +31253,7 @@
     "memrise.com"
    ],
    "order": {
-    "catalog": 567,
+    "catalog": 585,
     "library": 363
    }
   },
@@ -31259,7 +31311,7 @@
     "deepl.com/translator"
    ],
    "order": {
-    "catalog": 568,
+    "catalog": 586,
     "library": 364
    }
   },
@@ -31317,7 +31369,7 @@
     "almaany.com"
    ],
    "order": {
-    "catalog": 569,
+    "catalog": 587,
     "library": 365
    }
   },
@@ -31375,7 +31427,7 @@
     "translate.google.com"
    ],
    "order": {
-    "catalog": 570,
+    "catalog": 588,
     "library": 366
    }
   },
@@ -31433,7 +31485,7 @@
     "context.reverso.net"
    ],
    "order": {
-    "catalog": 571,
+    "catalog": 589,
     "library": 367
    }
   },
@@ -31491,7 +31543,7 @@
     "linguee.com"
    ],
    "order": {
-    "catalog": 572,
+    "catalog": 590,
     "library": 368
    }
   },
@@ -31549,7 +31601,7 @@
     "deepl.com/en"
    ],
    "order": {
-    "catalog": 573,
+    "catalog": 591,
     "library": 369
    }
   },
@@ -31613,7 +31665,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 574,
+    "catalog": 592,
     "library": 370
    }
   },
@@ -31675,7 +31727,7 @@
     "hindawi.org"
    ],
    "order": {
-    "catalog": 575,
+    "catalog": 593,
     "library": 371
    }
   },
@@ -31739,7 +31791,7 @@
     "archive.org"
    ],
    "order": {
-    "catalog": 576,
+    "catalog": 594,
     "library": 372
    }
   },
@@ -31801,7 +31853,7 @@
     "openlibrary.org"
    ],
    "order": {
-    "catalog": 577,
+    "catalog": 595,
     "library": 373
    }
   },
@@ -31860,7 +31912,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 578,
+    "catalog": 596,
     "library": 374
    }
   },
@@ -31919,7 +31971,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 579,
+    "catalog": 597,
     "library": 375
    }
   },
@@ -31978,7 +32030,7 @@
     "britishmuseum.org/collection"
    ],
    "order": {
-    "catalog": 580,
+    "catalog": 598,
     "library": 376
    }
   },
@@ -32036,7 +32088,7 @@
     "artsandculture.google.com"
    ],
    "order": {
-    "catalog": 581,
+    "catalog": 599,
     "library": 377
    }
   },
@@ -32095,7 +32147,7 @@
     "si.edu"
    ],
    "order": {
-    "catalog": 582,
+    "catalog": 600,
     "library": 378
    }
   },
@@ -32155,7 +32207,7 @@
     "bibalex.org"
    ],
    "order": {
-    "catalog": 583,
+    "catalog": 601,
     "library": 379
    }
   },
@@ -32213,7 +32265,7 @@
     "ted.com"
    ],
    "order": {
-    "catalog": 584,
+    "catalog": 602,
     "library": 380
    }
   },
@@ -32271,7 +32323,7 @@
     "bbc.com/arabic"
    ],
    "order": {
-    "catalog": 585,
+    "catalog": 603,
     "library": 381
    }
   },
@@ -32330,7 +32382,7 @@
     "ar.wikipedia.org"
    ],
    "order": {
-    "catalog": 586,
+    "catalog": 604,
     "library": 382
    }
   },
@@ -32370,7 +32422,7 @@
     "learningenglish.voanews.com"
    ],
    "order": {
-    "catalog": 587
+    "catalog": 605
    }
   },
   {
@@ -32409,7 +32461,7 @@
     "hellotalk.com"
    ],
    "order": {
-    "catalog": 588
+    "catalog": 606
    }
   },
   {
@@ -32448,7 +32500,7 @@
     "tandem.net"
    ],
    "order": {
-    "catalog": 589
+    "catalog": 607
    }
   },
   {
@@ -32493,7 +32545,7 @@
     "babbel.com"
    ],
    "order": {
-    "catalog": 590
+    "catalog": 608
    }
   },
   {
@@ -32538,7 +32590,7 @@
     "rosettastone.com"
    ],
    "order": {
-    "catalog": 591
+    "catalog": 609
    }
   },
   {
@@ -32595,7 +32647,7 @@
     "conjointly.com/kb"
    ],
    "order": {
-    "catalog": 592,
+    "catalog": 610,
     "library": 254
    }
   },
@@ -32654,7 +32706,7 @@
     "unesco.org/en/open-access"
    ],
    "order": {
-    "catalog": 593,
+    "catalog": 611,
     "library": 255
    }
   },
@@ -32714,7 +32766,7 @@
     "overleaf.com"
    ],
    "order": {
-    "catalog": 594,
+    "catalog": 612,
     "library": 256
    }
   },
@@ -32772,7 +32824,7 @@
     "thesiswhisperer.com"
    ],
    "order": {
-    "catalog": 595,
+    "catalog": 613,
     "library": 257
    }
   },
@@ -32837,7 +32889,7 @@
     "zotero.org"
    ],
    "order": {
-    "catalog": 596,
+    "catalog": 614,
     "library": 258
    }
   },
@@ -32895,7 +32947,7 @@
     "explainpaper.com"
    ],
    "order": {
-    "catalog": 597,
+    "catalog": 615,
     "library": 259
    }
   },
@@ -32953,7 +33005,7 @@
     "paperpal.com"
    ],
    "order": {
-    "catalog": 598,
+    "catalog": 616,
     "library": 260
    }
   },
@@ -33013,7 +33065,7 @@
     "rayyan.ai"
    ],
    "order": {
-    "catalog": 599,
+    "catalog": 617,
     "library": 261
    }
   },
@@ -33077,7 +33129,7 @@
     "connectedpapers.com"
    ],
    "order": {
-    "catalog": 600,
+    "catalog": 618,
     "library": 262
    }
   },
@@ -33135,7 +33187,7 @@
     "litmaps.com"
    ],
    "order": {
-    "catalog": 601,
+    "catalog": 619,
     "library": 263
    }
   },
@@ -33195,7 +33247,7 @@
     "mendeley.com"
    ],
    "order": {
-    "catalog": 602,
+    "catalog": 620,
     "library": 264
    }
   },
@@ -33263,7 +33315,7 @@
     "ekb.eg"
    ],
    "order": {
-    "catalog": 603,
+    "catalog": 621,
     "library": 265
    }
   },
@@ -33327,7 +33379,7 @@
     "scholar.google.com"
    ],
    "order": {
-    "catalog": 604,
+    "catalog": 622,
     "library": 266
    }
   },
@@ -33388,7 +33440,7 @@
     "arxiv.org"
    ],
    "order": {
-    "catalog": 605,
+    "catalog": 623,
     "library": 267
    }
   },
@@ -33449,7 +33501,7 @@
     "eric.ed.gov"
    ],
    "order": {
-    "catalog": 606,
+    "catalog": 624,
     "library": 268
    }
   },
@@ -33508,7 +33560,7 @@
     "academia.edu"
    ],
    "order": {
-    "catalog": 607,
+    "catalog": 625,
     "library": 269
    }
   },
@@ -33572,7 +33624,7 @@
     "openalex.org"
    ],
    "order": {
-    "catalog": 608,
+    "catalog": 626,
     "library": 270
    }
   },
@@ -33634,7 +33686,7 @@
     "pubmed.ncbi.nlm.nih.gov"
    ],
    "order": {
-    "catalog": 609,
+    "catalog": 627,
     "library": 271
    }
   },
@@ -33694,7 +33746,7 @@
     "base-search.net"
    ],
    "order": {
-    "catalog": 610,
+    "catalog": 628,
     "library": 272
    }
   },
@@ -33755,7 +33807,7 @@
     "doaj.org"
    ],
    "order": {
-    "catalog": 611,
+    "catalog": 629,
     "library": 273
    }
   },
@@ -33816,7 +33868,7 @@
     "doabooks.org"
    ],
    "order": {
-    "catalog": 612,
+    "catalog": 630,
     "library": 274
    }
   },
@@ -33874,7 +33926,7 @@
     "researchgate.net"
    ],
    "order": {
-    "catalog": 613,
+    "catalog": 631,
     "library": 275
    }
   },
@@ -33939,7 +33991,7 @@
     "semanticscholar.org"
    ],
    "order": {
-    "catalog": 614,
+    "catalog": 632,
     "library": 276
    }
   },
@@ -34000,7 +34052,7 @@
     "core.ac.uk"
    ],
    "order": {
-    "catalog": 615,
+    "catalog": 633,
     "library": 277
    }
   },
@@ -34058,7 +34110,7 @@
     "ssrn.com"
    ],
    "order": {
-    "catalog": 616,
+    "catalog": 634,
     "library": 278
    }
   },
@@ -34117,7 +34169,7 @@
     "owl.purdue.edu"
    ],
    "order": {
-    "catalog": 617,
+    "catalog": 635,
     "library": 279
    }
   },
@@ -34176,7 +34228,7 @@
     "apastyle.apa.org"
    ],
    "order": {
-    "catalog": 618,
+    "catalog": 636,
     "library": 280
    }
   },
@@ -34234,7 +34286,7 @@
     "mybib.com"
    ],
    "order": {
-    "catalog": 619,
+    "catalog": 637,
     "library": 281
    }
   },
@@ -34292,7 +34344,7 @@
     "citationmachine.net"
    ],
    "order": {
-    "catalog": 620,
+    "catalog": 638,
     "library": 282
    }
   },
@@ -34351,7 +34403,7 @@
     "zbib.org"
    ],
    "order": {
-    "catalog": 621,
+    "catalog": 639,
     "library": 283
    }
   },
@@ -34412,7 +34464,7 @@
     "jamovi.org"
    ],
    "order": {
-    "catalog": 622,
+    "catalog": 640,
     "library": 284
    }
   },
@@ -34471,7 +34523,7 @@
     "khanacademy.org/math/statistics-probability"
    ],
    "order": {
-    "catalog": 623,
+    "catalog": 641,
     "library": 285
    }
   },
@@ -34531,7 +34583,7 @@
     "statology.org"
    ],
    "order": {
-    "catalog": 624,
+    "catalog": 642,
     "library": 286
    }
   },
@@ -34593,7 +34645,7 @@
     "r-project.org"
    ],
    "order": {
-    "catalog": 625,
+    "catalog": 643,
     "library": 287
    }
   },
@@ -34654,7 +34706,7 @@
     "jasp-stats.org"
    ],
    "order": {
-    "catalog": 626,
+    "catalog": 644,
     "library": 288
    }
   },
@@ -34712,7 +34764,7 @@
     "typeform.com"
    ],
    "order": {
-    "catalog": 627,
+    "catalog": 645,
     "library": 289
    }
   },
@@ -34771,7 +34823,7 @@
     "kobotoolbox.org"
    ],
    "order": {
-    "catalog": 628,
+    "catalog": 646,
     "library": 290
    }
   },
@@ -34830,7 +34882,7 @@
     "limesurvey.org"
    ],
    "order": {
-    "catalog": 629,
+    "catalog": 647,
     "library": 291
    }
   },
@@ -34888,7 +34940,7 @@
     "docs.google.com/forms"
    ],
    "order": {
-    "catalog": 630,
+    "catalog": 648,
     "library": 292
    }
   },
@@ -34946,7 +34998,7 @@
     "scimagojr.com"
    ],
    "order": {
-    "catalog": 631,
+    "catalog": 649,
     "library": 293
    }
   },
@@ -35008,7 +35060,7 @@
     "orcid.org"
    ],
    "order": {
-    "catalog": 632,
+    "catalog": 650,
     "library": 294
    }
   },
@@ -35069,7 +35121,7 @@
     "thinkchecksubmit.org"
    ],
    "order": {
-    "catalog": 633,
+    "catalog": 651,
     "library": 295
    }
   },
@@ -35127,7 +35179,7 @@
     "retractionwatch.com"
    ],
    "order": {
-    "catalog": 634,
+    "catalog": 652,
     "library": 296
    }
   },
@@ -35186,7 +35238,7 @@
     "v2.sherpa.ac.uk/romeo"
    ],
    "order": {
-    "catalog": 635,
+    "catalog": 653,
     "library": 297
    }
   },
@@ -35227,7 +35279,7 @@
     "zenodo.org"
    ],
    "order": {
-    "catalog": 636
+    "catalog": 654
    }
   },
   {
@@ -35266,7 +35318,7 @@
     "link.springer.com"
    ],
    "order": {
-    "catalog": 637
+    "catalog": 655
    }
   },
   {
@@ -35307,7 +35359,7 @@
     "jstor.org"
    ],
    "order": {
-    "catalog": 638
+    "catalog": 656
    }
   },
   {
@@ -35346,7 +35398,7 @@
     "taylorfrancis.com"
    ],
    "order": {
-    "catalog": 639
+    "catalog": 657
    }
   },
   {
@@ -35389,7 +35441,7 @@
     "who.int"
    ],
    "order": {
-    "catalog": 640
+    "catalog": 658
    }
   },
   {
@@ -35432,7 +35484,7 @@
     "nhs.uk"
    ],
    "order": {
-    "catalog": 641
+    "catalog": 659
    }
   },
   {
@@ -35475,7 +35527,7 @@
     "medlineplus.gov"
    ],
    "order": {
-    "catalog": 642
+    "catalog": 660
    }
   },
   {
@@ -35518,7 +35570,7 @@
     "health.harvard.edu"
    ],
    "order": {
-    "catalog": 643
+    "catalog": 661
    }
   },
   {
@@ -35561,7 +35613,7 @@
     "headspace.com"
    ],
    "order": {
-    "catalog": 644
+    "catalog": 662
    }
   },
   {
@@ -35604,7 +35656,7 @@
     "noom.com"
    ],
    "order": {
-    "catalog": 645
+    "catalog": 663
    }
   },
   {
@@ -35661,7 +35713,7 @@
     "photopea.com"
    ],
    "order": {
-    "catalog": 646,
+    "catalog": 664,
     "library": 81
    }
   },
@@ -35719,7 +35771,7 @@
     "pixlr.com"
    ],
    "order": {
-    "catalog": 647,
+    "catalog": 665,
     "library": 82
    }
   },
@@ -35778,7 +35830,7 @@
     "gimp.org"
    ],
    "order": {
-    "catalog": 648,
+    "catalog": 666,
     "library": 83
    }
   },
@@ -35836,7 +35888,7 @@
     "cleanup.pictures"
    ],
    "order": {
-    "catalog": 649,
+    "catalog": 667,
     "library": 84
    }
   },
@@ -35895,7 +35947,7 @@
     "canva.com"
    ],
    "order": {
-    "catalog": 650,
+    "catalog": 668,
     "library": 85
    }
   },
@@ -35953,7 +36005,7 @@
     "adobe.com/express"
    ],
    "order": {
-    "catalog": 651,
+    "catalog": 669,
     "library": 86
    }
   },
@@ -36011,7 +36063,7 @@
     "create.vista.com"
    ],
    "order": {
-    "catalog": 652,
+    "catalog": 670,
     "library": 87
    }
   },
@@ -36070,7 +36122,7 @@
     "figma.com"
    ],
    "order": {
-    "catalog": 653,
+    "catalog": 671,
     "library": 88
    }
   },
@@ -36128,7 +36180,7 @@
     "smartmockups.com"
    ],
    "order": {
-    "catalog": 654,
+    "catalog": 672,
     "library": 89
    }
   },
@@ -36187,7 +36239,7 @@
     "freelogodesign.org"
    ],
    "order": {
-    "catalog": 655,
+    "catalog": 673,
     "library": 90
    }
   },
@@ -36245,7 +36297,7 @@
     "looka.com"
    ],
    "order": {
-    "catalog": 656,
+    "catalog": 674,
     "library": 91
    }
   },
@@ -36303,7 +36355,7 @@
     "shopify.com/tools/logo-maker"
    ],
    "order": {
-    "catalog": 657,
+    "catalog": 675,
     "library": 92
    }
   },
@@ -36361,7 +36413,7 @@
     "unsplash.com"
    ],
    "order": {
-    "catalog": 658,
+    "catalog": 676,
     "library": 93
    }
   },
@@ -36419,7 +36471,7 @@
     "pixabay.com"
    ],
    "order": {
-    "catalog": 659,
+    "catalog": 677,
     "library": 94
    }
   },
@@ -36477,7 +36529,7 @@
     "pexels.com"
    ],
    "order": {
-    "catalog": 660,
+    "catalog": 678,
     "library": 95
    }
   },
@@ -36535,7 +36587,7 @@
     "kaboompics.com"
    ],
    "order": {
-    "catalog": 661,
+    "catalog": 679,
     "library": 96
    }
   },
@@ -36593,7 +36645,7 @@
     "blackmagicdesign.com/products/davinciresolve"
    ],
    "order": {
-    "catalog": 662,
+    "catalog": 680,
     "library": 97
    }
   },
@@ -36652,7 +36704,7 @@
     "openshot.org"
    ],
    "order": {
-    "catalog": 663,
+    "catalog": 681,
     "library": 98
    }
   },
@@ -36711,7 +36763,7 @@
     "shotcut.org"
    ],
    "order": {
-    "catalog": 664,
+    "catalog": 682,
     "library": 99
    }
   },
@@ -36769,7 +36821,7 @@
     "clipchamp.com"
    ],
    "order": {
-    "catalog": 665,
+    "catalog": 683,
     "library": 100
    }
   },
@@ -36828,7 +36880,7 @@
     "kdenlive.org"
    ],
    "order": {
-    "catalog": 666,
+    "catalog": 684,
     "library": 101
    }
   },
@@ -36887,7 +36939,7 @@
     "blender.org"
    ],
    "order": {
-    "catalog": 667,
+    "catalog": 685,
     "library": 102
    }
   },
@@ -36945,7 +36997,7 @@
     "animaker.com"
    ],
    "order": {
-    "catalog": 668,
+    "catalog": 686,
     "library": 103
    }
   },
@@ -37003,7 +37055,7 @@
     "rive.app"
    ],
    "order": {
-    "catalog": 669,
+    "catalog": 687,
     "library": 104
    }
   },
@@ -37061,7 +37113,7 @@
     "lottiefiles.com"
    ],
    "order": {
-    "catalog": 670,
+    "catalog": 688,
     "library": 105
    }
   },
@@ -37119,7 +37171,7 @@
     "freepik.com"
    ],
    "order": {
-    "catalog": 671,
+    "catalog": 689,
     "library": 106
    }
   },
@@ -37177,7 +37229,7 @@
     "undraw.co"
    ],
    "order": {
-    "catalog": 672,
+    "catalog": 690,
     "library": 107
    }
   },
@@ -37235,7 +37287,7 @@
     "iconduck.com"
    ],
    "order": {
-    "catalog": 673,
+    "catalog": 691,
     "library": 108
    }
   },
@@ -37293,7 +37345,7 @@
     "fonts.google.com"
    ],
    "order": {
-    "catalog": 674,
+    "catalog": 692,
     "library": 109
    }
   },
@@ -37351,7 +37403,7 @@
     "storyset.com"
    ],
    "order": {
-    "catalog": 675,
+    "catalog": 693,
     "library": 110
    }
   },
@@ -37409,7 +37461,7 @@
     "flaticon.com"
    ],
    "order": {
-    "catalog": 676,
+    "catalog": 694,
     "library": 111
    }
   },
@@ -37467,7 +37519,7 @@
     "coverr.co"
    ],
    "order": {
-    "catalog": 677,
+    "catalog": 695,
     "library": 112
    }
   },
@@ -37525,7 +37577,7 @@
     "colorhunt.co"
    ],
    "order": {
-    "catalog": 678,
+    "catalog": 696,
     "library": 113
    }
   },
@@ -37583,7 +37635,7 @@
     "coolors.co"
    ],
    "order": {
-    "catalog": 679,
+    "catalog": 697,
     "library": 114
    }
   },
@@ -37641,7 +37693,7 @@
     "mixkit.co"
    ],
    "order": {
-    "catalog": 680,
+    "catalog": 698,
     "library": 115
    }
   },
@@ -37683,7 +37735,7 @@
     "audacityteam.org"
    ],
    "order": {
-    "catalog": 681
+    "catalog": 699
    }
   },
   {
@@ -37722,7 +37774,7 @@
     "obsproject.com"
    ],
    "order": {
-    "catalog": 682
+    "catalog": 700
    }
   },
   {
@@ -37779,7 +37831,7 @@
     "create.microsoft.com"
    ],
    "order": {
-    "catalog": 683,
+    "catalog": 701,
     "library": 403
    }
   },
@@ -37837,7 +37889,7 @@
     "template.net"
    ],
    "order": {
-    "catalog": 684,
+    "catalog": 702,
     "library": 404
    }
   },
@@ -37895,7 +37947,7 @@
     "vertex42.com"
    ],
    "order": {
-    "catalog": 685,
+    "catalog": 703,
     "library": 405
    }
   },
@@ -37953,7 +38005,7 @@
     "excel-easy.com"
    ],
    "order": {
-    "catalog": 686,
+    "catalog": 704,
     "library": 406
    }
   },
@@ -38012,7 +38064,7 @@
     "chandoo.org"
    ],
    "order": {
-    "catalog": 687,
+    "catalog": 705,
     "library": 407
    }
   },
@@ -38070,7 +38122,7 @@
     "pitch.com"
    ],
    "order": {
-    "catalog": 688,
+    "catalog": 706,
     "library": 408
    }
   },
@@ -38131,7 +38183,7 @@
     "slidesgo.com"
    ],
    "order": {
-    "catalog": 689,
+    "catalog": 707,
     "library": 409
    }
   },
@@ -38192,7 +38244,7 @@
     "slidescarnival.com"
    ],
    "order": {
-    "catalog": 690,
+    "catalog": 708,
     "library": 410
    }
   },
@@ -38252,7 +38304,7 @@
     "smartsheet.com/content/report-templates"
    ],
    "order": {
-    "catalog": 691,
+    "catalog": 709,
     "library": 411
    }
   },
@@ -38310,7 +38362,7 @@
     "bplans.com"
    ],
    "order": {
-    "catalog": 692,
+    "catalog": 710,
     "library": 412
    }
   },
@@ -38369,7 +38421,7 @@
     "score.org/resource/business-plan-template-startup-business"
    ],
    "order": {
-    "catalog": 693,
+    "catalog": 711,
     "library": 413
    }
   },
@@ -38429,7 +38481,7 @@
     "smartsheet.com/template-gallery/strategic-plan"
    ],
    "order": {
-    "catalog": 694,
+    "catalog": 712,
     "library": 414
    }
   },
@@ -38487,7 +38539,7 @@
     "projectmanager.com/templates"
    ],
    "order": {
-    "catalog": 695,
+    "catalog": 713,
     "library": 415
    }
   },
@@ -38547,7 +38599,7 @@
     "smartsheet.com/free-project-management-templates"
    ],
    "order": {
-    "catalog": 696,
+    "catalog": 714,
     "library": 416
    }
   },
@@ -38605,7 +38657,7 @@
     "trello.com/templates"
    ],
    "order": {
-    "catalog": 697,
+    "catalog": 715,
     "library": 417
    }
   },
@@ -38663,7 +38715,7 @@
     "canva.com/resumes/templates"
    ],
    "order": {
-    "catalog": 698,
+    "catalog": 716,
     "library": 418
    }
   },
@@ -38721,7 +38773,7 @@
     "overleaf.com/latex/templates/tagged/cv"
    ],
    "order": {
-    "catalog": 699,
+    "catalog": 717,
     "library": 419
    }
   },
@@ -38779,7 +38831,7 @@
     "novoresume.com"
    ],
    "order": {
-    "catalog": 700,
+    "catalog": 718,
     "library": 420
    }
   },
@@ -38837,7 +38889,7 @@
     "europass.europa.eu"
    ],
    "order": {
-    "catalog": 701,
+    "catalog": 719,
     "library": 421
    }
   },
@@ -38897,7 +38949,7 @@
     "smartsheet.com/free-employee-performance-review-templates"
    ],
    "order": {
-    "catalog": 702,
+    "catalog": 720,
     "library": 422
    }
   },
@@ -38955,7 +39007,7 @@
     "sessionlab.com/library"
    ],
    "order": {
-    "catalog": 703,
+    "catalog": 721,
     "library": 423
    }
   },
@@ -39015,7 +39067,7 @@
     "smartsheet.com/content/feasibility-study-templates"
    ],
    "order": {
-    "catalog": 704,
+    "catalog": 722,
     "library": 424
    }
   },
@@ -39054,7 +39106,7 @@
     "calendar.google.com"
    ],
    "order": {
-    "catalog": 705
+    "catalog": 723
    }
   },
   {
@@ -39092,7 +39144,7 @@
     "keep.google.com"
    ],
    "order": {
-    "catalog": 706
+    "catalog": 724
    }
   },
   {
@@ -39133,7 +39185,7 @@
     "libreoffice.org"
    ],
    "order": {
-    "catalog": 707
+    "catalog": 725
    }
   },
   {
@@ -39172,7 +39224,7 @@
     "workspace.google.com"
    ],
    "order": {
-    "catalog": 708
+    "catalog": 726
    }
   },
   {
@@ -39211,7 +39263,7 @@
     "microsoft.com/microsoft-365"
    ],
    "order": {
-    "catalog": 709
+    "catalog": 727
    }
   },
   {
@@ -39250,7 +39302,7 @@
     "monday.com"
    ],
    "order": {
-    "catalog": 710
+    "catalog": 728
    }
   },
   {
@@ -39289,7 +39341,7 @@
     "smartsheet.com"
    ],
    "order": {
-    "catalog": 711
+    "catalog": 729
    }
   },
   {
@@ -39330,7 +39382,7 @@
     "wordpress.org"
    ],
    "order": {
-    "catalog": 712
+    "catalog": 730
    }
   },
   {
@@ -39371,7 +39423,7 @@
     "wordpress.com"
    ],
    "order": {
-    "catalog": 713
+    "catalog": 731
    }
   },
   {
@@ -39410,7 +39462,7 @@
     "airtable.com"
    ],
    "order": {
-    "catalog": 714
+    "catalog": 732
    }
   },
   {
@@ -39449,7 +39501,7 @@
     "glideapps.com"
    ],
    "order": {
-    "catalog": 715
+    "catalog": 733
    }
   },
   {
@@ -39488,7 +39540,7 @@
     "softr.io"
    ],
    "order": {
-    "catalog": 716
+    "catalog": 734
    }
   },
   {
@@ -39527,7 +39579,7 @@
     "webflow.com"
    ],
    "order": {
-    "catalog": 717
+    "catalog": 735
    }
   },
   {
@@ -39566,7 +39618,7 @@
     "google.com/alerts"
    ],
    "order": {
-    "catalog": 718
+    "catalog": 736
    }
   },
   {
@@ -39605,7 +39657,7 @@
     "feedly.com"
    ],
    "order": {
-    "catalog": 719
+    "catalog": 737
    }
   },
   {
@@ -39644,7 +39696,7 @@
     "changedetection.io"
    ],
    "order": {
-    "catalog": 720
+    "catalog": 738
    }
   },
   {
@@ -39683,7 +39735,7 @@
     "search.google.com/search-console/about"
    ],
    "order": {
-    "catalog": 721
+    "catalog": 739
    }
   },
   {
@@ -39726,7 +39778,7 @@
     "python.org"
    ],
    "order": {
-    "catalog": 722
+    "catalog": 740
    }
   },
   {
@@ -39769,7 +39821,7 @@
     "jupyter.org"
    ],
    "order": {
-    "catalog": 723
+    "catalog": 741
    }
   },
   {
@@ -39809,7 +39861,7 @@
     "public.tableau.com"
    ],
    "order": {
-    "catalog": 724
+    "catalog": 742
    }
   },
   {
@@ -39857,7 +39909,7 @@
     "ibm.com/products/spss-statistics"
    ],
    "order": {
-    "catalog": 725
+    "catalog": 743
    }
   },
   {
@@ -39905,7 +39957,7 @@
     "stata.com"
    ],
    "order": {
-    "catalog": 726
+    "catalog": 744
    }
   },
   {
@@ -39946,7 +39998,7 @@
     "lumivero.com/products/nvivo"
    ],
    "order": {
-    "catalog": 727
+    "catalog": 745
    }
   },
   {
@@ -39987,7 +40039,7 @@
     "qualtrics.com"
    ],
    "order": {
-    "catalog": 728
+    "catalog": 746
    }
   },
   {
@@ -40029,7 +40081,7 @@
     "nrea.gov.eg"
    ],
    "order": {
-    "catalog": 729
+    "catalog": 747
    }
   },
   {
@@ -40070,7 +40122,7 @@
     "eea.europa.eu/en"
    ],
    "order": {
-    "catalog": 730
+    "catalog": 748
    }
   },
   {
@@ -40111,7 +40163,7 @@
     "cbd.int"
    ],
    "order": {
-    "catalog": 731
+    "catalog": 749
    }
   },
   {
@@ -40152,7 +40204,7 @@
     "unfccc.int"
    ],
    "order": {
-    "catalog": 732
+    "catalog": 750
    }
   },
   {
@@ -40193,7 +40245,7 @@
     "fao.org"
    ],
    "order": {
-    "catalog": 733
+    "catalog": 751
    }
   },
   {
@@ -40234,7 +40286,7 @@
     "fao.org/egypt/en"
    ],
    "order": {
-    "catalog": 734
+    "catalog": 752
    }
   },
   {
@@ -40275,7 +40327,7 @@
     "greenclimate.fund"
    ],
    "order": {
-    "catalog": 735
+    "catalog": 753
    }
   },
   {
@@ -40316,7 +40368,7 @@
     "worldbank.org/en/topic/climatechange"
    ],
    "order": {
-    "catalog": 736
+    "catalog": 754
    }
   },
   {
@@ -40357,7 +40409,7 @@
     "sdgs.un.org"
    ],
    "order": {
-    "catalog": 737
+    "catalog": 755
    }
   },
   {
@@ -40398,7 +40450,7 @@
     "gov.uk/browse/visas-immigration"
    ],
    "order": {
-    "catalog": 742
+    "catalog": 764
    }
   },
   {
@@ -40439,7 +40491,7 @@
     "gov.uk/check-uk-visa"
    ],
    "order": {
-    "catalog": 743
+    "catalog": 765
    }
   },
   {
@@ -40480,7 +40532,7 @@
     "immi.homeaffairs.gov.au"
    ],
    "order": {
-    "catalog": 744
+    "catalog": 766
    }
   },
   {
@@ -40521,7 +40573,7 @@
     "home-affairs.ec.europa.eu/index_en"
    ],
    "order": {
-    "catalog": 745
+    "catalog": 767
    }
   },
   {
@@ -40562,7 +40614,7 @@
     "enic-naric.net"
    ],
    "order": {
-    "catalog": 746
+    "catalog": 768
    }
   },
   {
@@ -40609,7 +40661,7 @@
     "wes.org"
    ],
    "order": {
-    "catalog": 747
+    "catalog": 769
    }
   },
   {
@@ -40650,7 +40702,7 @@
     "unhcr.org/eg"
    ],
    "order": {
-    "catalog": 748
+    "catalog": 770
    }
   },
   {
@@ -40707,7 +40759,7 @@
     "dalecarnegie.com"
    ],
    "order": {
-    "catalog": 749,
+    "catalog": 771,
     "library": 383
    }
   },
@@ -40765,7 +40817,7 @@
     "personalmba.com"
    ],
    "order": {
-    "catalog": 750,
+    "catalog": 772,
     "library": 384
    }
   },
@@ -40823,7 +40875,7 @@
     "franklincovey.com/blog"
    ],
    "order": {
-    "catalog": 751,
+    "catalog": 773,
     "library": 385
    }
   },
@@ -40882,7 +40934,7 @@
     "toastmasters.org"
    ],
    "order": {
-    "catalog": 752,
+    "catalog": 774,
     "library": 386
    }
   },
@@ -40940,7 +40992,7 @@
     "sixminutes.dlugan.com"
    ],
    "order": {
-    "catalog": 753,
+    "catalog": 775,
     "library": 387
    }
   },
@@ -40998,7 +41050,7 @@
     "kialo.com"
    ],
    "order": {
-    "catalog": 754,
+    "catalog": 776,
     "library": 388
    }
   },
@@ -41057,7 +41109,7 @@
     "criticalthinking.org"
    ],
    "order": {
-    "catalog": 755,
+    "catalog": 777,
     "library": 389
    }
   },
@@ -41115,7 +41167,7 @@
     "pomofocus.io"
    ],
    "order": {
-    "catalog": 756,
+    "catalog": 778,
     "library": 390
    }
   },
@@ -41176,7 +41228,7 @@
     "todoist.com"
    ],
    "order": {
-    "catalog": 757,
+    "catalog": 779,
     "library": 391
    }
   },
@@ -41234,7 +41286,7 @@
     "clockify.me"
    ],
    "order": {
-    "catalog": 758,
+    "catalog": 780,
     "library": 392
    }
   },
@@ -41292,7 +41344,7 @@
     "obsidian.md"
    ],
    "order": {
-    "catalog": 759,
+    "catalog": 781,
     "library": 393
    }
   },
@@ -41350,7 +41402,7 @@
     "rescuetime.com"
    ],
    "order": {
-    "catalog": 760,
+    "catalog": 782,
     "library": 394
    }
   },
@@ -41408,7 +41460,7 @@
     "habitica.com"
    ],
    "order": {
-    "catalog": 761,
+    "catalog": 783,
     "library": 395
    }
   },
@@ -41467,7 +41519,7 @@
     "pon.harvard.edu"
    ],
    "order": {
-    "catalog": 762,
+    "catalog": 784,
     "library": 396
    }
   },
@@ -41526,7 +41578,7 @@
     "beyondintractability.org"
    ],
    "order": {
-    "catalog": 763,
+    "catalog": 785,
     "library": 397
    }
   },
@@ -41584,7 +41636,7 @@
     "lucidchart.com"
    ],
    "order": {
-    "catalog": 764,
+    "catalog": 786,
     "library": 398
    }
   },
@@ -41642,7 +41694,7 @@
     "miro.com"
    ],
    "order": {
-    "catalog": 765,
+    "catalog": 787,
     "library": 399
    }
   },
@@ -41700,7 +41752,7 @@
     "wuzzuf.net"
    ],
    "order": {
-    "catalog": 766,
+    "catalog": 788,
     "library": 400
    }
   },
@@ -41758,7 +41810,7 @@
     "indeed.com/career-advice"
    ],
    "order": {
-    "catalog": 767,
+    "catalog": 789,
     "library": 401
    }
   },
@@ -41816,7 +41868,7 @@
     "linkedin.com"
    ],
    "order": {
-    "catalog": 768,
+    "catalog": 790,
     "library": 402
    }
   },
@@ -41850,7 +41902,7 @@
     "digital.gov.eg/gov-services/%d8%a7%d9%84%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%8a%d8%a9/04"
    ],
    "order": {
-    "catalog": 769
+    "catalog": 791
    }
   },
   {
@@ -41883,7 +41935,7 @@
     "digital.gov.eg/gov-services/%d8%a7%d9%84%d8%aa%d8%b6%d8%a7%d9%85%d9%86-%d8%a7%d9%84%d8%a3%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%89/10"
    ],
    "order": {
-    "catalog": 770
+    "catalog": 792
    }
   },
   {
@@ -41916,7 +41968,7 @@
     "digital.gov.eg/gov-services/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%af%d9%86%d9%8a%d8%a9/06"
    ],
    "order": {
-    "catalog": 771
+    "catalog": 793
    }
   },
   {
@@ -41949,7 +42001,7 @@
     "digital.gov.eg/government-reference"
    ],
    "order": {
-    "catalog": 772
+    "catalog": 794
    }
   },
   {
@@ -41982,7 +42034,7 @@
     "digital.gov.eg/categories"
    ],
    "order": {
-    "catalog": 773
+    "catalog": 795
    }
   },
   {
@@ -42017,7 +42069,7 @@
     "ncpd.gov.eg"
    ],
    "order": {
-    "catalog": 774
+    "catalog": 796
    }
   },
   {
@@ -42053,7 +42105,7 @@
     "moss.gov.eg/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d8%a3%d8%b4%d8%ae%d8%a7%d8%b5-%d8%b0%d9%88%d9%8a-%d8%a7%d9%84%d8%a7%d8%b9%d8%a7%d9%82%d8%a9/%d8%a8%d8%b7%d8%a7%d9%82%d8%a9-%d8%a5%d8%ab%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d8%b9%d8%a7%d9%82%d8%a9-%d9%88%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d8%a9-%d9%84%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d9%88%d8%a7%d9%84%d8%aa%d9%88%d8%ac%d9%8a%d9%87"
    ],
    "order": {
-    "catalog": 775
+    "catalog": 797
    }
   },
   {
@@ -42088,7 +42140,7 @@
     "rdis.moss.gov.eg/edr/onlineregistration/onlinehome"
    ],
    "order": {
-    "catalog": 776
+    "catalog": 798
    }
   },
   {
@@ -42122,7 +42174,7 @@
     "nvaccess.org"
    ],
    "order": {
-    "catalog": 777
+    "catalog": 799
    }
   },
   {
@@ -42156,7 +42208,7 @@
     "nvda-ar.org"
    ],
    "order": {
-    "catalog": 778
+    "catalog": 800
    }
   },
   {
@@ -42190,7 +42242,7 @@
     "w3.org/wai"
    ],
    "order": {
-    "catalog": 779
+    "catalog": 801
    }
   },
   {
@@ -42224,7 +42276,7 @@
     "daisy.org"
    ],
    "order": {
-    "catalog": 780
+    "catalog": 802
    }
   },
   {
@@ -42259,7 +42311,7 @@
     "bookshare.org"
    ],
    "order": {
-    "catalog": 781
+    "catalog": 803
    }
   },
   {
@@ -42295,7 +42347,7 @@
     "almanarah.org/%d8%b9%d8%b1%d8%a8-%d9%83%d8%a7%d8%b3%d8%aa-%d8%a8%d9%88%d9%83%d8%b3/?lang=ar"
    ],
    "order": {
-    "catalog": 782
+    "catalog": 804
    }
   },
   {
@@ -42330,7 +42382,7 @@
     "readwm.com"
    ],
    "order": {
-    "catalog": 783
+    "catalog": 805
    }
   },
   {
@@ -42364,7 +42416,7 @@
     "wave.webaim.org"
    ],
    "order": {
-    "catalog": 784
+    "catalog": 806
    }
   },
   {
@@ -42399,7 +42451,7 @@
     "academy.mathla.org/courses/egyptian-sign-language-level-1"
    ],
    "order": {
-    "catalog": 785
+    "catalog": 807
    }
   },
   {
@@ -42435,7 +42487,7 @@
     "uopeople.edu/programs/online-masters"
    ],
    "order": {
-    "catalog": 793
+    "catalog": 816
    }
   },
   {
@@ -42469,7 +42521,7 @@
     "takeielts.britishcouncil.org"
    ],
    "order": {
-    "catalog": 794
+    "catalog": 817
    }
   },
   {
@@ -42503,7 +42555,7 @@
     "idp.com/ielts"
    ],
    "order": {
-    "catalog": 795
+    "catalog": 818
    }
   },
   {
@@ -42537,7 +42589,7 @@
     "ets.org/toefl.html"
    ],
    "order": {
-    "catalog": 796
+    "catalog": 819
    }
   },
   {
@@ -42570,7 +42622,7 @@
     "hala.academy/courses"
    ],
    "order": {
-    "catalog": 797
+    "catalog": 820
    }
   },
   {
@@ -42611,7 +42663,7 @@
     "iu-fernstudium.de/en/master/computer-science"
    ],
    "order": {
-    "catalog": 798
+    "catalog": 821
    }
   },
   {
@@ -42645,7 +42697,7 @@
     "oapen.org"
    ],
    "order": {
-    "catalog": 805
+    "catalog": 834
    }
   },
   {
@@ -42679,7 +42731,7 @@
     "oatd.org"
    ],
    "order": {
-    "catalog": 806
+    "catalog": 835
    }
   },
   {
@@ -42713,7 +42765,7 @@
     "unpaywall.org"
    ],
    "order": {
-    "catalog": 807
+    "catalog": 836
    }
   },
   {
@@ -42747,7 +42799,7 @@
     "freeapcjournals.com"
    ],
    "order": {
-    "catalog": 808
+    "catalog": 837
    }
   },
   {
@@ -42781,7 +42833,7 @@
     "open.umn.edu/opentextbooks"
    ],
    "order": {
-    "catalog": 809
+    "catalog": 838
    }
   },
   {
@@ -42815,7 +42867,7 @@
     "search.worldcat.org"
    ],
    "order": {
-    "catalog": 810
+    "catalog": 839
    }
   },
   {
@@ -42850,7 +42902,7 @@
     "zendy.io"
    ],
    "order": {
-    "catalog": 811
+    "catalog": 840
    }
   },
   {
@@ -42884,7 +42936,7 @@
     "mdpi.com/journal/admsci"
    ],
    "order": {
-    "catalog": 812
+    "catalog": 841
    }
   },
   {
@@ -42919,7 +42971,7 @@
     "ajajournal.org"
    ],
    "order": {
-    "catalog": 813
+    "catalog": 842
    }
   },
   {
@@ -42951,7 +43003,7 @@
     "jemi.edu.pl"
    ],
    "order": {
-    "catalog": 814
+    "catalog": 843
    }
   },
   {
@@ -42985,7 +43037,7 @@
     "jair.org"
    ],
    "order": {
-    "catalog": 815
+    "catalog": 844
    }
   },
   {
@@ -43019,7 +43071,7 @@
     "frontiersin.org/journals/artificial-intelligence"
    ],
    "order": {
-    "catalog": 816
+    "catalog": 845
    }
   },
   {
@@ -43053,7 +43105,7 @@
     "artint.info"
    ],
    "order": {
-    "catalog": 817
+    "catalog": 846
    }
   },
   {
@@ -43087,7 +43139,7 @@
     "mdpi.com/journal/automation"
    ],
    "order": {
-    "catalog": 818
+    "catalog": 847
    }
   },
   {
@@ -43121,7 +43173,7 @@
     "mdpi.com/journal/robotics"
    ],
    "order": {
-    "catalog": 819
+    "catalog": 848
    }
   },
   {
@@ -43155,7 +43207,7 @@
     "nodered.org"
    ],
    "order": {
-    "catalog": 820
+    "catalog": 849
    }
   },
   {
@@ -43192,7 +43244,7 @@
     "eprint.iacr.org"
    ],
    "order": {
-    "catalog": 821
+    "catalog": 850
    }
   },
   {
@@ -43229,7 +43281,7 @@
     "academic.oup.com/cybersecurity"
    ],
    "order": {
-    "catalog": 822
+    "catalog": 851
    }
   },
   {
@@ -43263,7 +43315,7 @@
     "gemconsortium.org"
    ],
    "order": {
-    "catalog": 823
+    "catalog": 852
    }
   },
   {
@@ -43297,7 +43349,7 @@
     "languagetool.org"
    ],
    "order": {
-    "catalog": 824
+    "catalog": 853
    }
   },
   {
@@ -43332,7 +43384,7 @@
     "turnitin.com"
    ],
    "order": {
-    "catalog": 825
+    "catalog": 854
    }
   },
   {
@@ -43366,7 +43418,7 @@
     "/studies"
    ],
    "order": {
-    "catalog": 826
+    "catalog": 855
    }
   },
   {
@@ -43401,7 +43453,7 @@
     "bibalex.org/ar/center/details/thesesanddissertations"
    ],
    "order": {
-    "catalog": 827
+    "catalog": 856
    }
   },
   {
@@ -43435,7 +43487,7 @@
     "fount.aucegypt.edu/etds/index.html"
    ],
    "order": {
-    "catalog": 828
+    "catalog": 857
    }
   },
   {
@@ -43469,7 +43521,7 @@
     "openknowledge.worldbank.org"
    ],
    "order": {
-    "catalog": 829
+    "catalog": 858
    }
   },
   {
@@ -43503,7 +43555,7 @@
     "openstax.org/subjects/business"
    ],
    "order": {
-    "catalog": 830
+    "catalog": 859
    }
   },
   {
@@ -43537,7 +43589,7 @@
     "openstax.org/details/books/entrepreneurship"
    ],
    "order": {
-    "catalog": 831
+    "catalog": 860
    }
   },
   {
@@ -43572,7 +43624,7 @@
     "papers.ssrn.com"
    ],
    "order": {
-    "catalog": 832
+    "catalog": 861
    }
   },
   {
@@ -43609,7 +43661,7 @@
     "link.springer.com/journal/42400"
    ],
    "order": {
-    "catalog": 833
+    "catalog": 862
    }
   },
   {
@@ -43643,7 +43695,7 @@
     "huggingface.co/papers"
    ],
    "order": {
-    "catalog": 834
+    "catalog": 863
    }
   },
   {
@@ -43676,7 +43728,7 @@
     "link.springer.com/journal/43681"
    ],
    "order": {
-    "catalog": 835
+    "catalog": 864
    }
   },
   {
@@ -43719,7 +43771,7 @@
     "nzjabr.ac.nz/index.php/nzjabr"
    ],
    "order": {
-    "catalog": 836
+    "catalog": 865
    }
   },
   {
@@ -43762,7 +43814,7 @@
     "freeapcjournals.com/journals/journal-of-entrepreneurship-management-and-innovation"
    ],
    "order": {
-    "catalog": 837
+    "catalog": 866
    }
   },
   {
@@ -43807,7 +43859,7 @@
     "journals.ekb.eg"
    ],
    "order": {
-    "catalog": 838
+    "catalog": 867
    }
   },
   {
@@ -43852,7 +43904,7 @@
     "digitalcommons.aaru.edu.jo"
    ],
    "order": {
-    "catalog": 839
+    "catalog": 868
    }
   },
   {
@@ -43896,7 +43948,7 @@
     "docs.ros.org/en/rolling"
    ],
    "order": {
-    "catalog": 840
+    "catalog": 869
    }
   },
   {
@@ -43941,7 +43993,7 @@
     "enisa.europa.eu"
    ],
    "order": {
-    "catalog": 841
+    "catalog": 870
    }
   },
   {
@@ -43998,7 +44050,7 @@
     "antigravity.google"
    ],
    "order": {
-    "catalog": 842,
+    "catalog": 871,
     "library": 426
    }
   },
@@ -44056,7 +44108,7 @@
     "bolt.new"
    ],
    "order": {
-    "catalog": 843,
+    "catalog": 872,
     "library": 427
    }
   },
@@ -44114,7 +44166,7 @@
     "clipdrop.co"
    ],
    "order": {
-    "catalog": 844,
+    "catalog": 873,
     "library": 428
    }
   },
@@ -44172,7 +44224,7 @@
     "upscayl.org"
    ],
    "order": {
-    "catalog": 845,
+    "catalog": 874,
     "library": 429
    }
   },
@@ -44230,7 +44282,7 @@
     "voxcribe.net"
    ],
    "order": {
-    "catalog": 846,
+    "catalog": 875,
     "library": 430
    }
   },
@@ -44288,7 +44340,7 @@
     "explore.openaire.eu"
    ],
    "order": {
-    "catalog": 847,
+    "catalog": 876,
     "library": 431
    }
   },
@@ -44334,7 +44386,7 @@
     "shodhganga.inflibnet.ac.in"
    ],
    "order": {
-    "catalog": 848
+    "catalog": 877
    }
   },
   {
@@ -44391,7 +44443,7 @@
     "cadcraft.org"
    ],
    "order": {
-    "catalog": 849,
+    "catalog": 878,
     "library": 432
    }
   },
@@ -44449,7 +44501,7 @@
     "loopcv.pro"
    ],
    "order": {
-    "catalog": 850,
+    "catalog": 879,
     "library": 433
    }
   },
@@ -44507,7 +44559,7 @@
     "copy.mom"
    ],
    "order": {
-    "catalog": 853,
+    "catalog": 886,
     "library": 434
    }
   },
@@ -44565,7 +44617,7 @@
     "vocalremover.org"
    ],
    "order": {
-    "catalog": 854,
+    "catalog": 887,
     "library": 435
    }
   },
@@ -44611,7 +44663,7 @@
     "mdpi.com/journal/jcp"
    ],
    "order": {
-    "catalog": 855
+    "catalog": 888
    }
   },
   {
@@ -44668,7 +44720,7 @@
     "belmasry.aic.gov.eg"
    ],
    "order": {
-    "catalog": 856,
+    "catalog": 889,
     "library": 436
    }
   },
@@ -44726,7 +44778,7 @@
     "chat.fanar.qa"
    ],
    "order": {
-    "catalog": 857,
+    "catalog": 890,
     "library": 437
    }
   },
@@ -44785,7 +44837,7 @@
     "vids.new"
    ],
    "order": {
-    "catalog": 858,
+    "catalog": 891,
     "library": 438
    }
   },
@@ -44835,7 +44887,7 @@
     "journals.nauss.edu.sa/jiscr/ar"
    ],
    "order": {
-    "catalog": 859
+    "catalog": 892
    }
   },
   {
@@ -44892,7 +44944,7 @@
     "translatex.lisan.com"
    ],
    "order": {
-    "catalog": 863,
+    "catalog": 897,
     "library": 439
    }
   },
@@ -44950,7 +45002,7 @@
     "dohadictionary.org"
    ],
    "order": {
-    "catalog": 864,
+    "catalog": 898,
     "library": 440
    }
   },
@@ -45008,7 +45060,7 @@
     "qdl.qa/en"
    ],
    "order": {
-    "catalog": 865,
+    "catalog": 899,
     "library": 441
    }
   },
@@ -45067,7 +45119,7 @@
     "play.google.com/store/apps/details?id=ai.wabi.android.app"
    ],
    "order": {
-    "catalog": 866,
+    "catalog": 900,
     "library": 442
    }
   },
@@ -45127,7 +45179,7 @@
     "nabigaai.com"
    ],
    "order": {
-    "catalog": 867,
+    "catalog": 901,
     "library": 443
    }
   },
@@ -45187,7 +45239,7 @@
     "fathom.ai"
    ],
    "order": {
-    "catalog": 868,
+    "catalog": 902,
     "library": 453
    }
   },
@@ -45247,7 +45299,7 @@
     "magicschool.ai"
    ],
    "order": {
-    "catalog": 869,
+    "catalog": 903,
     "library": 454
    }
   },
@@ -45308,7 +45360,7 @@
     "caoa.gov.eg"
    ],
    "order": {
-    "catalog": 870,
+    "catalog": 904,
     "library": 455
    }
   },
@@ -45368,7 +45420,7 @@
     "arado.org"
    ],
    "order": {
-    "catalog": 871,
+    "catalog": 905,
     "library": 456
    }
   },
@@ -45414,7 +45466,7 @@
     "journals.uokerbala.edu.iq/index.php/ijas"
    ],
    "order": {
-    "catalog": 872
+    "catalog": 906
    }
   },
   {
@@ -45474,7 +45526,7 @@
     "khamsat.com"
    ],
    "order": {
-    "catalog": 873,
+    "catalog": 907,
     "library": 457
    },
    "group": "khamsat.com"
@@ -45536,7 +45588,7 @@
     "mostaql.com"
    ],
    "order": {
-    "catalog": 874,
+    "catalog": 908,
     "library": 458
    },
    "group": "mostaql.com"
@@ -45598,7 +45650,7 @@
     "fiverr.com"
    ],
    "order": {
-    "catalog": 875,
+    "catalog": 909,
     "library": 459
    },
    "group": "fiverr.com"
@@ -45660,7 +45712,7 @@
     "upwork.com"
    ],
    "order": {
-    "catalog": 876,
+    "catalog": 910,
     "library": 460
    },
    "group": "upwork.com"
@@ -45722,7 +45774,7 @@
     "freelancer.com"
    ],
    "order": {
-    "catalog": 877,
+    "catalog": 911,
     "library": 461
    },
    "group": "freelancer.com"
@@ -45784,7 +45836,7 @@
     "guru.com"
    ],
    "order": {
-    "catalog": 878,
+    "catalog": 912,
     "library": 462
    }
   },
@@ -45845,7 +45897,7 @@
     "udemy.com/teaching"
    ],
    "order": {
-    "catalog": 879,
+    "catalog": 913,
     "library": 463
    }
   },
@@ -45906,7 +45958,7 @@
     "kdp.amazon.com"
    ],
    "order": {
-    "catalog": 880,
+    "catalog": 914,
     "library": 464
    }
   },
@@ -45967,7 +46019,7 @@
     "preply.com/en/teach"
    ],
    "order": {
-    "catalog": 881,
+    "catalog": 915,
     "library": 465
    }
   },
@@ -46028,7 +46080,7 @@
     "youtube.com/creators"
    ],
    "order": {
-    "catalog": 882,
+    "catalog": 916,
     "library": 466
    }
   },
@@ -46089,7 +46141,7 @@
     "contributor.stock.adobe.com"
    ],
    "order": {
-    "catalog": 883,
+    "catalog": 917,
     "library": 467
    }
   },
@@ -46150,7 +46202,7 @@
     "submit.shutterstock.com"
    ],
    "order": {
-    "catalog": 884,
+    "catalog": 918,
     "library": 468
    }
   },
@@ -46211,7 +46263,7 @@
     "etsy.com/sell"
    ],
    "order": {
-    "catalog": 885,
+    "catalog": 919,
     "library": 469
    }
   },
@@ -46272,7 +46324,7 @@
     "weworkremotely.com"
    ],
    "order": {
-    "catalog": 886,
+    "catalog": 920,
     "library": 471
    }
   },
@@ -46333,7 +46385,7 @@
     "bayt.com"
    ],
    "order": {
-    "catalog": 887,
+    "catalog": 921,
     "library": 472
    },
    "group": "bayt.com"
@@ -46395,7 +46447,7 @@
     "toptal.com"
    ],
    "order": {
-    "catalog": 888,
+    "catalog": 922,
     "library": 473
    }
   },
@@ -46456,7 +46508,7 @@
     "99designs.com"
    ],
    "order": {
-    "catalog": 889,
+    "catalog": 923,
     "library": 475
    }
   },
@@ -46517,7 +46569,7 @@
     "contra.com"
    ],
    "order": {
-    "catalog": 890,
+    "catalog": 924,
     "library": 476
    }
   },
@@ -46578,7 +46630,7 @@
     "bahr.sa"
    ],
    "order": {
-    "catalog": 891,
+    "catalog": 925,
     "library": 477
    }
   },
@@ -46639,7 +46691,7 @@
     "teachable.com"
    ],
    "order": {
-    "catalog": 892,
+    "catalog": 926,
     "library": 478
    }
   },
@@ -46700,7 +46752,7 @@
     "thinkific.com"
    ],
    "order": {
-    "catalog": 893,
+    "catalog": 927,
     "library": 479
    }
   },
@@ -46761,7 +46813,7 @@
     "skillshare.com/en/teach"
    ],
    "order": {
-    "catalog": 894,
+    "catalog": 928,
     "library": 480
    }
   },
@@ -46822,7 +46874,7 @@
     "gumroad.com"
    ],
    "order": {
-    "catalog": 895,
+    "catalog": 929,
     "library": 481
    }
   },
@@ -46883,7 +46935,7 @@
     "ko-fi.com"
    ],
    "order": {
-    "catalog": 896,
+    "catalog": 930,
     "library": 482
    }
   },
@@ -46944,7 +46996,7 @@
     "patreon.com"
    ],
    "order": {
-    "catalog": 897,
+    "catalog": 931,
     "library": 483
    }
   },
@@ -47005,7 +47057,7 @@
     "medium.com/creators"
    ],
    "order": {
-    "catalog": 898,
+    "catalog": 932,
     "library": 484
    }
   },
@@ -47066,7 +47118,7 @@
     "substack.com"
    ],
    "order": {
-    "catalog": 899,
+    "catalog": 933,
     "library": 485
    }
   },
@@ -47127,7 +47179,7 @@
     "creators.snap.com"
    ],
    "order": {
-    "catalog": 900,
+    "catalog": 934,
     "library": 486
    }
   },
@@ -47188,7 +47240,7 @@
     "creativemarket.com"
    ],
    "order": {
-    "catalog": 901,
+    "catalog": 935,
     "library": 487
    }
   },
@@ -47249,7 +47301,7 @@
     "redbubble.com"
    ],
    "order": {
-    "catalog": 902,
+    "catalog": 936,
     "library": 488
    }
   },
@@ -47310,7 +47362,7 @@
     "printful.com"
    ],
    "order": {
-    "catalog": 903,
+    "catalog": 937,
     "library": 489
    }
   },
@@ -47371,7 +47423,7 @@
     "audiojungle.net"
    ],
    "order": {
-    "catalog": 904,
+    "catalog": 938,
     "library": 490
    }
   },
@@ -47432,7 +47484,7 @@
     "affiliate-program.amazon.com"
    ],
    "order": {
-    "catalog": 905,
+    "catalog": 939,
     "library": 491
    }
   },
@@ -47493,7 +47545,7 @@
     "usertesting.com/get-paid-to-test"
    ],
    "order": {
-    "catalog": 906,
+    "catalog": 940,
     "library": 492
    }
   },
@@ -47556,7 +47608,7 @@
     "flexjobs.com"
    ],
    "order": {
-    "catalog": 907,
+    "catalog": 941,
     "library": 493
    }
   },
@@ -47617,7 +47669,7 @@
     "himalayas.app"
    ],
    "order": {
-    "catalog": 908,
+    "catalog": 942,
     "library": 495
    }
   },
@@ -47678,7 +47730,7 @@
     "indiehackers.com"
    ],
    "order": {
-    "catalog": 909,
+    "catalog": 943,
     "library": 496
    }
   },
@@ -47739,7 +47791,7 @@
     "producthunt.com"
    ],
    "order": {
-    "catalog": 910,
+    "catalog": 944,
     "library": 497
    }
   },
@@ -47800,7 +47852,7 @@
     "reddit.com/r/beermoney"
    ],
    "order": {
-    "catalog": 911,
+    "catalog": 945,
     "library": 498
    }
   },
@@ -47861,7 +47913,7 @@
     "reddit.com/r/freelance"
    ],
    "order": {
-    "catalog": 912,
+    "catalog": 946,
     "library": 499
    }
   },
@@ -47905,7 +47957,7 @@
     "edaegypt.gov.eg/ar"
    ],
    "order": {
-    "catalog": 913
+    "catalog": 947
    }
   },
   {
@@ -47948,7 +48000,7 @@
     "emro.who.int/ar"
    ],
    "order": {
-    "catalog": 914
+    "catalog": 948
    }
   },
   {
@@ -47991,7 +48043,7 @@
     "data.worldbank.org"
    ],
    "order": {
-    "catalog": 917
+    "catalog": 958
    }
   },
   {
@@ -48034,7 +48086,7 @@
     "data.un.org"
    ],
    "order": {
-    "catalog": 918
+    "catalog": 959
    }
   },
   {
@@ -48077,7 +48129,7 @@
     "gov.uk/foreign-travel-advice/egypt"
    ],
    "order": {
-    "catalog": 919
+    "catalog": 960
    }
   },
   {
@@ -48120,7 +48172,7 @@
     "egymonuments.gov.eg"
    ],
    "order": {
-    "catalog": 920
+    "catalog": 961
    }
   },
   {
@@ -48163,7 +48215,7 @@
     "egyptair.com/ar"
    ],
    "order": {
-    "catalog": 921
+    "catalog": 962
    }
   },
   {
@@ -48207,7 +48259,7 @@
     "isharty.com"
    ],
    "order": {
-    "catalog": 924
+    "catalog": 972
    }
   },
   {
@@ -48252,7 +48304,7 @@
     "kalmnyishara.com"
    ],
    "order": {
-    "catalog": 925
+    "catalog": 973
    }
   },
   {
@@ -48296,7 +48348,7 @@
     "naid.gov.eg"
    ],
    "order": {
-    "catalog": 926
+    "catalog": 974
    }
   },
   {
@@ -48340,7 +48392,7 @@
     "efd-deaf.org"
    ],
    "order": {
-    "catalog": 927
+    "catalog": 975
    }
   },
   {
@@ -48384,7 +48436,7 @@
     "signwriting.org"
    ],
    "order": {
-    "catalog": 928
+    "catalog": 976
    }
   },
   {
@@ -48428,7 +48480,7 @@
     "handspeak.com"
    ],
    "order": {
-    "catalog": 929
+    "catalog": 977
    }
   },
   {
@@ -48472,7 +48524,7 @@
     "lifeprint.com"
    ],
    "order": {
-    "catalog": 930
+    "catalog": 978
    }
   },
   {
@@ -48516,7 +48568,7 @@
     "signasl.org"
    ],
    "order": {
-    "catalog": 931
+    "catalog": 979
    }
   },
   {
@@ -48560,7 +48612,7 @@
     "spreadthesign.com"
    ],
    "order": {
-    "catalog": 932
+    "catalog": 980
    }
   },
   {
@@ -48604,7 +48656,7 @@
     "un.org/ar/observances/sign-languages-day"
    ],
    "order": {
-    "catalog": 933
+    "catalog": 981
    }
   },
   {
@@ -48648,7 +48700,7 @@
     "edx.org/learn/sign-language"
    ],
    "order": {
-    "catalog": 934
+    "catalog": 982
    }
   },
   {
@@ -48695,7 +48747,7 @@
     "ilostat.ilo.org/data"
    ],
    "order": {
-    "catalog": 935
+    "catalog": 983
    }
   },
   {
@@ -48739,7 +48791,7 @@
     "worldbank.org/en/businessready"
    ],
    "order": {
-    "catalog": 938
+    "catalog": 990
    }
   },
   {
@@ -48783,7 +48835,7 @@
     "articles87.com/ai-education/ai-exploratory-situation-builder"
    ],
    "order": {
-    "catalog": 939
+    "catalog": 991
    }
   },
   {
@@ -48840,7 +48892,7 @@
     "siwar.ksaa.gov.sa"
    ],
    "order": {
-    "catalog": 940,
+    "catalog": 992,
     "library": 500
    }
   },
@@ -48898,7 +48950,7 @@
     "ocr.arabic.aidrc.tii.ae"
    ],
    "order": {
-    "catalog": 941,
+    "catalog": 993,
     "library": 501
    }
   },
@@ -48956,7 +49008,7 @@
     "arabicacademy.gov.eg/ar"
    ],
    "order": {
-    "catalog": 1040,
+    "catalog": 1092,
     "library": 597
    }
   },
@@ -49013,7 +49065,7 @@
     "fs.blog"
    ],
    "order": {
-    "catalog": 1076,
+    "catalog": 1128,
     "library": 608
    }
   },
@@ -49070,7 +49122,7 @@
     "cipd.org/en/knowledge"
    ],
    "order": {
-    "catalog": 1077,
+    "catalog": 1129,
     "library": 609
    }
   },
@@ -49127,7 +49179,7 @@
     "betterevaluation.org"
    ],
    "order": {
-    "catalog": 1078,
+    "catalog": 1130,
     "library": 610
    }
   },
@@ -49184,7 +49236,7 @@
     "undrr.org"
    ],
    "order": {
-    "catalog": 1079,
+    "catalog": 1131,
     "library": 611
    }
   },
@@ -49241,7 +49293,7 @@
     "imf.org/en/topics/fiscal-policies"
    ],
    "order": {
-    "catalog": 1080,
+    "catalog": 1132,
     "library": 612
    }
   },
@@ -49298,7 +49350,7 @@
     "unssc.org"
    ],
    "order": {
-    "catalog": 1081,
+    "catalog": 1133,
     "library": 613
    }
   },
@@ -49355,7 +49407,7 @@
     "nist.gov"
    ],
    "order": {
-    "catalog": 1082,
+    "catalog": 1134,
     "library": 614
    }
   },
@@ -49412,7 +49464,7 @@
     "scribbr.com/category/methodology"
    ],
    "order": {
-    "catalog": 1094,
+    "catalog": 1146,
     "library": 618
    }
   },
@@ -49469,7 +49521,7 @@
     "scribbr.com/category/dissertation"
    ],
    "order": {
-    "catalog": 1095,
+    "catalog": 1147,
     "library": 619
    }
   },
@@ -49526,7 +49578,7 @@
     "maze.co"
    ],
    "order": {
-    "catalog": 1102,
+    "catalog": 1154,
     "library": 624
    }
   },
@@ -49583,7 +49635,7 @@
     "postermywall.com"
    ],
    "order": {
-    "catalog": 1103,
+    "catalog": 1155,
     "library": 625
    }
   },
@@ -49640,7 +49692,7 @@
     "tools4dev.org/resources"
    ],
    "order": {
-    "catalog": 1125,
+    "catalog": 1177,
     "library": 654
    }
   },
@@ -49697,7 +49749,7 @@
     "trainingforchange.org/tools"
    ],
    "order": {
-    "catalog": 1126,
+    "catalog": 1178,
     "library": 655
    }
   },
@@ -49754,7 +49806,7 @@
     "managementstudyguide.com"
    ],
    "order": {
-    "catalog": 1155,
+    "catalog": 1207,
     "library": 688
    }
   },
@@ -49811,7 +49863,7 @@
     "score.org/templates-resources"
    ],
    "order": {
-    "catalog": 1156,
+    "catalog": 1208,
     "library": 689
    }
   },
@@ -49868,7 +49920,7 @@
     "impact.com"
    ],
    "order": {
-    "catalog": 1157,
+    "catalog": 1209,
     "library": 690
    }
   },
@@ -49925,7 +49977,7 @@
     "exceljet.net"
    ],
    "order": {
-    "catalog": 1159,
+    "catalog": 1211,
     "library": 692
    }
   },
@@ -49982,7 +50034,7 @@
     "shrm.org/topics-tools/tools/forms"
    ],
    "order": {
-    "catalog": 1160,
+    "catalog": 1212,
     "library": 693
    }
   },
@@ -50039,7 +50091,7 @@
     "pon.harvard.edu/free-reports"
    ],
    "order": {
-    "catalog": 1165,
+    "catalog": 1217,
     "library": 694
    }
   },
@@ -50097,7 +50149,7 @@
     "grok.com"
    ],
    "order": {
-    "catalog": 942,
+    "catalog": 994,
     "library": 502
    }
   },
@@ -50155,7 +50207,7 @@
     "chat.mistral.ai"
    ],
    "order": {
-    "catalog": 943,
+    "catalog": 995,
     "library": 503
    }
   },
@@ -50213,7 +50265,7 @@
     "monica.im"
    ],
    "order": {
-    "catalog": 944,
+    "catalog": 996,
     "library": 504
    }
   },
@@ -50271,7 +50323,7 @@
     "theresanaiforthat.com"
    ],
    "order": {
-    "catalog": 945,
+    "catalog": 997,
     "library": 505
    }
   },
@@ -50329,7 +50381,7 @@
     "turboscribe.ai"
    ],
    "order": {
-    "catalog": 946,
+    "catalog": 998,
     "library": 506
    }
   },
@@ -50387,7 +50439,7 @@
     "podcast.adobe.com"
    ],
    "order": {
-    "catalog": 947,
+    "catalog": 999,
     "library": 507
    }
   },
@@ -50447,7 +50499,7 @@
     "veed.io"
    ],
    "order": {
-    "catalog": 1104,
+    "catalog": 1156,
     "library": 626
    }
   },
@@ -50505,7 +50557,7 @@
     "kapwing.com"
    ],
    "order": {
-    "catalog": 1105,
+    "catalog": 1157,
     "library": 627
    }
   },
@@ -50563,7 +50615,7 @@
     "brevo.com"
    ],
    "order": {
-    "catalog": 555,
+    "catalog": 573,
     "library": 221
    }
   },
@@ -50621,7 +50673,7 @@
     "beehiiv.com"
    ],
    "order": {
-    "catalog": 556,
+    "catalog": 574,
     "library": 222
    }
   },
@@ -50679,7 +50731,7 @@
     "publer.com"
    ],
    "order": {
-    "catalog": 557,
+    "catalog": 575,
     "library": 223
    }
   },
@@ -50737,7 +50789,7 @@
     "scholarcy.com"
    ],
    "order": {
-    "catalog": 1096,
+    "catalog": 1148,
     "library": 620
    }
   },
@@ -50795,7 +50847,7 @@
     "inciteful.xyz"
    ],
    "order": {
-    "catalog": 1097,
+    "catalog": 1149,
     "library": 621
    }
   },
@@ -50837,7 +50889,7 @@
     "ilovepdf.com"
    ],
    "order": {
-    "catalog": 1161
+    "catalog": 1213
    }
   },
   {
@@ -50878,7 +50930,7 @@
     "stirlingpdf.com"
    ],
    "order": {
-    "catalog": 1162
+    "catalog": 1214
    }
   },
   {
@@ -50919,7 +50971,7 @@
     "getgrist.com"
    ],
    "order": {
-    "catalog": 1163
+    "catalog": 1215
    }
   },
   {
@@ -50960,7 +51012,7 @@
     "excalidraw.com"
    ],
    "order": {
-    "catalog": 1166
+    "catalog": 1218
    }
   },
   {
@@ -51017,7 +51069,7 @@
     "otter.ai"
    ],
    "order": {
-    "catalog": 948,
+    "catalog": 1000,
     "library": 508
    }
   },
@@ -51075,7 +51127,7 @@
     "rytr.me"
    ],
    "order": {
-    "catalog": 949,
+    "catalog": 1001,
     "library": 509
    }
   },
@@ -51133,7 +51185,7 @@
     "jenni.ai"
    ],
    "order": {
-    "catalog": 1098,
+    "catalog": 1150,
     "library": 622
    }
   },
@@ -51191,7 +51243,7 @@
     "granola.ai"
    ],
    "order": {
-    "catalog": 950,
+    "catalog": 1002,
     "library": 510
    }
   },
@@ -51249,7 +51301,7 @@
     "pipedream.com"
    ],
    "order": {
-    "catalog": 951,
+    "catalog": 1003,
     "library": 511
    }
   },
@@ -51307,7 +51359,7 @@
     "speechma.com"
    ],
    "order": {
-    "catalog": 952,
+    "catalog": 1004,
     "library": 512
    }
   },
@@ -51365,7 +51417,7 @@
     "otranscribe.com"
    ],
    "order": {
-    "catalog": 953,
+    "catalog": 1005,
     "library": 513
    }
   },
@@ -51423,7 +51475,7 @@
     "langflow.org"
    ],
    "order": {
-    "catalog": 1083,
+    "catalog": 1135,
     "library": 445
    }
   },
@@ -51481,7 +51533,7 @@
     "futurepedia.io"
    ],
    "order": {
-    "catalog": 954,
+    "catalog": 1006,
     "library": 514
    }
   },
@@ -51539,7 +51591,7 @@
     "artificialanalysis.ai"
    ],
    "order": {
-    "catalog": 955,
+    "catalog": 1007,
     "library": 515
    }
   },
@@ -51597,7 +51649,7 @@
     "handlytech.com"
    ],
    "order": {
-    "catalog": 956,
+    "catalog": 1008,
     "library": 516
    }
   },
@@ -51655,7 +51707,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1106,
+    "catalog": 1158,
     "library": 628
    }
   },
@@ -51713,7 +51765,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1107,
+    "catalog": 1159,
     "library": 629
    }
   },
@@ -51771,7 +51823,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1108,
+    "catalog": 1160,
     "library": 630
    }
   },
@@ -51829,7 +51881,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1109,
+    "catalog": 1161,
     "library": 631
    }
   },
@@ -51887,7 +51939,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1110,
+    "catalog": 1162,
     "library": 632
    }
   },
@@ -51945,7 +51997,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1111,
+    "catalog": 1163,
     "library": 633
    }
   },
@@ -52003,7 +52055,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1112,
+    "catalog": 1164,
     "library": 634
    }
   },
@@ -52061,7 +52113,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1113,
+    "catalog": 1165,
     "library": 635
    }
   },
@@ -52119,7 +52171,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1114,
+    "catalog": 1166,
     "library": 636
    }
   },
@@ -52177,7 +52229,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1115,
+    "catalog": 1167,
     "library": 637
    }
   },
@@ -52235,7 +52287,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1116,
+    "catalog": 1168,
     "library": 638
    }
   },
@@ -52293,7 +52345,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1117,
+    "catalog": 1169,
     "library": 639
    }
   },
@@ -52351,7 +52403,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1118,
+    "catalog": 1170,
     "library": 640
    }
   },
@@ -52409,7 +52461,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1119,
+    "catalog": 1171,
     "library": 641
    }
   },
@@ -52467,7 +52519,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1120,
+    "catalog": 1172,
     "library": 642
    }
   },
@@ -52525,7 +52577,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1121,
+    "catalog": 1173,
     "library": 643
    }
   },
@@ -52583,7 +52635,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1122,
+    "catalog": 1174,
     "library": 644
    }
   },
@@ -52641,7 +52693,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1123,
+    "catalog": 1175,
     "library": 645
    }
   },
@@ -52699,7 +52751,7 @@
     "stitch.withgoogle.com"
    ],
    "order": {
-    "catalog": 1084,
+    "catalog": 1136,
     "library": 446
    }
   },
@@ -52757,7 +52809,7 @@
     "flowmusic.app"
    ],
    "order": {
-    "catalog": 957,
+    "catalog": 1009,
     "library": 517
    }
   },
@@ -52815,7 +52867,7 @@
     "aucegypt.edu"
    ],
    "order": {
-    "catalog": 1041,
+    "catalog": 1093,
     "library": 598
    }
   },
@@ -52873,7 +52925,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1127,
+    "catalog": 1179,
     "library": 656
    }
   },
@@ -52931,7 +52983,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1128,
+    "catalog": 1180,
     "library": 657
    }
   },
@@ -52989,7 +53041,7 @@
     "string.education"
    ],
    "order": {
-    "catalog": 1129,
+    "catalog": 1181,
     "library": 658
    }
   },
@@ -53047,7 +53099,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1130,
+    "catalog": 1182,
     "library": 659
    }
   },
@@ -53105,7 +53157,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1131,
+    "catalog": 1183,
     "library": 660
    }
   },
@@ -53163,7 +53215,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1132,
+    "catalog": 1184,
     "library": 661
    }
   },
@@ -53221,7 +53273,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1133,
+    "catalog": 1185,
     "library": 662
    }
   },
@@ -53279,7 +53331,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1134,
+    "catalog": 1186,
     "library": 663
    }
   },
@@ -53337,7 +53389,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1135,
+    "catalog": 1187,
     "library": 664
    }
   },
@@ -53395,7 +53447,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1136,
+    "catalog": 1188,
     "library": 665
    }
   },
@@ -53453,7 +53505,7 @@
     "ruben.substack.com"
    ],
    "order": {
-    "catalog": 958,
+    "catalog": 1010,
     "library": 518
    }
   },
@@ -53511,7 +53563,7 @@
     "ruben.substack.com"
    ],
    "order": {
-    "catalog": 1137,
+    "catalog": 1189,
     "library": 666
    }
   },
@@ -53569,7 +53621,7 @@
     "studio.vivix.ai"
    ],
    "order": {
-    "catalog": 959,
+    "catalog": 1011,
     "library": 519
    }
   },
@@ -53627,7 +53679,7 @@
     "noor-book.com"
    ],
    "order": {
-    "catalog": 1099,
+    "catalog": 1151,
     "library": 599
    }
   },
@@ -53685,7 +53737,7 @@
     "noor-book.com"
    ],
    "order": {
-    "catalog": 960,
+    "catalog": 1012,
     "library": 520
    }
   },
@@ -53745,7 +53797,7 @@
     "netacad.com"
    ],
    "order": {
-    "catalog": 860,
+    "catalog": 893,
     "library": 447
    }
   },
@@ -53805,7 +53857,7 @@
     "netacad.com"
    ],
    "order": {
-    "catalog": 357,
+    "catalog": 361,
     "library": 667
    }
   },
@@ -53865,7 +53917,7 @@
     "netacad.com"
    ],
    "order": {
-    "catalog": 358,
+    "catalog": 362,
     "library": 668
    }
   },
@@ -53925,7 +53977,7 @@
     "netacad.com"
    ],
    "order": {
-    "catalog": 359,
+    "catalog": 363,
     "library": 669
    }
   },
@@ -53985,7 +54037,7 @@
     "course.fast.ai"
    ],
    "order": {
-    "catalog": 360,
+    "catalog": 364,
     "library": 670
    }
   },
@@ -54045,7 +54097,7 @@
     "cognitiveclass.ai"
    ],
    "order": {
-    "catalog": 361,
+    "catalog": 365,
     "library": 671
    }
   },
@@ -54105,7 +54157,7 @@
     "slidesai.io"
    ],
    "order": {
-    "catalog": 961,
+    "catalog": 1013,
     "library": 521
    }
   },
@@ -54165,7 +54217,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 962,
+    "catalog": 1014,
     "library": 522
    }
   },
@@ -54225,7 +54277,7 @@
     "library.ium.edu.so"
    ],
    "order": {
-    "catalog": 1100,
+    "catalog": 1152,
     "library": 623
    }
   },
@@ -54285,7 +54337,7 @@
     "ai.anaweencenter.org"
    ],
    "order": {
-    "catalog": 963,
+    "catalog": 1015,
     "library": 523
    }
   },
@@ -54346,7 +54398,7 @@
     "tldv.io"
    ],
    "order": {
-    "catalog": 964,
+    "catalog": 1016,
     "library": 524
    }
   },
@@ -54407,7 +54459,7 @@
     "loom.com"
    ],
    "order": {
-    "catalog": 965,
+    "catalog": 1017,
     "library": 525
    }
   },
@@ -54468,7 +54520,7 @@
     "reclaim.ai"
    ],
    "order": {
-    "catalog": 966,
+    "catalog": 1018,
     "library": 526
    }
   },
@@ -54529,7 +54581,7 @@
     "sparkmailapp.com"
    ],
    "order": {
-    "catalog": 967,
+    "catalog": 1019,
     "library": 527
    }
   },
@@ -54590,7 +54642,7 @@
     "guidde.com"
    ],
    "order": {
-    "catalog": 968,
+    "catalog": 1020,
     "library": 528
    }
   },
@@ -54651,7 +54703,7 @@
     "lindy.ai"
    ],
    "order": {
-    "catalog": 969,
+    "catalog": 1021,
     "library": 529
    }
   },
@@ -54712,7 +54764,7 @@
     "notegpt.io"
    ],
    "order": {
-    "catalog": 970,
+    "catalog": 1022,
     "library": 530
    }
   },
@@ -54773,7 +54825,7 @@
     "freesummarizer.com"
    ],
    "order": {
-    "catalog": 971,
+    "catalog": 1023,
     "library": 531
    }
   },
@@ -54834,7 +54886,7 @@
     "ocr.space"
    ],
    "order": {
-    "catalog": 972,
+    "catalog": 1024,
     "library": 532
    }
   },
@@ -54895,7 +54947,7 @@
     "lightpdf.com"
    ],
    "order": {
-    "catalog": 973,
+    "catalog": 1025,
     "library": 533
    }
   },
@@ -54956,7 +55008,7 @@
     "dictation.io"
    ],
    "order": {
-    "catalog": 974,
+    "catalog": 1026,
     "library": 534
    }
   },
@@ -55017,7 +55069,7 @@
     "file-converter.org"
    ],
    "order": {
-    "catalog": 975,
+    "catalog": 1027,
     "library": 535
    }
   },
@@ -55078,7 +55130,7 @@
     "aiva.ai"
    ],
    "order": {
-    "catalog": 976,
+    "catalog": 1028,
     "library": 536
    }
   },
@@ -55139,7 +55191,7 @@
     "mubert.com"
    ],
    "order": {
-    "catalog": 977,
+    "catalog": 1029,
     "library": 537
    }
   },
@@ -55201,7 +55253,7 @@
     "play.ht"
    ],
    "order": {
-    "catalog": 978,
+    "catalog": 1030,
     "library": 538
    }
   },
@@ -55262,7 +55314,7 @@
     "moises.ai"
    ],
    "order": {
-    "catalog": 979,
+    "catalog": 1031,
     "library": 539
    }
   },
@@ -55323,7 +55375,7 @@
     "fliki.ai"
    ],
    "order": {
-    "catalog": 980,
+    "catalog": 1032,
     "library": 540
    }
   },
@@ -55384,7 +55436,7 @@
     "arcade.software"
    ],
    "order": {
-    "catalog": 981,
+    "catalog": 1033,
     "library": 541
    }
   },
@@ -55445,7 +55497,7 @@
     "creator.nightcafe.studio"
    ],
    "order": {
-    "catalog": 982,
+    "catalog": 1034,
     "library": 542
    }
   },
@@ -55506,7 +55558,7 @@
     "letsenhance.io"
    ],
    "order": {
-    "catalog": 983,
+    "catalog": 1035,
     "library": 543
    }
   },
@@ -55567,7 +55619,7 @@
     "imgupscaler.com"
    ],
    "order": {
-    "catalog": 984,
+    "catalog": 1036,
     "library": 544
    }
   },
@@ -55628,7 +55680,7 @@
     "bigjpg.com"
    ],
    "order": {
-    "catalog": 985,
+    "catalog": 1037,
     "library": 545
    }
   },
@@ -55689,7 +55741,7 @@
     "tineye.com"
    ],
    "order": {
-    "catalog": 986,
+    "catalog": 1038,
     "library": 546
    }
   },
@@ -55750,7 +55802,7 @@
     "hyperwriteai.com"
    ],
    "order": {
-    "catalog": 987,
+    "catalog": 1039,
     "library": 547
    }
   },
@@ -55811,7 +55863,7 @@
     "pdfgear.com"
    ],
    "order": {
-    "catalog": 988,
+    "catalog": 1040,
     "library": 548
    }
   },
@@ -55872,7 +55924,7 @@
     "onlinedoctranslator.com"
    ],
    "order": {
-    "catalog": 1042,
+    "catalog": 1094,
     "library": 600
    }
   },
@@ -55933,7 +55985,7 @@
     "matecat.com"
    ],
    "order": {
-    "catalog": 1043,
+    "catalog": 1095,
     "library": 601
    }
   },
@@ -55994,7 +56046,7 @@
     "reverso.net"
    ],
    "order": {
-    "catalog": 1044,
+    "catalog": 1096,
     "library": 602
    }
   },
@@ -56055,7 +56107,7 @@
     "socrative.com"
    ],
    "order": {
-    "catalog": 1138,
+    "catalog": 1190,
     "library": 672
    }
   },
@@ -56116,7 +56168,7 @@
     "iask.ai"
    ],
    "order": {
-    "catalog": 989,
+    "catalog": 1041,
     "library": 549
    }
   },
@@ -56177,7 +56229,7 @@
     "speechnotes.co"
    ],
    "order": {
-    "catalog": 990,
+    "catalog": 1042,
     "library": 550
    }
   },
@@ -56238,7 +56290,7 @@
     "speechtexter.com"
    ],
    "order": {
-    "catalog": 991,
+    "catalog": 1043,
     "library": 551
    }
   },
@@ -56299,7 +56351,7 @@
     "onlineocr.net"
    ],
    "order": {
-    "catalog": 992,
+    "catalog": 1044,
     "library": 552
    }
   },
@@ -56360,7 +56412,7 @@
     "tinywow.com"
    ],
    "order": {
-    "catalog": 993,
+    "catalog": 1045,
     "library": 553
    }
   },
@@ -56421,7 +56473,7 @@
     "humata.ai"
    ],
    "order": {
-    "catalog": 994,
+    "catalog": 1046,
     "library": 554
    }
   },
@@ -56482,7 +56534,7 @@
     "paperguide.ai"
    ],
    "order": {
-    "catalog": 995,
+    "catalog": 1047,
     "library": 555
    }
   },
@@ -56543,7 +56595,7 @@
     "read.ai"
    ],
    "order": {
-    "catalog": 996,
+    "catalog": 1048,
     "library": 556
    }
   },
@@ -56604,7 +56656,7 @@
     "beautiful.ai"
    ],
    "order": {
-    "catalog": 997,
+    "catalog": 1049,
     "library": 557
    }
   },
@@ -56665,7 +56717,7 @@
     "snipd.app"
    ],
    "order": {
-    "catalog": 998,
+    "catalog": 1050,
     "library": 558
    }
   },
@@ -56726,7 +56778,7 @@
     "whimsical.com"
    ],
    "order": {
-    "catalog": 999,
+    "catalog": 1051,
     "library": 559
    }
   },
@@ -56787,7 +56839,7 @@
     "web.diffit.me"
    ],
    "order": {
-    "catalog": 1139,
+    "catalog": 1191,
     "library": 673
    }
   },
@@ -56848,7 +56900,7 @@
     "conker.ai"
    ],
    "order": {
-    "catalog": 1140,
+    "catalog": 1192,
     "library": 674
    }
   },
@@ -56909,7 +56961,7 @@
     "answerthis.io"
    ],
    "order": {
-    "catalog": 1000,
+    "catalog": 1052,
     "library": 560
    }
   },
@@ -56970,7 +57022,7 @@
     "wisprflow.ai"
    ],
    "order": {
-    "catalog": 1001,
+    "catalog": 1053,
     "library": 561
    }
   },
@@ -57031,7 +57083,7 @@
     "mylens.ai"
    ],
    "order": {
-    "catalog": 1002,
+    "catalog": 1054,
     "library": 562
    }
   },
@@ -57092,7 +57144,7 @@
     "speechlogger.appspot.com"
    ],
    "order": {
-    "catalog": 1003,
+    "catalog": 1055,
     "library": 563
    }
   },
@@ -57153,7 +57205,7 @@
     "auphonic.com"
    ],
    "order": {
-    "catalog": 1124,
+    "catalog": 1176,
     "library": 646
    }
   },
@@ -57214,7 +57266,7 @@
     "immersivetranslate.com"
    ],
    "order": {
-    "catalog": 1045,
+    "catalog": 1097,
     "library": 603
    }
   },
@@ -57275,7 +57327,7 @@
     "chatdoc.com"
    ],
    "order": {
-    "catalog": 1004,
+    "catalog": 1056,
     "library": 564
    }
   },
@@ -57336,7 +57388,7 @@
     "unriddle.ai"
    ],
    "order": {
-    "catalog": 1005,
+    "catalog": 1057,
     "library": 565
    }
   },
@@ -57397,7 +57449,7 @@
     "easemate.ai"
    ],
    "order": {
-    "catalog": 1006,
+    "catalog": 1058,
     "library": 566
    }
   },
@@ -57458,7 +57510,7 @@
     "taskade.com"
    ],
    "order": {
-    "catalog": 1164,
+    "catalog": 1216,
     "library": 224
    }
   },
@@ -57519,7 +57571,7 @@
     "scinapse.io"
    ],
    "order": {
-    "catalog": 1007,
+    "catalog": 1059,
     "library": 567
    }
   },
@@ -57580,7 +57632,7 @@
     "lmarena.ai"
    ],
    "order": {
-    "catalog": 1008,
+    "catalog": 1060,
     "library": 568
    }
   },
@@ -57642,7 +57694,7 @@
     "thegigabrain.com"
    ],
    "order": {
-    "catalog": 1009,
+    "catalog": 1061,
     "library": 569
    }
   },
@@ -57703,7 +57755,7 @@
     "speechify.com"
    ],
    "order": {
-    "catalog": 1010,
+    "catalog": 1062,
     "library": 570
    }
   },
@@ -57764,7 +57816,7 @@
     "voicemod.net"
    ],
    "order": {
-    "catalog": 1011,
+    "catalog": 1063,
     "library": 571
    }
   },
@@ -57825,7 +57877,7 @@
     "poppop.ai"
    ],
    "order": {
-    "catalog": 1012,
+    "catalog": 1064,
     "library": 572
    }
   },
@@ -57886,7 +57938,7 @@
     "mapify.so"
    ],
    "order": {
-    "catalog": 1013,
+    "catalog": 1065,
     "library": 573
    }
   },
@@ -57947,7 +57999,7 @@
     "machinetranslation.com"
    ],
    "order": {
-    "catalog": 1046,
+    "catalog": 1098,
     "library": 604
    }
   },
@@ -58008,7 +58060,7 @@
     "felo.ai"
    ],
    "order": {
-    "catalog": 1014,
+    "catalog": 1066,
     "library": 574
    }
   },
@@ -58069,7 +58121,7 @@
     "gliglish.com"
    ],
    "order": {
-    "catalog": 1047,
+    "catalog": 1099,
     "library": 605
    }
   },
@@ -58130,7 +58182,7 @@
     "deepai.org"
    ],
    "order": {
-    "catalog": 1015,
+    "catalog": 1067,
     "library": 575
    }
   },
@@ -58191,7 +58243,7 @@
     "downsub.com"
    ],
    "order": {
-    "catalog": 1016,
+    "catalog": 1068,
     "library": 576
    }
   },
@@ -58252,7 +58304,7 @@
     "tactiq.io"
    ],
    "order": {
-    "catalog": 1017,
+    "catalog": 1069,
     "library": 577
    }
   },
@@ -58313,7 +58365,7 @@
     "youtube-transcript.io"
    ],
    "order": {
-    "catalog": 1018,
+    "catalog": 1070,
     "library": 578
    }
   },
@@ -58374,7 +58426,7 @@
     "refseek.com"
    ],
    "order": {
-    "catalog": 1019,
+    "catalog": 1071,
     "library": 579
    }
   },
@@ -58435,7 +58487,7 @@
     "ayaspell.sourceforge.net"
    ],
    "order": {
-    "catalog": 1048,
+    "catalog": 1100,
     "library": 606
    }
   },
@@ -58496,7 +58548,7 @@
     "erase.bg"
    ],
    "order": {
-    "catalog": 786,
+    "catalog": 808,
     "library": 647
    }
   },
@@ -58557,7 +58609,7 @@
     "upscale.media"
    ],
    "order": {
-    "catalog": 787,
+    "catalog": 809,
     "library": 648
    }
   },
@@ -58618,7 +58670,7 @@
     "wisecut.video"
    ],
    "order": {
-    "catalog": 788,
+    "catalog": 810,
     "library": 649
    }
   },
@@ -58679,7 +58731,7 @@
     "app.youlearn.ai"
    ],
    "order": {
-    "catalog": 1141,
+    "catalog": 1193,
     "library": 675
    }
   },
@@ -58740,7 +58792,7 @@
     "storm.genie.stanford.edu"
    ],
    "order": {
-    "catalog": 1020,
+    "catalog": 1072,
     "library": 580
    }
   },
@@ -58801,7 +58853,7 @@
     "khanmigo.ai"
    ],
    "order": {
-    "catalog": 1142,
+    "catalog": 1194,
     "library": 676
    }
   },
@@ -58862,7 +58914,7 @@
     "uizard.io"
    ],
    "order": {
-    "catalog": 1021,
+    "catalog": 1073,
     "library": 581
    }
   },
@@ -58923,7 +58975,7 @@
     "bardeen.ai"
    ],
    "order": {
-    "catalog": 1022,
+    "catalog": 1074,
     "library": 582
    }
   },
@@ -58984,7 +59036,7 @@
     "raycast.com"
    ],
    "order": {
-    "catalog": 1023,
+    "catalog": 1075,
     "library": 583
    }
   },
@@ -59045,7 +59097,7 @@
     "exa.ai"
    ],
    "order": {
-    "catalog": 1024,
+    "catalog": 1076,
     "library": 584
    }
   },
@@ -59106,7 +59158,7 @@
     "flexclip.com"
    ],
    "order": {
-    "catalog": 789,
+    "catalog": 811,
     "library": 650
    }
   },
@@ -59168,7 +59220,7 @@
     "invideo.io"
    ],
    "order": {
-    "catalog": 1025,
+    "catalog": 1077,
     "library": 585
    }
   },
@@ -59229,7 +59281,7 @@
     "pika.art"
    ],
    "order": {
-    "catalog": 1026,
+    "catalog": 1078,
     "library": 586
    }
   },
@@ -59290,7 +59342,7 @@
     "lalal.ai"
    ],
    "order": {
-    "catalog": 790,
+    "catalog": 812,
     "library": 651
    }
   },
@@ -59351,7 +59403,7 @@
     "hotpot.ai"
    ],
    "order": {
-    "catalog": 1027,
+    "catalog": 1079,
     "library": 587
    }
   },
@@ -59412,7 +59464,7 @@
     "framer.com"
    ],
    "order": {
-    "catalog": 1085,
+    "catalog": 1137,
     "library": 448
    }
   },
@@ -59473,7 +59525,7 @@
     "mintlify.com"
    ],
    "order": {
-    "catalog": 1086,
+    "catalog": 1138,
     "library": 449
    }
   },
@@ -59534,7 +59586,7 @@
     "aider.chat"
    ],
    "order": {
-    "catalog": 1087,
+    "catalog": 1139,
     "library": 450
    }
   },
@@ -59595,7 +59647,7 @@
     "cline.bot"
    ],
    "order": {
-    "catalog": 1088,
+    "catalog": 1140,
     "library": 451
    }
   },
@@ -59656,7 +59708,7 @@
     "onlinepngtools.com"
    ],
    "order": {
-    "catalog": 791,
+    "catalog": 813,
     "library": 652
    }
   },
@@ -59717,7 +59769,7 @@
     "agentgpt.reworkd.ai"
    ],
    "order": {
-    "catalog": 1028,
+    "catalog": 1080,
     "library": 588
    }
   },
@@ -59778,7 +59830,7 @@
     "limewire.com"
    ],
    "order": {
-    "catalog": 1089,
+    "catalog": 1141,
     "library": 452
    }
   },
@@ -59839,7 +59891,7 @@
     "online-video-cutter.com"
    ],
    "order": {
-    "catalog": 792,
+    "catalog": 814,
     "library": 653
    }
   },
@@ -59900,7 +59952,7 @@
     "dzine.ai"
    ],
    "order": {
-    "catalog": 1029,
+    "catalog": 1081,
     "library": 589
    }
   },
@@ -59961,7 +60013,7 @@
     "plask.ai"
    ],
    "order": {
-    "catalog": 1030,
+    "catalog": 1082,
     "library": 590
    }
   },
@@ -60022,7 +60074,7 @@
     "scira.app"
    ],
    "order": {
-    "catalog": 1031,
+    "catalog": 1083,
     "library": 591
    }
   },
@@ -60083,7 +60135,7 @@
     "translation2.paralink.com"
    ],
    "order": {
-    "catalog": 1049,
+    "catalog": 1101,
     "library": 607
    }
   },
@@ -60144,7 +60196,7 @@
     "academy.openai.com"
    ],
    "order": {
-    "catalog": 1143,
+    "catalog": 1195,
     "library": 677
    }
   },
@@ -60205,7 +60257,7 @@
     "zerogpt.com"
    ],
    "order": {
-    "catalog": 1144,
+    "catalog": 1196,
     "library": 678
    }
   },
@@ -60266,7 +60318,7 @@
     "andisearch.com"
    ],
    "order": {
-    "catalog": 1032,
+    "catalog": 1084,
     "library": 592
    }
   },
@@ -60327,7 +60379,7 @@
     "learning.google.com"
    ],
    "order": {
-    "catalog": 1145,
+    "catalog": 1197,
     "library": 679
    }
   },
@@ -60388,7 +60440,7 @@
     "chat.falconllm.tii.ae"
    ],
    "order": {
-    "catalog": 1033,
+    "catalog": 1085,
     "library": 593
    }
   },
@@ -60432,7 +60484,7 @@
     "www.cochrane.org"
    ],
    "order": {
-    "catalog": 1101
+    "catalog": 1153
    }
   },
   {
@@ -60475,7 +60527,7 @@
     "online.fliphtml5.com/rtffq"
    ],
    "order": {
-    "catalog": 1178
+    "catalog": 1230
    }
   },
   {
@@ -60518,7 +60570,7 @@
     "cu.edu.eg/cu.ai"
    ],
    "order": {
-    "catalog": 1179
+    "catalog": 1231
    }
   },
   {
@@ -60561,7 +60613,7 @@
     "ai.gov.eg/ar/charter"
    ],
    "order": {
-    "catalog": 1180
+    "catalog": 1232
    }
   },
   {
@@ -60620,7 +60672,7 @@
     "runwayml.com"
    ],
    "order": {
-    "catalog": 1034,
+    "catalog": 1086,
     "library": 594
    }
   },
@@ -60680,7 +60732,7 @@
     "lumalabs.ai"
    ],
    "order": {
-    "catalog": 1035,
+    "catalog": 1087,
     "library": 595
    }
   },
@@ -60740,7 +60792,7 @@
     "synthesia.io"
    ],
    "order": {
-    "catalog": 1036,
+    "catalog": 1088,
     "library": 596
    }
   },
@@ -60798,7 +60850,7 @@
     "hozifa1.blogspot.com"
    ],
    "order": {
-    "catalog": 1158,
+    "catalog": 1210,
     "library": 691
    }
   },
@@ -60858,7 +60910,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1146,
+    "catalog": 1198,
     "library": 680
    }
   },
@@ -60918,7 +60970,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1147,
+    "catalog": 1199,
     "library": 681
    }
   },
@@ -60978,7 +61030,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1148,
+    "catalog": 1200,
     "library": 682
    }
   },
@@ -61038,7 +61090,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1149,
+    "catalog": 1201,
     "library": 683
    }
   },
@@ -61098,7 +61150,7 @@
     "luma.com"
    ],
    "order": {
-    "catalog": 1150,
+    "catalog": 1202,
     "library": 684
    }
   },
@@ -61158,7 +61210,7 @@
     "anthropic.com"
    ],
    "order": {
-    "catalog": 1151,
+    "catalog": 1203,
     "library": 685
    }
   },
@@ -61218,7 +61270,7 @@
     "classcentral.com"
    ],
    "order": {
-    "catalog": 1152,
+    "catalog": 1204,
     "library": 686
    }
   },
@@ -61278,7 +61330,7 @@
     "stabileo.com"
    ],
    "order": {
-    "catalog": 1090,
+    "catalog": 1142,
     "library": 615
    }
   },
@@ -61338,7 +61390,7 @@
     "dhondt.de"
    ],
    "order": {
-    "catalog": 1091,
+    "catalog": 1143,
     "library": 616
    }
   },
@@ -61398,7 +61450,7 @@
     "civilstrcalc.com"
    ],
    "order": {
-    "catalog": 1092,
+    "catalog": 1144,
     "library": 617
    }
   },
@@ -61469,7 +61521,7 @@
     "promptak.blogspot.com"
    ],
    "order": {
-    "catalog": 1153,
+    "catalog": 1205,
     "library": 687
    }
   },
@@ -61513,7 +61565,7 @@
     "promptak.blogspot.com"
    ],
    "order": {
-    "catalog": 452
+    "catalog": 462
    }
   },
   {
@@ -61554,7 +61606,7 @@
     "daad.de"
    ],
    "order": {
-    "catalog": 799
+    "catalog": 822
    }
   },
   {
@@ -61595,7 +61647,7 @@
     "profellow.com"
    ],
    "order": {
-    "catalog": 800
+    "catalog": 823
    }
   },
   {
@@ -61636,7 +61688,7 @@
     "attack.mitre.org"
    ],
    "order": {
-    "catalog": 861
+    "catalog": 894
    }
   },
   {
@@ -61678,7 +61730,7 @@
     "almentor.net"
    ],
    "order": {
-    "catalog": 362
+    "catalog": 366
    }
   },
   {
@@ -61720,7 +61772,7 @@
     "cisa.gov"
    ],
    "order": {
-    "catalog": 862
+    "catalog": 895
    }
   },
   {
@@ -61762,7 +61814,7 @@
     "unep.org"
    ],
    "order": {
-    "catalog": 738
+    "catalog": 756
    }
   },
   {
@@ -61804,7 +61856,7 @@
     "irena.org"
    ],
    "order": {
-    "catalog": 739
+    "catalog": 757
    }
   },
   {
@@ -61846,7 +61898,7 @@
     "ipcc.ch"
    ],
    "order": {
-    "catalog": 740
+    "catalog": 758
    }
   },
   {
@@ -61888,7 +61940,7 @@
     "fao.org"
    ],
    "order": {
-    "catalog": 741
+    "catalog": 759
    }
   },
   {
@@ -61930,7 +61982,7 @@
     "mastersportal.com"
    ],
    "order": {
-    "catalog": 801
+    "catalog": 824
    }
   },
   {
@@ -61972,7 +62024,7 @@
     "phdportal.com"
    ],
    "order": {
-    "catalog": 802
+    "catalog": 825
    }
   },
   {
@@ -62014,7 +62066,7 @@
     "findamasters.com"
    ],
    "order": {
-    "catalog": 803
+    "catalog": 826
    }
   },
   {
@@ -62056,7 +62108,7 @@
     "daad.eg"
    ],
    "order": {
-    "catalog": 804
+    "catalog": 827
    }
   },
   {
@@ -62098,7 +62150,7 @@
     "chevening.org"
    ],
    "order": {
-    "catalog": 377
+    "catalog": 381
    }
   },
   {
@@ -62140,7 +62192,7 @@
     "mastercardfdn.org"
    ],
    "order": {
-    "catalog": 378
+    "catalog": 382
    }
   },
   {
@@ -62182,7 +62234,7 @@
     "whc.unesco.org"
    ],
    "order": {
-    "catalog": 922
+    "catalog": 963
    }
   },
   {
@@ -62224,7 +62276,7 @@
     "mfa.gov.eg"
    ],
    "order": {
-    "catalog": 923
+    "catalog": 964
    }
   },
   {
@@ -62266,7 +62318,7 @@
     "egyptscholars.org"
    ],
    "order": {
-    "catalog": 379
+    "catalog": 383
    }
   },
   {
@@ -62308,7 +62360,7 @@
     "fulbright-egypt.org"
    ],
    "order": {
-    "catalog": 380
+    "catalog": 384
    }
   },
   {
@@ -62350,7 +62402,7 @@
     "britishcouncil.org.eg"
    ],
    "order": {
-    "catalog": 381
+    "catalog": 385
    }
   },
   {
@@ -62392,7 +62444,7 @@
     "mastersportal.com"
    ],
    "order": {
-    "catalog": 382
+    "catalog": 386
    }
   },
   {
@@ -62434,7 +62486,7 @@
     "scholars4dev.com"
    ],
    "order": {
-    "catalog": 383
+    "catalog": 387
    }
   },
   {
@@ -62511,7 +62563,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1181,
+    "catalog": 1233,
     "library": 695
    }
   },
@@ -62589,7 +62641,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1182,
+    "catalog": 1234,
     "library": 696
    }
   },
@@ -62667,7 +62719,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1183,
+    "catalog": 1235,
     "library": 697
    }
   },
@@ -62745,7 +62797,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1167,
+    "catalog": 1219,
     "library": 698
    }
   },
@@ -62823,7 +62875,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1184,
+    "catalog": 1236,
     "library": 699
    }
   },
@@ -62901,7 +62953,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1185,
+    "catalog": 1237,
     "library": 700
    }
   },
@@ -62979,7 +63031,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1186,
+    "catalog": 1238,
     "library": 701
    }
   },
@@ -63057,7 +63109,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1187,
+    "catalog": 1239,
     "library": 702
    }
   },
@@ -63135,7 +63187,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1188,
+    "catalog": 1240,
     "library": 703
    }
   },
@@ -63213,7 +63265,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1189,
+    "catalog": 1241,
     "library": 704
    }
   },
@@ -63291,7 +63343,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1190,
+    "catalog": 1242,
     "library": 705
    }
   },
@@ -63369,7 +63421,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1050,
+    "catalog": 1102,
     "library": 706
    }
   },
@@ -63447,7 +63499,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1191,
+    "catalog": 1243,
     "library": 707
    }
   },
@@ -63525,7 +63577,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1192,
+    "catalog": 1244,
     "library": 708
    }
   },
@@ -63603,7 +63655,7 @@
     "nl.wikisource.org"
    ],
    "order": {
-    "catalog": 1051,
+    "catalog": 1103,
     "library": 709
    }
   },
@@ -63681,7 +63733,7 @@
     "hi.wikisource.org"
    ],
    "order": {
-    "catalog": 1193,
+    "catalog": 1245,
     "library": 710
    }
   },
@@ -63759,7 +63811,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1194,
+    "catalog": 1246,
     "library": 711
    }
   },
@@ -63837,7 +63889,7 @@
     "aco.dlib.nyu.edu"
    ],
    "order": {
-    "catalog": 1168,
+    "catalog": 1220,
     "library": 712
    }
   },
@@ -63915,7 +63967,7 @@
     "bibalex.org"
    ],
    "order": {
-    "catalog": 1169,
+    "catalog": 1221,
     "library": 713
    }
   },
@@ -63993,7 +64045,7 @@
     "nobelprize.org"
    ],
    "order": {
-    "catalog": 1170,
+    "catalog": 1222,
     "library": 714
    }
   },
@@ -64071,7 +64123,7 @@
     "aozora.gr.jp"
    ],
    "order": {
-    "catalog": 1052,
+    "catalog": 1104,
     "library": 715
    }
   },
@@ -64149,7 +64201,7 @@
     "ctext.org"
    ],
    "order": {
-    "catalog": 1053,
+    "catalog": 1105,
     "library": 716
    }
   },
@@ -64227,7 +64279,7 @@
     "ganjoor.net"
    ],
    "order": {
-    "catalog": 1195,
+    "catalog": 1247,
     "library": 717
    }
   },
@@ -64305,7 +64357,7 @@
     "rekhta.org"
    ],
    "order": {
-    "catalog": 1196,
+    "catalog": 1248,
     "library": 718
    }
   },
@@ -64383,7 +64435,7 @@
     "wolnelektury.pl"
    ],
    "order": {
-    "catalog": 1054,
+    "catalog": 1106,
     "library": 719
    }
   },
@@ -64461,7 +64513,7 @@
     "litteraturbanken.se"
    ],
    "order": {
-    "catalog": 1055,
+    "catalog": 1107,
     "library": 720
    }
   },
@@ -64539,7 +64591,7 @@
     "projekt-gutenberg.org"
    ],
    "order": {
-    "catalog": 1056,
+    "catalog": 1108,
     "library": 721
    }
   },
@@ -64617,7 +64669,7 @@
     "gallica.bnf.fr"
    ],
    "order": {
-    "catalog": 1171,
+    "catalog": 1223,
     "library": 722
    }
   },
@@ -64695,7 +64747,7 @@
     "europeana.eu"
    ],
    "order": {
-    "catalog": 1172,
+    "catalog": 1224,
     "library": 723
    }
   },
@@ -64773,7 +64825,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1173,
+    "catalog": 1225,
     "library": 724
    }
   },
@@ -64851,7 +64903,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1197,
+    "catalog": 1249,
     "library": 725
    }
   },
@@ -64929,7 +64981,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1057,
+    "catalog": 1109,
     "library": 726
    }
   },
@@ -65007,7 +65059,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1058,
+    "catalog": 1110,
     "library": 727
    }
   },
@@ -65085,7 +65137,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1059,
+    "catalog": 1111,
     "library": 728
    }
   },
@@ -65163,7 +65215,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1174,
+    "catalog": 1226,
     "library": 729
    }
   },
@@ -65241,7 +65293,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1060,
+    "catalog": 1112,
     "library": 730
    }
   },
@@ -65319,7 +65371,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1061,
+    "catalog": 1113,
     "library": 731
    }
   },
@@ -65397,7 +65449,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1062,
+    "catalog": 1114,
     "library": 732
    }
   },
@@ -65475,7 +65527,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1198,
+    "catalog": 1250,
     "library": 733
    }
   },
@@ -65553,7 +65605,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1199,
+    "catalog": 1251,
     "library": 734
    }
   },
@@ -65631,7 +65683,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1200,
+    "catalog": 1252,
     "library": 735
    }
   },
@@ -65709,7 +65761,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1201,
+    "catalog": 1253,
     "library": 736
    }
   },
@@ -65787,7 +65839,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1063,
+    "catalog": 1115,
     "library": 737
    }
   },
@@ -65865,7 +65917,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1064,
+    "catalog": 1116,
     "library": 738
    }
   },
@@ -65943,7 +65995,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1065,
+    "catalog": 1117,
     "library": 739
    }
   },
@@ -66021,7 +66073,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1202,
+    "catalog": 1254,
     "library": 740
    }
   },
@@ -66099,7 +66151,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1203,
+    "catalog": 1255,
     "library": 741
    }
   },
@@ -66177,7 +66229,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1175,
+    "catalog": 1227,
     "library": 742
    }
   },
@@ -66255,7 +66307,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1204,
+    "catalog": 1256,
     "library": 743
    }
   },
@@ -66333,7 +66385,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1205,
+    "catalog": 1257,
     "library": 744
    }
   },
@@ -66411,7 +66463,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1206,
+    "catalog": 1258,
     "library": 745
    }
   },
@@ -66489,7 +66541,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1176,
+    "catalog": 1228,
     "library": 746
    }
   },
@@ -66567,7 +66619,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1207,
+    "catalog": 1259,
     "library": 747
    }
   },
@@ -66645,7 +66697,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1208,
+    "catalog": 1260,
     "library": 748
    }
   },
@@ -66723,7 +66775,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1209,
+    "catalog": 1261,
     "library": 749
    }
   },
@@ -66801,7 +66853,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1210,
+    "catalog": 1262,
     "library": 750
    }
   },
@@ -66879,7 +66931,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1211,
+    "catalog": 1263,
     "library": 751
    }
   },
@@ -66957,7 +67009,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1212,
+    "catalog": 1264,
     "library": 752
    }
   },
@@ -67035,7 +67087,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1066,
+    "catalog": 1118,
     "library": 753
    }
   },
@@ -67113,7 +67165,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1067,
+    "catalog": 1119,
     "library": 754
    }
   },
@@ -67191,7 +67243,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1068,
+    "catalog": 1120,
     "library": 755
    }
   },
@@ -67269,7 +67321,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1069,
+    "catalog": 1121,
     "library": 756
    }
   },
@@ -67347,7 +67399,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1070,
+    "catalog": 1122,
     "library": 757
    }
   },
@@ -67425,7 +67477,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1071,
+    "catalog": 1123,
     "library": 758
    }
   },
@@ -67503,7 +67555,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1072,
+    "catalog": 1124,
     "library": 759
    }
   },
@@ -67581,7 +67633,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1073,
+    "catalog": 1125,
     "library": 760
    }
   },
@@ -67659,7 +67711,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1213,
+    "catalog": 1265,
     "library": 761
    }
   },
@@ -67737,7 +67789,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1214,
+    "catalog": 1266,
     "library": 762
    }
   },
@@ -67815,7 +67867,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1215,
+    "catalog": 1267,
     "library": 763
    }
   },
@@ -67893,7 +67945,7 @@
     "arabicfiction.org"
    ],
    "order": {
-    "catalog": 1177,
+    "catalog": 1229,
     "library": 764
    }
   },
@@ -67971,7 +68023,7 @@
     "librivox.org"
    ],
    "order": {
-    "catalog": 1216,
+    "catalog": 1268,
     "library": 765
    }
   },
@@ -68013,7 +68065,7 @@
     "raphael.app"
    ],
    "order": {
-    "catalog": 1037
+    "catalog": 1089
    }
   },
   {
@@ -68054,7 +68106,7 @@
     "chat.qwen.ai"
    ],
    "order": {
-    "catalog": 1038
+    "catalog": 1090
    }
   },
   {
@@ -68095,7 +68147,7 @@
     "answerthepublic.com"
    ],
    "order": {
-    "catalog": 558
+    "catalog": 576
    }
   },
   {
@@ -68136,7 +68188,7 @@
     "quizlet.com"
    ],
    "order": {
-    "catalog": 1154
+    "catalog": 1206
    }
   },
   {
@@ -68177,7 +68229,7 @@
     "v0.dev"
    ],
    "order": {
-    "catalog": 1093
+    "catalog": 1145
    }
   },
   {
@@ -68218,7 +68270,7 @@
     "play.google.com"
    ],
    "order": {
-    "catalog": 1074
+    "catalog": 1126
    }
   },
   {
@@ -68259,7 +68311,7 @@
     "play.google.com"
    ],
    "order": {
-    "catalog": 1075
+    "catalog": 1127
    }
   },
   {
@@ -68300,7 +68352,7 @@
     "play.google.com"
    ],
    "order": {
-    "catalog": 1039
+    "catalog": 1091
    }
   },
   {
@@ -68343,7 +68395,7 @@
     }
    },
    "order": {
-    "catalog": 1217
+    "catalog": 1269
    }
   },
   {
@@ -68386,7 +68438,7 @@
     }
    },
    "order": {
-    "catalog": 1218
+    "catalog": 1270
    }
   },
   {
@@ -68591,7 +68643,7 @@
     "worldbank.org"
    ],
    "order": {
-    "catalog": 406
+    "catalog": 412
    }
   },
   {
@@ -68632,7 +68684,7 @@
     "undp.org"
    ],
    "order": {
-    "catalog": 407
+    "catalog": 413
    }
   },
   {
@@ -68673,7 +68725,7 @@
     "imf.org"
    ],
    "order": {
-    "catalog": 936
+    "catalog": 984
    }
   },
   {
@@ -68714,7 +68766,7 @@
     "iea.org"
    ],
    "order": {
-    "catalog": 937
+    "catalog": 985
    }
   },
   {
@@ -68755,7 +68807,7 @@
     "mubasher.info"
    ],
    "order": {
-    "catalog": 516
+    "catalog": 526
    }
   },
   {
@@ -68796,7 +68848,7 @@
     "investing.com"
    ],
    "order": {
-    "catalog": 517
+    "catalog": 527
    }
   },
   {
@@ -68837,7 +68889,7 @@
     "investopedia.com"
    ],
    "order": {
-    "catalog": 518
+    "catalog": 528
    }
   },
   {
@@ -68878,7 +68930,7 @@
     "cdc.gov"
    ],
    "order": {
-    "catalog": 915
+    "catalog": 949
    }
   },
   {
@@ -68919,7 +68971,7 @@
     "mayoclinic.org"
    ],
    "order": {
-    "catalog": 916
+    "catalog": 950
    }
   },
   {
@@ -68960,7 +69012,7 @@
     "rotary.org"
    ],
    "order": {
-    "catalog": 384
+    "catalog": 388
    }
   },
   {
@@ -69001,7 +69053,7 @@
     "tanqeeb.com"
    ],
    "order": {
-    "catalog": 851
+    "catalog": 880
    }
   },
   {
@@ -69042,14 +69094,2146 @@
     "arabjobs.com"
    ],
    "order": {
-    "catalog": 852
+    "catalog": 881
+   }
+  },
+  {
+   "eid": "TRAV-13",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "TRAV",
+     "sub": "تأشيرات وهجرة",
+     "name": "مركز معلومات السفر — إياتا",
+     "url": "https://www.iatatravelcentre.com/",
+     "desc": "أداة رسمية من الاتحاد الدولي للنقل الجوي تعرض متطلبات التأشيرة والصحة والجواز حسب الجنسية والوجهة، مع تحذيرات السفر. الاستخدام مجاني بلا حساب، والمعلومة إرشادية تُطابق مع السفارة قبل السفر.",
+     "country": "EG",
+     "lang": "ar",
+     "type": "جهة رسمية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "IATA Travel Centre",
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "TRAV-13",
+     "secn": 23,
+     "tags": [
+      "تأشيرات وهجرة",
+      "جهة رسمية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "iatatravelcentre.com"
+   ],
+   "order": {
+    "catalog": 965
+   }
+  },
+  {
+   "eid": "SME-12",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "SME",
+     "sub": "تمويل وشراكات",
+     "name": "مؤسسة التمويل الدولية",
+     "url": "https://www.ifc.org/",
+     "desc": "مؤسسة التمويل الدولية: تمويل وشراكات مع القطاع الخاص في الأسواق الناشئة، وفيه تقارير وأدلة عن تمويل المشروعات الصغيرة وبيئة الأعمال. المحتوى مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "IFC (World Bank Group)",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "SME-12",
+     "secn": 10,
+     "tags": [
+      "تمويل وشراكات",
+      "جهة دولية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "ifc.org"
+   ],
+   "order": {
+    "catalog": 414
+   }
+  },
+  {
+   "eid": "SME-13",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "SME",
+     "sub": "بيانات ومسوح",
+     "name": "مسوح المشروعات",
+     "url": "https://www.enterprisesurveys.org/",
+     "desc": "بيانات مسوح رسمية للمشروعات في أكثر من ١٥٠ دولة: معوقات الأعمال، التمويل، الفساد، والتشغيل. البيانات مجانية وقابلة للتنزيل والتحليل.",
+     "country": "global",
+     "lang": "multi",
+     "type": "بيانات",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "World Bank Enterprise Surveys",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "SME-13",
+     "secn": 10,
+     "tags": [
+      "بيانات ومسوح",
+      "بيانات",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "enterprisesurveys.org"
+   ],
+   "order": {
+    "catalog": 415
+   }
+  },
+  {
+   "eid": "ENV-14",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "ENV",
+     "sub": "الطقس والمناخ",
+     "name": "المنظمة العالمية للأرصاد الجوية",
+     "url": "https://wmo.int/",
+     "desc": "المنظمة العالمية للأرصاد: تقارير حالة المناخ، معايير القياس، وبيانات الطقس والمناخ من الدول الأعضاء. المحتوى مجاني.",
+     "country": "CH",
+     "lang": "multi",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "WMO",
+     "cost_ar": "مجاني",
+     "country_ar": "سويسرا",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "ENV-14",
+     "secn": 22,
+     "tags": [
+      "الطقس والمناخ",
+      "جهة دولية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "wmo.int"
+   ],
+   "order": {
+    "catalog": 760
+   }
+  },
+  {
+   "eid": "ENV-15",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "ENV",
+     "sub": "التنوع البيولوجي",
+     "name": "الاتحاد الدولي لحفظ الطبيعة",
+     "url": "https://www.iucn.org/",
+     "desc": "الاتحاد الدولي لحفظ الطبيعة: القائمة الحمراء للأنواع المهددة، تقارير المحميات والتنوع البيولوجي، وأدلة سياسات. مجانية.",
+     "country": "global",
+     "lang": "multi",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "IUCN",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "ENV-15",
+     "secn": 22,
+     "tags": [
+      "التنوع البيولوجي",
+      "جهة دولية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "iucn.org"
+   ],
+   "order": {
+    "catalog": 761
+   }
+  },
+  {
+   "eid": "STAT-13",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "STAT",
+     "sub": "قواعد بيانات مفتوحة",
+     "name": "يوروستات",
+     "url": "https://ec.europa.eu/eurostat",
+     "desc": "المكتب الإحصائي للاتحاد الأوروبي: بيانات اقتصادية واجتماعية وبيئية قابلة للتنزيل، مع منهجيات موثقة. مجانية بلا تسجيل.",
+     "country": "EU",
+     "lang": "multi",
+     "type": "جهة رسمية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "Eurostat",
+     "cost_ar": "مجاني",
+     "country_ar": "أوروبا",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "STAT-13",
+     "secn": 21,
+     "tags": [
+      "قواعد بيانات مفتوحة",
+      "جهة رسمية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "ec.europa.eu"
+   ],
+   "order": {
+    "catalog": 986
+   }
+  },
+  {
+   "eid": "STAT-14",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "STAT",
+     "sub": "تصور البيانات",
+     "name": "جاب مايندر",
+     "url": "https://www.gapminder.org/",
+     "desc": "أدوات وبيانات مجانية لتصور المؤشرات العالمية عبر الزمن، بمصادر موثقة وشروح مبسطة. تصلح لتعليم الإحصاء وعرض البيانات في الأبحاث.",
+     "country": "SE",
+     "lang": "multi",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "Gapminder",
+     "cost_ar": "مجاني",
+     "country_ar": "السويد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "STAT-14",
+     "secn": 21,
+     "tags": [
+      "تصور البيانات",
+      "أداة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "gapminder.org"
+   ],
+   "order": {
+    "catalog": 987
+   }
+  },
+  {
+   "eid": "UNI-16",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "UNI",
+     "sub": "تصنيفات الجامعات",
+     "name": "تصنيف تايمز للتعليم العالي",
+     "url": "https://www.timeshighereducation.com/world-university-rankings",
+     "desc": "تصنيف THE العالمي للجامعات بمنهجية معلنة تشمل التعليم والبحث والاستشهادات والتدويل، مع تصنيفات حسب التخصص. التصفح مجاني.",
+     "country": "GB",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "Times Higher Education Rankings",
+     "cost_ar": "مجاني",
+     "country_ar": "المملكة المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "UNI-16",
+     "secn": 5,
+     "tags": [
+      "تصنيفات الجامعات",
+      "مرجع",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "timeshighereducation.com"
+   ],
+   "order": {
+    "catalog": 343
+   }
+  },
+  {
+   "eid": "GRAD-15",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "GRAD",
+     "sub": "أدلة برامج الدراسات العليا",
+     "name": "فايند إيه بي إتش دي",
+     "url": "https://www.findaphd.com/",
+     "desc": "دليل برامج الدكتوراه والمنح البحثية عالميًا، مع تفاصيل التمويل ومتطلبات القبول والتواصل مع المشرفين. البحث مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "دليل",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "FindAPhD",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "GRAD-15",
+     "secn": 6,
+     "tags": [
+      "أدلة برامج الدراسات العليا",
+      "دليل",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "findaphd.com"
+   ],
+   "order": {
+    "catalog": 828
+   }
+  },
+  {
+   "eid": "GRAD-16",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "GRAD",
+     "sub": "أدلة برامج الدراسات العليا",
+     "name": "بوستجراد",
+     "url": "https://www.postgrad.com/",
+     "desc": "دليل دورات الدراسات العليا والمهنية، بمعلومات عن الرسوم والتمويل وطرق التقديم. البحث مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "دليل",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "Postgrad.com",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "GRAD-16",
+     "secn": 6,
+     "tags": [
+      "أدلة برامج الدراسات العليا",
+      "دليل",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "postgrad.com"
+   ],
+   "order": {
+    "catalog": 829
+   }
+  },
+  {
+   "eid": "SME-14",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "SME",
+     "sub": "تمويل وشراكات",
+     "name": "منتدى تمويل المشروعات الصغيرة",
+     "url": "https://www.smefinanceforum.org/",
+     "desc": "شبكة دولية لتمويل المشروعات الصغيرة والمتوسطة: بيانات، تقارير، وأدوات تشخيص لسياسات التمويل. العضوية اختيارية والمحتوى العام مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "SME Finance Forum",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "SME-14",
+     "secn": 10,
+     "tags": [
+      "تمويل وشراكات",
+      "جهة دولية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "smefinanceforum.org"
+   ],
+   "order": {
+    "catalog": 416
+   }
+  },
+  {
+   "eid": "SME-15",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "SME",
+     "sub": "تمويل وشراكات",
+     "name": "بنك الأعمال البريطاني",
+     "url": "https://www.british-business-bank.co.uk/",
+     "desc": "بنك حكومي بريطاني متخصص في تمويل المشروعات الصغيرة: برامج تمويل، أدلة، وبيانات عن سوق التمويل. المحتوى مجاني.",
+     "country": "GB",
+     "lang": "en",
+     "type": "جهة حكومية",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "British Business Bank",
+     "cost_ar": "مجاني",
+     "country_ar": "المملكة المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "SME-15",
+     "secn": 10,
+     "tags": [
+      "تمويل وشراكات",
+      "جهة حكومية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "british-business-bank.co.uk"
+   ],
+   "order": {
+    "catalog": 417
+   }
+  },
+  {
+   "eid": "STAT-15",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "STAT",
+     "sub": "مصادر إحصائية رسمية",
+     "name": "مكتب الإحصاء الأمريكي",
+     "url": "https://www.census.gov/",
+     "desc": "المكتب الإحصائي الأمريكي: بيانات سكانية واقتصادية مفصلة، أدوات تصور، ومنهجيات موثقة. مجاني.",
+     "country": "US",
+     "lang": "en",
+     "type": "جهة حكومية",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "US Census Bureau",
+     "cost_ar": "مجاني",
+     "country_ar": "الولايات المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "STAT-15",
+     "secn": 21,
+     "tags": [
+      "مصادر إحصائية رسمية",
+      "جهة حكومية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "census.gov"
+   ],
+   "order": {
+    "catalog": 988
+   }
+  },
+  {
+   "eid": "STAT-16",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "STAT",
+     "sub": "إحصاءات العمل",
+     "name": "مكتب إحصاءات العمل الأمريكي",
+     "url": "https://www.bls.gov/",
+     "desc": "بيانات سوق العمل والأجور والتضخم في الولايات المتحدة، بسلاسل زمنية قابلة للتنزيل ومنهجيات معلنة. مجاني.",
+     "country": "US",
+     "lang": "en",
+     "type": "جهة حكومية",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "US Bureau of Labor Statistics",
+     "cost_ar": "مجاني",
+     "country_ar": "الولايات المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "STAT-16",
+     "secn": 21,
+     "tags": [
+      "إحصاءات العمل",
+      "جهة حكومية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "bls.gov"
+   ],
+   "order": {
+    "catalog": 989
+   }
+  },
+  {
+   "eid": "ENV-16",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "ENV",
+     "sub": "تعلم المناخ",
+     "name": "منصة الأمم المتحدة لتعلم المناخ",
+     "url": "https://www.uncclearn.org/",
+     "desc": "منصة تدريب أممية مجانية على تغير المناخ: دورات قصيرة بشهادات، مواد بالعربية، ومسارات للسياسات. مجانية.",
+     "country": "global",
+     "lang": "multi",
+     "type": "منصة",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "UN CC:Learn",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "ENV-16",
+     "secn": 22,
+     "tags": [
+      "تعلم المناخ",
+      "منصة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "uncclearn.org"
+   ],
+   "order": {
+    "catalog": 762
+   }
+  },
+  {
+   "eid": "ENV-17",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "ENV",
+     "sub": "أبحاث بيئية",
+     "name": "معهد الموارد العالمية",
+     "url": "https://www.wri.org/",
+     "desc": "معهد بحثي في الاستدامة: بيانات (مثل Aqueduct للمياه والغابات) وأبحاث وأدوات مجانية.",
+     "country": "global",
+     "lang": "multi",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "World Resources Institute",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "ENV-17",
+     "secn": 22,
+     "tags": [
+      "أبحاث بيئية",
+      "مرجع",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "wri.org"
+   ],
+   "order": {
+    "catalog": 763
+   }
+  },
+  {
+   "eid": "GRAD-17",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "GRAD",
+     "sub": "إرشاد مهني وأكاديمي",
+     "name": "بروسبكتس",
+     "url": "https://www.prospects.ac.uk/",
+     "desc": "دليل بريطاني للدراسات العليا والوظائف: بحث برامج، نصائح تقديم، وأدلة مهنية. مجاني.",
+     "country": "GB",
+     "lang": "en",
+     "type": "دليل",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Prospects",
+     "cost_ar": "مجاني",
+     "country_ar": "المملكة المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "GRAD-17",
+     "secn": 6,
+     "tags": [
+      "إرشاد مهني وأكاديمي",
+      "دليل",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "prospects.ac.uk"
+   ],
+   "order": {
+    "catalog": 830
+   }
+  },
+  {
+   "eid": "GRAD-18",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "GRAD",
+     "sub": "وظائف أكاديمية",
+     "name": "جوبس إيه سي",
+     "url": "https://www.jobs.ac.uk/",
+     "desc": "لوحة وظائف أكاديمية وبحثية في الجامعات، تشمل زمالات ودرجات بحثية. البحث مجاني.",
+     "country": "GB",
+     "lang": "en",
+     "type": "منصة",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "jobs.ac.uk",
+     "cost_ar": "مجاني",
+     "country_ar": "المملكة المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "GRAD-18",
+     "secn": 6,
+     "tags": [
+      "وظائف أكاديمية",
+      "منصة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "jobs.ac.uk"
+   ],
+   "order": {
+    "catalog": 831
+   }
+  },
+  {
+   "eid": "GRAD-19",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "GRAD",
+     "sub": "وظائف أكاديمية",
+     "name": "أكاديميك بوزيشنز",
+     "url": "https://academicpositions.com/",
+     "desc": "لوحة وظائف أكاديمية وبحثية عالمية للباحثين وأعضاء هيئة التدريس، بفلاتر حسب المجال والدولة. مجانية.",
+     "country": "global",
+     "lang": "multi",
+     "type": "منصة",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Academic Positions",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "GRAD-19",
+     "secn": 6,
+     "tags": [
+      "وظائف أكاديمية",
+      "منصة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "academicpositions.com"
+   ],
+   "order": {
+    "catalog": 832
+   }
+  },
+  {
+   "eid": "GRAD-20",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "GRAD",
+     "sub": "وظائف أكاديمية",
+     "name": "نيتشر كيريرز",
+     "url": "https://www.nature.com/naturecareers/",
+     "desc": "قسم الوظائف في مجلة Nature: وظائف بحثية وزمالات ومنح في العلوم، مع نصائح مهنية. البحث مجاني.",
+     "country": "GB",
+     "lang": "en",
+     "type": "منصة",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Nature Careers",
+     "cost_ar": "مجاني",
+     "country_ar": "المملكة المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "GRAD-20",
+     "secn": 6,
+     "tags": [
+      "وظائف أكاديمية",
+      "منصة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "nature.com"
+   ],
+   "order": {
+    "catalog": 833
+   }
+  },
+  {
+   "eid": "UNI-17",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "UNI",
+     "sub": "أدلة دراسة بالخارج",
+     "name": "ستدي يو",
+     "url": "https://www.study.eu/",
+     "desc": "دليل الدراسة في أوروبا: برامج البكالوريوس والماجستير، الرسوم، المنح، وشروط التأشيرة. مجاني.",
+     "country": "EU",
+     "lang": "multi",
+     "type": "دليل",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Study.eu",
+     "cost_ar": "مجاني",
+     "country_ar": "أوروبا",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "UNI-17",
+     "secn": 5,
+     "tags": [
+      "أدلة دراسة بالخارج",
+      "دليل",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "study.eu"
+   ],
+   "order": {
+    "catalog": 344
+   }
+  },
+  {
+   "eid": "UNI-18",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "UNI",
+     "sub": "أدلة برامج جامعية",
+     "name": "بكالوريوس بورتال",
+     "url": "https://www.bachelorsportal.com/",
+     "desc": "محرك بحث لأكثر من ١٢٠ ألف برنامج بكالوريوس عالميًا بفلاتر للدولة والتخصص واللغة. مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "دليل",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Bachelors Portal",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "UNI-18",
+     "secn": 5,
+     "tags": [
+      "أدلة برامج جامعية",
+      "دليل",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "bachelorsportal.com"
+   ],
+   "order": {
+    "catalog": 345
+   }
+  },
+  {
+   "eid": "UNI-19",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "UNI",
+     "sub": "أدلة دراسة بالخارج",
+     "name": "إديوكيشنز",
+     "url": "https://www.educations.com/",
+     "desc": "دليل برامج الدراسة بالخارج ومقالات عن الحياة الطلابية والتأشيرات والمنح. مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "دليل",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Educations.com",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "UNI-19",
+     "secn": 5,
+     "tags": [
+      "أدلة دراسة بالخارج",
+      "دليل",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "educations.com"
+   ],
+   "order": {
+    "catalog": 346
+   }
+  },
+  {
+   "eid": "DIS-20",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "DIS",
+     "sub": "خدمات وإرشاد",
+     "name": "المعهد الملكي الوطني للمكفوفين",
+     "url": "https://www.rnib.org.uk/",
+     "desc": "مؤسسة بريطانية للمكفوفين وضعاف البصر: إرشاد، تقنيات مساعدة، وكتب صوتية. المعلومات مجانية.",
+     "country": "GB",
+     "lang": "en",
+     "type": "مؤسسة",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "RNIB",
+     "cost_ar": "مجاني",
+     "country_ar": "المملكة المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "DIS-20",
+     "secn": 25,
+     "tags": [
+      "خدمات وإرشاد",
+      "مؤسسة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "rnib.org.uk"
+   ],
+   "order": {
+    "catalog": 815
+   }
+  },
+  {
+   "eid": "SEC-20",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "SEC",
+     "sub": "جهات ومعايير أمنية",
+     "name": "المركز الوطني للأمن السيبراني",
+     "url": "https://www.ncsc.gov.uk/",
+     "desc": "المركز الحكومي البريطاني للأمن السيبراني: إرشادات عملية للأفراد والمؤسسات، تنبيهات تهديدات، وأدوات مجانية.",
+     "country": "GB",
+     "lang": "en",
+     "type": "جهة حكومية",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "NCSC (UK)",
+     "cost_ar": "مجاني",
+     "country_ar": "المملكة المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "SEC-20",
+     "secn": 3,
+     "tags": [
+      "جهات ومعايير أمنية",
+      "جهة حكومية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "ncsc.gov.uk"
+   ],
+   "order": {
+    "catalog": 896
+   }
+  },
+  {
+   "eid": "FIN-11",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "FIN",
+     "sub": "الشمول المالي",
+     "name": "مجموعة استشارات مساعدة الفقراء",
+     "url": "https://www.cgap.org/",
+     "desc": "مجموعة بحثية تابعة للبنك الدولي متخصصة في الشمول المالي: أبحاث، بيانات، وأدلة سياسات عن الخدمات المالية للفقراء والمشروعات الصغيرة. مجانية.",
+     "country": "global",
+     "lang": "multi",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "CGAP (World Bank)",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "FIN-11",
+     "secn": 14,
+     "tags": [
+      "الشمول المالي",
+      "مرجع",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "cgap.org"
+   ],
+   "order": {
+    "catalog": 529
+   }
+  },
+  {
+   "eid": "FIN-12",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "FIN",
+     "sub": "الجهات الرقابية المالية",
+     "name": "بنك التسويات الدولية",
+     "url": "https://www.bis.org/",
+     "desc": "بنك التسويات الدولية: مرجع البنوك المركزية عالميًا، وفيه معايير بازل ولجان الاستقرار المالي وإحصاءات مصرفية. المحتوى مجاني.",
+     "country": "CH",
+     "lang": "en",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "Bank for International Settlements",
+     "cost_ar": "مجاني",
+     "country_ar": "سويسرا",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "FIN-12",
+     "secn": 14,
+     "tags": [
+      "الجهات الرقابية المالية",
+      "جهة دولية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "bis.org"
+   ],
+   "order": {
+    "catalog": 530
+   }
+  },
+  {
+   "eid": "HLTH-11",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "HLTH",
+     "sub": "مصادر صحية موثوقة",
+     "name": "هيلث لاين",
+     "url": "https://www.healthline.com/",
+     "desc": "موقع توعوي صحي يشرح الحالات والأعراض والعلاج والتغذية بمراجعة طبية معلنة. المحتوى مجاني، وفيه إعلانات وخدمات مدفوعة اختيارية.",
+     "country": "US",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free_partial",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "Healthline",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "الولايات المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "HLTH-11",
+     "secn": 18,
+     "tags": [
+      "مصادر صحية موثوقة",
+      "مرجع",
+      "مجاني جزئيًا"
+     ]
+    }
+   },
+   "links": [
+    "healthline.com"
+   ],
+   "order": {
+    "catalog": 951
+   }
+  },
+  {
+   "eid": "HLTH-12",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "HLTH",
+     "sub": "تغذية",
+     "name": "بوابة التغذية الأمريكية",
+     "url": "https://www.nutrition.gov/",
+     "desc": "بوابة حكومية أمريكية للتغذية: أدلة غذائية، حاسبات، معلومات عن المكملات والسلامة الغذائية، بمحتوى مجاني موثوق.",
+     "country": "US",
+     "lang": "en",
+     "type": "جهة حكومية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "Nutrition.gov",
+     "cost_ar": "مجاني",
+     "country_ar": "الولايات المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "HLTH-12",
+     "secn": 18,
+     "tags": [
+      "تغذية",
+      "جهة حكومية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "nutrition.gov"
+   ],
+   "order": {
+    "catalog": 952
+   }
+  },
+  {
+   "eid": "TRAV-14",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "TRAV",
+     "sub": "هجرة وتنقل",
+     "name": "المنظمة الدولية للهجرة",
+     "url": "https://www.iom.int/",
+     "desc": "المنظمة الدولية للهجرة: معلومات رسمية عن الهجرة النظامية وإجراءاتها، تقارير، وبرامج دعم المهاجرين. المحتوى مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "IOM (UN Migration)",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "TRAV-14",
+     "secn": 23,
+     "tags": [
+      "هجرة وتنقل",
+      "جهة دولية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "iom.int"
+   ],
+   "order": {
+    "catalog": 966
+   }
+  },
+  {
+   "eid": "JOB-16",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "JOB",
+     "sub": "لوحات وظائف",
+     "name": "نوكري جلف",
+     "url": "https://www.naukrigulf.com/",
+     "desc": "لوحة وظائف في الخليج والشرق الأوسط بآلاف الإعلانات، بفلاتر واضحة وبحث بالراتب والمؤهل. مجانية للباحثين عن عمل.",
+     "country": "global",
+     "lang": "multi",
+     "type": "منصة",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "NaukriGulf",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "JOB-16",
+     "secn": 9,
+     "tags": [
+      "لوحات وظائف",
+      "منصة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "naukrigulf.com"
+   ],
+   "order": {
+    "catalog": 882
+   }
+  },
+  {
+   "eid": "SCH-23",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "SCH",
+     "sub": "منح دراسية دولية",
+     "name": "برامج منح البنك الإسلامي للتنمية",
+     "url": "https://www.isdb.org/scholarships",
+     "desc": "برامج منح البنك الإسلامي للتنمية للطلاب من الدول الأعضاء: ماجستير ودكتوراه وبحث ما بعد الدكتوراه، بتمويل كامل غالبًا. الشروط والمواعيد على الموقع الرسمي والتقديم مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "منحة",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "IsDB Scholarship Programs",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "SCH-23",
+     "secn": 8,
+     "tags": [
+      "منح دراسية دولية",
+      "منحة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "isdb.org"
+   ],
+   "order": {
+    "catalog": 389
+   }
+  },
+  {
+   "eid": "SCH-24",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "SCH",
+     "sub": "أدلة منح",
+     "name": "ستدي بورتالز",
+     "url": "https://studyportals.com/",
+     "desc": "منصة بحث عن برامج الدراسة والمنح في أوروبا والعالم، بفلاتر حسب الدولة والتخصص والرسوم، مع دليل منح مستقل. البحث مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "دليل",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "Studyportals",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "SCH-24",
+     "secn": 8,
+     "tags": [
+      "أدلة منح",
+      "دليل",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "studyportals.com"
+   ],
+   "order": {
+    "catalog": 390
+   }
+  },
+  {
+   "eid": "HLTH-13",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "HLTH",
+     "sub": "مصادر صحية موثوقة",
+     "name": "ويب إم دي",
+     "url": "https://www.webmd.com/",
+     "desc": "موسوعة صحية تشرح الأمراض والأعراض والأدوية والفحوصات بلغة مبسطة، مع مراجعة طبية معلنة. المحتوى مجاني.",
+     "country": "US",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "WebMD",
+     "cost_ar": "مجاني",
+     "country_ar": "الولايات المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "HLTH-13",
+     "secn": 18,
+     "tags": [
+      "مصادر صحية موثوقة",
+      "مرجع",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "webmd.com"
+   ],
+   "order": {
+    "catalog": 953
+   }
+  },
+  {
+   "eid": "HLTH-14",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "HLTH",
+     "sub": "مصادر صحية موثوقة",
+     "name": "ميديكال نيوز توداي",
+     "url": "https://www.medicalnewstoday.com/",
+     "desc": "موقع صحي يشرح الحالات والعلاجات بنصوص مراجعة طبيًا ومصادر معلنة، مع أخبار بحثية. مجاني.",
+     "country": "GB",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Medical News Today",
+     "cost_ar": "مجاني",
+     "country_ar": "المملكة المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "HLTH-14",
+     "secn": 18,
+     "tags": [
+      "مصادر صحية موثوقة",
+      "مرجع",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "medicalnewstoday.com"
+   ],
+   "order": {
+    "catalog": 954
+   }
+  },
+  {
+   "eid": "HLTH-15",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "HLTH",
+     "sub": "إرشادات سريرية",
+     "name": "المعهد الوطني للصحة والرعاية",
+     "url": "https://www.nice.org.uk/",
+     "desc": "إرشادات سريرية رسمية بريطانية لكل الحالات تقريبًا، مع توصيات علاجية مبنية على الأدلة. متاحة مجانًا.",
+     "country": "GB",
+     "lang": "en",
+     "type": "جهة حكومية",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "NICE (UK)",
+     "cost_ar": "مجاني",
+     "country_ar": "المملكة المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "HLTH-15",
+     "secn": 18,
+     "tags": [
+      "إرشادات سريرية",
+      "جهة حكومية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "nice.org.uk"
+   ],
+   "order": {
+    "catalog": 955
+   }
+  },
+  {
+   "eid": "HLTH-16",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "HLTH",
+     "sub": "مراجع متخصصة",
+     "name": "المعهد الوطني للسرطان",
+     "url": "https://www.cancer.gov/",
+     "desc": "مرجع حكومي أمريكي شامل عن السرطان: أنواعه وعلاجه والتجارب السريرية، بملخصات للمرضى وللأطباء. مجاني.",
+     "country": "US",
+     "lang": "en",
+     "type": "جهة حكومية",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "National Cancer Institute",
+     "cost_ar": "مجاني",
+     "country_ar": "الولايات المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "HLTH-16",
+     "secn": 18,
+     "tags": [
+      "مراجع متخصصة",
+      "جهة حكومية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "cancer.gov"
+   ],
+   "order": {
+    "catalog": 956
+   }
+  },
+  {
+   "eid": "HLTH-17",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "HLTH",
+     "sub": "مصادر صحية موثوقة",
+     "name": "هيلث دايركت",
+     "url": "https://www.healthdirect.gov.au/",
+     "desc": "خدمة صحية حكومية أسترالية: أداة أعراض، إرشادات، وخدمة استشارة تمريضية. المحتوى مجاني.",
+     "country": "AU",
+     "lang": "en",
+     "type": "جهة حكومية",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "healthdirect (Australia)",
+     "cost_ar": "مجاني",
+     "country_ar": "أستراليا",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "HLTH-17",
+     "secn": 18,
+     "tags": [
+      "مصادر صحية موثوقة",
+      "جهة حكومية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "healthdirect.gov.au"
+   ],
+   "order": {
+    "catalog": 957
+   }
+  },
+  {
+   "eid": "FIN-13",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "FIN",
+     "sub": "تحليل استثماري",
+     "name": "مورنينج ستار",
+     "url": "https://www.morningstar.com/",
+     "desc": "تحليلات وتقييمات للصناديق والأسهم والسندات، مع بيانات محافظ وأدوات مقارنة. البيانات الأساسية مجانية.",
+     "country": "global",
+     "lang": "multi",
+     "type": "منصة",
+     "cost": "free_partial",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Morningstar",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "FIN-13",
+     "secn": 14,
+     "tags": [
+      "تحليل استثماري",
+      "منصة",
+      "مجاني جزئيًا"
+     ]
+    }
+   },
+   "links": [
+    "morningstar.com"
+   ],
+   "order": {
+    "catalog": 531
+   }
+  },
+  {
+   "eid": "FIN-14",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "FIN",
+     "sub": "الجهات الرقابية المالية",
+     "name": "هيئة الأوراق المالية الأمريكية",
+     "url": "https://www.sec.gov/",
+     "desc": "الهيئة الرقابية الأمريكية للأسواق: إفصاحات الشركات وقوائمها المالية وقراراتها، وقاعدة EDGAR للبحث في التقارير. مجاني.",
+     "country": "US",
+     "lang": "en",
+     "type": "جهة حكومية",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "US Securities and Exchange Commission",
+     "cost_ar": "مجاني",
+     "country_ar": "الولايات المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "FIN-14",
+     "secn": 14,
+     "tags": [
+      "الجهات الرقابية المالية",
+      "جهة حكومية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "sec.gov"
+   ],
+   "order": {
+    "catalog": 532
+   }
+  },
+  {
+   "eid": "FIN-15",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "FIN",
+     "sub": "معايير محاسبية",
+     "name": "مؤسسة المعايير الدولية للتقرير المالي",
+     "url": "https://www.ifrs.org/",
+     "desc": "المعايير الدولية للتقرير المالي: نصوص المعايير وملخصاتها وتفسيراتها، مجانية للتسجيل بعد تسجيل بسيط.",
+     "country": "GB",
+     "lang": "en",
+     "type": "معيار",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "IFRS Foundation",
+     "cost_ar": "مجاني",
+     "country_ar": "المملكة المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "FIN-15",
+     "secn": 14,
+     "tags": [
+      "معايير محاسبية",
+      "معيار",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "ifrs.org"
+   ],
+   "order": {
+    "catalog": 533
+   }
+  },
+  {
+   "eid": "FIN-16",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "FIN",
+     "sub": "الشمول المالي",
+     "name": "بوابة التمويل الأصغر",
+     "url": "https://www.findevgateway.org/",
+     "desc": "أكبر مكتبة معرفية في التمويل الأصغر والشمول المالي: أبحاث ودراسات حالة وأدلة، مجانية بالكامل.",
+     "country": "global",
+     "lang": "multi",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "FinDev Gateway (CGAP)",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "FIN-16",
+     "secn": 14,
+     "tags": [
+      "الشمول المالي",
+      "مرجع",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "findevgateway.org"
+   ],
+   "order": {
+    "catalog": 534
+   }
+  },
+  {
+   "eid": "FIN-17",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "FIN",
+     "sub": "البنوك والسياسة النقدية",
+     "name": "الاحتياطي الفيدرالي",
+     "url": "https://www.federalreserve.gov/",
+     "desc": "البنك المركزي الأمريكي: قرارات السياسة النقدية، بيانات اقتصادية، وأبحاث. مرجع مجاني لأي دراسة في الاقتصاد النقدي.",
+     "country": "US",
+     "lang": "en",
+     "type": "جهة حكومية",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Federal Reserve Board",
+     "cost_ar": "مجاني",
+     "country_ar": "الولايات المتحدة",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "FIN-17",
+     "secn": 14,
+     "tags": [
+      "البنوك والسياسة النقدية",
+      "جهة حكومية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "federalreserve.gov"
+   ],
+   "order": {
+    "catalog": 535
+   }
+  },
+  {
+   "eid": "FIN-18",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "FIN",
+     "sub": "البنوك والسياسة النقدية",
+     "name": "البنك المركزي الأوروبي",
+     "url": "https://www.ecb.europa.eu/",
+     "desc": "البنك المركزي الأوروبي: قرارات الفائدة، إحصاءات ومنشورات بحثية عن اليورو والقطاع المصرفي. مجاني.",
+     "country": "EU",
+     "lang": "en",
+     "type": "جهة حكومية",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "European Central Bank",
+     "cost_ar": "مجاني",
+     "country_ar": "أوروبا",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "FIN-18",
+     "secn": 14,
+     "tags": [
+      "البنوك والسياسة النقدية",
+      "جهة حكومية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "ecb.europa.eu"
+   ],
+   "order": {
+    "catalog": 536
+   }
+  },
+  {
+   "eid": "TRAV-15",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "TRAV",
+     "sub": "تكلفة المعيشة",
+     "name": "نومبيو",
+     "url": "https://www.numbeo.com/",
+     "desc": "قاعدة بيانات عالمية لتكلفة المعيشة والأسعار وجودة الحياة، بمقارنة بين المدن. التصفح مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "بيانات",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Numbeo",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "TRAV-15",
+     "secn": 23,
+     "tags": [
+      "تكلفة المعيشة",
+      "بيانات",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "numbeo.com"
+   ],
+   "order": {
+    "catalog": 967
+   }
+  },
+  {
+   "eid": "TRAV-16",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "TRAV",
+     "sub": "تخطيط المسارات",
+     "name": "روم تو ريو",
+     "url": "https://www.rome2rio.com/",
+     "desc": "مخطط مسارات يوضح كل طرق السفر بين مدينتين (طيران، قطار، باص، سيارة) بالوقت والتكلفة التقديرية. مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Rome2Rio",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "TRAV-16",
+     "secn": 23,
+     "tags": [
+      "تخطيط المسارات",
+      "أداة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "rome2rio.com"
+   ],
+   "order": {
+    "catalog": 968
+   }
+  },
+  {
+   "eid": "TRAV-17",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "TRAV",
+     "sub": "طيران ومعايير",
+     "name": "منظمة الطيران المدني الدولية",
+     "url": "https://www.icao.int/",
+     "desc": "المنظمة الأممية للطيران المدني: معايير السلامة والأمن، وثائق السفر، وإحصاءات النقل الجوي. المحتوى مجاني.",
+     "country": "CA",
+     "lang": "multi",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "ICAO",
+     "cost_ar": "مجاني",
+     "country_ar": "كندا",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "TRAV-17",
+     "secn": 23,
+     "tags": [
+      "طيران ومعايير",
+      "جهة دولية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "icao.int"
+   ],
+   "order": {
+    "catalog": 969
+   }
+  },
+  {
+   "eid": "TRAV-18",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "TRAV",
+     "sub": "سفارات وقنصليات",
+     "name": "إمباسي بيجز",
+     "url": "https://www.embassypages.com/",
+     "desc": "دليل عالمي للسفارات والقنصليات بعناوينها وبيانات التواصل لكل دولة. مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "دليل",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "EmbassyPages",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "TRAV-18",
+     "secn": 23,
+     "tags": [
+      "سفارات وقنصليات",
+      "دليل",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "embassypages.com"
+   ],
+   "order": {
+    "catalog": 970
+   }
+  },
+  {
+   "eid": "TRAV-19",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "TRAV",
+     "sub": "قوة جوازات السفر",
+     "name": "مؤشر جوازات السفر",
+     "url": "https://www.passportindex.org/",
+     "desc": "مؤشر تفاعلي لقوة جوازات السفر وعدد الدول المتاحة بلا تأشيرة أو بتأشيرة عند الوصول. مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Passport Index",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "TRAV-19",
+     "secn": 23,
+     "tags": [
+      "قوة جوازات السفر",
+      "مرجع",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "passportindex.org"
+   ],
+   "order": {
+    "catalog": 971
+   }
+  },
+  {
+   "eid": "JOB-17",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "JOB",
+     "sub": "لوحات وظائف",
+     "name": "كريير جيت مصر",
+     "url": "https://www.careerjet.com.eg/",
+     "desc": "محرك بحث وظائف يجمع إعلانات من مواقع متعددة في مصر بفلاتر للمدينة والمجال ونوع الدوام. البحث مجاني.",
+     "country": "EG",
+     "lang": "ar",
+     "type": "منصة",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Careerjet Egypt",
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "JOB-17",
+     "secn": 9,
+     "tags": [
+      "لوحات وظائف",
+      "منصة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "careerjet.com.eg"
+   ],
+   "order": {
+    "catalog": 883
+   }
+  },
+  {
+   "eid": "JOB-18",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "JOB",
+     "sub": "لوحات وظائف",
+     "name": "فرصنا",
+     "url": "https://forasna.com/",
+     "desc": "منصة مصرية للوظائف الخالية في كل المحافظات، بفلاتر للمؤهل والمدينة والخبرة، وتحديث يومي للإعلانات. مجانية للباحثين.",
+     "country": "EG",
+     "lang": "ar",
+     "type": "منصة",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Forasna",
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "JOB-18",
+     "secn": 9,
+     "tags": [
+      "لوحات وظائف",
+      "منصة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "forasna.com"
+   ],
+   "order": {
+    "catalog": 884
+   }
+  },
+  {
+   "eid": "JOB-19",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "JOB",
+     "sub": "لوحات وظائف",
+     "name": "تالنت دوت كوم",
+     "url": "https://eg.talent.com/",
+     "desc": "محرك وظائف عالمي يجمع إعلانات من مصادر متعددة مع تقدير للراتب لكل وظيفة. البحث مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "منصة",
+     "cost": "free",
+     "checked": "2026-12-24",
+     "link": "works",
+     "tier": "verified",
+     "en": "Talent.com",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-24",
+     "id": "JOB-19",
+     "secn": 9,
+     "tags": [
+      "لوحات وظائف",
+      "منصة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "eg.talent.com"
+   ],
+   "order": {
+    "catalog": 885
    }
   }
  ],
  "counts": {
-  "entries": 1219,
+  "entries": 1271,
   "library_records": 766,
-  "catalog_records": 1219,
+  "catalog_records": 1271,
   "matched_exact": 762,
   "matched_by_name": 4,
   "library_only": 0,

@@ -3,8 +3,147 @@
  "note": "كل يوم وعدد اللي اتضاف فيه؛ المصدر: data/canonical.json (حقل added).",
  "days": [
   {
+   "date": "2026-12-24",
+   "count": 34,
+   "in_library": 0,
+   "items": [
+    {
+     "id": "DIS-20",
+     "name": "المعهد الملكي الوطني للمكفوفين",
+     "en": "RNIB",
+     "url": "https://www.rnib.org.uk/",
+     "sec": "DIS",
+     "secn": 25,
+     "sub": "خدمات وإرشاد",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "ENV-16",
+     "name": "منصة الأمم المتحدة لتعلم المناخ",
+     "en": "UN CC:Learn",
+     "url": "https://www.uncclearn.org/",
+     "sec": "ENV",
+     "secn": 22,
+     "sub": "تعلم المناخ",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "ENV-17",
+     "name": "معهد الموارد العالمية",
+     "en": "World Resources Institute",
+     "url": "https://www.wri.org/",
+     "sec": "ENV",
+     "secn": 22,
+     "sub": "أبحاث بيئية",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "FIN-13",
+     "name": "مورنينج ستار",
+     "en": "Morningstar",
+     "url": "https://www.morningstar.com/",
+     "sec": "FIN",
+     "secn": 14,
+     "sub": "تحليل استثماري",
+     "cost": "مجاني جزئيًا",
+     "lib": false
+    },
+    {
+     "id": "FIN-14",
+     "name": "هيئة الأوراق المالية الأمريكية",
+     "en": "US Securities and Exchange Commission",
+     "url": "https://www.sec.gov/",
+     "sec": "FIN",
+     "secn": 14,
+     "sub": "الجهات الرقابية المالية",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "FIN-15",
+     "name": "مؤسسة المعايير الدولية للتقرير المالي",
+     "en": "IFRS Foundation",
+     "url": "https://www.ifrs.org/",
+     "sec": "FIN",
+     "secn": 14,
+     "sub": "معايير محاسبية",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "FIN-16",
+     "name": "بوابة التمويل الأصغر",
+     "en": "FinDev Gateway (CGAP)",
+     "url": "https://www.findevgateway.org/",
+     "sec": "FIN",
+     "secn": 14,
+     "sub": "الشمول المالي",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "FIN-17",
+     "name": "الاحتياطي الفيدرالي",
+     "en": "Federal Reserve Board",
+     "url": "https://www.federalreserve.gov/",
+     "sec": "FIN",
+     "secn": 14,
+     "sub": "البنوك والسياسة النقدية",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "FIN-18",
+     "name": "البنك المركزي الأوروبي",
+     "en": "European Central Bank",
+     "url": "https://www.ecb.europa.eu/",
+     "sec": "FIN",
+     "secn": 14,
+     "sub": "البنوك والسياسة النقدية",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "GRAD-17",
+     "name": "بروسبكتس",
+     "en": "Prospects",
+     "url": "https://www.prospects.ac.uk/",
+     "sec": "GRAD",
+     "secn": 6,
+     "sub": "إرشاد مهني وأكاديمي",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "GRAD-18",
+     "name": "جوبس إيه سي",
+     "en": "jobs.ac.uk",
+     "url": "https://www.jobs.ac.uk/",
+     "sec": "GRAD",
+     "secn": 6,
+     "sub": "وظائف أكاديمية",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "GRAD-19",
+     "name": "أكاديميك بوزيشنز",
+     "en": "Academic Positions",
+     "url": "https://academicpositions.com/",
+     "sec": "GRAD",
+     "secn": 6,
+     "sub": "وظائف أكاديمية",
+     "cost": "مجاني",
+     "lib": false
+    }
+   ]
+  },
+  {
    "date": "2026-12-23",
-   "count": 239,
+   "count": 257,
    "in_library": 186,
    "items": [
     {
