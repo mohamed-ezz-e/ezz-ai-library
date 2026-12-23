@@ -399,7 +399,7 @@
         if (!d || !d.days || !d.days.length) { el.innerHTML = ''; return; }
         var day = d.days[0];
         var sub = $('#todaySub');
-        if (sub && !lang) {
+        if (sub && lang !== 'en') {
           var dt = new Date(day.date + 'T12:00:00');
           var label = dt.toLocaleDateString('ar-EG-u-nu-arab', { day: 'numeric', month: 'long' });
           sub.textContent = label + ' — ' + day.count + ' موردًا جديدًا' +
