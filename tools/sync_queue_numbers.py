@@ -46,6 +46,11 @@ def rewrite(text, n):
     t = re.sub(r'✅ \d+ مورد(ًا)?( موثقًا)? في مكتبة عز كلها', f"✅ {n['resources']} مورد في مكتبة عز كلها", t)
     t = re.sub(r'✅ \d+ مورد(ًا)?( موثقًا)?\.', f"✅ {n['resources']} مورد.", t)
     t = re.sub(r'\d+ تصنيفًا فرعيًا', f"{n['subs']} تصنيفًا فرعيًا", t)
+    # the whole-library line (used by the telegram-only captions)
+    t = re.sub(
+        r'المكتبة كلها:\s*\d+ مورد(?:ًا)?(?: موثقًا)? في \d+ مكتبة متخصصة،\s*و\d+ تصنيفًا فرعيًا',
+        f"المكتبة كلها: {n['resources']} موردًا موثقًا في {n['libraries']} مكتبة متخصصة، و{n['subs']} تصنيفًا فرعيًا",
+        t)
     # opportunities block
     t = re.sub(r'📖 \d+ أنواع من الفرص، \d+ فرصة موثقة:', f"📖 {n['opps_kinds']} أنواع من الفرص، {n['opps_total']} فرصة موثقة:", t)
     t = re.sub(r'✅ \d+ فرصة موثقة في بوابة الفرص\.', f"✅ {n['opps_total']} فرصة موثقة في بوابة الفرص.", t)
