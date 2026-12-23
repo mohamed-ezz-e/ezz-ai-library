@@ -11,6 +11,7 @@ card, count, country and language comes from the records themselves.
 """
 import html
 import json
+import re as _re
 import os
 import re
 import sys
@@ -120,7 +121,7 @@ def card(r, geo_c, geo_l):
 
 
 def head(title, desc, path, canon_url, up='../'):
-    return """<!doctype html>
+    out = """<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 %s
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -145,6 +146,11 @@ def head(title, desc, path, canon_url, up='../'):
 </head><body data-page="lit">""" % (
         CSP, esc(title), esc(desc), esc(title), esc(desc), canon_url, canon_url, SITE,
         up, up, up, path)
+    # the %s order above drifted once and every lit page ended up canonicalised to the
+    # site root; the canonical is set from canon_url explicitly so it cannot drift again.
+    out = _re.sub(r'<link rel="canonical" href="[^"]*">',
+                  '<link rel="canonical" href="%s">' % canon_url, out, count=1)
+    return out
 
 
 def nav(path, cur, up='../'):
