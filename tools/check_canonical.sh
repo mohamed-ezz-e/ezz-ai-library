@@ -25,10 +25,12 @@ echo "== 9/13 poster numbers come from the data and the images were not hand-edi
 python3 tools/check_posters.py
 echo "== 10/13 every paid card names its free alternative"
 python3 tools/check_free_alt.py
-echo "== 11/13 no resource is repeated across the library or the catalog"
+echo "== 11/14 no resource is repeated across the library or the catalog"
 python3 tools/check_dupes.py .
-echo "== 12/13 changelog.json matches the additions in the data"
+echo "== 12/14 changelog.json matches the additions in the data"
 python3 tools/gen_changelog.py . --check
-echo "== 13/13 every section has a share card and Open Graph tags"
+echo "== 13/14 every section has a share card and Open Graph tags"
 python3 tools/gen_og.py . --check
+echo "== 14/14 a partial-free card that states its limits states them with a source"
+python3 tools/check_free_facts.py .
 echo "OK: no drift"
