@@ -16,3 +16,14 @@
   Cache-Control: no-store, no-cache, must-revalidate, max-age=0
   CDN-Cache-Control: no-store
   Pragma: no-cache
+
+# البيانات اللي بتقرأها الصفحات وقت التشغيل (البحث والفهرس والأرقام) لازم تفضل
+# طازة: الصفحات نفسها بتتبني من نفس الملفات، فلو الـCDN خدم نسخة قديمة من
+# catalog.json البحث بيبقى ناقص سجلات موجودة فعلًا في الصفحات.
+/data/*
+  Cache-Control: no-cache, must-revalidate, max-age=0
+  CDN-Cache-Control: no-cache
+
+/catalog/data/*
+  Cache-Control: no-cache, must-revalidate, max-age=0
+  CDN-Cache-Control: no-cache

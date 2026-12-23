@@ -33,7 +33,7 @@ echo "== 13/16 every section has a share card and Open Graph tags"
 python3 tools/gen_og.py . --check
 echo "== 14/16 a partial-free card that states its limits states them with a source"
 python3 tools/check_free_facts.py .
-echo "== 15/16 the feeds are never served from a cache"
+echo "== 15/16 the feeds and the runtime data files are never served from a cache"
 python3 - <<'CHK'
 import io, sys
 h = io.open('_headers', encoding='utf-8').read()
@@ -49,7 +49,13 @@ bad = [p for p in ('/facebook-feed.xml', '/feed.xml')
        if p not in blocks or 'no-store' not in blocks[p] or 'CDN-Cache-Control' not in blocks[p]]
 if bad:
     print('FAIL these feeds can be cached: %s' % ', '.join(bad)); sys.exit(1)
-print('PASS both feeds are no-store on the CDN')
+# the pages read these at runtime, so a cached copy hides records that are
+# already live in the HTML: the search index went stale exactly that way.
+stale = [p for p in ('/data/*', '/catalog/data/*')
+         if p not in blocks or 'no-cache' not in blocks[p] or 'CDN-Cache-Control' not in blocks[p]]
+if stale:
+    print('FAIL these data files can be cached: %s' % ', '.join(stale)); sys.exit(1)
+print('PASS both feeds are no-store and the runtime data files are no-cache on the CDN')
 CHK
 echo "== 16/16 every list page ships its cards in the HTML, not only in JS"
 python3 tools/prerender_lists.py --check
