@@ -63,6 +63,44 @@ def rewrite(text, n):
     return t
 
 
+def section_counts():
+    """How many cards each library section actually has, straight from the view
+    the site renders. A caption that quotes a section total ("78 موردًا في مكتبة
+    البرمجة والتكنولوجيا") has to quote today's number, not the one it had when
+    the slot was written."""
+    try:
+        with open(ROOT + '/resources.json', encoding='utf-8') as f:
+            res = json.load(f)['resources']
+    except OSError:
+        return {}
+    out = {}
+    for r in res:
+        sid = r.get('s')
+        if sid:
+            out[sid] = out.get(sid, 0) + 1
+    return out
+
+
+def rewrite_section(text, slug, counts):
+    """Replace the per-section total for the section the post is about."""
+    if not slug or slug not in counts:
+        return text
+    return re.sub(r'✅ \d+ مورد(?:ًا)? موثقًا في مكتبة [^.\n]+\.',
+                  '✅ %d موردًا موثقًا في %s.' % (counts[slug], section_name(slug)),
+                  text)
+
+
+def section_name(slug):
+    try:
+        with open(ROOT + '/resources.json', encoding='utf-8') as f:
+            for sec in json.load(f)['sections']:
+                if sec.get('id') == slug:
+                    return sec.get('title', slug)
+    except OSError:
+        pass
+    return slug
+
+
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
              'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 DATE_LINE = 'أرقام المكتبة بتاريخ'

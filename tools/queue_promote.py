@@ -25,6 +25,7 @@ a broken queue stops the workflow instead of skipping a post in silence.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -86,8 +87,15 @@ def entry_for(slot, dt, now):
     # had 944). Never trust a number stored in the slot itself.
     try:
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
-        from sync_queue_numbers import numbers as _numbers, rewrite as _rewrite, with_date_line as _dated
-        desc = _dated(_rewrite(desc, _numbers()), now.astimezone(CAIRO).strftime('%Y-%m-%d'))
+        from sync_queue_numbers import (numbers as _numbers, rewrite as _rewrite,
+                                        with_date_line as _dated, section_counts as _secs,
+                                        rewrite_section as _rsec)
+        _slug = None
+        _m = re.search(r'/([a-z0-9-]+)(?:\.html)?(?:[?#].*)?$', (slot.get('link') or ''))
+        if _m:
+            _slug = _m.group(1)
+        desc = _dated(_rsec(_rewrite(desc, _numbers()), _slug, _secs()),
+                      now.astimezone(CAIRO).strftime('%Y-%m-%d'))
     except Exception as exc:  # never block a post on the refresh; check_canonical catches drift
         print('warning: caption numbers not refreshed: %s' % exc)
     return {

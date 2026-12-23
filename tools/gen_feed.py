@@ -22,8 +22,9 @@ Usage:
 """
 import json
 import os
+import re
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 
 SITE = 'https://ezz-library.pages.dev'
 # Every public URL in the feed points at the one address: the site. The enclosure
@@ -207,6 +208,27 @@ def build():
     # find nothing new. Parse the date and sort on it, every time, for every item.
     items = items + manual_items()
     items.sort(key=lambda it: parsed_pubdate(it['pubdate']), reverse=True)
+
+    # The caption of every item quotes library totals, and a feed that goes out
+    # with yesterday's totals tells the audience a number that is not true any
+    # more (764 posted while the library had 944). Refresh every item's numbers
+    # from the data here, and stamp the day they belong to, so the feed can only
+    # ever carry today's figures.
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+        from sync_queue_numbers import (numbers as _numbers, rewrite as _rewrite,
+                                        with_date_line as _dated, section_counts as _secs,
+                                        rewrite_section as _rsec)
+        _n, _sc = _numbers(), _secs()
+        _today = datetime.now(timezone(timedelta(hours=2))).strftime('%Y-%m-%d')
+        for _it in items:
+            _slug = None
+            _m = re.search(r'/([a-z0-9-]+)(?:\.html)?(?:[?#].*)?$', _it.get('link') or '')
+            if _m:
+                _slug = _m.group(1)
+            _it['desc'] = _dated(_rsec(_rewrite(_it['desc'], _n), _slug, _sc), _today)
+    except Exception as _exc:  # the drift checks catch a stale caption anyway
+        print('warning: feed caption numbers not refreshed: %s' % _exc)
     if not items:
         raise SystemExit('the feed would be empty: no daily records and no manual items')
 
