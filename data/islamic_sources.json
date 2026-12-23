@@ -2,7 +2,7 @@
  "section": "islamic",
  "title_ar": "القسم الإسلامي والمعرفة الإيمانية",
  "title_en": "Islamic Knowledge & Spirituality",
- "checked": "2026-12-20",
+ "checked": "2026-12-23",
  "subsections": [
   {
    "key": "quran",
@@ -1701,6 +1701,40 @@
      "title": "Nuzhat al-naẓar fī tawḍīḥ Nukhbat al-fikar نزهة النظر في توضيح نخبة الفكر Ibn Ḥajar al-ʻAsqalānī, Aḥm — Qatar Digital Library",
      "http_status": 200,
      "manual": true
+    },
+    {
+     "id": "MSC-54",
+     "sub": "manuscripts",
+     "name": "يتيمة العصر في المد والجزر — عبد القادر بن ميمي",
+     "name_en": "Yatīmat al-ʿaṣr fī al-madd wa-al-jazr يتيمة العصر في المد والجزر Ibn Mīmī, ʿAbd al-Qādir ibn Aḥmad ibn ʿAlī",
+     "url": "https://www.qdl.qa/en/archive/81055/vdc_100106890134.0x000001",
+     "image_url": "https://iiif.qdl.qa/iiif/images/81055/vdc_100106890134.0x000001/full/!200,300/0/default.jpg",
+     "type": "مخطوط رقمي",
+     "coverage": "نسخة رقمية كاملة من المخطوط: ٢٦٠ صورة.",
+     "access": "مجاني",
+     "license": "Public Domain",
+     "note": "المؤلف: عبد القادر بن أحمد بن علي ابن ميمي. عدد الصور في السجل: ٢٦٠. الحقوق كما في السجل: Public Domain. اتأكد السجل يوم ٢٢ ديسمبر ٢٠٢٦ وقت ما كان موقع المكتبة الرقمية القطرية بيفتح؛ QDL بيرجع 403 بشكل متقطع.",
+     "verified": "2026-12-22",
+     "title": "Yatīmat al-ʿaṣr fī al-madd wa-al-jazr يتيمة العصر في المد والجزر — Qatar Digital Library",
+     "http_status": 200,
+     "manual": true
+    },
+    {
+     "id": "MSC-55",
+     "sub": "manuscripts",
+     "name": "دستور العجائب — داود الأنطاقي",
+     "name_en": "Dustūr al-ʿajāʾib دستور العجائب Anṭākī, Dāwūd ibn ʿUmar أنطاكي، داوود بن عمر",
+     "url": "https://www.qdl.qa/en/archive/81055/vdc_100088054302.0x000001",
+     "image_url": "https://iiif.qdl.qa/iiif/images/81055/vdc_100088054302.0x000001/full/!200,300/0/default.jpg",
+     "type": "مخطوط رقمي",
+     "coverage": "نسخة رقمية كاملة من المخطوط: ٦٧٢ صورة.",
+     "access": "مجاني",
+     "license": "Public Domain",
+     "note": "المؤلف: داود بن عمر الأنطاكي. عدد الصور في السجل: ٦٧٢. الحقوق كما في السجل: Public Domain. اتأكد السجل يوم ٢٢ ديسمبر ٢٠٢٦ وقت ما كان موقع المكتبة الرقمية القطرية بيفتح؛ QDL بيرجع 403 بشكل متقطع.",
+     "verified": "2026-12-22",
+     "title": "Dustūr al-ʿajāʾib دستور العجائب — Qatar Digital Library",
+     "http_status": 200,
+     "manual": true
     }
    ]
   },
@@ -2338,7 +2372,7 @@
  ],
  "totals": {
   "candidates": 99,
-  "verified": 126,
+  "verified": 128,
   "rejected": 11,
   "subsections_with_sources": 20,
   "subsections": 20
