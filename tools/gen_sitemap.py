@@ -21,11 +21,15 @@ SKIP_DIRS = {'.git', '.github', '.surge', 'node_modules', 'tools', 'data'}
 
 
 def page_url(rel):
+    # Cloudflare Pages answers /x.html with a 308 to /x, so the sitemap lists the
+    # final URL a visitor and a crawler actually land on (never a redirecting one).
     rel = rel.replace(os.sep, '/')
     if rel == 'index.html':
         return BASE + '/'
     if rel.endswith('/index.html'):
         return BASE + '/' + rel[:-len('index.html')]
+    if rel.endswith('.html'):
+        return BASE + '/' + rel[:-len('.html')]
     return BASE + '/' + rel
 
 
