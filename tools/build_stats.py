@@ -33,6 +33,39 @@ def main(root):
     lib_recs = [entries[e]['views']['library'] for e in lib_v['order']]
     cat_recs = [entries[e]['views']['catalog'] for e in cat_v['order']]
 
+    # ---- canonical.counts must describe the records it sits next to ----
+    # build_canonical.py writes this summary; a batch applied through add_batch.py
+    # appends entries without touching it, so a stale summary can sit next to correct
+    # data and get quoted as if it were the live number. Recompute it here, from the
+    # file itself, and refuse to publish anything that disagrees with the cards.
+    groups = collections.defaultdict(set)
+    for e in canon['entries']:
+        for u in e.get('links') or []:
+            groups[u].add(e['eid'])
+    counts = {
+        "entries": len(canon['entries']),
+        "library_records": len(lib_v['order']),
+        "catalog_records": len(cat_v['order']),
+        "matched_exact": sum(1 for e in canon['entries'] if e.get('match') == 'exact'),
+        "matched_by_name": sum(1 for e in canon['entries'] if e.get('match') == 'name'),
+        "library_only": sum(1 for e in canon['entries'] if e.get('match') == 'none'),
+        "shared_link_groups": sum(1 for v in groups.values() if len(v) > 1),
+    }
+    if counts['entries'] != counts['catalog_records'] + counts['library_only']:
+        sys.exit('ERROR: canonical entries (%d) != catalog records (%d) + library-only (%d)'
+                 % (counts['entries'], counts['catalog_records'], counts['library_only']))
+    if len(cat_recs) != counts['catalog_records'] or len(lib_recs) != counts['library_records']:
+        sys.exit('ERROR: card lists disagree with the counts: catalog %d/%d, library %d/%d'
+                 % (len(cat_recs), counts['catalog_records'], len(lib_recs), counts['library_records']))
+    if canon.get('counts') != counts:
+        old = canon.get('counts') or {}
+        canon['counts'] = counts
+        with open(CANON, 'w', encoding='utf-8') as f:
+            json.dump(canon, f, ensure_ascii=False, indent=1)
+        print('canonical.counts refreshed: entries %s -> %s, catalog %s -> %s, library %s -> %s'
+              % (old.get('entries'), counts['entries'], old.get('catalog_records'),
+                 counts['catalog_records'], old.get('library_records'), counts['library_records']))
+
     out = {
         "version": 2,
         "as_of": None,

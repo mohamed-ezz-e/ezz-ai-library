@@ -8,29 +8,29 @@
     "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
   "library": {
-    "resources": 695,
+    "resources": 698,
     "sections": 12,
     "subcategories": 102,
     "free_share": 100,
-    "free_basis_ar": "كل الـ٦٩٥ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
+    "free_basis_ar": "كل الـ٦٩٨ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
     "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٢ مكتبة متخصصة",
     "updated": "2026-12-20",
     "ui_sections": 16,
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 1099,
+    "records": 1102,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 974,
+    "verified": 977,
     "checked": 125,
     "pending_links": 54,
-    "link_works": 1077,
+    "link_works": 1080,
     "link_review": 21,
     "link_down": 1,
-    "cost_free": 629,
+    "cost_free": 632,
     "cost_free_partial": 322,
     "cost_paid": 33,
     "cost_conditional": 12,
@@ -49,10 +49,10 @@
     "last_check_ar": "٢٣ ديسمبر ٢٠٢٦"
   },
   "reconcile": {
-    "library_resources": 695,
-    "catalog_records": 1099,
-    "catalog_distinct_links": 1079,
-    "exact_link_matches": 691,
+    "library_resources": 698,
+    "catalog_records": 1102,
+    "catalog_distinct_links": 1082,
+    "exact_link_matches": 694,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -63,14 +63,14 @@
     "library_only": 0,
     "catalog_only": 388,
     "catalog_only_entries": 404,
-    "shared_link_groups": 14,
+    "shared_link_groups": 10,
     "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
   },
   "pulse": {
     "window_start": "2026-12-17",
     "window_end": "2026-12-23",
-    "added_7d": 304,
+    "added_7d": 307,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
@@ -91,7 +91,7 @@
   },
   "libraries": {
     "count": 16,
-    "resources": 940,
+    "resources": 943,
     "subcategories": 134,
     "note_ar": "الـ16 مكتبة: ١١ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
     "breakdown": [
@@ -99,7 +99,7 @@
         "id": "core",
         "name_ar": "المكتبات الأساسية",
         "libraries": 12,
-        "resources": 695,
+        "resources": 698,
         "subcategories": 102,
         "source": "data/canonical.json"
       },
