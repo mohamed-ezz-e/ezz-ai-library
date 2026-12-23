@@ -391,8 +391,35 @@
     var c = $('#countLine'); if (c) c.textContent = 'نعرض أحدث ' + Math.min(60, list.length) + ' من إجمالي ' + list.length + ' موردًا';
   }
 
+  /* ---------- today's additions (data/changelog.json) ---------- */
+  function renderToday() {
+    var el = $('#home-today'); if (!el) return;
+    fetch('data/changelog.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.days || !d.days.length) { el.innerHTML = ''; return; }
+        var day = d.days[0];
+        var sub = $('#todaySub');
+        if (sub && !lang) {
+          var dt = new Date(day.date + 'T12:00:00');
+          var label = dt.toLocaleDateString('ar-EG-u-nu-arab', { day: 'numeric', month: 'long' });
+          sub.textContent = label + ' — ' + day.count + ' موردًا جديدًا' +
+            (d.days[1] ? ' · وأمس ' + d.days[1].count : '');
+        }
+        el.innerHTML = day.items.map(function (it) {
+          return '<article class="rcard" data-id="' + esc(it.id) + '">' +
+            '<div class="rcard-top"><h3 data-ar="' + esc(it.name) + '" data-en="' + esc(it.en || it.name) + '">' +
+            esc(it.name) + '<small>' + esc(it.en || '') + '</small></h3></div>' +
+            '<div class="tags"><span class="tag free">' + esc(it.cost || 'مجاني') + '</span>' +
+            (it.sub ? '<span class="tag">' + esc(it.sub) + '</span>' : '') + '</div>' +
+            '<div class="rcard-foot"><a class="btn btn-primary" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">فتح المصدر ↗</a></div>' +
+            '</article>';
+        }).join('');
+      }).catch(function () { });
+  }
+
   /* ---------- home ---------- */
   function initHome(db) {
+    renderToday();
     var hot = db.resources.filter(function (r) { return r.hot; });
     renderCards($('#home-featured'), hot.slice(0, 8));
     renderCards($('#home-latest'), db.resources.slice().reverse().slice(0, 4));

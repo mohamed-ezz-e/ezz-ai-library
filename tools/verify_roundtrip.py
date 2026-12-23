@@ -91,7 +91,7 @@ def main(root):
         ('catalog', 'cost_free'): 624, ('catalog', 'cost_paid'): 33,
         ('reconcile', 'exact_link_matches'): 682, ('reconcile', 'matched_by_name_only'): 4,
         ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 384,
-        ('reconcile', 'catalog_only_entries'): 400, ('reconcile', 'catalog_distinct_links'): 954,
+        ('reconcile', 'catalog_only_entries'): 400, ('reconcile', 'catalog_distinct_links'): 1066,
         ('studies', 'sources'): 70, ('studies', 'prompts'): 71, ('studies', 'tools'): 15,
         ('studies', 'fields'): 5,
     }
