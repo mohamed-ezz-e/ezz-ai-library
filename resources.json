@@ -3,7 +3,7 @@
   "title": "مكتبة عز للذكاء الاصطناعي",
   "version": "1.0",
   "updated": "2026-12-20",
-  "count": 695
+  "count": 698
  },
  "sections": [
   {
@@ -360,7 +360,7 @@
      "title": "العلوم العامة"
     }
    ],
-   "count": 22
+   "count": 25
   },
   {
    "id": "languages",
@@ -10736,6 +10736,60 @@
    "r": true,
    "v": "2026-12-22",
    "st": "تم التحقق"
+  },
+  {
+   "n": "ستابيليو",
+   "e": "Stabileo",
+   "s": "engineering",
+   "c": "civil",
+   "d": "برنامج تحليل إنشائي مفتوح المصدر (AGPL-3.0) بيشتغل في المتصفح بدون تثبيت ولا حساب: إطارات وجمالونات ثنائية وثلاثية الأبعاد، والحل بيتم على جهازك. التحليل مجاني للجميع.",
+   "u": "https://stabileo.com/",
+   "t": "أداة",
+   "l": "إنجليزي",
+   "f": "مفتوح المصدر",
+   "r": false,
+   "v": "2026-12-23",
+   "st": "تم التحقق",
+   "hot": true,
+   "id": "stabileo-com",
+   "terms": "مجاني · مفتوح المصدر",
+   "notes": "من الموقع ٢٣ ديسمبر ٢٠٢٦: free, open-source (AGPL-3.0) structural analysis in your browser, no install, licence key or account؛ التحليل مجاني وPRO بيضيف بلاطات وحوائط وDXF/IFC."
+  },
+  {
+   "n": "كالكوليكس",
+   "e": "CalculiX",
+   "s": "engineering",
+   "c": "civil",
+   "d": "برنامج مجاني للتحليل بالعناصر المحدودة (FEM) ثلاثي الأبعاد، مفتوح المصدر وبيشتغل على ويندوز ولينكس وماك، ومعاه معالج قبل وبعد للرسم والنتائج.",
+   "u": "http://www.dhondt.de/",
+   "t": "برنامج",
+   "l": "إنجليزي",
+   "f": "مفتوح المصدر",
+   "r": false,
+   "v": "2026-12-23",
+   "st": "تم التحقق",
+   "hot": false,
+   "id": "dhondt-de",
+   "terms": "مجاني · مفتوح المصدر",
+   "notes": "من موقع المؤلف ٢٣ ديسمبر ٢٠٢٦: A Free Software Three-Dimensional Structural Finite Element Program، الإصدار 2.24."
+  },
+  {
+   "n": "سيفيل ستر كالك",
+   "e": "CivilStrCalc",
+   "s": "engineering",
+   "c": "civil",
+   "d": "حاسبات تصميم إنشائي مجانية في المتصفح للخرسانة المسلحة والحديد، مبنية على ACI 318-25 ويوروكود وAISC: بدون تسجيل، وكل الحساب بيتم على جهازك.",
+   "u": "https://civilstrcalc.com/",
+   "t": "أداة",
+   "l": "إنجليزي",
+   "f": "مجاني بالكامل",
+   "r": false,
+   "v": "2026-12-23",
+   "st": "تم التحقق",
+   "hot": true,
+   "id": "civilstrcalc-com",
+   "terms": "مجاني · بدون تسجيل",
+   "notes": "من صفحة About ٢٣ ديسمبر ٢٠٢٦: Free structural engineering calculators, no registration, ACI 318-25 / Eurocode / AISC, runs entirely in your browser, no paywalls."
   },
   {
    "id": "scribbr-research-methods",
