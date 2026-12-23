@@ -1,0 +1,17 @@
+{
+  "name": "مكتبة عز للذكاء الاصطناعي",
+  "short_name": "مكتبة عز",
+  "description": "مكتبة رقمية عربية في ١٦ مكتبة متخصصة، تعمل على الموبايل وتفتح أوفلاين للصفحات اللي زرتها.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F8FA",
+  "theme_color": "#0A1A33",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/logo.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

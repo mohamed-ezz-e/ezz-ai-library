@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البحث في نصوص القوانين | المكتبة القانونية | مكتبة عز</title>
+<meta name="description" content="بحث نصي في كل مواد المكتبة القانونية، مع رابط ثابت لكل مادة وزر نسخ.">
+<link rel="canonical" href="https://ezz-library.pages.dev/laws/search.html">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+:root{--navy:#0A1A33;--navy2:#0E2444;--gold:#C8A45C;--gold2:#E7CE94;--paper:#F7F8FA;--ink:#0F1C2E;--muted:#5C6F87;--line:#E3E8EF;--font:'Cairo','Tajawal','Segoe UI',Tahoma,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(900px,94vw);margin-inline:auto}
+.hdr{background:var(--navy);color:#fff;padding:.7rem 0;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(200,164,92,.3)}
+.hdr .wrap{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.hdr a{color:var(--gold2);font-weight:700;font-size:.9rem}
+.hdr h1{font-size:1.05rem;margin:0;font-weight:800}
+form{margin:1rem 0 .4rem;display:flex;gap:.5rem}
+input[type=search]{flex:1;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;font-size:1rem;background:#fff}
+input[type=search]:focus{outline:3px solid var(--gold);outline-offset:1px}
+.hint{color:var(--muted);font-size:.85rem;margin:.2rem 0 1rem}
+.stat{color:var(--muted);font-size:.9rem;margin:.3rem 0 1rem}
+.res{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.8rem}
+.res h2{font-size:1rem;margin:0 0 .2rem;color:var(--navy)}
+.res .law{color:var(--muted);font-size:.8rem;margin-bottom:.4rem}
+.res p{margin:.2rem 0 .6rem;font-size:.95rem}
+mark{background:#FCE9A8;color:inherit;padding:0 .1em;border-radius:3px}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap}
+.acts a,.acts button{font:inherit;font-size:.85rem;padding:.45rem .8rem;border-radius:10px;border:1px solid var(--line);background:#F2F5F9;color:var(--navy);cursor:pointer}
+.acts a{background:var(--navy);color:#fff;border-color:var(--navy)}
+.more{display:block;margin:1rem auto;padding:.7rem 1.2rem;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit}
+.empty{color:var(--muted);padding:1rem 0}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a href="index.html">→ المكتبة القانونية</a>
+  <h1>البحث في نصوص القوانين</h1>
+</div></header>
+<main class="wrap">
+  <form id="f" role="search" onsubmit="return false">
+    <input id="q" type="search" placeholder="اكتب كلمة أو رقم مادة… (مثال: ترخيص البناء)" autocomplete="off" enterkeyhint="search" aria-label="بحث في نصوص القوانين">
+  </form>
+  <p class="hint">بحث في 5٬040 مادة قانونية داخل 35 نصًا. كل نتيجة ليها رابط ثابت وزر نسخ.</p>
+  <div class="stat" id="stat"></div>
+  <div id="out"></div>
+  <button class="more" id="more" hidden type="button">عرض نتائج أكتر</button>
+</main>
+<script>
+var IDX=null, LOADING=false, HITS=[], SHOWN=0, PAGE=20;
+function norm(s){
+  return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+}
+function load(cb){
+  if(IDX){cb();return;}
+  if(LOADING)return;
+  LOADING=true;
+  document.getElementById('stat').textContent='بحمّل الفهرس…';
+  fetch('search-index.json').then(function(r){return r.json();}).then(function(d){
+    for(var i=0;i<d.items.length;i++){ d.items[i].n=norm(d.items[i].t); }
+    IDX=d; LOADING=false; document.getElementById('stat').textContent=''; cb();
+  }).catch(function(){ LOADING=false; document.getElementById('stat').textContent='تعذّر تحميل الفهرس. جرّب تحديث الصفحة.'; });
+}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function snippet(t,terms){
+  var n=norm(t), pos=-1;
+  for(var i=0;i<terms.length;i++){ var p=n.indexOf(terms[i]); if(p>=0 && (pos<0||p<pos)) pos=p; }
+  var start=Math.max(0,pos-90), end=Math.min(t.length,start+320);
+  var s=(start>0?'… ':'')+t.slice(start,end)+(end<t.length?' …':'');
+  terms.forEach(function(term){
+    if(!term)return;
+    var re=new RegExp('('+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','g');
+    s=s.replace(re,'<mark>$1</mark>');
+  });
+  return s;
+}
+function run(){
+  var q=norm(document.getElementById('q').value);
+  var out=document.getElementById('out'), stat=document.getElementById('stat'), more=document.getElementById('more');
+  if(q.length<2){ out.innerHTML=''; stat.textContent=''; more.hidden=true; return; }
+  var terms=q.split(' ').filter(function(t){return t.length>1;});
+  if(!terms.length){ return; }
+  HITS=IDX.items.filter(function(it){
+    for(var i=0;i<terms.length;i++){ if(it.n.indexOf(terms[i])<0) return false; }
+    return true;
+  });
+  SHOWN=0; out.innerHTML='';
+  stat.textContent=HITS.length? (HITS.length+' نتيجة') : 'مفيش نتائج — جرّب كلمة أقصر أو مرادف.';
+  if(!HITS.length){ more.hidden=true; return; }
+  show();
+  more.hidden = HITS.length<=PAGE;
+}
+function show(){
+  var out=document.getElementById('out'), terms=norm(document.getElementById('q').value).split(' ').filter(function(t){return t.length>1;});
+  var chunk=HITS.slice(SHOWN, SHOWN+PAGE);
+  chunk.forEach(function(it){
+    var law=IDX.laws[it.l], url=law.s+'/#m'+it.i;
+    var div=document.createElement('div');
+    div.className='res';
+    div.innerHTML='<h2>'+esc(it.h)+'</h2><div class="law">'+esc(law.t)+'</div>'+
+      '<p>'+snippet(it.t,terms)+'</p><div class="acts">'+
+      '<a href="'+url+'">افتح المادة</a>'+
+      '<button type="button" data-copy="'+encodeURIComponent(law.t+' — '+it.h+'\n'+location.origin+'/laws/'+url)+'">نسخ</button></div>';
+    out.appendChild(div);
+  });
+  SHOWN+=chunk.length;
+  document.getElementById('more').hidden = SHOWN>=HITS.length;
+}
+document.getElementById('more').addEventListener('click', show);
+document.getElementById('out').addEventListener('click', function(e){
+  var b=e.target.closest('button[data-copy]'); if(!b) return;
+  var text=decodeURIComponent(b.getAttribute('data-copy'));
+  function ok(){ b.textContent='اتنسخ ✓'; setTimeout(function(){b.textContent='نسخ';},1600); }
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); ok();}catch(_){} document.body.removeChild(ta); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+});
+var t=null;
+document.getElementById('q').addEventListener('input', function(){
+  clearTimeout(t);
+  load(function(){ t=setTimeout(run, 120); });
+});
+document.getElementById('q').addEventListener('focus', function(){ load(function(){}); });
+</script>
+</body>
+</html>
