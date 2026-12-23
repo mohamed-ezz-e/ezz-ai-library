@@ -39,6 +39,11 @@ jobs:
       - name: Install the drawing libraries
         run: python3 -m pip install --quiet pillow numpy
 
+      # main moves under this run when a content PR merges while it is generating,
+      # so it starts from the newest main rather than the commit that triggered it.
+      - name: Sync with main before generating
+        run: git pull --rebase --autostash origin main
+
       - name: What is queued
         run: python3 tools/queue_promote.py --status
 
@@ -51,6 +56,10 @@ jobs:
       - name: Promote the due slot
         run: python3 tools/queue_promote.py --write
 
+      # A rejected push is how the 2026-12-23 12:00 slot was lost: the promote step
+      # had succeeded, then a content merge landed on main and the push was refused.
+      # The slot state lives only in this commit, so the commit has to land: rebase
+      # onto the newest main and retry instead of failing the run.
       - name: Commit the feed change
         run: |
           if git diff --quiet; then
@@ -61,4 +70,19 @@ jobs:
           git config user.email "post-queue@users.noreply.github.com"
           git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json
           git commit -m "chore(queue): publish the due post slot"
-          git push
+          for attempt in 1 2 3 4 5; do
+            if ! git pull --rebase --autostash origin main; then
+              git rebase --abort 2>/dev/null || true
+              echo "rebase onto main failed on attempt $attempt"
+              sleep $((attempt * 5))
+              continue
+            fi
+            if git push; then
+              echo "pushed the promoted slot on attempt $attempt"
+              exit 0
+            fi
+            echo "push rejected on attempt $attempt - rebasing onto main and retrying"
+            sleep $((attempt * 5))
+          done
+          echo "::error::the slot was promoted but could not be pushed after 5 attempts - it is still pending, check the next run"
+          exit 1

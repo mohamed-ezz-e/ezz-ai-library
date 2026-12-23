@@ -10,8 +10,10 @@ finds exactly one new item and posts it.
 A slot never goes out before its time. It is promoted by the first run that
 finds the slot time reached, and it stays eligible for `late_grace_minutes`
 (45) after that, so a late workflow run still publishes it instead of skipping
-it. Past that grace the slot stays pending and is reported as MISSED, never
-published hours late.
+it. Past that grace the slot is never published hours late: with --write it is
+moved to the terminal state `missed` (with `missed_at`), so a slot whose window
+has gone can never sit in `pending` for ever and hide behind a MISSED line in
+every later run.
 
 Dry run by default. --write does it.
 
@@ -119,7 +121,7 @@ def status(queue):
             print('telegram-only %s %s  %s  %s' % (s.get('slot', ''), s.get('state', 'pending'),
                                                    s.get('guid', ''), s.get('image', '')))
             continue
-        mark = state if state in ('published', 'superseded') else (
+        mark = state if state in ('published', 'superseded', 'missed') else (
             'DUE' if dt <= now <= dt + timedelta(minutes=int(queue.get('late_grace_minutes', 45)))
             else ('MISSED' if now > dt else 'waiting'))
         print('%-10s %s  %s  %s' % (mark, dt.strftime('%Y-%m-%d %H:%M %z'),
@@ -149,13 +151,21 @@ def main(argv):
     due = [s for s in queue['slots']
            if s.get('state', 'pending') == 'pending' and not s.get('telegram_only')
            and slot_time(s) <= now <= slot_time(s) + grace]
-    for s in queue['slots']:
-        if (s.get('state', 'pending') == 'pending' and not s.get('telegram_only')
-                and now > slot_time(s) + grace):
-            print('MISSED  %s was due %s and its %d-minute grace has passed - not published'
-                  % (s['guid'], slot_time(s).strftime('%Y-%m-%d %H:%M %z'),
-                     int(queue.get('late_grace_minutes', 45))))
-    if not due:
+    stale = [s for s in queue['slots']
+             if s.get('state', 'pending') == 'pending' and not s.get('telegram_only')
+             and now > slot_time(s) + grace]
+    for s in stale:
+        print('MISSED  %s was due %s and its %d-minute grace has passed - not published%s'
+              % (s['guid'], slot_time(s).strftime('%Y-%m-%d %H:%M %z'),
+                 int(queue.get('late_grace_minutes', 45)),
+                 '' if not write else ' - marking it missed so it stops showing as pending'))
+    if write:
+        for s in stale:
+            s['state'] = 'missed'
+            s['missed_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+            s['missed_reason'] = ('the workflow did not run inside the %d-minute grace window'
+                                  % int(queue.get('late_grace_minutes', 45)))
+    if not due and not (write and stale):
         print('nothing due at %s (next: %s)' % (
             now.strftime('%Y-%m-%d %H:%M %z'),
             min((slot_time(s).strftime('%Y-%m-%d %H:%M %z')
