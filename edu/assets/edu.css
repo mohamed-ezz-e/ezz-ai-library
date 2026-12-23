@@ -257,3 +257,12 @@ html[lang="en"] .tbl{min-width:640px}
 .ai-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .ai-msg{font-size:.78rem;color:var(--gold2)}
 .ai-note{margin:.7rem 0 0;font-size:.74rem;color:#9FB0C7}
+
+/* المسارات التعليمية: قائمة مصادر داخل كل مرحلة */
+.srcs{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.5rem}
+.src{border:1px solid #E6ECF4;border-radius:12px;padding:.55rem .7rem;background:#fff}
+.src a{font-weight:800;color:#0A1A33;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.src .badge{margin-inline-start:.35rem}
+.src .tiny{display:block;margin-top:.25rem;color:#6B7A90;font-size:.7rem}
+.unit h3{font-size:1rem;margin:.2rem 0 .4rem}
