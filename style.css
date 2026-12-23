@@ -374,3 +374,10 @@ body[data-page="report"] .panel.sync{display:block;max-width:720px;margin-inline
   background: #F3F7FC; border: 1px solid #DCE7F3; font-size: .86rem; line-height: 1.7; color: #33445C; }
 .ffacts b, .rec-ff b { color: #0A1A33; }
 .ffacts a, .rec-ff a { color: #1B5FB0; }
+
+/* سطر «جديد» في بلوك أحدث إضافات اليوم على الرئيسية */
+.today-new {
+  margin: 6px 0 14px;
+  font-weight: 700;
+}
+.today-new a { color: #d4af37; }
