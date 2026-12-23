@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https: wss:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التوظيف والزمالات — بوابة عز للفرص</title>
@@ -55,7 +54,7 @@
     <div class="layout">
       <aside class="panel filters">
   <form id="filters" onsubmit="return false">
-    <div class="fgroup"><label for="f-q">كلمة البحث</label><input type="search" id="f-q" name="q" placeholder="اسم الفرصة أو الجهة أو المجال"></div><div class="fgroup"><label for="f-kind">نوع الفرصة</label><select id="f-kind" name="kind"><option value="">الكل</option><option value="job">وظائف</option><option value="internship">تدريب مهني</option><option value="fellowship">زمالات وبعثات</option><option value="course">دورات</option></select></div><div class="fgroup"><label for="f-level">المرحلة</label><select id="f-level" name="level"></select></div><div class="fgroup"><label for="f-country">الدولة</label><select id="f-country" name="country"></select></div><div class="fgroup"><label for="f-org">الجهة</label><select id="f-org" name="org"></select></div><div class="fgroup"><label for="f-language">اللغة</label><select id="f-language" name="language"></select></div><div class="fgroup"><label for="f-status">حالة التسجيل</label><select id="f-status" name="status"></select></div>
+    <div class="fgroup"><label for="f-q">كلمة البحث</label><input type="search" id="f-q" name="q" placeholder="اسم الفرصة أو الجهة أو المجال"></div><div class="fgroup"><label for="f-kind">نوع الفرصة</label><select id="f-kind" name="kind"><option value="">الكل</option><option value="job">وظائف</option><option value="internship">تدريب مهني</option><option value="fellowship">زمالات وبعثات</option><option value="course">دورات</option></select></div><div class="fgroup"><label for="f-level">المرحلة</label><select id="f-level" name="level"></select></div><div class="fgroup"><label for="f-country">الدولة</label><select id="f-country" name="country"></select></div><div class="fgroup"><label for="f-org">الجهة</label><select id="f-org" name="org"></select></div><div class="fgroup"><label for="f-language">اللغة</label><select id="f-language" name="language"></select></div><div class="fgroup"><label for="f-status">حالة التسجيل</label><select id="f-status" name="status"></select></div><div class="fgroup"><label for="f-sector">القطاع</label><select id="f-sector" name="sector"><option value="">الكل</option><option value="gov">حكومي</option><option value="private">خاص</option><option value="intl">منظمات دولية</option><option value="ngo">منظمات أهلية</option><option value="university">جامعة</option><option value="platform">منصة تعليمية</option></select></div><div class="fgroup"><label for="f-region">المنطقة</label><select id="f-region" name="region"><option value="">الكل</option><option value="egypt">مصر</option><option value="gulf">الخليج</option><option value="europe">أوروبا</option><option value="north_america">أمريكا الشمالية</option><option value="australia">أستراليا</option><option value="remote">عن بُعد</option></select></div><div class="fgroup"><label for="f-accepts">يقبل مصريين</label><select id="f-accepts" name="accepts"><option value="">لا يهم</option><option value="yes">يقبل متقدمين من مصر</option><option value="remote">عن بُعد من مصر</option></select></div>
     <div class="row">
       <button class="btn btn-navy btn-sm" type="submit">تطبيق</button>
       <button class="btn btn-ghost btn-sm" type="button" id="resetFilters">إعادة ضبط</button>
@@ -118,6 +117,5 @@
 <div class="notice warn" id="bootErr" hidden style="max-width:1100px;margin:1rem auto"></div>
 <script src="assets/opps.js" defer></script>
 
-<script src="../a11y.js" defer></script>
 </body>
 </html>

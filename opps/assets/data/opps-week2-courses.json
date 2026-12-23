@@ -127,7 +127,8 @@
         "certificate",
         "self-paced"
       ],
-      "featured": false
+      "featured": false,
+      "sector": "platform"
     },
     {
       "id": "openlearn-open-university",
@@ -256,7 +257,8 @@
         "certificate",
         "self-paced"
       ],
-      "featured": false
+      "featured": false,
+      "sector": "university"
     },
     {
       "id": "eg-million-licenses",
@@ -401,7 +403,8 @@
         "certificate",
         "arabic"
       ],
-      "featured": false
+      "featured": false,
+      "sector": "gov"
     }
   ]
 }
