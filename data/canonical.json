@@ -575,8 +575,6 @@
     "AI-0043",
     "AI-0044",
     "AI-0045",
-    "AI-0046",
-    "AI-0047",
     "AI-0048",
     "AI-0049",
     "AI-0050",
@@ -1130,6 +1128,9 @@
     "AI-205",
     "AI-206",
     "AI-207",
+    "AI-208",
+    "AI-209",
+    "AI-210",
     "LANG-043",
     "LANG-44",
     "BOOK-91",
@@ -1959,8 +1960,6 @@
     "AI-0043",
     "AI-0044",
     "AI-0045",
-    "AI-0046",
-    "AI-0047",
     "AI-0048",
     "AI-0049",
     "AI-0050",
@@ -2914,6 +2913,9 @@
     "AI-205",
     "AI-206",
     "AI-207",
+    "AI-208",
+    "AI-209",
+    "AI-210",
     "LANG-043",
     "LANG-44",
     "LANG-45",
@@ -4821,7 +4823,7 @@
      "sub": "صناعة الفيديو",
      "name": "كاب كات",
      "url": "https://www.capcut.com/",
-     "desc": "توليد فيديو وصور ومونتاج وترجمة عربي تلقائية.",
+     "desc": "محرر فيديو وقوالب وأدوات ذكاء اصطناعي. المجاني بالظبط: المحرر والقوالب المجانية والأدوات الأساسية، وكريديت الـAI مش مجاني (بيتاخد من اشتراك أو شراء، وفيه Activity credits مجانية من حملات). أقصى مدة/دقة: حسب الخطة والموديل. العلامة المائية: حسب القالب والأصل المستخدم (غالبًا من كليب النهاية أو عنصر القالب). الاستخدام التجاري: الجهة لا تنشر — راجع قبل الاستخدام التجاري.",
      "country": "global",
      "lang": "en",
      "type": "أداة",
@@ -4846,7 +4848,9 @@
       "أداة",
       "مجاني جزئيًا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "terms": "⚠️ الجهة لا تنشر — راجع قبل الاستخدام التجاري · كريديت AI بفلوس",
+     "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦ من صفحات CapCut: capcut.com/pricing · capcut.com/help/credit-types · capcut.com/resource/ai-video-generator-free"
     },
     "library": {
      "id": "capcut-com",
@@ -4854,13 +4858,13 @@
      "e": "CapCut",
      "s": "ai",
      "c": "video",
-     "d": "توليد فيديو وصور ومونتاج وترجمة عربي تلقائية.",
+     "d": "محرر فيديو وقوالب وأدوات ذكاء اصطناعي. المجاني بالظبط: المحرر والقوالب المجانية والأدوات الأساسية، وكريديت الـAI مش مجاني (بيتاخد من اشتراك أو شراء، و",
      "u": "https://www.capcut.com/",
      "t": "أداة",
      "l": "إنجليزي",
      "f": "خطة مجانية",
      "r": true,
-     "v": "2026-12-15",
+     "v": "2026-12-23",
      "st": "تم التحقق",
      "hot": true
     }
@@ -4883,7 +4887,7 @@
      "sub": "صناعة الفيديو",
      "name": "كيلينج إيه آي",
      "url": "https://klingai.com",
-     "desc": "توليد فيديو من نص أو صورة بجودة عالية ورصيد مجاني.",
+     "desc": "توليد فيديو من نص أو صورة (Kling 2.6 و4.x). المجاني بالظبط: خطة Basic بـ٠ دولار بدون كريديت شهري، وكريديت يومي عند تسجيل الدخول (المقدار حسب إعلان المنصة وبيتصفر الساعة ٢٤:٠٠). أقصى مدة/دقة: 480p Draft في Kling 4.5 Preview؛ و1080p/4K للمشتركين بس. العلامة المائية: موجودة، وإزالتها ميزة مدفوعة. الاستخدام التجاري: ⚠️ ممنوع في المجاني — الاستخدام التجاري مكتوب كامتياز للمشتركين فقط.",
      "country": "global",
      "lang": "multi",
      "type": "أداة",
@@ -4904,7 +4908,9 @@
       "أداة",
       "مجاني جزئيًا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "terms": "⚠️ التجاري ممنوع في المجاني · كريديت يومي بس · علامة مائية",
+     "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: kling.ai/app/membership/membership-plan · kling.ai/docs/payment-policy (بند ٧.٢) · kling.ai/blog/kling-video-3-0-credit-cost-guide (جدول Basic: generated content is not for commercial use)"
     },
     "library": {
      "id": "klingai-com",
@@ -4912,13 +4918,13 @@
      "e": "Kling AI",
      "s": "ai",
      "c": "video",
-     "d": "توليد فيديو من نص أو صورة بجودة عالية ورصيد مجاني.",
+     "d": "توليد فيديو من نص أو صورة (Kling 2.6 و4.x). المجاني بالظبط: خطة Basic بـ٠ دولار بدون كريديت شهري، وكريديت يومي عند تسجيل الدخول (المقدار حسب إعلان الم",
      "u": "https://klingai.com",
      "t": "أداة",
      "l": "متعدد",
      "f": "خطة مجانية",
      "r": true,
-     "v": "2026-12-15",
+     "v": "2026-12-23",
      "st": "تم التحقق",
      "hot": true
     }
@@ -5057,7 +5063,7 @@
      "sub": "صناعة الفيديو",
      "name": "بيكس فيرس",
      "url": "https://pixverse.ai",
-     "desc": "تحويل الصور إلى فيديو متحرك مع مؤثرات جاهزة.",
+     "desc": "توليد فيديو من نص أو صورة. المجاني بالظبط: خطة Basic بـ٠ دولار — ٦٠ كريديت عند التسجيل + ٣٠ كريديت يوميًا (بتتصفر آخر اليوم ومش بتترحّل). أقصى دقة: 540p في المجاني، و720p و4K للمشتركين. العلامة المائية: موجودة، وإزالتها للمشتركين بس. الاستخدام التجاري: ⚠️ ممنوع في المجاني — الشروط بتحصر استخدام المخرجات في غير التجاري إلا اللي اتولد على الخدمات المدفوعة.",
      "country": "global",
      "lang": "multi",
      "type": "أداة",
@@ -5078,7 +5084,9 @@
       "أداة",
       "مجاني جزئيًا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "terms": "⚠️ التجاري ممنوع في المجاني · ٦٠ كريديت بداية + ٣٠ يوميًا · 540p · علامة مائية",
+     "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: app.pixverse.ai/subscribe · pixverse.ai/en/help-center/models-features · pixverse.ai/en/terms-of-service (بند ٤.١: non-commercial إلا للمدفوع)"
     },
     "library": {
      "id": "pixverse-ai",
@@ -5086,13 +5094,13 @@
      "e": "PixVerse",
      "s": "ai",
      "c": "video",
-     "d": "تحويل الصور إلى فيديو متحرك مع مؤثرات جاهزة.",
+     "d": "توليد فيديو من نص أو صورة. المجاني بالظبط: خطة Basic بـ٠ دولار — ٦٠ كريديت عند التسجيل + ٣٠ كريديت يوميًا (بتتصفر آخر اليوم ومش بتترحّل). أقصى دقة: 54",
      "u": "https://pixverse.ai",
      "t": "أداة",
      "l": "متعدد",
      "f": "خطة مجانية",
      "r": true,
-     "v": "2026-12-15",
+     "v": "2026-12-23",
      "st": "تم التحقق",
      "hot": false
     }
@@ -5115,7 +5123,7 @@
      "sub": "صناعة الفيديو",
      "name": "جوجل فلو",
      "url": "https://labs.google/flow",
-     "desc": "أداة فيديو من جوجل (Veo) برصيد يومي وحسب توفر الخدمة في بلدك.",
+     "desc": "فيديو سينمائي بصوت بنموذج Veo من جوجل. المجاني بالظبط: ٥٠ كريديت يوميًا مش بتترحّل + ١٠٠ كريديت لمرة واحدة، ومتاحين لموديلات Veo 3.1 بس (Veo 2 وIngredients to Video مش متاحين). أقصى مدة/دقة: ٣–١٠ ثواني على Omni Flash أو ٤/٦/٨ ثواني بدقة 720p على Veo 3.1 Lite؛ والترقية لـ1080p للمشتركين. العلامة المائية: SynthID غير مرئية على كل مخرجات جوجل، وفيه علامة مرئية اختيارية. الاستخدام التجاري: ✅ مسموح — جوجل مش بتدّعي ملكية المخرجات.",
      "country": "global",
      "lang": "en",
      "type": "أداة",
@@ -5136,7 +5144,9 @@
       "أداة",
       "مجاني جزئيًا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "terms": "✅ التجاري مسموح · ٥٠ كريديت يوميًا · حتى 720p",
+     "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: support.google.com/flow/answer/16353333 · support.google.com/flow/answer/16526234 · support.google.com/flow/answer/16352836 · labs.google/flow/about"
     },
     "library": {
      "id": "labs-google-flow",
@@ -5144,13 +5154,13 @@
      "e": "Google Flow",
      "s": "ai",
      "c": "video",
-     "d": "أداة فيديو من جوجل (Veo) برصيد يومي وحسب توفر الخدمة في بلدك.",
+     "d": "فيديو سينمائي بصوت بنموذج Veo من جوجل. المجاني بالظبط: ٥٠ كريديت يوميًا مش بتترحّل + ١٠٠ كريديت لمرة واحدة، ومتاحين لموديلات Veo 3.1 بس (Veo 2 وIngred",
      "u": "https://labs.google/flow",
      "t": "أداة",
      "l": "إنجليزي",
      "f": "خطة مجانية",
      "r": true,
-     "v": "2026-12-15",
+     "v": "2026-12-23",
      "st": "تم التحقق",
      "hot": false
     }
@@ -5463,7 +5473,7 @@
      "sub": "صناعة الفيديو",
      "name": "هاي جين",
      "url": "https://www.heygen.com/",
-     "desc": "مقدّم واقعي بالذكاء الاصطناعي يتكلم للكاميرا بصوت عربي، مناسب لأسلوب فيديوهات التوعية والأخبار.",
+     "desc": "مقدّم افتراضي واقعي بيتكلم بصوت طبيعي، مناسب لفيديوهات التوعية والأخبار. المجاني بالظبط: ٣ فيديوهات شهريًا، كل فيديو لحد دقيقة واحدة. أقصى دقة: تصدير 1080p في الخطط المدفوعة. العلامة المائية: موجودة على المجاني. الاستخدام التجاري: ⚠️ ممنوع في المجاني — الشروط بتنسب ملكية المخرجات للخطط المدفوعة (Creator/Pro/Business).",
      "country": "global",
      "lang": "en",
      "type": "أداة",
@@ -5484,7 +5494,9 @@
       "أداة",
       "مجاني جزئيًا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "terms": "⚠️ التجاري ممنوع في المجاني · ٣ فيديوهات شهريًا · دقيقة كحد أقصى · علامة مائية",
+     "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: heygen.com/pricing (Free: 3 videos a month, watermarked, up to 1 minute each) · heygen.com/terms (ownership for Creator, Pro and Business plans)"
     },
     "library": {
      "id": "heygen-com",
@@ -5492,13 +5504,13 @@
      "e": "HeyGen",
      "s": "ai",
      "c": "video",
-     "d": "مقدّم واقعي بالذكاء الاصطناعي يتكلم للكاميرا بصوت عربي، مناسب لأسلوب فيديوهات التوعية والأخبار.",
+     "d": "مقدّم افتراضي واقعي بيتكلم بصوت طبيعي، مناسب لفيديوهات التوعية والأخبار. المجاني بالظبط: ٣ فيديوهات شهريًا، كل فيديو لحد دقيقة واحدة. أقصى دقة: تصدير ",
      "u": "https://www.heygen.com/",
      "t": "أداة",
      "l": "إنجليزي",
      "f": "خطة مجانية",
      "r": true,
-     "v": "2026-12-15",
+     "v": "2026-12-23",
      "st": "تم التحقق",
      "hot": false
     }
@@ -5521,7 +5533,7 @@
      "sub": "صناعة الفيديو",
      "name": "هيلو إيه آي",
      "url": "https://hailuoai.video/",
-     "desc": "فيديو وصورة وصوت، رصيد ترحيبي مجاني من غير كارت.",
+     "desc": "فيديو وصورة من MiniMax. المجاني بالظبط: ٠ دولار وصفر كريديت شهري، بس كريديت ترحيبية لمرة واحدة بتنتهي بعد ٣ أيام، وموديلات Hailuo بس، وطابور ٣ مهام وفيديو واحد في المرة. أقصى مدة/دقة: حسب الموديل (768p و1080p في الخطط المدفوعة). العلامة المائية: موجودة على تحميلات المجاني. الاستخدام التجاري: ⚠️ للمشتركين فقط حسب شروط الدفع.",
      "country": "global",
      "lang": "en",
      "type": "أداة",
@@ -5542,7 +5554,9 @@
       "أداة",
       "مجاني جزئيًا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "terms": "⚠️ التجاري للمشتركين فقط · كريديت ترحيبية لمرة واحدة · علامة مائية",
+     "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: hailuoai.video/subscribe · hailuoai.video/doc/payment-policy.html (بند ٧ و٨: الووترمارك وحقوق الاستخدام التجاري للمشتركين)"
     },
     "library": {
      "id": "hailuoai-video",
@@ -5550,13 +5564,13 @@
      "e": "Hailuo AI",
      "s": "ai",
      "c": "video",
-     "d": "فيديو وصورة وصوت، رصيد ترحيبي مجاني من غير كارت.",
+     "d": "فيديو وصورة من MiniMax. المجاني بالظبط: ٠ دولار وصفر كريديت شهري، بس كريديت ترحيبية لمرة واحدة بتنتهي بعد ٣ أيام، وموديلات Hailuo بس، وطابور ٣ مهام وف",
      "u": "https://hailuoai.video/",
      "t": "أداة",
      "l": "إنجليزي",
      "f": "خطة مجانية",
      "r": true,
-     "v": "2026-12-15",
+     "v": "2026-12-23",
      "st": "تم التحقق",
      "hot": false
     }
@@ -5625,122 +5639,6 @@
    "order": {
     "catalog": 44,
     "library": 44
-   }
-  },
-  {
-   "eid": "AI-0046",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "AI",
-     "sub": "صناعة الفيديو",
-     "name": "Google Flow",
-     "url": "https://flow.google.com/",
-     "desc": "فيديو سينمائي بصوت متزامن بنموذج Veo، بيفتح بحساب جوجل ومحتاج شاشة موافقة أول مرة.",
-     "country": "global",
-     "lang": "en",
-     "type": "أداة",
-     "cost": "free_partial",
-     "checked": "2026-12-23",
-     "link": "carried",
-     "tier": "verified",
-     "en": "Google Flow",
-     "id": "AI-0046",
-     "secn": 1,
-     "cost_ar": "مجاني جزئيًا",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "صناعة الفيديو",
-      "أداة",
-      "مجاني جزئيًا"
-     ],
-     "added": "2026-12-15"
-    },
-    "library": {
-     "id": "flow-google-com",
-     "n": "Google Flow",
-     "e": "Google Flow",
-     "s": "ai",
-     "c": "video",
-     "d": "فيديو سينمائي بصوت متزامن بنموذج Veo، بيفتح بحساب جوجل ومحتاج شاشة موافقة أول مرة.",
-     "u": "https://flow.google.com/",
-     "t": "أداة",
-     "l": "إنجليزي",
-     "f": "خطة مجانية",
-     "r": true,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": false
-    }
-   },
-   "links": [
-    "flow.google.com"
-   ],
-   "order": {
-    "catalog": 45,
-    "library": 45
-   }
-  },
-  {
-   "eid": "AI-0047",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "AI",
-     "sub": "صناعة الفيديو",
-     "name": "Kling AI",
-     "url": "https://kling.ai/",
-     "desc": "توليد مشاهد فيديو وجرافيك متحرك من نص أو صورة.",
-     "country": "global",
-     "lang": "en",
-     "type": "أداة",
-     "cost": "free_partial",
-     "checked": "2026-12-23",
-     "link": "carried",
-     "tier": "verified",
-     "en": "Kling AI",
-     "id": "AI-0047",
-     "secn": 1,
-     "cost_ar": "مجاني جزئيًا",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "صناعة الفيديو",
-      "أداة",
-      "مجاني جزئيًا"
-     ],
-     "added": "2026-12-15"
-    },
-    "library": {
-     "id": "kling-ai",
-     "n": "Kling AI",
-     "e": "Kling AI",
-     "s": "ai",
-     "c": "video",
-     "d": "توليد مشاهد فيديو وجرافيك متحرك من نص أو صورة.",
-     "u": "https://kling.ai/",
-     "t": "أداة",
-     "l": "إنجليزي",
-     "f": "خطة مجانية",
-     "r": true,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": false
-    }
-   },
-   "links": [
-    "kling.ai"
-   ],
-   "order": {
-    "catalog": 46,
-    "library": 46
    }
   },
   {
@@ -48995,8 +48893,8 @@
     "arabicacademy.gov.eg/ar"
    ],
    "order": {
-    "catalog": 1000,
-    "library": 600
+    "catalog": 1003,
+    "library": 603
    }
   },
   {
@@ -49052,8 +48950,8 @@
     "fs.blog"
    ],
    "order": {
-    "catalog": 1010,
-    "library": 611
+    "catalog": 1013,
+    "library": 614
    }
   },
   {
@@ -49109,8 +49007,8 @@
     "cipd.org/en/knowledge"
    ],
    "order": {
-    "catalog": 1011,
-    "library": 612
+    "catalog": 1014,
+    "library": 615
    }
   },
   {
@@ -49166,8 +49064,8 @@
     "betterevaluation.org"
    ],
    "order": {
-    "catalog": 1012,
-    "library": 613
+    "catalog": 1015,
+    "library": 616
    }
   },
   {
@@ -49223,8 +49121,8 @@
     "undrr.org"
    ],
    "order": {
-    "catalog": 1013,
-    "library": 614
+    "catalog": 1016,
+    "library": 617
    }
   },
   {
@@ -49280,8 +49178,8 @@
     "imf.org/en/topics/fiscal-policies"
    ],
    "order": {
-    "catalog": 1014,
-    "library": 615
+    "catalog": 1017,
+    "library": 618
    }
   },
   {
@@ -49337,8 +49235,8 @@
     "unssc.org"
    ],
    "order": {
-    "catalog": 1015,
-    "library": 616
+    "catalog": 1018,
+    "library": 619
    }
   },
   {
@@ -49394,8 +49292,8 @@
     "nist.gov"
    ],
    "order": {
-    "catalog": 1016,
-    "library": 617
+    "catalog": 1019,
+    "library": 620
    }
   },
   {
@@ -49451,8 +49349,8 @@
     "scribbr.com/category/methodology"
    ],
    "order": {
-    "catalog": 1024,
-    "library": 618
+    "catalog": 1027,
+    "library": 621
    }
   },
   {
@@ -49508,8 +49406,8 @@
     "scribbr.com/category/dissertation"
    ],
    "order": {
-    "catalog": 1025,
-    "library": 619
+    "catalog": 1028,
+    "library": 622
    }
   },
   {
@@ -49565,8 +49463,8 @@
     "maze.co"
    ],
    "order": {
-    "catalog": 1032,
-    "library": 624
+    "catalog": 1035,
+    "library": 627
    }
   },
   {
@@ -49622,8 +49520,8 @@
     "postermywall.com"
    ],
    "order": {
-    "catalog": 1033,
-    "library": 625
+    "catalog": 1036,
+    "library": 628
    }
   },
   {
@@ -49679,8 +49577,8 @@
     "tools4dev.org/resources"
    ],
    "order": {
-    "catalog": 1055,
-    "library": 654
+    "catalog": 1058,
+    "library": 657
    }
   },
   {
@@ -49736,8 +49634,8 @@
     "trainingforchange.org/tools"
    ],
    "order": {
-    "catalog": 1056,
-    "library": 655
+    "catalog": 1059,
+    "library": 658
    }
   },
   {
@@ -49793,8 +49691,8 @@
     "managementstudyguide.com"
    ],
    "order": {
-    "catalog": 1076,
-    "library": 680
+    "catalog": 1079,
+    "library": 683
    }
   },
   {
@@ -49850,8 +49748,8 @@
     "score.org/templates-resources"
    ],
    "order": {
-    "catalog": 1077,
-    "library": 681
+    "catalog": 1080,
+    "library": 684
    }
   },
   {
@@ -49907,8 +49805,8 @@
     "impact.com"
    ],
    "order": {
-    "catalog": 1078,
-    "library": 682
+    "catalog": 1081,
+    "library": 685
    }
   },
   {
@@ -49964,8 +49862,8 @@
     "exceljet.net"
    ],
    "order": {
-    "catalog": 1079,
-    "library": 683
+    "catalog": 1082,
+    "library": 686
    }
   },
   {
@@ -50021,8 +49919,8 @@
     "shrm.org/topics-tools/tools/forms"
    ],
    "order": {
-    "catalog": 1080,
-    "library": 684
+    "catalog": 1083,
+    "library": 687
    }
   },
   {
@@ -50078,8 +49976,8 @@
     "pon.harvard.edu/free-reports"
    ],
    "order": {
-    "catalog": 1085,
-    "library": 685
+    "catalog": 1088,
+    "library": 688
    }
   },
   {
@@ -50440,7 +50338,7 @@
      "sub": "المونتاج",
      "name": "فيد",
      "url": "https://www.veed.io/",
-     "desc": "محرر فيديو على المتصفح: قص ودمج، ترجمة تلقائية (subtitles)، وتحويل النص لصوت. فيه خطة مجانية بحدود تصدير وعلامة مائية.",
+     "desc": "محرر فيديو أونلاين بأدوات ذكاء اصطناعي. المجاني بالظبط: تصدير 720p، وفيديوهات لحد ١٠ دقايق، وعلامة مائية على كل تصدير مجاني، وتجارب لمرة واحدة لأدوات AI. الاستخدام التجاري: ✅ مسموح — VEED بتقول إنها مش بتفرض قيود على الاستخدام التجاري للمخرجات.",
      "country": "global",
      "lang": "multi",
      "type": "أداة",
@@ -50461,20 +50359,22 @@
       "المونتاج",
       "أداة",
       "مجاني جزئيًا"
-     ]
+     ],
+     "terms": "✅ التجاري مسموح · تصدير 720p · علامة مائية على المجاني",
+     "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: support.veed.io/en/articles/10531327 (Free = 720p export) · support.veed.io/en/articles/11029688 (سؤال: commercial use — yes) · veed.io/tools/video-editor"
     },
     "library": {
      "n": "فيد",
      "e": "VEED",
      "s": "design",
      "c": "montage",
-     "d": "محرر فيديو على المتصفح: قص ودمج، ترجمة تلقائية (subtitles)، وتحويل النص لصوت. فيه خطة مجانية بحدود تصدير وعلامة مائية.",
+     "d": "محرر فيديو أونلاين بأدوات ذكاء اصطناعي. المجاني بالظبط: تصدير 720p، وفيديوهات لحد ١٠ دقايق، وعلامة مائية على كل تصدير مجاني، وتجارب لمرة واحدة لأدوات ",
      "u": "https://www.veed.io/",
      "t": "أداة",
      "l": "متعدد",
      "f": "خطة مجانية",
      "r": true,
-     "v": "2026-12-22",
+     "v": "2026-12-23",
      "st": "تم التحقق",
      "hot": false,
      "id": "veed-io"
@@ -50484,8 +50384,8 @@
     "veed.io"
    ],
    "order": {
-    "catalog": 1034,
-    "library": 626
+    "catalog": 1037,
+    "library": 629
    }
   },
   {
@@ -50542,8 +50442,8 @@
     "kapwing.com"
    ],
    "order": {
-    "catalog": 1035,
-    "library": 627
+    "catalog": 1038,
+    "library": 630
    }
   },
   {
@@ -50774,8 +50674,8 @@
     "scholarcy.com"
    ],
    "order": {
-    "catalog": 1026,
-    "library": 620
+    "catalog": 1029,
+    "library": 623
    }
   },
   {
@@ -50832,8 +50732,8 @@
     "inciteful.xyz"
    ],
    "order": {
-    "catalog": 1027,
-    "library": 621
+    "catalog": 1030,
+    "library": 624
    }
   },
   {
@@ -50874,7 +50774,7 @@
     "ilovepdf.com"
    ],
    "order": {
-    "catalog": 1081
+    "catalog": 1084
    }
   },
   {
@@ -50915,7 +50815,7 @@
     "stirlingpdf.com"
    ],
    "order": {
-    "catalog": 1082
+    "catalog": 1085
    }
   },
   {
@@ -50956,7 +50856,7 @@
     "getgrist.com"
    ],
    "order": {
-    "catalog": 1083
+    "catalog": 1086
    }
   },
   {
@@ -50997,7 +50897,7 @@
     "excalidraw.com"
    ],
    "order": {
-    "catalog": 1086
+    "catalog": 1089
    }
   },
   {
@@ -51170,8 +51070,8 @@
     "jenni.ai"
    ],
    "order": {
-    "catalog": 1028,
-    "library": 622
+    "catalog": 1031,
+    "library": 625
    }
   },
   {
@@ -51460,7 +51360,7 @@
     "langflow.org"
    ],
    "order": {
-    "catalog": 1017,
+    "catalog": 1020,
     "library": 451
    }
   },
@@ -51692,8 +51592,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1036,
-    "library": 628
+    "catalog": 1039,
+    "library": 631
    }
   },
   {
@@ -51750,8 +51650,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1037,
-    "library": 629
+    "catalog": 1040,
+    "library": 632
    }
   },
   {
@@ -51808,8 +51708,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1038,
-    "library": 630
+    "catalog": 1041,
+    "library": 633
    }
   },
   {
@@ -51866,8 +51766,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1039,
-    "library": 631
+    "catalog": 1042,
+    "library": 634
    }
   },
   {
@@ -51924,8 +51824,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1040,
-    "library": 632
+    "catalog": 1043,
+    "library": 635
    }
   },
   {
@@ -51982,8 +51882,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1041,
-    "library": 633
+    "catalog": 1044,
+    "library": 636
    }
   },
   {
@@ -52040,8 +51940,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1042,
-    "library": 634
+    "catalog": 1045,
+    "library": 637
    }
   },
   {
@@ -52098,8 +51998,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1043,
-    "library": 635
+    "catalog": 1046,
+    "library": 638
    }
   },
   {
@@ -52156,8 +52056,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1044,
-    "library": 636
+    "catalog": 1047,
+    "library": 639
    }
   },
   {
@@ -52214,8 +52114,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1045,
-    "library": 637
+    "catalog": 1048,
+    "library": 640
    }
   },
   {
@@ -52272,8 +52172,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1046,
-    "library": 638
+    "catalog": 1049,
+    "library": 641
    }
   },
   {
@@ -52330,8 +52230,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1047,
-    "library": 639
+    "catalog": 1050,
+    "library": 642
    }
   },
   {
@@ -52388,8 +52288,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1048,
-    "library": 640
+    "catalog": 1051,
+    "library": 643
    }
   },
   {
@@ -52446,8 +52346,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1049,
-    "library": 641
+    "catalog": 1052,
+    "library": 644
    }
   },
   {
@@ -52504,8 +52404,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1050,
-    "library": 642
+    "catalog": 1053,
+    "library": 645
    }
   },
   {
@@ -52562,8 +52462,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1051,
-    "library": 643
+    "catalog": 1054,
+    "library": 646
    }
   },
   {
@@ -52620,8 +52520,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1052,
-    "library": 644
+    "catalog": 1055,
+    "library": 647
    }
   },
   {
@@ -52678,8 +52578,8 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1053,
-    "library": 645
+    "catalog": 1056,
+    "library": 648
    }
   },
   {
@@ -52736,7 +52636,7 @@
     "stitch.withgoogle.com"
    ],
    "order": {
-    "catalog": 1018,
+    "catalog": 1021,
     "library": 452
    }
   },
@@ -52852,8 +52752,8 @@
     "aucegypt.edu"
    ],
    "order": {
-    "catalog": 1001,
-    "library": 601
+    "catalog": 1004,
+    "library": 604
    }
   },
   {
@@ -52910,8 +52810,8 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1057,
-    "library": 656
+    "catalog": 1060,
+    "library": 659
    }
   },
   {
@@ -52968,8 +52868,8 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1058,
-    "library": 657
+    "catalog": 1061,
+    "library": 660
    }
   },
   {
@@ -53026,8 +52926,8 @@
     "string.education"
    ],
    "order": {
-    "catalog": 1059,
-    "library": 658
+    "catalog": 1062,
+    "library": 661
    }
   },
   {
@@ -53084,8 +52984,8 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1060,
-    "library": 659
+    "catalog": 1063,
+    "library": 662
    }
   },
   {
@@ -53142,8 +53042,8 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1061,
-    "library": 660
+    "catalog": 1064,
+    "library": 663
    }
   },
   {
@@ -53200,8 +53100,8 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1062,
-    "library": 661
+    "catalog": 1065,
+    "library": 664
    }
   },
   {
@@ -53258,8 +53158,8 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1063,
-    "library": 662
+    "catalog": 1066,
+    "library": 665
    }
   },
   {
@@ -53316,8 +53216,8 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1064,
-    "library": 663
+    "catalog": 1067,
+    "library": 666
    }
   },
   {
@@ -53374,8 +53274,8 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1065,
-    "library": 664
+    "catalog": 1068,
+    "library": 667
    }
   },
   {
@@ -53432,8 +53332,8 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1066,
-    "library": 665
+    "catalog": 1069,
+    "library": 668
    }
   },
   {
@@ -53548,8 +53448,8 @@
     "ruben.substack.com"
    ],
    "order": {
-    "catalog": 1067,
-    "library": 666
+    "catalog": 1070,
+    "library": 669
    }
   },
   {
@@ -53664,8 +53564,8 @@
     "noor-book.com"
    ],
    "order": {
-    "catalog": 1029,
-    "library": 602
+    "catalog": 1032,
+    "library": 605
    }
   },
   {
@@ -53843,7 +53743,7 @@
    ],
    "order": {
     "catalog": 358,
-    "library": 667
+    "library": 670
    }
   },
   {
@@ -53903,7 +53803,7 @@
    ],
    "order": {
     "catalog": 359,
-    "library": 668
+    "library": 671
    }
   },
   {
@@ -53963,7 +53863,7 @@
    ],
    "order": {
     "catalog": 360,
-    "library": 669
+    "library": 672
    }
   },
   {
@@ -54023,7 +53923,7 @@
    ],
    "order": {
     "catalog": 361,
-    "library": 670
+    "library": 673
    }
   },
   {
@@ -54083,7 +53983,7 @@
    ],
    "order": {
     "catalog": 362,
-    "library": 671
+    "library": 674
    }
   },
   {
@@ -54262,8 +54162,8 @@
     "library.ium.edu.so"
    ],
    "order": {
-    "catalog": 1030,
-    "library": 623
+    "catalog": 1033,
+    "library": 626
    }
   },
   {
@@ -55909,8 +55809,8 @@
     "onlinedoctranslator.com"
    ],
    "order": {
-    "catalog": 1002,
-    "library": 603
+    "catalog": 1005,
+    "library": 606
    }
   },
   {
@@ -55970,8 +55870,8 @@
     "matecat.com"
    ],
    "order": {
-    "catalog": 1003,
-    "library": 604
+    "catalog": 1006,
+    "library": 607
    }
   },
   {
@@ -56031,8 +55931,8 @@
     "reverso.net"
    ],
    "order": {
-    "catalog": 1004,
-    "library": 605
+    "catalog": 1007,
+    "library": 608
    }
   },
   {
@@ -56092,8 +55992,8 @@
     "socrative.com"
    ],
    "order": {
-    "catalog": 1068,
-    "library": 672
+    "catalog": 1071,
+    "library": 675
    }
   },
   {
@@ -56824,8 +56724,8 @@
     "web.diffit.me"
    ],
    "order": {
-    "catalog": 1069,
-    "library": 673
+    "catalog": 1072,
+    "library": 676
    }
   },
   {
@@ -56885,8 +56785,8 @@
     "conker.ai"
    ],
    "order": {
-    "catalog": 1070,
-    "library": 674
+    "catalog": 1073,
+    "library": 677
    }
   },
   {
@@ -57190,8 +57090,8 @@
     "auphonic.com"
    ],
    "order": {
-    "catalog": 1054,
-    "library": 646
+    "catalog": 1057,
+    "library": 649
    }
   },
   {
@@ -57251,8 +57151,8 @@
     "immersivetranslate.com"
    ],
    "order": {
-    "catalog": 1005,
-    "library": 606
+    "catalog": 1008,
+    "library": 609
    }
   },
   {
@@ -57495,7 +57395,7 @@
     "taskade.com"
    ],
    "order": {
-    "catalog": 1084,
+    "catalog": 1087,
     "library": 230
    }
   },
@@ -57984,8 +57884,8 @@
     "machinetranslation.com"
    ],
    "order": {
-    "catalog": 1006,
-    "library": 607
+    "catalog": 1009,
+    "library": 610
    }
   },
   {
@@ -58106,8 +58006,8 @@
     "gliglish.com"
    ],
    "order": {
-    "catalog": 1007,
-    "library": 608
+    "catalog": 1010,
+    "library": 611
    }
   },
   {
@@ -58472,8 +58372,8 @@
     "ayaspell.sourceforge.net"
    ],
    "order": {
-    "catalog": 1008,
-    "library": 609
+    "catalog": 1011,
+    "library": 612
    }
   },
   {
@@ -58534,7 +58434,7 @@
    ],
    "order": {
     "catalog": 768,
-    "library": 647
+    "library": 650
    }
   },
   {
@@ -58595,7 +58495,7 @@
    ],
    "order": {
     "catalog": 769,
-    "library": 648
+    "library": 651
    }
   },
   {
@@ -58656,7 +58556,7 @@
    ],
    "order": {
     "catalog": 770,
-    "library": 649
+    "library": 652
    }
   },
   {
@@ -58716,8 +58616,8 @@
     "app.youlearn.ai"
    ],
    "order": {
-    "catalog": 1071,
-    "library": 675
+    "catalog": 1074,
+    "library": 678
    }
   },
   {
@@ -58838,8 +58738,8 @@
     "khanmigo.ai"
    ],
    "order": {
-    "catalog": 1072,
-    "library": 676
+    "catalog": 1075,
+    "library": 679
    }
   },
   {
@@ -59144,7 +59044,7 @@
    ],
    "order": {
     "catalog": 771,
-    "library": 650
+    "library": 653
    }
   },
   {
@@ -59157,16 +59057,16 @@
      "sub": "صناعة الفيديو",
      "name": "إن فيديو",
      "en": "InVideo AI",
-     "desc": "بتكتب فكرة أو سكربت وبيتحول لفيديو كامل بتعليق صوتي ومشاهد؛ فيه استخدام مجاني بكريديت محدود ومقاعد ضيوف.",
+     "desc": "توليد فيديو كامل من فكرة أو سكربت بتعليق صوتي ومشاهد. الحالة: صفحة الأسعار الرسمية فيها خطط مدفوعة بس (Starter وPlus وMax) من غير خطة مجانية، والمدونة بتقول إن فيه خطة مجانية بحدود — الأدلة متضاربة، فمفيش أرقام محطوطة هنا. بدائل مجانية متحققة: VEED (720p بعلامة مائية، والتجاري مسموح) وCapCut.",
      "country": "global",
      "lang": "en",
      "type": "أداة",
      "cost": "free_partial",
-     "terms": "كريديت مجاني محدود · خطط مدفوعة",
+     "terms": "⚠️ الجهة لا تنشر خطة مجانية حاليًا — الأدلة متضاربة",
      "checked": "2026-12-23",
      "link": "works",
      "tier": "verified",
-     "notes": "من صفحة الأسعار: «FREE Guest seat details — 10 guest seats, 190 credits each»",
+     "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: invideo.io/pricing (خطط مدفوعة بس) مقابل مدونة invideo.io (بتذكر خطة مجانية ١٠ دقايق/أسبوع) — تضارب، مفيش أرقام منقولة.",
      "cost_ar": "مجاني جزئيًا",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
@@ -59180,14 +59080,15 @@
       "مجاني جزئيًا"
      ],
      "added": "2026-12-23",
-     "url": "https://invideo.io/"
+     "url": "https://invideo.io/",
+     "link_detail": "صفحة الأسعار الرسمية مفيش فيها خطة مجانية وقت التحقق (٢٣ ديسمبر ٢٠٢٦)، والمدونة بتذكر خطة مجانية — متضارب. بدائل مجانية متحققة: VEED https://www.veed.io/ (تصدير 720p، علامة مائية، التجاري مسموح) وCapCut https://www.capcut.com/"
     },
     "library": {
      "n": "إن فيديو",
      "e": "InVideo AI",
      "s": "ai",
      "c": "video",
-     "d": "بتكتب فكرة أو سكربت وبيتحول لفيديو كامل بتعليق صوتي ومشاهد؛ فيه استخدام مجاني بكريديت محدود ومقاعد ضيوف.",
+     "d": "توليد فيديو كامل من فكرة أو سكربت بتعليق صوتي ومشاهد. الحالة: صفحة الأسعار الرسمية فيها خطط مدفوعة بس (Starter وPlus وMax) من غير خطة مجانية، والمدونة",
      "u": "https://invideo.io/",
      "t": "أداة",
      "l": "إنجليزي",
@@ -59218,16 +59119,16 @@
      "sub": "صناعة الفيديو",
      "name": "بيكا",
      "en": "Pika",
-     "desc": "توليد فيديو قصير من نص أو صورة بتأثيرات وحركة؛ فيه خطة Free بكريديت شهري.",
+     "desc": "توليد فيديو قصير من نص أو صورة. المجاني بالظبط: خطة Free موجودة، لكن عدد الكريديت مش منشور في صفحة الأسعار (الجهة لا تنشر). العلامة المائية: مفيش علامة مائية في المجاني. الاستخدام التجاري: ⚠️ ممنوع في المجاني — «Commercial license» مش متضمنة.",
      "country": "global",
      "lang": "en",
      "type": "أداة",
      "cost": "free_partial",
-     "terms": "خطة Free بكريديت محدود",
+     "terms": "⚠️ التجاري ممنوع في المجاني (بدون ترخيص تجاري) · من غير علامة مائية · عدد الكريديت غير منشور",
      "checked": "2026-12-23",
      "link": "works",
      "tier": "verified",
-     "notes": "من صفحة الأسعار: «Pika Pricing: Free, Starter, Creator & Fancy Plans — Free»",
+     "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: pika.art/pricing (Free: No watermark included — Commercial license not included)",
      "cost_ar": "مجاني جزئيًا",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
@@ -59248,7 +59149,7 @@
      "e": "Pika",
      "s": "ai",
      "c": "video",
-     "d": "توليد فيديو قصير من نص أو صورة بتأثيرات وحركة؛ فيه خطة Free بكريديت شهري.",
+     "d": "توليد فيديو قصير من نص أو صورة. المجاني بالظبط: خطة Free موجودة، لكن عدد الكريديت مش منشور في صفحة الأسعار (الجهة لا تنشر). العلامة المائية: مفيش علام",
      "u": "https://pika.art/",
      "t": "أداة",
      "l": "إنجليزي",
@@ -59327,7 +59228,7 @@
    ],
    "order": {
     "catalog": 772,
-    "library": 651
+    "library": 654
    }
   },
   {
@@ -59448,7 +59349,7 @@
     "framer.com"
    ],
    "order": {
-    "catalog": 1019,
+    "catalog": 1022,
     "library": 454
    }
   },
@@ -59509,7 +59410,7 @@
     "mintlify.com"
    ],
    "order": {
-    "catalog": 1020,
+    "catalog": 1023,
     "library": 455
    }
   },
@@ -59570,7 +59471,7 @@
     "aider.chat"
    ],
    "order": {
-    "catalog": 1021,
+    "catalog": 1024,
     "library": 456
    }
   },
@@ -59631,7 +59532,7 @@
     "cline.bot"
    ],
    "order": {
-    "catalog": 1022,
+    "catalog": 1025,
     "library": 457
    }
   },
@@ -59693,7 +59594,7 @@
    ],
    "order": {
     "catalog": 773,
-    "library": 652
+    "library": 655
    }
   },
   {
@@ -59814,7 +59715,7 @@
     "limewire.com"
    ],
    "order": {
-    "catalog": 1023,
+    "catalog": 1026,
     "library": 458
    }
   },
@@ -59876,7 +59777,7 @@
    ],
    "order": {
     "catalog": 774,
-    "library": 653
+    "library": 656
    }
   },
   {
@@ -60119,8 +60020,8 @@
     "translation2.paralink.com"
    ],
    "order": {
-    "catalog": 1009,
-    "library": 610
+    "catalog": 1012,
+    "library": 613
    }
   },
   {
@@ -60180,8 +60081,8 @@
     "academy.openai.com"
    ],
    "order": {
-    "catalog": 1073,
-    "library": 677
+    "catalog": 1076,
+    "library": 680
    }
   },
   {
@@ -60241,8 +60142,8 @@
     "zerogpt.com"
    ],
    "order": {
-    "catalog": 1074,
-    "library": 678
+    "catalog": 1077,
+    "library": 681
    }
   },
   {
@@ -60363,8 +60264,8 @@
     "learning.google.com"
    ],
    "order": {
-    "catalog": 1075,
-    "library": 679
+    "catalog": 1078,
+    "library": 682
    }
   },
   {
@@ -60468,7 +60369,7 @@
     "www.cochrane.org"
    ],
    "order": {
-    "catalog": 1031
+    "catalog": 1034
    }
   },
   {
@@ -60511,7 +60412,7 @@
     "online.fliphtml5.com/rtffq"
    ],
    "order": {
-    "catalog": 1087
+    "catalog": 1090
    }
   },
   {
@@ -60554,7 +60455,7 @@
     "cu.edu.eg/cu.ai"
    ],
    "order": {
-    "catalog": 1088
+    "catalog": 1091
    }
   },
   {
@@ -60597,7 +60498,187 @@
     "ai.gov.eg/ar/charter"
    ],
    "order": {
-    "catalog": 1089
+    "catalog": 1092
+   }
+  },
+  {
+   "eid": "AI-208",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "صناعة الفيديو",
+     "name": "رنوي",
+     "en": "Runway",
+     "desc": "استوديو فيديو وصور بالذكاء الاصطناعي (Gen-4.5 وغيره). المجاني بالظبط: ١٢٥ كريديت مرة واحدة بس، مش شهرية ومش بتتجدد ومش بتنتهي، و٥ جيجا تخزين، وموديلات محدودة. أقصى مدة/دقة: حسب الموديل المتاح — Gen-4.5 بياخد ١٢ كريديت للثانية، يعني الـ١٢٥ كريديت تكفي حوالي ١٠ ثواني إجمالًا. العلامة المائية: موجودة على كل مخرجات المجاني (صور وفيديو). الاستخدام التجاري: ✅ مسموح على كل الخطط بما فيها المجاني — المخرجات ملكك وتقدر تستخدمها في يوتيوب مربح وإعلانات.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "terms": "✅ التجاري مسموح · ١٢٥ كريديت مرة واحدة · علامة مائية على المجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦ من صفحات Runway نفسها: help.runwayml.com/hc/en-us/articles/50404627334547 (Free plan details: 125 one-time credits + watermark) · help.runwayml.com/hc/en-us/articles/18927776141715 (Usage rights: commercial use on every plan) · runway.com/pricing",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "url": "https://runwayml.com/",
+     "id": "AI-208",
+     "secn": 1,
+     "tags": [
+      "صناعة الفيديو",
+      "أداة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "رنوي",
+     "e": "Runway",
+     "s": "ai",
+     "c": "video",
+     "d": "استوديو فيديو وصور بالذكاء الاصطناعي (Gen-4.5 وغيره). المجاني بالظبط: ١٢٥ كريديت مرة واحدة بس، مش شهرية ومش بتتجدد ومش بتنتهي، و٥ جيجا تخزين، وموديلات",
+     "u": "https://runwayml.com/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "runwayml-com"
+    }
+   },
+   "links": [
+    "runwayml.com"
+   ],
+   "order": {
+    "catalog": 1000,
+    "library": 600
+   }
+  },
+  {
+   "eid": "AI-209",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "صناعة الفيديو",
+     "name": "لوما دريم ماشين",
+     "en": "Luma Dream Machine",
+     "desc": "توليد فيديو سينمائي من نص أو صورة (Ray3 / Ray3.14). المجاني بالظبط: صور Photon وفيديو Ray3.14 بدقة Draft، بكريديت شهري محدود. أقصى مدة/دقة: Draft فقط، و1080p للمشتركين. العلامة المائية: موجودة ومش بتتشال حتى لو اشترك بعد كده. الاستخدام التجاري: ⚠️ ممنوع في المجاني — للاستخدام الشخصي بس، والتجاري من خطة Plus وأعلى.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "terms": "⚠️ مجاني للاستخدام الشخصي فقط — التجاري ممنوع في المجاني · علامة مائية ثابتة",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: lumalabs.ai/learning-hub/licensing (Free and Lite = personal use only, no commercial rights) · lumalabs.ai/learning-hub/payments-subscriptions (Free tier: draft resolution, watermarks) · lumalabs.ai/learning-hub/ray3-faqs (limited monthly credits on free accounts)",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "url": "https://lumalabs.ai/",
+     "id": "AI-209",
+     "secn": 1,
+     "tags": [
+      "صناعة الفيديو",
+      "أداة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "لوما دريم ماشين",
+     "e": "Luma Dream Machine",
+     "s": "ai",
+     "c": "video",
+     "d": "توليد فيديو سينمائي من نص أو صورة (Ray3 / Ray3.14). المجاني بالظبط: صور Photon وفيديو Ray3.14 بدقة Draft، بكريديت شهري محدود. أقصى مدة/دقة: Draft فقط،",
+     "u": "https://lumalabs.ai/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "lumalabs-ai"
+    }
+   },
+   "links": [
+    "lumalabs.ai"
+   ],
+   "order": {
+    "catalog": 1001,
+    "library": 601
+   }
+  },
+  {
+   "eid": "AI-210",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "صناعة الفيديو",
+     "name": "سينثيسيا",
+     "en": "Synthesia",
+     "desc": "مقدّم افتراضي واقعي بأصوات بلغات كتير (منها العربي) لإنتاج فيديوهات تدريب وتوعية. المجاني بالظبط: خطة Basic بـ٠ دولار — ٥٠٠ كريديت شهريًا + ١٠ دقايق فيديو استوديو شهريًا، وفيديو Syren لحد ٣ دقايق (والتحميل والمشاركة متاحين أول أسبوعين). العلامة المائية: موجودة (لوجو Synthesia) على كل فيديوهات Basic. الاستخدام التجاري: ✅ مسموح — الشركة بتقول إنك بتملك الفيديوهات وتقدر تستخدمها في مشاريع تجارية.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "terms": "✅ التجاري مسموح · ١٠ دقايق استوديو شهريًا + ٥٠٠ كريديت · علامة مائية",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: synthesia.io/pricing (Basic: 500 credits/month، 10 minutes Studio video/month، watermark) · help.synthesia.io/en/articles/9564635 (watermark على Basic) · synthesia.io/features/ai-video-generator (commercial use: you own the videos and can use them commercially)",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "url": "https://www.synthesia.io/",
+     "id": "AI-210",
+     "secn": 1,
+     "tags": [
+      "صناعة الفيديو",
+      "أداة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "سينثيسيا",
+     "e": "Synthesia",
+     "s": "ai",
+     "c": "video",
+     "d": "مقدّم افتراضي واقعي بأصوات بلغات كتير (منها العربي) لإنتاج فيديوهات تدريب وتوعية. المجاني بالظبط: خطة Basic بـ٠ دولار — ٥٠٠ كريديت شهريًا + ١٠ دقايق ف",
+     "u": "https://www.synthesia.io/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "synthesia-io"
+    }
+   },
+   "links": [
+    "synthesia.io"
+   ],
+   "order": {
+    "catalog": 1002,
+    "library": 602
    }
   }
  ],

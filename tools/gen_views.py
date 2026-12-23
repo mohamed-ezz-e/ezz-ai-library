@@ -19,6 +19,21 @@ import sys
 CANON = 'data/canonical.json'
 
 
+def library_records(canon):
+    """The library view of every entry, in order, carrying the verified terms
+    line and its sources from the catalog view so the card can show them."""
+    entries = {e['eid']: e for e in canon['entries']}
+    out = []
+    for eid in canon['views']['library']['order']:
+        rec = dict(entries[eid]['views']['library'])
+        cat = entries[eid]['views'].get('catalog') or {}
+        for k in ('terms', 'notes'):
+            if cat.get(k) and not rec.get(k):
+                rec[k] = cat[k]
+        out.append(rec)
+    return out
+
+
 def build_outputs(canon):
     lib_v = canon['views']['library']
     cat_v = canon['views']['catalog']
@@ -26,7 +41,7 @@ def build_outputs(canon):
 
     lib_meta = dict(lib_v['meta'])
     lib_meta['count'] = len(lib_v['order'])
-    lib_recs = [entries[e]['views']['library'] for e in lib_v['order']]
+    lib_recs = library_records(canon)
     # section counts are counted from the records, never carried from a stored total
     lib_sections = []
     for s in lib_v['sections']:
