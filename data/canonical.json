@@ -3000,7 +3000,10 @@
     "PROD-46",
     "PROD-47",
     "ART-0024",
-    "ART-25"
+    "ART-25",
+    "BOOK-0094",
+    "BOOK-0095",
+    "BOOK-0096"
    ]
   }
  },
@@ -60466,6 +60469,135 @@
    ],
    "order": {
     "catalog": 1031
+   }
+  },
+  {
+   "eid": "BOOK-0094",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "سياسات وأخلاقيات الذكاء الاصطناعي",
+     "name": "دليل جامعة القاهرة لاستخدام الذكاء الاصطناعي في البحث العلمي",
+     "url": "https://online.fliphtml5.com/rtffq/AL_BOOK_2/",
+     "desc": "الدليل المؤسسي في إصداره الثاني (يونيو ٢٠٢٦، ٣٥٤ صفحة): أدوات ومنصات لكل مرحلة بحثية، تحليل البيانات، مراجعة الأدبيات، إدارة المراجع، اكتشاف الفجوات البحثية، إعداد المخطوطات وتحسين فرص النشر، فصل عن الوكلاء الذكيين، وإطار أخلاقي للإفصاح والنزاهة وحقوق الملكية وحماية بيانات البحث.",
+     "country": "eg",
+     "lang": "ar",
+     "type": "دليل مؤسسي",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Cairo University Guide for Using AI in Scientific Research Practices (CU-AI NEXUS, 2nd ed.)",
+     "id": "BOOK-0094",
+     "secn": 17,
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "سياسات وأخلاقيات الذكاء الاصطناعي",
+      "دليل مؤسسي",
+      "مجاني"
+     ],
+     "studies_page": "ai",
+     "studies_title": "مكتبة الدراسات — الذكاء الاصطناعي",
+     "added": "2026-12-23"
+    }
+   },
+   "links": [
+    "online.fliphtml5.com/rtffq"
+   ],
+   "order": {
+    "catalog": 1087
+   }
+  },
+  {
+   "eid": "BOOK-0095",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "سياسات وأخلاقيات الذكاء الاصطناعي",
+     "name": "سياسة الاستخدام المسئول للذكاء الاصطناعي بجامعة القاهرة",
+     "url": "https://cu.edu.eg/cu.ai/CU-AI-Policy-Arabic.pdf",
+     "desc": "السياسة الرسمية لجامعة القاهرة ٢٠٢٥ لثلاث فئات: هيئة التدريس والهيئة المعاونة، والطلاب، والجهاز الإداري، وفي كل فئة ضوابط الاستخدام والنزاهة الأكاديمية والتحيزات والهلاوس والأمن السيبراني والتقييم الدوري.",
+     "country": "eg",
+     "lang": "ar",
+     "type": "سياسة مؤسسية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Cairo University Responsible AI Use Policy (2025)",
+     "id": "BOOK-0095",
+     "secn": 17,
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "سياسات وأخلاقيات الذكاء الاصطناعي",
+      "سياسة مؤسسية",
+      "مجاني"
+     ],
+     "studies_page": "ai",
+     "studies_title": "مكتبة الدراسات — الذكاء الاصطناعي",
+     "added": "2026-12-23"
+    }
+   },
+   "links": [
+    "cu.edu.eg/cu.ai"
+   ],
+   "order": {
+    "catalog": 1088
+   }
+  },
+  {
+   "eid": "BOOK-0096",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "سياسات وأخلاقيات الذكاء الاصطناعي",
+     "name": "الميثاق المصري للذكاء الاصطناعي المسؤول",
+     "url": "https://ai.gov.eg/ar/charter",
+     "desc": "المرجع الوطني للمبادئ الأربعة: التمحور حول الإنسان، والشفافية وقابلية التفسير، والعدالة، والمساءلة، ومعاها المبادئ التنفيذية وحدود المسؤولية، ونسخة إنجليزية.",
+     "country": "eg",
+     "lang": "ar",
+     "type": "ميثاق وطني",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "ok",
+     "tier": "verified",
+     "en": "Egyptian Charter for Responsible AI (National Council for AI, 2023)",
+     "id": "BOOK-0096",
+     "secn": 17,
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "سياسات وأخلاقيات الذكاء الاصطناعي",
+      "ميثاق وطني",
+      "مجاني"
+     ],
+     "studies_page": "ai",
+     "studies_title": "مكتبة الدراسات — الذكاء الاصطناعي",
+     "added": "2026-12-23"
+    }
+   },
+   "links": [
+    "ai.gov.eg/ar/charter"
+   ],
+   "order": {
+    "catalog": 1089
    }
   }
  ],
