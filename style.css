@@ -53,6 +53,8 @@ button{font-family:inherit}
 .searchbox input:focus{outline:none}
 .searchbox button{background:linear-gradient(135deg,var(--gold),#B8903F);color:#1A1206;border:0;border-radius:10px;padding:0 1.5rem;font-weight:800;font-size:.95rem;cursor:pointer;white-space:nowrap}
 .searchbox button:hover{filter:brightness(1.06)}
+.hero-suggest{margin:.9rem 0 0}
+.hero-suggest .btn{font-size:.9rem;padding:.6rem 1.1rem}
 .stats{display:flex;justify-content:center;gap:1.6rem;flex-wrap:wrap;margin-top:1.6rem}
 .stat{text-align:center;min-width:96px}
 .stat b{display:block;font-size:1.6rem;color:var(--gold-2);font-weight:900;line-height:1.2}

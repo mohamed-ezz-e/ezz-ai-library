@@ -66,7 +66,7 @@
     kicker: 'Arabic digital library · completely free',
     h1: 'Ezz <span>AI</span> Library', tagline: 'Knowledge is available to everyone',
     heroSub: 'Knowledge is power, and AI is your gateway to the future. Real resources and verified links across 16 section cards: 12 specialist libraries and four gateways, on phone or desktop.',
-    searchBtn: 'Search', statRes: 'resources across 16 libraries', statLibs: 'libraries', statSub: 'sub-categories', statFree: 'free in the main library',
+    searchBtn: 'Search', heroSuggest: 'Suggest a resource or report a link', statRes: 'resources across 16 libraries', statLibs: 'libraries', statSub: 'sub-categories', statFree: 'free in the main library',
     secTitle: 'Libraries', secSub: 'Fifteen specialist libraries, each with its own page and its own verified records.',
     pbPathsT: 'Ready-made paths', pbPathsD: 'Three practical step-by-step paths, each step linked to a card already in the catalog.', pbPathsM: '3 paths · 6 steps each',
     pbStudT: 'Studies & research library', pbStudD: 'Five fields and fifteen gateways: free books, theses, journals and research tools.', pbStudM: '5 fields · 15 gateways',
@@ -494,8 +494,32 @@
   });
 })();
 
-/* visit counter: plain hit count per page load, no cookies, no visitor IDs, no personal data (added 15 Dec 2026) */
-(function(){try{if(!window.fetch)return;var b="https://abacus.jasoncameron.dev/hit/ezz-ai-library/",d=new Date(),p=function(n){return(n<10?"0":"")+n},k="d"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());fetch(b+"total",{cache:"no-store"});fetch(b+k,{cache:"no-store"});}catch(e){}})();
+/* visit counter: total + per-day + per-page + report CTA clicks.
+   no cookies, no visitor IDs, no personal data (added 15 Dec 2026; per-page and CTA keys added 23 Dec 2026).
+   Add ?nocount=1 to any URL to skip counting - use it for our own checks and QA so the numbers stay honest. */
+(function(){try{
+  if(window.__ezzCount)return;
+  window.__ezzCount=1;
+  if(!window.fetch)return;
+  if(/(?:^|[?&])nocount=1(?:&|$)/.test(location.search))return;
+  var b="https://abacus.jasoncameron.dev/hit/ezz-ai-library/",d=new Date(),p=function(n){return(n<10?"0":"")+n},
+      k="d"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()),
+      hit=function(x){try{fetch(b+x,{cache:"no-store"});}catch(e){}};
+  hit("total");hit(k);
+  var slug=location.pathname.replace(/^.*\/ezz-ai-library\//,"").replace(/index\.html$/,"")
+             .replace(/\.html$/,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase()||"home";
+  hit("p-"+slug);
+  document.addEventListener("click",function(ev){
+    var t=ev.target;
+    while(t&&t!==document){
+      if(t.tagName==="A"){
+        var h=(t.getAttribute("href")||"").split("?")[0].split("#")[0];
+        if(/(^|\/)report(\.html)?$/.test(h)){hit("c-report");return;}
+      }
+      t=t.parentNode;
+    }
+  },true);
+}catch(e){}})();
 
 /* PWA: تسجيل الـservice worker عشان الصفحات اللي اتزارت تفتح أوفلاين */
 if (typeof navigator !== "undefined" && "serviceWorker" in navigator && location.protocol === "https:") {
