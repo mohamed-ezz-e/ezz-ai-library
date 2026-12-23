@@ -67,10 +67,22 @@ def norm_url(u):
     return key
 
 
+TRACKING = re.compile(r'^(utm_|fbclid|gclid|ref|source|src|si|igshid|campaign|mc_)', re.I)
+
+
 def loose_url(u):
-    """Query-dropped key: catches the same page linked with different params."""
+    """Same page linked with tracking params only: drops the noise, keeps identity.
+
+    A query is not always noise: play.google.com/store/apps/details?id=<package>
+    is a different app for every id, so dropping the whole query flagged five
+    different apps as one duplicate.
+    """
     k = norm_url(u)
-    return k.split('?')[0]
+    base, _, q = k.partition('?')
+    if not q:
+        return base
+    kept = [p for p in q.split('&') if p and not TRACKING.match(p.split('=', 1)[0])]
+    return base + ('?' + '&'.join(sorted(kept)) if kept else '')
 
 
 def norm_name(s):
