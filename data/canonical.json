@@ -3791,14 +3791,14 @@
      "country": "global",
      "lang": "en",
      "type": "أداة",
-     "cost": "free_partial",
+     "cost": "paid",
      "checked": "2026-12-22",
      "link": "carried",
      "tier": "verified",
      "en": "Copy.ai",
      "id": "AI-0019",
      "secn": 1,
-     "cost_ar": "مجاني جزئيًا",
+     "cost_ar": "مدفوع",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
@@ -3808,7 +3808,13 @@
       "أداة",
       "مجاني جزئيًا"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "link_detail": "اتأكد ٢٠٢٦-١٢-٢٢: مفيش خطة مجانية على صفحة الأسعار، أرخص خطة ٢٩ دولار/شهر. البديل المجاني في المكتبة: ChatGPT — بيكتب نفس نوع النصوص التسويقية.",
+     "alt_free": {
+      "n": "ChatGPT",
+      "u": "https://chatgpt.com/",
+      "eid": "AI-0004"
+     }
     },
     "library": {
      "id": "copy-ai",
@@ -3820,11 +3826,16 @@
      "u": "https://www.copy.ai",
      "t": "أداة",
      "l": "إنجليزي",
-     "f": "خطة مجانية",
+     "f": "مدفوع",
      "r": true,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "alt": {
+      "n": "ChatGPT",
+      "u": "https://chatgpt.com/",
+      "eid": "AI-0004"
+     }
     }
    },
    "links": [
@@ -6779,7 +6790,9 @@
      ],
      "added": "2026-12-15",
      "link_detail": "الصفحة ترد 404 DEPLOYMENT_NOT_FOUND — المشروع نفسه اتوقف. فُتح بالمتصفح في 2026-12-16. البديل المتحقق: جاما — https://gamma.app/ (فُتح وتحقّق ٢٠٢٦-١٢-٢٠).",
-     "notes": "الموقع اتوقف: الصفحة ترد 404 (DEPLOYMENT_NOT_FOUND). **الرابط متوقف ومش بننصح بيه.** البديل المتحقق: جاما — https://gamma.app/ (فُتح وتحقّق ٢٠٢٦-١٢-٢٠)."
+     "notes": "الموقع اتوقف: الصفحة ترد 404 (DEPLOYMENT_NOT_FOUND). **الرابط متوقف ومش بننصح بيه.** البديل المتحقق: جاما — https://gamma.app/ (فُتح وتحقّق ٢٠٢٦-١٢-٢٠).",
+     "arch": "https://web.archive.org/web/20250607075715/https://tome.app/",
+     "arch_at": "2025-06-07"
     },
     "library": {
      "id": "tome-app",
@@ -6795,7 +6808,9 @@
      "r": true,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "arch": "https://web.archive.org/web/20250607075715/https://tome.app/",
+     "arch_at": "2025-06-07"
     }
    },
    "links": [
@@ -8215,7 +8230,12 @@
       "أداة",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_free": {
+      "n": "فري كود كامب",
+      "u": "https://www.freecodecamp.org",
+      "eid": "DEV-0002"
+     }
     }
    },
    "links": [
@@ -13889,7 +13909,12 @@
       "منصة تقنية",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_free": {
+      "n": "فري كود كامب",
+      "u": "https://www.freecodecamp.org",
+      "eid": "DEV-0002"
+     }
     }
    },
    "links": [
@@ -13976,7 +14001,13 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_free": {
+      "n": "تراي هاك مي",
+      "u": "https://tryhackme.com",
+      "eid": "DEV-0039",
+      "kind": "cert"
+     }
     }
    },
    "links": [
@@ -14196,7 +14227,13 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_free": {
+      "n": "هاك ذا بوكس",
+      "u": "https://www.hackthebox.com",
+      "eid": "DEV-0043",
+      "kind": "cert"
+     }
     }
    },
    "links": [
@@ -14239,7 +14276,13 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_free": {
+      "n": "تراي هاك مي",
+      "u": "https://tryhackme.com",
+      "eid": "DEV-0039",
+      "kind": "cert"
+     }
     }
    },
    "links": [
@@ -14326,7 +14369,8 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_none": true
     }
    },
    "links": [
@@ -16371,7 +16415,9 @@
       "مجاني"
      ],
      "added": "2026-12-15",
-     "link_detail": "خطأ 522 من Cloudflare — الخادم مش بيستجيب. محاولتين بالمتصفح في 2026-12-16."
+     "link_detail": "خطأ 522 من Cloudflare — الخادم مش بيستجيب. محاولتين بالمتصفح في 2026-12-16.",
+     "arch": "https://web.archive.org/web/20241012001511/https://www.nafham.com/",
+     "arch_at": "2024-10-12"
     },
     "library": {
      "id": "nafham-com",
@@ -16387,7 +16433,9 @@
      "r": false,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "arch": "https://web.archive.org/web/20241012001511/https://www.nafham.com/",
+     "arch_at": "2024-10-12"
     }
    },
    "links": [
@@ -20491,7 +20539,12 @@
       "مصدر تعليمي",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_free": {
+      "n": "خان أكاديمي",
+      "u": "https://www.khanacademy.org",
+      "eid": "EDU-0015"
+     }
     }
    },
    "links": [
@@ -20849,7 +20902,12 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_free": {
+      "n": "إد إكس",
+      "u": "https://www.edx.org",
+      "eid": "MGT-0003"
+     }
     }
    },
    "links": [
@@ -21203,7 +21261,12 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_free": {
+      "n": "أوبن ليرن",
+      "u": "https://www.open.edu/openlearn/",
+      "eid": "MGT-0004"
+     }
     }
    },
    "links": [
@@ -21250,7 +21313,12 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_free": {
+      "n": "أوبن ليرن",
+      "u": "https://www.open.edu/openlearn/",
+      "eid": "MGT-0004"
+     }
     }
    },
    "links": [
@@ -22357,7 +22425,12 @@
       "فرصة عمل",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_free": {
+      "n": "دليل وظائف إنديد",
+      "u": "https://www.indeed.com/career-advice",
+      "eid": "ART-0020"
+     }
     }
    },
    "links": [
@@ -22397,7 +22470,12 @@
       "فرصة عمل",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_free": {
+      "n": "دليل وظائف إنديد",
+      "u": "https://www.indeed.com/career-advice",
+      "eid": "ART-0020"
+     }
     }
    },
    "links": [
@@ -22437,7 +22515,12 @@
       "فرصة عمل",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_free": {
+      "n": "دليل وظائف إنديد",
+      "u": "https://www.indeed.com/career-advice",
+      "eid": "ART-0020"
+     }
     },
     "library": {
      "id": "remoteok",
@@ -22452,7 +22535,12 @@
      "f": "مجاني",
      "r": true,
      "v": "2026-12-21",
-     "st": "تم التحقق"
+     "st": "تم التحقق",
+     "alt": {
+      "n": "دليل وظائف إنديد",
+      "u": "https://www.indeed.com/career-advice",
+      "eid": "ART-0020"
+     }
     }
    },
    "links": [
@@ -22494,7 +22582,12 @@
       "فرصة عمل",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_free": {
+      "n": "دليل وظائف إنديد",
+      "u": "https://www.indeed.com/career-advice",
+      "eid": "ART-0020"
+     }
     },
     "library": {
      "id": "remotive",
@@ -22509,7 +22602,12 @@
      "f": "مجاني",
      "r": true,
      "v": "2026-12-21",
-     "st": "تم التحقق"
+     "st": "تم التحقق",
+     "alt": {
+      "n": "دليل وظائف إنديد",
+      "u": "https://www.indeed.com/career-advice",
+      "eid": "ART-0020"
+     }
     }
    },
    "links": [
@@ -22749,7 +22847,12 @@
       "فرصة عمل",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_free": {
+      "n": "مستقل",
+      "u": "https://mostaql.com",
+      "eid": "MKT-0021"
+     }
     },
     "library": {
      "id": "peopleperhour",
@@ -22764,7 +22867,12 @@
      "f": "مجاني مع عمولة/رسوم",
      "r": true,
      "v": "2026-12-21",
-     "st": "تم التحقق"
+     "st": "تم التحقق",
+     "alt": {
+      "n": "مستقل",
+      "u": "https://mostaql.com",
+      "eid": "MKT-0021"
+     }
     }
    },
    "links": [
@@ -24754,7 +24862,10 @@
       "مصدر تشريعي",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "arch": "https://web.archive.org/web/20261219230604/https://www.alamiria.com/Sec/Home",
+     "arch_at": "2026-12-19",
+     "alt_none": true
     }
    },
    "links": [
@@ -24835,7 +24946,8 @@
       "مصدر تشريعي",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_none": true
     }
    },
    "links": [
@@ -24877,7 +24989,9 @@
       "مصدر تشريعي",
       "مصر"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "arch": "https://web.archive.org/web/20261025144531/https://www.parliament.gov.eg/",
+     "arch_at": "2026-10-25"
     }
    },
    "links": [
@@ -24919,7 +25033,9 @@
       "مصدر تشريعي",
       "مصر"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "arch": "https://web.archive.org/web/20260819084554/https://esc.gov.eg/",
+     "arch_at": "2026-08-19"
     }
    },
    "links": [
@@ -26624,47 +26740,47 @@
     "catalog": {
      "sec": "MGT",
      "sub": "الإدارة العامة",
-     "name": "SDG Learn",
-     "url": "https://www.sdglearn.org",
+     "name": "SDG Academy",
+     "url": "https://sdgacademy.org/",
      "desc": "دورات الأمم المتحدة المجانية في أهداف التنمية المستدامة.",
      "country": "global",
      "lang": "en",
      "type": "دورة",
      "cost": "free",
      "accr": "منظمة غير هادئة الربح",
-     "checked": "2026-12-16",
-     "link": "down",
+     "checked": "2026-12-22",
+     "link": "works",
      "tier": "verified",
-     "en": "UN SDG:Learn",
+     "en": "SDG Academy",
      "id": "MGT-0008",
      "secn": 13,
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "down",
+     "status3": "works",
      "tags": [
       "الإدارة العامة",
       "دورة",
       "مجاني"
      ],
      "added": "2026-12-15",
-     "link_detail": "الدومين مبقاش له وجود (no DNS record). فُتح بالمتصفح في 2026-12-16. البديل المتحقق: SDG Academy — https://sdgacademy.org/ (فُتح وتحقّق ٢٠٢٦-١٢-٢٠).",
-     "notes": "الدومين مبقاش له وجود (no DNS record). **الرابط متوقف ومش بننصح بيه.** البديل المتحقق: SDG Academy — https://sdgacademy.org/ (فُتح وتحقّق ٢٠٢٦-١٢-٢٠)."
+     "link_detail": "الرابط القديم (sdglearn.org) الدومين مبقاش له وجود. اتستبدل بـSDG Academy — https://sdgacademy.org/ (اتفتح وتأكد ٢٠٢٦-١٢-٢٢).",
+     "notes": "الرابط القديم (sdglearn.org) الدومين مبقاش له وجود. اتستبدل بـSDG Academy — https://sdgacademy.org/ (اتفتح وتأكد ٢٠٢٦-١٢-٢٢)."
     },
     "library": {
      "id": "sdglearn-org",
-     "n": "SDG Learn",
-     "e": "UN SDG:Learn",
+     "n": "SDG Academy",
+     "e": "SDG Academy",
      "s": "management",
      "c": "public",
      "d": "دورات الأمم المتحدة المجانية في أهداف التنمية المستدامة.",
-     "u": "https://www.sdglearn.org",
+     "u": "https://sdgacademy.org/",
      "t": "دورة",
      "l": "إنجليزي",
      "f": "مجاني بالكامل",
      "r": true,
-     "v": "2026-12-15",
+     "v": "2026-12-22",
      "st": "تم التحقق",
      "hot": false
     }
@@ -28304,7 +28420,8 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_none": true
     }
    },
    "links": [
@@ -28582,7 +28699,9 @@
       "دورة",
       "مجاني"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "arch": "https://web.archive.org/web/20261219043016/https://www.facebook.com/business/learn",
+     "arch_at": "2026-12-19"
     },
     "library": {
      "id": "facebook-com-business-learn",
@@ -28598,7 +28717,9 @@
      "r": true,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "arch": "https://web.archive.org/web/20261219043016/https://www.facebook.com/business/learn",
+     "arch_at": "2026-12-19"
     }
    },
    "links": [
@@ -30607,7 +30728,12 @@
       "تدريب تسويقي",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_free": {
+      "n": "ووكومرس",
+      "u": "https://woocommerce.com",
+      "eid": "MKT-0008"
+     }
     }
    },
    "links": [
@@ -32493,7 +32619,12 @@
       "لغة / ترجمة",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_free": {
+      "n": "دولينجو",
+      "u": "https://www.duolingo.com",
+      "eid": "EDU-0019"
+     }
     }
    },
    "links": [
@@ -32533,7 +32664,12 @@
       "لغة / ترجمة",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_free": {
+      "n": "دولينجو",
+      "u": "https://www.duolingo.com",
+      "eid": "EDU-0019"
+     }
     }
    },
    "links": [
@@ -35555,7 +35691,8 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_none": true
     }
    },
    "links": [
@@ -35597,7 +35734,8 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_none": true
     }
    },
    "links": [
@@ -39025,46 +39163,46 @@
     "catalog": {
      "sec": "PROD",
      "sub": "دراسات الجدوى",
-     "name": "قوالب دراسة الجدوى",
-     "url": "https://www.smartsheet.com/content/feasibility-study-templates",
-     "desc": "نماذج دراسة جدوى جاهزة تشمل التكاليف والعائد.",
+     "name": "قالب دراسة جدوى — ProjectManager",
+     "url": "https://www.projectmanager.com/templates/feasibility-study-template",
+     "desc": "قالب دراسة جدوى مجاني بصيغة Word يشمل التكاليف والعائد.",
      "country": "global",
      "lang": "en",
      "type": "قالب",
      "cost": "free",
-     "checked": "2026-12-16",
-     "link": "down",
+     "checked": "2026-12-22",
+     "link": "works",
      "tier": "verified",
-     "en": "Feasibility Study Templates",
+     "en": "Feasibility Study Template (ProjectManager)",
      "id": "PROD-0022",
      "secn": 20,
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "down",
+     "status3": "works",
      "tags": [
       "دراسات الجدوى",
       "قالب",
       "مجاني"
      ],
      "added": "2026-12-15",
-     "link_detail": "صفحة قوالب دراسة الجدوى اتشالت من سمارت شيت ومفيش بديل مباشر ليها في معرض القوالب. فُتح بالمتصفح في 2026-12-16. البديل المتحقق: قالب دراسة جدوى من ProjectManager — https://www.projectmanager.com/templates/feasibility-study-template (فُتح وتحقّق ٢٠٢٦-١٢-٢٠).",
-     "notes": "الصفحة اتشالت من سمارت شيت ومفيش بديل مباشر ليها في معرض القوالب. **الرابط متوقف ومش بننصح بيه.** البديل المتحقق: قالب دراسة جدوى من ProjectManager — https://www.projectmanager.com/templates/feasibility-study-template (فُتح وتحقّق ٢٠٢٦-١٢-٢٠)."
+     "link_detail": "الرابط القديم (سمارت شيت) اتشال. اتستبدل بقالب ProjectManager المجاني — https://www.projectmanager.com/templates/feasibility-study-template (اتفتح وتأكد ٢٠٢٦-١٢-٢٢).",
+     "notes": "الرابط القديم (سمارت شيت) اتشال. اتستبدل بقالب ProjectManager المجاني — https://www.projectmanager.com/templates/feasibility-study-template (اتفتح وتأكد ٢٠٢٦-١٢-٢٢)."
     },
     "library": {
      "id": "smartsheet-com-content-feasibility-study-templates",
-     "n": "قوالب دراسة الجدوى",
-     "e": "Feasibility Study Templates",
+     "n": "قالب دراسة جدوى — ProjectManager",
+     "e": "Feasibility Study Template (ProjectManager)",
      "s": "templates",
      "c": "feasibility",
-     "d": "نماذج دراسة جدوى جاهزة تشمل التكاليف والعائد.",
-     "u": "https://www.smartsheet.com/content/feasibility-study-templates",
+     "d": "قالب دراسة جدوى مجاني بصيغة Word يشمل التكاليف والعائد.",
+     "u": "https://www.projectmanager.com/templates/feasibility-study-template",
      "t": "قالب",
      "l": "إنجليزي",
      "f": "مجاني بالكامل",
      "r": false,
-     "v": "2026-12-15",
+     "v": "2026-12-22",
      "st": "تم التحقق",
      "hot": false
     }
@@ -39363,7 +39501,7 @@
      "desc": "برنامج موقع؛ الاستضافة قد تكون مدفوعة",
      "country": "global",
      "type": "إنتاجية ومكتبية",
-     "cost": "paid",
+     "cost": "free",
      "accr": "منظمة غير هادئة الربح",
      "checked": "2026-12-22",
      "link": "ok",
@@ -39371,7 +39509,7 @@
      "tier": "checked",
      "id": "PROD-0030",
      "secn": 20,
-     "cost_ar": "مدفوع",
+     "cost_ar": "مجاني — برنامج مفتوح المصدر",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
      "tier_ar": "رابط مفحوص اليوم",
@@ -39421,7 +39559,8 @@
       "إنتاجية ومكتبية",
       "مدفوع"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "alt_none": true
     }
    },
    "links": [
@@ -39902,7 +40041,12 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_free": {
+      "n": "جاموفي",
+      "u": "https://www.jamovi.org",
+      "eid": "BOOK-0031"
+     }
     }
    },
    "links": [
@@ -39945,7 +40089,12 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_free": {
+      "n": "JASP",
+      "u": "https://jasp-stats.org",
+      "eid": "BOOK-0035"
+     }
     }
    },
    "links": [
@@ -40644,7 +40793,12 @@
       "مدفوع"
      ],
      "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_free": {
+      "n": "ENIC-NARIC — الاعتراف بالمؤهلات",
+      "u": "https://www.enic-naric.net/",
+      "eid": "TRAV-0005"
+     }
     }
    },
    "links": [
@@ -42562,7 +42716,8 @@
      "tier": "checked",
      "status3": "works",
      "notes": "مدفوع؛ الرسوم تُقرأ من موقع الجهة ومختلفة حسب البلد والمركز.",
-     "added": "2026-12-16"
+     "added": "2026-12-16",
+     "alt_none": true
     }
    },
    "links": [
@@ -42595,7 +42750,8 @@
      "tier": "checked",
      "status3": "works",
      "notes": "مدفوع؛ الرسوم تُقرأ من موقع الجهة.",
-     "added": "2026-12-16"
+     "added": "2026-12-16",
+     "alt_none": true
     }
    },
    "links": [
@@ -42628,7 +42784,8 @@
      "tier": "checked",
      "status3": "works",
      "notes": "مدفوع؛ الرسوم تُقرأ من موقع الجهة.",
-     "added": "2026-12-16"
+     "added": "2026-12-16",
+     "alt_none": true
     }
    },
    "links": [
@@ -42697,7 +42854,12 @@
      "notes": "مدفوع: ٥٢٣ يورو شهريًا لمدة ٢٤ شهر (حوالي ١٢٥٥٢ يورو إجمالًا) للدوام الكامل، أو ٣٩٢ يورو شهريًا لمدة ٣٦ شهر. الأرقام من صفحة البرنامج في ١٦ ديسمبر ٢٠٢٦، والعروض الترويجية على الموقع متغيرة.",
      "added": "2026-12-16",
      "tier_ar": "متحقق في المكتبة",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح."
+     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
+     "alt_free": {
+      "n": "جامعة الشعب — ماجستير أونلاين (University of the People)",
+      "u": "https://www.uopeople.edu/programs/online-masters/",
+      "eid": "GRAD-0007"
+     }
     }
    },
    "links": [
@@ -47762,7 +47924,8 @@
       "عن بعد",
       "مدفوع"
      ],
-     "added": "2026-12-21"
+     "added": "2026-12-21",
+     "alt_none": true
     },
     "library": {
      "id": "flexjobs",
@@ -47777,7 +47940,8 @@
      "f": "مدفوع",
      "r": true,
      "v": "2026-12-21",
-     "st": "تم التحقق"
+     "st": "تم التحقق",
+     "alt_none": true
     }
    },
    "links": [
@@ -49113,7 +49277,9 @@
      ],
      "studies_page": "index",
      "studies_title": "مكتبة الدراسات — نظرة عامة",
-     "added": "2026-12-22"
+     "added": "2026-12-22",
+     "arch": "https://web.archive.org/web/20261212141125/https://ilostat.ilo.org/data/",
+     "arch_at": "2026-12-12"
     }
    },
    "links": [

@@ -358,3 +358,11 @@ body[data-page="report"] .panel.sync{display:block;max-width:720px;margin-inline
 .fb-follow:hover{background:#C8A45C;color:#0A1A33 !important;border-color:#C8A45C}
 .fb-follow::before{content:"f";font:900 15px/1 Georgia,"Times New Roman",serif}
 @media(max-width:620px){.f-follow{gap:8px;margin:10px 0 0}.fb-follow{margin:0;font-size:13px;padding:7px 14px}}
+
+/* سطر البديل المجاني على البطاقات المدفوعة (tools/gen_free_alt.py) */
+.alt-free{margin:.35rem 0 .1rem;font-size:.82rem;color:#5C6F87}
+.alt-free a{color:#1D4E89;font-weight:700;text-decoration:underline}
+.alt-free.none{color:#8A5D0A}
+.dead-note{margin:.3rem 0 .1rem;font-size:.82rem;color:#9B2C2C;font-weight:700}
+.btn-arch{background:#F2F5F9;color:#0A1A33;border:1px solid #E3E8EF}
+.wa{background:#25D366;color:#fff;border:0;border-radius:10px;padding:.45rem .7rem;font:inherit;font-size:.85rem;cursor:pointer}

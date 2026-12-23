@@ -71,3 +71,8 @@ article.art:target{border-color:var(--gold);box-shadow:0 0 0 3px var(--golddim)}
 .ftr-in{display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
 .ftr a{color:var(--gold2)}
 @media(max-width:760px){.toc ol{columns:1}article.art .txt{font-size:.92rem}.nav{width:100%}}
+
+/* زر النسخ والرابط الثابت لكل مادة (tools/gen_laws_index.py) */
+.art-h .art-btn{display:inline-flex;gap:.35rem;margin-inline-start:.5rem;vertical-align:middle}
+.art-h .art-btn a,.art-h .art-btn button{font:inherit;font-size:.72rem;font-weight:700;line-height:1;padding:.35rem .55rem;border-radius:8px;border:1px solid rgba(200,164,92,.45);background:rgba(200,164,92,.12);color:#E7CE94;cursor:pointer;text-decoration:none}
+.art:target{outline:3px solid #C8A45C;outline-offset:4px;border-radius:8px}
