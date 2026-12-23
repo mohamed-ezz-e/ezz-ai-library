@@ -199,6 +199,9 @@
       '<h3><a href="opportunity.html?id=' + encodeURIComponent(o.id) + '">' + esc(t(o.name)) + '</a></h3>' +
       '<div class="org">' + esc(org ? t(org) : '') + ' — ' + esc(o.city || countryNames(o)) + '</div>' +
       '<p class="sum">' + esc(t(o.summary)) + '</p>' +
+      (o.kind === 'job' ? '<div class="pay">' + (lang === 'ar' ? 'الراتب: ' : 'Salary: ') +
+        (t(o.salary) ? esc(t(o.salary)) : '<span class="na">' + (lang === 'ar' ? 'غير معلن على المصدر' : 'Not stated at source') + '</span>') + '</div>' : '') +
+      (o.links && o.links.platform ? '<div class="srcnote">' + (lang === 'ar' ? 'التقديم على منصة العمل المصرية بحساب مواطن مجاني' : 'Apply on the Egypt Labour platform with a free citizen account') + '</div>' : '') +
       '<div class="foot">' +
         '<span class="deadline' + (soon ? ' soon' : '') + '">' + esc(deadlineText(o)) + '</span>' +
         '<span class="verified">' + (lang === 'ar' ? 'تحقق: ' : 'Checked: ') + esc(fmtDate(o.verified)) + '</span>' +
