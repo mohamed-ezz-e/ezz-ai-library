@@ -1381,7 +1381,13 @@
     "LANG-72",
     "LANG-73",
     "LANG-74",
-    "LANG-75"
+    "LANG-75",
+    "LANG-76",
+    "BOOK-129",
+    "BOOK-130",
+    "BOOK-131",
+    "ART-36",
+    "BOOK-132"
    ]
   },
   "catalog": {
@@ -3137,6 +3143,7 @@
     "LANG-73",
     "LANG-74",
     "LANG-75",
+    "LANG-76",
     "ART-0022",
     "MGT-0205",
     "MGT-0206",
@@ -3236,6 +3243,7 @@
     "ART-33",
     "ART-34",
     "ART-35",
+    "ART-36",
     "BOOK-0094",
     "BOOK-0095",
     "BOOK-0096",
@@ -3270,7 +3278,11 @@
     "BOOK-125",
     "BOOK-126",
     "BOOK-127",
-    "BOOK-128"
+    "BOOK-128",
+    "BOOK-129",
+    "BOOK-130",
+    "BOOK-131",
+    "BOOK-132"
    ]
   }
  },
@@ -49215,7 +49227,7 @@
     "fs.blog"
    ],
    "order": {
-    "catalog": 1057,
+    "catalog": 1058,
     "library": 612
    }
   },
@@ -49272,7 +49284,7 @@
     "cipd.org/en/knowledge"
    ],
    "order": {
-    "catalog": 1058,
+    "catalog": 1059,
     "library": 613
    }
   },
@@ -49329,7 +49341,7 @@
     "betterevaluation.org"
    ],
    "order": {
-    "catalog": 1059,
+    "catalog": 1060,
     "library": 614
    }
   },
@@ -49386,7 +49398,7 @@
     "undrr.org"
    ],
    "order": {
-    "catalog": 1060,
+    "catalog": 1061,
     "library": 615
    }
   },
@@ -49443,7 +49455,7 @@
     "imf.org/en/topics/fiscal-policies"
    ],
    "order": {
-    "catalog": 1061,
+    "catalog": 1062,
     "library": 616
    }
   },
@@ -49500,7 +49512,7 @@
     "unssc.org"
    ],
    "order": {
-    "catalog": 1062,
+    "catalog": 1063,
     "library": 617
    }
   },
@@ -49557,7 +49569,7 @@
     "nist.gov"
    ],
    "order": {
-    "catalog": 1063,
+    "catalog": 1064,
     "library": 618
    }
   },
@@ -49614,7 +49626,7 @@
     "scribbr.com/category/methodology"
    ],
    "order": {
-    "catalog": 1074,
+    "catalog": 1075,
     "library": 622
    }
   },
@@ -49671,7 +49683,7 @@
     "scribbr.com/category/dissertation"
    ],
    "order": {
-    "catalog": 1075,
+    "catalog": 1076,
     "library": 623
    }
   },
@@ -49728,7 +49740,7 @@
     "maze.co"
    ],
    "order": {
-    "catalog": 1082,
+    "catalog": 1083,
     "library": 628
    }
   },
@@ -49785,7 +49797,7 @@
     "postermywall.com"
    ],
    "order": {
-    "catalog": 1083,
+    "catalog": 1084,
     "library": 629
    }
   },
@@ -49842,7 +49854,7 @@
     "tools4dev.org/resources"
    ],
    "order": {
-    "catalog": 1105,
+    "catalog": 1106,
     "library": 658
    }
   },
@@ -49899,7 +49911,7 @@
     "trainingforchange.org/tools"
    ],
    "order": {
-    "catalog": 1106,
+    "catalog": 1107,
     "library": 659
    }
   },
@@ -49956,7 +49968,7 @@
     "managementstudyguide.com"
    ],
    "order": {
-    "catalog": 1134,
+    "catalog": 1135,
     "library": 692
    }
   },
@@ -50013,7 +50025,7 @@
     "score.org/templates-resources"
    ],
    "order": {
-    "catalog": 1135,
+    "catalog": 1136,
     "library": 693
    }
   },
@@ -50070,7 +50082,7 @@
     "impact.com"
    ],
    "order": {
-    "catalog": 1136,
+    "catalog": 1137,
     "library": 694
    }
   },
@@ -50127,7 +50139,7 @@
     "exceljet.net"
    ],
    "order": {
-    "catalog": 1138,
+    "catalog": 1139,
     "library": 696
    }
   },
@@ -50184,7 +50196,7 @@
     "shrm.org/topics-tools/tools/forms"
    ],
    "order": {
-    "catalog": 1139,
+    "catalog": 1140,
     "library": 697
    }
   },
@@ -50241,7 +50253,7 @@
     "pon.harvard.edu/free-reports"
    ],
    "order": {
-    "catalog": 1144,
+    "catalog": 1145,
     "library": 698
    }
   },
@@ -50649,7 +50661,7 @@
     "veed.io"
    ],
    "order": {
-    "catalog": 1084,
+    "catalog": 1085,
     "library": 630
    }
   },
@@ -50707,7 +50719,7 @@
     "kapwing.com"
    ],
    "order": {
-    "catalog": 1085,
+    "catalog": 1086,
     "library": 631
    }
   },
@@ -50939,7 +50951,7 @@
     "scholarcy.com"
    ],
    "order": {
-    "catalog": 1076,
+    "catalog": 1077,
     "library": 624
    }
   },
@@ -50997,7 +51009,7 @@
     "inciteful.xyz"
    ],
    "order": {
-    "catalog": 1077,
+    "catalog": 1078,
     "library": 625
    }
   },
@@ -51039,7 +51051,7 @@
     "ilovepdf.com"
    ],
    "order": {
-    "catalog": 1140
+    "catalog": 1141
    }
   },
   {
@@ -51080,7 +51092,7 @@
     "stirlingpdf.com"
    ],
    "order": {
-    "catalog": 1141
+    "catalog": 1142
    }
   },
   {
@@ -51121,7 +51133,7 @@
     "getgrist.com"
    ],
    "order": {
-    "catalog": 1142
+    "catalog": 1143
    }
   },
   {
@@ -51162,7 +51174,7 @@
     "excalidraw.com"
    ],
    "order": {
-    "catalog": 1145
+    "catalog": 1146
    }
   },
   {
@@ -51335,7 +51347,7 @@
     "jenni.ai"
    ],
    "order": {
-    "catalog": 1078,
+    "catalog": 1079,
     "library": 626
    }
   },
@@ -51625,7 +51637,7 @@
     "langflow.org"
    ],
    "order": {
-    "catalog": 1064,
+    "catalog": 1065,
     "library": 449
    }
   },
@@ -51857,7 +51869,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1086,
+    "catalog": 1087,
     "library": 632
    }
   },
@@ -51915,7 +51927,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1087,
+    "catalog": 1088,
     "library": 633
    }
   },
@@ -51973,7 +51985,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1088,
+    "catalog": 1089,
     "library": 634
    }
   },
@@ -52031,7 +52043,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1089,
+    "catalog": 1090,
     "library": 635
    }
   },
@@ -52089,7 +52101,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1090,
+    "catalog": 1091,
     "library": 636
    }
   },
@@ -52147,7 +52159,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1091,
+    "catalog": 1092,
     "library": 637
    }
   },
@@ -52205,7 +52217,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1092,
+    "catalog": 1093,
     "library": 638
    }
   },
@@ -52263,7 +52275,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1093,
+    "catalog": 1094,
     "library": 639
    }
   },
@@ -52321,7 +52333,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1094,
+    "catalog": 1095,
     "library": 640
    }
   },
@@ -52379,7 +52391,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1095,
+    "catalog": 1096,
     "library": 641
    }
   },
@@ -52437,7 +52449,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1096,
+    "catalog": 1097,
     "library": 642
    }
   },
@@ -52495,7 +52507,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1097,
+    "catalog": 1098,
     "library": 643
    }
   },
@@ -52553,7 +52565,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1098,
+    "catalog": 1099,
     "library": 644
    }
   },
@@ -52611,7 +52623,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1099,
+    "catalog": 1100,
     "library": 645
    }
   },
@@ -52669,7 +52681,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1100,
+    "catalog": 1101,
     "library": 646
    }
   },
@@ -52727,7 +52739,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1101,
+    "catalog": 1102,
     "library": 647
    }
   },
@@ -52785,7 +52797,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1102,
+    "catalog": 1103,
     "library": 648
    }
   },
@@ -52843,7 +52855,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1103,
+    "catalog": 1104,
     "library": 649
    }
   },
@@ -52901,7 +52913,7 @@
     "stitch.withgoogle.com"
    ],
    "order": {
-    "catalog": 1065,
+    "catalog": 1066,
     "library": 450
    }
   },
@@ -53075,7 +53087,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1107,
+    "catalog": 1108,
     "library": 660
    }
   },
@@ -53133,7 +53145,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1108,
+    "catalog": 1109,
     "library": 661
    }
   },
@@ -53191,7 +53203,7 @@
     "string.education"
    ],
    "order": {
-    "catalog": 1109,
+    "catalog": 1110,
     "library": 662
    }
   },
@@ -53249,7 +53261,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1110,
+    "catalog": 1111,
     "library": 663
    }
   },
@@ -53307,7 +53319,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1111,
+    "catalog": 1112,
     "library": 664
    }
   },
@@ -53365,7 +53377,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1112,
+    "catalog": 1113,
     "library": 665
    }
   },
@@ -53423,7 +53435,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1113,
+    "catalog": 1114,
     "library": 666
    }
   },
@@ -53481,7 +53493,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1114,
+    "catalog": 1115,
     "library": 667
    }
   },
@@ -53539,7 +53551,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1115,
+    "catalog": 1116,
     "library": 668
    }
   },
@@ -53597,7 +53609,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1116,
+    "catalog": 1117,
     "library": 669
    }
   },
@@ -53713,7 +53725,7 @@
     "ruben.substack.com"
    ],
    "order": {
-    "catalog": 1117,
+    "catalog": 1118,
     "library": 670
    }
   },
@@ -53829,7 +53841,7 @@
     "noor-book.com"
    ],
    "order": {
-    "catalog": 1079,
+    "catalog": 1080,
     "library": 603
    }
   },
@@ -54427,7 +54439,7 @@
     "library.ium.edu.so"
    ],
    "order": {
-    "catalog": 1080,
+    "catalog": 1081,
     "library": 627
    }
   },
@@ -56257,7 +56269,7 @@
     "socrative.com"
    ],
    "order": {
-    "catalog": 1118,
+    "catalog": 1119,
     "library": 676
    }
   },
@@ -56989,7 +57001,7 @@
     "web.diffit.me"
    ],
    "order": {
-    "catalog": 1119,
+    "catalog": 1120,
     "library": 677
    }
   },
@@ -57050,7 +57062,7 @@
     "conker.ai"
    ],
    "order": {
-    "catalog": 1120,
+    "catalog": 1121,
     "library": 678
    }
   },
@@ -57355,7 +57367,7 @@
     "auphonic.com"
    ],
    "order": {
-    "catalog": 1104,
+    "catalog": 1105,
     "library": 650
    }
   },
@@ -57660,7 +57672,7 @@
     "taskade.com"
    ],
    "order": {
-    "catalog": 1143,
+    "catalog": 1144,
     "library": 228
    }
   },
@@ -58881,7 +58893,7 @@
     "app.youlearn.ai"
    ],
    "order": {
-    "catalog": 1121,
+    "catalog": 1122,
     "library": 679
    }
   },
@@ -59003,7 +59015,7 @@
     "khanmigo.ai"
    ],
    "order": {
-    "catalog": 1122,
+    "catalog": 1123,
     "library": 680
    }
   },
@@ -59614,7 +59626,7 @@
     "framer.com"
    ],
    "order": {
-    "catalog": 1066,
+    "catalog": 1067,
     "library": 452
    }
   },
@@ -59675,7 +59687,7 @@
     "mintlify.com"
    ],
    "order": {
-    "catalog": 1067,
+    "catalog": 1068,
     "library": 453
    }
   },
@@ -59736,7 +59748,7 @@
     "aider.chat"
    ],
    "order": {
-    "catalog": 1068,
+    "catalog": 1069,
     "library": 454
    }
   },
@@ -59797,7 +59809,7 @@
     "cline.bot"
    ],
    "order": {
-    "catalog": 1069,
+    "catalog": 1070,
     "library": 455
    }
   },
@@ -59980,7 +59992,7 @@
     "limewire.com"
    ],
    "order": {
-    "catalog": 1070,
+    "catalog": 1071,
     "library": 456
    }
   },
@@ -60346,7 +60358,7 @@
     "academy.openai.com"
    ],
    "order": {
-    "catalog": 1123,
+    "catalog": 1124,
     "library": 681
    }
   },
@@ -60407,7 +60419,7 @@
     "zerogpt.com"
    ],
    "order": {
-    "catalog": 1124,
+    "catalog": 1125,
     "library": 682
    }
   },
@@ -60529,7 +60541,7 @@
     "learning.google.com"
    ],
    "order": {
-    "catalog": 1125,
+    "catalog": 1126,
     "library": 683
    }
   },
@@ -60634,7 +60646,7 @@
     "www.cochrane.org"
    ],
    "order": {
-    "catalog": 1081
+    "catalog": 1082
    }
   },
   {
@@ -60677,7 +60689,7 @@
     "online.fliphtml5.com/rtffq"
    ],
    "order": {
-    "catalog": 1156
+    "catalog": 1158
    }
   },
   {
@@ -60720,7 +60732,7 @@
     "cu.edu.eg/cu.ai"
    ],
    "order": {
-    "catalog": 1157
+    "catalog": 1159
    }
   },
   {
@@ -60763,7 +60775,7 @@
     "ai.gov.eg/ar/charter"
    ],
    "order": {
-    "catalog": 1158
+    "catalog": 1160
    }
   },
   {
@@ -61000,7 +61012,7 @@
     "hozifa1.blogspot.com"
    ],
    "order": {
-    "catalog": 1137,
+    "catalog": 1138,
     "library": 695
    }
   },
@@ -61060,7 +61072,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1126,
+    "catalog": 1127,
     "library": 684
    }
   },
@@ -61120,7 +61132,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1127,
+    "catalog": 1128,
     "library": 685
    }
   },
@@ -61180,7 +61192,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1128,
+    "catalog": 1129,
     "library": 686
    }
   },
@@ -61240,7 +61252,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1129,
+    "catalog": 1130,
     "library": 687
    }
   },
@@ -61300,7 +61312,7 @@
     "luma.com"
    ],
    "order": {
-    "catalog": 1130,
+    "catalog": 1131,
     "library": 688
    }
   },
@@ -61360,7 +61372,7 @@
     "anthropic.com"
    ],
    "order": {
-    "catalog": 1131,
+    "catalog": 1132,
     "library": 689
    }
   },
@@ -61420,7 +61432,7 @@
     "classcentral.com"
    ],
    "order": {
-    "catalog": 1132,
+    "catalog": 1133,
     "library": 690
    }
   },
@@ -61480,7 +61492,7 @@
     "stabileo.com"
    ],
    "order": {
-    "catalog": 1071,
+    "catalog": 1072,
     "library": 619
    }
   },
@@ -61540,7 +61552,7 @@
     "dhondt.de"
    ],
    "order": {
-    "catalog": 1072,
+    "catalog": 1073,
     "library": 620
    }
   },
@@ -61600,7 +61612,7 @@
     "civilstrcalc.com"
    ],
    "order": {
-    "catalog": 1073,
+    "catalog": 1074,
     "library": 621
    }
   },
@@ -61671,7 +61683,7 @@
     "promptak.blogspot.com"
    ],
    "order": {
-    "catalog": 1133,
+    "catalog": 1134,
     "library": 691
    }
   },
@@ -62713,7 +62725,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1159,
+    "catalog": 1161,
     "library": 699
    }
   },
@@ -62791,7 +62803,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1160,
+    "catalog": 1162,
     "library": 700
    }
   },
@@ -62869,7 +62881,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1161,
+    "catalog": 1163,
     "library": 701
    }
   },
@@ -62947,7 +62959,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1146,
+    "catalog": 1147,
     "library": 702
    }
   },
@@ -63025,7 +63037,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1162,
+    "catalog": 1164,
     "library": 703
    }
   },
@@ -63103,7 +63115,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1163,
+    "catalog": 1165,
     "library": 704
    }
   },
@@ -63181,7 +63193,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1164,
+    "catalog": 1166,
     "library": 705
    }
   },
@@ -63259,7 +63271,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1165,
+    "catalog": 1167,
     "library": 706
    }
   },
@@ -63337,7 +63349,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1166,
+    "catalog": 1168,
     "library": 707
    }
   },
@@ -63415,7 +63427,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1167,
+    "catalog": 1169,
     "library": 708
    }
   },
@@ -63493,7 +63505,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1168,
+    "catalog": 1170,
     "library": 709
    }
   },
@@ -63649,7 +63661,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1169,
+    "catalog": 1171,
     "library": 711
    }
   },
@@ -63727,7 +63739,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1170,
+    "catalog": 1172,
     "library": 712
    }
   },
@@ -63883,7 +63895,7 @@
     "hi.wikisource.org"
    ],
    "order": {
-    "catalog": 1171,
+    "catalog": 1173,
     "library": 714
    }
   },
@@ -63961,7 +63973,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1172,
+    "catalog": 1174,
     "library": 715
    }
   },
@@ -64039,7 +64051,7 @@
     "aco.dlib.nyu.edu"
    ],
    "order": {
-    "catalog": 1147,
+    "catalog": 1148,
     "library": 716
    }
   },
@@ -64117,7 +64129,7 @@
     "bibalex.org"
    ],
    "order": {
-    "catalog": 1148,
+    "catalog": 1149,
     "library": 717
    }
   },
@@ -64195,7 +64207,7 @@
     "nobelprize.org"
    ],
    "order": {
-    "catalog": 1149,
+    "catalog": 1150,
     "library": 718
    }
   },
@@ -64429,7 +64441,7 @@
     "ganjoor.net"
    ],
    "order": {
-    "catalog": 1173,
+    "catalog": 1175,
     "library": 721
    }
   },
@@ -64507,7 +64519,7 @@
     "rekhta.org"
    ],
    "order": {
-    "catalog": 1174,
+    "catalog": 1176,
     "library": 722
    }
   },
@@ -64819,7 +64831,7 @@
     "gallica.bnf.fr"
    ],
    "order": {
-    "catalog": 1150,
+    "catalog": 1151,
     "library": 726
    }
   },
@@ -64897,7 +64909,7 @@
     "europeana.eu"
    ],
    "order": {
-    "catalog": 1151,
+    "catalog": 1152,
     "library": 727
    }
   },
@@ -64975,7 +64987,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1152,
+    "catalog": 1153,
     "library": 728
    }
   },
@@ -65053,7 +65065,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1175,
+    "catalog": 1177,
     "library": 729
    }
   },
@@ -65365,7 +65377,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1153,
+    "catalog": 1154,
     "library": 733
    }
   },
@@ -65677,7 +65689,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1176,
+    "catalog": 1178,
     "library": 737
    }
   },
@@ -65755,7 +65767,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1177,
+    "catalog": 1179,
     "library": 738
    }
   },
@@ -65833,7 +65845,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1178,
+    "catalog": 1180,
     "library": 739
    }
   },
@@ -65911,7 +65923,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1179,
+    "catalog": 1181,
     "library": 740
    }
   },
@@ -66223,7 +66235,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1180,
+    "catalog": 1182,
     "library": 744
    }
   },
@@ -66301,7 +66313,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1181,
+    "catalog": 1183,
     "library": 745
    }
   },
@@ -66379,7 +66391,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1154,
+    "catalog": 1155,
     "library": 746
    }
   },
@@ -66457,7 +66469,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1182,
+    "catalog": 1184,
     "library": 747
    }
   },
@@ -66535,7 +66547,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1183,
+    "catalog": 1185,
     "library": 748
    }
   },
@@ -66613,7 +66625,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1184,
+    "catalog": 1186,
     "library": 749
    }
   },
@@ -66691,7 +66703,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1155,
+    "catalog": 1156,
     "library": 750
    }
   },
@@ -66769,7 +66781,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1185,
+    "catalog": 1187,
     "library": 751
    }
   },
@@ -66847,7 +66859,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1186,
+    "catalog": 1188,
     "library": 752
    }
   },
@@ -66925,7 +66937,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1187,
+    "catalog": 1189,
     "library": 753
    }
   },
@@ -67003,7 +67015,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1188,
+    "catalog": 1190,
     "library": 754
    }
   },
@@ -67081,7 +67093,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1189,
+    "catalog": 1191,
     "library": 755
    }
   },
@@ -67159,7 +67171,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1190,
+    "catalog": 1192,
     "library": 756
    }
   },
@@ -67708,15 +67720,483 @@
     "catalog": 1056,
     "library": 763
    }
+  },
+  {
+   "eid": "LANG-76",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب العالمي المترجم",
+     "name": "نظرية الببغاء",
+     "en": "The Parrot Theory",
+     "url": "https://www.safahat.org/books/96841847/",
+     "desc": "رواية فرنسية معاصرة تمزج العلم بالسرد، بترجمة عربية منشورة مجانًا من الناشر.",
+     "country": "fr",
+     "country_ar": "فرنسا",
+     "lang": "ar",
+     "lang_ar": "العربية (ترجمة)",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "status3": "works",
+     "tier": "verified",
+     "rights": "مرخص — إتاحة من الناشر",
+     "rights_code": "licensed",
+     "rights_note": "إتاحة مجانية من الناشر للترجمة العربية. حقوق النص الأصلي للمؤلف والناشر الفرنسي، وحقوق الترجمة للمترجم والناشر — راجع بيان الحقوق على صفحة الكتاب.",
+     "lit": "contemporary",
+     "author": "دنيس جيدج",
+     "author_en": "Denis Guedj",
+     "genre": "رواية",
+     "date": "إصدار مؤسسة هنداوي",
+     "orig_lang": "fr",
+     "trans_lang": "ar",
+     "translator": "ترجمة عربية منشورة (بيانات المترجم على صفحة الكتاب)",
+     "source_name": "مؤسسة هنداوي — منصة صفحات",
+     "source_url": "https://www.safahat.org/",
+     "read_url": "https://www.safahat.org/books/96841847/",
+     "download": "source",
+     "format": "PDF / ePub",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "روائي ورياضياتي فرنسي معاصر.",
+     "review": "2026-12-23",
+     "id": "LANG-76",
+     "secn": 16,
+     "tags": [
+      "الأدب العالمي المترجم",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "نظرية الببغاء",
+     "e": "The Parrot Theory",
+     "s": "lit",
+     "c": "contemporary",
+     "d": "رواية فرنسية معاصرة تمزج العلم بالسرد، بترجمة عربية منشورة مجانًا من الناشر.",
+     "u": "https://www.safahat.org/books/96841847/",
+     "t": "عمل أدبي",
+     "l": "العربية (ترجمة)",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "مرخص — إتاحة من الناشر",
+     "k": "عمل",
+     "id": "safahat-org-books-96841847"
+    }
+   },
+   "links": [
+    "safahat.org"
+   ],
+   "order": {
+    "catalog": 1057,
+    "library": 764
+   }
+  },
+  {
+   "eid": "BOOK-129",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الشعر",
+     "name": "حيَّة ودرج",
+     "en": "Snake and Stairs",
+     "url": "https://www.safahat.org/books/25058516/",
+     "desc": "ديوان شعري معاصر للشاعر والباحث العراقي خزعل الماجدي.",
+     "country": "iq",
+     "country_ar": "العراق",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "status3": "works",
+     "tier": "verified",
+     "rights": "مرخص — إتاحة من الناشر",
+     "rights_code": "licensed",
+     "rights_note": "إتاحة مجانية من الناشر: قراءة وتحميل PDF وePub من صفحة الكتاب.",
+     "lit": "contemporary",
+     "author": "خزعل الماجدي",
+     "author_en": "Khazal al-Majidi",
+     "genre": "شعر معاصر",
+     "date": "إصدار مؤسسة هنداوي",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "مؤسسة هنداوي — منصة صفحات",
+     "source_url": "https://www.safahat.org/",
+     "read_url": "https://www.safahat.org/books/25058516/",
+     "download": "source",
+     "format": "PDF / ePub",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "شاعر وباحث عراقي معاصر في الأديان والحضارات القديمة.",
+     "review": "2026-12-23",
+     "id": "BOOK-129",
+     "secn": 17,
+     "tags": [
+      "الشعر",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "حيَّة ودرج",
+     "e": "Snake and Stairs",
+     "s": "lit",
+     "c": "contemporary",
+     "d": "ديوان شعري معاصر للشاعر والباحث العراقي خزعل الماجدي.",
+     "u": "https://www.safahat.org/books/25058516/",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "مرخص — إتاحة من الناشر",
+     "k": "عمل",
+     "id": "safahat-org-books-25058516"
+    }
+   },
+   "links": [
+    "safahat.org"
+   ],
+   "order": {
+    "catalog": 1193,
+    "library": 765
+   }
+  },
+  {
+   "eid": "BOOK-130",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الشعر",
+     "name": "عكازة رامبو",
+     "en": "Rimbaud's Crutch",
+     "url": "https://www.safahat.org/books/48630363/",
+     "desc": "نصوص شعرية معاصرة تستلهم رامبو والسفر والتراث.",
+     "country": "iq",
+     "country_ar": "العراق",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "status3": "works",
+     "tier": "verified",
+     "rights": "مرخص — إتاحة من الناشر",
+     "rights_code": "licensed",
+     "rights_note": "إتاحة مجانية من الناشر: قراءة وتحميل PDF وePub من صفحة الكتاب.",
+     "lit": "contemporary",
+     "author": "خزعل الماجدي",
+     "author_en": "Khazal al-Majidi",
+     "genre": "شعر معاصر",
+     "date": "إصدار مؤسسة هنداوي",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "مؤسسة هنداوي — منصة صفحات",
+     "source_url": "https://www.safahat.org/",
+     "read_url": "https://www.safahat.org/books/48630363/",
+     "download": "source",
+     "format": "PDF / ePub",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "شاعر وباحث عراقي معاصر.",
+     "review": "2026-12-23",
+     "id": "BOOK-130",
+     "secn": 17,
+     "tags": [
+      "الشعر",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "عكازة رامبو",
+     "e": "Rimbaud's Crutch",
+     "s": "lit",
+     "c": "contemporary",
+     "d": "نصوص شعرية معاصرة تستلهم رامبو والسفر والتراث.",
+     "u": "https://www.safahat.org/books/48630363/",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "مرخص — إتاحة من الناشر",
+     "k": "عمل",
+     "id": "safahat-org-books-48630363"
+    }
+   },
+   "links": [
+    "safahat.org"
+   ],
+   "order": {
+    "catalog": 1194,
+    "library": 766
+   }
+  },
+  {
+   "eid": "BOOK-131",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الكتابة والتأليف",
+     "name": "عناصر الأسلوب",
+     "en": "The Elements of Style",
+     "url": "https://www.gutenberg.org/ebooks/37134",
+     "desc": "دليل مختصر في قواعد الكتابة الإنجليزية وأسلوبها، مرجع كلاسيكي في صناعة النص.",
+     "country": "us",
+     "country_ar": "الولايات المتحدة",
+     "lang": "en",
+     "lang_ar": "الإنجليزية",
+     "type": "مرجع",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "status3": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "ملك عام في الولايات المتحدة؛ راجع حالة الحقوق في بلدك.",
+     "lit": "writing",
+     "author": "وليام سترانك",
+     "author_en": "William Strunk Jr.",
+     "genre": "دليل كتابة",
+     "date": "١٩١٨",
+     "orig_lang": "en",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "مشروع جوتنبرج",
+     "source_url": "https://www.gutenberg.org/",
+     "read_url": "https://www.gutenberg.org/ebooks/37134",
+     "download": "source",
+     "format": "HTML / ePub / Kindle / نص",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "أستاذ لغة إنجليزية في جامعة كورنيل.",
+     "review": "2026-12-23",
+     "id": "BOOK-131",
+     "secn": 17,
+     "tags": [
+      "الكتابة والتأليف",
+      "مرجع",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "عناصر الأسلوب",
+     "e": "The Elements of Style",
+     "s": "lit",
+     "c": "writing",
+     "d": "دليل مختصر في قواعد الكتابة الإنجليزية وأسلوبها، مرجع كلاسيكي في صناعة النص.",
+     "u": "https://www.gutenberg.org/ebooks/37134",
+     "t": "مرجع",
+     "l": "الإنجليزية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "gutenberg-org-ebooks-37134"
+    }
+   },
+   "links": [
+    "gutenberg.org"
+   ],
+   "order": {
+    "catalog": 1195,
+    "library": 767
+   }
+  },
+  {
+   "eid": "ART-36",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "ART",
+     "sub": "الجوائز الأدبية",
+     "name": "الجائزة العالمية للرواية العربية",
+     "en": "International Prize for Arabic Fiction",
+     "url": "https://www.arabicfiction.org/ar",
+     "desc": "الموقع الرسمي للجائزة: القوائم الطويلة والقصيرة، سير الروائيين، وحيثيات لجنة التحكيم كل عام.",
+     "country": "ae",
+     "country_ar": "الإمارات",
+     "lang": "multi",
+     "lang_ar": "متعدد اللغات",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "status3": "works",
+     "tier": "verified",
+     "rights": "قراءة من المصدر فقط",
+     "rights_code": "read-only",
+     "rights_note": "محتوى الموقع محمي بحقوقه؛ الاستخدام هنا كمرجع وإحالة فقط، بدون نسخ نصوص.",
+     "lit": "awards",
+     "author": "مؤسسة الجائزة",
+     "author_en": "IPAF",
+     "genre": "مصدر: جائزة أدبية",
+     "date": "منذ ٢٠٠٧",
+     "orig_lang": "multi",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "arabicfiction.org",
+     "source_url": "https://www.arabicfiction.org/",
+     "read_url": "https://www.arabicfiction.org/ar",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "easy",
+     "about_author": "جائزة أدبية سنوية للرواية العربية، بدعم من مؤسسة الإمارات.",
+     "review": "2026-12-23",
+     "id": "ART-36",
+     "secn": 24,
+     "tags": [
+      "الجوائز الأدبية",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "الجائزة العالمية للرواية العربية",
+     "e": "International Prize for Arabic Fiction",
+     "s": "lit",
+     "c": "awards",
+     "d": "الموقع الرسمي للجائزة: القوائم الطويلة والقصيرة، سير الروائيين، وحيثيات لجنة التحكيم كل عام.",
+     "u": "https://www.arabicfiction.org/ar",
+     "t": "مصدر",
+     "l": "متعدد اللغات",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "قراءة من المصدر فقط",
+     "k": "عمل",
+     "id": "arabicfiction-org-ar"
+    }
+   },
+   "links": [
+    "arabicfiction.org"
+   ],
+   "order": {
+    "catalog": 1157,
+    "library": 768
+   }
+  },
+  {
+   "eid": "BOOK-132",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الكتب الصوتية",
+     "name": "LibriVox — الكتب الصوتية بالعربية",
+     "en": "LibriVox — Arabic audiobooks",
+     "url": "https://librivox.org/search?primary_key=0&search_category=language&search_page=1&search_form=get_results&search_language=Arabic",
+     "desc": "فهرس تسجيلات LibriVox بالعربية: نصوص في الملك العام يقرأها متطوعون، مجانية بالكامل.",
+     "country": "us",
+     "country_ar": "الولايات المتحدة",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "status3": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "التسجيلات تُنشر في الملك العام؛ النصوص المقروءة في الملك العام.",
+     "lit": "audio",
+     "author": "متطوعون",
+     "author_en": "Volunteer readers",
+     "genre": "مصدر: كتب صوتية",
+     "date": "منذ ٢٠٠٥",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "LibriVox",
+     "source_url": "https://librivox.org/",
+     "read_url": "https://librivox.org/search?primary_key=0&search_category=language&search_page=1&search_form=get_results&search_language=Arabic",
+     "download": "source",
+     "format": "MP3",
+     "audience": "all",
+     "level": "easy",
+     "about_author": "مشروع غير ربحي يعتمد على متطوعين.",
+     "review": "2026-12-23",
+     "id": "BOOK-132",
+     "secn": 17,
+     "tags": [
+      "الكتب الصوتية",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "LibriVox — الكتب الصوتية بالعربية",
+     "e": "LibriVox — Arabic audiobooks",
+     "s": "lit",
+     "c": "audio",
+     "d": "فهرس تسجيلات LibriVox بالعربية: نصوص في الملك العام يقرأها متطوعون، مجانية بالكامل.",
+     "u": "https://librivox.org/search?primary_key=0&search_category=language&search_page=1&search_form=get_results&search_language=Arabic",
+     "t": "مصدر",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "librivox-org-search-primary-key-0-search-category-language-search-page-1-search-form-get-results-search-language-arabic"
+    }
+   },
+   "links": [
+    "librivox.org"
+   ],
+   "order": {
+    "catalog": 1196,
+    "library": 769
+   }
   }
  ],
  "counts": {
-  "entries": 1191,
-  "library_records": 764,
-  "catalog_records": 1191,
-  "matched_exact": 760,
+  "entries": 1197,
+  "library_records": 770,
+  "catalog_records": 1197,
+  "matched_exact": 766,
   "matched_by_name": 4,
   "library_only": 0,
-  "shared_link_groups": 17
+  "shared_link_groups": 18
  }
 }
