@@ -77,14 +77,33 @@ def main(root):
 
     # ---------- library view ----------
     subs = sum(len(s.get('subs') or []) for s in lib_v['sections'])
+    # free share is computed from the records themselves, never written by hand
+    def _freeish(e):
+        cv = e['views'].get('catalog')
+        if cv and cv.get('cost'):
+            return cv['cost'] in ('free', 'free_partial')
+        f = (e['views']['library'].get('f') or '')
+        return any(k in f for k in ('مجان', 'مفتوح', 'free', 'Free'))
+    lib_entries = [e for e in canon['entries'] if 'library' in e['views']]
+    lib_free = sum(1 for e in lib_entries if _freeish(e))
+    lib_paid = sum(1 for e in lib_entries
+                   if ((e['views'].get('catalog') or {}).get('cost') == 'paid'))
+    lib_unknown = sum(1 for e in lib_entries
+                      if ((e['views'].get('catalog') or {}).get('cost') == 'unknown'))
+    arn = lambda n: ''.join('٠١٢٣٤٥٦٧٨٩'[int(ch)] for ch in str(n))
     out['library'] = {
         "resources": len(lib_recs),
         "sections": len(lib_v['sections']),
         "subcategories": subs,
-        "free_share": 100,
-        "free_basis_ar": ("كل الـ%s مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة "
-                          "ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية."
-                          % ''.join('٠١٢٣٤٥٦٧٨٩'[int(ch)] for ch in str(len(lib_recs)))),
+        "free_count": lib_free,
+        "paid_count": lib_paid,
+        "unknown_cost_count": lib_unknown,
+        # integer percent, floored unless the share is exactly 100: a paid card must never read as 100%
+        "free_share": (100 if lib_entries and lib_free == len(lib_entries)
+                       else int(100.0 * lib_free / len(lib_entries)) if lib_entries else 0),
+        "free_basis_ar": ("%s من %s موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ "
+                          "و%s مدفوع و%s غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها."
+                          % (arn(lib_free), arn(len(lib_entries)), arn(lib_paid), arn(lib_unknown))),
         "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٢ مكتبة متخصصة",
         "updated": lib_v['meta'].get('updated'),
     }
