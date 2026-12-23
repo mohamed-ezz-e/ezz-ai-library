@@ -2,6 +2,14 @@
  "change_log": [
   {
    "date": "2026-12-23",
+   "opp_id": "jobs-batch-5",
+   "field": "dataset",
+   "from": null,
+   "to": "12 وظيفة من منصة العمل المصرية",
+   "note_ar": "أُضيف كل ما هو معلن على منصة وزارة العمل (12 إعلانًا)، وافتُتح قسم «وظائف فنية وخدمات» (6 وظائف)، ورابط المنصة الرسمية على كل بطاقة."
+  },
+  {
+   "date": "2026-12-23",
    "opp_id": "jobs-batch-4",
    "field": "dataset",
    "from": null,
@@ -402,12 +410,13 @@
  "coverage": {
   "note_ar": "تقرير التغطية هذا مقصود: يوضح ما هو مُوثّق فعلًا وما هو فارغ، بدلًا من ملء الصفحات بعناصر غير محققة.",
   "counts": {
-   "total": 50,
+   "total": 55,
    "courses": 9,
    "scholarships": 10,
    "fellowships_internships": 3,
-   "jobs": 28,
-   "open": 45,
+   "jobs": 33,
+   "jobs_technical_services": 6,
+   "open": 50,
    "upcoming": 3,
    "pending": 2
   },
