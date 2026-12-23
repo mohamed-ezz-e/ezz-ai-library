@@ -111,7 +111,7 @@ def check(root):
         for m in re.finditer(r'https://ezz-library\.pages\.dev/[^"\s\\<>]*\.html', read(p2)):
             own_html.append((rel, m.group(0)))
     for loc in locs_of(sm):
-        if loc.endswith('.html'):
+        if loc.endswith('.html') and 'ezz-library.pages.dev' in loc:
             own_html.append(('sitemap.xml', loc))
     if own_html:
         fails.append("%d رابط .html لموقعنا لسه بيتنشر (أول 3: %s)"
