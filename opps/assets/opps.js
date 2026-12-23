@@ -55,7 +55,7 @@
   function nameOf(kind, id) { var x = map(kind + ':' + id); return x ? t(x) : id; }
 
   /* ---------- boot ---------- */
-  var FILES = ['lookups', 'opps-courses-a', 'opps-courses-b', 'opps-scholarships-a', 'opps-scholarships-b', 'opps-careers', 'opps-week2-scholarships', 'opps-week2-courses', 'meta'];
+  var FILES = ['lookups', 'opps-courses-a', 'opps-courses-b', 'opps-scholarships-a', 'opps-scholarships-b', 'opps-careers', 'opps-week2-scholarships', 'opps-week2-courses', 'opps-jobs', 'meta'];
 
   function fetchJSON(name) {
     return fetch('assets/data/' + name + '.json', { cache: 'no-cache' }).then(function (r) {
@@ -173,10 +173,12 @@
     var org = map('organizations:' + o.org_id);
     var n = daysLeft(o.dates && o.dates.deadline);
     var soon = n != null && n >= 0 && n <= 21 && o.status === 'open';
+    var urgent = o.status === 'open' && n != null && n >= 0 && n <= 3;
+    var kindLbl = { job: { ar: 'وظيفة', en: 'Job' }, course: { ar: 'دورة', en: 'Course' }, scholarship: { ar: 'منحة', en: 'Scholarship' }, fellowship: { ar: 'زمالة/بعثة', en: 'Fellowship' }, internship: { ar: 'تدريب مهني', en: 'Internship' } }[o.kind];
     return '<article class="card" data-id="' + esc(o.id) + '">' +
-      '<div class="badges">' + statusBadge(o) + costBadge(o) + fundingBadge(o) + langsBadge(o) + '</div>' +
+      '<div class="badges">' + (kindLbl ? '<span class="badge soft">' + esc(kindLbl[lang] || kindLbl.ar) + '</span>' : '') + (urgent ? '<span class="badge expired">' + (lang === 'ar' ? 'عاجل' : 'Urgent') + '</span>' : '') + statusBadge(o) + costBadge(o) + fundingBadge(o) + langsBadge(o) + '</div>' +
       '<h3><a href="opportunity.html?id=' + encodeURIComponent(o.id) + '">' + esc(t(o.name)) + '</a></h3>' +
-      '<div class="org">' + esc(org ? t(org) : '') + ' — ' + esc(countryNames(o)) + '</div>' +
+      '<div class="org">' + esc(org ? t(org) : '') + ' — ' + esc(o.city || countryNames(o)) + '</div>' +
       '<p class="sum">' + esc(t(o.summary)) + '</p>' +
       '<div class="foot">' +
         '<span class="deadline' + (soon ? ' soon' : '') + '">' + esc(deadlineText(o)) + '</span>' +
@@ -230,9 +232,9 @@
 
   /* ---------- filters ---------- */
   function readState(form) {
-    var s = { q: '', country: '', field: '', level: '', language: '', funding: '', cost: '', status: '', org: '', mode: '', deadline: '', section: '' };
+    var s = { q: '', country: '', field: '', level: '', language: '', funding: '', cost: '', status: '', org: '', mode: '', deadline: '', section: '', kind: '' };
     if (!form) return s;
-    ['q', 'country', 'field', 'level', 'language', 'funding', 'cost', 'status', 'org', 'mode', 'deadline', 'section'].forEach(function (k) {
+    ['q', 'country', 'field', 'level', 'language', 'funding', 'cost', 'status', 'org', 'mode', 'deadline', 'section', 'kind'].forEach(function (k) {
       var el = form.elements[k]; if (el && el.value) s[k] = el.value;
     });
     return s;
@@ -240,6 +242,7 @@
   function filterList(list, s) {
     return list.filter(function (o) {
       if (s.section && o.section !== s.section) return false;
+      if (s.kind && o.kind !== s.kind) return false;
       if (s.country && (o.country_ids || []).indexOf(s.country) === -1) return false;
       if (s.field && (o.field_ids || []).indexOf(s.field) === -1) return false;
       if (s.level && (o.stage_ids || []).indexOf(s.level) === -1) return false;
@@ -456,11 +459,13 @@
           row(lang === 'ar' ? 'الاسم الأصلي' : 'Original name', t(o.name && o.name.en)) +
           row(lang === 'ar' ? 'الجهة المنظمة' : 'Organiser', t(org)) +
           row(lang === 'ar' ? 'الدولة' : 'Country', countryNames(o)) +
+          row(lang === 'ar' ? 'المدينة / المكان' : 'City', o.city) +
+          row(lang === 'ar' ? 'نوع العمل' : 'Employment type', o.employment_type ? ({full_time:{ar:'دوام كامل',en:'Full-time'},part_time:{ar:'دوام جزئي',en:'Part-time'},contract:{ar:'عقد / عمل حر',en:'Contract'},internship:{ar:'تدريب',en:'Internship'}}[o.employment_type]||{})[lang] : null) +
           row(lang === 'ar' ? 'نوع الجهة' : 'Organiser type', label(OTYPES, o.organizer_type)) +
           row(lang === 'ar' ? 'المجال' : 'Field', fields) +
           row(lang === 'ar' ? 'اللغة' : 'Language', (o.language_ids || []).map(function (x) { return nameOf('languages', x); }).join('، ')) +
           row(lang === 'ar' ? 'المرحلة' : 'Stage', stages) +
-          row(lang === 'ar' ? 'طريقة الدراسة' : 'Mode', label(MODES, o.mode)) +
+          row(lang === 'ar' ? (o.kind === 'job' ? 'طريقة العمل' : 'طريقة الدراسة') : (o.kind === 'job' ? 'Work mode' : 'Mode'), label(MODES, o.mode)) +
           row(lang === 'ar' ? 'المدة' : 'Duration', t(o.duration)) +
           row(lang === 'ar' ? 'عدد الساعات' : 'Hours', o.hours) +
           row(lang === 'ar' ? 'التخصصات المتاحة' : 'Specialisations', t(o.specialisations)) +
@@ -483,7 +488,7 @@
         (steps.length ? '<h3 style="font-size:.95rem;margin-top:1rem">' + (lang === 'ar' ? 'خطوات التقديم' : 'Application steps') + '</h3><ol>' + steps.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ol>' : '') +
         (o.selection ? '<h3 style="font-size:.95rem;margin-top:1rem">' + (lang === 'ar' ? 'الاختيار والمقابلات' : 'Selection and interviews') + '</h3><p>' + esc(t(o.selection)) + '</p>' : '') +
       '</div><div>' +
-        '<div class="panel"><h3>' + (lang === 'ar' ? 'التمويل والتكلفة' : 'Funding and cost') + '</h3>' +
+        (o.kind === 'job' ? '' : '<div class="panel"><h3>' + (lang === 'ar' ? 'التمويل والتكلفة' : 'Funding and cost') + '</h3>' +
           '<table class="kv">' +
             row(lang === 'ar' ? (isCourse ? 'نوع التكلفة' : 'نوع التمويل') : (isCourse ? 'Cost type' : 'Funding type'), o.funding ? nameOf('funding_types', o.funding.type) : nameOf('course_cost_types', o.cost && o.cost.type)) +
             row(lang === 'ar' ? (isCourse ? 'التكلفة الحقيقية' : 'قيمة التمويل') : (isCourse ? 'Actual cost' : 'Funding value'), o.funding ? t(o.funding.value) : t(o.cost && o.cost.note)) +
@@ -493,7 +498,7 @@
           (covers.length ? '<p style="font-size:.85rem;margin:.6rem 0 .2rem"><b>' + (lang === 'ar' ? 'يغطي:' : 'Covers:') + '</b></p><ul style="font-size:.85rem">' + covers.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
           (notCovers.length ? '<p style="font-size:.85rem;margin:.6rem 0 .2rem"><b>' + (lang === 'ar' ? 'لا يغطي:' : 'Does not cover:') + '</b></p><ul style="font-size:.85rem">' + notCovers.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
           (o.certificate && o.certificate.note ? '<p style="font-size:.8rem;color:var(--muted)">' + esc(t(o.certificate.note)) + '</p>' : '') +
-        '</div>' +
+        '</div>') +
         '<div class="panel" style="margin-top:1rem"><h3>' + (lang === 'ar' ? 'المواعيد والحالة' : 'Dates and status') + '</h3>' +
           '<table class="kv">' +
             row(lang === 'ar' ? 'تاريخ الإعلان' : 'Announced', fmtDate(o.dates && o.dates.announced)) +
