@@ -34,7 +34,7 @@
   function renderHome(){
     var s=DATA.meta;
     if(el('statTotal')) el('statTotal').textContent=fmt((DATA.records||[]).length||s.total);
-    if(el('statSections')) el('statSections').textContent=fmt(s.sections_live)+' / '+fmt((DATA.sections||[]).length||s.sections_total||25);
+    if(el('statSections')) el('statSections').textContent=fmt(s.sections_live)+' / '+fmt((DATA.sections||[]).length||s.sections_total||26);
     if(el('statVerified')) el('statVerified').textContent=fmt(s.verified);
     if(el('statChecked')) el('statChecked').textContent=fmt(s.checked);
     var qi=el('qHome');
@@ -111,6 +111,7 @@
       +'<div class="rec-h"><span class="rec-id">'+esc(r.id)+'</span><h3>'+esc(r.name)+'</h3></div>'
       +(r.desc?'<p class="rec-desc">'+esc(r.desc)+'</p>':'')
       +'<div class="rec-meta">'+meta.join('<span class="sep">·</span>')+'</div>'
+      +((!r.ff&&r.terms)?'<div class="rec-ff"><b>الشروط المجانية الحقيقية:</b> '+esc(r.terms)+'</div>':'')
       +(r.ff?'<div class="rec-ff"><b>المجاني فعليًا:</b> '+esc(r.ff.free||'')
         +(r.ff.quality?' · <b>أقصى جودة/مدة:</b> '+esc(r.ff.quality):'')
         +' · <b>علامة مائية:</b> '+(r.ff.wm===true?'موجودة':r.ff.wm===false?'مفيش':'مش مذكورة')
