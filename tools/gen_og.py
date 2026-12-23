@@ -39,6 +39,7 @@ PAGES = {
     'law/index.html': ('law', None),
     'life/index.html': ('life', None),
     'opps/index.html': ('opps', None),
+    'lit.html': ('lit', 'lit'),
 }
 
 EXTRA = {

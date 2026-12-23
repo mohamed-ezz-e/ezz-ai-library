@@ -527,6 +527,94 @@
       }
      ],
      "count": 46
+    },
+    {
+     "id": "lit",
+     "title": "مكتبة الأدب والفكر والثقافة والإبداع",
+     "en": "World Literature, Thought, Culture & Creativity Library",
+     "desc": "من حكايات الشعوب إلى إبداع الإنسان: نصوص وأعمال ومصادر أدبية وثقافية بلغات العالم، بحقوق موثقة ورابط متحقق لكل عمل.",
+     "subs": [
+      {
+       "id": "novels",
+       "title": "الروايات العالمية"
+      },
+      {
+       "id": "stories",
+       "title": "القصص القصيرة"
+      },
+      {
+       "id": "arabic",
+       "title": "الأدب العربي"
+      },
+      {
+       "id": "poetry",
+       "title": "الشعر العربي والعالمي"
+      },
+      {
+       "id": "classics",
+       "title": "الأدب الكلاسيكي"
+      },
+      {
+       "id": "contemporary",
+       "title": "الأدب المعاصر"
+      },
+      {
+       "id": "thought",
+       "title": "الفكر والفلسفة"
+      },
+      {
+       "id": "culture",
+       "title": "الثقافة والحضارات"
+      },
+      {
+       "id": "folklore",
+       "title": "التراث الشعبي والحكايات والأساطير"
+      },
+      {
+       "id": "drama",
+       "title": "المسرح والدراما"
+      },
+      {
+       "id": "children",
+       "title": "أدب الأطفال والناشئة"
+      },
+      {
+       "id": "memoir",
+       "title": "السيرة الذاتية والمذكرات"
+      },
+      {
+       "id": "travel",
+       "title": "أدب الرحلات"
+      },
+      {
+       "id": "translated",
+       "title": "الأدب المترجم"
+      },
+      {
+       "id": "criticism",
+       "title": "النقد الأدبي والدراسات الثقافية"
+      },
+      {
+       "id": "writing",
+       "title": "الإبداع والكتابة والتأليف"
+      },
+      {
+       "id": "awards",
+       "title": "الجوائز الأدبية والكتّاب العالميين"
+      },
+      {
+       "id": "journals",
+       "title": "المجلات والدوريات الأدبية"
+      },
+      {
+       "id": "audio",
+       "title": "الكتب الصوتية والأدب المسموع"
+      },
+      {
+       "id": "heritage",
+       "title": "التراث والمخطوطات والنصوص التاريخية"
+      }
+     ]
     }
    ],
    "order": [
@@ -1228,7 +1316,45 @@
     "EARN-47",
     "PROD-0042",
     "PROD-0043",
-    "ART-0024"
+    "ART-0024",
+    "BOOK-97",
+    "BOOK-98",
+    "BOOK-99",
+    "ART-26",
+    "BOOK-100",
+    "BOOK-101",
+    "BOOK-102",
+    "BOOK-103",
+    "BOOK-104",
+    "BOOK-105",
+    "BOOK-106",
+    "LANG-53",
+    "BOOK-107",
+    "BOOK-108",
+    "LANG-54",
+    "BOOK-109",
+    "BOOK-110",
+    "ART-27",
+    "ART-28",
+    "ART-29",
+    "LANG-55",
+    "LANG-56",
+    "BOOK-111",
+    "BOOK-112",
+    "LANG-57",
+    "LANG-58",
+    "LANG-59",
+    "ART-30",
+    "ART-31",
+    "ART-32",
+    "BOOK-113",
+    "LANG-60",
+    "LANG-61",
+    "LANG-62",
+    "ART-33",
+    "LANG-63",
+    "LANG-64",
+    "LANG-65"
    ]
   },
   "catalog": {
@@ -2961,6 +3087,19 @@
     "LANG-50",
     "LANG-51",
     "LANG-52",
+    "LANG-53",
+    "LANG-54",
+    "LANG-55",
+    "LANG-56",
+    "LANG-57",
+    "LANG-58",
+    "LANG-59",
+    "LANG-60",
+    "LANG-61",
+    "LANG-62",
+    "LANG-63",
+    "LANG-64",
+    "LANG-65",
     "ART-0022",
     "MGT-0205",
     "MGT-0206",
@@ -3050,9 +3189,34 @@
     "PROD-47",
     "ART-0024",
     "ART-25",
+    "ART-26",
+    "ART-27",
+    "ART-28",
+    "ART-29",
+    "ART-30",
+    "ART-31",
+    "ART-32",
+    "ART-33",
     "BOOK-0094",
     "BOOK-0095",
-    "BOOK-0096"
+    "BOOK-0096",
+    "BOOK-97",
+    "BOOK-98",
+    "BOOK-99",
+    "BOOK-100",
+    "BOOK-101",
+    "BOOK-102",
+    "BOOK-103",
+    "BOOK-104",
+    "BOOK-105",
+    "BOOK-106",
+    "BOOK-107",
+    "BOOK-108",
+    "BOOK-109",
+    "BOOK-110",
+    "BOOK-111",
+    "BOOK-112",
+    "BOOK-113"
    ]
   }
  },
@@ -48997,7 +49161,7 @@
     "fs.blog"
    ],
    "order": {
-    "catalog": 1034,
+    "catalog": 1047,
     "library": 612
    }
   },
@@ -49054,7 +49218,7 @@
     "cipd.org/en/knowledge"
    ],
    "order": {
-    "catalog": 1035,
+    "catalog": 1048,
     "library": 613
    }
   },
@@ -49111,7 +49275,7 @@
     "betterevaluation.org"
    ],
    "order": {
-    "catalog": 1036,
+    "catalog": 1049,
     "library": 614
    }
   },
@@ -49168,7 +49332,7 @@
     "undrr.org"
    ],
    "order": {
-    "catalog": 1037,
+    "catalog": 1050,
     "library": 615
    }
   },
@@ -49225,7 +49389,7 @@
     "imf.org/en/topics/fiscal-policies"
    ],
    "order": {
-    "catalog": 1038,
+    "catalog": 1051,
     "library": 616
    }
   },
@@ -49282,7 +49446,7 @@
     "unssc.org"
    ],
    "order": {
-    "catalog": 1039,
+    "catalog": 1052,
     "library": 617
    }
   },
@@ -49339,7 +49503,7 @@
     "nist.gov"
    ],
    "order": {
-    "catalog": 1040,
+    "catalog": 1053,
     "library": 618
    }
   },
@@ -49396,7 +49560,7 @@
     "scribbr.com/category/methodology"
    ],
    "order": {
-    "catalog": 1051,
+    "catalog": 1064,
     "library": 622
    }
   },
@@ -49453,7 +49617,7 @@
     "scribbr.com/category/dissertation"
    ],
    "order": {
-    "catalog": 1052,
+    "catalog": 1065,
     "library": 623
    }
   },
@@ -49510,7 +49674,7 @@
     "maze.co"
    ],
    "order": {
-    "catalog": 1059,
+    "catalog": 1072,
     "library": 628
    }
   },
@@ -49567,7 +49731,7 @@
     "postermywall.com"
    ],
    "order": {
-    "catalog": 1060,
+    "catalog": 1073,
     "library": 629
    }
   },
@@ -49624,7 +49788,7 @@
     "tools4dev.org/resources"
    ],
    "order": {
-    "catalog": 1082,
+    "catalog": 1095,
     "library": 658
    }
   },
@@ -49681,7 +49845,7 @@
     "trainingforchange.org/tools"
    ],
    "order": {
-    "catalog": 1083,
+    "catalog": 1096,
     "library": 659
    }
   },
@@ -49738,7 +49902,7 @@
     "managementstudyguide.com"
    ],
    "order": {
-    "catalog": 1111,
+    "catalog": 1124,
     "library": 692
    }
   },
@@ -49795,7 +49959,7 @@
     "score.org/templates-resources"
    ],
    "order": {
-    "catalog": 1112,
+    "catalog": 1125,
     "library": 693
    }
   },
@@ -49852,7 +50016,7 @@
     "impact.com"
    ],
    "order": {
-    "catalog": 1113,
+    "catalog": 1126,
     "library": 694
    }
   },
@@ -49909,7 +50073,7 @@
     "exceljet.net"
    ],
    "order": {
-    "catalog": 1115,
+    "catalog": 1128,
     "library": 696
    }
   },
@@ -49966,7 +50130,7 @@
     "shrm.org/topics-tools/tools/forms"
    ],
    "order": {
-    "catalog": 1116,
+    "catalog": 1129,
     "library": 697
    }
   },
@@ -50023,7 +50187,7 @@
     "pon.harvard.edu/free-reports"
    ],
    "order": {
-    "catalog": 1121,
+    "catalog": 1134,
     "library": 698
    }
   },
@@ -50431,7 +50595,7 @@
     "veed.io"
    ],
    "order": {
-    "catalog": 1061,
+    "catalog": 1074,
     "library": 630
    }
   },
@@ -50489,7 +50653,7 @@
     "kapwing.com"
    ],
    "order": {
-    "catalog": 1062,
+    "catalog": 1075,
     "library": 631
    }
   },
@@ -50721,7 +50885,7 @@
     "scholarcy.com"
    ],
    "order": {
-    "catalog": 1053,
+    "catalog": 1066,
     "library": 624
    }
   },
@@ -50779,7 +50943,7 @@
     "inciteful.xyz"
    ],
    "order": {
-    "catalog": 1054,
+    "catalog": 1067,
     "library": 625
    }
   },
@@ -50821,7 +50985,7 @@
     "ilovepdf.com"
    ],
    "order": {
-    "catalog": 1117
+    "catalog": 1130
    }
   },
   {
@@ -50862,7 +51026,7 @@
     "stirlingpdf.com"
    ],
    "order": {
-    "catalog": 1118
+    "catalog": 1131
    }
   },
   {
@@ -50903,7 +51067,7 @@
     "getgrist.com"
    ],
    "order": {
-    "catalog": 1119
+    "catalog": 1132
    }
   },
   {
@@ -50944,7 +51108,7 @@
     "excalidraw.com"
    ],
    "order": {
-    "catalog": 1122
+    "catalog": 1135
    }
   },
   {
@@ -51117,7 +51281,7 @@
     "jenni.ai"
    ],
    "order": {
-    "catalog": 1055,
+    "catalog": 1068,
     "library": 626
    }
   },
@@ -51407,7 +51571,7 @@
     "langflow.org"
    ],
    "order": {
-    "catalog": 1041,
+    "catalog": 1054,
     "library": 449
    }
   },
@@ -51639,7 +51803,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1063,
+    "catalog": 1076,
     "library": 632
    }
   },
@@ -51697,7 +51861,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1064,
+    "catalog": 1077,
     "library": 633
    }
   },
@@ -51755,7 +51919,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1065,
+    "catalog": 1078,
     "library": 634
    }
   },
@@ -51813,7 +51977,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1066,
+    "catalog": 1079,
     "library": 635
    }
   },
@@ -51871,7 +52035,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1067,
+    "catalog": 1080,
     "library": 636
    }
   },
@@ -51929,7 +52093,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1068,
+    "catalog": 1081,
     "library": 637
    }
   },
@@ -51987,7 +52151,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1069,
+    "catalog": 1082,
     "library": 638
    }
   },
@@ -52045,7 +52209,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1070,
+    "catalog": 1083,
     "library": 639
    }
   },
@@ -52103,7 +52267,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1071,
+    "catalog": 1084,
     "library": 640
    }
   },
@@ -52161,7 +52325,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1072,
+    "catalog": 1085,
     "library": 641
    }
   },
@@ -52219,7 +52383,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1073,
+    "catalog": 1086,
     "library": 642
    }
   },
@@ -52277,7 +52441,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1074,
+    "catalog": 1087,
     "library": 643
    }
   },
@@ -52335,7 +52499,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1075,
+    "catalog": 1088,
     "library": 644
    }
   },
@@ -52393,7 +52557,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1076,
+    "catalog": 1089,
     "library": 645
    }
   },
@@ -52451,7 +52615,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1077,
+    "catalog": 1090,
     "library": 646
    }
   },
@@ -52509,7 +52673,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1078,
+    "catalog": 1091,
     "library": 647
    }
   },
@@ -52567,7 +52731,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1079,
+    "catalog": 1092,
     "library": 648
    }
   },
@@ -52625,7 +52789,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1080,
+    "catalog": 1093,
     "library": 649
    }
   },
@@ -52683,7 +52847,7 @@
     "stitch.withgoogle.com"
    ],
    "order": {
-    "catalog": 1042,
+    "catalog": 1055,
     "library": 450
    }
   },
@@ -52857,7 +53021,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1084,
+    "catalog": 1097,
     "library": 660
    }
   },
@@ -52915,7 +53079,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1085,
+    "catalog": 1098,
     "library": 661
    }
   },
@@ -52973,7 +53137,7 @@
     "string.education"
    ],
    "order": {
-    "catalog": 1086,
+    "catalog": 1099,
     "library": 662
    }
   },
@@ -53031,7 +53195,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1087,
+    "catalog": 1100,
     "library": 663
    }
   },
@@ -53089,7 +53253,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1088,
+    "catalog": 1101,
     "library": 664
    }
   },
@@ -53147,7 +53311,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1089,
+    "catalog": 1102,
     "library": 665
    }
   },
@@ -53205,7 +53369,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1090,
+    "catalog": 1103,
     "library": 666
    }
   },
@@ -53263,7 +53427,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1091,
+    "catalog": 1104,
     "library": 667
    }
   },
@@ -53321,7 +53485,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1092,
+    "catalog": 1105,
     "library": 668
    }
   },
@@ -53379,7 +53543,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1093,
+    "catalog": 1106,
     "library": 669
    }
   },
@@ -53495,7 +53659,7 @@
     "ruben.substack.com"
    ],
    "order": {
-    "catalog": 1094,
+    "catalog": 1107,
     "library": 670
    }
   },
@@ -53611,7 +53775,7 @@
     "noor-book.com"
    ],
    "order": {
-    "catalog": 1056,
+    "catalog": 1069,
     "library": 603
    }
   },
@@ -54209,7 +54373,7 @@
     "library.ium.edu.so"
    ],
    "order": {
-    "catalog": 1057,
+    "catalog": 1070,
     "library": 627
    }
   },
@@ -56039,7 +56203,7 @@
     "socrative.com"
    ],
    "order": {
-    "catalog": 1095,
+    "catalog": 1108,
     "library": 676
    }
   },
@@ -56771,7 +56935,7 @@
     "web.diffit.me"
    ],
    "order": {
-    "catalog": 1096,
+    "catalog": 1109,
     "library": 677
    }
   },
@@ -56832,7 +56996,7 @@
     "conker.ai"
    ],
    "order": {
-    "catalog": 1097,
+    "catalog": 1110,
     "library": 678
    }
   },
@@ -57137,7 +57301,7 @@
     "auphonic.com"
    ],
    "order": {
-    "catalog": 1081,
+    "catalog": 1094,
     "library": 650
    }
   },
@@ -57442,7 +57606,7 @@
     "taskade.com"
    ],
    "order": {
-    "catalog": 1120,
+    "catalog": 1133,
     "library": 228
    }
   },
@@ -58663,7 +58827,7 @@
     "app.youlearn.ai"
    ],
    "order": {
-    "catalog": 1098,
+    "catalog": 1111,
     "library": 679
    }
   },
@@ -58785,7 +58949,7 @@
     "khanmigo.ai"
    ],
    "order": {
-    "catalog": 1099,
+    "catalog": 1112,
     "library": 680
    }
   },
@@ -59396,7 +59560,7 @@
     "framer.com"
    ],
    "order": {
-    "catalog": 1043,
+    "catalog": 1056,
     "library": 452
    }
   },
@@ -59457,7 +59621,7 @@
     "mintlify.com"
    ],
    "order": {
-    "catalog": 1044,
+    "catalog": 1057,
     "library": 453
    }
   },
@@ -59518,7 +59682,7 @@
     "aider.chat"
    ],
    "order": {
-    "catalog": 1045,
+    "catalog": 1058,
     "library": 454
    }
   },
@@ -59579,7 +59743,7 @@
     "cline.bot"
    ],
    "order": {
-    "catalog": 1046,
+    "catalog": 1059,
     "library": 455
    }
   },
@@ -59762,7 +59926,7 @@
     "limewire.com"
    ],
    "order": {
-    "catalog": 1047,
+    "catalog": 1060,
     "library": 456
    }
   },
@@ -60128,7 +60292,7 @@
     "academy.openai.com"
    ],
    "order": {
-    "catalog": 1100,
+    "catalog": 1113,
     "library": 681
    }
   },
@@ -60189,7 +60353,7 @@
     "zerogpt.com"
    ],
    "order": {
-    "catalog": 1101,
+    "catalog": 1114,
     "library": 682
    }
   },
@@ -60311,7 +60475,7 @@
     "learning.google.com"
    ],
    "order": {
-    "catalog": 1102,
+    "catalog": 1115,
     "library": 683
    }
   },
@@ -60416,7 +60580,7 @@
     "www.cochrane.org"
    ],
    "order": {
-    "catalog": 1058
+    "catalog": 1071
    }
   },
   {
@@ -60459,7 +60623,7 @@
     "online.fliphtml5.com/rtffq"
    ],
    "order": {
-    "catalog": 1123
+    "catalog": 1144
    }
   },
   {
@@ -60502,7 +60666,7 @@
     "cu.edu.eg/cu.ai"
    ],
    "order": {
-    "catalog": 1124
+    "catalog": 1145
    }
   },
   {
@@ -60545,7 +60709,7 @@
     "ai.gov.eg/ar/charter"
    ],
    "order": {
-    "catalog": 1125
+    "catalog": 1146
    }
   },
   {
@@ -60782,7 +60946,7 @@
     "hozifa1.blogspot.com"
    ],
    "order": {
-    "catalog": 1114,
+    "catalog": 1127,
     "library": 695
    }
   },
@@ -60842,7 +61006,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1103,
+    "catalog": 1116,
     "library": 684
    }
   },
@@ -60902,7 +61066,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1104,
+    "catalog": 1117,
     "library": 685
    }
   },
@@ -60962,7 +61126,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1105,
+    "catalog": 1118,
     "library": 686
    }
   },
@@ -61022,7 +61186,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1106,
+    "catalog": 1119,
     "library": 687
    }
   },
@@ -61082,7 +61246,7 @@
     "luma.com"
    ],
    "order": {
-    "catalog": 1107,
+    "catalog": 1120,
     "library": 688
    }
   },
@@ -61142,7 +61306,7 @@
     "anthropic.com"
    ],
    "order": {
-    "catalog": 1108,
+    "catalog": 1121,
     "library": 689
    }
   },
@@ -61202,7 +61366,7 @@
     "classcentral.com"
    ],
    "order": {
-    "catalog": 1109,
+    "catalog": 1122,
     "library": 690
    }
   },
@@ -61262,7 +61426,7 @@
     "stabileo.com"
    ],
    "order": {
-    "catalog": 1048,
+    "catalog": 1061,
     "library": 619
    }
   },
@@ -61322,7 +61486,7 @@
     "dhondt.de"
    ],
    "order": {
-    "catalog": 1049,
+    "catalog": 1062,
     "library": 620
    }
   },
@@ -61382,7 +61546,7 @@
     "civilstrcalc.com"
    ],
    "order": {
-    "catalog": 1050,
+    "catalog": 1063,
     "library": 621
    }
   },
@@ -61453,7 +61617,7 @@
     "promptak.blogspot.com"
    ],
    "order": {
-    "catalog": 1110,
+    "catalog": 1123,
     "library": 691
    }
   },
@@ -62420,15 +62584,2979 @@
    "order": {
     "catalog": 382
    }
+  },
+  {
+   "eid": "BOOK-97",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "أدب الأطفال",
+     "name": "كليلة ودمنة",
+     "en": "Kalila wa-Dimna",
+     "url": "https://ar.wikisource.org/wiki/%D9%83%D9%84%D9%8A%D9%84%D8%A9_%D9%88%D8%AF%D9%85%D9%86%D8%A9",
+     "desc": "حكايات على ألسنة الحيوان تُروى لإرشاد الحاكم والأفراد، من أشهر نصوص الأدب العربي في التربية والحكمة.",
+     "country": "ir",
+     "country_ar": "فارس / العراق",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام؛ صفحة ويكي مصدر متاحة تحت رخصة CC BY-SA.",
+     "lit": "children",
+     "author": "عبد الله بن المقفع",
+     "author_en": "Ibn al-Muqaffa",
+     "genre": "حكايات وأمثال على ألسنة الحيوان",
+     "date": "نحو ١٥٠هـ / ٧٥٠م",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "ويكي مصدر العربي",
+     "source_url": "https://ar.wikisource.org/",
+     "read_url": "https://ar.wikisource.org/wiki/%D9%83%D9%84%D9%8A%D9%84%D8%A9_%D9%88%D8%AF%D9%85%D9%86%D8%A9",
+     "download": "none",
+     "format": "HTML",
+     "audience": "children",
+     "level": "easy",
+     "about_author": "مترجم وكاتب فارسي الأصل، من أوائل من نقل الأدب الفارسي واليوناني إلى العربية.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-97",
+     "secn": 17,
+     "tags": [
+      "أدب الأطفال",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "كليلة ودمنة",
+     "e": "Kalila wa-Dimna",
+     "s": "lit",
+     "c": "children",
+     "d": "حكايات على ألسنة الحيوان تُروى لإرشاد الحاكم والأفراد، من أشهر نصوص الأدب العربي في التربية والحكمة.",
+     "u": "https://ar.wikisource.org/wiki/%D9%83%D9%84%D9%8A%D9%84%D8%A9_%D9%88%D8%AF%D9%85%D9%86%D8%A9",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "ar-wikisource-org-wiki-d9-83-d9-84-d9-8a-d9-84-d8-a9-d9-88-d8-af-d9-85-d9-86-d8-a9"
+    }
+   },
+   "links": [
+    "ar.wikisource.org"
+   ],
+   "order": {
+    "catalog": 1147,
+    "library": 699
+   }
+  },
+  {
+   "eid": "BOOK-98",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الأدب العربي",
+     "name": "رسالة الغفران",
+     "en": "Risalat al-Ghufran",
+     "url": "https://ar.wikisource.org/wiki/%D8%B1%D8%B3%D8%A7%D9%84%D8%A9_%D8%A7%D9%84%D8%BA%D9%81%D8%B1%D8%A7%D9%86",
+     "desc": "رحلة خيالية إلى الجنة والنار يسائل فيها الشاعر الشعراء واللغويين، من أعمق نصوص النقد الأدبي العربي.",
+     "country": "sy",
+     "country_ar": "سوريا",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام؛ الصفحة تحت رخصة CC BY-SA.",
+     "lit": "arabic",
+     "author": "أبو العلاء المعري",
+     "author_en": "Al-Ma'arri",
+     "genre": "رسالة أدبية / رحلة خيالية",
+     "date": "نحو ٤٢٤هـ / ١٠٣٣م",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "ويكي مصدر العربي",
+     "source_url": "https://ar.wikisource.org/",
+     "read_url": "https://ar.wikisource.org/wiki/%D8%B1%D8%B3%D8%A7%D9%84%D8%A9_%D8%A7%D9%84%D8%BA%D9%81%D8%B1%D8%A7%D9%86",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "high",
+     "about_author": "شاعر وفيلسوف عربي عباسي، عُرف بلقب رهين المحبسين.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-98",
+     "secn": 17,
+     "tags": [
+      "الأدب العربي",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "رسالة الغفران",
+     "e": "Risalat al-Ghufran",
+     "s": "lit",
+     "c": "arabic",
+     "d": "رحلة خيالية إلى الجنة والنار يسائل فيها الشاعر الشعراء واللغويين، من أعمق نصوص النقد الأدبي العربي.",
+     "u": "https://ar.wikisource.org/wiki/%D8%B1%D8%B3%D8%A7%D9%84%D8%A9_%D8%A7%D9%84%D8%BA%D9%81%D8%B1%D8%A7%D9%86",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "ar-wikisource-org-wiki-d8-b1-d8-b3-d8-a7-d9-84-d8-a9-d8-a7-d9-84-d8-ba-d9-81-d8-b1-d8-a7-d9-86"
+    }
+   },
+   "links": [
+    "ar.wikisource.org"
+   ],
+   "order": {
+    "catalog": 1148,
+    "library": 700
+   }
+  },
+  {
+   "eid": "BOOK-99",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الأدب العربي",
+     "name": "طوق الحمامة",
+     "en": "The Ring of the Dove",
+     "url": "https://ar.wikisource.org/wiki/%D8%B7%D9%88%D9%82_%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85%D8%A9",
+     "desc": "رسالة أندلسية عن الحب وأحواله، تجمع بين التحليل النفسي والشهادة الأدبية والنثر الفني.",
+     "country": "es",
+     "country_ar": "الأندلس (إسبانيا)",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام؛ الصفحة تحت رخصة CC BY-SA.",
+     "lit": "arabic",
+     "author": "ابن حزم الأندلسي",
+     "author_en": "Ibn Hazm",
+     "genre": "رسالة في الحب والعشرة",
+     "date": "نحو ٤١٢هـ / ١٠٢٢م",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "ويكي مصدر العربي",
+     "source_url": "https://ar.wikisource.org/",
+     "read_url": "https://ar.wikisource.org/wiki/%D8%B7%D9%88%D9%82_%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85%D8%A9",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "فقيه ومفكر أندلسي، من أبرز أعلام الظاهرية في الأندلس.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-99",
+     "secn": 17,
+     "tags": [
+      "الأدب العربي",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "طوق الحمامة",
+     "e": "The Ring of the Dove",
+     "s": "lit",
+     "c": "arabic",
+     "d": "رسالة أندلسية عن الحب وأحواله، تجمع بين التحليل النفسي والشهادة الأدبية والنثر الفني.",
+     "u": "https://ar.wikisource.org/wiki/%D8%B7%D9%88%D9%82_%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85%D8%A9",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "ar-wikisource-org-wiki-d8-b7-d9-88-d9-82-d8-a7-d9-84-d8-ad-d9-85-d8-a7-d9-85-d8-a9"
+    }
+   },
+   "links": [
+    "ar.wikisource.org"
+   ],
+   "order": {
+    "catalog": 1149,
+    "library": 701
+   }
+  },
+  {
+   "eid": "ART-26",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "ART",
+     "sub": "الثقافة والحضارة",
+     "name": "مقدمة ابن خلدون",
+     "en": "The Muqaddimah",
+     "url": "https://ar.wikisource.org/wiki/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D8%A7%D8%A8%D9%86_%D8%AE%D9%84%D8%AF%D9%88%D9%86",
+     "desc": "أول تحليل منهجي لقيام الدول وسقوطها وللعصبية والاقتصاد والعمران، مرجع في الفكر الاجتماعي.",
+     "country": "tn",
+     "country_ar": "تونس",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام؛ الصفحة تحت رخصة CC BY-SA.",
+     "lit": "culture",
+     "author": "عبد الرحمن بن خلدون",
+     "author_en": "Ibn Khaldun",
+     "genre": "مقدمة في علم العمران والتاريخ",
+     "date": "٧٧٦هـ / ١٣٧٧م",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "ويكي مصدر العربي",
+     "source_url": "https://ar.wikisource.org/",
+     "read_url": "https://ar.wikisource.org/wiki/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D8%A7%D8%A8%D9%86_%D8%AE%D9%84%D8%AF%D9%88%D9%86",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "high",
+     "about_author": "مؤرخ وفيلسوف اجتماعي تونسي، يُعد من مؤسسي علم الاجتماع.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "ART-26",
+     "secn": 24,
+     "tags": [
+      "الثقافة والحضارة",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "مقدمة ابن خلدون",
+     "e": "The Muqaddimah",
+     "s": "lit",
+     "c": "culture",
+     "d": "أول تحليل منهجي لقيام الدول وسقوطها وللعصبية والاقتصاد والعمران، مرجع في الفكر الاجتماعي.",
+     "u": "https://ar.wikisource.org/wiki/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D8%A7%D8%A8%D9%86_%D8%AE%D9%84%D8%AF%D9%88%D9%86",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "ar-wikisource-org-wiki-d9-85-d9-82-d8-af-d9-85-d8-a9-d8-a7-d8-a8-d9-86-d8-ae-d9-84-d8-af-d9-88-d9-86"
+    }
+   },
+   "links": [
+    "ar.wikisource.org"
+   ],
+   "order": {
+    "catalog": 1136,
+    "library": 702
+   }
+  },
+  {
+   "eid": "BOOK-100",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الأدب العربي",
+     "name": "البخلاء",
+     "en": "Kitab al-Bukhala",
+     "url": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A8%D8%AE%D9%84%D8%A7%D8%A1",
+     "desc": "صور ساخرة دقيقة للبخل والبخلاء في المجتمع العباسي، من أمتع نصوص النثر العربي.",
+     "country": "iq",
+     "country_ar": "العراق",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام؛ الصفحة تحت رخصة CC BY-SA.",
+     "lit": "arabic",
+     "author": "الجاحظ",
+     "author_en": "Al-Jahiz",
+     "genre": "أدب ساخر / صور اجتماعية",
+     "date": "نحو ٢٥٠هـ / ٨٦٠م",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "ويكي مصدر العربي",
+     "source_url": "https://ar.wikisource.org/",
+     "read_url": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A8%D8%AE%D9%84%D8%A7%D8%A1",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "easy",
+     "about_author": "أديب ومعتزلي بصري، من كبار النثر العربي وأعلامه.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-100",
+     "secn": 17,
+     "tags": [
+      "الأدب العربي",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "البخلاء",
+     "e": "Kitab al-Bukhala",
+     "s": "lit",
+     "c": "arabic",
+     "d": "صور ساخرة دقيقة للبخل والبخلاء في المجتمع العباسي، من أمتع نصوص النثر العربي.",
+     "u": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A8%D8%AE%D9%84%D8%A7%D8%A1",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "ar-wikisource-org-wiki-d8-a7-d9-84-d8-a8-d8-ae-d9-84-d8-a7-d8-a1"
+    }
+   },
+   "links": [
+    "ar.wikisource.org"
+   ],
+   "order": {
+    "catalog": 1150,
+    "library": 703
+   }
+  },
+  {
+   "eid": "BOOK-101",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "التراث الشعبي",
+     "name": "ألف ليلة وليلة",
+     "en": "One Thousand and One Nights",
+     "url": "https://ar.wikisource.org/wiki/%D8%A3%D9%84%D9%81_%D9%84%D9%8A%D9%84%D8%A9_%D9%88%D9%84%D9%8A%D9%84%D8%A9",
+     "desc": "أشهر مجموعة حكايات شعبية في العالم، تتوالد فيها الحكايات داخل الحكايات على لسان شهرزاد.",
+     "country": "multi",
+     "country_ar": "عالم عربي / الهند / فارس",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام؛ الصفحة تحت رخصة CC BY-SA.",
+     "lit": "folklore",
+     "author": "حكايات شعبية متعددة الأصول",
+     "author_en": "Anonymous folk tales",
+     "genre": "حكايات شعبية متداخلة",
+     "date": "تراكمت بين القرنين التاسع والرابع عشر الميلاديين",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "ويكي مصدر العربي",
+     "source_url": "https://ar.wikisource.org/",
+     "read_url": "https://ar.wikisource.org/wiki/%D8%A3%D9%84%D9%81_%D9%84%D9%8A%D9%84%D8%A9_%D9%88%D9%84%D9%8A%D9%84%D8%A9",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "easy",
+     "about_author": "نص تراكمي مجهول المؤلف، جمع حكايات من الهند وفارس والعالم العربي.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-101",
+     "secn": 17,
+     "tags": [
+      "التراث الشعبي",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "ألف ليلة وليلة",
+     "e": "One Thousand and One Nights",
+     "s": "lit",
+     "c": "folklore",
+     "d": "أشهر مجموعة حكايات شعبية في العالم، تتوالد فيها الحكايات داخل الحكايات على لسان شهرزاد.",
+     "u": "https://ar.wikisource.org/wiki/%D8%A3%D9%84%D9%81_%D9%84%D9%8A%D9%84%D8%A9_%D9%88%D9%84%D9%8A%D9%84%D8%A9",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "ar-wikisource-org-wiki-d8-a3-d9-84-d9-81-d9-84-d9-8a-d9-84-d8-a9-d9-88-d9-84-d9-8a-d9-84-d8-a9"
+    }
+   },
+   "links": [
+    "ar.wikisource.org"
+   ],
+   "order": {
+    "catalog": 1151,
+    "library": 704
+   }
+  },
+  {
+   "eid": "BOOK-102",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "النقد الأدبي",
+     "name": "البيان والتبيين",
+     "en": "Al-Bayan wa-al-Tabyin",
+     "url": "https://www.safahat.org/books/71716470/",
+     "desc": "موسوعة في البلاغة والبيان وأخبار الخطباء والشعراء، أصل من أصول النقد العربي.",
+     "country": "iq",
+     "country_ar": "العراق",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "مرخص — إتاحة من الناشر",
+     "rights_code": "licensed",
+     "rights_note": "إتاحة مجانية من الناشر (مؤسسة هنداوي): قراءة وتحميل PDF وePub من صفحة الكتاب. التحميل من المصدر نفسه، مش من سيرفر المكتبة.",
+     "lit": "criticism",
+     "author": "الجاحظ",
+     "author_en": "Al-Jahiz",
+     "genre": "بلاغة ونقد أدبي",
+     "date": "نحو ٢٥٥هـ / ٨٦٩م",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "مؤسسة هنداوي — منصة صفحات",
+     "source_url": "https://www.safahat.org/",
+     "read_url": "https://www.safahat.org/books/71716470/",
+     "download": "source",
+     "format": "PDF / ePub",
+     "audience": "all",
+     "level": "high",
+     "about_author": "أديب ومعتزلي بصري، من كبار النثر العربي وأعلامه.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-102",
+     "secn": 17,
+     "tags": [
+      "النقد الأدبي",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "البيان والتبيين",
+     "e": "Al-Bayan wa-al-Tabyin",
+     "s": "lit",
+     "c": "criticism",
+     "d": "موسوعة في البلاغة والبيان وأخبار الخطباء والشعراء، أصل من أصول النقد العربي.",
+     "u": "https://www.safahat.org/books/71716470/",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "مرخص — إتاحة من الناشر",
+     "k": "عمل",
+     "id": "safahat-org-books-71716470"
+    }
+   },
+   "links": [
+    "safahat.org"
+   ],
+   "order": {
+    "catalog": 1152,
+    "library": 705
+   }
+  },
+  {
+   "eid": "BOOK-103",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الشعر",
+     "name": "الشوقيات",
+     "en": "Al-Shawqiyyat",
+     "url": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%B4%D9%88%D9%82%D9%8A%D8%A7%D8%AA",
+     "desc": "ديوان أمير الشعراء، يجمع الشعر الغنائي والملحمي والمسرحي في العربية الحديثة.",
+     "country": "eg",
+     "country_ar": "مصر",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام (توفي المؤلف ١٩٣٢)؛ الصفحة تحت رخصة CC BY-SA.",
+     "lit": "poetry",
+     "author": "أحمد شوقي",
+     "author_en": "Ahmed Shawqi",
+     "genre": "ديوان شعري",
+     "date": "جُمع ونُشر أوائل القرن العشرين",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "ويكي مصدر العربي",
+     "source_url": "https://ar.wikisource.org/",
+     "read_url": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%B4%D9%88%D9%82%D9%8A%D8%A7%D8%AA",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "شاعر مصري (ت ١٩٣٢)، لُقّب بأمير الشعراء وأحد أعمدة النهضة الأدبية.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-103",
+     "secn": 17,
+     "tags": [
+      "الشعر",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "الشوقيات",
+     "e": "Al-Shawqiyyat",
+     "s": "lit",
+     "c": "poetry",
+     "d": "ديوان أمير الشعراء، يجمع الشعر الغنائي والملحمي والمسرحي في العربية الحديثة.",
+     "u": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%B4%D9%88%D9%82%D9%8A%D8%A7%D8%AA",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "ar-wikisource-org-wiki-d8-a7-d9-84-d8-b4-d9-88-d9-82-d9-8a-d8-a7-d8-aa"
+    }
+   },
+   "links": [
+    "ar.wikisource.org"
+   ],
+   "order": {
+    "catalog": 1153,
+    "library": 706
+   }
+  },
+  {
+   "eid": "BOOK-104",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "النقد الأدبي",
+     "name": "وحي القلم",
+     "en": "Wahy al-Qalam",
+     "url": "https://ar.wikisource.org/wiki/%D9%88%D8%AD%D9%8A_%D8%A7%D9%84%D9%82%D9%84%D9%85",
+     "desc": "مقالات في النقد الأدبي واللغة والمجتمع، من أثرى ما كُتب في النثر العربي الحديث.",
+     "country": "eg",
+     "country_ar": "مصر",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام (توفي المؤلف ١٩٣٧)؛ الصفحة تحت رخصة CC BY-SA.",
+     "lit": "criticism",
+     "author": "مصطفى صادق الرافعي",
+     "author_en": "Mustafa Sadiq al-Rafi'i",
+     "genre": "مقالات ونقد أدبي",
+     "date": "نُشرت مقالاته في الثلاثينيات وجُمعت بعده",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "ويكي مصدر العربي",
+     "source_url": "https://ar.wikisource.org/",
+     "read_url": "https://ar.wikisource.org/wiki/%D9%88%D8%AD%D9%8A_%D8%A7%D9%84%D9%82%D9%84%D9%85",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "high",
+     "about_author": "أديب مصري (ت ١٩٣٧)، من أعلام البيان العربي في القرن العشرين.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-104",
+     "secn": 17,
+     "tags": [
+      "النقد الأدبي",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "وحي القلم",
+     "e": "Wahy al-Qalam",
+     "s": "lit",
+     "c": "criticism",
+     "d": "مقالات في النقد الأدبي واللغة والمجتمع، من أثرى ما كُتب في النثر العربي الحديث.",
+     "u": "https://ar.wikisource.org/wiki/%D9%88%D8%AD%D9%8A_%D8%A7%D9%84%D9%82%D9%84%D9%85",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "ar-wikisource-org-wiki-d9-88-d8-ad-d9-8a-d8-a7-d9-84-d9-82-d9-84-d9-85"
+    }
+   },
+   "links": [
+    "ar.wikisource.org"
+   ],
+   "order": {
+    "catalog": 1154,
+    "library": 707
+   }
+  },
+  {
+   "eid": "BOOK-105",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الرحلات",
+     "name": "رحلة ابن بطوطة — تحفة النظار",
+     "en": "The Travels of Ibn Battuta",
+     "url": "https://ar.wikisource.org/wiki/%D8%B1%D8%AD%D9%84%D8%A9_%D8%A7%D8%A8%D9%86_%D8%A8%D8%B7%D9%88%D8%B7%D8%A9",
+     "desc": "رحلة طنجي طاف العالم الإسلامي والصين، من أهم نصوص أدب الرحلات في التراث العربي.",
+     "country": "ma",
+     "country_ar": "المغرب",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام؛ الصفحة تحت رخصة CC BY-SA.",
+     "lit": "travel",
+     "author": "ابن بطوطة",
+     "author_en": "Ibn Battuta",
+     "genre": "رحلة",
+     "date": "٧٥٦هـ / ١٣٥٥م",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "ويكي مصدر العربي",
+     "source_url": "https://ar.wikisource.org/",
+     "read_url": "https://ar.wikisource.org/wiki/%D8%B1%D8%AD%D9%84%D8%A9_%D8%A7%D8%A8%D9%86_%D8%A8%D8%B7%D9%88%D8%B7%D8%A9",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "رحّالة مغربي (ت ١٣٦٩)، قطع نحو ١٢٠ ألف كيلومتر في ثلاثين سنة.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-105",
+     "secn": 17,
+     "tags": [
+      "الرحلات",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "رحلة ابن بطوطة — تحفة النظار",
+     "e": "The Travels of Ibn Battuta",
+     "s": "lit",
+     "c": "travel",
+     "d": "رحلة طنجي طاف العالم الإسلامي والصين، من أهم نصوص أدب الرحلات في التراث العربي.",
+     "u": "https://ar.wikisource.org/wiki/%D8%B1%D8%AD%D9%84%D8%A9_%D8%A7%D8%A8%D9%86_%D8%A8%D8%B7%D9%88%D8%B7%D8%A9",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "ar-wikisource-org-wiki-d8-b1-d8-ad-d9-84-d8-a9-d8-a7-d8-a8-d9-86-d8-a8-d8-b7-d9-88-d8-b7-d8-a9"
+    }
+   },
+   "links": [
+    "ar.wikisource.org"
+   ],
+   "order": {
+    "catalog": 1155,
+    "library": 708
+   }
+  },
+  {
+   "eid": "BOOK-106",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الشعر",
+     "name": "رباعيات الخيام",
+     "en": "The Rubáiyát of Omar Khayyám",
+     "url": "https://standardebooks.org/ebooks/omar-khayyam/the-rubaiyat",
+     "desc": "رباعيات فارسية في الحياة والخمر والزوال، عرفها الغرب عبر ترجمة فيتزجيرالد الشهيرة.",
+     "country": "ir",
+     "country_ar": "إيران",
+     "lang": "en",
+     "lang_ar": "الإنجليزية (ترجمة)",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص والترجمة في الملك العام؛ الإصدار تحت CC0. حقوق الترجمة منفصلة عن النص الفارسي.",
+     "lit": "poetry",
+     "author": "عمر الخيام",
+     "author_en": "Omar Khayyam",
+     "genre": "شعر",
+     "date": "القرن الخامس الهجري / الحادي عشر الميلادي",
+     "orig_lang": "fa",
+     "trans_lang": "en",
+     "translator": "إدوارد فيتزجيرالد (ترجمة إنجليزية)",
+     "source_name": "Standard Ebooks",
+     "source_url": "https://standardebooks.org/",
+     "read_url": "https://standardebooks.org/ebooks/omar-khayyam/the-rubaiyat",
+     "download": "source",
+     "format": "ePub / Kindle / HTML",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "شاعر وعالم رياضيات وفلك فارسي (ت ١١٣١).",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-106",
+     "secn": 17,
+     "tags": [
+      "الشعر",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "رباعيات الخيام",
+     "e": "The Rubáiyát of Omar Khayyám",
+     "s": "lit",
+     "c": "poetry",
+     "d": "رباعيات فارسية في الحياة والخمر والزوال، عرفها الغرب عبر ترجمة فيتزجيرالد الشهيرة.",
+     "u": "https://standardebooks.org/ebooks/omar-khayyam/the-rubaiyat",
+     "t": "عمل أدبي",
+     "l": "الإنجليزية (ترجمة)",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "standardebooks-org-ebooks-omar-khayyam-the-rubaiyat"
+    }
+   },
+   "links": [
+    "standardebooks.org"
+   ],
+   "order": {
+    "catalog": 1156,
+    "library": 709
+   }
+  },
+  {
+   "eid": "LANG-53",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب العالمي المترجم",
+     "name": "حكاية غنجي",
+     "en": "The Tale of Genji",
+     "url": "https://standardebooks.org/ebooks/murasaki-shikibu/the-tale-of-genji",
+     "desc": "رواية بلاطية يابانية عن الأمير غنجي، تُعد من أوائل الروايات في تاريخ الأدب.",
+     "country": "jp",
+     "country_ar": "اليابان",
+     "lang": "en",
+     "lang_ar": "الإنجليزية (ترجمة)",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص والترجمة في الملك العام؛ الإصدار تحت CC0.",
+     "lit": "novels",
+     "author": "موراساكي شيكيبو",
+     "author_en": "Murasaki Shikibu",
+     "genre": "رواية",
+     "date": "نحو ١٠١٠",
+     "orig_lang": "ja",
+     "trans_lang": "en",
+     "translator": "آرثر والي (ترجمة إنجليزية)",
+     "source_name": "Standard Ebooks",
+     "source_url": "https://standardebooks.org/",
+     "read_url": "https://standardebooks.org/ebooks/murasaki-shikibu/the-tale-of-genji",
+     "download": "source",
+     "format": "ePub / Kindle / HTML",
+     "audience": "all",
+     "level": "high",
+     "about_author": "كاتبة يابانية في بلاط هيان، من أوائل الروائيين في العالم.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-53",
+     "secn": 16,
+     "tags": [
+      "الأدب العالمي المترجم",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "حكاية غنجي",
+     "e": "The Tale of Genji",
+     "s": "lit",
+     "c": "novels",
+     "d": "رواية بلاطية يابانية عن الأمير غنجي، تُعد من أوائل الروايات في تاريخ الأدب.",
+     "u": "https://standardebooks.org/ebooks/murasaki-shikibu/the-tale-of-genji",
+     "t": "عمل أدبي",
+     "l": "الإنجليزية (ترجمة)",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "standardebooks-org-ebooks-murasaki-shikibu-the-tale-of-genji"
+    }
+   },
+   "links": [
+    "standardebooks.org"
+   ],
+   "order": {
+    "catalog": 1034,
+    "library": 710
+   }
+  },
+  {
+   "eid": "BOOK-107",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "المسرح",
+     "name": "هاملت",
+     "en": "Hamlet",
+     "url": "https://standardebooks.org/ebooks/william-shakespeare/hamlet",
+     "desc": "تراجيديا الأمير الدنماركي، أكثر مسرحيات شكسبير تأثيرًا في المسرح العالمي.",
+     "country": "gb",
+     "country_ar": "بريطانيا",
+     "lang": "en",
+     "lang_ar": "الإنجليزية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام؛ الإصدار تحت CC0.",
+     "lit": "drama",
+     "author": "وليام شكسبير",
+     "author_en": "William Shakespeare",
+     "genre": "مسرحية تراجيدية",
+     "date": "نحو ١٦٠٠",
+     "orig_lang": "en",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "Standard Ebooks",
+     "source_url": "https://standardebooks.org/",
+     "read_url": "https://standardebooks.org/ebooks/william-shakespeare/hamlet",
+     "download": "source",
+     "format": "ePub / Kindle / HTML",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "شاعر ومسرحي إنجليزي (ت ١٦١٦)، أكبر أسماء المسرح الإنجليزي.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-107",
+     "secn": 17,
+     "tags": [
+      "المسرح",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "هاملت",
+     "e": "Hamlet",
+     "s": "lit",
+     "c": "drama",
+     "d": "تراجيديا الأمير الدنماركي، أكثر مسرحيات شكسبير تأثيرًا في المسرح العالمي.",
+     "u": "https://standardebooks.org/ebooks/william-shakespeare/hamlet",
+     "t": "عمل أدبي",
+     "l": "الإنجليزية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "standardebooks-org-ebooks-william-shakespeare-hamlet"
+    }
+   },
+   "links": [
+    "standardebooks.org"
+   ],
+   "order": {
+    "catalog": 1157,
+    "library": 711
+   }
+  },
+  {
+   "eid": "BOOK-108",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "التراث الشعبي",
+     "name": "حكايات جريم",
+     "en": "Grimms' Fairy Tales",
+     "url": "https://www.gutenberg.org/ebooks/2591",
+     "desc": "الحكايات الشعبية الألمانية التي جمعها الأخوان جريم، أصل كثير من حكايات الأطفال في العالم.",
+     "country": "de",
+     "country_ar": "ألمانيا",
+     "lang": "en",
+     "lang_ar": "الإنجليزية (ترجمة)",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "ملك عام في الولايات المتحدة؛ راجع حالة الحقوق في بلدك.",
+     "lit": "folklore",
+     "author": "الأخوان جريم",
+     "author_en": "Jacob & Wilhelm Grimm",
+     "genre": "حكايات شعبية",
+     "date": "١٨١٢",
+     "orig_lang": "de",
+     "trans_lang": "en",
+     "translator": null,
+     "source_name": "مشروع جوتنبرج",
+     "source_url": "https://www.gutenberg.org/",
+     "read_url": "https://www.gutenberg.org/ebooks/2591",
+     "download": "source",
+     "format": "HTML / ePub / Kindle / نص",
+     "audience": "children",
+     "level": "easy",
+     "about_author": "لغويان ألمانيان جمعا الحكايات الشعبية وأسسا دراسة الفولكلور.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-108",
+     "secn": 17,
+     "tags": [
+      "التراث الشعبي",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "حكايات جريم",
+     "e": "Grimms' Fairy Tales",
+     "s": "lit",
+     "c": "folklore",
+     "d": "الحكايات الشعبية الألمانية التي جمعها الأخوان جريم، أصل كثير من حكايات الأطفال في العالم.",
+     "u": "https://www.gutenberg.org/ebooks/2591",
+     "t": "عمل أدبي",
+     "l": "الإنجليزية (ترجمة)",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "gutenberg-org-ebooks-2591"
+    }
+   },
+   "links": [
+    "gutenberg.org"
+   ],
+   "order": {
+    "catalog": 1158,
+    "library": 712
+   }
+  },
+  {
+   "eid": "LANG-54",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب العالمي المترجم",
+     "name": "ماكس هافلار",
+     "en": "Max Havelaar",
+     "url": "https://nl.wikisource.org/wiki/Max_Havelaar",
+     "desc": "رواية هولندية عن استعمار جاوة، من أوائل الروايات التي فضحت الاستعمار في الأدب الأوروبي.",
+     "country": "nl",
+     "country_ar": "هولندا",
+     "lang": "nl",
+     "lang_ar": "الهولندية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام؛ الصفحة تحت رخصة CC BY-SA.",
+     "lit": "novels",
+     "author": "مولتاتولي",
+     "author_en": "Multatuli",
+     "genre": "رواية",
+     "date": "١٨٦٠",
+     "orig_lang": "nl",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "ويكي مصدر الهولندي",
+     "source_url": "https://nl.wikisource.org/",
+     "read_url": "https://nl.wikisource.org/wiki/Max_Havelaar",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "كاتب هولندي (إدوارد داويس ديكر)، عمل موظفًا استعماريًا في إندونيسيا.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-54",
+     "secn": 16,
+     "tags": [
+      "الأدب العالمي المترجم",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "ماكس هافلار",
+     "e": "Max Havelaar",
+     "s": "lit",
+     "c": "novels",
+     "d": "رواية هولندية عن استعمار جاوة، من أوائل الروايات التي فضحت الاستعمار في الأدب الأوروبي.",
+     "u": "https://nl.wikisource.org/wiki/Max_Havelaar",
+     "t": "عمل أدبي",
+     "l": "الهولندية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "nl-wikisource-org-wiki-max-havelaar"
+    }
+   },
+   "links": [
+    "nl.wikisource.org"
+   ],
+   "order": {
+    "catalog": 1035,
+    "library": 713
+   }
+  },
+  {
+   "eid": "BOOK-109",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الشعر",
+     "name": "رامشاريتماناس",
+     "en": "Ramcharitmanas",
+     "url": "https://hi.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%9A%E0%A4%B0%E0%A4%BF%E0%A4%A4%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%B8",
+     "desc": "إعادة صياغة هندية لملحمة رامايانا باللغة الهندية العامية، من أعظم نصوص الأدب الهندي.",
+     "country": "in",
+     "country_ar": "الهند",
+     "lang": "hi",
+     "lang_ar": "الهندية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام؛ الصفحة تحت رخصة CC BY-SA.",
+     "lit": "poetry",
+     "author": "تولسيداس",
+     "author_en": "Tulsidas",
+     "genre": "ملحمة شعرية",
+     "date": "القرن السادس عشر",
+     "orig_lang": "hi",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "ويكي مصدر الهندي",
+     "source_url": "https://hi.wikisource.org/",
+     "read_url": "https://hi.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%9A%E0%A4%B0%E0%A4%BF%E0%A4%A4%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%B8",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "high",
+     "about_author": "شاعر هندي (ت ١٦٢٣) كتب بالهندية والأوادية.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-109",
+     "secn": 17,
+     "tags": [
+      "الشعر",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "رامشاريتماناس",
+     "e": "Ramcharitmanas",
+     "s": "lit",
+     "c": "poetry",
+     "d": "إعادة صياغة هندية لملحمة رامايانا باللغة الهندية العامية، من أعظم نصوص الأدب الهندي.",
+     "u": "https://hi.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%9A%E0%A4%B0%E0%A4%BF%E0%A4%A4%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%B8",
+     "t": "عمل أدبي",
+     "l": "الهندية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "hi-wikisource-org-wiki-e0-a4-b0-e0-a4-be-e0-a4-ae-e0-a4-9a-e0-a4-b0-e0-a4-bf-e0-a4-a4-e0-a4-ae-e0-a4-be-e0-a4-a8-e0-a4-b8"
+    }
+   },
+   "links": [
+    "hi.wikisource.org"
+   ],
+   "order": {
+    "catalog": 1159,
+    "library": 714
+   }
+  },
+  {
+   "eid": "BOOK-110",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الأدب العربي",
+     "name": "مؤسسة هنداوي — منصة صفحات",
+     "en": "Hindawi Foundation — Safahat",
+     "url": "https://www.safahat.org/books/categories/literature/",
+     "desc": "ناشر غير هادف للربح يعيد نشر التراث العربي والأدب العربي الحديث مجانًا للقراءة والتحميل؛ ٣٣٤٧ كتابًا في الأدب والروايات والشعر والمسرح والفلسفة.",
+     "country": "gb",
+     "country_ar": "مؤسسة بريطانية تصدر بالعربية",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "مرخص — إتاحة من الناشر",
+     "rights_code": "licensed",
+     "rights_note": "الإتاحة مجانية من الناشر وفق شروطه المعلنة على كل صفحة كتاب؛ التحقق من الحقوق لكل كتاب يتم في سجل الكتاب نفسه، ولا يُنزَّل أي ملف إلى سيرفر المكتبة.",
+     "lit": "arabic",
+     "author": "مؤسسة هنداوي",
+     "author_en": "Hindawi Foundation",
+     "genre": "مصدر: ناشر عربي رقمي",
+     "date": "منذ ٢٠٠٧",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "مؤسسة هنداوي — منصة صفحات",
+     "source_url": "https://www.safahat.org/books/",
+     "read_url": "https://www.safahat.org/books/categories/literature/",
+     "download": "source",
+     "format": "موقع / PDF / ePub",
+     "audience": "all",
+     "level": "easy",
+     "about_author": "مؤسسة ثقافية مقرها لندن تُعنى بنشر الكتاب العربي وتيسير الوصول إليه.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-110",
+     "secn": 17,
+     "tags": [
+      "الأدب العربي",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "مؤسسة هنداوي — منصة صفحات",
+     "e": "Hindawi Foundation — Safahat",
+     "s": "lit",
+     "c": "arabic",
+     "d": "ناشر غير هادف للربح يعيد نشر التراث العربي والأدب العربي الحديث مجانًا للقراءة والتحميل؛ ٣٣٤٧ كتابًا في الأدب والروايات والشعر والمسرح والفلسفة.",
+     "u": "https://www.safahat.org/books/categories/literature/",
+     "t": "مصدر",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "مرخص — إتاحة من الناشر",
+     "k": "مصدر",
+     "id": "safahat-org-books-categories-literature"
+    }
+   },
+   "links": [
+    "safahat.org"
+   ],
+   "order": {
+    "catalog": 1160,
+    "library": 715
+   }
+  },
+  {
+   "eid": "ART-27",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "ART",
+     "sub": "المخطوطات والتراث",
+     "name": "المجموعات العربية على الإنترنت (ACO)",
+     "en": "Arabic Collections Online",
+     "url": "https://aco.dlib.nyu.edu/",
+     "desc": "مكتبة رقمية للكتب العربية المرقمنة من مجموعات جامعية، تُتاح للقراءة والاستخدام البحثي مجانًا.",
+     "country": "us",
+     "country_ar": "الولايات المتحدة",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "المشروع يعلن أن المواد المرقمنة في الملك العام؛ حالة كل كتاب تُفحص من صفحته.",
+     "lit": "heritage",
+     "author": "جامعة نيويورك وشركاؤها",
+     "author_en": "NYU and partners",
+     "genre": "مصدر: كتب عربية مرقمنة",
+     "date": "منصة مفتوحة",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "Arabic Collections Online",
+     "source_url": "https://aco.dlib.nyu.edu/",
+     "read_url": "https://aco.dlib.nyu.edu/",
+     "download": "none",
+     "format": "صور صفحات + PDF",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "مشروع بقيادة جامعة نيويورك بالشراكة مع مكتبات عربية وأمريكية.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "ART-27",
+     "secn": 24,
+     "tags": [
+      "المخطوطات والتراث",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "المجموعات العربية على الإنترنت (ACO)",
+     "e": "Arabic Collections Online",
+     "s": "lit",
+     "c": "heritage",
+     "d": "مكتبة رقمية للكتب العربية المرقمنة من مجموعات جامعية، تُتاح للقراءة والاستخدام البحثي مجانًا.",
+     "u": "https://aco.dlib.nyu.edu/",
+     "t": "مصدر",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "مصدر",
+     "id": "aco-dlib-nyu-edu"
+    }
+   },
+   "links": [
+    "aco.dlib.nyu.edu"
+   ],
+   "order": {
+    "catalog": 1137,
+    "library": 716
+   }
+  },
+  {
+   "eid": "ART-28",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "ART",
+     "sub": "المخطوطات والتراث",
+     "name": "مستودع الأصول الرقمية — مكتبة الإسكندرية",
+     "en": "Bibliotheca Alexandrina DAR",
+     "url": "https://www.bibalex.org/ar/project/details?documentid=233",
+     "desc": "مستودع مكتبة الإسكندرية للمخطوطات والكتب المرقمنة والمواد النادرة، للقراءة والبحث.",
+     "country": "eg",
+     "country_ar": "مصر",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "قراءة من المصدر فقط",
+     "rights_code": "read-only",
+     "rights_note": "القراءة والاستخدام البحثي على الموقع؛ إعادة النشر تحتاج تصريحًا من المكتبة، ولا تحميل جماعي.",
+     "lit": "heritage",
+     "author": "مكتبة الإسكندرية",
+     "author_en": "Bibliotheca Alexandrina",
+     "genre": "مصدر: مخطوطات ومرقمنات",
+     "date": "منصة مفتوحة",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "مكتبة الإسكندرية",
+     "source_url": "https://dar.bibalex.org/",
+     "read_url": "https://www.bibalex.org/ar/project/details?documentid=233",
+     "download": "none",
+     "format": "صور صفحات",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "المكتبة الوطنية المصرية في الإسكندرية.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "ART-28",
+     "secn": 24,
+     "tags": [
+      "المخطوطات والتراث",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "مستودع الأصول الرقمية — مكتبة الإسكندرية",
+     "e": "Bibliotheca Alexandrina DAR",
+     "s": "lit",
+     "c": "heritage",
+     "d": "مستودع مكتبة الإسكندرية للمخطوطات والكتب المرقمنة والمواد النادرة، للقراءة والبحث.",
+     "u": "https://www.bibalex.org/ar/project/details?documentid=233",
+     "t": "مصدر",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "قراءة من المصدر فقط",
+     "k": "مصدر",
+     "id": "bibalex-org-ar-project-details-documentid-233"
+    }
+   },
+   "links": [
+    "bibalex.org"
+   ],
+   "order": {
+    "catalog": 1138,
+    "library": 717
+   }
+  },
+  {
+   "eid": "ART-29",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "ART",
+     "sub": "الجوائز الأدبية",
+     "name": "جائزة نوبل في الأدب",
+     "en": "Nobel Prize in Literature",
+     "url": "https://www.nobelprize.org/prizes/literature/",
+     "desc": "الأرشيف الرسمي للجائزة: حيثيات اللجنة وسير الكتّاب وقوائم الفائزين بلغاتهم ودولهم.",
+     "country": "se",
+     "country_ar": "السويد",
+     "lang": "multi",
+     "lang_ar": "متعدد اللغات",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "قراءة من المصدر فقط",
+     "rights_code": "read-only",
+     "rights_note": "محتوى الموقع محمي بحقوقه؛ الاستخدام هنا كمرجع وإحالة فقط، بدون نسخ نصوص.",
+     "lit": "awards",
+     "author": "الأكاديمية السويدية",
+     "author_en": "Swedish Academy",
+     "genre": "مصدر: جوائز وسير كتّاب",
+     "date": "منذ ١٩٠١",
+     "orig_lang": "multi",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "NobelPrize.org",
+     "source_url": "https://www.nobelprize.org/prizes/literature/",
+     "read_url": "https://www.nobelprize.org/prizes/literature/",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "الأكاديمية السويدية المانحة للجائزة.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "ART-29",
+     "secn": 24,
+     "tags": [
+      "الجوائز الأدبية",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "جائزة نوبل في الأدب",
+     "e": "Nobel Prize in Literature",
+     "s": "lit",
+     "c": "awards",
+     "d": "الأرشيف الرسمي للجائزة: حيثيات اللجنة وسير الكتّاب وقوائم الفائزين بلغاتهم ودولهم.",
+     "u": "https://www.nobelprize.org/prizes/literature/",
+     "t": "مصدر",
+     "l": "متعدد اللغات",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "قراءة من المصدر فقط",
+     "k": "مصدر",
+     "id": "nobelprize-org-prizes-literature"
+    }
+   },
+   "links": [
+    "nobelprize.org"
+   ],
+   "order": {
+    "catalog": 1139,
+    "library": 718
+   }
+  },
+  {
+   "eid": "LANG-55",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب بلغاته الأصلية",
+     "name": "آوزورا بونكو — المكتبة اليابانية",
+     "en": "Aozora Bunko",
+     "url": "https://www.aozora.gr.jp/",
+     "desc": "مكتبة رقمية للنصوص اليابانية في الملك العام، تنسخها وتدققها فرق متطوعين.",
+     "country": "jp",
+     "country_ar": "اليابان",
+     "lang": "ja",
+     "lang_ar": "اليابانية",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النصوص في الملك العام يابانيًا؛ حالة كل نص مذكورة على صفحته.",
+     "lit": "classics",
+     "author": "متطوعون",
+     "author_en": "Volunteers",
+     "genre": "مصدر: كلاسيكيات يابانية",
+     "date": "منصة مفتوحة",
+     "orig_lang": "ja",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "Aozora Bunko",
+     "source_url": "https://www.aozora.gr.jp/",
+     "read_url": "https://www.aozora.gr.jp/",
+     "download": "source",
+     "format": "HTML / نص",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "مشروع ياباني غير ربحي بدأ ١٩٩٧.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-55",
+     "secn": 16,
+     "tags": [
+      "الأدب بلغاته الأصلية",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "آوزورا بونكو — المكتبة اليابانية",
+     "e": "Aozora Bunko",
+     "s": "lit",
+     "c": "classics",
+     "d": "مكتبة رقمية للنصوص اليابانية في الملك العام، تنسخها وتدققها فرق متطوعين.",
+     "u": "https://www.aozora.gr.jp/",
+     "t": "مصدر",
+     "l": "اليابانية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "مصدر",
+     "id": "aozora-gr-jp"
+    }
+   },
+   "links": [
+    "aozora.gr.jp"
+   ],
+   "order": {
+    "catalog": 1036,
+    "library": 719
+   }
+  },
+  {
+   "eid": "LANG-56",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب بلغاته الأصلية",
+     "name": "مشروع النصوص الصينية",
+     "en": "Chinese Text Project",
+     "url": "https://ctext.org/analects",
+     "desc": "قاعدة نصوص للكلاسيكيات الصينية مع ترجمات وشروح وفهرسة، مجانية الاستخدام.",
+     "country": "cn",
+     "country_ar": "الصين",
+     "lang": "zh",
+     "lang_ar": "الصينية",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النصوص الكلاسيكية في الملك العام؛ شروط الموقع تسمح بالاستخدام البحثي.",
+     "lit": "classics",
+     "author": "دونالد ستيرج",
+     "author_en": "Donald Sturgeon",
+     "genre": "مصدر: كلاسيكيات صينية",
+     "date": "منصة مفتوحة",
+     "orig_lang": "zh",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "Chinese Text Project",
+     "source_url": "https://ctext.org/",
+     "read_url": "https://ctext.org/analects",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "مشروع أكاديمي مفتوح يديره باحث في الفلسفة الصينية.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-56",
+     "secn": 16,
+     "tags": [
+      "الأدب بلغاته الأصلية",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "مشروع النصوص الصينية",
+     "e": "Chinese Text Project",
+     "s": "lit",
+     "c": "classics",
+     "d": "قاعدة نصوص للكلاسيكيات الصينية مع ترجمات وشروح وفهرسة، مجانية الاستخدام.",
+     "u": "https://ctext.org/analects",
+     "t": "مصدر",
+     "l": "الصينية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "مصدر",
+     "id": "ctext-org-analects"
+    }
+   },
+   "links": [
+    "ctext.org"
+   ],
+   "order": {
+    "catalog": 1037,
+    "library": 720
+   }
+  },
+  {
+   "eid": "BOOK-111",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الشعر",
+     "name": "گنجور — الشعر الفارسي",
+     "en": "Ganjoor",
+     "url": "https://ganjoor.net/",
+     "desc": "أرشيف رقمي للشعر الفارسي الكلاسيكي: دواوين حافظ وسعدي ومولانا وعمر الخيام، بالبحث والتصفح.",
+     "country": "ir",
+     "country_ar": "إيران",
+     "lang": "fa",
+     "lang_ar": "الفارسية",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النصوص في الملك العام؛ الموقع مجاني للقراءة والاستخدام.",
+     "lit": "poetry",
+     "author": "مجتمع گنجور",
+     "author_en": "Ganjoor community",
+     "genre": "مصدر: شعر فارسي",
+     "date": "منصة مفتوحة",
+     "orig_lang": "fa",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "Ganjoor",
+     "source_url": "https://ganjoor.net/",
+     "read_url": "https://ganjoor.net/",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "مشروع مفتوح يديره مجتمع من محبي الشعر الفارسي.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-111",
+     "secn": 17,
+     "tags": [
+      "الشعر",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "گنجور — الشعر الفارسي",
+     "e": "Ganjoor",
+     "s": "lit",
+     "c": "poetry",
+     "d": "أرشيف رقمي للشعر الفارسي الكلاسيكي: دواوين حافظ وسعدي ومولانا وعمر الخيام، بالبحث والتصفح.",
+     "u": "https://ganjoor.net/",
+     "t": "مصدر",
+     "l": "الفارسية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "مصدر",
+     "id": "ganjoor-net"
+    }
+   },
+   "links": [
+    "ganjoor.net"
+   ],
+   "order": {
+    "catalog": 1161,
+    "library": 721
+   }
+  },
+  {
+   "eid": "BOOK-112",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الشعر",
+     "name": "ركهتا — الشعر الأردي",
+     "en": "Rekhta",
+     "url": "https://www.rekhta.org/",
+     "desc": "أكبر أرشيف للشعر الأردي: دواوين وأبيات ونطق صوتي، للقراءة على الموقع.",
+     "country": "in",
+     "country_ar": "الهند",
+     "lang": "ur",
+     "lang_ar": "الأردية",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "قراءة من المصدر فقط",
+     "rights_code": "read-only",
+     "rights_note": "القراءة على الموقع مجانية؛ النصوص والأصوات محمية بحقوقها، ولا يُسمح بنسخها أو تحميلها.",
+     "lit": "poetry",
+     "author": "فريق ركهتا",
+     "author_en": "Rekhta",
+     "genre": "مصدر: شعر أردي",
+     "date": "منصة مفتوحة",
+     "orig_lang": "ur",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "Rekhta",
+     "source_url": "https://www.rekhta.org/",
+     "read_url": "https://www.rekhta.org/",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "منصة ثقافية تعنى باللغة الأردية وآدابها.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-112",
+     "secn": 17,
+     "tags": [
+      "الشعر",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "ركهتا — الشعر الأردي",
+     "e": "Rekhta",
+     "s": "lit",
+     "c": "poetry",
+     "d": "أكبر أرشيف للشعر الأردي: دواوين وأبيات ونطق صوتي، للقراءة على الموقع.",
+     "u": "https://www.rekhta.org/",
+     "t": "مصدر",
+     "l": "الأردية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "قراءة من المصدر فقط",
+     "k": "مصدر",
+     "id": "rekhta-org"
+    }
+   },
+   "links": [
+    "rekhta.org"
+   ],
+   "order": {
+    "catalog": 1162,
+    "library": 722
+   }
+  },
+  {
+   "eid": "LANG-57",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب بلغاته الأصلية",
+     "name": "فولني ليكتوري — كلاسيكيات بولندية",
+     "en": "Wolne Lektury",
+     "url": "https://wolnelektury.pl/",
+     "desc": "مكتبة مدرسية بولندية مجانية للنصوص الكلاسيكية، مع شروح وتنسيقات قراءة.",
+     "country": "pl",
+     "country_ar": "بولندا",
+     "lang": "pl",
+     "lang_ar": "البولندية",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "رخصة مفتوحة",
+     "rights_code": "cc",
+     "rights_note": "النصوص في الملك العام أو تحت رخص مفتوحة (CC) حسب كل نص؛ الرخصة مذكورة على صفحة كل كتاب.",
+     "lit": "classics",
+     "author": "مؤسسة Modern Poland",
+     "author_en": "Modern Poland Foundation",
+     "genre": "مصدر: كلاسيكيات بولندية",
+     "date": "منصة مفتوحة",
+     "orig_lang": "pl",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "Wolne Lektury",
+     "source_url": "https://wolnelektury.pl/",
+     "read_url": "https://wolnelektury.pl/",
+     "download": "source",
+     "format": "HTML / ePub / PDF",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "مشروع تعليمي بولندي غير ربحي.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-57",
+     "secn": 16,
+     "tags": [
+      "الأدب بلغاته الأصلية",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "فولني ليكتوري — كلاسيكيات بولندية",
+     "e": "Wolne Lektury",
+     "s": "lit",
+     "c": "classics",
+     "d": "مكتبة مدرسية بولندية مجانية للنصوص الكلاسيكية، مع شروح وتنسيقات قراءة.",
+     "u": "https://wolnelektury.pl/",
+     "t": "مصدر",
+     "l": "البولندية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "رخصة مفتوحة",
+     "k": "مصدر",
+     "id": "wolnelektury-pl"
+    }
+   },
+   "links": [
+    "wolnelektury.pl"
+   ],
+   "order": {
+    "catalog": 1038,
+    "library": 723
+   }
+  },
+  {
+   "eid": "LANG-58",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب بلغاته الأصلية",
+     "name": "ليتراتوربانكن — كلاسيكيات سويدية",
+     "en": "Litteraturbanken",
+     "url": "https://litteraturbanken.se/",
+     "desc": "أرشيف رقمي للأدب السويدي من القرن الثامن عشر إلى اليوم، بقراءة مجانية.",
+     "country": "se",
+     "country_ar": "السويد",
+     "lang": "sv",
+     "lang_ar": "السويدية",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النصوص في الملك العام أو بترخيص من أصحاب الحقوق؛ الحالة على صفحة كل عمل.",
+     "lit": "classics",
+     "author": "جامعة جوتنبرج وشركاؤها",
+     "author_en": "University of Gothenburg",
+     "genre": "مصدر: كلاسيكيات سويدية",
+     "date": "منصة مفتوحة",
+     "orig_lang": "sv",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "Litteraturbanken",
+     "source_url": "https://litteraturbanken.se/",
+     "read_url": "https://litteraturbanken.se/",
+     "download": "source",
+     "format": "HTML / ePub",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "مشروع أكاديمي سويدي.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-58",
+     "secn": 16,
+     "tags": [
+      "الأدب بلغاته الأصلية",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "ليتراتوربانكن — كلاسيكيات سويدية",
+     "e": "Litteraturbanken",
+     "s": "lit",
+     "c": "classics",
+     "d": "أرشيف رقمي للأدب السويدي من القرن الثامن عشر إلى اليوم، بقراءة مجانية.",
+     "u": "https://litteraturbanken.se/",
+     "t": "مصدر",
+     "l": "السويدية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "مصدر",
+     "id": "litteraturbanken-se"
+    }
+   },
+   "links": [
+    "litteraturbanken.se"
+   ],
+   "order": {
+    "catalog": 1039,
+    "library": 724
+   }
+  },
+  {
+   "eid": "LANG-59",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب بلغاته الأصلية",
+     "name": "پروكت جوتنبرج الألماني",
+     "en": "Projekt Gutenberg-DE",
+     "url": "https://www.projekt-gutenberg.org/",
+     "desc": "أرشيف نصوص الأدب الألماني الكلاسيكي بالقراءة المجانية على الموقع.",
+     "country": "de",
+     "country_ar": "ألمانيا",
+     "lang": "de",
+     "lang_ar": "الألمانية",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "قراءة من المصدر فقط",
+     "rights_code": "read-only",
+     "rights_note": "القراءة على الموقع مجانية؛ النصوص تُقرأ على المصدر ولا تُنسخ إلى المكتبة.",
+     "lit": "classics",
+     "author": "فريق المشروع",
+     "author_en": "Project team",
+     "genre": "مصدر: أدب ألماني",
+     "date": "منصة مفتوحة",
+     "orig_lang": "de",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "Projekt Gutenberg",
+     "source_url": "https://www.projekt-gutenberg.org/",
+     "read_url": "https://www.projekt-gutenberg.org/",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "مشروع ألماني مستقل بدأ ١٩٩٤.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-59",
+     "secn": 16,
+     "tags": [
+      "الأدب بلغاته الأصلية",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "پروكت جوتنبرج الألماني",
+     "e": "Projekt Gutenberg-DE",
+     "s": "lit",
+     "c": "classics",
+     "d": "أرشيف نصوص الأدب الألماني الكلاسيكي بالقراءة المجانية على الموقع.",
+     "u": "https://www.projekt-gutenberg.org/",
+     "t": "مصدر",
+     "l": "الألمانية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "قراءة من المصدر فقط",
+     "k": "مصدر",
+     "id": "projekt-gutenberg-org"
+    }
+   },
+   "links": [
+    "projekt-gutenberg.org"
+   ],
+   "order": {
+    "catalog": 1040,
+    "library": 725
+   }
+  },
+  {
+   "eid": "ART-30",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "ART",
+     "sub": "المخطوطات والتراث",
+     "name": "جاليكا — المكتبة الوطنية الفرنسية",
+     "en": "Gallica (BnF)",
+     "url": "https://gallica.bnf.fr/",
+     "desc": "ملايين الوثائق المرقمنة: كتب ومخطوطات وصور ودوريات من مجموعات المكتبة الوطنية الفرنسية.",
+     "country": "fr",
+     "country_ar": "فرنسا",
+     "lang": "fr",
+     "lang_ar": "الفرنسية",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "قراءة من المصدر فقط",
+     "rights_code": "read-only",
+     "rights_note": "الحقوق تختلف بحسب الوثيقة: كثير منها في الملك العام، وبعضها استخدام مشروط. بيان الحقوق على صفحة كل وثيقة.",
+     "lit": "heritage",
+     "author": "المكتبة الوطنية الفرنسية",
+     "author_en": "Bibliothèque nationale de France",
+     "genre": "مصدر: مرقمنات ومخطوطات",
+     "date": "منصة مفتوحة",
+     "orig_lang": "fr",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "Gallica",
+     "source_url": "https://gallica.bnf.fr/",
+     "read_url": "https://gallica.bnf.fr/",
+     "download": "none",
+     "format": "صور رقمية",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "المكتبة الوطنية الفرنسية.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "ART-30",
+     "secn": 24,
+     "tags": [
+      "المخطوطات والتراث",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "جاليكا — المكتبة الوطنية الفرنسية",
+     "e": "Gallica (BnF)",
+     "s": "lit",
+     "c": "heritage",
+     "d": "ملايين الوثائق المرقمنة: كتب ومخطوطات وصور ودوريات من مجموعات المكتبة الوطنية الفرنسية.",
+     "u": "https://gallica.bnf.fr/",
+     "t": "مصدر",
+     "l": "الفرنسية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "قراءة من المصدر فقط",
+     "k": "مصدر",
+     "id": "gallica-bnf-fr"
+    }
+   },
+   "links": [
+    "gallica.bnf.fr"
+   ],
+   "order": {
+    "catalog": 1140,
+    "library": 726
+   }
+  },
+  {
+   "eid": "ART-31",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "ART",
+     "sub": "الثقافة والحضارة",
+     "name": "يوروبيانا — التراث الثقافي الأوروبي",
+     "en": "Europeana",
+     "url": "https://www.europeana.eu/",
+     "desc": "بوابة تجمع ملايين المواد الثقافية من آلاف المؤسسات الأوروبية: كتب ومخطوطات وفنون وصوتيات.",
+     "country": "eu",
+     "country_ar": "عالمي / غير محدد",
+     "lang": "multi",
+     "lang_ar": "متعدد اللغات",
+     "type": "مصدر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "قراءة من المصدر فقط",
+     "rights_code": "read-only",
+     "rights_note": "لكل عنصر بيان حقوق خاص به (ملك عام أو رخصة أو استخدام مشروط) معروض على صفحته.",
+     "lit": "culture",
+     "author": "مؤسسة Europeana",
+     "author_en": "Europeana Foundation",
+     "genre": "مصدر: تراث ثقافي",
+     "date": "منصة مفتوحة",
+     "orig_lang": "multi",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "Europeana",
+     "source_url": "https://www.europeana.eu/",
+     "read_url": "https://www.europeana.eu/",
+     "download": "none",
+     "format": "صور / HTML",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "مؤسسة أوروبية للتراث الثقافي الرقمي.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "ART-31",
+     "secn": 24,
+     "tags": [
+      "الثقافة والحضارة",
+      "مصدر",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "يوروبيانا — التراث الثقافي الأوروبي",
+     "e": "Europeana",
+     "s": "lit",
+     "c": "culture",
+     "d": "بوابة تجمع ملايين المواد الثقافية من آلاف المؤسسات الأوروبية: كتب ومخطوطات وفنون وصوتيات.",
+     "u": "https://www.europeana.eu/",
+     "t": "مصدر",
+     "l": "متعدد اللغات",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "قراءة من المصدر فقط",
+     "k": "مصدر",
+     "id": "europeana-eu"
+    }
+   },
+   "links": [
+    "europeana.eu"
+   ],
+   "order": {
+    "catalog": 1141,
+    "library": 727
+   }
+  },
+  {
+   "eid": "ART-32",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "ART",
+     "sub": "الفكر والفلسفة",
+     "name": "حي بن يقظان",
+     "en": "Hayy ibn Yaqzan",
+     "url": "https://ar.wikisource.org/wiki/%D8%AD%D9%8A_%D8%A8%D9%86_%D9%8A%D9%82%D8%B8%D8%A7%D9%86",
+     "desc": "قصة فلسفية عن إنسان ينشأ وحده في جزيرة فيصل بالعقل إلى معرفة العالم.",
+     "country": "es",
+     "country_ar": "الأندلس (إسبانيا)",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص في الملك العام؛ الصفحة تحت رخصة CC BY-SA.",
+     "lit": "thought",
+     "author": "ابن طفيل",
+     "author_en": "Ibn Tufayl",
+     "genre": "قصة فلسفية",
+     "date": "القرن ١٢ الميلادي",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "ويكي مصدر العربي",
+     "source_url": "https://ar.wikisource.org/",
+     "read_url": "https://ar.wikisource.org/wiki/%D8%AD%D9%8A_%D8%A8%D9%86_%D9%8A%D9%82%D8%B8%D8%A7%D9%86",
+     "download": "none",
+     "format": "HTML",
+     "audience": "all",
+     "level": "high",
+     "about_author": "فيلسوف وطبيب أندلسي.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "ART-32",
+     "secn": 24,
+     "tags": [
+      "الفكر والفلسفة",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "حي بن يقظان",
+     "e": "Hayy ibn Yaqzan",
+     "s": "lit",
+     "c": "thought",
+     "d": "قصة فلسفية عن إنسان ينشأ وحده في جزيرة فيصل بالعقل إلى معرفة العالم.",
+     "u": "https://ar.wikisource.org/wiki/%D8%AD%D9%8A_%D8%A8%D9%86_%D9%8A%D9%82%D8%B8%D8%A7%D9%86",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "ar-wikisource-org-wiki-d8-ad-d9-8a-d8-a8-d9-86-d9-8a-d9-82-d8-b8-d8-a7-d9-86"
+    }
+   },
+   "links": [
+    "ar.wikisource.org"
+   ],
+   "order": {
+    "catalog": 1142,
+    "library": 728
+   }
+  },
+  {
+   "eid": "BOOK-113",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "الأدب العربي",
+     "name": "الصَّهبة",
+     "en": "Al-Sahba",
+     "url": "https://www.safahat.org/books/61715937/",
+     "desc": "مجموعة قصصية عن الإسكندرية وبشرها، من نماذج القصة القصيرة العربية المعاصرة.",
+     "country": "eg",
+     "country_ar": "مصر",
+     "lang": "ar",
+     "lang_ar": "العربية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "مرخص — إتاحة من الناشر",
+     "rights_code": "licensed",
+     "rights_note": "إتاحة مجانية من الناشر: قراءة وتحميل من صفحة الكتاب.",
+     "lit": "stories",
+     "author": "محمد جبريل",
+     "author_en": "Mohamed Gabril",
+     "genre": "قصص قصيرة",
+     "date": "إصدار مؤسسة هنداوي",
+     "orig_lang": "ar",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "مؤسسة هنداوي — منصة صفحات",
+     "source_url": "https://www.safahat.org/",
+     "read_url": "https://www.safahat.org/books/61715937/",
+     "download": "source",
+     "format": "PDF / ePub",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "قاص وروائي مصري من مدرسة الإسكندرية.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "BOOK-113",
+     "secn": 17,
+     "tags": [
+      "الأدب العربي",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "الصَّهبة",
+     "e": "Al-Sahba",
+     "s": "lit",
+     "c": "stories",
+     "d": "مجموعة قصصية عن الإسكندرية وبشرها، من نماذج القصة القصيرة العربية المعاصرة.",
+     "u": "https://www.safahat.org/books/61715937/",
+     "t": "عمل أدبي",
+     "l": "العربية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "مرخص — إتاحة من الناشر",
+     "k": "عمل",
+     "id": "safahat-org-books-61715937"
+    }
+   },
+   "links": [
+    "safahat.org"
+   ],
+   "order": {
+    "catalog": 1163,
+    "library": 729
+   }
+  },
+  {
+   "eid": "LANG-60",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب العالمي المترجم",
+     "name": "موبي ديك",
+     "en": "Moby-Dick",
+     "url": "https://www.gutenberg.org/ebooks/2701",
+     "desc": "رواية الصيد والحوت الأبيض، من أعظم الروايات الأمريكية وأكثرها رمزية.",
+     "country": "us",
+     "country_ar": "الولايات المتحدة",
+     "lang": "en",
+     "lang_ar": "الإنجليزية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "ملك عام في الولايات المتحدة. حالة الحقوق تختلف بين الدول؛ راجع قانون بلدك.",
+     "lit": "novels",
+     "author": "هرمان ملفيل",
+     "author_en": "Herman Melville",
+     "genre": "رواية",
+     "date": "١٨٥١",
+     "orig_lang": "en",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "مشروع جوتنبرج",
+     "source_url": "https://www.gutenberg.org/",
+     "read_url": "https://www.gutenberg.org/ebooks/2701",
+     "download": "source",
+     "format": "HTML / ePub / Kindle / نص",
+     "audience": "all",
+     "level": "high",
+     "about_author": "روائي أمريكي (ت ١٨٩١).",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-60",
+     "secn": 16,
+     "tags": [
+      "الأدب العالمي المترجم",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "موبي ديك",
+     "e": "Moby-Dick",
+     "s": "lit",
+     "c": "novels",
+     "d": "رواية الصيد والحوت الأبيض، من أعظم الروايات الأمريكية وأكثرها رمزية.",
+     "u": "https://www.gutenberg.org/ebooks/2701",
+     "t": "عمل أدبي",
+     "l": "الإنجليزية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "gutenberg-org-ebooks-2701"
+    }
+   },
+   "links": [
+    "gutenberg.org"
+   ],
+   "order": {
+    "catalog": 1041,
+    "library": 730
+   }
+  },
+  {
+   "eid": "LANG-61",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب العالمي المترجم",
+     "name": "كبرياء وهوى",
+     "en": "Pride and Prejudice",
+     "url": "https://www.gutenberg.org/ebooks/1342",
+     "desc": "رواية عن الطبقة والزواج في إنجلترا، من أدق ما كُتب في الرواية الاجتماعية الكلاسيكية.",
+     "country": "gb",
+     "country_ar": "بريطانيا",
+     "lang": "en",
+     "lang_ar": "الإنجليزية",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "ملك عام في الولايات المتحدة؛ راجع حالة الحقوق في بلدك.",
+     "lit": "novels",
+     "author": "جين أوستن",
+     "author_en": "Jane Austen",
+     "genre": "رواية",
+     "date": "١٨١٣",
+     "orig_lang": "en",
+     "trans_lang": null,
+     "translator": null,
+     "source_name": "مشروع جوتنبرج",
+     "source_url": "https://www.gutenberg.org/",
+     "read_url": "https://www.gutenberg.org/ebooks/1342",
+     "download": "source",
+     "format": "HTML / ePub / Kindle / نص",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "روائية إنجليزية (ت ١٨١٧).",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-61",
+     "secn": 16,
+     "tags": [
+      "الأدب العالمي المترجم",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "كبرياء وهوى",
+     "e": "Pride and Prejudice",
+     "s": "lit",
+     "c": "novels",
+     "d": "رواية عن الطبقة والزواج في إنجلترا، من أدق ما كُتب في الرواية الاجتماعية الكلاسيكية.",
+     "u": "https://www.gutenberg.org/ebooks/1342",
+     "t": "عمل أدبي",
+     "l": "الإنجليزية",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "gutenberg-org-ebooks-1342"
+    }
+   },
+   "links": [
+    "gutenberg.org"
+   ],
+   "order": {
+    "catalog": 1042,
+    "library": 731
+   }
+  },
+  {
+   "eid": "LANG-62",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب العالمي المترجم",
+     "name": "الحرب والسلام",
+     "en": "War and Peace",
+     "url": "https://www.gutenberg.org/ebooks/2600",
+     "desc": "ملحمة روائية عن الحروب النابليونية والمجتمع الروسي.",
+     "country": "ru",
+     "country_ar": "روسيا",
+     "lang": "en",
+     "lang_ar": "الإنجليزية (ترجمة)",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص الروسي في الملك العام، والترجمة المنشورة في الملك العام في الولايات المتحدة؛ حقوق الترجمة تُفحص منفصلة عن حقوق الأصل.",
+     "lit": "translated",
+     "author": "ليو تولستوي",
+     "author_en": "Leo Tolstoy",
+     "genre": "رواية تاريخية",
+     "date": "١٨٦٩",
+     "orig_lang": "ru",
+     "trans_lang": "en",
+     "translator": "ترجمة إنجليزية (بيانات المترجم على صفحة الكتاب)",
+     "source_name": "مشروع جوتنبرج",
+     "source_url": "https://www.gutenberg.org/",
+     "read_url": "https://www.gutenberg.org/ebooks/2600",
+     "download": "source",
+     "format": "HTML / ePub / Kindle / نص",
+     "audience": "all",
+     "level": "high",
+     "about_author": "روائي روسي (ت ١٩١٠).",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-62",
+     "secn": 16,
+     "tags": [
+      "الأدب العالمي المترجم",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "الحرب والسلام",
+     "e": "War and Peace",
+     "s": "lit",
+     "c": "translated",
+     "d": "ملحمة روائية عن الحروب النابليونية والمجتمع الروسي.",
+     "u": "https://www.gutenberg.org/ebooks/2600",
+     "t": "عمل أدبي",
+     "l": "الإنجليزية (ترجمة)",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "gutenberg-org-ebooks-2600"
+    }
+   },
+   "links": [
+    "gutenberg.org"
+   ],
+   "order": {
+    "catalog": 1043,
+    "library": 732
+   }
+  },
+  {
+   "eid": "ART-33",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "ART",
+     "sub": "الفكر والفلسفة",
+     "name": "الأمير",
+     "en": "The Prince",
+     "url": "https://www.gutenberg.org/ebooks/1232",
+     "desc": "رسالة في فن الحكم والسياسة الواقعية، من أكثر النصوص تأثيرًا في الفكر السياسي الحديث.",
+     "country": "it",
+     "country_ar": "إيطاليا",
+     "lang": "en",
+     "lang_ar": "الإنجليزية (ترجمة)",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "ملك عام في الولايات المتحدة؛ الترجمة تُفحص حقوقها بشكل مستقل عن النص الإيطالي.",
+     "lit": "thought",
+     "author": "نيكولو مكيافيلي",
+     "author_en": "Niccolò Machiavelli",
+     "genre": "فكر سياسي",
+     "date": "١٥٣٢",
+     "orig_lang": "it",
+     "trans_lang": "en",
+     "translator": null,
+     "source_name": "مشروع جوتنبرج",
+     "source_url": "https://www.gutenberg.org/",
+     "read_url": "https://www.gutenberg.org/ebooks/1232",
+     "download": "source",
+     "format": "HTML / ePub / Kindle / نص",
+     "audience": "all",
+     "level": "mid",
+     "about_author": "مفكر ودبلوماسي إيطالي (ت ١٥٢٧).",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "ART-33",
+     "secn": 24,
+     "tags": [
+      "الفكر والفلسفة",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "الأمير",
+     "e": "The Prince",
+     "s": "lit",
+     "c": "thought",
+     "d": "رسالة في فن الحكم والسياسة الواقعية، من أكثر النصوص تأثيرًا في الفكر السياسي الحديث.",
+     "u": "https://www.gutenberg.org/ebooks/1232",
+     "t": "عمل أدبي",
+     "l": "الإنجليزية (ترجمة)",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "gutenberg-org-ebooks-1232"
+    }
+   },
+   "links": [
+    "gutenberg.org"
+   ],
+   "order": {
+    "catalog": 1143,
+    "library": 733
+   }
+  },
+  {
+   "eid": "LANG-63",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب العالمي المترجم",
+     "name": "دون كيخوته",
+     "en": "Don Quixote",
+     "url": "https://standardebooks.org/ebooks/miguel-de-cervantes-saavedra/don-quixote",
+     "desc": "رواية الفارس الحالم وسانشو بانثا، تُعد أول رواية حديثة في الأدب الغربي.",
+     "country": "es",
+     "country_ar": "إسبانيا",
+     "lang": "en",
+     "lang_ar": "الإنجليزية (ترجمة)",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص والترجمة في الملك العام؛ إصدار Standard Ebooks محرَّر ومتاح تحت CC0. حقوق الترجمة منفصلة عن حقوق النص الأصلي.",
+     "lit": "novels",
+     "author": "ميغيل دي ثيربانتس",
+     "author_en": "Miguel de Cervantes",
+     "genre": "رواية",
+     "date": "١٦٠٥ و١٦١٥",
+     "orig_lang": "es",
+     "trans_lang": "en",
+     "translator": "جون أورمسبي (ترجمة إنجليزية)",
+     "source_name": "Standard Ebooks",
+     "source_url": "https://standardebooks.org/",
+     "read_url": "https://standardebooks.org/ebooks/miguel-de-cervantes-saavedra/don-quixote",
+     "download": "source",
+     "format": "ePub / Kindle / HTML",
+     "audience": "all",
+     "level": "high",
+     "about_author": "روائي إسباني (ت ١٦١٦).",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-63",
+     "secn": 16,
+     "tags": [
+      "الأدب العالمي المترجم",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "دون كيخوته",
+     "e": "Don Quixote",
+     "s": "lit",
+     "c": "novels",
+     "d": "رواية الفارس الحالم وسانشو بانثا، تُعد أول رواية حديثة في الأدب الغربي.",
+     "u": "https://standardebooks.org/ebooks/miguel-de-cervantes-saavedra/don-quixote",
+     "t": "عمل أدبي",
+     "l": "الإنجليزية (ترجمة)",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "standardebooks-org-ebooks-miguel-de-cervantes-saavedra-don-quixote"
+    }
+   },
+   "links": [
+    "standardebooks.org"
+   ],
+   "order": {
+    "catalog": 1044,
+    "library": 734
+   }
+  },
+  {
+   "eid": "LANG-64",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب العالمي المترجم",
+     "name": "الأوديسة",
+     "en": "The Odyssey",
+     "url": "https://standardebooks.org/ebooks/homer/the-odyssey",
+     "desc": "ملحمة عودة أوديسيوس إلى إيثاكا، أصل من أصول السرد في الأدب الإنساني.",
+     "country": "gr",
+     "country_ar": "اليونان",
+     "lang": "en",
+     "lang_ar": "الإنجليزية (ترجمة)",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص والترجمة في الملك العام؛ الإصدار تحت CC0.",
+     "lit": "classics",
+     "author": "هوميروس",
+     "author_en": "Homer",
+     "genre": "ملحمة شعرية",
+     "date": "القرن ٨ ق.م (تقديرًا)",
+     "orig_lang": "el",
+     "trans_lang": "en",
+     "translator": "وليام كولين براينت (ترجمة إنجليزية)",
+     "source_name": "Standard Ebooks",
+     "source_url": "https://standardebooks.org/",
+     "read_url": "https://standardebooks.org/ebooks/homer/the-odyssey",
+     "download": "source",
+     "format": "ePub / Kindle / HTML",
+     "audience": "all",
+     "level": "high",
+     "about_author": "شاعر يوناني تُنسب إليه الإلياذة والأوديسة.",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-64",
+     "secn": 16,
+     "tags": [
+      "الأدب العالمي المترجم",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "الأوديسة",
+     "e": "The Odyssey",
+     "s": "lit",
+     "c": "classics",
+     "d": "ملحمة عودة أوديسيوس إلى إيثاكا، أصل من أصول السرد في الأدب الإنساني.",
+     "u": "https://standardebooks.org/ebooks/homer/the-odyssey",
+     "t": "عمل أدبي",
+     "l": "الإنجليزية (ترجمة)",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "standardebooks-org-ebooks-homer-the-odyssey"
+    }
+   },
+   "links": [
+    "standardebooks.org"
+   ],
+   "order": {
+    "catalog": 1045,
+    "library": 735
+   }
+  },
+  {
+   "eid": "LANG-65",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الأدب العالمي المترجم",
+     "name": "الكوميديا الإلهية",
+     "en": "The Divine Comedy",
+     "url": "https://standardebooks.org/ebooks/dante-alighieri/the-divine-comedy",
+     "desc": "رحلة دانتي في الجحيم والمطهر والفردوس، حجر الأساس في الأدب الإيطالي والأوروبي.",
+     "country": "it",
+     "country_ar": "إيطاليا",
+     "lang": "en",
+     "lang_ar": "الإنجليزية (ترجمة)",
+     "type": "عمل أدبي",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "rights": "ملك عام",
+     "rights_code": "pd",
+     "rights_note": "النص والترجمة في الملك العام؛ الإصدار تحت CC0.",
+     "lit": "classics",
+     "author": "دانتي أليغييري",
+     "author_en": "Dante Alighieri",
+     "genre": "ملحمة شعرية",
+     "date": "نحو ١٣٢٠",
+     "orig_lang": "it",
+     "trans_lang": "en",
+     "translator": "هنري وادزورث لونغفلو (ترجمة إنجليزية)",
+     "source_name": "Standard Ebooks",
+     "source_url": "https://standardebooks.org/",
+     "read_url": "https://standardebooks.org/ebooks/dante-alighieri/the-divine-comedy",
+     "download": "source",
+     "format": "ePub / Kindle / HTML",
+     "audience": "all",
+     "level": "high",
+     "about_author": "شاعر إيطالي (ت ١٣٢١).",
+     "review": "2026-12-23",
+     "status3": "works",
+     "id": "LANG-65",
+     "secn": 16,
+     "tags": [
+      "الأدب العالمي المترجم",
+      "عمل أدبي",
+      "مجاني"
+     ],
+     "added": "2026-12-23"
+    },
+    "library": {
+     "n": "الكوميديا الإلهية",
+     "e": "The Divine Comedy",
+     "s": "lit",
+     "c": "classics",
+     "d": "رحلة دانتي في الجحيم والمطهر والفردوس، حجر الأساس في الأدب الإيطالي والأوروبي.",
+     "u": "https://standardebooks.org/ebooks/dante-alighieri/the-divine-comedy",
+     "t": "عمل أدبي",
+     "l": "الإنجليزية (ترجمة)",
+     "f": "مجاني",
+     "r": false,
+     "v": "2026-12-23",
+     "st": "تم التحقق",
+     "rights": "ملك عام",
+     "k": "عمل",
+     "id": "standardebooks-org-ebooks-dante-alighieri-the-divine-comedy"
+    }
+   },
+   "links": [
+    "standardebooks.org"
+   ],
+   "order": {
+    "catalog": 1046,
+    "library": 736
+   }
   }
  ],
  "counts": {
-  "entries": 1126,
-  "library_records": 699,
-  "catalog_records": 1126,
-  "matched_exact": 695,
+  "entries": 1164,
+  "library_records": 737,
+  "catalog_records": 1164,
+  "matched_exact": 733,
   "matched_by_name": 4,
   "library_only": 0,
-  "shared_link_groups": 12
+  "shared_link_groups": 17
  }
 }

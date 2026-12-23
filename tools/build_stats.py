@@ -104,7 +104,7 @@ def main(root):
         "free_basis_ar": ("%s من %s موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ "
                           "و%s مدفوع و%s غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها."
                           % (arn(lib_free), arn(len(lib_entries)), arn(lib_paid), arn(lib_unknown))),
-        "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٢ مكتبة متخصصة",
+        "scope_ar": ("المكتبة الرئيسية: أدوات ومراجع مجانية في %s مكتبة متخصصة" % arn(len(lib_v['sections']))),
         "updated": lib_v['meta'].get('updated'),
     }
 
@@ -143,6 +143,27 @@ def main(root):
         "built": m.get('built'),
         "daily": m.get('daily'),
     }
+
+
+    # ---------- literature library (/lit/): counted from the records themselves ----------
+    lit_recs = [r for r in cat_recs if r.get('lit')]
+    if lit_recs:
+        rc = collections.Counter(r.get('rights_code') for r in lit_recs)
+        last = max((r.get('review') or r.get('checked') or '') for r in lit_recs)
+        months_ar = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+        yy, mo, dd = last.split('-')
+        out['lit'] = {
+            "resources": len(lit_recs),
+            "sections": len(next(s for s in lib_v['sections'] if s.get('id') == 'lit').get('subs') or []),
+            "sections_with_records": len({r.get('lit') for r in lit_recs}),
+            "countries": len({r.get('country') for r in lit_recs if r.get('country')}),
+            "languages": len({r.get('lang') for r in lit_recs if r.get('lang')}),
+            "rights": {k: rc.get(k, 0) for k in ('pd', 'cc', 'licensed', 'read-only')},
+            "downloadable": sum(1 for r in lit_recs if r.get('download') == 'source'),
+            "last_check": last,
+            "last_check_ar": arn(int(dd)) + ' ' + months_ar[int(mo) - 1] + ' ' + arn(yy),
+            "scope_ar": "مكتبة الأدب والفكر والثقافة والإبداع: أعمال ومصادر أدبية وثقافية بلغات العالم",
+        }
 
     # ---------- latest check date across the catalog ----------
     checked = sorted(r.get('checked') for r in cat_recs if r.get('checked'))
@@ -250,8 +271,9 @@ def main(root):
         "count": len(lib_v['sections']) + 4,
         "resources": len(lib_recs) + isl_res + life_res + laws_res + opps_res,
         "subcategories": subs + isl_subs + life_subs,
-        "note_ar": ("الـ16 مكتبة: ١١ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات "
-                    "اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة."),
+        "note_ar": ("%s مكتبة: %s مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات "
+                    "اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة."
+                    % (arn(len(lib_v['sections']) + 4), arn(len(lib_v['sections'])))),
         "breakdown": [
             {"id": "core", "name_ar": "المكتبات الأساسية", "libraries": len(lib_v['sections']),
              "resources": len(lib_recs), "subcategories": subs, "source": CANON},

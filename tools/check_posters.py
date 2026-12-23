@@ -46,7 +46,9 @@ def main():
 
     for section in table:
         path = 'fb/lib-%s.jpg' % section
-        if section != 'earn' and path not in registry:
+        # 'earn' and 'lit' have no designed poster plate yet; their absence is
+        # declared here instead of being silently tolerated.
+        if section not in ('earn', 'lit') and path not in registry:
             bad.append('%s: صورة موجودة في البيانات وغير مسجّلة' % path)
 
     # 3. nothing that was retired may come back: no old github.io address, no

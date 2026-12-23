@@ -92,6 +92,21 @@ def data_lastmods(root):
             by_lib.setdefault(r.get('s'), []).append(d)
     for sid, dates in by_lib.items():
         out['%s.html' % sid] = max(dates)
+    try:
+        canon = json.load(open(os.path.join(root, 'data', 'canonical.json'), encoding='utf-8'))
+        by_lit = {}
+        for e in canon['entries']:
+            cv = e['views'].get('catalog') or {}
+            if cv.get('lit'):
+                d = (cv.get('review') or cv.get('checked') or '')[:10]
+                if d:
+                    by_lit.setdefault(cv['lit'], []).append(d)
+        for sid, dates in by_lit.items():
+            out['lit/s/%s.html' % sid] = max(dates)
+        if by_lit:
+            out['lit/index.html'] = max(max(v) for v in by_lit.values())
+    except Exception:
+        pass
     return out
 
 

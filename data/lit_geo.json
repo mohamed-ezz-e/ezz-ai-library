@@ -1,0 +1,560 @@
+{
+ "version": 1,
+ "note": "خريطة الدول واللغات لمكتبة الأدب. التوسع بإضافة صف هنا فقط: مفيش تعديل في الكود ولا في السجلات.",
+ "regions": [
+  {
+   "id": "arab",
+   "ar": "العالم العربي",
+   "en": "Arab World",
+   "countries": [
+    {
+     "code": "eg",
+     "ar": "مصر"
+    },
+    {
+     "code": "sa",
+     "ar": "السعودية"
+    },
+    {
+     "code": "ae",
+     "ar": "الإمارات"
+    },
+    {
+     "code": "kw",
+     "ar": "الكويت"
+    },
+    {
+     "code": "qa",
+     "ar": "قطر"
+    },
+    {
+     "code": "bh",
+     "ar": "البحرين"
+    },
+    {
+     "code": "om",
+     "ar": "عُمان"
+    },
+    {
+     "code": "ye",
+     "ar": "اليمن"
+    },
+    {
+     "code": "jo",
+     "ar": "الأردن"
+    },
+    {
+     "code": "lb",
+     "ar": "لبنان"
+    },
+    {
+     "code": "sy",
+     "ar": "سوريا"
+    },
+    {
+     "code": "iq",
+     "ar": "العراق"
+    },
+    {
+     "code": "ps",
+     "ar": "فلسطين"
+    },
+    {
+     "code": "sd",
+     "ar": "السودان"
+    },
+    {
+     "code": "ly",
+     "ar": "ليبيا"
+    },
+    {
+     "code": "tn",
+     "ar": "تونس"
+    },
+    {
+     "code": "dz",
+     "ar": "الجزائر"
+    },
+    {
+     "code": "ma",
+     "ar": "المغرب"
+    },
+    {
+     "code": "mr",
+     "ar": "موريتانيا"
+    }
+   ]
+  },
+  {
+   "id": "europe",
+   "ar": "أوروبا",
+   "en": "Europe",
+   "countries": [
+    {
+     "code": "fr",
+     "ar": "فرنسا"
+    },
+    {
+     "code": "gb",
+     "ar": "بريطانيا"
+    },
+    {
+     "code": "de",
+     "ar": "ألمانيا"
+    },
+    {
+     "code": "it",
+     "ar": "إيطاليا"
+    },
+    {
+     "code": "es",
+     "ar": "إسبانيا"
+    },
+    {
+     "code": "pt",
+     "ar": "البرتغال"
+    },
+    {
+     "code": "nl",
+     "ar": "هولندا"
+    },
+    {
+     "code": "be",
+     "ar": "بلجيكا"
+    },
+    {
+     "code": "ch",
+     "ar": "سويسرا"
+    },
+    {
+     "code": "at",
+     "ar": "النمسا"
+    },
+    {
+     "code": "se",
+     "ar": "السويد"
+    },
+    {
+     "code": "no",
+     "ar": "النرويج"
+    },
+    {
+     "code": "dk",
+     "ar": "الدنمارك"
+    },
+    {
+     "code": "fi",
+     "ar": "فنلندا"
+    },
+    {
+     "code": "pl",
+     "ar": "بولندا"
+    },
+    {
+     "code": "cz",
+     "ar": "التشيك"
+    },
+    {
+     "code": "gr",
+     "ar": "اليونان"
+    },
+    {
+     "code": "ie",
+     "ar": "أيرلندا"
+    },
+    {
+     "code": "ru",
+     "ar": "روسيا"
+    }
+   ]
+  },
+  {
+   "id": "asia",
+   "ar": "آسيا",
+   "en": "Asia",
+   "countries": [
+    {
+     "code": "tr",
+     "ar": "تركيا"
+    },
+    {
+     "code": "ir",
+     "ar": "إيران"
+    },
+    {
+     "code": "il",
+     "ar": "إسرائيل"
+    },
+    {
+     "code": "in",
+     "ar": "الهند"
+    },
+    {
+     "code": "pk",
+     "ar": "باكستان"
+    },
+    {
+     "code": "bd",
+     "ar": "بنغلاديش"
+    },
+    {
+     "code": "cn",
+     "ar": "الصين"
+    },
+    {
+     "code": "jp",
+     "ar": "اليابان"
+    },
+    {
+     "code": "kr",
+     "ar": "كوريا الجنوبية"
+    },
+    {
+     "code": "vn",
+     "ar": "فيتنام"
+    },
+    {
+     "code": "th",
+     "ar": "تايلاند"
+    },
+    {
+     "code": "id",
+     "ar": "إندونيسيا"
+    },
+    {
+     "code": "my",
+     "ar": "ماليزيا"
+    },
+    {
+     "code": "ph",
+     "ar": "الفلبين"
+    }
+   ]
+  },
+  {
+   "id": "africa",
+   "ar": "إفريقيا",
+   "en": "Africa",
+   "countries": [
+    {
+     "code": "ng",
+     "ar": "نيجيريا"
+    },
+    {
+     "code": "ke",
+     "ar": "كينيا"
+    },
+    {
+     "code": "et",
+     "ar": "إثيوبيا"
+    },
+    {
+     "code": "za",
+     "ar": "جنوب إفريقيا"
+    },
+    {
+     "code": "gh",
+     "ar": "غانا"
+    },
+    {
+     "code": "sn",
+     "ar": "السنغال"
+    },
+    {
+     "code": "tz",
+     "ar": "تنزانيا"
+    },
+    {
+     "code": "ug",
+     "ar": "أوغندا"
+    },
+    {
+     "code": "cm",
+     "ar": "الكاميرون"
+    },
+    {
+     "code": "zw",
+     "ar": "زيمبابوي"
+    }
+   ]
+  },
+  {
+   "id": "americas",
+   "ar": "الأمريكتان",
+   "en": "Americas",
+   "countries": [
+    {
+     "code": "us",
+     "ar": "الولايات المتحدة"
+    },
+    {
+     "code": "ca",
+     "ar": "كندا"
+    },
+    {
+     "code": "mx",
+     "ar": "المكسيك"
+    },
+    {
+     "code": "br",
+     "ar": "البرازيل"
+    },
+    {
+     "code": "ar",
+     "ar": "الأرجنتين"
+    },
+    {
+     "code": "cl",
+     "ar": "تشيلي"
+    },
+    {
+     "code": "co",
+     "ar": "كولومبيا"
+    },
+    {
+     "code": "pe",
+     "ar": "بيرو"
+    },
+    {
+     "code": "cu",
+     "ar": "كوبا"
+    },
+    {
+     "code": "ve",
+     "ar": "فنزويلا"
+    }
+   ]
+  },
+  {
+   "id": "oceania",
+   "ar": "أوقيانوسيا",
+   "en": "Oceania",
+   "countries": [
+    {
+     "code": "au",
+     "ar": "أستراليا"
+    },
+    {
+     "code": "nz",
+     "ar": "نيوزيلندا"
+    },
+    {
+     "code": "fj",
+     "ar": "فيجي"
+    },
+    {
+     "code": "pg",
+     "ar": "بابوا غينيا الجديدة"
+    },
+    {
+     "code": "ws",
+     "ar": "ساموا"
+    },
+    {
+     "code": "to",
+     "ar": "تونغا"
+    }
+   ]
+  }
+ ],
+ "languages": [
+  {
+   "code": "ar",
+   "ar": "العربية",
+   "native": "العربية",
+   "rtl": true
+  },
+  {
+   "code": "en",
+   "ar": "الإنجليزية",
+   "native": "English",
+   "rtl": false
+  },
+  {
+   "code": "fr",
+   "ar": "الفرنسية",
+   "native": "Français",
+   "rtl": false
+  },
+  {
+   "code": "es",
+   "ar": "الإسبانية",
+   "native": "Español",
+   "rtl": false
+  },
+  {
+   "code": "de",
+   "ar": "الألمانية",
+   "native": "Deutsch",
+   "rtl": false
+  },
+  {
+   "code": "it",
+   "ar": "الإيطالية",
+   "native": "Italiano",
+   "rtl": false
+  },
+  {
+   "code": "pt",
+   "ar": "البرتغالية",
+   "native": "Português",
+   "rtl": false
+  },
+  {
+   "code": "ru",
+   "ar": "الروسية",
+   "native": "Русский",
+   "rtl": false
+  },
+  {
+   "code": "zh",
+   "ar": "الصينية",
+   "native": "中文",
+   "rtl": false
+  },
+  {
+   "code": "ja",
+   "ar": "اليابانية",
+   "native": "日本語",
+   "rtl": false
+  },
+  {
+   "code": "ko",
+   "ar": "الكورية",
+   "native": "한국어",
+   "rtl": false
+  },
+  {
+   "code": "hi",
+   "ar": "الهندية",
+   "native": "हिन्दी",
+   "rtl": false
+  },
+  {
+   "code": "ur",
+   "ar": "الأردية",
+   "native": "اردو",
+   "rtl": true
+  },
+  {
+   "code": "bn",
+   "ar": "البنغالية",
+   "native": "বাংলা",
+   "rtl": false
+  },
+  {
+   "code": "fa",
+   "ar": "الفارسية",
+   "native": "فارسی",
+   "rtl": true
+  },
+  {
+   "code": "tr",
+   "ar": "التركية",
+   "native": "Türkçe",
+   "rtl": false
+  },
+  {
+   "code": "he",
+   "ar": "العبرية",
+   "native": "עברית",
+   "rtl": true
+  },
+  {
+   "code": "el",
+   "ar": "اليونانية",
+   "native": "Ελληνικά",
+   "rtl": false
+  },
+  {
+   "code": "la",
+   "ar": "اللاتينية",
+   "native": "Latina",
+   "rtl": false
+  },
+  {
+   "code": "sw",
+   "ar": "السواحيلية",
+   "native": "Kiswahili",
+   "rtl": false
+  },
+  {
+   "code": "am",
+   "ar": "الأمهرية",
+   "native": "አማርኛ",
+   "rtl": false
+  },
+  {
+   "code": "id",
+   "ar": "الإندونيسية",
+   "native": "Bahasa Indonesia",
+   "rtl": false
+  },
+  {
+   "code": "ms",
+   "ar": "الماليزية",
+   "native": "Bahasa Melayu",
+   "rtl": false
+  },
+  {
+   "code": "th",
+   "ar": "التايلاندية",
+   "native": "ไทย",
+   "rtl": false
+  },
+  {
+   "code": "vi",
+   "ar": "الفيتنامية",
+   "native": "Tiếng Việt",
+   "rtl": false
+  },
+  {
+   "code": "pl",
+   "ar": "البولندية",
+   "native": "Polski",
+   "rtl": false
+  },
+  {
+   "code": "nl",
+   "ar": "الهولندية",
+   "native": "Nederlands",
+   "rtl": false
+  },
+  {
+   "code": "sv",
+   "ar": "السويدية",
+   "native": "Svenska",
+   "rtl": false
+  },
+  {
+   "code": "no",
+   "ar": "النرويجية",
+   "native": "Norsk",
+   "rtl": false
+  },
+  {
+   "code": "da",
+   "ar": "الدنماركية",
+   "native": "Dansk",
+   "rtl": false
+  },
+  {
+   "code": "uk",
+   "ar": "الأوكرانية",
+   "native": "Українська",
+   "rtl": false
+  },
+  {
+   "code": "ind",
+   "ar": "لغات الشعوب الأصلية",
+   "native": "Indigenous languages",
+   "rtl": false
+  },
+  {
+   "code": "multi",
+   "ar": "متعدد اللغات",
+   "native": "Multilingual",
+   "rtl": false
+  }
+ ]
+}
