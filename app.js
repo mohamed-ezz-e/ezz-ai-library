@@ -124,6 +124,7 @@
         ' · <b>استخدام تجاري:</b> ' + (r.ff.comm === true ? 'مسموح' : r.ff.comm === false ? 'ممنوع' : 'مش مذكور') +
         (r.ff.src ? ' · <a href="' + esc(r.ff.src) + '" target="_blank" rel="noopener noreferrer nofollow">مصدر البيانات</a>' : '') +
         '</div>' : '') +
+      (!r.ff && r.terms ? '<div class="ffacts"><b>الشروط المجانية الحقيقية:</b> ' + esc(r.terms) + '</div>' : '') +
       (r.alt ? '<div class="alt-free">' + (r.alt.kind === 'cert' ? 'البديل المجاني للتعلم والتحضير: ' : 'البديل المجاني: ') + '<a href="' + esc(r.alt.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.alt.n) + '</a>' + (r.alt.kind === 'cert' ? ' — الشهادة نفسها برسوم' : '') + '</div>' : (r.alt_none ? '<div class="alt-free none">مفيش بديل مجاني مباشر</div>' : '')) +
       (r.dn ? '<div class="dead-note">الرابط الأصلي متوقف — استخدم النسخة المؤرشفة</div>' : '') +
       '<div class="rcard-foot"><a class="btn btn-primary js-open" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">فتح المصدر ↗</a>' +

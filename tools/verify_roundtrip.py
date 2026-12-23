@@ -39,7 +39,9 @@ def main(root):
     check('gen_views reproduces both view files byte-for-byte', r.returncode == 0,
           (r.stdout or r.stderr).strip().replace('\n', ' | ')[:160])
 
-    lib_proj = [entries[e]['views']['library'] for e in lib_v['order']]
+    sys.path.insert(0, 'tools')
+    from gen_views import library_records
+    lib_proj = library_records(canon)
     cat_proj = [entries[e]['views']['catalog'] for e in cat_v['order']]
     check('library records identical and in order', lib_proj == lib['resources'], '%d' % len(lib_proj))
     check('catalog records identical and in order', cat_proj == cat['records'], '%d' % len(cat_proj))
@@ -82,16 +84,16 @@ def main(root):
           and all(k in cat['records'][0] for k in ('id', 'sec', 'name', 'url', 'cost', 'status3')))
 
     expect = {
-        ('library', 'resources'): 686, ('library', 'sections'): 12, ('library', 'subcategories'): 102,
+        ('library', 'resources'): 687, ('library', 'sections'): 12, ('library', 'subcategories'): 102,
         # the totals the cover and the captions show: every library, not just the main one
-        ('libraries', 'count'): 16, ('libraries', 'resources'): 921, ('libraries', 'subcategories'): 134,
-        ('catalog', 'records'): 1090, ('catalog', 'sections'): 26, ('catalog', 'sections_live'): 26,
-        ('catalog', 'sections_partial'): 0, ('catalog', 'verified'): 965, ('catalog', 'checked'): 125,
-        ('catalog', 'link_works'): 1068, ('catalog', 'link_review'): 21, ('catalog', 'link_down'): 1,
+        ('libraries', 'count'): 16, ('libraries', 'resources'): 922, ('libraries', 'subcategories'): 134,
+        ('catalog', 'records'): 1091, ('catalog', 'sections'): 26, ('catalog', 'sections_live'): 26,
+        ('catalog', 'sections_partial'): 0, ('catalog', 'verified'): 966, ('catalog', 'checked'): 125,
+        ('catalog', 'link_works'): 1069, ('catalog', 'link_review'): 21, ('catalog', 'link_down'): 1,
         ('catalog', 'cost_free'): 628, ('catalog', 'cost_paid'): 33,
-        ('reconcile', 'exact_link_matches'): 682, ('reconcile', 'matched_by_name_only'): 4,
+        ('reconcile', 'exact_link_matches'): 683, ('reconcile', 'matched_by_name_only'): 4,
         ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 388,
-        ('reconcile', 'catalog_only_entries'): 404, ('reconcile', 'catalog_distinct_links'): 1070,
+        ('reconcile', 'catalog_only_entries'): 404, ('reconcile', 'catalog_distinct_links'): 1071,
         ('studies', 'sources'): 74, ('studies', 'prompts'): 71, ('studies', 'tools'): 16,
         ('studies', 'fields'): 5,
     }
