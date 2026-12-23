@@ -8,33 +8,33 @@
     "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
   "library": {
-    "resources": 547,
+    "resources": 593,
     "sections": 12,
-    "subcategories": 101,
+    "subcategories": 102,
     "free_share": 100,
-    "free_basis_ar": "كل الـ٥٤٧ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
+    "free_basis_ar": "كل الـ٥٩٣ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
     "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٢ مكتبة متخصصة",
     "updated": "2026-12-20",
     "ui_sections": 16,
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 956,
+    "records": 1002,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 829,
+    "verified": 875,
     "checked": 127,
     "pending_links": 54,
-    "link_works": 934,
+    "link_works": 980,
     "link_review": 21,
     "link_down": 1,
-    "cost_free": 571,
-    "cost_free_partial": 235,
+    "cost_free": 607,
+    "cost_free_partial": 246,
     "cost_paid": 33,
     "cost_conditional": 12,
-    "cost_unknown": 105,
+    "cost_unknown": 104,
     "scope_ar": "الفهرس الشامل: تعليم وتدريب ومنح ووظائف وقانون واستثمار في ٢٦ قسمًا",
     "built": "2026-12-15",
     "daily": {
@@ -49,10 +49,10 @@
     "last_check_ar": "٢٢ ديسمبر ٢٠٢٦"
   },
   "reconcile": {
-    "library_resources": 547,
-    "catalog_records": 956,
-    "catalog_distinct_links": 924,
-    "exact_link_matches": 543,
+    "library_resources": 593,
+    "catalog_records": 1002,
+    "catalog_distinct_links": 958,
+    "exact_link_matches": 589,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -70,7 +70,7 @@
   "pulse": {
     "window_start": "2026-12-16",
     "window_end": "2026-12-22",
-    "added_7d": 204,
+    "added_7d": 250,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
@@ -91,16 +91,16 @@
   },
   "libraries": {
     "count": 16,
-    "resources": 764,
-    "subcategories": 133,
+    "resources": 810,
+    "subcategories": 134,
     "note_ar": "الـ16 مكتبة: ١١ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
     "breakdown": [
       {
         "id": "core",
         "name_ar": "المكتبات الأساسية",
         "libraries": 12,
-        "resources": 547,
-        "subcategories": 101,
+        "resources": 593,
+        "subcategories": 102,
         "source": "data/canonical.json"
       },
       {

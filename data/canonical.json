@@ -98,6 +98,10 @@
       {
        "id": "templates",
        "title": "قوالب التصميم المجانية"
+      },
+      {
+       "id": "oss-video",
+       "title": "إنتاج الفيديو والموشن مفتوح المصدر"
       }
      ],
      "count": 39
@@ -983,6 +987,8 @@
     "EDU-0130",
     "AI-0093",
     "DEV-106",
+    "DEV-107",
+    "SEC-17",
     "AI-0113",
     "EDU-0131",
     "MGT-0201",
@@ -1048,7 +1054,16 @@
     "AI-128",
     "AI-129",
     "AI-130",
+    "AI-131",
+    "AI-132",
+    "AI-133",
+    "AI-134",
+    "AI-135",
+    "AI-136",
+    "AI-137",
     "LANG-043",
+    "LANG-44",
+    "BOOK-91",
     "ART-0022",
     "MGT-0205",
     "MGT-0206",
@@ -1061,12 +1076,47 @@
     "BOOK-88",
     "BOOK-89",
     "BOOK-90",
+    "BOOK-92",
     "EARN-0045",
     "MEDIA-0041",
     "MEDIA-42",
     "MEDIA-43",
+    "MEDIA-44",
+    "MEDIA-45",
+    "MEDIA-46",
+    "MEDIA-47",
+    "MEDIA-48",
+    "MEDIA-49",
+    "MEDIA-50",
+    "MEDIA-51",
+    "MEDIA-52",
+    "MEDIA-53",
+    "MEDIA-54",
+    "MEDIA-55",
+    "MEDIA-56",
+    "MEDIA-57",
+    "MEDIA-58",
+    "MEDIA-59",
+    "MEDIA-60",
+    "MEDIA-61",
     "PROD-0040",
     "EDU-0144",
+    "EDU-145",
+    "EDU-146",
+    "EDU-147",
+    "EDU-148",
+    "EDU-149",
+    "EDU-150",
+    "EDU-151",
+    "EDU-152",
+    "EDU-153",
+    "EDU-154",
+    "EDU-155",
+    "CRS-10",
+    "CRS-11",
+    "CRS-12",
+    "CRS-13",
+    "CRS-14",
     "ART-0023",
     "PROD-0041",
     "EARN-0046",
@@ -2130,6 +2180,11 @@
     "CRS-0007",
     "CRS-0008",
     "CRS-0009",
+    "CRS-10",
+    "CRS-11",
+    "CRS-12",
+    "CRS-13",
+    "CRS-14",
     "SCH-0001",
     "SCH-0002",
     "SCH-0003",
@@ -2603,6 +2658,7 @@
     "AI-110",
     "AI-111",
     "SEC-0016",
+    "SEC-17",
     "LANG-040",
     "LANG-041",
     "BOOK-085",
@@ -2697,7 +2753,15 @@
     "AI-128",
     "AI-129",
     "AI-130",
+    "AI-131",
+    "AI-132",
+    "AI-133",
+    "AI-134",
+    "AI-135",
+    "AI-136",
+    "AI-137",
     "LANG-043",
+    "LANG-44",
     "ART-0022",
     "MGT-0205",
     "MGT-0206",
@@ -2706,17 +2770,49 @@
     "MGT-0209",
     "DEV-0105",
     "DEV-106",
+    "DEV-107",
     "BOOK-0086",
     "BOOK-0087",
     "BOOK-88",
     "BOOK-89",
     "BOOK-90",
+    "BOOK-91",
+    "BOOK-92",
     "EARN-0045",
     "MEDIA-0041",
     "MEDIA-42",
     "MEDIA-43",
+    "MEDIA-44",
+    "MEDIA-45",
+    "MEDIA-46",
+    "MEDIA-47",
+    "MEDIA-48",
+    "MEDIA-49",
+    "MEDIA-50",
+    "MEDIA-51",
+    "MEDIA-52",
+    "MEDIA-53",
+    "MEDIA-54",
+    "MEDIA-55",
+    "MEDIA-56",
+    "MEDIA-57",
+    "MEDIA-58",
+    "MEDIA-59",
+    "MEDIA-60",
+    "MEDIA-61",
     "PROD-0040",
     "EDU-0144",
+    "EDU-145",
+    "EDU-146",
+    "EDU-147",
+    "EDU-148",
+    "EDU-149",
+    "EDU-150",
+    "EDU-151",
+    "EDU-152",
+    "EDU-153",
+    "EDU-154",
+    "EDU-155",
     "ART-0023",
     "PROD-0041",
     "EARN-0046",
@@ -3810,11 +3906,7 @@
      ],
      "added": "2026-12-15",
      "link_detail": "اتأكد ٢٠٢٦-١٢-٢٢: مفيش خطة مجانية على صفحة الأسعار، أرخص خطة ٢٩ دولار/شهر. البديل المجاني في المكتبة: ChatGPT — بيكتب نفس نوع النصوص التسويقية.",
-     "alt_free": {
-      "n": "ChatGPT",
-      "u": "https://chatgpt.com/",
-      "eid": "AI-0004"
-     }
+     "alt_none": true
     },
     "library": {
      "id": "copy-ai",
@@ -3831,11 +3923,7 @@
      "v": "2026-12-15",
      "st": "تم التحقق",
      "hot": false,
-     "alt": {
-      "n": "ChatGPT",
-      "u": "https://chatgpt.com/",
-      "eid": "AI-0004"
-     }
+     "alt_none": true
     }
    },
    "links": [
@@ -12283,13 +12371,13 @@
      "sub": "أدوات مفتوحة المصدر",
      "name": "Ollama",
      "url": "https://ollama.com/",
-     "desc": "تشغيل موديلات لغوية على جهازك بأمر واحد، من غير إنترنت ولا حساب ولا رصيد.",
+     "desc": "برنامج مجاني ومفتوح المصدر (رخصة MIT) بيشغّل نماذج لغوية مفتوحة على جهازك بأمر واحد، من غير حساب ولا مفتاح API ولا رصيد، وبرومبتاتك مش بتتخزن ومش بتستخدم للتدريب. بيحتاج جهاز قوي: حجم الموديل في الذاكرة بيكبر مع حجمه — المثال الرسمي في وثائقهم إن موديل llama3 بحجم 70B بياخد 42 جيجا، فالموديلات الكبيرة عايزة رام كبيرة وكارت رسومات، والصغيرة بتشتغل على جهاز عادي. النماذج بتتحمّل مرة واحدة وبعدها تشتغل أوفلاين.",
      "country": "global",
      "lang": "en",
-     "type": "أداة",
+     "type": "برنامج",
      "cost": "free",
      "checked": "2026-12-22",
-     "link": "carried",
+     "link": "works",
      "tier": "verified",
      "en": "Ollama",
      "id": "DEV-0070",
@@ -12301,10 +12389,11 @@
      "status3": "works",
      "tags": [
       "أدوات مفتوحة المصدر",
-      "أداة",
+      "برنامج",
       "مجاني"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "notes": "تحقق ٢٢ ديسمبر ٢٠٢٦: رخصة MIT من مستودع GitHub (١٩١٠٨٢ نجمة، آخر دفع نفس اليوم). حجم الذاكرة من صفحة الأسئلة الشائعة في docs.ollama.com."
     },
     "library": {
      "id": "ollama-com",
@@ -12312,13 +12401,13 @@
      "e": "Ollama",
      "s": "dev",
      "c": "open",
-     "d": "تشغيل موديلات لغوية على جهازك بأمر واحد، من غير إنترنت ولا حساب ولا رصيد.",
+     "d": "تشغيل نماذج لغوية مفتوحة على جهازك مجانًا (MIT). الخصوصية كاملة، لكن محتاج رام/كارت رسومات للموديلات الكبيرة.",
      "u": "https://ollama.com/",
-     "t": "أداة",
+     "t": "برنامج",
      "l": "إنجليزي",
-     "f": "مجاني بالكامل",
+     "f": "مفتوح المصدر",
      "r": false,
-     "v": "2026-12-15",
+     "v": "2026-12-22",
      "st": "تم التحقق",
      "hot": false
     }
@@ -15912,18 +16001,18 @@
     "catalog": {
      "sec": "EDU",
      "sub": "مهارات الأطفال",
-     "name": "كود دوت أورج",
+     "name": "كود دوت أورج (CodeAI)",
      "url": "https://code.org",
-     "desc": "مناهج برمجة مجانية كاملة من الحضانة إلى الثانوي، ودروس «ساعة البرمجة» بالعربية.",
+     "desc": "مناهج تعليم برمجة وذكاء اصطناعي مجانية بالكامل من منظمة غير ربحية (بقت اسمها CodeAI، وCode.org اسم قديم). المراحل: رياض الأطفال والابتدائي K–5 (أعمار ٥–١١) أنشطة برمجة بالبلوكات وفيديوهات؛ الإعدادي ٦–٨ منهج CS Discoveries وبديله الجديد AI Discoveries لعام ٢٠٢٦–٢٧؛ الثانوي ٩–١٢ منهج CS Principles السنوي وAI Foundations. وفيه «ساعة الذكاء الاصطناعي» (كانت ساعة البرمجة) أنشطة ساعة مجانية لكل الصفوف. الموقع له نسخة عربية كاملة على code.org/ar. ملاحظة: كتالوج \"Online courses\" فيه كورسات تانية مجانية ومدفوعة، لكن المنهج الأساسي مجاني.",
      "country": "global",
      "lang": "multi",
      "type": "دورة",
      "cost": "free",
      "accr": "منظمة غير هادئة الربح",
      "checked": "2026-12-22",
-     "link": "carried",
+     "link": "works",
      "tier": "verified",
-     "en": "Code.org",
+     "en": "CodeAI (formerly Code.org)",
      "id": "EDU-0027",
      "secn": 4,
      "cost_ar": "مجاني",
@@ -15936,21 +16025,22 @@
       "دورة",
       "مجاني"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "notes": "تحقق ٢٢ ديسمبر ٢٠٢٦: الموقع اتغير اسمه لـCodeAI، والنسخة العربية شغالة على code.org/ar. CS Discoveries لسه منشور لكن صفحته بتنصح بـAI Discoveries للعام الدراسي ٢٠٢٦–٢٧."
     },
     "library": {
      "id": "code-org",
-     "n": "كود دوت أورج",
-     "e": "Code.org",
+     "n": "كود دوت أورج (CodeAI)",
+     "e": "CodeAI (formerly Code.org)",
      "s": "education",
      "c": "kids",
-     "d": "مناهج برمجة مجانية للمدارس والأطفال.",
+     "d": "مناهج برمجة وذكاء اصطناعي مجانية من الروضة للثانوي (K–5 و٦–٨ و٩–١٢)، بالعربي، مع «ساعة الذكاء الاصطناعي». منظمة غير ربحية.",
      "u": "https://code.org",
      "t": "دورة",
      "l": "متعدد",
      "f": "مجاني بالكامل",
      "r": false,
-     "v": "2026-12-15",
+     "v": "2026-12-22",
      "st": "تم التحقق",
      "hot": false
     }
@@ -21513,34 +21603,35 @@
      "sec": "CRS",
      "sub": "فرص متحققة من بوابة الفرص",
      "name": "مقدمة في الأمن السيبراني — Cisco Networking Academy",
-     "url": "https://www.netacad.com/courses/cybersecurity/introduction-cybersecurity",
-     "desc": "دورة تمهيدية مجانية من أكاديمية سيسكو تشرح أساسيات الأمن السيبراني وحماية الحياة الرقمية الشخصية وأكبر التحديات الأمنية التي تواجه الشركات والحكومات، وهي جزء من مسار محلل أمن سيبراني مبتدئ.",
+     "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+     "desc": "دورة تمهيدية مجانية من أكاديمية سيسكو: ٦ ساعات و٧ معامل عملية، للمبتدئين، ذاتية التعلم ومتاحة بالعربي. بتشرح أساسيات الأمن السيبراني وحماية الحياة الرقمية الشخصية وأكبر التحديات الأمنية اللي بتواجه الشركات والحكومات، وهي جزء من مسار محلل أمن سيبراني مبتدئ.",
      "country": "global",
      "lang": "ar",
      "type": "دورة",
-     "cost": "unknown",
+     "cost": "free",
      "terms": "إنشاء حساب في أكاديمية سيسكو للتسجيل في الدورة · المستندات: لا مستندات مطلوبة",
      "checked": "2026-12-22",
-     "link": "carried",
+     "link": "works",
      "tier": "verified",
-     "notes": "لم تُنشر ساعات الدورة على الصفحة التي روجعت، فتُركت فارغة بدلًا من تقديرها.؛ الشهادة ليست شهادة مهنية معتمدة من Cisco (CCST) — هذه دورة إتمام.",
+     "notes": "المدة ٦ ساعات و٧ معامل من صفحة الكورس الرسمية في ٢٢ ديسمبر ٢٠٢٦. المجاني: الكورس نفسه + البادجات الرقمية (سيسكو بتقدمها مجانًا عبر Credly). المدفوع: شهادة مهنية زي CCST مش جزء من الكورس — الدورة إتمام وبادج، مش شهادة معتمدة.",
      "en": "Introduction to Cybersecurity — Cisco Networking Academy",
      "id": "CRS-0005",
      "secn": 7,
-     "cost_ar": "غير محدد",
+     "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "العربية",
      "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
       "فرص متحققة من بوابة الفرص",
-      "دورة"
+      "دورة",
+      "مجاني"
      ],
      "added": "2026-12-15"
     }
    },
    "links": [
-    "netacad.com/courses/cybersecurity/introduction-cybersecurity"
+    "netacad.com/courses/introduction-to-cybersecurity"
    ],
    "order": {
     "catalog": 354
@@ -21749,7 +21840,7 @@
     "campuschina.org"
    ],
    "order": {
-    "catalog": 359
+    "catalog": 364
    }
   },
   {
@@ -21794,7 +21885,7 @@
     "eservices.cdm.edu.eg"
    ],
    "order": {
-    "catalog": 360
+    "catalog": 365
    }
   },
   {
@@ -21839,7 +21930,7 @@
     "turkiyeburslari.gov.tr"
    ],
    "order": {
-    "catalog": 361
+    "catalog": 366
    }
   },
   {
@@ -21884,7 +21975,7 @@
     "apply.stipendiumhungaricum.hu"
    ],
    "order": {
-    "catalog": 362
+    "catalog": 367
    }
   },
   {
@@ -21929,7 +22020,7 @@
     "application.epog.eu"
    ],
    "order": {
-    "catalog": 363
+    "catalog": 368
    }
   },
   {
@@ -21975,7 +22066,7 @@
     "apply.kaust.edu.sa/apply"
    ],
    "order": {
-    "catalog": 364
+    "catalog": 369
    }
   },
   {
@@ -22017,7 +22108,7 @@
     "fulbright.org"
    ],
    "order": {
-    "catalog": 365
+    "catalog": 370
    }
   },
   {
@@ -22057,7 +22148,7 @@
     "erasmus-plus.ec.europa.eu"
    ],
    "order": {
-    "catalog": 366
+    "catalog": 371
    }
   },
   {
@@ -22097,7 +22188,7 @@
     "education.ec.europa.eu/study-in-europe"
    ],
    "order": {
-    "catalog": 367
+    "catalog": 372
    }
   },
   {
@@ -22139,7 +22230,7 @@
     "campusfrance.org/en"
    ],
    "order": {
-    "catalog": 368
+    "catalog": 373
    }
   },
   {
@@ -22180,7 +22271,7 @@
     "studyinjapan.go.jp/en"
    ],
    "order": {
-    "catalog": 369
+    "catalog": 374
    }
   },
   {
@@ -22222,7 +22313,7 @@
     "studyinkorea.go.kr"
    ],
    "order": {
-    "catalog": 370
+    "catalog": 375
    }
   },
   {
@@ -22264,7 +22355,7 @@
     "cscuk.fcdo.gov.uk"
    ],
    "order": {
-    "catalog": 371
+    "catalog": 376
    }
   },
   {
@@ -22306,7 +22397,7 @@
     "educationusa.state.gov"
    ],
    "order": {
-    "catalog": 372
+    "catalog": 377
    }
   },
   {
@@ -22349,7 +22440,7 @@
     "worldbank.org/ext/en/careers/talent-programs/wbg-pioneers"
    ],
    "order": {
-    "catalog": 373
+    "catalog": 378
    }
   },
   {
@@ -22392,7 +22483,7 @@
     "nti.sci.eg"
    ],
    "order": {
-    "catalog": 374
+    "catalog": 379
    }
   },
   {
@@ -22437,7 +22528,7 @@
     "linkedin.com/jobs"
    ],
    "order": {
-    "catalog": 375
+    "catalog": 380
    }
   },
   {
@@ -22482,7 +22573,7 @@
     "wellfound.com/jobs"
    ],
    "order": {
-    "catalog": 376
+    "catalog": 381
    }
   },
   {
@@ -22547,8 +22638,8 @@
     "remoteok.com"
    ],
    "order": {
-    "catalog": 377,
-    "library": 474
+    "catalog": 382,
+    "library": 476
    },
    "group": "remoteok.com"
   },
@@ -22614,8 +22705,8 @@
     "remotive.com"
    ],
    "order": {
-    "catalog": 378,
-    "library": 499
+    "catalog": 383,
+    "library": 501
    },
    "group": "remotive.com"
   },
@@ -22657,7 +22748,7 @@
     "egywork.labour.gov.eg"
    ],
    "order": {
-    "catalog": 379
+    "catalog": 384
    }
   },
   {
@@ -22697,7 +22788,7 @@
     "eures.europa.eu"
    ],
    "order": {
-    "catalog": 380
+    "catalog": 385
    }
   },
   {
@@ -22737,7 +22828,7 @@
     "careers.un.org"
    ],
    "order": {
-    "catalog": 381
+    "catalog": 386
    }
   },
   {
@@ -22775,7 +22866,7 @@
     "reliefweb.int/jobs"
    ],
    "order": {
-    "catalog": 382
+    "catalog": 387
    }
   },
   {
@@ -22814,7 +22905,7 @@
     "gulftalent.com"
    ],
    "order": {
-    "catalog": 383
+    "catalog": 388
    }
   },
   {
@@ -22879,8 +22970,8 @@
     "peopleperhour.com"
    ],
    "order": {
-    "catalog": 384,
-    "library": 478
+    "catalog": 389,
+    "library": 480
    },
    "group": "peopleperhour.com"
   },
@@ -22924,7 +23015,7 @@
     "msme.eg"
    ],
    "order": {
-    "catalog": 385
+    "catalog": 390
    }
   },
   {
@@ -22967,7 +23058,7 @@
     "itida.gov.eg"
    ],
    "order": {
-    "catalog": 386
+    "catalog": 391
    }
   },
   {
@@ -23028,7 +23119,7 @@
     "flat6labs.com"
    ],
    "order": {
-    "catalog": 387,
+    "catalog": 392,
     "library": 218
    },
    "group": "flat6labs.com"
@@ -23074,7 +23165,7 @@
     "sba.gov"
    ],
    "order": {
-    "catalog": 388
+    "catalog": 393
    }
   },
   {
@@ -23115,7 +23206,7 @@
     "f6s.com"
    ],
    "order": {
-    "catalog": 389
+    "catalog": 394
    }
   },
   {
@@ -23156,7 +23247,7 @@
     "crunchbase.com"
    ],
    "order": {
-    "catalog": 390
+    "catalog": 395
    }
   },
   {
@@ -23199,7 +23290,7 @@
     "angellist.com"
    ],
    "order": {
-    "catalog": 391
+    "catalog": 396
    }
   },
   {
@@ -23243,7 +23334,7 @@
     "ycombinator.com"
    ],
    "order": {
-    "catalog": 392
+    "catalog": 397
    }
   },
   {
@@ -23287,7 +23378,7 @@
     "techstars.com"
    ],
    "order": {
-    "catalog": 393
+    "catalog": 398
    }
   },
   {
@@ -23331,7 +23422,7 @@
     "/law/labour.html"
    ],
    "order": {
-    "catalog": 394
+    "catalog": 399
    }
   },
   {
@@ -23375,7 +23466,7 @@
     "/law/social.html"
    ],
    "order": {
-    "catalog": 395
+    "catalog": 400
    }
   },
   {
@@ -23419,7 +23510,7 @@
     "/law/socialer.html"
    ],
    "order": {
-    "catalog": 396
+    "catalog": 401
    }
   },
   {
@@ -23460,7 +23551,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 397
+    "catalog": 402
    }
   },
   {
@@ -23501,7 +23592,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 398
+    "catalog": 403
    }
   },
   {
@@ -23542,7 +23633,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 399
+    "catalog": 404
    }
   },
   {
@@ -23583,7 +23674,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 400
+    "catalog": 405
    }
   },
   {
@@ -23627,7 +23718,7 @@
     "/law/localreg.html"
    ],
    "order": {
-    "catalog": 401
+    "catalog": 406
    }
   },
   {
@@ -23671,7 +23762,7 @@
     "/law/civil.html"
    ],
    "order": {
-    "catalog": 402
+    "catalog": 407
    }
   },
   {
@@ -23715,7 +23806,7 @@
     "/law/civilreg.html"
    ],
    "order": {
-    "catalog": 403
+    "catalog": 408
    }
   },
   {
@@ -23756,7 +23847,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 404
+    "catalog": 409
    }
   },
   {
@@ -23797,7 +23888,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 405
+    "catalog": 410
    }
   },
   {
@@ -23838,7 +23929,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 406
+    "catalog": 411
    }
   },
   {
@@ -23882,7 +23973,7 @@
     "/law/childreg.html"
    ],
    "order": {
-    "catalog": 407
+    "catalog": 412
    }
   },
   {
@@ -23923,7 +24014,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 408
+    "catalog": 413
    }
   },
   {
@@ -23967,7 +24058,7 @@
     "/law/financereg.html"
    ],
    "order": {
-    "catalog": 409
+    "catalog": 414
    }
   },
   {
@@ -24008,7 +24099,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 410
+    "catalog": 415
    }
   },
   {
@@ -24052,7 +24143,7 @@
     "/law/vatreg.html"
    ],
    "order": {
-    "catalog": 411
+    "catalog": 416
    }
   },
   {
@@ -24093,7 +24184,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 412
+    "catalog": 417
    }
   },
   {
@@ -24137,7 +24228,7 @@
     "/law/incometaxreg.html"
    ],
    "order": {
-    "catalog": 413
+    "catalog": 418
    }
   },
   {
@@ -24178,7 +24269,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 414
+    "catalog": 419
    }
   },
   {
@@ -24219,7 +24310,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 415
+    "catalog": 420
    }
   },
   {
@@ -24260,7 +24351,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 416
+    "catalog": 421
    }
   },
   {
@@ -24304,7 +24395,7 @@
     "/law/shopsreg.html"
    ],
    "order": {
-    "catalog": 417
+    "catalog": 422
    }
   },
   {
@@ -24345,7 +24436,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 418
+    "catalog": 423
    }
   },
   {
@@ -24389,7 +24480,7 @@
     "/law/taxprocreg.html"
    ],
    "order": {
-    "catalog": 419
+    "catalog": 424
    }
   },
   {
@@ -24433,7 +24524,7 @@
     "/law/labourdecrees.html"
    ],
    "order": {
-    "catalog": 420
+    "catalog": 425
    },
    "group": "/law/labourdecrees.html"
   },
@@ -24478,7 +24569,7 @@
     "/law/labourdecrees.html"
    ],
    "order": {
-    "catalog": 421
+    "catalog": 426
    },
    "group": "/law/labourdecrees.html"
   },
@@ -24523,7 +24614,7 @@
     "/law/socialdecrees.html"
    ],
    "order": {
-    "catalog": 422
+    "catalog": 427
    },
    "group": "/law/socialdecrees.html"
   },
@@ -24568,7 +24659,7 @@
     "/law/socialdecrees.html"
    ],
    "order": {
-    "catalog": 423
+    "catalog": 428
    },
    "group": "/law/socialdecrees.html"
   },
@@ -24613,7 +24704,7 @@
     "/law/socialdecrees.html"
    ],
    "order": {
-    "catalog": 424
+    "catalog": 429
    },
    "group": "/law/socialdecrees.html"
   },
@@ -24658,7 +24749,7 @@
     "/law/socialdecrees.html"
    ],
    "order": {
-    "catalog": 425
+    "catalog": 430
    },
    "group": "/law/socialdecrees.html"
   },
@@ -24703,7 +24794,7 @@
     "/law/labourdecrees.html"
    ],
    "order": {
-    "catalog": 426
+    "catalog": 431
    },
    "group": "/law/labourdecrees.html"
   },
@@ -24745,7 +24836,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 427
+    "catalog": 432
    }
   },
   {
@@ -24787,7 +24878,7 @@
     "elpai.idsc.gov.eg"
    ],
    "order": {
-    "catalog": 428
+    "catalog": 433
    }
   },
   {
@@ -24828,7 +24919,7 @@
     "elpai.idsc.gov.eg/generalsearch/legaldatabases?tab=legislation"
    ],
    "order": {
-    "catalog": 429
+    "catalog": 434
    }
   },
   {
@@ -24872,7 +24963,7 @@
     "alamiria.com/sec/home"
    ],
    "order": {
-    "catalog": 430
+    "catalog": 435
    }
   },
   {
@@ -24913,7 +25004,7 @@
     "mof.gov.eg/ar/legislation/legislation"
    ],
    "order": {
-    "catalog": 431
+    "catalog": 436
    }
   },
   {
@@ -24954,7 +25045,7 @@
     "laweg.net"
    ],
    "order": {
-    "catalog": 432
+    "catalog": 437
    }
   },
   {
@@ -24998,7 +25089,7 @@
     "parliament.gov.eg"
    ],
    "order": {
-    "catalog": 433
+    "catalog": 438
    }
   },
   {
@@ -25042,7 +25133,7 @@
     "esc.gov.eg"
    ],
    "order": {
-    "catalog": 434
+    "catalog": 439
    }
   },
   {
@@ -25082,7 +25173,7 @@
     "dar-alifta.org/ar"
    ],
    "order": {
-    "catalog": 435
+    "catalog": 440
    }
   },
   {
@@ -25123,7 +25214,7 @@
     "cc.gov.eg"
    ],
    "order": {
-    "catalog": 436
+    "catalog": 441
    }
   },
   {
@@ -25163,7 +25254,7 @@
     "elpai.idsc.gov.eg/services"
    ],
    "order": {
-    "catalog": 437
+    "catalog": 442
    }
   },
   {
@@ -25211,7 +25302,7 @@
     "sis.gov.eg"
    ],
    "order": {
-    "catalog": 438
+    "catalog": 443
    }
   },
   {
@@ -25256,7 +25347,7 @@
     "cabinet.gov.eg"
    ],
    "order": {
-    "catalog": 439
+    "catalog": 444
    }
   },
   {
@@ -25300,7 +25391,7 @@
     "momp.gov.eg"
    ],
    "order": {
-    "catalog": 440
+    "catalog": 445
    }
   },
   {
@@ -25344,7 +25435,7 @@
     "moj.gov.eg"
    ],
    "order": {
-    "catalog": 441
+    "catalog": 446
    }
   },
   {
@@ -25389,7 +25480,7 @@
     "msit.gov.eg"
    ],
    "order": {
-    "catalog": 442
+    "catalog": 447
    }
   },
   {
@@ -25434,7 +25525,7 @@
     "mcit.gov.eg"
    ],
    "order": {
-    "catalog": 443
+    "catalog": 448
    }
   },
   {
@@ -25479,7 +25570,7 @@
     "petroleum.gov.eg"
    ],
    "order": {
-    "catalog": 444
+    "catalog": 449
    }
   },
   {
@@ -25523,7 +25614,7 @@
     "mhuc.gov.eg"
    ],
    "order": {
-    "catalog": 445
+    "catalog": 450
    }
   },
   {
@@ -25568,7 +25659,7 @@
     "civilaviation.gov.eg"
    ],
    "order": {
-    "catalog": 446
+    "catalog": 451
    }
   },
   {
@@ -25613,7 +25704,7 @@
     "moa.gov.eg"
    ],
    "order": {
-    "catalog": 447
+    "catalog": 452
    }
   },
   {
@@ -25659,7 +25750,7 @@
     "moss.gov.eg"
    ],
    "order": {
-    "catalog": 448
+    "catalog": 453
    },
    "group": "moss.gov.eg"
   },
@@ -25704,7 +25795,7 @@
     "moc.gov.eg"
    ],
    "order": {
-    "catalog": 449
+    "catalog": 454
    }
   },
   {
@@ -25749,7 +25840,7 @@
     "mota.gov.eg"
    ],
    "order": {
-    "catalog": 450
+    "catalog": 455
    }
   },
   {
@@ -25794,7 +25885,7 @@
     "emys.gov.eg"
    ],
    "order": {
-    "catalog": 451
+    "catalog": 456
    }
   },
   {
@@ -25839,7 +25930,7 @@
     "mld.gov.eg"
    ],
    "order": {
-    "catalog": 452
+    "catalog": 457
    }
   },
   {
@@ -25884,7 +25975,7 @@
     "eeaa.gov.eg"
    ],
    "order": {
-    "catalog": 453
+    "catalog": 458
    }
   },
   {
@@ -25933,7 +26024,7 @@
     "psm.gov.eg"
    ],
    "order": {
-    "catalog": 454
+    "catalog": 459
    }
   },
   {
@@ -25979,7 +26070,7 @@
     "digital.gov.eg"
    ],
    "order": {
-    "catalog": 455
+    "catalog": 460
    }
   },
   {
@@ -26025,7 +26116,7 @@
     "jobs.caoa.gov.eg"
    ],
    "order": {
-    "catalog": 456
+    "catalog": 461
    }
   },
   {
@@ -26071,7 +26162,7 @@
     "shakwa.eg"
    ],
    "order": {
-    "catalog": 457
+    "catalog": 462
    }
   },
   {
@@ -26116,7 +26207,7 @@
     "mfa.gov.eg/ar"
    ],
    "order": {
-    "catalog": 458
+    "catalog": 463
    }
   },
   {
@@ -26161,7 +26252,7 @@
     "moi.gov.eg"
    ],
    "order": {
-    "catalog": 459
+    "catalog": 464
    }
   },
   {
@@ -26206,7 +26297,7 @@
     "mohp.gov.eg"
    ],
    "order": {
-    "catalog": 460
+    "catalog": 465
    }
   },
   {
@@ -26251,7 +26342,7 @@
     "mot.gov.eg"
    ],
    "order": {
-    "catalog": 461
+    "catalog": 466
    }
   },
   {
@@ -26297,7 +26388,7 @@
     "stdf.eg"
    ],
    "order": {
-    "catalog": 462
+    "catalog": 467
    }
   },
   {
@@ -26360,7 +26451,7 @@
     "coursera.org"
    ],
    "order": {
-    "catalog": 463,
+    "catalog": 468,
     "library": 235
    }
   },
@@ -26423,7 +26514,7 @@
     "ocw.mit.edu"
    ],
    "order": {
-    "catalog": 464,
+    "catalog": 469,
     "library": 236
    }
   },
@@ -26486,7 +26577,7 @@
     "edx.org"
    ],
    "order": {
-    "catalog": 465,
+    "catalog": 470,
     "library": 237
    }
   },
@@ -26548,7 +26639,7 @@
     "open.edu/openlearn"
    ],
    "order": {
-    "catalog": 466,
+    "catalog": 471,
     "library": 238
    }
   },
@@ -26610,7 +26701,7 @@
     "saylor.org"
    ],
    "order": {
-    "catalog": 467,
+    "catalog": 472,
     "library": 239
    }
   },
@@ -26669,7 +26760,7 @@
     "olc.worldbank.org"
    ],
    "order": {
-    "catalog": 468,
+    "catalog": 473,
     "library": 240
    }
   },
@@ -26728,7 +26819,7 @@
     "unitar.org"
    ],
    "order": {
-    "catalog": 469,
+    "catalog": 474,
     "library": 241
    }
   },
@@ -26789,7 +26880,7 @@
     "sdglearn.org"
    ],
    "order": {
-    "catalog": 470,
+    "catalog": 475,
     "library": 242
    }
   },
@@ -26849,7 +26940,7 @@
     "capmas.gov.eg"
    ],
    "order": {
-    "catalog": 471,
+    "catalog": 476,
     "library": 243
    }
   },
@@ -26911,7 +27002,7 @@
     "egypt.gov.eg"
    ],
    "order": {
-    "catalog": 472,
+    "catalog": 477,
     "library": 244
    }
   },
@@ -26974,7 +27065,7 @@
     "mped.gov.eg"
    ],
    "order": {
-    "catalog": 473,
+    "catalog": 478,
     "library": 245
    }
   },
@@ -27033,7 +27124,7 @@
     "ccl.org"
    ],
    "order": {
-    "catalog": 474,
+    "catalog": 479,
     "library": 246
    }
   },
@@ -27095,7 +27186,7 @@
     "shrm.org"
    ],
    "order": {
-    "catalog": 475,
+    "catalog": 480,
     "library": 247
    }
   },
@@ -27157,7 +27248,7 @@
     "ilo.org"
    ],
    "order": {
-    "catalog": 476,
+    "catalog": 481,
     "library": 248
    }
   },
@@ -27216,7 +27307,7 @@
     "asq.org"
    ],
    "order": {
-    "catalog": 477,
+    "catalog": 482,
     "library": 249
    }
   },
@@ -27275,7 +27366,7 @@
     "iso.org"
    ],
    "order": {
-    "catalog": 478,
+    "catalog": 483,
     "library": 250
    }
   },
@@ -27334,7 +27425,7 @@
     "nist.gov/baldrige"
    ],
    "order": {
-    "catalog": 479,
+    "catalog": 484,
     "library": 251
    }
   },
@@ -27393,7 +27484,7 @@
     "efqm.org"
    ],
    "order": {
-    "catalog": 480,
+    "catalog": 485,
     "library": 252
    }
   },
@@ -27452,7 +27543,7 @@
     "balancedscorecard.org"
    ],
    "order": {
-    "catalog": 481,
+    "catalog": 486,
     "library": 253
    }
   },
@@ -27511,7 +27602,7 @@
     "coso.org"
    ],
    "order": {
-    "catalog": 482,
+    "catalog": 487,
     "library": 254
    }
   },
@@ -27570,7 +27661,7 @@
     "iso.org/iso-31000-risk-management.html"
    ],
    "order": {
-    "catalog": 483,
+    "catalog": 488,
     "library": 255
    }
   },
@@ -27634,7 +27725,7 @@
     "mof.gov.eg"
    ],
    "order": {
-    "catalog": 484,
+    "catalog": 489,
     "library": 256
    }
   },
@@ -27692,7 +27783,7 @@
     "bernardmarr.com"
    ],
    "order": {
-    "catalog": 485,
+    "catalog": 490,
     "library": 257
    }
   },
@@ -27751,7 +27842,7 @@
     "data.oecd.org"
    ],
    "order": {
-    "catalog": 486,
+    "catalog": 491,
     "library": 258
    }
   },
@@ -27810,7 +27901,7 @@
     "kpi.org"
    ],
    "order": {
-    "catalog": 487,
+    "catalog": 492,
     "library": 259
    }
   },
@@ -27869,7 +27960,7 @@
     "transparency.org"
    ],
    "order": {
-    "catalog": 488,
+    "catalog": 493,
     "library": 260
    }
   },
@@ -27928,7 +28019,7 @@
     "publicadministration.un.org/egovkb"
    ],
    "order": {
-    "catalog": 489,
+    "catalog": 494,
     "library": 261
    }
   },
@@ -27987,7 +28078,7 @@
     "theiia.org"
    ],
    "order": {
-    "catalog": 490,
+    "catalog": 495,
     "library": 262
    }
   },
@@ -28046,7 +28137,7 @@
     "oecd.org"
    ],
    "order": {
-    "catalog": 491,
+    "catalog": 496,
     "library": 263
    }
   },
@@ -28087,7 +28178,7 @@
     "hbr.org"
    ],
    "order": {
-    "catalog": 492
+    "catalog": 497
    }
   },
   {
@@ -28126,7 +28217,7 @@
     "atlassian.com/team-playbook"
    ],
    "order": {
-    "catalog": 493
+    "catalog": 498
    }
   },
   {
@@ -28170,7 +28261,7 @@
     "cbe.org.eg"
    ],
    "order": {
-    "catalog": 494
+    "catalog": 499
    }
   },
   {
@@ -28212,7 +28303,7 @@
     "egx.com.eg"
    ],
    "order": {
-    "catalog": 495
+    "catalog": 500
    }
   },
   {
@@ -28256,7 +28347,7 @@
     "fra.gov.eg"
    ],
    "order": {
-    "catalog": 496
+    "catalog": 501
    }
   },
   {
@@ -28299,7 +28390,7 @@
     "worldbank.org"
    ],
    "order": {
-    "catalog": 497
+    "catalog": 502
    }
   },
   {
@@ -28342,7 +28433,7 @@
     "investor.gov"
    ],
    "order": {
-    "catalog": 498
+    "catalog": 503
    }
   },
   {
@@ -28384,7 +28475,7 @@
     "tradingview.com"
    ],
    "order": {
-    "catalog": 499
+    "catalog": 504
    }
   },
   {
@@ -28428,7 +28519,7 @@
     "lseg.com/en/data-analytics/products/workspace"
    ],
    "order": {
-    "catalog": 500
+    "catalog": 505
    }
   },
   {
@@ -28488,7 +28579,7 @@
     "skillshop.withgoogle.com"
    ],
    "order": {
-    "catalog": 501,
+    "catalog": 506,
     "library": 197
    }
   },
@@ -28546,7 +28637,7 @@
     "analytics.google.com/analytics/academy"
    ],
    "order": {
-    "catalog": 502,
+    "catalog": 507,
     "library": 198
    }
   },
@@ -28604,7 +28695,7 @@
     "semrush.com/academy"
    ],
    "order": {
-    "catalog": 503,
+    "catalog": 508,
     "library": 199
    }
   },
@@ -28662,7 +28753,7 @@
     "ahrefs.com/blog"
    ],
    "order": {
-    "catalog": 504,
+    "catalog": 509,
     "library": 200
    }
   },
@@ -28726,7 +28817,7 @@
     "facebook.com/business/learn"
    ],
    "order": {
-    "catalog": 505,
+    "catalog": 510,
     "library": 201
    }
   },
@@ -28787,7 +28878,7 @@
     "academy.hubspot.com"
    ],
    "order": {
-    "catalog": 506,
+    "catalog": 511,
     "library": 202
    }
   },
@@ -28845,7 +28936,7 @@
     "google.com/business"
    ],
    "order": {
-    "catalog": 507,
+    "catalog": 512,
     "library": 203
    }
   },
@@ -28903,7 +28994,7 @@
     "woocommerce.com"
    ],
    "order": {
-    "catalog": 508,
+    "catalog": 513,
     "library": 204
    }
   },
@@ -28961,7 +29052,7 @@
     "wix.com"
    ],
    "order": {
-    "catalog": 509,
+    "catalog": 514,
     "library": 205
    }
   },
@@ -29019,7 +29110,7 @@
     "buffer.com"
    ],
    "order": {
-    "catalog": 510,
+    "catalog": 515,
     "library": 206
    }
   },
@@ -29077,7 +29168,7 @@
     "business.facebook.com"
    ],
    "order": {
-    "catalog": 511,
+    "catalog": 516,
     "library": 207
    }
   },
@@ -29135,7 +29226,7 @@
     "metricool.com"
    ],
    "order": {
-    "catalog": 512,
+    "catalog": 517,
     "library": 208
    }
   },
@@ -29193,7 +29284,7 @@
     "copyblogger.com"
    ],
    "order": {
-    "catalog": 513,
+    "catalog": 518,
     "library": 209
    }
   },
@@ -29251,7 +29342,7 @@
     "blog.hubspot.com"
    ],
    "order": {
-    "catalog": 514,
+    "catalog": 519,
     "library": 210
    }
   },
@@ -29309,7 +29400,7 @@
     "neilpatel.com"
    ],
    "order": {
-    "catalog": 515,
+    "catalog": 520,
     "library": 211
    }
   },
@@ -29370,7 +29461,7 @@
     "khamsat.com"
    ],
    "order": {
-    "catalog": 516,
+    "catalog": 521,
     "library": 212
    },
    "group": "khamsat.com"
@@ -29429,7 +29520,7 @@
     "upwork.com"
    ],
    "order": {
-    "catalog": 517,
+    "catalog": 522,
     "library": 213
    },
    "group": "upwork.com"
@@ -29488,7 +29579,7 @@
     "payoneer.com"
    ],
    "order": {
-    "catalog": 518,
+    "catalog": 523,
     "library": 214
    }
   },
@@ -29546,7 +29637,7 @@
     "fiverr.com"
    ],
    "order": {
-    "catalog": 519,
+    "catalog": 524,
     "library": 215
    },
    "group": "fiverr.com"
@@ -29608,7 +29699,7 @@
     "freelancer.com"
    ],
    "order": {
-    "catalog": 520,
+    "catalog": 525,
     "library": 216
    },
    "group": "freelancer.com"
@@ -29670,7 +29761,7 @@
     "mostaql.com"
    ],
    "order": {
-    "catalog": 521,
+    "catalog": 526,
     "library": 217
    },
    "group": "mostaql.com"
@@ -29713,7 +29804,7 @@
     "flat6labs.com"
    ],
    "order": {
-    "catalog": 522
+    "catalog": 527
    },
    "group": "flat6labs.com"
   },
@@ -29775,7 +29866,7 @@
     "startupschool.org"
    ],
    "order": {
-    "catalog": 523,
+    "catalog": 528,
     "library": 219
    }
   },
@@ -29833,7 +29924,7 @@
     "wamda.com"
    ],
    "order": {
-    "catalog": 524,
+    "catalog": 529,
     "library": 220
    }
   },
@@ -29893,7 +29984,7 @@
     "investinegypt.gov.eg"
    ],
    "order": {
-    "catalog": 525,
+    "catalog": 530,
     "library": 221
    }
   },
@@ -29957,7 +30048,7 @@
     "gafi.gov.eg"
    ],
    "order": {
-    "catalog": 526,
+    "catalog": 531,
     "library": 222
    }
   },
@@ -30016,7 +30107,7 @@
     "msmeda.org.eg"
    ],
    "order": {
-    "catalog": 527,
+    "catalog": 532,
     "library": 223
    }
   },
@@ -30077,7 +30168,7 @@
     "notion.com"
    ],
    "order": {
-    "catalog": 528,
+    "catalog": 533,
     "library": 224
    }
   },
@@ -30138,7 +30229,7 @@
     "asana.com"
    ],
    "order": {
-    "catalog": 529,
+    "catalog": 534,
     "library": 225
    }
   },
@@ -30199,7 +30290,7 @@
     "trello.com"
    ],
    "order": {
-    "catalog": 530,
+    "catalog": 535,
     "library": 226
    }
   },
@@ -30260,7 +30351,7 @@
     "clickup.com"
    ],
    "order": {
-    "catalog": 531,
+    "catalog": 536,
     "library": 227
    }
   },
@@ -30321,7 +30412,7 @@
     "mindtools.com"
    ],
    "order": {
-    "catalog": 532,
+    "catalog": 537,
     "library": 228
    }
   },
@@ -30379,7 +30470,7 @@
     "bcg.com/publications"
    ],
    "order": {
-    "catalog": 533,
+    "catalog": 538,
     "library": 229
    }
   },
@@ -30437,7 +30528,7 @@
     "www2.deloitte.com/insights"
    ],
    "order": {
-    "catalog": 534,
+    "catalog": 539,
     "library": 230
    }
   },
@@ -30495,7 +30586,7 @@
     "mckinsey.com/featured-insights"
    ],
    "order": {
-    "catalog": 535,
+    "catalog": 540,
     "library": 231
    }
   },
@@ -30535,7 +30626,7 @@
     "ads.tiktok.com/business/learn"
    ],
    "order": {
-    "catalog": 536
+    "catalog": 541
    }
   },
   {
@@ -30577,7 +30668,7 @@
     "analytics.google.com"
    ],
    "order": {
-    "catalog": 537
+    "catalog": 542
    }
   },
   {
@@ -30615,7 +30706,7 @@
     "trends.google.com"
    ],
    "order": {
-    "catalog": 538
+    "catalog": 543
    }
   },
   {
@@ -30655,7 +30746,7 @@
     "semrush.com"
    ],
    "order": {
-    "catalog": 539
+    "catalog": 544
    }
   },
   {
@@ -30695,7 +30786,7 @@
     "ahrefs.com"
    ],
    "order": {
-    "catalog": 540
+    "catalog": 545
    }
   },
   {
@@ -30740,7 +30831,7 @@
     "shopify.com"
    ],
    "order": {
-    "catalog": 541
+    "catalog": 546
    }
   },
   {
@@ -30779,7 +30870,7 @@
     "hootsuite.com"
    ],
    "order": {
-    "catalog": 542
+    "catalog": 547
    }
   },
   {
@@ -30836,7 +30927,7 @@
     "engvid.com"
    ],
    "order": {
-    "catalog": 546,
+    "catalog": 551,
     "library": 365
    }
   },
@@ -30894,7 +30985,7 @@
     "perfect-english-grammar.com"
    ],
    "order": {
-    "catalog": 547,
+    "catalog": 552,
     "library": 366
    }
   },
@@ -30953,7 +31044,7 @@
     "dictionary.cambridge.org"
    ],
    "order": {
-    "catalog": 548,
+    "catalog": 553,
     "library": 367
    }
   },
@@ -31011,7 +31102,7 @@
     "youglish.com"
    ],
    "order": {
-    "catalog": 549,
+    "catalog": 554,
     "library": 368
    }
   },
@@ -31069,7 +31160,7 @@
     "talkpal.ai"
    ],
    "order": {
-    "catalog": 550,
+    "catalog": 555,
     "library": 369
    }
   },
@@ -31127,7 +31218,7 @@
     "busuu.com"
    ],
    "order": {
-    "catalog": 551,
+    "catalog": 556,
     "library": 370
    }
   },
@@ -31185,7 +31276,7 @@
     "learngerman.dw.com"
    ],
    "order": {
-    "catalog": 552,
+    "catalog": 557,
     "library": 371
    }
   },
@@ -31243,7 +31334,7 @@
     "loecsen.com"
    ],
    "order": {
-    "catalog": 553,
+    "catalog": 558,
     "library": 372
    }
   },
@@ -31301,7 +31392,7 @@
     "memrise.com"
    ],
    "order": {
-    "catalog": 554,
+    "catalog": 559,
     "library": 373
    }
   },
@@ -31359,7 +31450,7 @@
     "deepl.com/translator"
    ],
    "order": {
-    "catalog": 555,
+    "catalog": 560,
     "library": 374
    }
   },
@@ -31417,7 +31508,7 @@
     "almaany.com"
    ],
    "order": {
-    "catalog": 556,
+    "catalog": 561,
     "library": 375
    }
   },
@@ -31475,7 +31566,7 @@
     "translate.google.com"
    ],
    "order": {
-    "catalog": 557,
+    "catalog": 562,
     "library": 376
    }
   },
@@ -31533,7 +31624,7 @@
     "context.reverso.net"
    ],
    "order": {
-    "catalog": 558,
+    "catalog": 563,
     "library": 377
    }
   },
@@ -31591,7 +31682,7 @@
     "linguee.com"
    ],
    "order": {
-    "catalog": 559,
+    "catalog": 564,
     "library": 378
    }
   },
@@ -31649,7 +31740,7 @@
     "deepl.com/en"
    ],
    "order": {
-    "catalog": 560,
+    "catalog": 565,
     "library": 379
    }
   },
@@ -31663,14 +31754,14 @@
      "sub": "الكتب المجانية",
      "name": "مشروع جوتنبرج",
      "url": "https://www.gutenberg.org",
-     "desc": "أكثر من 70 ألف كتاب في الملك العام بصيغ نصية وEPUB، للمطالعة والبحث.",
+     "desc": "أكثر من ٧٩٨٢٤ كتاب مجاني في الملك العام (رقم الموقع الرسمي في ٢٢ ديسمبر ٢٠٢٦)، للمطالعة والبحث والتحميل. الصيغ المتاحة لكل كتاب: قراءة أونلاين في المتصفح، EPUB3، نص عادي (Plain Text)، EPUB للأجهزة القديمة، Kindle (kf8) والكيندل الأقدم، وHTML مضغوط. فيه قسم «تصفح حسب اللغة» فيه لغات غير الإنجليزية ومنها العربية. تحذير مهم: الموقع أمريكي والملك العام بيختلف من بلد لبلد — شروط الاستخدام بتقول حرفيًا إن غير الأمريكيين لازم يراجعوا قوانين حقوق النشر في بلدهم قبل الوصول لأي كتاب، لأن بعض المحتوى قد يكون محميًا في بلاد تانية.",
      "country": "global",
-     "lang": "en",
+     "lang": "multi",
      "type": "مكتبة",
      "cost": "free",
      "accr": "منظمة غير هادئة الربح",
      "checked": "2026-12-22",
-     "link": "carried",
+     "link": "works",
      "tier": "verified",
      "en": "Project Gutenberg",
      "also": [
@@ -31681,7 +31772,7 @@
      "secn": 16,
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
+     "lang_ar": "متعدد اللغات",
      "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "tags": [
@@ -31689,7 +31780,8 @@
       "مكتبة",
       "مجاني"
      ],
-     "added": "2026-12-15"
+     "added": "2026-12-15",
+     "notes": "تحقق ٢٢ ديسمبر ٢٠٢٦: الصيغ من صفحة كتاب نموذجية (Pride and Prejudice) وفيه قراءة أونلاين مباشرة. تحذير حقوق النشر من صفحة terms_of_use: \"Non-US persons are advised to check copyright laws of their country\"."
     },
     "library": {
      "id": "gutenberg-org",
@@ -31697,13 +31789,13 @@
      "e": "Project Gutenberg",
      "s": "languages",
      "c": "books",
-     "d": "أكثر من 70 ألف كتاب في الملكية العامة مجانًا.",
+     "d": "أكثر من ٧٩٨٢٤ كتاب مجاني في الملك العام بصيغ EPUB وKindle ونص عادي وHTML، وفيه كتب بلغات غير الإنجليزية. راجع حقوق النشر في بلدك قبل التحميل.",
      "u": "https://www.gutenberg.org",
      "t": "مكتبة",
-     "l": "إنجليزي",
+     "l": "متعدد",
      "f": "مجاني بالكامل",
      "r": false,
-     "v": "2026-12-15",
+     "v": "2026-12-22",
      "st": "تم التحقق",
      "hot": true
     }
@@ -31712,7 +31804,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 561,
+    "catalog": 566,
     "library": 380
    }
   },
@@ -31774,7 +31866,7 @@
     "hindawi.org"
    ],
    "order": {
-    "catalog": 562,
+    "catalog": 567,
     "library": 381
    }
   },
@@ -31838,7 +31930,7 @@
     "archive.org"
    ],
    "order": {
-    "catalog": 563,
+    "catalog": 568,
     "library": 382
    }
   },
@@ -31900,7 +31992,7 @@
     "openlibrary.org"
    ],
    "order": {
-    "catalog": 564,
+    "catalog": 569,
     "library": 383
    }
   },
@@ -31959,7 +32051,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 565,
+    "catalog": 570,
     "library": 384
    }
   },
@@ -32018,7 +32110,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 566,
+    "catalog": 571,
     "library": 385
    }
   },
@@ -32077,7 +32169,7 @@
     "britishmuseum.org/collection"
    ],
    "order": {
-    "catalog": 567,
+    "catalog": 572,
     "library": 386
    }
   },
@@ -32135,7 +32227,7 @@
     "artsandculture.google.com"
    ],
    "order": {
-    "catalog": 568,
+    "catalog": 573,
     "library": 387
    }
   },
@@ -32194,7 +32286,7 @@
     "si.edu"
    ],
    "order": {
-    "catalog": 569,
+    "catalog": 574,
     "library": 388
    }
   },
@@ -32254,7 +32346,7 @@
     "bibalex.org"
    ],
    "order": {
-    "catalog": 570,
+    "catalog": 575,
     "library": 389
    }
   },
@@ -32312,7 +32404,7 @@
     "ted.com"
    ],
    "order": {
-    "catalog": 571,
+    "catalog": 576,
     "library": 390
    }
   },
@@ -32370,7 +32462,7 @@
     "bbc.com/arabic"
    ],
    "order": {
-    "catalog": 572,
+    "catalog": 577,
     "library": 391
    }
   },
@@ -32429,7 +32521,7 @@
     "ar.wikipedia.org"
    ],
    "order": {
-    "catalog": 573,
+    "catalog": 578,
     "library": 392
    }
   },
@@ -32469,7 +32561,7 @@
     "learningenglish.voanews.com"
    ],
    "order": {
-    "catalog": 574
+    "catalog": 579
    }
   },
   {
@@ -32508,7 +32600,7 @@
     "deepl.com"
    ],
    "order": {
-    "catalog": 575
+    "catalog": 580
    }
   },
   {
@@ -32547,7 +32639,7 @@
     "hellotalk.com"
    ],
    "order": {
-    "catalog": 576
+    "catalog": 581
    }
   },
   {
@@ -32586,7 +32678,7 @@
     "tandem.net"
    ],
    "order": {
-    "catalog": 577
+    "catalog": 582
    }
   },
   {
@@ -32631,7 +32723,7 @@
     "babbel.com"
    ],
    "order": {
-    "catalog": 578
+    "catalog": 583
    }
   },
   {
@@ -32676,7 +32768,7 @@
     "rosettastone.com"
    ],
    "order": {
-    "catalog": 579
+    "catalog": 584
    }
   },
   {
@@ -32733,7 +32825,7 @@
     "conjointly.com/kb"
    ],
    "order": {
-    "catalog": 580,
+    "catalog": 585,
     "library": 264
    }
   },
@@ -32792,7 +32884,7 @@
     "unesco.org/en/open-access"
    ],
    "order": {
-    "catalog": 581,
+    "catalog": 586,
     "library": 265
    }
   },
@@ -32852,7 +32944,7 @@
     "overleaf.com"
    ],
    "order": {
-    "catalog": 582,
+    "catalog": 587,
     "library": 266
    }
   },
@@ -32910,7 +33002,7 @@
     "thesiswhisperer.com"
    ],
    "order": {
-    "catalog": 583,
+    "catalog": 588,
     "library": 267
    }
   },
@@ -32975,7 +33067,7 @@
     "zotero.org"
    ],
    "order": {
-    "catalog": 584,
+    "catalog": 589,
     "library": 268
    }
   },
@@ -33033,7 +33125,7 @@
     "explainpaper.com"
    ],
    "order": {
-    "catalog": 585,
+    "catalog": 590,
     "library": 269
    }
   },
@@ -33091,7 +33183,7 @@
     "paperpal.com"
    ],
    "order": {
-    "catalog": 586,
+    "catalog": 591,
     "library": 270
    }
   },
@@ -33151,7 +33243,7 @@
     "rayyan.ai"
    ],
    "order": {
-    "catalog": 587,
+    "catalog": 592,
     "library": 271
    }
   },
@@ -33215,7 +33307,7 @@
     "connectedpapers.com"
    ],
    "order": {
-    "catalog": 588,
+    "catalog": 593,
     "library": 272
    }
   },
@@ -33273,7 +33365,7 @@
     "litmaps.com"
    ],
    "order": {
-    "catalog": 589,
+    "catalog": 594,
     "library": 273
    }
   },
@@ -33333,7 +33425,7 @@
     "mendeley.com"
    ],
    "order": {
-    "catalog": 590,
+    "catalog": 595,
     "library": 274
    }
   },
@@ -33401,7 +33493,7 @@
     "ekb.eg"
    ],
    "order": {
-    "catalog": 591,
+    "catalog": 596,
     "library": 275
    }
   },
@@ -33465,7 +33557,7 @@
     "scholar.google.com"
    ],
    "order": {
-    "catalog": 592,
+    "catalog": 597,
     "library": 276
    }
   },
@@ -33526,7 +33618,7 @@
     "arxiv.org"
    ],
    "order": {
-    "catalog": 593,
+    "catalog": 598,
     "library": 277
    }
   },
@@ -33587,7 +33679,7 @@
     "eric.ed.gov"
    ],
    "order": {
-    "catalog": 594,
+    "catalog": 599,
     "library": 278
    }
   },
@@ -33646,7 +33738,7 @@
     "academia.edu"
    ],
    "order": {
-    "catalog": 595,
+    "catalog": 600,
     "library": 279
    }
   },
@@ -33710,7 +33802,7 @@
     "openalex.org"
    ],
    "order": {
-    "catalog": 596,
+    "catalog": 601,
     "library": 280
    }
   },
@@ -33772,7 +33864,7 @@
     "pubmed.ncbi.nlm.nih.gov"
    ],
    "order": {
-    "catalog": 597,
+    "catalog": 602,
     "library": 281
    }
   },
@@ -33832,7 +33924,7 @@
     "base-search.net"
    ],
    "order": {
-    "catalog": 598,
+    "catalog": 603,
     "library": 282
    }
   },
@@ -33893,7 +33985,7 @@
     "doaj.org"
    ],
    "order": {
-    "catalog": 599,
+    "catalog": 604,
     "library": 283
    }
   },
@@ -33954,7 +34046,7 @@
     "doabooks.org"
    ],
    "order": {
-    "catalog": 600,
+    "catalog": 605,
     "library": 284
    }
   },
@@ -34012,7 +34104,7 @@
     "researchgate.net"
    ],
    "order": {
-    "catalog": 601,
+    "catalog": 606,
     "library": 285
    }
   },
@@ -34077,7 +34169,7 @@
     "semanticscholar.org"
    ],
    "order": {
-    "catalog": 602,
+    "catalog": 607,
     "library": 286
    }
   },
@@ -34138,7 +34230,7 @@
     "core.ac.uk"
    ],
    "order": {
-    "catalog": 603,
+    "catalog": 608,
     "library": 287
    }
   },
@@ -34196,7 +34288,7 @@
     "ssrn.com"
    ],
    "order": {
-    "catalog": 604,
+    "catalog": 609,
     "library": 288
    }
   },
@@ -34255,7 +34347,7 @@
     "owl.purdue.edu"
    ],
    "order": {
-    "catalog": 605,
+    "catalog": 610,
     "library": 289
    }
   },
@@ -34314,7 +34406,7 @@
     "apastyle.apa.org"
    ],
    "order": {
-    "catalog": 606,
+    "catalog": 611,
     "library": 290
    }
   },
@@ -34372,7 +34464,7 @@
     "mybib.com"
    ],
    "order": {
-    "catalog": 607,
+    "catalog": 612,
     "library": 291
    }
   },
@@ -34430,7 +34522,7 @@
     "citationmachine.net"
    ],
    "order": {
-    "catalog": 608,
+    "catalog": 613,
     "library": 292
    }
   },
@@ -34489,7 +34581,7 @@
     "zbib.org"
    ],
    "order": {
-    "catalog": 609,
+    "catalog": 614,
     "library": 293
    }
   },
@@ -34550,7 +34642,7 @@
     "jamovi.org"
    ],
    "order": {
-    "catalog": 610,
+    "catalog": 615,
     "library": 294
    }
   },
@@ -34609,7 +34701,7 @@
     "khanacademy.org/math/statistics-probability"
    ],
    "order": {
-    "catalog": 611,
+    "catalog": 616,
     "library": 295
    }
   },
@@ -34669,7 +34761,7 @@
     "statology.org"
    ],
    "order": {
-    "catalog": 612,
+    "catalog": 617,
     "library": 296
    }
   },
@@ -34731,7 +34823,7 @@
     "r-project.org"
    ],
    "order": {
-    "catalog": 613,
+    "catalog": 618,
     "library": 297
    }
   },
@@ -34792,7 +34884,7 @@
     "jasp-stats.org"
    ],
    "order": {
-    "catalog": 614,
+    "catalog": 619,
     "library": 298
    }
   },
@@ -34850,7 +34942,7 @@
     "typeform.com"
    ],
    "order": {
-    "catalog": 615,
+    "catalog": 620,
     "library": 299
    }
   },
@@ -34909,7 +35001,7 @@
     "kobotoolbox.org"
    ],
    "order": {
-    "catalog": 616,
+    "catalog": 621,
     "library": 300
    }
   },
@@ -34968,7 +35060,7 @@
     "limesurvey.org"
    ],
    "order": {
-    "catalog": 617,
+    "catalog": 622,
     "library": 301
    }
   },
@@ -35026,7 +35118,7 @@
     "docs.google.com/forms"
    ],
    "order": {
-    "catalog": 618,
+    "catalog": 623,
     "library": 302
    }
   },
@@ -35084,7 +35176,7 @@
     "scimagojr.com"
    ],
    "order": {
-    "catalog": 619,
+    "catalog": 624,
     "library": 303
    }
   },
@@ -35146,7 +35238,7 @@
     "orcid.org"
    ],
    "order": {
-    "catalog": 620,
+    "catalog": 625,
     "library": 304
    }
   },
@@ -35207,7 +35299,7 @@
     "thinkchecksubmit.org"
    ],
    "order": {
-    "catalog": 621,
+    "catalog": 626,
     "library": 305
    }
   },
@@ -35265,7 +35357,7 @@
     "retractionwatch.com"
    ],
    "order": {
-    "catalog": 622,
+    "catalog": 627,
     "library": 306
    }
   },
@@ -35324,7 +35416,7 @@
     "v2.sherpa.ac.uk/romeo"
    ],
    "order": {
-    "catalog": 623,
+    "catalog": 628,
     "library": 307
    }
   },
@@ -35365,7 +35457,7 @@
     "zenodo.org"
    ],
    "order": {
-    "catalog": 624
+    "catalog": 629
    }
   },
   {
@@ -35404,7 +35496,7 @@
     "link.springer.com"
    ],
    "order": {
-    "catalog": 625
+    "catalog": 630
    }
   },
   {
@@ -35445,7 +35537,7 @@
     "jstor.org"
    ],
    "order": {
-    "catalog": 626
+    "catalog": 631
    }
   },
   {
@@ -35484,7 +35576,7 @@
     "taylorfrancis.com"
    ],
    "order": {
-    "catalog": 627
+    "catalog": 632
    }
   },
   {
@@ -35527,7 +35619,7 @@
     "who.int"
    ],
    "order": {
-    "catalog": 628
+    "catalog": 633
    }
   },
   {
@@ -35570,7 +35662,7 @@
     "nhs.uk"
    ],
    "order": {
-    "catalog": 629
+    "catalog": 634
    }
   },
   {
@@ -35613,7 +35705,7 @@
     "medlineplus.gov"
    ],
    "order": {
-    "catalog": 630
+    "catalog": 635
    }
   },
   {
@@ -35656,7 +35748,7 @@
     "health.harvard.edu"
    ],
    "order": {
-    "catalog": 631
+    "catalog": 636
    }
   },
   {
@@ -35699,7 +35791,7 @@
     "headspace.com"
    ],
    "order": {
-    "catalog": 632
+    "catalog": 637
    }
   },
   {
@@ -35742,7 +35834,7 @@
     "noom.com"
    ],
    "order": {
-    "catalog": 633
+    "catalog": 638
    }
   },
   {
@@ -35799,7 +35891,7 @@
     "photopea.com"
    ],
    "order": {
-    "catalog": 634,
+    "catalog": 639,
     "library": 86
    }
   },
@@ -35857,7 +35949,7 @@
     "remove.bg"
    ],
    "order": {
-    "catalog": 635,
+    "catalog": 640,
     "library": 87
    }
   },
@@ -35915,7 +36007,7 @@
     "pixlr.com"
    ],
    "order": {
-    "catalog": 636,
+    "catalog": 641,
     "library": 88
    }
   },
@@ -35974,7 +36066,7 @@
     "gimp.org"
    ],
    "order": {
-    "catalog": 637,
+    "catalog": 642,
     "library": 89
    }
   },
@@ -36032,7 +36124,7 @@
     "cleanup.pictures"
    ],
    "order": {
-    "catalog": 638,
+    "catalog": 643,
     "library": 90
    }
   },
@@ -36091,7 +36183,7 @@
     "canva.com"
    ],
    "order": {
-    "catalog": 639,
+    "catalog": 644,
     "library": 91
    }
   },
@@ -36149,7 +36241,7 @@
     "adobe.com/express"
    ],
    "order": {
-    "catalog": 640,
+    "catalog": 645,
     "library": 92
    }
   },
@@ -36207,7 +36299,7 @@
     "create.vista.com"
    ],
    "order": {
-    "catalog": 641,
+    "catalog": 646,
     "library": 93
    }
   },
@@ -36266,7 +36358,7 @@
     "figma.com"
    ],
    "order": {
-    "catalog": 642,
+    "catalog": 647,
     "library": 94
    }
   },
@@ -36324,7 +36416,7 @@
     "smartmockups.com"
    ],
    "order": {
-    "catalog": 643,
+    "catalog": 648,
     "library": 95
    }
   },
@@ -36383,7 +36475,7 @@
     "freelogodesign.org"
    ],
    "order": {
-    "catalog": 644,
+    "catalog": 649,
     "library": 96
    }
   },
@@ -36441,7 +36533,7 @@
     "looka.com"
    ],
    "order": {
-    "catalog": 645,
+    "catalog": 650,
     "library": 97
    }
   },
@@ -36499,7 +36591,7 @@
     "shopify.com/tools/logo-maker"
    ],
    "order": {
-    "catalog": 646,
+    "catalog": 651,
     "library": 98
    }
   },
@@ -36557,7 +36649,7 @@
     "unsplash.com"
    ],
    "order": {
-    "catalog": 647,
+    "catalog": 652,
     "library": 99
    }
   },
@@ -36615,7 +36707,7 @@
     "pixabay.com"
    ],
    "order": {
-    "catalog": 648,
+    "catalog": 653,
     "library": 100
    }
   },
@@ -36673,7 +36765,7 @@
     "pexels.com"
    ],
    "order": {
-    "catalog": 649,
+    "catalog": 654,
     "library": 101
    }
   },
@@ -36731,7 +36823,7 @@
     "kaboompics.com"
    ],
    "order": {
-    "catalog": 650,
+    "catalog": 655,
     "library": 102
    }
   },
@@ -36789,7 +36881,7 @@
     "blackmagicdesign.com/products/davinciresolve"
    ],
    "order": {
-    "catalog": 651,
+    "catalog": 656,
     "library": 103
    }
   },
@@ -36848,7 +36940,7 @@
     "openshot.org"
    ],
    "order": {
-    "catalog": 652,
+    "catalog": 657,
     "library": 104
    }
   },
@@ -36907,7 +36999,7 @@
     "shotcut.org"
    ],
    "order": {
-    "catalog": 653,
+    "catalog": 658,
     "library": 105
    }
   },
@@ -36965,7 +37057,7 @@
     "clipchamp.com"
    ],
    "order": {
-    "catalog": 654,
+    "catalog": 659,
     "library": 106
    }
   },
@@ -37024,7 +37116,7 @@
     "kdenlive.org"
    ],
    "order": {
-    "catalog": 655,
+    "catalog": 660,
     "library": 107
    }
   },
@@ -37083,7 +37175,7 @@
     "blender.org"
    ],
    "order": {
-    "catalog": 656,
+    "catalog": 661,
     "library": 108
    }
   },
@@ -37141,7 +37233,7 @@
     "animaker.com"
    ],
    "order": {
-    "catalog": 657,
+    "catalog": 662,
     "library": 109
    }
   },
@@ -37199,7 +37291,7 @@
     "rive.app"
    ],
    "order": {
-    "catalog": 658,
+    "catalog": 663,
     "library": 110
    }
   },
@@ -37257,7 +37349,7 @@
     "lottiefiles.com"
    ],
    "order": {
-    "catalog": 659,
+    "catalog": 664,
     "library": 111
    }
   },
@@ -37315,7 +37407,7 @@
     "freepik.com"
    ],
    "order": {
-    "catalog": 660,
+    "catalog": 665,
     "library": 112
    }
   },
@@ -37373,7 +37465,7 @@
     "undraw.co"
    ],
    "order": {
-    "catalog": 661,
+    "catalog": 666,
     "library": 113
    }
   },
@@ -37431,7 +37523,7 @@
     "iconduck.com"
    ],
    "order": {
-    "catalog": 662,
+    "catalog": 667,
     "library": 114
    }
   },
@@ -37489,7 +37581,7 @@
     "fonts.google.com"
    ],
    "order": {
-    "catalog": 663,
+    "catalog": 668,
     "library": 115
    }
   },
@@ -37547,7 +37639,7 @@
     "storyset.com"
    ],
    "order": {
-    "catalog": 664,
+    "catalog": 669,
     "library": 116
    }
   },
@@ -37605,7 +37697,7 @@
     "flaticon.com"
    ],
    "order": {
-    "catalog": 665,
+    "catalog": 670,
     "library": 117
    }
   },
@@ -37663,7 +37755,7 @@
     "coverr.co"
    ],
    "order": {
-    "catalog": 666,
+    "catalog": 671,
     "library": 118
    }
   },
@@ -37721,7 +37813,7 @@
     "colorhunt.co"
    ],
    "order": {
-    "catalog": 667,
+    "catalog": 672,
     "library": 119
    }
   },
@@ -37779,7 +37871,7 @@
     "coolors.co"
    ],
    "order": {
-    "catalog": 668,
+    "catalog": 673,
     "library": 120
    }
   },
@@ -37837,7 +37929,7 @@
     "mixkit.co"
    ],
    "order": {
-    "catalog": 669,
+    "catalog": 674,
     "library": 121
    }
   },
@@ -37879,7 +37971,7 @@
     "audacityteam.org"
    ],
    "order": {
-    "catalog": 670
+    "catalog": 675
    }
   },
   {
@@ -37918,7 +38010,7 @@
     "obsproject.com"
    ],
    "order": {
-    "catalog": 671
+    "catalog": 676
    }
   },
   {
@@ -37975,7 +38067,7 @@
     "create.microsoft.com"
    ],
    "order": {
-    "catalog": 672,
+    "catalog": 677,
     "library": 414
    }
   },
@@ -38033,7 +38125,7 @@
     "template.net"
    ],
    "order": {
-    "catalog": 673,
+    "catalog": 678,
     "library": 415
    }
   },
@@ -38091,7 +38183,7 @@
     "vertex42.com"
    ],
    "order": {
-    "catalog": 674,
+    "catalog": 679,
     "library": 416
    }
   },
@@ -38149,7 +38241,7 @@
     "excel-easy.com"
    ],
    "order": {
-    "catalog": 675,
+    "catalog": 680,
     "library": 417
    }
   },
@@ -38208,7 +38300,7 @@
     "chandoo.org"
    ],
    "order": {
-    "catalog": 676,
+    "catalog": 681,
     "library": 418
    }
   },
@@ -38266,7 +38358,7 @@
     "pitch.com"
    ],
    "order": {
-    "catalog": 677,
+    "catalog": 682,
     "library": 419
    }
   },
@@ -38327,7 +38419,7 @@
     "slidesgo.com"
    ],
    "order": {
-    "catalog": 678,
+    "catalog": 683,
     "library": 420
    }
   },
@@ -38388,7 +38480,7 @@
     "slidescarnival.com"
    ],
    "order": {
-    "catalog": 679,
+    "catalog": 684,
     "library": 421
    }
   },
@@ -38448,7 +38540,7 @@
     "smartsheet.com/content/report-templates"
    ],
    "order": {
-    "catalog": 680,
+    "catalog": 685,
     "library": 422
    }
   },
@@ -38506,7 +38598,7 @@
     "bplans.com"
    ],
    "order": {
-    "catalog": 681,
+    "catalog": 686,
     "library": 423
    }
   },
@@ -38565,7 +38657,7 @@
     "score.org/resource/business-plan-template-startup-business"
    ],
    "order": {
-    "catalog": 682,
+    "catalog": 687,
     "library": 424
    }
   },
@@ -38625,7 +38717,7 @@
     "smartsheet.com/template-gallery/strategic-plan"
    ],
    "order": {
-    "catalog": 683,
+    "catalog": 688,
     "library": 425
    }
   },
@@ -38683,7 +38775,7 @@
     "projectmanager.com/templates"
    ],
    "order": {
-    "catalog": 684,
+    "catalog": 689,
     "library": 426
    }
   },
@@ -38743,7 +38835,7 @@
     "smartsheet.com/free-project-management-templates"
    ],
    "order": {
-    "catalog": 685,
+    "catalog": 690,
     "library": 427
    }
   },
@@ -38801,7 +38893,7 @@
     "trello.com/templates"
    ],
    "order": {
-    "catalog": 686,
+    "catalog": 691,
     "library": 428
    }
   },
@@ -38859,7 +38951,7 @@
     "canva.com/resumes/templates"
    ],
    "order": {
-    "catalog": 687,
+    "catalog": 692,
     "library": 429
    }
   },
@@ -38917,7 +39009,7 @@
     "overleaf.com/latex/templates/tagged/cv"
    ],
    "order": {
-    "catalog": 688,
+    "catalog": 693,
     "library": 430
    }
   },
@@ -38975,7 +39067,7 @@
     "novoresume.com"
    ],
    "order": {
-    "catalog": 689,
+    "catalog": 694,
     "library": 431
    }
   },
@@ -39033,7 +39125,7 @@
     "europass.europa.eu"
    ],
    "order": {
-    "catalog": 690,
+    "catalog": 695,
     "library": 432
    }
   },
@@ -39093,7 +39185,7 @@
     "smartsheet.com/free-employee-performance-review-templates"
    ],
    "order": {
-    "catalog": 691,
+    "catalog": 696,
     "library": 433
    }
   },
@@ -39151,7 +39243,7 @@
     "sessionlab.com/library"
    ],
    "order": {
-    "catalog": 692,
+    "catalog": 697,
     "library": 434
    }
   },
@@ -39211,7 +39303,7 @@
     "smartsheet.com/content/feasibility-study-templates"
    ],
    "order": {
-    "catalog": 693,
+    "catalog": 698,
     "library": 435
    }
   },
@@ -39250,7 +39342,7 @@
     "calendar.google.com"
    ],
    "order": {
-    "catalog": 694
+    "catalog": 699
    }
   },
   {
@@ -39288,7 +39380,7 @@
     "keep.google.com"
    ],
    "order": {
-    "catalog": 695
+    "catalog": 700
    }
   },
   {
@@ -39329,7 +39421,7 @@
     "libreoffice.org"
    ],
    "order": {
-    "catalog": 696
+    "catalog": 701
    }
   },
   {
@@ -39368,7 +39460,7 @@
     "workspace.google.com"
    ],
    "order": {
-    "catalog": 697
+    "catalog": 702
    }
   },
   {
@@ -39407,7 +39499,7 @@
     "microsoft.com/microsoft-365"
    ],
    "order": {
-    "catalog": 698
+    "catalog": 703
    }
   },
   {
@@ -39446,7 +39538,7 @@
     "monday.com"
    ],
    "order": {
-    "catalog": 699
+    "catalog": 704
    }
   },
   {
@@ -39485,7 +39577,7 @@
     "smartsheet.com"
    ],
    "order": {
-    "catalog": 700
+    "catalog": 705
    }
   },
   {
@@ -39526,7 +39618,7 @@
     "wordpress.org"
    ],
    "order": {
-    "catalog": 701
+    "catalog": 706
    }
   },
   {
@@ -39567,7 +39659,7 @@
     "wordpress.com"
    ],
    "order": {
-    "catalog": 702
+    "catalog": 707
    }
   },
   {
@@ -39606,7 +39698,7 @@
     "airtable.com"
    ],
    "order": {
-    "catalog": 703
+    "catalog": 708
    }
   },
   {
@@ -39645,7 +39737,7 @@
     "glideapps.com"
    ],
    "order": {
-    "catalog": 704
+    "catalog": 709
    }
   },
   {
@@ -39684,7 +39776,7 @@
     "softr.io"
    ],
    "order": {
-    "catalog": 705
+    "catalog": 710
    }
   },
   {
@@ -39723,7 +39815,7 @@
     "webflow.com"
    ],
    "order": {
-    "catalog": 706
+    "catalog": 711
    }
   },
   {
@@ -39762,7 +39854,7 @@
     "google.com/alerts"
    ],
    "order": {
-    "catalog": 707
+    "catalog": 712
    }
   },
   {
@@ -39801,7 +39893,7 @@
     "feedly.com"
    ],
    "order": {
-    "catalog": 708
+    "catalog": 713
    }
   },
   {
@@ -39840,7 +39932,7 @@
     "changedetection.io"
    ],
    "order": {
-    "catalog": 709
+    "catalog": 714
    }
   },
   {
@@ -39879,7 +39971,7 @@
     "search.google.com/search-console/about"
    ],
    "order": {
-    "catalog": 710
+    "catalog": 715
    }
   },
   {
@@ -39922,7 +40014,7 @@
     "python.org"
    ],
    "order": {
-    "catalog": 711
+    "catalog": 716
    }
   },
   {
@@ -39965,7 +40057,7 @@
     "jupyter.org"
    ],
    "order": {
-    "catalog": 712
+    "catalog": 717
    }
   },
   {
@@ -40005,7 +40097,7 @@
     "public.tableau.com"
    ],
    "order": {
-    "catalog": 713
+    "catalog": 718
    }
   },
   {
@@ -40053,7 +40145,7 @@
     "ibm.com/products/spss-statistics"
    ],
    "order": {
-    "catalog": 714
+    "catalog": 719
    }
   },
   {
@@ -40101,7 +40193,7 @@
     "stata.com"
    ],
    "order": {
-    "catalog": 715
+    "catalog": 720
    }
   },
   {
@@ -40142,7 +40234,7 @@
     "lumivero.com/products/nvivo"
    ],
    "order": {
-    "catalog": 716
+    "catalog": 721
    }
   },
   {
@@ -40183,7 +40275,7 @@
     "qualtrics.com"
    ],
    "order": {
-    "catalog": 717
+    "catalog": 722
    }
   },
   {
@@ -40225,7 +40317,7 @@
     "nrea.gov.eg"
    ],
    "order": {
-    "catalog": 718
+    "catalog": 723
    }
   },
   {
@@ -40266,7 +40358,7 @@
     "eea.europa.eu/en"
    ],
    "order": {
-    "catalog": 719
+    "catalog": 724
    }
   },
   {
@@ -40307,7 +40399,7 @@
     "cbd.int"
    ],
    "order": {
-    "catalog": 720
+    "catalog": 725
    }
   },
   {
@@ -40348,7 +40440,7 @@
     "unfccc.int"
    ],
    "order": {
-    "catalog": 721
+    "catalog": 726
    }
   },
   {
@@ -40389,7 +40481,7 @@
     "fao.org"
    ],
    "order": {
-    "catalog": 722
+    "catalog": 727
    }
   },
   {
@@ -40430,7 +40522,7 @@
     "fao.org/egypt/en"
    ],
    "order": {
-    "catalog": 723
+    "catalog": 728
    }
   },
   {
@@ -40471,7 +40563,7 @@
     "greenclimate.fund"
    ],
    "order": {
-    "catalog": 724
+    "catalog": 729
    }
   },
   {
@@ -40512,7 +40604,7 @@
     "worldbank.org/en/topic/climatechange"
    ],
    "order": {
-    "catalog": 725
+    "catalog": 730
    }
   },
   {
@@ -40553,7 +40645,7 @@
     "sdgs.un.org"
    ],
    "order": {
-    "catalog": 726
+    "catalog": 731
    }
   },
   {
@@ -40594,7 +40686,7 @@
     "gov.uk/browse/visas-immigration"
    ],
    "order": {
-    "catalog": 727
+    "catalog": 732
    }
   },
   {
@@ -40635,7 +40727,7 @@
     "gov.uk/check-uk-visa"
    ],
    "order": {
-    "catalog": 728
+    "catalog": 733
    }
   },
   {
@@ -40676,7 +40768,7 @@
     "immi.homeaffairs.gov.au"
    ],
    "order": {
-    "catalog": 729
+    "catalog": 734
    }
   },
   {
@@ -40717,7 +40809,7 @@
     "home-affairs.ec.europa.eu/index_en"
    ],
    "order": {
-    "catalog": 730
+    "catalog": 735
    }
   },
   {
@@ -40758,7 +40850,7 @@
     "enic-naric.net"
    ],
    "order": {
-    "catalog": 731
+    "catalog": 736
    }
   },
   {
@@ -40805,7 +40897,7 @@
     "wes.org"
    ],
    "order": {
-    "catalog": 732
+    "catalog": 737
    }
   },
   {
@@ -40846,7 +40938,7 @@
     "unhcr.org/eg"
    ],
    "order": {
-    "catalog": 733
+    "catalog": 738
    }
   },
   {
@@ -40903,7 +40995,7 @@
     "dalecarnegie.com"
    ],
    "order": {
-    "catalog": 734,
+    "catalog": 739,
     "library": 393
    }
   },
@@ -40961,7 +41053,7 @@
     "personalmba.com"
    ],
    "order": {
-    "catalog": 735,
+    "catalog": 740,
     "library": 394
    }
   },
@@ -41019,7 +41111,7 @@
     "franklincovey.com/blog"
    ],
    "order": {
-    "catalog": 736,
+    "catalog": 741,
     "library": 395
    }
   },
@@ -41078,7 +41170,7 @@
     "toastmasters.org"
    ],
    "order": {
-    "catalog": 737,
+    "catalog": 742,
     "library": 396
    }
   },
@@ -41136,7 +41228,7 @@
     "sixminutes.dlugan.com"
    ],
    "order": {
-    "catalog": 738,
+    "catalog": 743,
     "library": 397
    }
   },
@@ -41194,7 +41286,7 @@
     "kialo.com"
    ],
    "order": {
-    "catalog": 739,
+    "catalog": 744,
     "library": 398
    }
   },
@@ -41253,7 +41345,7 @@
     "criticalthinking.org"
    ],
    "order": {
-    "catalog": 740,
+    "catalog": 745,
     "library": 399
    }
   },
@@ -41311,7 +41403,7 @@
     "pomofocus.io"
    ],
    "order": {
-    "catalog": 741,
+    "catalog": 746,
     "library": 400
    }
   },
@@ -41372,7 +41464,7 @@
     "todoist.com"
    ],
    "order": {
-    "catalog": 742,
+    "catalog": 747,
     "library": 401
    }
   },
@@ -41430,7 +41522,7 @@
     "clockify.me"
    ],
    "order": {
-    "catalog": 743,
+    "catalog": 748,
     "library": 402
    }
   },
@@ -41488,7 +41580,7 @@
     "obsidian.md"
    ],
    "order": {
-    "catalog": 744,
+    "catalog": 749,
     "library": 403
    }
   },
@@ -41546,7 +41638,7 @@
     "rescuetime.com"
    ],
    "order": {
-    "catalog": 745,
+    "catalog": 750,
     "library": 404
    }
   },
@@ -41604,7 +41696,7 @@
     "habitica.com"
    ],
    "order": {
-    "catalog": 746,
+    "catalog": 751,
     "library": 405
    }
   },
@@ -41663,7 +41755,7 @@
     "pon.harvard.edu"
    ],
    "order": {
-    "catalog": 747,
+    "catalog": 752,
     "library": 406
    }
   },
@@ -41722,7 +41814,7 @@
     "beyondintractability.org"
    ],
    "order": {
-    "catalog": 748,
+    "catalog": 753,
     "library": 407
    }
   },
@@ -41780,7 +41872,7 @@
     "lucidchart.com"
    ],
    "order": {
-    "catalog": 749,
+    "catalog": 754,
     "library": 408
    }
   },
@@ -41838,7 +41930,7 @@
     "miro.com"
    ],
    "order": {
-    "catalog": 750,
+    "catalog": 755,
     "library": 409
    }
   },
@@ -41896,7 +41988,7 @@
     "wuzzuf.net"
    ],
    "order": {
-    "catalog": 751,
+    "catalog": 756,
     "library": 410
    }
   },
@@ -41954,7 +42046,7 @@
     "bayt.com"
    ],
    "order": {
-    "catalog": 752,
+    "catalog": 757,
     "library": 411
    },
    "group": "bayt.com"
@@ -42013,7 +42105,7 @@
     "indeed.com/career-advice"
    ],
    "order": {
-    "catalog": 753,
+    "catalog": 758,
     "library": 412
    }
   },
@@ -42071,7 +42163,7 @@
     "linkedin.com"
    ],
    "order": {
-    "catalog": 754,
+    "catalog": 759,
     "library": 413
    }
   },
@@ -42105,7 +42197,7 @@
     "digital.gov.eg/gov-services/%d8%a7%d9%84%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%8a%d8%a9/04"
    ],
    "order": {
-    "catalog": 755
+    "catalog": 760
    }
   },
   {
@@ -42138,7 +42230,7 @@
     "digital.gov.eg/gov-services/%d8%a7%d9%84%d8%aa%d8%b6%d8%a7%d9%85%d9%86-%d8%a7%d9%84%d8%a3%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%89/10"
    ],
    "order": {
-    "catalog": 756
+    "catalog": 761
    }
   },
   {
@@ -42171,7 +42263,7 @@
     "digital.gov.eg/gov-services/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%af%d9%86%d9%8a%d8%a9/06"
    ],
    "order": {
-    "catalog": 757
+    "catalog": 762
    }
   },
   {
@@ -42204,7 +42296,7 @@
     "digital.gov.eg/government-reference"
    ],
    "order": {
-    "catalog": 758
+    "catalog": 763
    }
   },
   {
@@ -42237,7 +42329,7 @@
     "digital.gov.eg/categories"
    ],
    "order": {
-    "catalog": 759
+    "catalog": 764
    }
   },
   {
@@ -42272,7 +42364,7 @@
     "ncpd.gov.eg"
    ],
    "order": {
-    "catalog": 760
+    "catalog": 765
    }
   },
   {
@@ -42308,7 +42400,7 @@
     "moss.gov.eg/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d8%a3%d8%b4%d8%ae%d8%a7%d8%b5-%d8%b0%d9%88%d9%8a-%d8%a7%d9%84%d8%a7%d8%b9%d8%a7%d9%82%d8%a9/%d8%a8%d8%b7%d8%a7%d9%82%d8%a9-%d8%a5%d8%ab%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d8%b9%d8%a7%d9%82%d8%a9-%d9%88%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d8%a9-%d9%84%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d9%88%d8%a7%d9%84%d8%aa%d9%88%d8%ac%d9%8a%d9%87"
    ],
    "order": {
-    "catalog": 761
+    "catalog": 766
    }
   },
   {
@@ -42343,7 +42435,7 @@
     "rdis.moss.gov.eg/edr/onlineregistration/onlinehome"
    ],
    "order": {
-    "catalog": 762
+    "catalog": 767
    }
   },
   {
@@ -42377,7 +42469,7 @@
     "nvaccess.org"
    ],
    "order": {
-    "catalog": 763
+    "catalog": 768
    }
   },
   {
@@ -42411,7 +42503,7 @@
     "nvda-ar.org"
    ],
    "order": {
-    "catalog": 764
+    "catalog": 769
    }
   },
   {
@@ -42445,7 +42537,7 @@
     "w3.org/wai"
    ],
    "order": {
-    "catalog": 765
+    "catalog": 770
    }
   },
   {
@@ -42479,7 +42571,7 @@
     "daisy.org"
    ],
    "order": {
-    "catalog": 766
+    "catalog": 771
    }
   },
   {
@@ -42514,7 +42606,7 @@
     "bookshare.org"
    ],
    "order": {
-    "catalog": 767
+    "catalog": 772
    }
   },
   {
@@ -42550,7 +42642,7 @@
     "almanarah.org/%d8%b9%d8%b1%d8%a8-%d9%83%d8%a7%d8%b3%d8%aa-%d8%a8%d9%88%d9%83%d8%b3/?lang=ar"
    ],
    "order": {
-    "catalog": 768
+    "catalog": 773
    }
   },
   {
@@ -42585,7 +42677,7 @@
     "readwm.com"
    ],
    "order": {
-    "catalog": 769
+    "catalog": 774
    }
   },
   {
@@ -42619,7 +42711,7 @@
     "wave.webaim.org"
    ],
    "order": {
-    "catalog": 770
+    "catalog": 775
    }
   },
   {
@@ -42654,7 +42746,7 @@
     "academy.mathla.org/courses/egyptian-sign-language-level-1"
    ],
    "order": {
-    "catalog": 771
+    "catalog": 776
    }
   },
   {
@@ -42690,7 +42782,7 @@
     "uopeople.edu/programs/online-masters"
    ],
    "order": {
-    "catalog": 772
+    "catalog": 777
    }
   },
   {
@@ -42724,7 +42816,7 @@
     "takeielts.britishcouncil.org"
    ],
    "order": {
-    "catalog": 773
+    "catalog": 778
    }
   },
   {
@@ -42758,7 +42850,7 @@
     "idp.com/ielts"
    ],
    "order": {
-    "catalog": 774
+    "catalog": 779
    }
   },
   {
@@ -42792,7 +42884,7 @@
     "ets.org/toefl.html"
    ],
    "order": {
-    "catalog": 775
+    "catalog": 780
    }
   },
   {
@@ -42825,7 +42917,7 @@
     "hala.academy/courses"
    ],
    "order": {
-    "catalog": 776
+    "catalog": 781
    }
   },
   {
@@ -42866,7 +42958,7 @@
     "iu-fernstudium.de/en/master/computer-science"
    ],
    "order": {
-    "catalog": 777
+    "catalog": 782
    }
   },
   {
@@ -42900,7 +42992,7 @@
     "oapen.org"
    ],
    "order": {
-    "catalog": 778
+    "catalog": 783
    }
   },
   {
@@ -42934,7 +43026,7 @@
     "oatd.org"
    ],
    "order": {
-    "catalog": 779
+    "catalog": 784
    }
   },
   {
@@ -42968,7 +43060,7 @@
     "unpaywall.org"
    ],
    "order": {
-    "catalog": 780
+    "catalog": 785
    }
   },
   {
@@ -43002,7 +43094,7 @@
     "freeapcjournals.com"
    ],
    "order": {
-    "catalog": 781
+    "catalog": 786
    }
   },
   {
@@ -43036,7 +43128,7 @@
     "open.umn.edu/opentextbooks"
    ],
    "order": {
-    "catalog": 782
+    "catalog": 787
    }
   },
   {
@@ -43070,7 +43162,7 @@
     "search.worldcat.org"
    ],
    "order": {
-    "catalog": 783
+    "catalog": 788
    }
   },
   {
@@ -43105,7 +43197,7 @@
     "zendy.io"
    ],
    "order": {
-    "catalog": 784
+    "catalog": 789
    }
   },
   {
@@ -43139,7 +43231,7 @@
     "mdpi.com/journal/admsci"
    ],
    "order": {
-    "catalog": 785
+    "catalog": 790
    }
   },
   {
@@ -43174,7 +43266,7 @@
     "ajajournal.org"
    ],
    "order": {
-    "catalog": 786
+    "catalog": 791
    }
   },
   {
@@ -43206,7 +43298,7 @@
     "jemi.edu.pl"
    ],
    "order": {
-    "catalog": 787
+    "catalog": 792
    }
   },
   {
@@ -43240,7 +43332,7 @@
     "jair.org"
    ],
    "order": {
-    "catalog": 788
+    "catalog": 793
    }
   },
   {
@@ -43274,7 +43366,7 @@
     "frontiersin.org/journals/artificial-intelligence"
    ],
    "order": {
-    "catalog": 789
+    "catalog": 794
    }
   },
   {
@@ -43308,7 +43400,7 @@
     "artint.info"
    ],
    "order": {
-    "catalog": 790
+    "catalog": 795
    }
   },
   {
@@ -43342,7 +43434,7 @@
     "mdpi.com/journal/automation"
    ],
    "order": {
-    "catalog": 791
+    "catalog": 796
    }
   },
   {
@@ -43376,7 +43468,7 @@
     "mdpi.com/journal/robotics"
    ],
    "order": {
-    "catalog": 792
+    "catalog": 797
    }
   },
   {
@@ -43410,7 +43502,7 @@
     "nodered.org"
    ],
    "order": {
-    "catalog": 793
+    "catalog": 798
    }
   },
   {
@@ -43447,7 +43539,7 @@
     "eprint.iacr.org"
    ],
    "order": {
-    "catalog": 794
+    "catalog": 799
    }
   },
   {
@@ -43484,7 +43576,7 @@
     "academic.oup.com/cybersecurity"
    ],
    "order": {
-    "catalog": 795
+    "catalog": 800
    }
   },
   {
@@ -43518,7 +43610,7 @@
     "gemconsortium.org"
    ],
    "order": {
-    "catalog": 796
+    "catalog": 801
    }
   },
   {
@@ -43552,7 +43644,7 @@
     "languagetool.org"
    ],
    "order": {
-    "catalog": 797
+    "catalog": 802
    }
   },
   {
@@ -43587,7 +43679,7 @@
     "turnitin.com"
    ],
    "order": {
-    "catalog": 798
+    "catalog": 803
    }
   },
   {
@@ -43621,7 +43713,7 @@
     "/studies"
    ],
    "order": {
-    "catalog": 799
+    "catalog": 804
    }
   },
   {
@@ -43656,7 +43748,7 @@
     "bibalex.org/ar/center/details/thesesanddissertations"
    ],
    "order": {
-    "catalog": 800
+    "catalog": 805
    }
   },
   {
@@ -43690,7 +43782,7 @@
     "fount.aucegypt.edu/etds/index.html"
    ],
    "order": {
-    "catalog": 801
+    "catalog": 806
    }
   },
   {
@@ -43724,7 +43816,7 @@
     "openknowledge.worldbank.org"
    ],
    "order": {
-    "catalog": 802
+    "catalog": 807
    }
   },
   {
@@ -43758,7 +43850,7 @@
     "openstax.org/subjects/business"
    ],
    "order": {
-    "catalog": 803
+    "catalog": 808
    }
   },
   {
@@ -43792,7 +43884,7 @@
     "openstax.org/details/books/entrepreneurship"
    ],
    "order": {
-    "catalog": 804
+    "catalog": 809
    }
   },
   {
@@ -43827,7 +43919,7 @@
     "papers.ssrn.com"
    ],
    "order": {
-    "catalog": 805
+    "catalog": 810
    }
   },
   {
@@ -43864,7 +43956,7 @@
     "link.springer.com/journal/42400"
    ],
    "order": {
-    "catalog": 806
+    "catalog": 811
    }
   },
   {
@@ -43898,7 +43990,7 @@
     "huggingface.co/papers"
    ],
    "order": {
-    "catalog": 807
+    "catalog": 812
    }
   },
   {
@@ -43931,7 +44023,7 @@
     "link.springer.com/journal/43681"
    ],
    "order": {
-    "catalog": 808
+    "catalog": 813
    }
   },
   {
@@ -43974,7 +44066,7 @@
     "nzjabr.ac.nz/index.php/nzjabr"
    ],
    "order": {
-    "catalog": 809
+    "catalog": 814
    }
   },
   {
@@ -44017,7 +44109,7 @@
     "freeapcjournals.com/journals/journal-of-entrepreneurship-management-and-innovation"
    ],
    "order": {
-    "catalog": 810
+    "catalog": 815
    }
   },
   {
@@ -44062,7 +44154,7 @@
     "journals.ekb.eg"
    ],
    "order": {
-    "catalog": 811
+    "catalog": 816
    }
   },
   {
@@ -44107,7 +44199,7 @@
     "digitalcommons.aaru.edu.jo"
    ],
    "order": {
-    "catalog": 812
+    "catalog": 817
    }
   },
   {
@@ -44151,7 +44243,7 @@
     "docs.ros.org/en/rolling"
    ],
    "order": {
-    "catalog": 813
+    "catalog": 818
    }
   },
   {
@@ -44196,7 +44288,7 @@
     "enisa.europa.eu"
    ],
    "order": {
-    "catalog": 814
+    "catalog": 819
    }
   },
   {
@@ -44240,7 +44332,7 @@
     "/studies/index.html"
    ],
    "order": {
-    "catalog": 815
+    "catalog": 820
    }
   },
   {
@@ -44253,7 +44345,7 @@
      "sub": "تطوير المواقع والتطبيقات",
      "name": "جوجل أنتيجرافيتي",
      "url": "https://antigravity.google/",
-     "desc": "منصة تطوير بالوكلاء من جوجل: تطبيق وطرفية وإضافات للمحررات، ووكلاء بيشتغلوا في الخلفية ويستخدموا المتصفح. الخطة الأساسية ٠ دولار بحصة وكلاء أسبوعية.",
+     "desc": "منصة تطوير بالوكلاء من جوجل: تطبيق وطرفية وإضافات للمحررات، ووكلاء بيشتغلوا في الخلفية ويستخدموا المتصفح. الخطة الأساسية ٠ دولار بحصة وكلاء أسبوعية. من ٢١ ديسمبر ٢٠٢٦ بقى فيه تطبيق موبايل رسمي لأندرويد وiOS وiPadOS (أندرويد ١٤+ وiOS 26+)، وRemote Agents متاحة لكل حسابات جوجل الشخصية بما فيها المجانية مع حصة أساسية بتتجدد أسبوعيًا (Pro وUltra حصة أعلى). التطبيق مش متاح في الاتحاد الأوروبي وبريطانيا وسويسرا.",
      "country": "global",
      "lang": "en",
      "type": "أداة",
@@ -44282,13 +44374,13 @@
      "e": "Google Antigravity",
      "s": "dev",
      "c": "web",
-     "d": "منصة تطوير بالوكلاء من جوجل: تطبيق وطرفية وإضافات للمحررات، ووكلاء بيشتغلوا في الخلفية ويستخدموا المتصفح. الخطة الأساسية ٠ دولار بحصة وكلاء أسبوعية.",
+     "d": "منصة تطوير بالوكلاء من جوجل: تطبيق وطرفية وإضافات للمحررات، ووكلاء بيشتغلوا في الخلفية ويستخدموا المتصفح. الخطة الأساسية ٠ دولار بحصة وكلاء أسبوعية. من ٢١ ديسمبر ٢٠٢٦ بقى فيه تطبيق موبايل رسمي لأندرويد وiOS وiPadOS (أندرويد ١٤+ وiOS 26+)، وRemote Agents متاحة لكل حسابات جوجل الشخصية بما فيها المجانية مع حصة أساسية بتتجدد أسبوعيًا (Pro وUltra حصة أعلى). التطبيق مش متاح في الاتحاد الأوروبي وبريطانيا وسويسرا.",
      "u": "https://antigravity.google/",
      "t": "أداة",
      "l": "إنجليزي",
      "f": "خطة مجانية",
      "r": true,
-     "v": "2026-12-17",
+     "v": "2026-12-22",
      "st": "تم التحقق",
      "hot": true
     }
@@ -44297,7 +44389,7 @@
     "antigravity.google"
    ],
    "order": {
-    "catalog": 816,
+    "catalog": 821,
     "library": 437
    }
   },
@@ -44355,7 +44447,7 @@
     "bolt.new"
    ],
    "order": {
-    "catalog": 817,
+    "catalog": 822,
     "library": 438
    }
   },
@@ -44413,7 +44505,7 @@
     "clipdrop.co"
    ],
    "order": {
-    "catalog": 818,
+    "catalog": 823,
     "library": 439
    }
   },
@@ -44471,7 +44563,7 @@
     "upscayl.org"
    ],
    "order": {
-    "catalog": 819,
+    "catalog": 824,
     "library": 440
    }
   },
@@ -44529,7 +44621,7 @@
     "voxcribe.net"
    ],
    "order": {
-    "catalog": 820,
+    "catalog": 825,
     "library": 441
    }
   },
@@ -44587,7 +44679,7 @@
     "explore.openaire.eu"
    ],
    "order": {
-    "catalog": 821,
+    "catalog": 826,
     "library": 442
    }
   },
@@ -44633,7 +44725,7 @@
     "shodhganga.inflibnet.ac.in"
    ],
    "order": {
-    "catalog": 822
+    "catalog": 827
    }
   },
   {
@@ -44690,7 +44782,7 @@
     "cadcraft.org"
    ],
    "order": {
-    "catalog": 823,
+    "catalog": 828,
     "library": 443
    }
   },
@@ -44748,7 +44840,7 @@
     "loopcv.pro"
    ],
    "order": {
-    "catalog": 824,
+    "catalog": 829,
     "library": 444
    }
   },
@@ -44806,7 +44898,7 @@
     "copy.mom"
    ],
    "order": {
-    "catalog": 825,
+    "catalog": 830,
     "library": 445
    }
   },
@@ -44864,7 +44956,7 @@
     "vocalremover.org"
    ],
    "order": {
-    "catalog": 826,
+    "catalog": 831,
     "library": 446
    }
   },
@@ -44910,7 +45002,7 @@
     "mdpi.com/journal/jcp"
    ],
    "order": {
-    "catalog": 827
+    "catalog": 832
    }
   },
   {
@@ -44967,7 +45059,7 @@
     "belmasry.aic.gov.eg"
    ],
    "order": {
-    "catalog": 828,
+    "catalog": 833,
     "library": 447
    }
   },
@@ -45025,7 +45117,7 @@
     "chat.fanar.qa"
    ],
    "order": {
-    "catalog": 829,
+    "catalog": 834,
     "library": 448
    }
   },
@@ -45084,7 +45176,7 @@
     "vids.new"
    ],
    "order": {
-    "catalog": 830,
+    "catalog": 835,
     "library": 449
    }
   },
@@ -45134,7 +45226,7 @@
     "journals.nauss.edu.sa/jiscr/ar"
    ],
    "order": {
-    "catalog": 831
+    "catalog": 836
    }
   },
   {
@@ -45191,7 +45283,7 @@
     "translatex.lisan.com"
    ],
    "order": {
-    "catalog": 832,
+    "catalog": 838,
     "library": 450
    }
   },
@@ -45249,7 +45341,7 @@
     "dohadictionary.org"
    ],
    "order": {
-    "catalog": 833,
+    "catalog": 839,
     "library": 451
    }
   },
@@ -45307,7 +45399,7 @@
     "qdl.qa/en"
    ],
    "order": {
-    "catalog": 834,
+    "catalog": 840,
     "library": 452
    }
   },
@@ -45366,7 +45458,7 @@
     "play.google.com/store/apps/details?id=ai.wabi.android.app"
    ],
    "order": {
-    "catalog": 835,
+    "catalog": 841,
     "library": 453
    }
   },
@@ -45426,7 +45518,7 @@
     "nabigaai.com"
    ],
    "order": {
-    "catalog": 836,
+    "catalog": 842,
     "library": 454
    }
   },
@@ -45470,7 +45562,7 @@
     "make.com"
    ],
    "order": {
-    "catalog": 837
+    "catalog": 843
    },
    "group": "make.com"
   },
@@ -45530,8 +45622,8 @@
     "fathom.ai"
    ],
    "order": {
-    "catalog": 838,
-    "library": 457
+    "catalog": 844,
+    "library": 459
    }
   },
   {
@@ -45590,8 +45682,8 @@
     "magicschool.ai"
    ],
    "order": {
-    "catalog": 839,
-    "library": 458
+    "catalog": 845,
+    "library": 460
    }
   },
   {
@@ -45651,8 +45743,8 @@
     "caoa.gov.eg"
    ],
    "order": {
-    "catalog": 840,
-    "library": 459
+    "catalog": 846,
+    "library": 461
    }
   },
   {
@@ -45711,8 +45803,8 @@
     "arado.org"
    ],
    "order": {
-    "catalog": 841,
-    "library": 460
+    "catalog": 847,
+    "library": 462
    }
   },
   {
@@ -45757,7 +45849,7 @@
     "journals.uokerbala.edu.iq/index.php/ijas"
    ],
    "order": {
-    "catalog": 842
+    "catalog": 848
    }
   },
   {
@@ -45817,8 +45909,8 @@
     "khamsat.com"
    ],
    "order": {
-    "catalog": 843,
-    "library": 461
+    "catalog": 849,
+    "library": 463
    },
    "group": "khamsat.com"
   },
@@ -45879,8 +45971,8 @@
     "mostaql.com"
    ],
    "order": {
-    "catalog": 844,
-    "library": 462
+    "catalog": 850,
+    "library": 464
    },
    "group": "mostaql.com"
   },
@@ -45941,8 +46033,8 @@
     "fiverr.com"
    ],
    "order": {
-    "catalog": 845,
-    "library": 463
+    "catalog": 851,
+    "library": 465
    },
    "group": "fiverr.com"
   },
@@ -46003,8 +46095,8 @@
     "upwork.com"
    ],
    "order": {
-    "catalog": 846,
-    "library": 464
+    "catalog": 852,
+    "library": 466
    },
    "group": "upwork.com"
   },
@@ -46065,8 +46157,8 @@
     "freelancer.com"
    ],
    "order": {
-    "catalog": 847,
-    "library": 465
+    "catalog": 853,
+    "library": 467
    },
    "group": "freelancer.com"
   },
@@ -46127,8 +46219,8 @@
     "guru.com"
    ],
    "order": {
-    "catalog": 848,
-    "library": 466
+    "catalog": 854,
+    "library": 468
    }
   },
   {
@@ -46188,8 +46280,8 @@
     "udemy.com/teaching"
    ],
    "order": {
-    "catalog": 849,
-    "library": 467
+    "catalog": 855,
+    "library": 469
    }
   },
   {
@@ -46249,8 +46341,8 @@
     "kdp.amazon.com"
    ],
    "order": {
-    "catalog": 850,
-    "library": 468
+    "catalog": 856,
+    "library": 470
    }
   },
   {
@@ -46310,8 +46402,8 @@
     "preply.com/en/teach"
    ],
    "order": {
-    "catalog": 851,
-    "library": 469
+    "catalog": 857,
+    "library": 471
    }
   },
   {
@@ -46371,8 +46463,8 @@
     "youtube.com/creators"
    ],
    "order": {
-    "catalog": 852,
-    "library": 470
+    "catalog": 858,
+    "library": 472
    }
   },
   {
@@ -46432,8 +46524,8 @@
     "contributor.stock.adobe.com"
    ],
    "order": {
-    "catalog": 853,
-    "library": 471
+    "catalog": 859,
+    "library": 473
    }
   },
   {
@@ -46493,8 +46585,8 @@
     "submit.shutterstock.com"
    ],
    "order": {
-    "catalog": 854,
-    "library": 472
+    "catalog": 860,
+    "library": 474
    }
   },
   {
@@ -46554,8 +46646,8 @@
     "etsy.com/sell"
    ],
    "order": {
-    "catalog": 855,
-    "library": 473
+    "catalog": 861,
+    "library": 475
    }
   },
   {
@@ -46615,8 +46707,8 @@
     "weworkremotely.com"
    ],
    "order": {
-    "catalog": 856,
-    "library": 475
+    "catalog": 862,
+    "library": 477
    }
   },
   {
@@ -46676,8 +46768,8 @@
     "bayt.com"
    ],
    "order": {
-    "catalog": 857,
-    "library": 476
+    "catalog": 863,
+    "library": 478
    },
    "group": "bayt.com"
   },
@@ -46726,7 +46818,7 @@
     "remoteok.com"
    ],
    "order": {
-    "catalog": 858
+    "catalog": 864
    },
    "group": "remoteok.com"
   },
@@ -46787,8 +46879,8 @@
     "toptal.com"
    ],
    "order": {
-    "catalog": 859,
-    "library": 477
+    "catalog": 865,
+    "library": 479
    }
   },
   {
@@ -46848,8 +46940,8 @@
     "99designs.com"
    ],
    "order": {
-    "catalog": 860,
-    "library": 479
+    "catalog": 866,
+    "library": 481
    }
   },
   {
@@ -46909,8 +47001,8 @@
     "contra.com"
    ],
    "order": {
-    "catalog": 861,
-    "library": 480
+    "catalog": 867,
+    "library": 482
    }
   },
   {
@@ -46970,8 +47062,8 @@
     "bahr.sa"
    ],
    "order": {
-    "catalog": 862,
-    "library": 481
+    "catalog": 868,
+    "library": 483
    }
   },
   {
@@ -47031,8 +47123,8 @@
     "teachable.com"
    ],
    "order": {
-    "catalog": 863,
-    "library": 482
+    "catalog": 869,
+    "library": 484
    }
   },
   {
@@ -47092,8 +47184,8 @@
     "thinkific.com"
    ],
    "order": {
-    "catalog": 864,
-    "library": 483
+    "catalog": 870,
+    "library": 485
    }
   },
   {
@@ -47153,8 +47245,8 @@
     "skillshare.com/en/teach"
    ],
    "order": {
-    "catalog": 865,
-    "library": 484
+    "catalog": 871,
+    "library": 486
    }
   },
   {
@@ -47214,8 +47306,8 @@
     "gumroad.com"
    ],
    "order": {
-    "catalog": 866,
-    "library": 485
+    "catalog": 872,
+    "library": 487
    }
   },
   {
@@ -47275,8 +47367,8 @@
     "ko-fi.com"
    ],
    "order": {
-    "catalog": 867,
-    "library": 486
+    "catalog": 873,
+    "library": 488
    }
   },
   {
@@ -47336,8 +47428,8 @@
     "patreon.com"
    ],
    "order": {
-    "catalog": 868,
-    "library": 487
+    "catalog": 874,
+    "library": 489
    }
   },
   {
@@ -47397,8 +47489,8 @@
     "medium.com/creators"
    ],
    "order": {
-    "catalog": 869,
-    "library": 488
+    "catalog": 875,
+    "library": 490
    }
   },
   {
@@ -47458,8 +47550,8 @@
     "substack.com"
    ],
    "order": {
-    "catalog": 870,
-    "library": 489
+    "catalog": 876,
+    "library": 491
    }
   },
   {
@@ -47519,8 +47611,8 @@
     "creators.snap.com"
    ],
    "order": {
-    "catalog": 871,
-    "library": 490
+    "catalog": 877,
+    "library": 492
    }
   },
   {
@@ -47580,8 +47672,8 @@
     "creativemarket.com"
    ],
    "order": {
-    "catalog": 872,
-    "library": 491
+    "catalog": 878,
+    "library": 493
    }
   },
   {
@@ -47641,8 +47733,8 @@
     "redbubble.com"
    ],
    "order": {
-    "catalog": 873,
-    "library": 492
+    "catalog": 879,
+    "library": 494
    }
   },
   {
@@ -47702,8 +47794,8 @@
     "printful.com"
    ],
    "order": {
-    "catalog": 874,
-    "library": 493
+    "catalog": 880,
+    "library": 495
    }
   },
   {
@@ -47763,8 +47855,8 @@
     "audiojungle.net"
    ],
    "order": {
-    "catalog": 875,
-    "library": 494
+    "catalog": 881,
+    "library": 496
    }
   },
   {
@@ -47824,8 +47916,8 @@
     "affiliate-program.amazon.com"
    ],
    "order": {
-    "catalog": 876,
-    "library": 495
+    "catalog": 882,
+    "library": 497
    }
   },
   {
@@ -47885,8 +47977,8 @@
     "usertesting.com/get-paid-to-test"
    ],
    "order": {
-    "catalog": 877,
-    "library": 496
+    "catalog": 883,
+    "library": 498
    }
   },
   {
@@ -47948,8 +48040,8 @@
     "flexjobs.com"
    ],
    "order": {
-    "catalog": 878,
-    "library": 497
+    "catalog": 884,
+    "library": 499
    }
   },
   {
@@ -48009,8 +48101,8 @@
     "wellfound.com"
    ],
    "order": {
-    "catalog": 879,
-    "library": 498
+    "catalog": 885,
+    "library": 500
    }
   },
   {
@@ -48055,7 +48147,7 @@
     "remotive.com"
    ],
    "order": {
-    "catalog": 880
+    "catalog": 886
    },
    "group": "remotive.com"
   },
@@ -48116,8 +48208,8 @@
     "himalayas.app"
    ],
    "order": {
-    "catalog": 881,
-    "library": 500
+    "catalog": 887,
+    "library": 502
    }
   },
   {
@@ -48177,8 +48269,8 @@
     "indiehackers.com"
    ],
    "order": {
-    "catalog": 882,
-    "library": 501
+    "catalog": 888,
+    "library": 503
    }
   },
   {
@@ -48238,8 +48330,8 @@
     "producthunt.com"
    ],
    "order": {
-    "catalog": 883,
-    "library": 502
+    "catalog": 889,
+    "library": 504
    }
   },
   {
@@ -48299,8 +48391,8 @@
     "reddit.com/r/beermoney"
    ],
    "order": {
-    "catalog": 884,
-    "library": 503
+    "catalog": 890,
+    "library": 505
    }
   },
   {
@@ -48360,8 +48452,8 @@
     "reddit.com/r/freelance"
    ],
    "order": {
-    "catalog": 885,
-    "library": 504
+    "catalog": 891,
+    "library": 506
    }
   },
   {
@@ -48409,7 +48501,7 @@
     "peopleperhour.com"
    ],
    "order": {
-    "catalog": 886
+    "catalog": 892
    },
    "group": "peopleperhour.com"
   },
@@ -48453,7 +48545,7 @@
     "edaegypt.gov.eg/ar"
    ],
    "order": {
-    "catalog": 887
+    "catalog": 893
    }
   },
   {
@@ -48496,7 +48588,7 @@
     "emro.who.int/ar"
    ],
    "order": {
-    "catalog": 888
+    "catalog": 894
    }
   },
   {
@@ -48539,7 +48631,7 @@
     "data.worldbank.org"
    ],
    "order": {
-    "catalog": 889
+    "catalog": 895
    }
   },
   {
@@ -48582,7 +48674,7 @@
     "data.un.org"
    ],
    "order": {
-    "catalog": 890
+    "catalog": 896
    }
   },
   {
@@ -48625,7 +48717,7 @@
     "gov.uk/foreign-travel-advice/egypt"
    ],
    "order": {
-    "catalog": 891
+    "catalog": 897
    }
   },
   {
@@ -48668,7 +48760,7 @@
     "egymonuments.gov.eg"
    ],
    "order": {
-    "catalog": 892
+    "catalog": 898
    }
   },
   {
@@ -48711,7 +48803,7 @@
     "egyptair.com/ar"
    ],
    "order": {
-    "catalog": 893
+    "catalog": 899
    }
   },
   {
@@ -48755,7 +48847,7 @@
     "isharty.com"
    ],
    "order": {
-    "catalog": 894
+    "catalog": 900
    }
   },
   {
@@ -48799,7 +48891,7 @@
     "kalmnyishara.com"
    ],
    "order": {
-    "catalog": 895
+    "catalog": 901
    }
   },
   {
@@ -48843,7 +48935,7 @@
     "naid.gov.eg"
    ],
    "order": {
-    "catalog": 896
+    "catalog": 902
    }
   },
   {
@@ -48887,7 +48979,7 @@
     "efd-deaf.org"
    ],
    "order": {
-    "catalog": 897
+    "catalog": 903
    }
   },
   {
@@ -48931,7 +49023,7 @@
     "signwriting.org"
    ],
    "order": {
-    "catalog": 898
+    "catalog": 904
    }
   },
   {
@@ -48975,7 +49067,7 @@
     "handspeak.com"
    ],
    "order": {
-    "catalog": 899
+    "catalog": 905
    }
   },
   {
@@ -49019,7 +49111,7 @@
     "lifeprint.com"
    ],
    "order": {
-    "catalog": 900
+    "catalog": 906
    }
   },
   {
@@ -49063,7 +49155,7 @@
     "signasl.org"
    ],
    "order": {
-    "catalog": 901
+    "catalog": 907
    }
   },
   {
@@ -49107,7 +49199,7 @@
     "spreadthesign.com"
    ],
    "order": {
-    "catalog": 902
+    "catalog": 908
    }
   },
   {
@@ -49151,7 +49243,7 @@
     "moss.gov.eg"
    ],
    "order": {
-    "catalog": 903
+    "catalog": 909
    },
    "group": "moss.gov.eg"
   },
@@ -49196,7 +49288,7 @@
     "un.org/ar/observances/sign-languages-day"
    ],
    "order": {
-    "catalog": 904
+    "catalog": 910
    }
   },
   {
@@ -49240,7 +49332,7 @@
     "edx.org/learn/sign-language"
    ],
    "order": {
-    "catalog": 905
+    "catalog": 911
    }
   },
   {
@@ -49286,7 +49378,7 @@
     "ilostat.ilo.org/data"
    ],
    "order": {
-    "catalog": 906
+    "catalog": 912
    }
   },
   {
@@ -49330,7 +49422,7 @@
     "worldbank.org/en/businessready"
    ],
    "order": {
-    "catalog": 907
+    "catalog": 913
    }
   },
   {
@@ -49374,7 +49466,7 @@
     "articles87.com/ai-education/ai-exploratory-situation-builder"
    ],
    "order": {
-    "catalog": 908
+    "catalog": 914
    }
   },
   {
@@ -49431,8 +49523,8 @@
     "siwar.ksaa.gov.sa"
    ],
    "order": {
-    "catalog": 909,
-    "library": 505
+    "catalog": 915,
+    "library": 507
    }
   },
   {
@@ -49489,8 +49581,8 @@
     "ocr.arabic.aidrc.tii.ae"
    ],
    "order": {
-    "catalog": 910,
-    "library": 506
+    "catalog": 916,
+    "library": 508
    }
   },
   {
@@ -49547,8 +49639,8 @@
     "arabicacademy.gov.eg/ar"
    ],
    "order": {
-    "catalog": 926,
-    "library": 522
+    "catalog": 939,
+    "library": 531
    }
   },
   {
@@ -49604,8 +49696,8 @@
     "fs.blog"
    ],
    "order": {
-    "catalog": 927,
-    "library": 523
+    "catalog": 941,
+    "library": 534
    }
   },
   {
@@ -49661,8 +49753,8 @@
     "cipd.org/en/knowledge"
    ],
    "order": {
-    "catalog": 928,
-    "library": 524
+    "catalog": 942,
+    "library": 535
    }
   },
   {
@@ -49718,8 +49810,8 @@
     "betterevaluation.org"
    ],
    "order": {
-    "catalog": 929,
-    "library": 525
+    "catalog": 943,
+    "library": 536
    }
   },
   {
@@ -49775,8 +49867,8 @@
     "undrr.org"
    ],
    "order": {
-    "catalog": 930,
-    "library": 526
+    "catalog": 944,
+    "library": 537
    }
   },
   {
@@ -49832,8 +49924,8 @@
     "imf.org/en/topics/fiscal-policies"
    ],
    "order": {
-    "catalog": 931,
-    "library": 527
+    "catalog": 945,
+    "library": 538
    }
   },
   {
@@ -49889,8 +49981,8 @@
     "unssc.org"
    ],
    "order": {
-    "catalog": 932,
-    "library": 528
+    "catalog": 946,
+    "library": 539
    }
   },
   {
@@ -49946,8 +50038,8 @@
     "nist.gov"
    ],
    "order": {
-    "catalog": 933,
-    "library": 529
+    "catalog": 947,
+    "library": 540
    }
   },
   {
@@ -50003,8 +50095,8 @@
     "scribbr.com/category/methodology"
    ],
    "order": {
-    "catalog": 935,
-    "library": 530
+    "catalog": 950,
+    "library": 541
    }
   },
   {
@@ -50060,8 +50152,8 @@
     "scribbr.com/category/dissertation"
    ],
    "order": {
-    "catalog": 936,
-    "library": 531
+    "catalog": 951,
+    "library": 542
    }
   },
   {
@@ -50117,8 +50209,8 @@
     "maze.co"
    ],
    "order": {
-    "catalog": 940,
-    "library": 535
+    "catalog": 957,
+    "library": 547
    }
   },
   {
@@ -50174,8 +50266,8 @@
     "postermywall.com"
    ],
    "order": {
-    "catalog": 941,
-    "library": 536
+    "catalog": 958,
+    "library": 548
    }
   },
   {
@@ -50231,8 +50323,8 @@
     "tools4dev.org/resources"
    ],
    "order": {
-    "catalog": 944,
-    "library": 539
+    "catalog": 979,
+    "library": 569
    }
   },
   {
@@ -50288,8 +50380,8 @@
     "trainingforchange.org/tools"
    ],
    "order": {
-    "catalog": 945,
-    "library": 540
+    "catalog": 980,
+    "library": 570
    }
   },
   {
@@ -50345,8 +50437,8 @@
     "managementstudyguide.com"
    ],
    "order": {
-    "catalog": 946,
-    "library": 541
+    "catalog": 992,
+    "library": 587
    }
   },
   {
@@ -50402,8 +50494,8 @@
     "score.org/templates-resources"
    ],
    "order": {
-    "catalog": 947,
-    "library": 542
+    "catalog": 993,
+    "library": 588
    }
   },
   {
@@ -50459,8 +50551,8 @@
     "impact.com"
    ],
    "order": {
-    "catalog": 948,
-    "library": 543
+    "catalog": 994,
+    "library": 589
    }
   },
   {
@@ -50516,8 +50608,8 @@
     "exceljet.net"
    ],
    "order": {
-    "catalog": 949,
-    "library": 544
+    "catalog": 995,
+    "library": 590
    }
   },
   {
@@ -50573,8 +50665,8 @@
     "shrm.org/topics-tools/tools/forms"
    ],
    "order": {
-    "catalog": 950,
-    "library": 545
+    "catalog": 996,
+    "library": 591
    }
   },
   {
@@ -50630,8 +50722,8 @@
     "pon.harvard.edu/free-reports"
    ],
    "order": {
-    "catalog": 954,
-    "library": 546
+    "catalog": 1000,
+    "library": 592
    }
   },
   {
@@ -50688,8 +50780,8 @@
     "grok.com"
    ],
    "order": {
-    "catalog": 911,
-    "library": 507
+    "catalog": 917,
+    "library": 509
    }
   },
   {
@@ -50746,8 +50838,8 @@
     "chat.mistral.ai"
    ],
    "order": {
-    "catalog": 912,
-    "library": 508
+    "catalog": 918,
+    "library": 510
    }
   },
   {
@@ -50804,8 +50896,8 @@
     "monica.im"
    ],
    "order": {
-    "catalog": 913,
-    "library": 509
+    "catalog": 919,
+    "library": 511
    }
   },
   {
@@ -50862,8 +50954,8 @@
     "theresanaiforthat.com"
    ],
    "order": {
-    "catalog": 914,
-    "library": 510
+    "catalog": 920,
+    "library": 512
    }
   },
   {
@@ -50920,8 +51012,8 @@
     "turboscribe.ai"
    ],
    "order": {
-    "catalog": 915,
-    "library": 511
+    "catalog": 921,
+    "library": 513
    }
   },
   {
@@ -50978,8 +51070,8 @@
     "podcast.adobe.com"
    ],
    "order": {
-    "catalog": 916,
-    "library": 512
+    "catalog": 922,
+    "library": 514
    }
   },
   {
@@ -51036,8 +51128,8 @@
     "veed.io"
    ],
    "order": {
-    "catalog": 942,
-    "library": 537
+    "catalog": 959,
+    "library": 549
    }
   },
   {
@@ -51094,8 +51186,8 @@
     "kapwing.com"
    ],
    "order": {
-    "catalog": 943,
-    "library": 538
+    "catalog": 960,
+    "library": 550
    }
   },
   {
@@ -51152,7 +51244,7 @@
     "brevo.com"
    ],
    "order": {
-    "catalog": 543,
+    "catalog": 548,
     "library": 232
    }
   },
@@ -51210,7 +51302,7 @@
     "beehiiv.com"
    ],
    "order": {
-    "catalog": 544,
+    "catalog": 549,
     "library": 233
    }
   },
@@ -51268,7 +51360,7 @@
     "publer.com"
    ],
    "order": {
-    "catalog": 545,
+    "catalog": 550,
     "library": 234
    }
   },
@@ -51326,8 +51418,8 @@
     "scholarcy.com"
    ],
    "order": {
-    "catalog": 937,
-    "library": 532
+    "catalog": 952,
+    "library": 543
    }
   },
   {
@@ -51384,8 +51476,8 @@
     "inciteful.xyz"
    ],
    "order": {
-    "catalog": 938,
-    "library": 533
+    "catalog": 953,
+    "library": 544
    }
   },
   {
@@ -51426,7 +51518,7 @@
     "ilovepdf.com"
    ],
    "order": {
-    "catalog": 951
+    "catalog": 997
    }
   },
   {
@@ -51467,7 +51559,7 @@
     "stirlingpdf.com"
    ],
    "order": {
-    "catalog": 952
+    "catalog": 998
    }
   },
   {
@@ -51508,7 +51600,7 @@
     "getgrist.com"
    ],
    "order": {
-    "catalog": 953
+    "catalog": 999
    }
   },
   {
@@ -51549,7 +51641,7 @@
     "excalidraw.com"
    ],
    "order": {
-    "catalog": 955
+    "catalog": 1001
    }
   },
   {
@@ -51606,8 +51698,8 @@
     "otter.ai"
    ],
    "order": {
-    "catalog": 917,
-    "library": 513
+    "catalog": 923,
+    "library": 515
    }
   },
   {
@@ -51664,8 +51756,8 @@
     "rytr.me"
    ],
    "order": {
-    "catalog": 918,
-    "library": 514
+    "catalog": 924,
+    "library": 516
    }
   },
   {
@@ -51722,8 +51814,8 @@
     "jenni.ai"
    ],
    "order": {
-    "catalog": 939,
-    "library": 534
+    "catalog": 954,
+    "library": 545
    }
   },
   {
@@ -51780,8 +51872,8 @@
     "granola.ai"
    ],
    "order": {
-    "catalog": 919,
-    "library": 515
+    "catalog": 925,
+    "library": 517
    }
   },
   {
@@ -51838,8 +51930,8 @@
     "pipedream.com"
    ],
    "order": {
-    "catalog": 920,
-    "library": 516
+    "catalog": 926,
+    "library": 518
    }
   },
   {
@@ -51896,8 +51988,8 @@
     "speechma.com"
    ],
    "order": {
-    "catalog": 921,
-    "library": 517
+    "catalog": 927,
+    "library": 519
    }
   },
   {
@@ -51954,8 +52046,8 @@
     "otranscribe.com"
    ],
    "order": {
-    "catalog": 922,
-    "library": 518
+    "catalog": 928,
+    "library": 520
    }
   },
   {
@@ -52012,7 +52104,7 @@
     "langflow.org"
    ],
    "order": {
-    "catalog": 934,
+    "catalog": 948,
     "library": 456
    }
   },
@@ -52070,8 +52162,8 @@
     "futurepedia.io"
    ],
    "order": {
-    "catalog": 923,
-    "library": 519
+    "catalog": 929,
+    "library": 521
    }
   },
   {
@@ -52128,8 +52220,8 @@
     "artificialanalysis.ai"
    ],
    "order": {
-    "catalog": 924,
-    "library": 520
+    "catalog": 930,
+    "library": 522
    }
   },
   {
@@ -52186,8 +52278,2684 @@
     "handlytech.com"
    ],
    "order": {
-    "catalog": 925,
-    "library": 521
+    "catalog": 931,
+    "library": 523
+   }
+  },
+  {
+   "eid": "MEDIA-44",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "ثري جي إس",
+     "url": "https://github.com/mrdoob/three.js",
+     "desc": "مكتبة جافاسكريبت للرسم ثلاثي الأبعاد في المتصفح، وهي الأساس اللي بيتبني عليه معظم مشاهد 3D والموشن على الويب. ترخيص MIT، بتشتغل في المتصفح.",
+     "country": "global",
+     "lang": "en",
+     "type": "مكتبة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "three.js",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-44",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "مكتبة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "ثري جي إس",
+     "e": "three.js",
+     "s": "design",
+     "c": "oss-video",
+     "d": "مكتبة جافاسكريبت للرسم ثلاثي الأبعاد في المتصفح، وهي الأساس اللي بيتبني عليه معظم مشاهد 3D والموشن على الويب. ترخيص MIT، بتشتغل في المتصفح.",
+     "u": "https://github.com/mrdoob/three.js",
+     "t": "مكتبة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-mrdoob-three-js"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 961,
+    "library": 551
+   }
+  },
+  {
+   "eid": "MEDIA-45",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "ريموشن",
+     "url": "https://github.com/remotion-dev/remotion",
+     "desc": "بتعمل فيديو بالكود: مكوّنات React بتترندر MP4. مهم: مش مفتوح المصدر بالمعنى الحرفي — الترخيص مجاني للأفراد والفرق الصغيرة (لحد ٣ أفراد)، والشركات الأكبر بتحتاج ترخيص مدفوع. بتشتغل على جهازك أو سيرفر.",
+     "country": "global",
+     "lang": "en",
+     "type": "مكتبة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Remotion",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-45",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "مكتبة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "ريموشن",
+     "e": "Remotion",
+     "s": "design",
+     "c": "oss-video",
+     "d": "بتعمل فيديو بالكود: مكوّنات React بتترندر MP4. مهم: مش مفتوح المصدر بالمعنى الحرفي — الترخيص مجاني للأفراد والفرق الصغيرة (لحد ٣ أفراد)، والشركات الأكبر بتحتاج ترخيص مدفوع. بتشتغل على جهازك أو سيرفر.",
+     "u": "https://github.com/remotion-dev/remotion",
+     "t": "مكتبة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-remotion-dev-remotion"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 962,
+    "library": 552
+   }
+  },
+  {
+   "eid": "MEDIA-46",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "جي إس إيه بي",
+     "url": "https://github.com/greensock/GSAP",
+     "desc": "أشهر مكتبة أنيميشن للويب: حركة وتوقيتات وTimeline بتشتغل في كل المتصفحات. مجانية للاستخدام بترخيصها الخاص (مش مفتوحة المصدر). بتشتغل في المتصفح.",
+     "country": "global",
+     "lang": "en",
+     "type": "مكتبة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "GSAP",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-46",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "مكتبة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "جي إس إيه بي",
+     "e": "GSAP",
+     "s": "design",
+     "c": "oss-video",
+     "d": "أشهر مكتبة أنيميشن للويب: حركة وتوقيتات وTimeline بتشتغل في كل المتصفحات. مجانية للاستخدام بترخيصها الخاص (مش مفتوحة المصدر). بتشتغل في المتصفح.",
+     "u": "https://github.com/greensock/GSAP",
+     "t": "مكتبة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-greensock-gsap"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 963,
+    "library": 553
+   }
+  },
+  {
+   "eid": "MEDIA-47",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "إف إف إمبيج",
+     "url": "https://github.com/FFmpeg/FFmpeg",
+     "desc": "المحرك اللي وراء معظم أدوات الفيديو: تحويل وقص ودمج وترميز واستخراج صوت. ترخيص LGPL/GPL حسب البناء. بتشتغل على جهازك أو سيرفر.",
+     "country": "global",
+     "lang": "en",
+     "type": "برنامج",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "FFmpeg",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-47",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "برنامج",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "إف إف إمبيج",
+     "e": "FFmpeg",
+     "s": "design",
+     "c": "oss-video",
+     "d": "المحرك اللي وراء معظم أدوات الفيديو: تحويل وقص ودمج وترميز واستخراج صوت. ترخيص LGPL/GPL حسب البناء. بتشتغل على جهازك أو سيرفر.",
+     "u": "https://github.com/FFmpeg/FFmpeg",
+     "t": "برنامج",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-ffmpeg-ffmpeg"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 964,
+    "library": 554
+   }
+  },
+  {
+   "eid": "MEDIA-48",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "رياكت ثري فايبر",
+     "url": "https://github.com/pmndrs/react-three-fiber",
+     "desc": "بتستخدم three.js جوه React بمكوّنات، لبناء مشاهد 3D تفاعلية على الويب. ترخيص MIT، بتشتغل في المتصفح.",
+     "country": "global",
+     "lang": "en",
+     "type": "مكتبة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "react-three-fiber",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-48",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "مكتبة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "رياكت ثري فايبر",
+     "e": "react-three-fiber",
+     "s": "design",
+     "c": "oss-video",
+     "d": "بتستخدم three.js جوه React بمكوّنات، لبناء مشاهد 3D تفاعلية على الويب. ترخيص MIT، بتشتغل في المتصفح.",
+     "u": "https://github.com/pmndrs/react-three-fiber",
+     "t": "مكتبة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-pmndrs-react-three-fiber"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 965,
+    "library": 555
+   }
+  },
+  {
+   "eid": "MEDIA-49",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "لوتي ويب",
+     "url": "https://github.com/airbnb/lottie-web",
+     "desc": "بتشغّل أنيميشن After Effects على الويب والموبايل من ملفات Lottie JSON، من غير فيديو. ترخيص MIT، بتشتغل في المتصفح.",
+     "country": "global",
+     "lang": "en",
+     "type": "مكتبة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "lottie-web",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-49",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "مكتبة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "لوتي ويب",
+     "e": "lottie-web",
+     "s": "design",
+     "c": "oss-video",
+     "d": "بتشغّل أنيميشن After Effects على الويب والموبايل من ملفات Lottie JSON، من غير فيديو. ترخيص MIT، بتشتغل في المتصفح.",
+     "u": "https://github.com/airbnb/lottie-web",
+     "t": "مكتبة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-airbnb-lottie-web"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 966,
+    "library": 556
+   }
+  },
+  {
+   "eid": "MEDIA-50",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "موشن كانفس",
+     "url": "https://github.com/motion-canvas/motion-canvas",
+     "desc": "محرر موشن بالكود (TypeScript) بمعاينة مباشرة، لصناعة موشن جرافيك برمجي قابل للتعديل. ترخيص MIT، بتشتغل على جهازك.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Motion Canvas",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-50",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "موشن كانفس",
+     "e": "Motion Canvas",
+     "s": "design",
+     "c": "oss-video",
+     "d": "محرر موشن بالكود (TypeScript) بمعاينة مباشرة، لصناعة موشن جرافيك برمجي قابل للتعديل. ترخيص MIT، بتشتغل على جهازك.",
+     "u": "https://github.com/motion-canvas/motion-canvas",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-motion-canvas-motion-canvas"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 967,
+    "library": 557
+   }
+  },
+  {
+   "eid": "MEDIA-51",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "سوبر باورز",
+     "url": "https://github.com/obra/superpowers",
+     "desc": "إطار مهارات ومنهجية تطوير للوكلاء (Claude Code وCodex وغيرهم): بيمشي الوكيل خطوة خطوة في بناء المشروع. مش أداة فيديو في حد ذاته، لكنه الإطار اللي بيشغّل باقي مهارات الإنتاج. ترخيص MIT.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Superpowers",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-51",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "سوبر باورز",
+     "e": "Superpowers",
+     "s": "design",
+     "c": "oss-video",
+     "d": "إطار مهارات ومنهجية تطوير للوكلاء (Claude Code وCodex وغيرهم): بيمشي الوكيل خطوة خطوة في بناء المشروع. مش أداة فيديو في حد ذاته، لكنه الإطار اللي بيشغّل باقي مهارات الإنتاج. ترخيص MIT.",
+     "u": "https://github.com/obra/superpowers",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-obra-superpowers"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 968,
+    "library": 558
+   }
+  },
+  {
+   "eid": "MEDIA-52",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "إمبيكابل",
+     "url": "https://github.com/pbakaus/impeccable",
+     "desc": "مهارة تصميم للوكلاء: بترفع جودة الواجهات والموشن اللي بيطلعها الوكيل، وفيها أمرين critique وaudit للمراجعة. بتتثبت بـnpx impeccable install من غير حساب. ترخيص Apache-2.0.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Impeccable",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-52",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "إمبيكابل",
+     "e": "Impeccable",
+     "s": "design",
+     "c": "oss-video",
+     "d": "مهارة تصميم للوكلاء: بترفع جودة الواجهات والموشن اللي بيطلعها الوكيل، وفيها أمرين critique وaudit للمراجعة. بتتثبت بـnpx impeccable install من غير حساب. ترخيص Apache-2.0.",
+     "u": "https://github.com/pbakaus/impeccable",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-pbakaus-impeccable"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 969,
+    "library": 559
+   }
+  },
+  {
+   "eid": "MEDIA-53",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "يو آي يو إكس برو ماكس",
+     "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+     "desc": "مهارة ذكاء تصميم للوكلاء: قواعد UX/UI لمنصات وأطر مختلفة، وواجهتها فيها عربي. ترخيص MIT.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "UI UX Pro Max",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-53",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "يو آي يو إكس برو ماكس",
+     "e": "UI UX Pro Max",
+     "s": "design",
+     "c": "oss-video",
+     "d": "مهارة ذكاء تصميم للوكلاء: قواعد UX/UI لمنصات وأطر مختلفة، وواجهتها فيها عربي. ترخيص MIT.",
+     "u": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-nextlevelbuilder-ui-ux-pro-max-skill"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 970,
+    "library": 560
+   }
+  },
+  {
+   "eid": "MEDIA-54",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "هايبر فريمز",
+     "url": "https://github.com/heygen-com/hyperframes",
+     "desc": "محرر فيديو مفتوح المصدر من HeyGen: بتكتب HTML/CSS/JS أو تدي الوكيل وصف، والناتج MP4 ثابت النتيجة. بيشتغل من الـCLI على جهازك أو من وكيل (Claude Code وCodex وCursor). ترخيص Apache-2.0.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "HyperFrames",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-54",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "هايبر فريمز",
+     "e": "HyperFrames",
+     "s": "design",
+     "c": "oss-video",
+     "d": "محرر فيديو مفتوح المصدر من HeyGen: بتكتب HTML/CSS/JS أو تدي الوكيل وصف، والناتج MP4 ثابت النتيجة. بيشتغل من الـCLI على جهازك أو من وكيل (Claude Code وCodex وCursor). ترخيص Apache-2.0.",
+     "u": "https://github.com/heygen-com/hyperframes",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-heygen-com-hyperframes"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 971,
+    "library": 561
+   }
+  },
+  {
+   "eid": "MEDIA-55",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "فيديو يوز",
+     "url": "https://github.com/browser-use/video-use",
+     "desc": "بتنضّف وتقص فيديو خام بأوامر Claude Code: بتشيل الكلام الزايد والفراغات، بتلوّن، وبتحرق الترجمة. تنبيه: محتاج مفتاح ElevenLabs API مدفوع للتعليق الصوتي، ومحتاج ffmpeg على جهازك. ترخيص MIT.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "video-use",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-55",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "أداة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "فيديو يوز",
+     "e": "video-use",
+     "s": "design",
+     "c": "oss-video",
+     "d": "بتنضّف وتقص فيديو خام بأوامر Claude Code: بتشيل الكلام الزايد والفراغات، بتلوّن، وبتحرق الترجمة. تنبيه: محتاج مفتاح ElevenLabs API مدفوع للتعليق الصوتي، ومحتاج ffmpeg على جهازك. ترخيص MIT.",
+     "u": "https://github.com/browser-use/video-use",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-browser-use-video-use"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 972,
+    "library": 562
+   }
+  },
+  {
+   "eid": "MEDIA-56",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "سينيتك",
+     "url": "https://github.com/Leonxlnx/cinetic",
+     "desc": "مهارة موشن لصناعة أفلام إطلاق المنتجات من الكود: بتكتب السكربت، بتحرّك، وبتقطع على الموسيقى، وبتسلّمك الفيلم مع الكود اللي تعدّله. ترخيص MIT.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Cinetic",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-56",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "سينيتك",
+     "e": "Cinetic",
+     "s": "design",
+     "c": "oss-video",
+     "d": "مهارة موشن لصناعة أفلام إطلاق المنتجات من الكود: بتكتب السكربت، بتحرّك، وبتقطع على الموسيقى، وبتسلّمك الفيلم مع الكود اللي تعدّله. ترخيص MIT.",
+     "u": "https://github.com/Leonxlnx/cinetic",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-leonxlnx-cinetic"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 973,
+    "library": 563
+   }
+  },
+  {
+   "eid": "MEDIA-57",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "هواشو موشن",
+     "url": "https://github.com/alchaincyf/huashu-motion",
+     "desc": "مهارة (باللغة الصينية) بتطلع أفلام إعلانية للمنتجات بالكود، بتلحّن وبترندر، وبتتعدّل بالأوامر على المشهد نفسه. ترخيص MIT.",
+     "country": "global",
+     "lang": "zh",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "huashu-motion",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-57",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "هواشو موشن",
+     "e": "huashu-motion",
+     "s": "design",
+     "c": "oss-video",
+     "d": "مهارة (باللغة الصينية) بتطلع أفلام إعلانية للمنتجات بالكود، بتلحّن وبترندر، وبتتعدّل بالأوامر على المشهد نفسه. ترخيص MIT.",
+     "u": "https://github.com/alchaincyf/huashu-motion",
+     "t": "أداة",
+     "l": "متعدد",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-alchaincyf-huashu-motion"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 974,
+    "library": 564
+   }
+  },
+  {
+   "eid": "MEDIA-58",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "إم سي بي فور بلندر",
+     "url": "https://github.com/ahujasid/mcp-for-blender",
+     "desc": "إضافة بتربط Blender بأي LLM: موديلينج ومشاهد ثلاثية الأبعاد بالأوامر (اسمه القديم blender-mcp، والباكدج على PyPI بقى mcp-for-blender). ترخيص GPL-3.0، بيشتغل على جهازك.",
+     "country": "global",
+     "lang": "en",
+     "type": "برنامج",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "MCP for Blender",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-58",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "برنامج",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "إم سي بي فور بلندر",
+     "e": "MCP for Blender",
+     "s": "design",
+     "c": "oss-video",
+     "d": "إضافة بتربط Blender بأي LLM: موديلينج ومشاهد ثلاثية الأبعاد بالأوامر (اسمه القديم blender-mcp، والباكدج على PyPI بقى mcp-for-blender). ترخيص GPL-3.0، بيشتغل على جهازك.",
+     "u": "https://github.com/ahujasid/mcp-for-blender",
+     "t": "برنامج",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-ahujasid-mcp-for-blender"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 975,
+    "library": 565
+   }
+  },
+  {
+   "eid": "MEDIA-59",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "إفكت كرافت",
+     "url": "https://github.com/storytold/effectcraft",
+     "desc": "استوديو موشن جرافيك ومؤثرات مفتوح المصدر مكتوب بـRust: تراكيب وطبقات وكي فريمات و308 مؤثرات وكاميرات 3D. لسه في مرحلة ألفا. ترخيص Apache-2.0، بيشتغل على ويندوز وماك ولينكس وفي المتصفح.",
+     "country": "global",
+     "lang": "en",
+     "type": "برنامج",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "EffectCraft",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-59",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "برنامج",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "إفكت كرافت",
+     "e": "EffectCraft",
+     "s": "design",
+     "c": "oss-video",
+     "d": "استوديو موشن جرافيك ومؤثرات مفتوح المصدر مكتوب بـRust: تراكيب وطبقات وكي فريمات و308 مؤثرات وكاميرات 3D. لسه في مرحلة ألفا. ترخيص Apache-2.0، بيشتغل على ويندوز وماك ولينكس وفي المتصفح.",
+     "u": "https://github.com/storytold/effectcraft",
+     "t": "برنامج",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-storytold-effectcraft"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 976,
+    "library": 566
+   }
+  },
+  {
+   "eid": "MEDIA-60",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "موشن ديزاين سكيل",
+     "url": "https://github.com/LottieFiles/motion-design-skill",
+     "desc": "مبادئ موشن للوكلاء: التوقيت والـeasing والكوريوجرافي والنية الإخراجية قبل كتابة أي كود أنيميشن، وبتشتغل مع أي نظام (CSS أو GSAP أو Lottie). من فريق LottieFiles، ترخيص MIT.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Motion Design Skill",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-60",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "موشن ديزاين سكيل",
+     "e": "Motion Design Skill",
+     "s": "design",
+     "c": "oss-video",
+     "d": "مبادئ موشن للوكلاء: التوقيت والـeasing والكوريوجرافي والنية الإخراجية قبل كتابة أي كود أنيميشن، وبتشتغل مع أي نظام (CSS أو GSAP أو Lottie). من فريق LottieFiles، ترخيص MIT.",
+     "u": "https://github.com/LottieFiles/motion-design-skill",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-lottiefiles-motion-design-skill"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 977,
+    "library": 567
+   }
+  },
+  {
+   "eid": "MEDIA-61",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "name": "ريموشن سكيلز",
+     "url": "https://github.com/remotion-dev/skills",
+     "desc": "مهارات رسمية من فريق Remotion بتعلّم الوكيل يبني فيديو بـReact صح: قواعد وممارسات جاهزة للتثبيت. (الريبو من غير ملف ترخيص واضح، فاتعامل معاه كمجاني للاستخدام مع Remotion.)",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Remotion Skills",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "MEDIA-61",
+     "secn": 19,
+     "tags": [
+      "إنتاج الفيديو والموشن مفتوح المصدر",
+      "أداة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "ريموشن سكيلز",
+     "e": "Remotion Skills",
+     "s": "design",
+     "c": "oss-video",
+     "d": "مهارات رسمية من فريق Remotion بتعلّم الوكيل يبني فيديو بـReact صح: قواعد وممارسات جاهزة للتثبيت. (الريبو من غير ملف ترخيص واضح، فاتعامل معاه كمجاني للاستخدام مع Remotion.)",
+     "u": "https://github.com/remotion-dev/skills",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مفتوح المصدر",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-remotion-dev-skills"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 978,
+    "library": 568
+   }
+  },
+  {
+   "eid": "DEV-107",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "name": "جوجل ستيتش",
+     "url": "https://stitch.withgoogle.com/",
+     "desc": "أداة تصميم من Google Labs: بتحوّل وصف نصي أو صورة لواجهة تطبيق أو موقع قابلة للتعديل، وبتطلّع كود الواجهة. مجانية بحساب جوجل.",
+     "country": "global",
+     "lang": "multi",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Google Stitch",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "DEV-107",
+     "secn": 2,
+     "tags": [
+      "تطوير المواقع والتطبيقات",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "جوجل ستيتش",
+     "e": "Google Stitch",
+     "s": "dev",
+     "c": "web",
+     "d": "أداة تصميم من Google Labs: بتحوّل وصف نصي أو صورة لواجهة تطبيق أو موقع قابلة للتعديل، وبتطلّع كود الواجهة. مجانية بحساب جوجل.",
+     "u": "https://stitch.withgoogle.com/",
+     "t": "أداة",
+     "l": "متعدد",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "stitch-withgoogle-com"
+    }
+   },
+   "links": [
+    "stitch.withgoogle.com"
+   ],
+   "order": {
+    "catalog": 949,
+    "library": 457
+   }
+  },
+  {
+   "eid": "AI-131",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "name": "جوجل فلو ميوزك",
+     "url": "https://www.flowmusic.app/",
+     "desc": "استوديو موسيقى من جوجل بنموذج Lyria: بيكتب ويغني ويعمل ريمكس وتغيير نوع أو صوت من وصف نصي، وبيطلّع فيديو كليب. التسجيل مجاني بحساب جوجل (١٨ سنة أو أكتر وفي منطقة مدعومة)، والترقية اختيارية لكريدت أكتر.",
+     "country": "global",
+     "lang": "multi",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Google Flow Music",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "AI-131",
+     "secn": 1,
+     "tags": [
+      "أدوات ومساعدات عامة",
+      "أداة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "جوجل فلو ميوزك",
+     "e": "Google Flow Music",
+     "s": "ai",
+     "c": "voice",
+     "d": "استوديو موسيقى من جوجل بنموذج Lyria: بيكتب ويغني ويعمل ريمكس وتغيير نوع أو صوت من وصف نصي، وبيطلّع فيديو كليب. التسجيل مجاني بحساب جوجل (١٨ سنة أو أكتر وفي منطقة مدعومة)، والترقية اختيارية لكريدت أكتر.",
+     "u": "https://www.flowmusic.app/",
+     "t": "أداة",
+     "l": "متعدد",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "flowmusic-app"
+    }
+   },
+   "links": [
+    "flowmusic.app"
+   ],
+   "order": {
+    "catalog": 932,
+    "library": 524
+   }
+  },
+  {
+   "eid": "LANG-44",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "LANG",
+     "sub": "الإنجليزية",
+     "name": "كورسات الإنجليزي المجانية — الجامعة الأمريكية بالقاهرة",
+     "url": "https://www.aucegypt.edu/academics/free-english-courses",
+     "desc": "برنامج «Road to College» من الجامعة الأمريكية بالقاهرة: تعلّم إنجليزي أونلاين مجاني بالكامل، مصمم لطلبة مصر من ١٣ لـ١٨ سنة وبيرحّب بأعمار وخلفيات تانية.",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "AUC Road to College — Free English Courses",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "LANG-44",
+     "secn": 16,
+     "tags": [
+      "الإنجليزية",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "كورسات الإنجليزي المجانية — الجامعة الأمريكية بالقاهرة",
+     "e": "AUC Road to College — Free English Courses",
+     "s": "languages",
+     "c": "english",
+     "d": "برنامج «Road to College» من الجامعة الأمريكية بالقاهرة: تعلّم إنجليزي أونلاين مجاني بالكامل، مصمم لطلبة مصر من ١٣ لـ١٨ سنة وبيرحّب بأعمار وخلفيات تانية.",
+     "u": "https://www.aucegypt.edu/academics/free-english-courses",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "aucegypt-edu-academics-free-english-courses"
+    }
+   },
+   "links": [
+    "aucegypt.edu"
+   ],
+   "order": {
+    "catalog": 940,
+    "library": 532
+   }
+  },
+  {
+   "eid": "EDU-145",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "name": "جوجل سكيلز",
+     "url": "https://www.skills.google/",
+     "desc": "منصة تعلّم جوجل: كورسات ومسارات في الذكاء الاصطناعي والحوسبة السحابية مع بادجات وشهادات. الكورسات مجانية، وبعض المعامل العملية (Labs) بتحتاج كريدت.",
+     "country": "global",
+     "lang": "multi",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Google Skills",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "EDU-145",
+     "secn": 4,
+     "tags": [
+      "الدورات المجانية والشهادات",
+      "أداة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "جوجل سكيلز",
+     "e": "Google Skills",
+     "s": "education",
+     "c": "courses",
+     "d": "منصة تعلّم جوجل: كورسات ومسارات في الذكاء الاصطناعي والحوسبة السحابية مع بادجات وشهادات. الكورسات مجانية، وبعض المعامل العملية (Labs) بتحتاج كريدت.",
+     "u": "https://www.skills.google/",
+     "t": "أداة",
+     "l": "متعدد",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "skills-google"
+    }
+   },
+   "links": [
+    "skills.google"
+   ],
+   "order": {
+    "catalog": 981,
+    "library": 571
+   }
+  },
+  {
+   "eid": "EDU-146",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "name": "مقدمة في الذكاء الاصطناعي التوليدي — جوجل",
+     "url": "https://www.skills.google/course_templates/536",
+     "desc": "كورس تمهيدي قصير (٤٥ دقيقة) من جوجل: يعني إيه ذكاء اصطناعي توليدي، وإزاي بيختلف عن تعلّم الآلة التقليدي، وأدوات جوجل لبناء تطبيقات. بادج عند الإكمال.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Introduction to Generative AI",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "EDU-146",
+     "secn": 4,
+     "tags": [
+      "الدورات المجانية والشهادات",
+      "دورة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "مقدمة في الذكاء الاصطناعي التوليدي — جوجل",
+     "e": "Introduction to Generative AI",
+     "s": "education",
+     "c": "courses",
+     "d": "كورس تمهيدي قصير (٤٥ دقيقة) من جوجل: يعني إيه ذكاء اصطناعي توليدي، وإزاي بيختلف عن تعلّم الآلة التقليدي، وأدوات جوجل لبناء تطبيقات. بادج عند الإكمال.",
+     "u": "https://www.skills.google/course_templates/536",
+     "t": "دورة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "skills-google-course-templates-536"
+    }
+   },
+   "links": [
+    "skills.google"
+   ],
+   "order": {
+    "catalog": 982,
+    "library": 572
+   }
+  },
+  {
+   "eid": "EDU-147",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "أدوات المعلمين",
+     "name": "سترينج للمعلمين",
+     "url": "https://string.education/ar",
+     "desc": "أداة عربية/إنجليزية للمعلّم من شركة String (أوستن وعمّان): توصف الدرس بجملة أو تصوّر صفحة الكتاب، فتطلع تسعة أشكال من نفس الموضوع — اختبار قصير، ورقة عمل A4، عرض تقديمي، قصة، إنفوجرافيك، خريطة ذهنية، مجسّم ثلاثي الأبعاد، تطبيق، وتطبيق ذكاء اصطناعي — وبتتشارك برابط واحد يفتحه الطالب بلا حساب ولا تحميل. متكاملة مع Google Drive وYouTube وKhan Academy وGoogle Forms وMoodle وGoogle Classroom وKahoot وScratch وReplit وPadlet. المجاني: String Studio للمعلّم مجاني للأبد بكل أدواته، بلا بطاقة وبلا فترة تجريبية، ومفيش حد معلن لعدد الدروس أو علامة مائية. المدفوع: نظام المدرسة String OS (سنة أولى مجانية بعدها مدفوع) والاشتراك المميّز الاختياري لتطبيق العائلة.",
+     "country": "global",
+     "lang": "ar",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "String for Teachers",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "EDU-147",
+     "secn": 4,
+     "tags": [
+      "أدوات المعلمين",
+      "أداة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "سترينج للمعلمين",
+     "e": "String for Teachers",
+     "s": "education",
+     "c": "teachers",
+     "d": "أداة عربية/إنجليزية للمعلّم من شركة String (أوستن وعمّان): توصف الدرس بجملة أو تصوّر صفحة الكتاب، فتطلع تسعة أشكال من نفس الموضوع — اختبار قصير، ورقة عمل A4، عرض تقديمي، قصة، إنفوجرافيك، خريطة ذهنية، مجسّم ثلاثي الأبعاد، تطبيق، وتطبيق ذكاء اصطناعي — وبتتشارك برابط واحد يفتحه الطالب بلا حساب ولا تحميل. متكاملة مع Google Drive وYouTube وKhan Academy وGoogle Forms وMoodle وGoogle Classroom وKahoot وScratch وReplit وPadlet. المجاني: String Studio للمعلّم مجاني للأبد بكل أدواته، بلا بطاقة وبلا فترة تجريبية، ومفيش حد معلن لعدد الدروس أو علامة مائية. المدفوع: نظام المدرسة String OS (سنة أولى مجانية بعدها مدفوع) والاشتراك المميّز الاختياري لتطبيق العائلة.",
+     "u": "https://string.education/ar",
+     "t": "أداة",
+     "l": "عربي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": true,
+     "id": "string-education-ar"
+    }
+   },
+   "links": [
+    "string.education"
+   ],
+   "order": {
+    "catalog": 983,
+    "library": 573
+   }
+  },
+  {
+   "eid": "EDU-148",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "name": "مسار شهادة مهندس تعلّم الآلة الاحترافي — جوجل",
+     "url": "https://www.skills.google/paths/17",
+     "desc": "مسار تعلّم رسمي من Google Cloud للتحضير لشهادة Professional Machine Learning Engineer: ١٧ نشاط (كورسات ومعامل وبادجات مهارات) في بناء أنظمة تعلّم آلي وإنتاجها وصيانتها. المسار نفسه مجاني للتصفح والتعلّم، المعامل العملية (Labs) بتحتاج كريدت، وامتحان الشهادة منفصل عن المسار.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Professional Machine Learning Engineer Certification",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "EDU-148",
+     "secn": 4,
+     "tags": [
+      "الدورات المجانية والشهادات",
+      "دورة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "مسار شهادة مهندس تعلّم الآلة الاحترافي — جوجل",
+     "e": "Professional Machine Learning Engineer Certification",
+     "s": "education",
+     "c": "courses",
+     "d": "مسار تعلّم رسمي من Google Cloud للتحضير لشهادة Professional Machine Learning Engineer: ١٧ نشاط (كورسات ومعامل وبادجات مهارات) في بناء أنظمة تعلّم آلي وإنتاجها وصيانتها. المسار نفسه مجاني للتصفح والتعلّم، المعامل العملية (Labs) بتحتاج كريدت، وامتحان الشهادة منفصل عن المسار.",
+     "u": "https://www.skills.google/paths/17",
+     "t": "دورة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "skills-google-paths-17"
+    }
+   },
+   "links": [
+    "skills.google"
+   ],
+   "order": {
+    "catalog": 984,
+    "library": 574
+   }
+  },
+  {
+   "eid": "EDU-149",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "name": "مسار شهادة مهندس السحابة المساعد — جوجل",
+     "url": "https://www.skills.google/paths/11",
+     "desc": "مسار تعلّم رسمي من Google Cloud للتحضير لشهادة Associate Cloud Engineer: ١٢ نشاط في إعداد وإدارة ونشر حلول سحابية. المسار مجاني، المعامل العملية بتحتاج كريدت، وامتحان الشهادة منفصل.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Associate Cloud Engineer Certification",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "EDU-149",
+     "secn": 4,
+     "tags": [
+      "الدورات المجانية والشهادات",
+      "دورة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "مسار شهادة مهندس السحابة المساعد — جوجل",
+     "e": "Associate Cloud Engineer Certification",
+     "s": "education",
+     "c": "courses",
+     "d": "مسار تعلّم رسمي من Google Cloud للتحضير لشهادة Associate Cloud Engineer: ١٢ نشاط في إعداد وإدارة ونشر حلول سحابية. المسار مجاني، المعامل العملية بتحتاج كريدت، وامتحان الشهادة منفصل.",
+     "u": "https://www.skills.google/paths/11",
+     "t": "دورة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "skills-google-paths-11"
+    }
+   },
+   "links": [
+    "skills.google"
+   ],
+   "order": {
+    "catalog": 985,
+    "library": 575
+   }
+  },
+  {
+   "eid": "EDU-150",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "name": "مسار متقدم: الذكاء الاصطناعي التوليدي للمطوّرين — جوجل",
+     "url": "https://www.skills.google/paths/183",
+     "desc": "مسار تعلّم رسمي من Google Cloud (١٢ نشاط) بتركيز تقني لمطوّري التطبيقات ومهندسي تعلّم الآلة وعلماء البيانات، والمتطلب السابق ليه مسار «Introduction to Generative AI». مجاني للتصفح، والمعامل بتحتاج كريدت.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Advanced: Generative AI for Developers",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "EDU-150",
+     "secn": 4,
+     "tags": [
+      "الدورات المجانية والشهادات",
+      "دورة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "مسار متقدم: الذكاء الاصطناعي التوليدي للمطوّرين — جوجل",
+     "e": "Advanced: Generative AI for Developers",
+     "s": "education",
+     "c": "courses",
+     "d": "مسار تعلّم رسمي من Google Cloud (١٢ نشاط) بتركيز تقني لمطوّري التطبيقات ومهندسي تعلّم الآلة وعلماء البيانات، والمتطلب السابق ليه مسار «Introduction to Generative AI». مجاني للتصفح، والمعامل بتحتاج كريدت.",
+     "u": "https://www.skills.google/paths/183",
+     "t": "دورة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "skills-google-paths-183"
+    }
+   },
+   "links": [
+    "skills.google"
+   ],
+   "order": {
+    "catalog": 986,
+    "library": 576
+   }
+  },
+  {
+   "eid": "EDU-151",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "name": "مقدمة في الأمن السيبراني: خليك آمن أونلاين — OpenLearn",
+     "url": "https://www.open.edu/openlearn/digital-computing/introduction-cyber-security-stay-safe-online/",
+     "desc": "كورس مجاني من الجامعة المفتوحة البريطانية (OpenLearn)، ٢٤ ساعة: تعرف على مخاطر الإنترنت وتحمي حساباتك وأجهزتك، وفي آخره بادج رقمي وشهادة مشاركة مجانية تطبعها أو تحطها على لينكدإن.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Introduction to cyber security: stay safe online",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "EDU-151",
+     "secn": 4,
+     "tags": [
+      "الدورات المجانية والشهادات",
+      "دورة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "مقدمة في الأمن السيبراني: خليك آمن أونلاين — OpenLearn",
+     "e": "Introduction to cyber security: stay safe online",
+     "s": "education",
+     "c": "courses",
+     "d": "كورس مجاني من الجامعة المفتوحة البريطانية (OpenLearn)، ٢٤ ساعة: تعرف على مخاطر الإنترنت وتحمي حساباتك وأجهزتك، وفي آخره بادج رقمي وشهادة مشاركة مجانية تطبعها أو تحطها على لينكدإن.",
+     "u": "https://www.open.edu/openlearn/digital-computing/introduction-cyber-security-stay-safe-online/",
+     "t": "دورة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "open-edu-openlearn-digital-computing-introduction-cyber-security-stay-safe-online"
+    }
+   },
+   "links": [
+    "open.edu"
+   ],
+   "order": {
+    "catalog": 987,
+    "library": 577
+   }
+  },
+  {
+   "eid": "EDU-152",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "name": "ريادة الأعمال: من الفكرة للواقع — OpenLearn",
+     "url": "https://www.open.edu/openlearn/money-business/entrepreneurship-ideas-reality",
+     "desc": "كورس مجاني من OpenLearn (٢٤ ساعة، مستوى متوسط): تحويل فكرة مشروع لخطة قابلة للتنفيذ — دراسة السوق، نموذج العمل، والتمويل. بادج رقمي وشهادة مشاركة مجانية.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Entrepreneurship – from ideas to reality",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "EDU-152",
+     "secn": 4,
+     "tags": [
+      "الدورات المجانية والشهادات",
+      "دورة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "ريادة الأعمال: من الفكرة للواقع — OpenLearn",
+     "e": "Entrepreneurship – from ideas to reality",
+     "s": "education",
+     "c": "courses",
+     "d": "كورس مجاني من OpenLearn (٢٤ ساعة، مستوى متوسط): تحويل فكرة مشروع لخطة قابلة للتنفيذ — دراسة السوق، نموذج العمل، والتمويل. بادج رقمي وشهادة مشاركة مجانية.",
+     "u": "https://www.open.edu/openlearn/money-business/entrepreneurship-ideas-reality",
+     "t": "دورة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "open-edu-openlearn-money-business-entrepreneurship-ideas-reality"
+    }
+   },
+   "links": [
+    "open.edu"
+   ],
+   "order": {
+    "catalog": 988,
+    "library": 578
+   }
+  },
+  {
+   "eid": "EDU-153",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "name": "مقدمة في الذكاء الاصطناعي (AI Matters) — OpenLearn",
+     "url": "https://www.open.edu/openlearn/education-development/ai-matters",
+     "desc": "كورس مجاني قصير من OpenLearn (٦ ساعات، مستوى تمهيدي): تاريخ الذكاء الاصطناعي والقضايا الأخلاقية والاجتماعية حواليه. شهادة مشاركة مجانية.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "An introduction to artificial intelligence (AI Matters)",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "EDU-153",
+     "secn": 4,
+     "tags": [
+      "الدورات المجانية والشهادات",
+      "دورة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "مقدمة في الذكاء الاصطناعي (AI Matters) — OpenLearn",
+     "e": "An introduction to artificial intelligence (AI Matters)",
+     "s": "education",
+     "c": "courses",
+     "d": "كورس مجاني قصير من OpenLearn (٦ ساعات، مستوى تمهيدي): تاريخ الذكاء الاصطناعي والقضايا الأخلاقية والاجتماعية حواليه. شهادة مشاركة مجانية.",
+     "u": "https://www.open.edu/openlearn/education-development/ai-matters",
+     "t": "دورة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "open-edu-openlearn-education-development-ai-matters"
+    }
+   },
+   "links": [
+    "open.edu"
+   ],
+   "order": {
+    "catalog": 989,
+    "library": 579
+   }
+  },
+  {
+   "eid": "EDU-154",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "name": "العمل في فرق — OpenLearn",
+     "url": "https://www.open.edu/openlearn/money-business/working-teams",
+     "desc": "كورس مجاني من OpenLearn (٢٤ ساعة، مستوى تمهيدي): إزاي الفريق بيشتغل، الأدوار، التواصل، وحل الخلافات. بادج رقمي وشهادة مشاركة مجانية.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Working in teams",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "EDU-154",
+     "secn": 4,
+     "tags": [
+      "الدورات المجانية والشهادات",
+      "دورة",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "العمل في فرق — OpenLearn",
+     "e": "Working in teams",
+     "s": "education",
+     "c": "courses",
+     "d": "كورس مجاني من OpenLearn (٢٤ ساعة، مستوى تمهيدي): إزاي الفريق بيشتغل، الأدوار، التواصل، وحل الخلافات. بادج رقمي وشهادة مشاركة مجانية.",
+     "u": "https://www.open.edu/openlearn/money-business/working-teams",
+     "t": "دورة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "open-edu-openlearn-money-business-working-teams"
+    }
+   },
+   "links": [
+    "open.edu"
+   ],
+   "order": {
+    "catalog": 990,
+    "library": 580
+   }
+  },
+  {
+   "eid": "AI-132",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "name": "Claude For Dummies — دليل المبتدئين لكلود",
+     "url": "https://ruben.substack.com/p/claude-for-dummies",
+     "desc": "دليل مجاني طويل (مقال منشور) لكل واحد ما استخدمش Claude قبل كده: من أول فتح الحساب لحد الاستخدام اليومي، وفي آخره قسم «إزاي المحترفين بيستخدموه». باللغة الإنجليزية، مجاني بالكامل من غير اشتراك.",
+     "country": "global",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Claude For Dummies (Ruben Hassid)",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "AI-132",
+     "secn": 1,
+     "tags": [
+      "أدوات ومساعدات عامة",
+      "مرجع",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "Claude For Dummies — دليل المبتدئين لكلود",
+     "e": "Claude For Dummies (Ruben Hassid)",
+     "s": "ai",
+     "c": "tools",
+     "d": "دليل مجاني طويل (مقال منشور) لكل واحد ما استخدمش Claude قبل كده: من أول فتح الحساب لحد الاستخدام اليومي، وفي آخره قسم «إزاي المحترفين بيستخدموه». باللغة الإنجليزية، مجاني بالكامل من غير اشتراك.",
+     "u": "https://ruben.substack.com/p/claude-for-dummies",
+     "t": "مرجع",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "ruben-substack-com-p-claude-for-dummies"
+    }
+   },
+   "links": [
+    "ruben.substack.com"
+   ],
+   "order": {
+    "catalog": 933,
+    "library": 525
+   }
+  },
+  {
+   "eid": "EDU-155",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "name": "إزاي تاخد شهادات Claude المجانية — Ruben Hassid",
+     "url": "https://ruben.substack.com/p/im-claude-certified",
+     "desc": "مقال مجاني بيشرح خطوة بخطوة إزاي تاخد ٣ شهادات Claude من Anthropic مجانًا في ساعات، وبينبّه إن الشهادات اللي بتتباع أونلاين نصب. باللغة الإنجليزية.",
+     "country": "global",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "How to get Claude certified for free (Ruben Hassid)",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "EDU-155",
+     "secn": 4,
+     "tags": [
+      "الدورات المجانية والشهادات",
+      "مرجع",
+      "مجاني"
+     ]
+    },
+    "library": {
+     "n": "إزاي تاخد شهادات Claude المجانية — Ruben Hassid",
+     "e": "How to get Claude certified for free (Ruben Hassid)",
+     "s": "education",
+     "c": "courses",
+     "d": "مقال مجاني بيشرح خطوة بخطوة إزاي تاخد ٣ شهادات Claude من Anthropic مجانًا في ساعات، وبينبّه إن الشهادات اللي بتتباع أونلاين نصب. باللغة الإنجليزية.",
+     "u": "https://ruben.substack.com/p/im-claude-certified",
+     "t": "مرجع",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "ruben-substack-com-p-im-claude-certified"
+    }
+   },
+   "links": [
+    "ruben.substack.com"
+   ],
+   "order": {
+    "catalog": 991,
+    "library": 581
+   }
+  },
+  {
+   "eid": "AI-133",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "صناعة الفيديو",
+     "name": "فيفيكس ستوديو",
+     "url": "https://studio.vivix.ai/",
+     "desc": "استوديو فيديو بالذكاء الاصطناعي (موديل Vivix W1.2): نص أو صورة لفيديو، صوت وموسيقى مدمجين، مقاسات 9:16 و16:9 و1:1، وتثبيت أول وآخر فريم. الشروط الحقيقية للتجربة المجانية: ٢٤٠ جوهرة (Gems) لمرة واحدة عند التسجيل، بتنتهي بعد ٧ أيام من التسجيل، وفيديو ٨ ثواني 720p بيكلف ٤٨ جوهرة — يعني ٥ فيديوهات قصيرة بالكتير. مفيش بطاقة مطلوبة للتسجيل، واللي بعد كده اشتراك مدفوع. (اتجرب فعليًا: اتولد فيديو ٨ ثواني والرصيد نزل من ٢٤٠ لـ١٩٢).",
+     "country": "global",
+     "lang": "multi",
+     "type": "أداة",
+     "cost": "free_partial",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "en": "Vivix Studio",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-22",
+     "id": "AI-133",
+     "secn": 1,
+     "tags": [
+      "صناعة الفيديو",
+      "أداة",
+      "مجاني جزئيًا"
+     ]
+    },
+    "library": {
+     "n": "فيفيكس ستوديو",
+     "e": "Vivix Studio",
+     "s": "ai",
+     "c": "video",
+     "d": "استوديو فيديو بالذكاء الاصطناعي (موديل Vivix W1.2): نص أو صورة لفيديو، صوت وموسيقى مدمجين، مقاسات 9:16 و16:9 و1:1، وتثبيت أول وآخر فريم. الشروط الحقيقية للتجربة المجانية: ٢٤٠ جوهرة (Gems) لمرة واحدة عند التسجيل، بتنتهي بعد ٧ أيام من التسجيل، وفيديو ٨ ثواني 720p بيكلف ٤٨ جوهرة — يعني ٥ فيديوهات قصيرة بالكتير. مفيش بطاقة مطلوبة للتسجيل، واللي بعد كده اشتراك مدفوع. (اتجرب فعليًا: اتولد فيديو ٨ ثواني والرصيد نزل من ٢٤٠ لـ١٩٢).",
+     "u": "https://studio.vivix.ai/",
+     "t": "أداة",
+     "l": "متعدد",
+     "f": "مجاني",
+     "r": true,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "studio-vivix-ai"
+    }
+   },
+   "links": [
+    "studio.vivix.ai"
+   ],
+   "order": {
+    "catalog": 934,
+    "library": 526
+   }
+  },
+  {
+   "eid": "BOOK-91",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "مكتبة نور",
+     "en": "Noor Book",
+     "desc": "أكبر مكتبة كتب عربية مجانية: أكثر من ٩١٥ ألف كتاب للقراءة والتحميل، مع معرض كتب ورسائل جامعية ومراجعات واقتباسات وأقسام بالفهرس. مجانية بالكامل بدون حساب، والحساب المجاني اختياري لحفظ مكتبتك.",
+     "country": "global",
+     "lang": "ar",
+     "type": "مكتبة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "id": "BOOK-91",
+     "secn": 17,
+     "tags": [
+      "مصادر مكتبة الدراسات",
+      "مكتبة",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "n": "مكتبة نور",
+     "e": "Noor Book",
+     "s": "languages",
+     "c": "books",
+     "d": "أكبر مكتبة كتب عربية مجانية: ٩١٥ ألف كتاب للقراءة والتحميل، ورسائل جامعية ومراجعات واقتباسات. مجانية بالكامل بدون حساب.",
+     "u": "https://www.noor-book.com/",
+     "t": "مكتبة",
+     "l": "عربي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": true,
+     "id": "noor-book-com"
+    }
+   },
+   "links": [
+    "noor-book.com"
+   ],
+   "order": {
+    "catalog": 955,
+    "library": 533
+   }
+  },
+  {
+   "eid": "AI-134",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "البحث العلمي بالذكاء الاصطناعي",
+     "name": "حاور كتابك — نور بوت",
+     "en": "Noor Bot (Noor Book AI chat)",
+     "desc": "شات ذكاء اصطناعي جوه مكتبة نور: تسأله عن كتاب أو موضوع فيجاوبك ويحيل على كتب المكتبة نفسها. محتاج حساب مجاني. الحد المجاني على الملخصات والاختبارات: ٣ ملخصات كتب كاملة و٣ اختبارات في الأسبوع؛ المحادثة نفسها مفيهاش عدّاد ظاهر (اختُبرت ٢٢ ديسمبر ٢٠٢٦). الخطط المدفوعة ٤ و٩ دولار شهريًا.",
+     "country": "global",
+     "lang": "ar",
+     "type": "أداة",
+     "cost": "free",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "id": "AI-134",
+     "secn": 1,
+     "tags": [
+      "البحث العلمي بالذكاء الاصطناعي",
+      "أداة",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "n": "حاور كتابك — نور بوت",
+     "e": "Noor Bot (Noor Book AI chat)",
+     "s": "ai",
+     "c": "research",
+     "d": "شات ذكاء اصطناعي جوه مكتبة نور: يسأل عن أي كتاب ويجيب بإحالات على كتب المكتبة. محتاج حساب مجاني، ومفيش عدّاد على المحادثة.",
+     "u": "https://www.noor-book.com/en/chat/",
+     "t": "أداة",
+     "l": "عربي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": true,
+     "id": "noor-book-com-en-chat"
+    }
+   },
+   "links": [
+    "noor-book.com"
+   ],
+   "order": {
+    "catalog": 935,
+    "library": 527
+   }
+  },
+  {
+   "eid": "SEC-17",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "SEC",
+     "sub": "مصادر القسم",
+     "name": "مقدمة في إنترنت الأشياء والتحول الرقمي — Cisco NetAcad",
+     "en": "Introduction to IoT and Digital Transformation — Cisco Networking Academy",
+     "desc": "دورة مجانية من أكاديمية سيسكو: ٦ ساعات، للمبتدئين، ذاتية التعلم، بتشرح إنترنت الأشياء والتحول الرقمي وأساسيات الأمن في العالم المتصل. البادجات الرقمية مجانية مع الكورس (عبر Credly)، ومفيش امتحان مدفوع مرتبط بيها.",
+     "country": "global",
+     "lang": "multi",
+     "type": "دورة",
+     "cost": "free",
+     "terms": "التسجيل بحساب NetAcad مجاني · الدورة ذاتية التعلم · لا مستندات مطلوبة",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "المدة واللغة والمستوى مأخوذة من صفحة الكورس الرسمية في ٢٢ ديسمبر ٢٠٢٦.",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "id": "SEC-17",
+     "secn": 3,
+     "tags": [
+      "مصادر القسم",
+      "دورة",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "n": "مقدمة في إنترنت الأشياء — Cisco NetAcad",
+     "e": "Introduction to IoT and Digital Transformation — Cisco",
+     "s": "dev",
+     "c": "networks",
+     "d": "دورة مجانية ٦ ساعات للمبتدئين: إنترنت الأشياء والتحول الرقمي وأساسيات الأمن. بادج رقمي مجاني مع الكورس.",
+     "u": "https://www.netacad.com/courses/introduction-iot",
+     "t": "دورة",
+     "l": "متعدد",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "netacad-com-courses-introduction-iot"
+    }
+   },
+   "links": [
+    "netacad.com"
+   ],
+   "order": {
+    "catalog": 837,
+    "library": 458
+   }
+  },
+  {
+   "eid": "CRS-10",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "CRS",
+     "sub": "مصادر القسم",
+     "name": "أساسيات بايثون ١ — Cisco NetAcad",
+     "en": "Python Essentials 1 — Cisco Networking Academy",
+     "desc": "دورة مجانية من أكاديمية سيسكو: ٣٠ ساعة، ٣٠ معملًا عمليًا، للمبتدئين، ومتاحة بالعربي. بتغطي أساسيات البرمجة بـPython وبتجهّز لامتحان PCEP. البادجات الرقمية مجانية مع الكورس، لكن امتحان PCEP نفسه مدفوع من OpenEDG Python Institute.",
+     "country": "global",
+     "lang": "multi",
+     "type": "دورة",
+     "cost": "free",
+     "terms": "التسجيل بحساب NetAcad مجاني · امتحان PCEP اختياري ومدفوع من جهة خارجية · لا مستندات مطلوبة",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "المدة ٣٠ ساعة و٣٠ معملًا من صفحة الكورس الرسمية في ٢٢ ديسمبر ٢٠٢٦. الشهادة المجانية هي البادج الرقمي، أما شهادة PCEP المهنية فبفلوس من Python Institute.",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "id": "CRS-10",
+     "secn": 7,
+     "tags": [
+      "مصادر القسم",
+      "دورة",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "n": "أساسيات بايثون ١ — Cisco NetAcad",
+     "e": "Python Essentials 1 — Cisco",
+     "s": "education",
+     "c": "courses",
+     "d": "دورة مجانية ٣٠ ساعة و٣٠ معملًا في أساسيات Python، بالعربي. بادج رقمي مجاني، وامتحان PCEP المدفوع اختياري.",
+     "u": "https://www.netacad.com/courses/python-essentials-1",
+     "t": "دورة",
+     "l": "متعدد",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "netacad-com-courses-python-essentials-1"
+    }
+   },
+   "links": [
+    "netacad.com"
+   ],
+   "order": {
+    "catalog": 359,
+    "library": 582
+   }
+  },
+  {
+   "eid": "CRS-11",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "CRS",
+     "sub": "مصادر القسم",
+     "name": "أساسيات لينكس — Cisco NetAcad",
+     "en": "Linux Essentials — Cisco Networking Academy",
+     "desc": "دورة مجانية من أكاديمية سيسكو (بالتعاون مع NDG): ٧٠ ساعة، ١٨ معملًا عمليًا، مستوى متوسط، باللغة الإنجليزية فقط. بتغطي سطر أوامر لينكس والأجهزة الافتراضية وأساسيات الأمان والصلاحيات، وبتجهّز لامتحان LPI Linux Essentials. البادج الرقمي مجاني مع الكورس، أما امتحان LPI فمدفوع من Linux Professional Institute.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورة",
+     "cost": "free",
+     "terms": "التسجيل بحساب NetAcad مجاني · الكورس إنجليزي فقط · امتحان LPI اختياري ومدفوع من جهة خارجية",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "٧٠ ساعة و١٨ معملًا من صفحة الكورس الرسمية في ٢٢ ديسمبر ٢٠٢٦. الكورس مجاني بالكامل لكن المحتوى مش بالعربي.",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "id": "CRS-11",
+     "secn": 7,
+     "tags": [
+      "مصادر القسم",
+      "دورة",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "n": "أساسيات لينكس — Cisco NetAcad",
+     "e": "Linux Essentials — Cisco",
+     "s": "education",
+     "c": "courses",
+     "d": "دورة مجانية ٧٠ ساعة و١٨ معملًا في لينكس وسطر الأوامر والأمان. إنجليزي فقط، وبادج مجاني مع الكورس.",
+     "u": "https://www.netacad.com/courses/linux-essentials",
+     "t": "دورة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "netacad-com-courses-linux-essentials"
+    }
+   },
+   "links": [
+    "netacad.com"
+   ],
+   "order": {
+    "catalog": 360,
+    "library": 583
+   }
+  },
+  {
+   "eid": "CRS-12",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "CRS",
+     "sub": "مصادر القسم",
+     "name": "استكشاف ريادة الأعمال — Cisco NetAcad",
+     "en": "Discovering Entrepreneurship — Cisco Networking Academy",
+     "desc": "دورة مجانية من أكاديمية سيسكو: ٢٠ ساعة، للمبتدئين، ذاتية التعلم، بتشرح تحويل فكرة لمشروع وبناء عرض تقديمي للمستثمرين وأصحاب المصلحة. البادجات الرقمية مجانية مع الكورس.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورة",
+     "cost": "free",
+     "terms": "التسجيل بحساب NetAcad مجاني · لا مستندات مطلوبة",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "٢٠ ساعة من صفحة الكورس الرسمية في ٢٢ ديسمبر ٢٠٢٦.",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "id": "CRS-12",
+     "secn": 7,
+     "tags": [
+      "مصادر القسم",
+      "دورة",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "n": "استكشاف ريادة الأعمال — Cisco NetAcad",
+     "e": "Discovering Entrepreneurship — Cisco",
+     "s": "education",
+     "c": "courses",
+     "d": "دورة مجانية ٢٠ ساعة في ريادة الأعمال: من الفكرة للعرض على المستثمرين. بادج رقمي مجاني.",
+     "u": "https://www.netacad.com/courses/discovering-entrepreneurship",
+     "t": "دورة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "netacad-com-courses-discovering-entrepreneurship"
+    }
+   },
+   "links": [
+    "netacad.com"
+   ],
+   "order": {
+    "catalog": 361,
+    "library": 584
+   }
+  },
+  {
+   "eid": "CRS-13",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "CRS",
+     "sub": "مصادر القسم",
+     "name": "fast.ai — التعلم العميق العملي للمبرمجين",
+     "en": "fast.ai — Practical Deep Learning for Coders",
+     "desc": "كورس مجاني بالكامل في التعلم العميق: ٩ دروس كل درس حوالي ٩٠ دقيقة، بيبني نماذج رؤية حاسوبية ومعالجة لغة وبيستخدم PyTorch وfastai وHugging Face. مش محتاج جهاز قوي ولا حساب مدفوع، والكتاب المرجعي متاح أونلاين مجانًا، وفيه جزء تاني ٣٠+ ساعة للي عنده خبرة.",
+     "country": "global",
+     "lang": "en",
+     "type": "دورة",
+     "cost": "free",
+     "terms": "مجاني بالكامل بدون بطاقة · محتاج خبرة برمجة سابقة · المحتوى إنجليزي",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "صفحة الكورس بتقول حرفيًا: free course، ٩ دروس × ٩٠ دقيقة. مفيش شهادة معتمدة — الكورس محتوى تعليمي مفتوح.",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "id": "CRS-13",
+     "secn": 7,
+     "tags": [
+      "مصادر القسم",
+      "دورة",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "n": "fast.ai — التعلم العميق العملي",
+     "e": "fast.ai — Practical Deep Learning for Coders",
+     "s": "education",
+     "c": "courses",
+     "d": "كورس مجاني في التعلم العميق: ٩ دروس × ٩٠ دقيقة، PyTorch وfastai، والكتاب أونلاين مجانًا. إنجليزي ومحتاج خبرة برمجة.",
+     "u": "https://course.fast.ai/",
+     "t": "دورة",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "course-fast-ai"
+    }
+   },
+   "links": [
+    "course.fast.ai"
+   ],
+   "order": {
+    "catalog": 362,
+    "library": 585
+   }
+  },
+  {
+   "eid": "CRS-14",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "CRS",
+     "sub": "مصادر القسم",
+     "name": "Cognitive Class — كورسات IBM المجانية",
+     "en": "Cognitive Class (IBM)",
+     "desc": "منصة تعلم من IBM: أكثر من ١٠٠ كورس و٢٠+ مسار تعلم و٣٠٠+ مشروع عملي في الذكاء الاصطناعي وعلم البيانات والحوسبة السحابية وPython وهندسة الأوامر. الكورسات والمشروعات مجانية بالكامل زي ما مكتوب في صفحة الأسئلة الشائعة، والبادجات بتتاخد مع الكورس.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة دورات",
+     "cost": "free",
+     "terms": "التسجيل مجاني · الكورسات والمشروعات مجانية · المحتوى إنجليزي",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "نص الـFAQ: كل الكورسات والمشروعات في Cognitive Class مجانية. مفيش صفحة أسعار ولا رسوم مذكورة على الموقع.",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "id": "CRS-14",
+     "secn": 7,
+     "tags": [
+      "مصادر القسم",
+      "منصة دورات",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "n": "Cognitive Class — كورسات IBM",
+     "e": "Cognitive Class (IBM)",
+     "s": "education",
+     "c": "courses",
+     "d": "١٠٠+ كورس مجاني من IBM في AI وعلم البيانات والسحابة وPython، مع ٢٠ مسار تعلم و٣٠٠ مشروع عملي وبادجات.",
+     "u": "https://cognitiveclass.ai/",
+     "t": "منصة دورات",
+     "l": "إنجليزي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "cognitiveclass-ai"
+    }
+   },
+   "links": [
+    "cognitiveclass.ai"
+   ],
+   "order": {
+    "catalog": 363,
+    "library": 586
+   }
+  },
+  {
+   "eid": "AI-135",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "العروض التقديمية",
+     "name": "سلايدز إيه آي — توليد عروض تقديمية من نص",
+     "en": "SlidesAI",
+     "desc": "أداة بتولّد عرض تقديمي كامل من موضوع أو ملاحظات أو نص، وبتشتغل جوه Google Slides وPowerPoint وChatGPT وكمان من المتصفح، وبتصدّر ملف PowerPoint أو Google Slides أصلي. الخطة المجانية Basic: ٠ دولار شهريًا، ٢٠٠ كريديت شهريًا، موديلات Lite وBalanced، ٢٥٠٠ حرف لكل رسالة، وحتى ٢ عضوين — بدون بطاقة. الخطة المدفوعة Pro بـ١٠ دولار/مستخدم شهريًا بتزوّد الكريديت وعدد السلايدات (٢٠ سلايد للعرض).",
+     "country": "global",
+     "lang": "en",
+     "type": "أداة",
+     "cost": "free_partial",
+     "terms": "خطة مجانية بلا بطاقة · مزايا أعلى في Pro",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "من صفحة الأسعار في ٢٢ ديسمبر ٢٠٢٦: Basic = 0 دولار/شهر بـ200 كريديت، والموقع بيقول Free to start · No card needed. بديل لـ«PowerPoint AI» في البوست لأنه مش محدد.",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "id": "AI-135",
+     "secn": 1,
+     "tags": [
+      "العروض التقديمية",
+      "أداة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "n": "سلايدز إيه آي",
+     "e": "SlidesAI",
+     "s": "ai",
+     "c": "slides",
+     "d": "توليد عرض تقديمي من نص أو موضوع جوه Google Slides وPowerPoint. خطة مجانية ٢٠٠ كريديت شهريًا بدون بطاقة.",
+     "u": "https://www.slidesai.io/",
+     "t": "أداة",
+     "l": "إنجليزي",
+     "f": "خطة مجانية",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "slidesai-io"
+    }
+   },
+   "links": [
+    "slidesai.io"
+   ],
+   "order": {
+    "catalog": 936,
+    "library": 528
+   }
+  },
+  {
+   "eid": "AI-136",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "الكتابة والتلخيص والترجمة",
+     "name": "ويسبر — تحويل الصوت لنص (مفتوح المصدر)",
+     "en": "OpenAI Whisper",
+     "desc": "نموذج مفتوح المصدر (رخصة MIT) لتحويل الصوت لكلام مكتوب وترجمته، بيدعم عشرات اللغات ومنها العربية، وبيشتغل على جهازك مجانًا. الأصل إنه أداة سطر أوامر بـPython، لكن فيه نسخ أسهل مبنية عليه: whisper.cpp (بلغة C، خفيف وسريع) وfaster-whisper (أسرع بنفس الدقة تقريبًا) — الاتنين مفتوحين المصدر برضه.",
+     "country": "global",
+     "lang": "multi",
+     "type": "برنامج",
+     "cost": "free",
+     "terms": "مفتوح المصدر MIT · مجاني بالكامل · محتاج Python أو إحدى النسخ الأسهل",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "115347 نجمة و13998 fork، رخصة MIT، آخر دفع 31 أغسطس 2026. النسخ الأسهل: ggml-org/whisper.cpp (56368 نجمة، MIT) وSYSTRAN/faster-whisper (27714 نجمة، MIT).",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "id": "AI-136",
+     "secn": 1,
+     "tags": [
+      "الكتابة والتلخيص والترجمة",
+      "برنامج",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "n": "ويسبر — تحويل الصوت لنص",
+     "e": "OpenAI Whisper",
+     "s": "ai",
+     "c": "writing",
+     "d": "تحويل الصوت لكلام مكتوب وترجمة، عشرات اللغات منها العربية، مجاني ومفتوح المصدر (MIT) على جهازك.",
+     "u": "https://github.com/openai/whisper",
+     "t": "برنامج",
+     "l": "متعدد",
+     "f": "مفتوح المصدر",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "github-com-openai-whisper"
+    }
+   },
+   "links": [
+    "github.com"
+   ],
+   "order": {
+    "catalog": 937,
+    "library": 529
+   }
+  },
+  {
+   "eid": "BOOK-92",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "مكتبة منيسوتا الرقمية — الجامعة الإسلامية بمنيسوتا",
+     "en": "Minnesota Digital Library (IUM)",
+     "desc": "مكتبة رقمية إسلامية أكاديمية: ٨٦٧ كتاب ومرجع و٧٦٧ مؤلف، بأقسام الشريعة والقانون (٩٣ مرجع) والآداب والعلوم الإنسانية (١٦٨) والاقتصاد وإدارة الأعمال (١١٠) والعلوم التربوية (١٢٣) والحاسبات (٧٣)، وفيها رسائل دكتوراه وأبحاث وبيانات توثيق أكاديمي، وقسم للقرآن والسنة. المجاني: التسجيل والتصفح مجاني بالكامل، وكتير من الكتب تُقرأ بدون رسوم — ده نص الأسئلة الشائعة عندهم. المدفوع: بعض الكتب والميزات المتقدمة تحتاج عضوية — الباقة المجانية ٠ دولار مدى الحياة (بتتفتح تلقائيًا مع الحساب) وفيها ١٠ جلسات ذكاء اصطناعي كل ٣٠ يومًا وحد يومي ٥٠ ألف توكن، وباقة التميز السنوية ٣٩٩.٩٩ دولار في السنة بجلسات غير محدودة. والعضوية مش معناها إن كل المواد قابلة للتحميل. بعض المواد مكتوب عليها «بطلب إتاحة» فمش مفتوحة للكل.\n\nالبديل المجاني: مكتبة نور — https://www.noor-book.com/ (وأرشيف الإنترنت — https://archive.org)",
+     "country": "global",
+     "lang": "ar",
+     "type": "مكتبة",
+     "cost": "free_partial",
+     "terms": "التسجيل والتصفح مجاني · قراءة كثير من الكتب مجانًا · بعض الكتب والمزايا المتقدمة بعضوية مدفوعة",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "الأسعار من صفحة /pricing في ٢٢ ديسمبر ٢٠٢٦ (الباقة المجانية 0$ مدى الحياة، باقة التميز 399.99$/سنة). نص الـFAQ: «التسجيل وتصفح المكتبة مجاني بالكامل، ويمكنك قراءة الكثير من الكتب دون أي رسوم. بعض الكتب والميزات المتقدمة تتطلب عضوية مدفوعة». صفحة الكتاب للزائر بتعرض البيانات والملخص وحالة الإتاحة، وقارئ الكتب فتح بدون تسجيل لكن فضل يحمّل المحتوى فما قدرتش أتأكد من القراءة الكاملة كزائر.",
+     "cost_ar": "مجاني جزئيًا",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "id": "BOOK-92",
+     "secn": 17,
+     "tags": [
+      "مصادر مكتبة الدراسات",
+      "مكتبة",
+      "مجاني جزئيًا"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "n": "مكتبة منيسوتا الرقمية",
+     "e": "Minnesota Digital Library (IUM)",
+     "s": "research",
+     "c": "databases",
+     "d": "مكتبة إسلامية أكاديمية: ٨٦٧ كتاب ورسائل دكتوراه وأبحاث. التصفح والقراءة لكثير من الكتب مجانًا، وبعض الكتب والمزايا المتقدمة بعضوية مدفوعة (٣٩٩.٩٩$/سنة).",
+     "u": "https://library.ium.edu.so/",
+     "t": "مكتبة",
+     "l": "عربي",
+     "f": "مجاني جزئيًا",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "library-ium-edu-so"
+    }
+   },
+   "links": [
+    "library.ium.edu.so"
+   ],
+   "order": {
+    "catalog": 956,
+    "library": 546
+   }
+  },
+  {
+   "eid": "AI-137",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "sec": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "name": "عناوين AI — الدليل العربي لأدوات الذكاء الاصطناعي",
+     "en": "Anaween AI",
+     "desc": "دليل عربي لأدوات الذكاء الاصطناعي: ٤٦٢ أداة مصنّفة بالعربي، بفلاتر للسعر (مجاني / مجاني-مدفوع / مدفوع / مفتوح المصدر) وتصنيفات زي التصميم والبرمجة والصوت والفيديو والكتابة والترجمة والبحث العلمي، وكل أداة ليها وصف قصير ولينك مباشر وصفحة تفاصيل. مفتوح للزائر مجانًا بدون تسجيل ولا إعلانات. من إنتاج مركز عناوين للبحوث ودراسة التحولات. ملاحظة: التصنيفات فيها تكرار واضح (زي «البرمجة» و«البرمجة والتطوير» و«برمجة ومطورون»)، فالفهرسة مش مضبوطة ١٠٠٪ — الدليل مفيد للاستكشاف لكن مش مرجع مصنّف بدقة.",
+     "country": "global",
+     "lang": "ar",
+     "type": "دليل",
+     "cost": "free",
+     "terms": "مجاني للزائر بدون تسجيل · فيه زرار «اقترح أداة»",
+     "checked": "2026-12-22",
+     "link": "works",
+     "tier": "verified",
+     "notes": "العدد 462 أداة ظاهر في الصفحة نفسها ومؤكد من الـDOM. مفيش iframes إعلانات ولا تسجيل دخول. الجهة: مركز عناوين للبحوث ودراسة التحولات (anaweencenter.org).",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "id": "AI-137",
+     "secn": 1,
+     "tags": [
+      "أدوات ومساعدات عامة",
+      "دليل",
+      "مجاني"
+     ],
+     "added": "2026-12-22"
+    },
+    "library": {
+     "n": "عناوين AI — دليل أدوات عربي",
+     "e": "Anaween AI",
+     "s": "ai",
+     "c": "tools",
+     "d": "دليل عربي لـ462 أداة ذكاء اصطناعي مصنّفة بالعربي، بفلاتر مجاني/مدفوع/مفتوح المصدر. مجاني للزائر بدون تسجيل.",
+     "u": "https://ai.anaweencenter.org/anaween",
+     "t": "دليل",
+     "l": "عربي",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-22",
+     "st": "تم التحقق",
+     "hot": false,
+     "id": "ai-anaweencenter-org-anaween"
+    }
+   },
+   "links": [
+    "ai.anaweencenter.org"
+   ],
+   "order": {
+    "catalog": 938,
+    "library": 530
    }
   }
  ],

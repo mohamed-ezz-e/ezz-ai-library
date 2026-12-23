@@ -88,6 +88,15 @@ def apply_batch(batch_path):
             if rec.get('u'):
                 taken.add(norm(rec['u']))
 
+    # optional: new subcategories declared by the batch (library view only)
+    for sub in batch.get('new_subs', []):
+        for sec in canon['views']['library']['sections']:
+            if sec.get('id') == sub['section']:
+                ids = [x.get('id') for x in sec.get('subs', [])]
+                if sub['id'] not in ids:
+                    sec.setdefault('subs', []).append({'id': sub['id'], 'title': sub['title']})
+                    print('  + new sub %s/%s' % (sub['section'], sub['id']))
+
     secn = {s['key']: s['n'] for s in canon['views']['catalog']['sections']}
     lib_ids = {entries[e]['views']['library']['id'] for e in canon['views']['library']['order']}
     maxnum = collections.Counter()
