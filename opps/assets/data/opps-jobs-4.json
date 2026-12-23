@@ -1,79 +1,10 @@
 {
  "opportunities": [
   {
-   "id": "eg-egywork-261101-5ff4cae0",
-   "kind": "job",
-   "section": "C",
-   "name": {
-    "ar": "محامي عام — الجهة غير معلنة على المنصة",
-    "en": "Public Defender — Egypt"
-   },
-   "org_id": "egywork-employer",
-   "country_ids": [
-    "eg"
-   ],
-   "city": "القاهرة",
-   "organizer_type": "private",
-   "sector": "private",
-   "region": "egypt",
-   "accepts_egyptians": true,
-   "visa_sponsorship": "na",
-   "field_ids": [
-    "law"
-   ],
-   "language_ids": [
-    "ar"
-   ],
-   "summary": {
-    "ar": "محامي عام"
-   },
-   "qualification": {
-    "ar": "جامعي"
-   },
-   "conditions": {
-    "ar": [
-     "مطلوب كفاءة عالية"
-    ]
-   },
-   "experience": {
-    "ar": "متوسط — بحسب تصنيف المنصة"
-   },
-   "employment_type": "full_time",
-   "mode": "onsite",
-   "dates": {
-    "announced": "2026-12-21",
-    "opens": null,
-    "deadline": "2027-01-06T23:59:00+02:00",
-    "next_round": null
-   },
-   "status": "open",
-   "links": {
-    "announcement": "https://egywork.labour.gov.eg/jobs/5ff4cae0-7a2e-4366-995d-b526017a7dc3",
-    "apply": "https://egywork.labour.gov.eg/jobs/5ff4cae0-7a2e-4366-995d-b526017a7dc3",
-    "organizer": "https://egywork.labour.gov.eg/jobs"
-   },
-   "documents": {
-    "ar": [
-     "التقديم عبر منصة العمل المصرية (وزارة العمل) — يتطلب حساب مواطن مجاني ثم تسجيل الدخول للتقديم."
-    ]
-   },
-   "verified": "2026-12-23",
-   "source_id": "src-egywork",
-   "source_class": "A",
-   "evidence": [
-    {
-     "id": "ev-egywork-261101",
-     "date": "2026-12-23",
-     "fact_ar": "صفحة الإعلان على منصة العمل المصرية: محامي عام — الجهة غير معلنة — القاهرة — عدد الوظائف 5 — تاريخ النشر 2026-12-21 — تاريخ الإغلاق 2027-01-06 — كود الوظيفة 261101.",
-     "url": "https://egywork.labour.gov.eg/jobs/5ff4cae0-7a2e-4366-995d-b526017a7dc3"
-    }
-   ],
-   "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 5. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
-  },
-  {
    "id": "eg-egywork-243301-bdb88a76",
    "kind": "job",
    "section": "C",
+   "track": "professional",
    "name": {
     "ar": "إخصائيو مبيعات — شركة تصنيع البلاستيك المتطورة",
     "en": "Sales Specialists — Egypt"
@@ -121,7 +52,8 @@
    "links": {
     "announcement": "https://egywork.labour.gov.eg/jobs/bdb88a76-3244-4a08-9287-b52800a780a2",
     "apply": "https://egywork.labour.gov.eg/jobs/bdb88a76-3244-4a08-9287-b52800a780a2",
-    "organizer": "https://egywork.labour.gov.eg/jobs"
+    "organizer": "https://egywork.labour.gov.eg/jobs",
+    "platform": "https://egywork.labour.gov.eg"
    },
    "documents": {
     "ar": [
@@ -142,9 +74,82 @@
    "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 3. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
   },
   {
+   "id": "eg-egywork-261101-5ff4cae0",
+   "kind": "job",
+   "section": "C",
+   "track": "professional",
+   "name": {
+    "ar": "محامي عام — الجهة غير معلنة على المنصة",
+    "en": "Public Defender — Egypt"
+   },
+   "org_id": "egywork-employer",
+   "country_ids": [
+    "eg"
+   ],
+   "city": "القاهرة",
+   "organizer_type": "private",
+   "sector": "private",
+   "region": "egypt",
+   "accepts_egyptians": true,
+   "visa_sponsorship": "na",
+   "field_ids": [
+    "law"
+   ],
+   "language_ids": [
+    "ar"
+   ],
+   "summary": {
+    "ar": "محامي عام"
+   },
+   "qualification": {
+    "ar": "جامعي"
+   },
+   "conditions": {
+    "ar": [
+     "مطلوب كفاءة عالية"
+    ]
+   },
+   "experience": {
+    "ar": "متوسط — بحسب تصنيف المنصة"
+   },
+   "employment_type": "full_time",
+   "mode": "onsite",
+   "dates": {
+    "announced": "2026-12-21",
+    "opens": null,
+    "deadline": "2027-01-06T23:59:00+02:00",
+    "next_round": null
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://egywork.labour.gov.eg/jobs/5ff4cae0-7a2e-4366-995d-b526017a7dc3",
+    "apply": "https://egywork.labour.gov.eg/jobs/5ff4cae0-7a2e-4366-995d-b526017a7dc3",
+    "organizer": "https://egywork.labour.gov.eg/jobs",
+    "platform": "https://egywork.labour.gov.eg"
+   },
+   "documents": {
+    "ar": [
+     "التقديم عبر منصة العمل المصرية (وزارة العمل) — يتطلب حساب مواطن مجاني ثم تسجيل الدخول للتقديم."
+    ]
+   },
+   "verified": "2026-12-23",
+   "source_id": "src-egywork",
+   "source_class": "A",
+   "evidence": [
+    {
+     "id": "ev-egywork-261101",
+     "date": "2026-12-23",
+     "fact_ar": "صفحة الإعلان على منصة العمل المصرية: محامي عام — الجهة غير معلنة — القاهرة — عدد الوظائف 5 — تاريخ النشر 2026-12-21 — تاريخ الإغلاق 2027-01-06 — كود الوظيفة 261101.",
+     "url": "https://egywork.labour.gov.eg/jobs/5ff4cae0-7a2e-4366-995d-b526017a7dc3"
+    }
+   ],
+   "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 5. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
+  },
+  {
    "id": "eg-egywork-112036-09e4565e",
    "kind": "job",
    "section": "C",
+   "track": "professional",
    "name": {
     "ar": "مدير عام شركة أو منشأة أو منظمة — توب ريد لاين للملابس والمنسوجات والتريكوا الدائري",
     "en": "General Manager Of A Company, Facility Or Organization — Egypt"
@@ -192,7 +197,8 @@
    "links": {
     "announcement": "https://egywork.labour.gov.eg/jobs/09e4565e-d89c-4e9f-aee7-b51c0077f319",
     "apply": "https://egywork.labour.gov.eg/jobs/09e4565e-d89c-4e9f-aee7-b51c0077f319",
-    "organizer": "https://egywork.labour.gov.eg/jobs"
+    "organizer": "https://egywork.labour.gov.eg/jobs",
+    "platform": "https://egywork.labour.gov.eg"
    },
    "documents": {
     "ar": [
@@ -213,9 +219,82 @@
    "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 1. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
   },
   {
+   "id": "eg-egywork-611121-748b8028",
+   "kind": "job",
+   "section": "C",
+   "track": "technical_services",
+   "name": {
+    "ar": "عامل زراعي عام — شركة تصنيع البلاستيك المتطورة",
+    "en": "General Agricultural Worker — Egypt"
+   },
+   "org_id": "plastic-advanced",
+   "country_ids": [
+    "eg"
+   ],
+   "city": "الجيزة",
+   "organizer_type": "private",
+   "sector": "private",
+   "region": "egypt",
+   "accepts_egyptians": true,
+   "visa_sponsorship": "na",
+   "field_ids": [
+    "agriculture"
+   ],
+   "language_ids": [
+    "ar"
+   ],
+   "summary": {
+    "ar": " الحفاظ على المسطحات والمساحات الخضراء بالشركة وتجهيز المناظر الطبيعية وتصاميم الزهور الموسمية وكذلك مراقبة ورصد وضمان صحة النباتات والقيام بعملية سقيها وتغذيتها وتنظيم وتقليم الشجيرات وتنقية التربة وتنظيم المسطحات الخضراء."
+   },
+   "qualification": {
+    "ar": "التعليم الأساسي المبكر"
+   },
+   "conditions": {
+    "ar": [
+     "بحسب الإعلان على منصة العمل المصرية"
+    ]
+   },
+   "experience": {
+    "ar": "متوسط — بحسب تصنيف المنصة"
+   },
+   "employment_type": "full_time",
+   "mode": "onsite",
+   "dates": {
+    "announced": "2026-12-07",
+    "opens": null,
+    "deadline": "2026-12-31T23:59:00+02:00",
+    "next_round": null
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://egywork.labour.gov.eg/jobs/748b8028-30bc-4069-a73e-b51900c591db",
+    "apply": "https://egywork.labour.gov.eg/jobs/748b8028-30bc-4069-a73e-b51900c591db",
+    "organizer": "https://egywork.labour.gov.eg/jobs",
+    "platform": "https://egywork.labour.gov.eg"
+   },
+   "documents": {
+    "ar": [
+     "التقديم عبر منصة العمل المصرية (وزارة العمل) — يتطلب حساب مواطن مجاني ثم تسجيل الدخول للتقديم."
+    ]
+   },
+   "verified": "2026-12-23",
+   "source_id": "src-egywork",
+   "source_class": "A",
+   "evidence": [
+    {
+     "id": "ev-egywork-611121",
+     "date": "2026-12-23",
+     "fact_ar": "صفحة الإعلان على منصة العمل المصرية: عامل زراعي عام — شركة تصنيع البلاستيك المتطورة — الجيزة — عدد الوظائف 1 — تاريخ النشر 2026-12-07 — تاريخ الإغلاق 2026-12-31 — كود الوظيفة 611121.",
+     "url": "https://egywork.labour.gov.eg/jobs/748b8028-30bc-4069-a73e-b51900c591db"
+    }
+   ],
+   "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 1. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
+  },
+  {
    "id": "eg-egywork-331104-c6278768",
    "kind": "job",
    "section": "C",
+   "track": "professional",
    "name": {
     "ar": "وسيط تمويل — شركة امان لتمويل المشروعات المتناهيه الصغر",
     "en": "Finance Broker — Egypt"
@@ -263,7 +342,8 @@
    "links": {
     "announcement": "https://egywork.labour.gov.eg/jobs/c6278768-2c11-4115-b7c5-b5110094d056",
     "apply": "https://egywork.labour.gov.eg/jobs/c6278768-2c11-4115-b7c5-b5110094d056",
-    "organizer": "https://egywork.labour.gov.eg/jobs"
+    "organizer": "https://egywork.labour.gov.eg/jobs",
+    "platform": "https://egywork.labour.gov.eg"
    },
    "documents": {
     "ar": [
@@ -287,6 +367,7 @@
    "id": "eg-egywork-432106-112df58c",
    "kind": "job",
    "section": "C",
+   "track": "professional",
    "name": {
     "ar": "أمين مخزن / شونة / مستودع — سيتى ستارز للإدارة والإستشارات العقارية",
     "en": "Store Keeper / Barn / Warehouse — Egypt"
@@ -333,7 +414,8 @@
    "links": {
     "announcement": "https://egywork.labour.gov.eg/jobs/112df58c-d51c-4e0b-a8e1-b50c0102d289",
     "apply": "https://egywork.labour.gov.eg/jobs/112df58c-d51c-4e0b-a8e1-b50c0102d289",
-    "organizer": "https://egywork.labour.gov.eg/jobs"
+    "organizer": "https://egywork.labour.gov.eg/jobs",
+    "platform": "https://egywork.labour.gov.eg"
    },
    "documents": {
     "ar": [
@@ -354,9 +436,387 @@
    "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 1. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
   },
   {
+   "id": "eg-egywork-911203-c23336e9",
+   "kind": "job",
+   "section": "C",
+   "track": "technical_services",
+   "name": {
+    "ar": "عمال النظافة في المكتب — سيتى ستارز للإدارة والإستشارات العقارية",
+    "en": "Office Cleaners — Egypt"
+   },
+   "org_id": "city-stars",
+   "country_ids": [
+    "eg"
+   ],
+   "city": "القاهرة",
+   "organizer_type": "private",
+   "sector": "private",
+   "region": "egypt",
+   "accepts_egyptians": true,
+   "visa_sponsorship": "na",
+   "field_ids": [
+    "community",
+    "health"
+   ],
+   "language_ids": [
+    "ar"
+   ],
+   "summary": {
+    "ar": "عامل نظافة بالمركز التجارى (سيتى ستارز)"
+   },
+   "qualification": {
+    "ar": "الإعدادي"
+   },
+   "conditions": {
+    "ar": [
+     "بحسب الإعلان على منصة العمل المصرية"
+    ]
+   },
+   "experience": {
+    "ar": "مبتدئ — بحسب تصنيف المنصة"
+   },
+   "employment_type": "full_time",
+   "mode": "onsite",
+   "dates": {
+    "announced": "2026-11-24",
+    "opens": null,
+    "deadline": "2027-02-24T23:59:00+02:00",
+    "next_round": null
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://egywork.labour.gov.eg/jobs/c23336e9-ffa5-4613-9811-b50c00dc7db4",
+    "apply": "https://egywork.labour.gov.eg/jobs/c23336e9-ffa5-4613-9811-b50c00dc7db4",
+    "organizer": "https://egywork.labour.gov.eg/jobs",
+    "platform": "https://egywork.labour.gov.eg"
+   },
+   "documents": {
+    "ar": [
+     "التقديم عبر منصة العمل المصرية (وزارة العمل) — يتطلب حساب مواطن مجاني ثم تسجيل الدخول للتقديم."
+    ]
+   },
+   "verified": "2026-12-23",
+   "source_id": "src-egywork",
+   "source_class": "A",
+   "evidence": [
+    {
+     "id": "ev-egywork-911203",
+     "date": "2026-12-23",
+     "fact_ar": "صفحة الإعلان على منصة العمل المصرية: عمال النظافة في المكتب — سيتى ستارز للإدارة والإستشارات العقارية — القاهرة — عدد الوظائف 30 — تاريخ النشر 2026-11-24 — تاريخ الإغلاق 2027-02-24 — كود الوظيفة 911203.",
+     "url": "https://egywork.labour.gov.eg/jobs/c23336e9-ffa5-4613-9811-b50c00dc7db4"
+    }
+   ],
+   "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 30. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
+  },
+  {
+   "id": "eg-egywork-541406-88058a0f",
+   "kind": "job",
+   "section": "C",
+   "track": "technical_services",
+   "name": {
+    "ar": "حارس أمن منشأة / شركة ... إلخ — مدينتىى",
+    "en": "Facility/Company Security Guard...Etc — Egypt"
+   },
+   "org_id": "madinty",
+   "country_ids": [
+    "eg"
+   ],
+   "city": "القاهرة",
+   "organizer_type": "private",
+   "sector": "private",
+   "region": "egypt",
+   "accepts_egyptians": true,
+   "visa_sponsorship": "na",
+   "field_ids": [
+    "public-admin",
+    "community"
+   ],
+   "language_ids": [
+    "ar"
+   ],
+   "summary": {
+    "ar": "امن بمواقع مقاولات تحت الانشاء"
+   },
+   "qualification": {
+    "ar": "الإعدادي"
+   },
+   "conditions": {
+    "ar": [
+     "نقبل اى مؤهل او بدون مؤهل",
+     "توفير سكن",
+     "توفير مواصلات داخل القاهرة"
+    ]
+   },
+   "experience": {
+    "ar": "متوسط — بحسب تصنيف المنصة"
+   },
+   "employment_type": "full_time",
+   "mode": "onsite",
+   "dates": {
+    "announced": "2026-11-24",
+    "opens": null,
+    "deadline": "2027-02-01T23:59:00+02:00",
+    "next_round": null
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://egywork.labour.gov.eg/jobs/88058a0f-5176-4112-b1f0-b50c00ad9e64",
+    "apply": "https://egywork.labour.gov.eg/jobs/88058a0f-5176-4112-b1f0-b50c00ad9e64",
+    "organizer": "https://egywork.labour.gov.eg/jobs",
+    "platform": "https://egywork.labour.gov.eg"
+   },
+   "documents": {
+    "ar": [
+     "التقديم عبر منصة العمل المصرية (وزارة العمل) — يتطلب حساب مواطن مجاني ثم تسجيل الدخول للتقديم."
+    ]
+   },
+   "verified": "2026-12-23",
+   "source_id": "src-egywork",
+   "source_class": "A",
+   "evidence": [
+    {
+     "id": "ev-egywork-541406",
+     "date": "2026-12-23",
+     "fact_ar": "صفحة الإعلان على منصة العمل المصرية: حارس أمن منشأة / شركة ... إلخ — مدينتىى — القاهرة — عدد الوظائف 400 — تاريخ النشر 2026-11-24 — تاريخ الإغلاق 2027-02-01 — كود الوظيفة 541406.",
+     "url": "https://egywork.labour.gov.eg/jobs/88058a0f-5176-4112-b1f0-b50c00ad9e64"
+    }
+   ],
+   "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 400. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
+  },
+  {
+   "id": "eg-egywork-932910-1f6cc6f7",
+   "kind": "job",
+   "section": "C",
+   "track": "technical_services",
+   "name": {
+    "ar": "عامل إنتاج — شركة فريش اليكتريك للاجهزة المنزليه",
+    "en": "Production Worker — Egypt"
+   },
+   "org_id": "fresh-electric",
+   "country_ids": [
+    "eg"
+   ],
+   "city": "الشرقية",
+   "organizer_type": "private",
+   "sector": "private",
+   "region": "egypt",
+   "accepts_egyptians": true,
+   "visa_sponsorship": "na",
+   "field_ids": [
+    "engineering",
+    "quality"
+   ],
+   "language_ids": [
+    "ar"
+   ],
+   "summary": {
+    "ar": "تجميع اجهزه عل خط الانتاج"
+   },
+   "qualification": {
+    "ar": "متوسط"
+   },
+   "conditions": {
+    "ar": [
+     "الالتزام وعدم الغياب"
+    ]
+   },
+   "experience": {
+    "ar": "مبتدئ — بحسب تصنيف المنصة"
+   },
+   "employment_type": "full_time",
+   "mode": "onsite",
+   "dates": {
+    "announced": "2026-11-12",
+    "opens": null,
+    "deadline": "2027-02-12T23:59:00+02:00",
+    "next_round": null
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://egywork.labour.gov.eg/jobs/1f6cc6f7-e286-4d02-9681-b50000c82cab",
+    "apply": "https://egywork.labour.gov.eg/jobs/1f6cc6f7-e286-4d02-9681-b50000c82cab",
+    "organizer": "https://egywork.labour.gov.eg/jobs",
+    "platform": "https://egywork.labour.gov.eg"
+   },
+   "documents": {
+    "ar": [
+     "التقديم عبر منصة العمل المصرية (وزارة العمل) — يتطلب حساب مواطن مجاني ثم تسجيل الدخول للتقديم."
+    ]
+   },
+   "verified": "2026-12-23",
+   "source_id": "src-egywork",
+   "source_class": "A",
+   "evidence": [
+    {
+     "id": "ev-egywork-932910",
+     "date": "2026-12-23",
+     "fact_ar": "صفحة الإعلان على منصة العمل المصرية: عامل إنتاج — شركة فريش اليكتريك للاجهزة المنزليه — الشرقية — عدد الوظائف 500 — تاريخ النشر 2026-11-12 — تاريخ الإغلاق 2027-02-12 — كود الوظيفة 932910.",
+     "url": "https://egywork.labour.gov.eg/jobs/1f6cc6f7-e286-4d02-9681-b50000c82cab"
+    }
+   ],
+   "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 500. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
+  },
+  {
+   "id": "eg-egywork-911203-fde94ed4",
+   "kind": "job",
+   "section": "C",
+   "track": "technical_services",
+   "name": {
+    "ar": "عمال النظافة في المكتب — سيتى ستارز للإدارة والاستشارات العقارية",
+    "en": "Office Cleaners — Egypt"
+   },
+   "org_id": "city-stars",
+   "country_ids": [
+    "eg"
+   ],
+   "city": "القاهرة",
+   "organizer_type": "private",
+   "sector": "private",
+   "region": "egypt",
+   "accepts_egyptians": true,
+   "visa_sponsorship": "na",
+   "field_ids": [
+    "community",
+    "health"
+   ],
+   "language_ids": [
+    "ar"
+   ],
+   "summary": {
+    "ar": "المهام الوظيفية:  تنظيف المناطق المكلف بها وفق جدول العمل وتعليمات مشرف النظافة.  استخدام أدوات ومعدات النظافة بالطريقة المقررة للمهمة.  تنفيذ أعمال النظافة في المواعيد المحددة بجدول العمل وإبلاغ المشرف بما يعوق التنفيذ.  المحافظة على المعدات والخامات المسلمة له وإعادتها إلى المكان المحدد بعد الاستخدام.  الإبلاغ عن الأعطال وملاحظات النظافة إلى مشرف النظافة عند رصدها.  اتباع تعليمات السلامة والصحة المهنية المعتمدة أثناء أداء العمل.  المحافظة على المظهر العام والنظافة الشخصية أثناء العمل.  تنفيذ توجيهات مشرف النظافة المتعلقة بنطاق العمل المكلف به."
+   },
+   "qualification": {
+    "ar": "متوسط"
+   },
+   "conditions": {
+    "ar": [
+     "ضروره الالتزام بمواعيد العمل والانتظام في الحضور"
+    ]
+   },
+   "experience": {
+    "ar": "مبتدئ — بحسب تصنيف المنصة"
+   },
+   "employment_type": "full_time",
+   "mode": "onsite",
+   "dates": {
+    "announced": "2026-11-12",
+    "opens": null,
+    "deadline": "2027-01-31T23:59:00+02:00",
+    "next_round": null
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://egywork.labour.gov.eg/jobs/fde94ed4-362f-4374-b1a3-b500009bce41",
+    "apply": "https://egywork.labour.gov.eg/jobs/fde94ed4-362f-4374-b1a3-b500009bce41",
+    "organizer": "https://egywork.labour.gov.eg/jobs",
+    "platform": "https://egywork.labour.gov.eg"
+   },
+   "documents": {
+    "ar": [
+     "التقديم عبر منصة العمل المصرية (وزارة العمل) — يتطلب حساب مواطن مجاني ثم تسجيل الدخول للتقديم."
+    ]
+   },
+   "verified": "2026-12-23",
+   "source_id": "src-egywork",
+   "source_class": "A",
+   "evidence": [
+    {
+     "id": "ev-egywork-911203",
+     "date": "2026-12-23",
+     "fact_ar": "صفحة الإعلان على منصة العمل المصرية: عمال النظافة في المكتب — سيتى ستارز للإدارة والاستشارات العقارية — القاهرة — عدد الوظائف 30 — تاريخ النشر 2026-11-12 — تاريخ الإغلاق 2027-01-31 — كود الوظيفة 911203.",
+     "url": "https://egywork.labour.gov.eg/jobs/fde94ed4-362f-4374-b1a3-b500009bce41"
+    }
+   ],
+   "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 30. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
+  },
+  {
+   "id": "eg-egywork-815302-d1d96cea",
+   "kind": "job",
+   "section": "C",
+   "track": "technical_services",
+   "name": {
+    "ar": "عامل تشغيل ماكينة خياطة — سويت جيرل",
+    "en": "Sewing Machine Operator — Egypt"
+   },
+   "org_id": "sweet-girl",
+   "country_ids": [
+    "eg"
+   ],
+   "city": "الاسكندرية",
+   "organizer_type": "private",
+   "sector": "private",
+   "region": "egypt",
+   "accepts_egyptians": true,
+   "visa_sponsorship": "na",
+   "field_ids": [
+    "crafts",
+    "engineering"
+   ],
+   "language_ids": [
+    "ar"
+   ],
+   "summary": {
+    "ar": "عامل تشغيل ماكينة خياطة ( أوفر - أورلية - سنجر - تعريش) - عامل مكوى"
+   },
+   "qualification": {
+    "ar": "فوق المتوسط"
+   },
+   "conditions": {
+    "ar": [
+     "التقديم للوظيفة يجب على العامل استيفاء مصوغات التعيين ( أصل وصورة ) من المستندات التالية :",
+     "- شهادة الميلاد",
+     "- شهادة المؤهل",
+     "- الفيش الجنائي",
+     "- كعب العمل",
+     "- استمارة 111 كشف طبي معتمدة من التأمين الصحي",
+     "- عدد 4 صورة شخصية",
+     "- صورة البطاقة",
+     "- قياس المهارة",
+     "- شهادة الخمة العسكرية ( للذكور فقط)",
+     "- برنت تأميني"
+    ]
+   },
+   "experience": {
+    "ar": "متوسط — بحسب تصنيف المنصة"
+   },
+   "employment_type": "full_time",
+   "mode": "onsite",
+   "dates": {
+    "announced": "2026-11-09",
+    "opens": null,
+    "deadline": "2026-12-31T23:59:00+02:00",
+    "next_round": null
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://egywork.labour.gov.eg/jobs/d1d96cea-1082-44b9-b5bd-b4fd00ba47d4",
+    "apply": "https://egywork.labour.gov.eg/jobs/d1d96cea-1082-44b9-b5bd-b4fd00ba47d4",
+    "organizer": "https://egywork.labour.gov.eg/jobs",
+    "platform": "https://egywork.labour.gov.eg"
+   },
+   "documents": {
+    "ar": [
+     "التقديم عبر منصة العمل المصرية (وزارة العمل) — يتطلب حساب مواطن مجاني ثم تسجيل الدخول للتقديم."
+    ]
+   },
+   "verified": "2026-12-23",
+   "source_id": "src-egywork",
+   "source_class": "A",
+   "evidence": [
+    {
+     "id": "ev-egywork-815302",
+     "date": "2026-12-23",
+     "fact_ar": "صفحة الإعلان على منصة العمل المصرية: عامل تشغيل ماكينة خياطة — سويت جيرل — الاسكندرية — عدد الوظائف 30 — تاريخ النشر 2026-11-09 — تاريخ الإغلاق 2026-12-31 — كود الوظيفة 815302.",
+     "url": "https://egywork.labour.gov.eg/jobs/d1d96cea-1082-44b9-b5bd-b4fd00ba47d4"
+    }
+   ],
+   "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 30. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
+  },
+  {
    "id": "eg-egywork-112020-54d8ebcc",
    "kind": "job",
    "section": "C",
+   "track": "professional",
    "name": {
     "ar": "مدير عام فى المخازن — العالمية للمنظفات",
     "en": "General Manager In Warehouses — Egypt"
@@ -404,7 +864,8 @@
    "links": {
     "announcement": "https://egywork.labour.gov.eg/jobs/54d8ebcc-40c2-4067-a2d0-b4fc00c5243e",
     "apply": "https://egywork.labour.gov.eg/jobs/54d8ebcc-40c2-4067-a2d0-b4fc00c5243e",
-    "organizer": "https://egywork.labour.gov.eg/jobs"
+    "organizer": "https://egywork.labour.gov.eg/jobs",
+    "platform": "https://egywork.labour.gov.eg"
    },
    "documents": {
     "ar": [
@@ -423,86 +884,6 @@
     }
    ],
    "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 1. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
-  },
-  {
-   "id": "eg-egywork-815302-d1d96cea",
-   "kind": "job",
-   "section": "C",
-   "name": {
-    "ar": "عامل تشغيل ماكينة خياطة — سويت جيرل",
-    "en": "Sewing Machine Operator — Egypt"
-   },
-   "org_id": "sweet-girl",
-   "country_ids": [
-    "eg"
-   ],
-   "city": "الاسكندرية",
-   "organizer_type": "private",
-   "sector": "private",
-   "region": "egypt",
-   "accepts_egyptians": true,
-   "visa_sponsorship": "na",
-   "field_ids": [
-    "business"
-   ],
-   "language_ids": [
-    "ar"
-   ],
-   "summary": {
-    "ar": "عامل تشغيل ماكينة خياطة ( أوفر - أورلية - سنجر - تعريش) - عامل مكوى"
-   },
-   "qualification": {
-    "ar": "فوق المتوسط"
-   },
-   "conditions": {
-    "ar": [
-     "التقديم للوظيفة يجب على العامل استيفاء مصوغات التعيين ( أصل وصورة ) من المستندات التالية :",
-     "- شهادة الميلاد",
-     "- شهادة المؤهل",
-     "- الفيش الجنائي",
-     "- كعب العمل",
-     "- استمارة 111 كشف طبي معتمدة من التأمين الصحي",
-     "- عدد 4 صورة شخصية",
-     "- صورة البطاقة",
-     "- قياس المهارة",
-     "- شهادة الخمة العسكرية ( للذكور فقط)",
-     "- برنت تأميني"
-    ]
-   },
-   "experience": {
-    "ar": "متوسط — بحسب تصنيف المنصة"
-   },
-   "employment_type": "full_time",
-   "mode": "onsite",
-   "dates": {
-    "announced": "2026-11-09",
-    "opens": null,
-    "deadline": "2026-12-31T23:59:00+02:00",
-    "next_round": null
-   },
-   "status": "open",
-   "links": {
-    "announcement": "https://egywork.labour.gov.eg/jobs/d1d96cea-1082-44b9-b5bd-b4fd00ba47d4",
-    "apply": "https://egywork.labour.gov.eg/jobs/d1d96cea-1082-44b9-b5bd-b4fd00ba47d4",
-    "organizer": "https://egywork.labour.gov.eg/jobs"
-   },
-   "documents": {
-    "ar": [
-     "التقديم عبر منصة العمل المصرية (وزارة العمل) — يتطلب حساب مواطن مجاني ثم تسجيل الدخول للتقديم."
-    ]
-   },
-   "verified": "2026-12-23",
-   "source_id": "src-egywork",
-   "source_class": "A",
-   "evidence": [
-    {
-     "id": "ev-egywork-815302",
-     "date": "2026-12-23",
-     "fact_ar": "صفحة الإعلان على منصة العمل المصرية: عامل تشغيل ماكينة خياطة — سويت جيرل — الاسكندرية — عدد الوظائف 30 — تاريخ النشر 2026-11-09 — تاريخ الإغلاق 2026-12-31 — كود الوظيفة 815302.",
-     "url": "https://egywork.labour.gov.eg/jobs/d1d96cea-1082-44b9-b5bd-b4fd00ba47d4"
-    }
-   ],
-   "notes_ar": "الراتب غير معلن على المصدر. عدد الوظائف المتاحة 30. التقديم عبر منصة وزارة العمل بحساب مواطن مجاني."
   }
  ]
 }

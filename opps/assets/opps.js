@@ -81,7 +81,7 @@
       var note = document.getElementById('langNote');
     if (note) note.hidden = lang !== 'en';
     var page = document.body.getAttribute('data-page');
-      var init = { home: initHome, courses: initSection, scholarships: initSection, careers: initSection, search: initSearch, finder: initFinder, tracking: initTracking, alerts: initAlerts, detail: initDetail, admin: function () {} };
+      var init = { home: initHome, courses: initSection, scholarships: initSection, careers: initSection, technical: initSection, search: initSearch, finder: initFinder, tracking: initTracking, alerts: initAlerts, detail: initDetail, admin: function () {} };
       (init[page] || function () {})();
       document.documentElement.setAttribute('data-ready', '1');
     }).catch(function (e) {
@@ -151,6 +151,12 @@
   }
   var SECTORS = { gov: { ar: 'حكومي', en: 'Public' }, private: { ar: 'خاص', en: 'Private' }, intl: { ar: 'منظمات دولية', en: 'International org' }, ngo: { ar: 'منظمات أهلية', en: 'NGO' }, university: { ar: 'جامعة', en: 'University' }, platform: { ar: 'منصة', en: 'Platform' } };
   var REGIONS = { egypt: { ar: 'مصر', en: 'Egypt' }, gulf: { ar: 'الخليج', en: 'Gulf' }, europe: { ar: 'أوروبا', en: 'Europe' }, north_america: { ar: 'أمريكا الشمالية', en: 'North America' }, australia: { ar: 'أستراليا', en: 'Australia' }, remote: { ar: 'عن بُعد', en: 'Remote' }, other: { ar: 'أخرى', en: 'Other' } };
+  var TRACKS = { professional: { ar: 'وظائف مهنية وإدارية', en: 'Professional & administrative' }, technical_services: { ar: 'وظائف فنية وخدمات', en: 'Technical & service jobs' } };
+  function trackBadge(o) {
+    if (o.kind !== 'job' || !o.track) return '';
+    var x = TRACKS[o.track]; if (!x) return '';
+    return '<span class="badge soft">' + esc(x[lang] || x.ar) + '</span>';
+  }
   function sectorBadge(o) {
     var x = SECTORS[o.sector]; if (!x) return '';
     return '<span class="badge soft">' + esc(x[lang] || x.ar) + '</span>';
@@ -189,18 +195,17 @@
     var urgent = o.status === 'open' && n != null && n >= 0 && n <= 3;
     var kindLbl = { job: { ar: 'وظيفة', en: 'Job' }, course: { ar: 'دورة', en: 'Course' }, scholarship: { ar: 'منحة', en: 'Scholarship' }, fellowship: { ar: 'زمالة/بعثة', en: 'Fellowship' }, internship: { ar: 'تدريب مهني', en: 'Internship' } }[o.kind];
     return '<article class="card" data-id="' + esc(o.id) + '">' +
-      '<div class="badges">' + (kindLbl ? '<span class="badge soft">' + esc(kindLbl[lang] || kindLbl.ar) + '</span>' : '') + (urgent ? '<span class="badge expired">' + (lang === 'ar' ? 'عاجل' : 'Urgent') + '</span>' : '') + sectorBadge(o) + egyptBadge(o) + statusBadge(o) + costBadge(o) + fundingBadge(o) + langsBadge(o) + '</div>' +
+      '<div class="badges">' + (kindLbl ? '<span class="badge soft">' + esc(kindLbl[lang] || kindLbl.ar) + '</span>' : '') + (urgent ? '<span class="badge expired">' + (lang === 'ar' ? 'عاجل' : 'Urgent') + '</span>' : '') + sectorBadge(o) + trackBadge(o) + egyptBadge(o) + statusBadge(o) + costBadge(o) + fundingBadge(o) + langsBadge(o) + '</div>' +
       '<h3><a href="opportunity.html?id=' + encodeURIComponent(o.id) + '">' + esc(t(o.name)) + '</a></h3>' +
       '<div class="org">' + esc(org ? t(org) : '') + ' — ' + esc(o.city || countryNames(o)) + '</div>' +
       '<p class="sum">' + esc(t(o.summary)) + '</p>' +
-      (o.kind === 'job' ? '<div class="pay">' + (lang === 'ar' ? 'الراتب: ' : 'Salary: ') +
-        (t(o.salary) ? esc(t(o.salary)) : '<span class="na">' + (lang === 'ar' ? 'غير معلن على المصدر' : 'Not stated at source') + '</span>') + '</div>' : '') +
       '<div class="foot">' +
         '<span class="deadline' + (soon ? ' soon' : '') + '">' + esc(deadlineText(o)) + '</span>' +
         '<span class="verified">' + (lang === 'ar' ? 'تحقق: ' : 'Checked: ') + esc(fmtDate(o.verified)) + '</span>' +
       '</div>' +
       '<div class="cta">' +
         '<a class="btn btn-navy btn-sm" href="' + esc(o.links.apply) + '" target="_blank" rel="noopener noreferrer">' + (o.status === 'open' || o.status === 'upcoming' ? (lang === 'ar' ? 'التقديم من المصدر الرسمي' : 'Apply at official source') : (lang === 'ar' ? 'المصدر الرسمي' : 'Official source')) + '</a>' +
+        (o.links && o.links.platform ? '<a class="btn btn-ghost btn-sm" href="' + esc(o.links.platform) + '" target="_blank" rel="noopener noreferrer">' + (lang === 'ar' ? 'المنصة الرسمية' : 'Official platform') + '</a>' : '') +
         '<a class="btn btn-ghost btn-sm" href="opportunity.html?id=' + encodeURIComponent(o.id) + '">' + (lang === 'ar' ? 'التفاصيل والشروط' : 'Details') + '</a>' +
       '</div>' +
     '</article>';
@@ -247,9 +252,9 @@
 
   /* ---------- filters ---------- */
   function readState(form) {
-    var s = { q: '', country: '', field: '', level: '', language: '', funding: '', cost: '', status: '', org: '', mode: '', deadline: '', section: '', kind: '', sector: '', region: '', accepts: '' };
+    var s = { q: '', country: '', field: '', level: '', language: '', funding: '', cost: '', status: '', org: '', mode: '', deadline: '', section: '', kind: '', sector: '', region: '', accepts: '', track: '' };
     if (!form) return s;
-    ['q', 'country', 'field', 'level', 'language', 'funding', 'cost', 'status', 'org', 'mode', 'deadline', 'section', 'kind', 'sector', 'region', 'accepts'].forEach(function (k) {
+    ['q', 'country', 'field', 'level', 'language', 'funding', 'cost', 'status', 'org', 'mode', 'deadline', 'section', 'kind', 'sector', 'region', 'accepts', 'track'].forEach(function (k) {
       var el = form.elements[k]; if (el && el.value) s[k] = el.value;
     });
     return s;
@@ -262,6 +267,7 @@
       if (s.region && o.region !== s.region) return false;
       if (s.accepts === 'yes' && !(o.accepts_egyptians === true || o.accepts_egyptians === 'remote_open')) return false;
       if (s.accepts === 'remote' && o.accepts_egyptians !== 'remote_open') return false;
+      if (s.track && (o.track || 'professional') !== s.track) return false;
       if (s.country && (o.country_ids || []).indexOf(s.country) === -1) return false;
       if (s.field && (o.field_ids || []).indexOf(s.field) === -1) return false;
       if (s.level && (o.stage_ids || []).indexOf(s.level) === -1) return false;
@@ -312,6 +318,7 @@
     }
     function run() {
       var s = readState(form); s.section = section;
+      if (page === 'technical') s.track = 'technical_services';
       var list = filterList(O, s);
       renderCards($('#results'), list);
       var c = $('#resultCount');
@@ -480,6 +487,7 @@
           row(lang === 'ar' ? 'الدولة' : 'Country', countryNames(o)) +
           row(lang === 'ar' ? 'المدينة / المكان' : 'City', o.city) +
           row(lang === 'ar' ? 'القطاع' : 'Sector', o.sector ? label(SECTORS, o.sector) : null) +
+          row(lang === 'ar' ? 'التصنيف' : 'Category', o.kind === 'job' ? (TRACKS[o.track || 'professional'] ? (TRACKS[o.track || 'professional'][lang] || TRACKS[o.track || 'professional'].ar) : null) : null) +
           row(lang === 'ar' ? 'المنطقة' : 'Region', o.region ? label(REGIONS, o.region) : null) +
           row(lang === 'ar' ? 'يقبل متقدمين من مصر؟' : 'Accepts Egypt applicants?', o.kind === 'job' ? (o.accepts_egyptians === true ? 'نعم' : o.accepts_egyptians === 'remote_open' ? 'نعم — عن بُعد' : o.accepts_egyptians === false ? 'لا' : 'غير معلن') : null) +
           row(lang === 'ar' ? 'رعاية تأشيرة' : 'Visa sponsorship', o.kind === 'job' ? (o.visa_sponsorship === 'yes' ? 'نعم' : o.visa_sponsorship === 'no' ? 'لا' : o.visa_sponsorship === 'na' ? 'لا ينطبق (داخل مصر)' : 'غير معلن') : null) +
@@ -541,6 +549,7 @@
           '<li><a href="' + esc(o.links.announcement) + '" target="_blank" rel="noopener noreferrer">' + (lang === 'ar' ? 'الإعلان الرسمي' : 'Official announcement') + '</a></li>' +
           '<li><a href="' + esc(o.links.apply) + '" target="_blank" rel="noopener noreferrer">' + (lang === 'ar' ? 'التقديم المباشر' : 'Direct application') + '</a></li>' +
           (o.links.university ? '<li><a href="' + esc(o.links.university) + '" target="_blank" rel="noopener noreferrer">' + (lang === 'ar' ? 'صفحة الجامعة/الجهة' : 'University / host page') + '</a></li>' : '') +
+          (o.links.platform ? '<li><a href="' + esc(o.links.platform) + '" target="_blank" rel="noopener noreferrer">' + (lang === 'ar' ? 'منصة العمل المصرية — وزارة العمل (التقديم بحساب مواطن مجاني)' : 'Egypt Labour platform (free citizen account required)') + '</a></li>' : '') +
           (o.links.organizer ? '<li><a href="' + esc(o.links.organizer) + '" target="_blank" rel="noopener noreferrer">' + (lang === 'ar' ? 'موقع الجهة المنظمة' : 'Organiser site') + '</a></li>' : '') +
         '</ul></div>' +
       '</div></div>';

@@ -248,11 +248,3 @@ footer li{margin:.22rem 0}
 /* English mode */
 html[dir=ltr] .hero h1,html[dir=ltr] .sec-head{letter-spacing:0}
 html[dir=ltr] .kv th{width:34%}
-
-/* سطر الراتب على كارت الوظيفة: الرقم لو موجود، أو «غير معلن على المصدر» */
-.card .pay {
-  margin: 4px 0 8px;
-  font-size: 13px;
-  color: #33415c;
-}
-.card .pay .na { color: #8a6d1f; font-weight: 700; }
