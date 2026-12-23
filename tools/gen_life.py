@@ -46,6 +46,10 @@ def page(title, desc, body, script='', path=''):
     canon = ''
     if path:
         url = '%s/%s' % (SITE, path)
+        # the canonical is the URL the host answers with 200: no .html, and a
+        # directory page ends in a slash (Cloudflare 308s /x.html -> /x)
+        url = re.sub(r'/index\.html$', '/', url)
+        url = re.sub(r'\.html$', '', url)
         canon = ('<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n' % (url, url))
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">\n'
             '%s'
