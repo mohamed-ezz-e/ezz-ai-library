@@ -75,7 +75,7 @@ def check(root):
         fails.append("%d سجلًا بلا رابط في الفهرس (أول 3: %s)" % (len(nolink), nolink[:3]))
 
     # 2) sitemap مقابل canonical
-    mism, missing = [], []
+    mism, missing, nocanon = [], [], []
     for loc in locs_of(sm):
         path = re.sub(r"^https?://[^/]+/", "", loc)
         path = path or "index.html"
@@ -91,10 +91,16 @@ def check(root):
             missing.append(path)
             continue
         c = canon_of(read(local))
-        if c and c.rstrip("/") != loc.rstrip("/"):
+        if not c:
+            # every page in the sitemap must name itself, or search engines treat it
+            # as a duplicate of whatever else answers the same content
+            nocanon.append(path)
+        elif c.rstrip("/") != loc.rstrip("/"):
             mism.append((path, c, loc))
     if missing:
         fails.append("%d رابط في sitemap بلا ملف (أول 3: %s)" % (len(missing), missing[:3]))
+    if nocanon:
+        fails.append("%d صفحة في sitemap بلا canonical (أول 3: %s)" % (len(nocanon), nocanon[:3]))
     if mism:
         fails.append("%d تعارض بين canonical والـsitemap (أول 3: %s)" % (len(mism), mism[:3]))
 
