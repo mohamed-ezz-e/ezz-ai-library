@@ -8,32 +8,32 @@
     "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
   "library": {
-    "resources": 699,
-    "sections": 12,
-    "subcategories": 102,
-    "free_count": 697,
+    "resources": 737,
+    "sections": 13,
+    "subcategories": 122,
+    "free_count": 735,
     "paid_count": 2,
     "unknown_cost_count": 0,
     "free_share": 99,
-    "free_basis_ar": "٦٩٧ من ٦٩٩ موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ و٢ مدفوع و٠ غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها.",
-    "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٢ مكتبة متخصصة",
+    "free_basis_ar": "٧٣٥ من ٧٣٧ موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ و٢ مدفوع و٠ غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها.",
+    "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٣ مكتبة متخصصة",
     "updated": "2026-12-20",
-    "ui_sections": 16,
+    "ui_sections": 17,
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 1126,
+    "records": 1164,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 1001,
+    "verified": 1039,
     "checked": 125,
     "pending_links": 54,
-    "link_works": 1104,
+    "link_works": 1142,
     "link_review": 21,
     "link_down": 1,
-    "cost_free": 658,
+    "cost_free": 696,
     "cost_free_partial": 324,
     "cost_paid": 30,
     "cost_conditional": 12,
@@ -51,11 +51,28 @@
     "last_check": "2026-12-23",
     "last_check_ar": "٢٣ ديسمبر ٢٠٢٦"
   },
+  "lit": {
+    "resources": 38,
+    "sections": 20,
+    "sections_with_records": 15,
+    "countries": 22,
+    "languages": 13,
+    "rights": {
+      "pd": 28,
+      "cc": 1,
+      "licensed": 3,
+      "read-only": 6
+    },
+    "downloadable": 17,
+    "last_check": "2026-12-23",
+    "last_check_ar": "٢٣ ديسمبر ٢٠٢٦",
+    "scope_ar": "مكتبة الأدب والفكر والثقافة والإبداع: أعمال ومصادر أدبية وثقافية بلغات العالم"
+  },
   "reconcile": {
-    "library_resources": 699,
-    "catalog_records": 1126,
-    "catalog_distinct_links": 1106,
-    "exact_link_matches": 695,
+    "library_resources": 737,
+    "catalog_records": 1164,
+    "catalog_distinct_links": 1144,
+    "exact_link_matches": 733,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -66,14 +83,14 @@
     "library_only": 0,
     "catalog_only": 411,
     "catalog_only_entries": 427,
-    "shared_link_groups": 12,
+    "shared_link_groups": 17,
     "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
   },
   "pulse": {
     "window_start": "2026-12-17",
     "window_end": "2026-12-23",
-    "added_7d": 331,
+    "added_7d": 369,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
@@ -93,17 +110,17 @@
     "derived_from": "laws/index.html"
   },
   "libraries": {
-    "count": 16,
-    "resources": 954,
-    "subcategories": 134,
-    "note_ar": "الـ16 مكتبة: ١١ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
+    "count": 17,
+    "resources": 992,
+    "subcategories": 154,
+    "note_ar": "١٧ مكتبة: ١٣ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
     "breakdown": [
       {
         "id": "core",
         "name_ar": "المكتبات الأساسية",
-        "libraries": 12,
-        "resources": 699,
-        "subcategories": 102,
+        "libraries": 13,
+        "resources": 737,
+        "subcategories": 122,
         "source": "data/canonical.json"
       },
       {

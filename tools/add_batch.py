@@ -84,6 +84,16 @@ def apply_batch(batch_path):
     canon = json.load(open(CANON, encoding='utf-8'))
     batch = json.load(open(batch_path, encoding='utf-8'))
 
+    # optional: whole new sections (a library view section the batch creates)
+    for sec in batch.get('new_sections', []):
+        view = sec.get('view', 'library')
+        ids = [x.get('id') for x in canon['views'][view]['sections']]
+        if sec['id'] in ids:
+            print('  = section already there: %s' % sec['id'])
+            continue
+        canon['views'][view]['sections'].append({k: v for k, v in sec.items() if k != 'view'})
+        print('  + new section %s/%s' % (view, sec['id']))
+
     entries = {e['eid']: e for e in canon['entries']}
     taken = set()
     taken_names = set()
