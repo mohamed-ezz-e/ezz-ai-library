@@ -84,6 +84,24 @@ def lib_card(r):
     )
 
 
+PRERENDERED = re.compile(r'<article\b[^>]*data-prerendered="1"[^>]*>.*?</article>', re.S)
+
+
+def strip_prerendered(text):
+    """Remove any cards a previous run wrote, so a rerun can never stack a
+    second copy on top of the first (that is how a 45-card page became 133)."""
+    return PRERENDERED.sub('', text)
+
+
+def insert_cards(text, container, cards):
+    """Put the cards directly inside the container, right after its open tag."""
+    i = text.find(container)
+    if i < 0:
+        return text
+    j = i + len(container)
+    return text[:j] + cards + text[j:]
+
+
 def fill(html_text, container_re, cards):
     """Replace whatever is inside the list container with the static cards."""
     m = re.search(container_re, html_text)
@@ -111,9 +129,9 @@ def process_catalog(root):
             continue
         records = by_sec.get(key) or []
         text = open(page, encoding='utf-8').read()
-        new = re.sub(r'(<div class="recs" id="recs">)(.*?)(</div>)',
-                     lambda m: m.group(1) + ''.join(cat_card(r) for r in records) + m.group(3),
-                     text, count=1, flags=re.S)
+        text = strip_prerendered(text)
+        new = insert_cards(text, '<div class="recs" id="recs">',
+                           ''.join(cat_card(r) for r in records))
         if new == text and records:
             problems.append(page)
         elif new != text:
@@ -136,9 +154,9 @@ def process_library(root):
         if not os.path.exists(page):
             continue
         text = open(page, encoding='utf-8').read()
-        new = re.sub(r'(<div class="grid-cards" id="grid">)(.*?)(</div>)',
-                     lambda m: m.group(1) + ''.join(lib_card(r) for r in records) + m.group(3),
-                     text, count=1, flags=re.S)
+        text = strip_prerendered(text)
+        new = insert_cards(text, '<div class="grid-cards" id="grid">',
+                           ''.join(lib_card(r) for r in records))
         if new == text:
             problems.append(page)
         else:
