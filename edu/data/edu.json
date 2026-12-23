@@ -4,7 +4,7 @@
   "en": "Ezz Smart Educational Library",
   "version": "1.0",
   "updated": "2026-12-15",
-  "count": 110,
+  "count": 121,
   "pages": 202,
   "grades": 15,
   "curricula": 12,
@@ -1835,6 +1835,367 @@
    "note": "نسخة الوزارة على خادمها الرسمي. غلافها رُوجع بصريًا، وفهرسها نُقل منه.",
    "verified": "2026-12-15",
    "evidence": "PDF كامل · HTTP 200 · روجع الغلاف والفهرس بصريًا · 2026-12-15"
+  },
+  {
+   "id": "claude-work-tools",
+   "ar": "Claude — جداول البيانات واللوحات وبيانات العمل",
+   "en": "Claude Sheets, Whiteboards & Data",
+   "url": "https://claude.com/resources/articles/sheets-whiteboards-data",
+   "group": "teachers",
+   "types": [
+    "tool"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "ict"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "private-ar",
+    "intl-british",
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "required",
+   "desc": "أدوات Anthropic داخل Claude: جداول بيانات يبنيها Claude بالمعادلات والصفحات، ولوحة عمل مشتركة، وتحليل بيانات. الشرح على الموقع الرسمي لا على مقال وسيط.",
+   "note": "أُعلنت في ١٠ نوفمبر ٢٠٢٦ كميزة تجريبية للمشتركين، ثم صارت متاحة على كل الخطط بما فيها المجانية من ١٧ ديسمبر ٢٠٢٦ (تحديث منشور على نفس الصفحة). مصر ضمن الدول المدعومة رسميًا. تحتاج حسابًا مجانيًا، والوظائف أبسط من Excel.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · claude.com صفحة Anthropic الرسمية · سياسة الدول المدعومة تحديث 2026-11-12 · 2026-12-23"
+  },
+  {
+   "id": "bc-learnenglish",
+   "ar": "British Council — LearnEnglish",
+   "en": "British Council LearnEnglish",
+   "url": "https://learnenglish.britishcouncil.org/",
+   "group": "langs",
+   "types": [
+    "video",
+    "explain",
+    "drill"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar",
+    "intl-british",
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "مكتبة المجلس الثقافي البريطاني المجانية لتعلم الإنجليزية: قراءة واستماع وقواعد ومفردات وأنشطة قصيرة من ٥ إلى ٣٠ دقيقة، مصنفة بمستويات CEFR من A1 إلى C1.",
+   "note": "المحتوى مجاني بالكامل بلا كارت. الحساب اختياري ويُستخدم لحفظ التقدم فقط. لا يمنح هذا القسم شهادة معتمدة.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · صفحة رسمية من المجلس الثقافي البريطاني · فُتحت ورُوجعت · 2026-12-23"
+  },
+  {
+   "id": "bc-kids",
+   "ar": "British Council — LearnEnglish Kids",
+   "en": "British Council LearnEnglish Kids",
+   "url": "https://learnenglishkids.britishcouncil.org/",
+   "group": "langs",
+   "types": [
+    "video",
+    "game",
+    "story"
+   ],
+   "stages": [
+    "kg",
+    "primary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar",
+    "intl-british",
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "موقع المجلس الثقافي البريطاني للأطفال: قصص وأغاني وألعاب وأنشطة طباعة لتعلم الإنجليزية من الحضانة إلى الابتدائي.",
+   "note": "مجاني بالكامل وبلا كارت. مناسب للأطفال، ولا يطلب بيانات شخصية عند الاستخدام بدون حساب.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · صفحة رسمية من المجلس الثقافي البريطاني · فُتحت ورُوجعت · 2026-12-23"
+  },
+  {
+   "id": "bc-teens",
+   "ar": "British Council — LearnEnglish Teens",
+   "en": "British Council LearnEnglish Teens",
+   "url": "https://learnenglishteens.britishcouncil.org/",
+   "group": "langs",
+   "types": [
+    "video",
+    "explain",
+    "drill"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar",
+    "intl-british",
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "نسخة المجلس الثقافي البريطاني للمراهقين: مهارات القراءة والكتابة والاستماع والمحادثة، مع تدريبات على الامتحانات.",
+   "note": "مجاني بالكامل بلا كارت.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · صفحة رسمية من المجلس الثقافي البريطاني · فُتحت ورُوجعت · 2026-12-23"
+  },
+  {
+   "id": "bc-level-test",
+   "ar": "British Council — اختبار تحديد المستوى",
+   "en": "British Council free level test",
+   "url": "https://learnenglish.britishcouncil.org/english-levels/online-english-level-test",
+   "group": "tests",
+   "types": [
+    "test"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar",
+    "intl-british",
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "اختبار مجاني عبر الإنترنت يعطي مؤشرًا تقريبيًا لمستوى المتعلم في الإنجليزية قبل اختيار المواد المناسبة.",
+   "note": "مجاني بلا كارت. النتيجة تقديرية وليست شهادة معتمدة.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · صفحة رسمية من المجلس الثقافي البريطاني · فُتحت ورُوجعت · 2026-12-23"
+  },
+  {
+   "id": "bc-podcasts",
+   "ar": "British Council — LearnEnglish Podcasts",
+   "en": "British Council LearnEnglish Podcasts",
+   "url": "https://learnenglish.britishcouncil.org/general-english/podcasts",
+   "group": "langs",
+   "types": [
+    "audio"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar",
+    "intl-british",
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "بودكاست المجلس الثقافي البريطاني لتعلم الإنجليزية بالاستماع، مع نصوص الأنشطة والتمارين المصاحبة.",
+   "note": "مجاني بالكامل بلا كارت.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · صفحة رسمية من المجلس الثقافي البريطاني · فُتحت ورُوجعت · 2026-12-23"
+  },
+  {
+   "id": "bc-apps",
+   "ar": "British Council — تطبيقات LearnEnglish",
+   "en": "British Council LearnEnglish apps",
+   "url": "https://learnenglish.britishcouncil.org/apps",
+   "group": "langs",
+   "types": [
+    "app"
+   ],
+   "stages": [
+    "primary",
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar",
+    "intl-british",
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "تطبيقات المجلس الثقافي البريطاني لتعلم الإنجليزية على الهاتف، منها تطبيق القواعد والمفردات والاستماع.",
+   "note": "التطبيقات مجانية للتحميل والاستخدام.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · صفحة رسمية من المجلس الثقافي البريطاني · فُتحت ورُوجعت · 2026-12-23"
+  },
+  {
+   "id": "bc-listening",
+   "ar": "British Council — مهارة الاستماع",
+   "en": "British Council listening practice",
+   "url": "https://learnenglish.britishcouncil.org/skills/listening",
+   "group": "langs",
+   "types": [
+    "audio",
+    "drill"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar",
+    "intl-british",
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "تمارين استماع متدرجة بمستويات CEFR، مع النص المكتوب والأسئلة بعد كل مقطع.",
+   "note": "مجاني بالكامل بلا كارت.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · صفحة رسمية من المجلس الثقافي البريطاني · فُتحت ورُوجعت · 2026-12-23"
+  },
+  {
+   "id": "bc-reading",
+   "ar": "British Council — مهارة القراءة",
+   "en": "British Council reading practice",
+   "url": "https://learnenglish.britishcouncil.org/skills/reading",
+   "group": "langs",
+   "types": [
+    "explain",
+    "drill"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar",
+    "intl-british",
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "نصوص قراءة متدرجة من A1 إلى C1 مع أسئلة فهم وتدريبات مفردات.",
+   "note": "مجاني بالكامل بلا كارت.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · صفحة رسمية من المجلس الثقافي البريطاني · فُتحت ورُوجعت · 2026-12-23"
+  },
+  {
+   "id": "bc-vocab",
+   "ar": "British Council — المفردات",
+   "en": "British Council vocabulary",
+   "url": "https://learnenglish.britishcouncil.org/vocabulary",
+   "group": "langs",
+   "types": [
+    "explain",
+    "drill"
+   ],
+   "stages": [
+    "prep",
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar",
+    "intl-british",
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "تدريبات مفردات مرتبة بالمستوى والموضوع، مع أمثلة ونطق.",
+   "note": "مجاني بالكامل بلا كارت.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · صفحة رسمية من المجلس الثقافي البريطاني · فُتحت ورُوجعت · 2026-12-23"
+  },
+  {
+   "id": "bc-business",
+   "ar": "British Council — إنجليزي العمل",
+   "en": "British Council Business English",
+   "url": "https://learnenglish.britishcouncil.org/business-english",
+   "group": "langs",
+   "types": [
+    "explain",
+    "drill"
+   ],
+   "stages": [
+    "secondary"
+   ],
+   "subjects": [
+    "english"
+   ],
+   "curricula": [
+    "gov-ar",
+    "official-lang",
+    "official-distinguished",
+    "private-ar",
+    "intl-british",
+    "intl-american"
+   ],
+   "lang": "en",
+   "free": "free",
+   "registration": "optional",
+   "desc": "إنجليزية العمل: البريد والاجتماعات والعروض والمصطلحات الوظيفية، بمستويات متدرجة.",
+   "note": "مجاني بالكامل بلا كارت.",
+   "verified": "2026-12-15",
+   "evidence": "HTTP 200 · صفحة رسمية من المجلس الثقافي البريطاني · فُتحت ورُوجعت · 2026-12-23"
   },
   {
    "id": "moe-eg",
