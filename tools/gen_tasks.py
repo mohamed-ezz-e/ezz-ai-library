@@ -70,7 +70,7 @@ def main():
             '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' https:; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https:; connect-src \'self\' https:; font-src \'self\' data:; object-src \'none\'; base-uri \'self\'; form-action \'self\'">'
             '<title>ابدأ من مهمتك | مكتبة عز للذكاء الاصطناعي</title>'
             '<meta name="description" content="اختار مهمتك وهاتها في ٣ أدوات مجانية من المكتبة.">'
-            '<link rel="canonical" href="https://ezz-library.pages.dev/tasks.html">'
+            '<link rel="canonical" href="https://ezz-library.pages.dev/tasks">'
             '<link rel="stylesheet" href="fonts.css"><style>%s</style></head><body><a class="skip" href="#main">تخطي إلى المحتوى</a>'
             '<header class="hdr"><div class="wrap"><a href="index.html">→ مكتبة عز</a><h1>ابدأ من مهمتك</h1></div></header>'
             '<main class="wrap" id="main"><p class="intro">اختار اللي عايز تعمله، وهتلاقي ٣ أدوات مجانية من المكتبة تخلصه بيها.</p>%s</main><script src="count.js"></script><script src="a11y.js" defer></script></body></html>\n') % (CSS, ''.join(blocks))
