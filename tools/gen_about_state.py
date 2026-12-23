@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Write the «حالة الأقسام» table in catalog/about.html from the catalog data.
+
+The table was hand-written and drifted: it listed 25 sections, and its counts
+were the counts of an older build (AI said 106 while the catalog held 207).
+Every number a visitor reads has to come from the data, so this table is
+generated here and checked in check_canonical.sh.
+
+    python3 tools/gen_about_state.py           # write the table
+    python3 tools/gen_about_state.py --check   # fail if it disagrees with the data
+"""
+import html
+import io
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, 'catalog', 'data', 'catalog.json')
+PAGE = os.path.join(ROOT, 'catalog', 'about.html')
+
+AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+STATE = {'live': 'متاح', 'partial': 'قيد التعبئة', 'empty': 'قيد التعبئة'}
+
+
+def ar(n):
+    return str(n).translate(AR_DIGITS)
+
+
+def rows(sections):
+    out = []
+    for s in sorted(sections, key=lambda x: x['n']):
+        state = STATE.get(s.get('status'), 'قيد التعبئة')
+        out.append(
+            '<tr><td>%s</td><td><a href="s/%s.html">%s</a></td><td>%s</td><td>%s</td>'
+            '<td>%s</td><td>%s</td><td>%s</td></tr>'
+            % (ar(s['n']), s['slug'], html.escape(s['title']), ar(s['count']),
+               ar(s['verified']), ar(s['checked']), ar(s['pending']), state))
+    return '<tbody>' + ''.join(out) + '</tbody>'
+
+
+def main():
+    check = '--check' in sys.argv
+    data = json.load(io.open(DATA, encoding='utf-8'))
+    page = io.open(PAGE, encoding='utf-8').read()
+    start = page.find('<table class="tbl"><thead><tr><th>#</th><th>القسم</th>')
+    if start < 0:
+        print('about: table not found', file=sys.stderr)
+        return 1
+    end = page.find('</table>', start)
+    table = page[start:end]
+    tbody_start = table.find('<tbody>')
+    if tbody_start < 0:
+        print('about: tbody not found', file=sys.stderr)
+        return 1
+    new_table = table[:tbody_start] + rows(data['sections'])
+    new_page = page[:start] + new_table + page[end:]
+    if new_page == page:
+        print('about: state table is current (%d sections)' % len(data['sections']))
+        return 0
+    if check:
+        print('about: state table is STALE — run python3 tools/gen_about_state.py', file=sys.stderr)
+        return 1
+    io.open(PAGE, 'w', encoding='utf-8').write(new_page)
+    print('about: state table written (%d sections)' % len(data['sections']))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

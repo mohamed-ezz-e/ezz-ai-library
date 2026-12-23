@@ -28,6 +28,7 @@ STEPS = [
     ['python3', 'tools/prerender_lists.py'],
     ['python3', 'tools/gen_jsonld.py'],
     ['python3', 'tools/gen_sitemap.py'],
+    ['python3', 'tools/gen_about_state.py'],
     ['python3', 'tools/gen_laws_index.py'],
     ['python3', 'tools/gen_tasks.py'],
     ['python3', 'tools/gen_lit.py'],
