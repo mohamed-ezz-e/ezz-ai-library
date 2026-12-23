@@ -98,7 +98,9 @@ def main(root):
         "free_count": lib_free,
         "paid_count": lib_paid,
         "unknown_cost_count": lib_unknown,
-        "free_share": int(round(100 * lib_free / len(lib_entries))) if lib_entries else 0,
+        # integer percent, floored unless the share is exactly 100: a paid card must never read as 100%
+        "free_share": (100 if lib_entries and lib_free == len(lib_entries)
+                       else int(100.0 * lib_free / len(lib_entries)) if lib_entries else 0),
         "free_basis_ar": ("%s من %s موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ "
                           "و%s مدفوع و%s غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها."
                           % (arn(lib_free), arn(len(lib_entries)), arn(lib_paid), arn(lib_unknown))),
