@@ -100,7 +100,7 @@
 
 ```
 https://ezz-library.pages.dev/?nocount=1
-https://ezz-library.pages.dev/report.html?nocount=1
+https://ezz-library.pages.dev/report?nocount=1
 ```
 
 من غير كده أرقامنا هتتقرف بالفحوصات الآلية ومش هتعكس الزوار الحقيقيين. الفحص بـ`curl` للـHTML مش بيمشّي جافاسكريبت فمش بيعدّ أصلًا، لكن أي فتح في متصفح (سحابي أو عادي) لازم ياخد `?nocount=1`.

@@ -99,6 +99,24 @@ def check(root):
             mism.append((path, c, loc))
     if missing:
         fails.append("%d رابط في sitemap بلا ملف (أول 3: %s)" % (len(missing), missing[:3]))
+    # 6) لا روابط .html لموقعنا في أي مكان ننشره للناس: الـcanonical والـsitemap
+    #    والروابط اللي بتطلع في فيد فيسبوك وقائمة البوستات. الموقع بيسلّم الرابط
+    #    النظيف، والـ.html بيعمل تحويل 308 فبيضيع إشارة.
+    own_html = []
+    for rel in ('data/feed_manual.json', 'data/post_queue.json', 'post_queue.json',
+                'facebook-feed.xml', 'sitemap.xml'):
+        p2 = os.path.join(root, rel)
+        if not os.path.exists(p2):
+            continue
+        for m in re.finditer(r'https://ezz-library\.pages\.dev/[^"\s\\<>]*\.html', read(p2)):
+            own_html.append((rel, m.group(0)))
+    for loc in locs_of(sm):
+        if loc.endswith('.html'):
+            own_html.append(('sitemap.xml', loc))
+    if own_html:
+        fails.append("%d رابط .html لموقعنا لسه بيتنشر (أول 3: %s)"
+                     % (len(own_html), own_html[:3]))
+
     if nocanon:
         fails.append("%d صفحة في sitemap بلا canonical (أول 3: %s)" % (len(nocanon), nocanon[:3]))
     if mism:
