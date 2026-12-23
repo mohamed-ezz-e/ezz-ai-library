@@ -2421,6 +2421,10 @@
     "UNI-0009",
     "UNI-0010",
     "UNI-0011",
+    "UNI-12",
+    "UNI-13",
+    "UNI-14",
+    "UNI-15",
     "GRAD-0001",
     "GRAD-0002",
     "GRAD-0003",
@@ -2483,6 +2487,8 @@
     "SME-0007",
     "SME-0008",
     "SME-0009",
+    "SME-10",
+    "SME-11",
     "LAW-0001",
     "LAW-0002",
     "LAW-0003",
@@ -3004,6 +3010,8 @@
     "EDU-0142",
     "EDU-0143",
     "STAT-0010",
+    "STAT-11",
+    "STAT-12",
     "MGT-0204",
     "AI-0114",
     "LANG-042",
@@ -21367,7 +21375,7 @@
     "euraxess.ec.europa.eu"
    ],
    "order": {
-    "catalog": 339
+    "catalog": 343
    }
   },
   {
@@ -21410,7 +21418,7 @@
     "gmac.com"
    ],
    "order": {
-    "catalog": 340
+    "catalog": 344
    }
   },
   {
@@ -21451,7 +21459,7 @@
     "mba.com"
    ],
    "order": {
-    "catalog": 341
+    "catalog": 345
    }
   },
   {
@@ -21495,7 +21503,7 @@
     "aacsb.edu"
    ],
    "order": {
-    "catalog": 342
+    "catalog": 346
    }
   },
   {
@@ -21547,7 +21555,7 @@
     "online.hbs.edu"
    ],
    "order": {
-    "catalog": 343
+    "catalog": 347
    }
   },
   {
@@ -21599,7 +21607,7 @@
     "imd.org"
    ],
    "order": {
-    "catalog": 344
+    "catalog": 348
    }
   },
   {
@@ -21643,7 +21651,7 @@
     "skillsbuild.org/learning-catalog"
    ],
    "order": {
-    "catalog": 345
+    "catalog": 349
    }
   },
   {
@@ -21687,7 +21695,7 @@
     "life-global.org/allcourses"
    ],
    "order": {
-    "catalog": 346
+    "catalog": 350
    }
   },
   {
@@ -21730,7 +21738,7 @@
     "alison.com/courses"
    ],
    "order": {
-    "catalog": 347
+    "catalog": 351
    }
   },
   {
@@ -21773,7 +21781,7 @@
     "netacad.com/courses/introduction-to-cybersecurity"
    ],
    "order": {
-    "catalog": 348
+    "catalog": 352
    }
   },
   {
@@ -21815,7 +21823,7 @@
     "learn.microsoft.com/ar-sa/training/paths/ai-concepts"
    ],
    "order": {
-    "catalog": 349
+    "catalog": 353
    }
   },
   {
@@ -21854,7 +21862,7 @@
     "accaglobal.com"
    ],
    "order": {
-    "catalog": 350
+    "catalog": 354
    }
   },
   {
@@ -21893,7 +21901,7 @@
     "cimaglobal.com"
    ],
    "order": {
-    "catalog": 351
+    "catalog": 355
    }
   },
   {
@@ -21932,7 +21940,7 @@
     "franklincovey.com"
    ],
    "order": {
-    "catalog": 352
+    "catalog": 356
    }
   },
   {
@@ -21979,7 +21987,7 @@
     "campuschina.org"
    ],
    "order": {
-    "catalog": 359
+    "catalog": 363
    }
   },
   {
@@ -22024,7 +22032,7 @@
     "eservices.cdm.edu.eg"
    ],
    "order": {
-    "catalog": 360
+    "catalog": 364
    }
   },
   {
@@ -22069,7 +22077,7 @@
     "turkiyeburslari.gov.tr"
    ],
    "order": {
-    "catalog": 361
+    "catalog": 365
    }
   },
   {
@@ -22114,7 +22122,7 @@
     "apply.stipendiumhungaricum.hu"
    ],
    "order": {
-    "catalog": 362
+    "catalog": 366
    }
   },
   {
@@ -22159,7 +22167,7 @@
     "application.epog.eu"
    ],
    "order": {
-    "catalog": 363
+    "catalog": 367
    }
   },
   {
@@ -22205,7 +22213,7 @@
     "apply.kaust.edu.sa/apply"
    ],
    "order": {
-    "catalog": 364
+    "catalog": 368
    }
   },
   {
@@ -22247,7 +22255,7 @@
     "fulbright.org"
    ],
    "order": {
-    "catalog": 365
+    "catalog": 369
    }
   },
   {
@@ -22287,7 +22295,7 @@
     "erasmus-plus.ec.europa.eu"
    ],
    "order": {
-    "catalog": 366
+    "catalog": 370
    }
   },
   {
@@ -22327,7 +22335,7 @@
     "education.ec.europa.eu/study-in-europe"
    ],
    "order": {
-    "catalog": 367
+    "catalog": 371
    }
   },
   {
@@ -22369,7 +22377,7 @@
     "campusfrance.org/en"
    ],
    "order": {
-    "catalog": 368
+    "catalog": 372
    }
   },
   {
@@ -22410,7 +22418,7 @@
     "studyinjapan.go.jp/en"
    ],
    "order": {
-    "catalog": 369
+    "catalog": 373
    }
   },
   {
@@ -22452,7 +22460,7 @@
     "studyinkorea.go.kr"
    ],
    "order": {
-    "catalog": 370
+    "catalog": 374
    }
   },
   {
@@ -22494,7 +22502,7 @@
     "cscuk.fcdo.gov.uk"
    ],
    "order": {
-    "catalog": 371
+    "catalog": 375
    }
   },
   {
@@ -22536,7 +22544,7 @@
     "educationusa.state.gov"
    ],
    "order": {
-    "catalog": 372
+    "catalog": 376
    }
   },
   {
@@ -22579,7 +22587,7 @@
     "worldbank.org/ext/en/careers/talent-programs/wbg-pioneers"
    ],
    "order": {
-    "catalog": 380
+    "catalog": 384
    }
   },
   {
@@ -22622,7 +22630,7 @@
     "nti.sci.eg"
    ],
    "order": {
-    "catalog": 381
+    "catalog": 385
    }
   },
   {
@@ -22667,7 +22675,7 @@
     "linkedin.com/jobs"
    ],
    "order": {
-    "catalog": 382
+    "catalog": 386
    }
   },
   {
@@ -22712,7 +22720,7 @@
     "wellfound.com/jobs"
    ],
    "order": {
-    "catalog": 383
+    "catalog": 387
    }
   },
   {
@@ -22777,7 +22785,7 @@
     "remoteok.com"
    ],
    "order": {
-    "catalog": 384,
+    "catalog": 388,
     "library": 470
    },
    "group": "remoteok.com"
@@ -22844,7 +22852,7 @@
     "remotive.com"
    ],
    "order": {
-    "catalog": 385,
+    "catalog": 389,
     "library": 494
    },
    "group": "remotive.com"
@@ -22887,7 +22895,7 @@
     "egywork.labour.gov.eg"
    ],
    "order": {
-    "catalog": 386
+    "catalog": 390
    }
   },
   {
@@ -22927,7 +22935,7 @@
     "eures.europa.eu"
    ],
    "order": {
-    "catalog": 387
+    "catalog": 391
    }
   },
   {
@@ -22967,7 +22975,7 @@
     "careers.un.org"
    ],
    "order": {
-    "catalog": 388
+    "catalog": 392
    }
   },
   {
@@ -23005,7 +23013,7 @@
     "reliefweb.int/jobs"
    ],
    "order": {
-    "catalog": 389
+    "catalog": 393
    }
   },
   {
@@ -23044,7 +23052,7 @@
     "gulftalent.com"
    ],
    "order": {
-    "catalog": 390
+    "catalog": 394
    }
   },
   {
@@ -23109,7 +23117,7 @@
     "peopleperhour.com"
    ],
    "order": {
-    "catalog": 391,
+    "catalog": 395,
     "library": 474
    },
    "group": "peopleperhour.com"
@@ -23154,7 +23162,7 @@
     "msme.eg"
    ],
    "order": {
-    "catalog": 392
+    "catalog": 396
    }
   },
   {
@@ -23197,7 +23205,7 @@
     "itida.gov.eg"
    ],
    "order": {
-    "catalog": 393
+    "catalog": 397
    }
   },
   {
@@ -23258,7 +23266,7 @@
     "flat6labs.com"
    ],
    "order": {
-    "catalog": 394,
+    "catalog": 398,
     "library": 207
    },
    "group": "flat6labs.com"
@@ -23304,7 +23312,7 @@
     "sba.gov"
    ],
    "order": {
-    "catalog": 395
+    "catalog": 399
    }
   },
   {
@@ -23345,7 +23353,7 @@
     "f6s.com"
    ],
    "order": {
-    "catalog": 396
+    "catalog": 400
    }
   },
   {
@@ -23386,7 +23394,7 @@
     "crunchbase.com"
    ],
    "order": {
-    "catalog": 397
+    "catalog": 401
    }
   },
   {
@@ -23429,7 +23437,7 @@
     "angellist.com"
    ],
    "order": {
-    "catalog": 398
+    "catalog": 402
    }
   },
   {
@@ -23473,7 +23481,7 @@
     "ycombinator.com"
    ],
    "order": {
-    "catalog": 399
+    "catalog": 403
    }
   },
   {
@@ -23517,7 +23525,7 @@
     "techstars.com"
    ],
    "order": {
-    "catalog": 400
+    "catalog": 404
    }
   },
   {
@@ -23561,7 +23569,7 @@
     "/law/labour.html"
    ],
    "order": {
-    "catalog": 401
+    "catalog": 407
    }
   },
   {
@@ -23605,7 +23613,7 @@
     "/law/social.html"
    ],
    "order": {
-    "catalog": 402
+    "catalog": 408
    }
   },
   {
@@ -23649,7 +23657,7 @@
     "/law/socialer.html"
    ],
    "order": {
-    "catalog": 403
+    "catalog": 409
    }
   },
   {
@@ -23690,7 +23698,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 404
+    "catalog": 410
    }
   },
   {
@@ -23731,7 +23739,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 405
+    "catalog": 411
    }
   },
   {
@@ -23772,7 +23780,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 406
+    "catalog": 412
    }
   },
   {
@@ -23813,7 +23821,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 407
+    "catalog": 413
    }
   },
   {
@@ -23857,7 +23865,7 @@
     "/law/localreg.html"
    ],
    "order": {
-    "catalog": 408
+    "catalog": 414
    }
   },
   {
@@ -23901,7 +23909,7 @@
     "/law/civil.html"
    ],
    "order": {
-    "catalog": 409
+    "catalog": 415
    }
   },
   {
@@ -23945,7 +23953,7 @@
     "/law/civilreg.html"
    ],
    "order": {
-    "catalog": 410
+    "catalog": 416
    }
   },
   {
@@ -23986,7 +23994,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 411
+    "catalog": 417
    }
   },
   {
@@ -24027,7 +24035,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 412
+    "catalog": 418
    }
   },
   {
@@ -24068,7 +24076,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 413
+    "catalog": 419
    }
   },
   {
@@ -24112,7 +24120,7 @@
     "/law/childreg.html"
    ],
    "order": {
-    "catalog": 414
+    "catalog": 420
    }
   },
   {
@@ -24153,7 +24161,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 415
+    "catalog": 421
    }
   },
   {
@@ -24197,7 +24205,7 @@
     "/law/financereg.html"
    ],
    "order": {
-    "catalog": 416
+    "catalog": 422
    }
   },
   {
@@ -24238,7 +24246,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 417
+    "catalog": 423
    }
   },
   {
@@ -24282,7 +24290,7 @@
     "/law/vatreg.html"
    ],
    "order": {
-    "catalog": 418
+    "catalog": 424
    }
   },
   {
@@ -24323,7 +24331,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 419
+    "catalog": 425
    }
   },
   {
@@ -24367,7 +24375,7 @@
     "/law/incometaxreg.html"
    ],
    "order": {
-    "catalog": 420
+    "catalog": 426
    }
   },
   {
@@ -24408,7 +24416,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 421
+    "catalog": 427
    }
   },
   {
@@ -24449,7 +24457,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 422
+    "catalog": 428
    }
   },
   {
@@ -24490,7 +24498,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 423
+    "catalog": 429
    }
   },
   {
@@ -24534,7 +24542,7 @@
     "/law/shopsreg.html"
    ],
    "order": {
-    "catalog": 424
+    "catalog": 430
    }
   },
   {
@@ -24575,7 +24583,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 425
+    "catalog": 431
    }
   },
   {
@@ -24619,7 +24627,7 @@
     "/law/taxprocreg.html"
    ],
    "order": {
-    "catalog": 426
+    "catalog": 432
    }
   },
   {
@@ -24663,7 +24671,7 @@
     "/law/labourdecrees.html"
    ],
    "order": {
-    "catalog": 427
+    "catalog": 433
    },
    "group": "/law/labourdecrees.html"
   },
@@ -24708,7 +24716,7 @@
     "/law/labourdecrees.html"
    ],
    "order": {
-    "catalog": 428
+    "catalog": 434
    },
    "group": "/law/labourdecrees.html"
   },
@@ -24753,7 +24761,7 @@
     "/law/socialdecrees.html"
    ],
    "order": {
-    "catalog": 429
+    "catalog": 435
    },
    "group": "/law/socialdecrees.html"
   },
@@ -24798,7 +24806,7 @@
     "/law/socialdecrees.html"
    ],
    "order": {
-    "catalog": 430
+    "catalog": 436
    },
    "group": "/law/socialdecrees.html"
   },
@@ -24843,7 +24851,7 @@
     "/law/socialdecrees.html"
    ],
    "order": {
-    "catalog": 431
+    "catalog": 437
    },
    "group": "/law/socialdecrees.html"
   },
@@ -24888,7 +24896,7 @@
     "/law/socialdecrees.html"
    ],
    "order": {
-    "catalog": 432
+    "catalog": 438
    },
    "group": "/law/socialdecrees.html"
   },
@@ -24933,7 +24941,7 @@
     "/law/labourdecrees.html"
    ],
    "order": {
-    "catalog": 433
+    "catalog": 439
    },
    "group": "/law/labourdecrees.html"
   },
@@ -24975,7 +24983,7 @@
    },
    "links": [],
    "order": {
-    "catalog": 434
+    "catalog": 440
    }
   },
   {
@@ -25017,7 +25025,7 @@
     "elpai.idsc.gov.eg"
    ],
    "order": {
-    "catalog": 435
+    "catalog": 441
    }
   },
   {
@@ -25058,7 +25066,7 @@
     "elpai.idsc.gov.eg/generalsearch/legaldatabases?tab=legislation"
    ],
    "order": {
-    "catalog": 436
+    "catalog": 442
    }
   },
   {
@@ -25102,7 +25110,7 @@
     "alamiria.com/sec/home"
    ],
    "order": {
-    "catalog": 437
+    "catalog": 443
    }
   },
   {
@@ -25143,7 +25151,7 @@
     "mof.gov.eg/ar/legislation/legislation"
    ],
    "order": {
-    "catalog": 438
+    "catalog": 444
    }
   },
   {
@@ -25184,7 +25192,7 @@
     "laweg.net"
    ],
    "order": {
-    "catalog": 439
+    "catalog": 445
    }
   },
   {
@@ -25228,7 +25236,7 @@
     "parliament.gov.eg"
    ],
    "order": {
-    "catalog": 440
+    "catalog": 446
    }
   },
   {
@@ -25272,7 +25280,7 @@
     "esc.gov.eg"
    ],
    "order": {
-    "catalog": 441
+    "catalog": 447
    }
   },
   {
@@ -25312,7 +25320,7 @@
     "dar-alifta.org/ar"
    ],
    "order": {
-    "catalog": 442
+    "catalog": 448
    }
   },
   {
@@ -25353,7 +25361,7 @@
     "cc.gov.eg"
    ],
    "order": {
-    "catalog": 443
+    "catalog": 449
    }
   },
   {
@@ -25393,7 +25401,7 @@
     "elpai.idsc.gov.eg/services"
    ],
    "order": {
-    "catalog": 444
+    "catalog": 450
    }
   },
   {
@@ -25441,7 +25449,7 @@
     "sis.gov.eg"
    ],
    "order": {
-    "catalog": 446
+    "catalog": 452
    }
   },
   {
@@ -25486,7 +25494,7 @@
     "cabinet.gov.eg"
    ],
    "order": {
-    "catalog": 447
+    "catalog": 453
    }
   },
   {
@@ -25530,7 +25538,7 @@
     "momp.gov.eg"
    ],
    "order": {
-    "catalog": 448
+    "catalog": 454
    }
   },
   {
@@ -25574,7 +25582,7 @@
     "moj.gov.eg"
    ],
    "order": {
-    "catalog": 449
+    "catalog": 455
    }
   },
   {
@@ -25619,7 +25627,7 @@
     "msit.gov.eg"
    ],
    "order": {
-    "catalog": 450
+    "catalog": 456
    }
   },
   {
@@ -25664,7 +25672,7 @@
     "mcit.gov.eg"
    ],
    "order": {
-    "catalog": 451
+    "catalog": 457
    }
   },
   {
@@ -25709,7 +25717,7 @@
     "petroleum.gov.eg"
    ],
    "order": {
-    "catalog": 452
+    "catalog": 458
    }
   },
   {
@@ -25753,7 +25761,7 @@
     "mhuc.gov.eg"
    ],
    "order": {
-    "catalog": 453
+    "catalog": 459
    }
   },
   {
@@ -25798,7 +25806,7 @@
     "civilaviation.gov.eg"
    ],
    "order": {
-    "catalog": 454
+    "catalog": 460
    }
   },
   {
@@ -25843,7 +25851,7 @@
     "moa.gov.eg"
    ],
    "order": {
-    "catalog": 455
+    "catalog": 461
    }
   },
   {
@@ -25889,7 +25897,7 @@
     "moss.gov.eg"
    ],
    "order": {
-    "catalog": 456
+    "catalog": 462
    },
    "group": "moss.gov.eg"
   },
@@ -25934,7 +25942,7 @@
     "moc.gov.eg"
    ],
    "order": {
-    "catalog": 457
+    "catalog": 463
    }
   },
   {
@@ -25979,7 +25987,7 @@
     "mota.gov.eg"
    ],
    "order": {
-    "catalog": 458
+    "catalog": 464
    }
   },
   {
@@ -26024,7 +26032,7 @@
     "emys.gov.eg"
    ],
    "order": {
-    "catalog": 459
+    "catalog": 465
    }
   },
   {
@@ -26069,7 +26077,7 @@
     "mld.gov.eg"
    ],
    "order": {
-    "catalog": 460
+    "catalog": 466
    }
   },
   {
@@ -26114,7 +26122,7 @@
     "eeaa.gov.eg"
    ],
    "order": {
-    "catalog": 461
+    "catalog": 467
    }
   },
   {
@@ -26163,7 +26171,7 @@
     "psm.gov.eg"
    ],
    "order": {
-    "catalog": 462
+    "catalog": 468
    }
   },
   {
@@ -26209,7 +26217,7 @@
     "digital.gov.eg"
    ],
    "order": {
-    "catalog": 463
+    "catalog": 469
    }
   },
   {
@@ -26255,7 +26263,7 @@
     "jobs.caoa.gov.eg"
    ],
    "order": {
-    "catalog": 464
+    "catalog": 470
    }
   },
   {
@@ -26301,7 +26309,7 @@
     "shakwa.eg"
    ],
    "order": {
-    "catalog": 465
+    "catalog": 471
    }
   },
   {
@@ -26346,7 +26354,7 @@
     "mfa.gov.eg/ar"
    ],
    "order": {
-    "catalog": 466
+    "catalog": 472
    }
   },
   {
@@ -26391,7 +26399,7 @@
     "moi.gov.eg"
    ],
    "order": {
-    "catalog": 467
+    "catalog": 473
    }
   },
   {
@@ -26436,7 +26444,7 @@
     "mohp.gov.eg"
    ],
    "order": {
-    "catalog": 468
+    "catalog": 474
    }
   },
   {
@@ -26481,7 +26489,7 @@
     "mot.gov.eg"
    ],
    "order": {
-    "catalog": 469
+    "catalog": 475
    }
   },
   {
@@ -26527,7 +26535,7 @@
     "stdf.eg"
    ],
    "order": {
-    "catalog": 470
+    "catalog": 476
    }
   },
   {
@@ -26590,7 +26598,7 @@
     "coursera.org"
    ],
    "order": {
-    "catalog": 471,
+    "catalog": 477,
     "library": 225
    }
   },
@@ -26653,7 +26661,7 @@
     "ocw.mit.edu"
    ],
    "order": {
-    "catalog": 472,
+    "catalog": 478,
     "library": 226
    }
   },
@@ -26716,7 +26724,7 @@
     "edx.org"
    ],
    "order": {
-    "catalog": 473,
+    "catalog": 479,
     "library": 227
    }
   },
@@ -26778,7 +26786,7 @@
     "open.edu/openlearn"
    ],
    "order": {
-    "catalog": 474,
+    "catalog": 480,
     "library": 228
    }
   },
@@ -26840,7 +26848,7 @@
     "saylor.org"
    ],
    "order": {
-    "catalog": 475,
+    "catalog": 481,
     "library": 229
    }
   },
@@ -26899,7 +26907,7 @@
     "olc.worldbank.org"
    ],
    "order": {
-    "catalog": 476,
+    "catalog": 482,
     "library": 230
    }
   },
@@ -26958,7 +26966,7 @@
     "unitar.org"
    ],
    "order": {
-    "catalog": 477,
+    "catalog": 483,
     "library": 231
    }
   },
@@ -27019,7 +27027,7 @@
     "sdglearn.org"
    ],
    "order": {
-    "catalog": 478,
+    "catalog": 484,
     "library": 232
    }
   },
@@ -27079,7 +27087,7 @@
     "capmas.gov.eg"
    ],
    "order": {
-    "catalog": 479,
+    "catalog": 485,
     "library": 233
    }
   },
@@ -27141,7 +27149,7 @@
     "egypt.gov.eg"
    ],
    "order": {
-    "catalog": 480,
+    "catalog": 486,
     "library": 234
    }
   },
@@ -27204,7 +27212,7 @@
     "mped.gov.eg"
    ],
    "order": {
-    "catalog": 481,
+    "catalog": 487,
     "library": 235
    }
   },
@@ -27263,7 +27271,7 @@
     "ccl.org"
    ],
    "order": {
-    "catalog": 482,
+    "catalog": 488,
     "library": 236
    }
   },
@@ -27325,7 +27333,7 @@
     "shrm.org"
    ],
    "order": {
-    "catalog": 483,
+    "catalog": 489,
     "library": 237
    }
   },
@@ -27387,7 +27395,7 @@
     "ilo.org"
    ],
    "order": {
-    "catalog": 484,
+    "catalog": 490,
     "library": 238
    }
   },
@@ -27446,7 +27454,7 @@
     "asq.org"
    ],
    "order": {
-    "catalog": 485,
+    "catalog": 491,
     "library": 239
    }
   },
@@ -27505,7 +27513,7 @@
     "iso.org"
    ],
    "order": {
-    "catalog": 486,
+    "catalog": 492,
     "library": 240
    }
   },
@@ -27564,7 +27572,7 @@
     "nist.gov/baldrige"
    ],
    "order": {
-    "catalog": 487,
+    "catalog": 493,
     "library": 241
    }
   },
@@ -27623,7 +27631,7 @@
     "efqm.org"
    ],
    "order": {
-    "catalog": 488,
+    "catalog": 494,
     "library": 242
    }
   },
@@ -27682,7 +27690,7 @@
     "balancedscorecard.org"
    ],
    "order": {
-    "catalog": 489,
+    "catalog": 495,
     "library": 243
    }
   },
@@ -27741,7 +27749,7 @@
     "coso.org"
    ],
    "order": {
-    "catalog": 490,
+    "catalog": 496,
     "library": 244
    }
   },
@@ -27800,7 +27808,7 @@
     "iso.org/iso-31000-risk-management.html"
    ],
    "order": {
-    "catalog": 491,
+    "catalog": 497,
     "library": 245
    }
   },
@@ -27864,7 +27872,7 @@
     "mof.gov.eg"
    ],
    "order": {
-    "catalog": 492,
+    "catalog": 498,
     "library": 246
    }
   },
@@ -27922,7 +27930,7 @@
     "bernardmarr.com"
    ],
    "order": {
-    "catalog": 493,
+    "catalog": 499,
     "library": 247
    }
   },
@@ -27981,7 +27989,7 @@
     "data.oecd.org"
    ],
    "order": {
-    "catalog": 494,
+    "catalog": 500,
     "library": 248
    }
   },
@@ -28040,7 +28048,7 @@
     "kpi.org"
    ],
    "order": {
-    "catalog": 495,
+    "catalog": 501,
     "library": 249
    }
   },
@@ -28099,7 +28107,7 @@
     "transparency.org"
    ],
    "order": {
-    "catalog": 496,
+    "catalog": 502,
     "library": 250
    }
   },
@@ -28158,7 +28166,7 @@
     "publicadministration.un.org/egovkb"
    ],
    "order": {
-    "catalog": 497,
+    "catalog": 503,
     "library": 251
    }
   },
@@ -28217,7 +28225,7 @@
     "theiia.org"
    ],
    "order": {
-    "catalog": 498,
+    "catalog": 504,
     "library": 252
    }
   },
@@ -28276,7 +28284,7 @@
     "oecd.org"
    ],
    "order": {
-    "catalog": 499,
+    "catalog": 505,
     "library": 253
    }
   },
@@ -28317,7 +28325,7 @@
     "hbr.org"
    ],
    "order": {
-    "catalog": 500
+    "catalog": 506
    }
   },
   {
@@ -28356,7 +28364,7 @@
     "atlassian.com/team-playbook"
    ],
    "order": {
-    "catalog": 501
+    "catalog": 507
    }
   },
   {
@@ -28400,7 +28408,7 @@
     "cbe.org.eg"
    ],
    "order": {
-    "catalog": 502
+    "catalog": 508
    }
   },
   {
@@ -28442,7 +28450,7 @@
     "egx.com.eg"
    ],
    "order": {
-    "catalog": 503
+    "catalog": 509
    }
   },
   {
@@ -28486,7 +28494,7 @@
     "fra.gov.eg"
    ],
    "order": {
-    "catalog": 504
+    "catalog": 510
    }
   },
   {
@@ -28529,7 +28537,7 @@
     "worldbank.org"
    ],
    "order": {
-    "catalog": 505
+    "catalog": 511
    }
   },
   {
@@ -28572,7 +28580,7 @@
     "investor.gov"
    ],
    "order": {
-    "catalog": 506
+    "catalog": 512
    }
   },
   {
@@ -28614,7 +28622,7 @@
     "tradingview.com"
    ],
    "order": {
-    "catalog": 507
+    "catalog": 513
    }
   },
   {
@@ -28658,7 +28666,7 @@
     "lseg.com/en/data-analytics/products/workspace"
    ],
    "order": {
-    "catalog": 508
+    "catalog": 514
    }
   },
   {
@@ -28718,7 +28726,7 @@
     "skillshop.withgoogle.com"
    ],
    "order": {
-    "catalog": 509,
+    "catalog": 515,
     "library": 191
    }
   },
@@ -28776,7 +28784,7 @@
     "analytics.google.com/analytics/academy"
    ],
    "order": {
-    "catalog": 510,
+    "catalog": 516,
     "library": 192
    }
   },
@@ -28834,7 +28842,7 @@
     "semrush.com/academy"
    ],
    "order": {
-    "catalog": 511,
+    "catalog": 517,
     "library": 193
    }
   },
@@ -28892,7 +28900,7 @@
     "ahrefs.com/blog"
    ],
    "order": {
-    "catalog": 512,
+    "catalog": 518,
     "library": 194
    }
   },
@@ -28956,7 +28964,7 @@
     "facebook.com/business/learn"
    ],
    "order": {
-    "catalog": 513,
+    "catalog": 519,
     "library": 195
    }
   },
@@ -29017,7 +29025,7 @@
     "academy.hubspot.com"
    ],
    "order": {
-    "catalog": 514,
+    "catalog": 520,
     "library": 196
    }
   },
@@ -29075,7 +29083,7 @@
     "google.com/business"
    ],
    "order": {
-    "catalog": 515,
+    "catalog": 521,
     "library": 197
    }
   },
@@ -29133,7 +29141,7 @@
     "woocommerce.com"
    ],
    "order": {
-    "catalog": 516,
+    "catalog": 522,
     "library": 198
    }
   },
@@ -29191,7 +29199,7 @@
     "wix.com"
    ],
    "order": {
-    "catalog": 517,
+    "catalog": 523,
     "library": 199
    }
   },
@@ -29249,7 +29257,7 @@
     "buffer.com"
    ],
    "order": {
-    "catalog": 518,
+    "catalog": 524,
     "library": 200
    }
   },
@@ -29307,7 +29315,7 @@
     "business.facebook.com"
    ],
    "order": {
-    "catalog": 519,
+    "catalog": 525,
     "library": 201
    }
   },
@@ -29365,7 +29373,7 @@
     "metricool.com"
    ],
    "order": {
-    "catalog": 520,
+    "catalog": 526,
     "library": 202
    }
   },
@@ -29423,7 +29431,7 @@
     "copyblogger.com"
    ],
    "order": {
-    "catalog": 521,
+    "catalog": 527,
     "library": 203
    }
   },
@@ -29481,7 +29489,7 @@
     "blog.hubspot.com"
    ],
    "order": {
-    "catalog": 522,
+    "catalog": 528,
     "library": 204
    }
   },
@@ -29539,7 +29547,7 @@
     "neilpatel.com"
    ],
    "order": {
-    "catalog": 523,
+    "catalog": 529,
     "library": 205
    }
   },
@@ -29597,7 +29605,7 @@
     "payoneer.com"
    ],
    "order": {
-    "catalog": 524,
+    "catalog": 530,
     "library": 206
    }
   },
@@ -29659,7 +29667,7 @@
     "startupschool.org"
    ],
    "order": {
-    "catalog": 525,
+    "catalog": 531,
     "library": 208
    }
   },
@@ -29717,7 +29725,7 @@
     "wamda.com"
    ],
    "order": {
-    "catalog": 526,
+    "catalog": 532,
     "library": 209
    }
   },
@@ -29777,7 +29785,7 @@
     "investinegypt.gov.eg"
    ],
    "order": {
-    "catalog": 527,
+    "catalog": 533,
     "library": 210
    }
   },
@@ -29841,7 +29849,7 @@
     "gafi.gov.eg"
    ],
    "order": {
-    "catalog": 528,
+    "catalog": 534,
     "library": 211
    }
   },
@@ -29900,7 +29908,7 @@
     "msmeda.org.eg"
    ],
    "order": {
-    "catalog": 529,
+    "catalog": 535,
     "library": 212
    }
   },
@@ -29961,7 +29969,7 @@
     "notion.com"
    ],
    "order": {
-    "catalog": 530,
+    "catalog": 536,
     "library": 213
    }
   },
@@ -30022,7 +30030,7 @@
     "asana.com"
    ],
    "order": {
-    "catalog": 531,
+    "catalog": 537,
     "library": 214
    }
   },
@@ -30083,7 +30091,7 @@
     "trello.com"
    ],
    "order": {
-    "catalog": 532,
+    "catalog": 538,
     "library": 215
    }
   },
@@ -30144,7 +30152,7 @@
     "clickup.com"
    ],
    "order": {
-    "catalog": 533,
+    "catalog": 539,
     "library": 216
    }
   },
@@ -30205,7 +30213,7 @@
     "mindtools.com"
    ],
    "order": {
-    "catalog": 534,
+    "catalog": 540,
     "library": 217
    }
   },
@@ -30263,7 +30271,7 @@
     "bcg.com/publications"
    ],
    "order": {
-    "catalog": 535,
+    "catalog": 541,
     "library": 218
    }
   },
@@ -30321,7 +30329,7 @@
     "www2.deloitte.com/insights"
    ],
    "order": {
-    "catalog": 536,
+    "catalog": 542,
     "library": 219
    }
   },
@@ -30379,7 +30387,7 @@
     "mckinsey.com/featured-insights"
    ],
    "order": {
-    "catalog": 537,
+    "catalog": 543,
     "library": 220
    }
   },
@@ -30419,7 +30427,7 @@
     "ads.tiktok.com/business/learn"
    ],
    "order": {
-    "catalog": 538
+    "catalog": 544
    }
   },
   {
@@ -30461,7 +30469,7 @@
     "analytics.google.com"
    ],
    "order": {
-    "catalog": 539
+    "catalog": 545
    }
   },
   {
@@ -30499,7 +30507,7 @@
     "trends.google.com"
    ],
    "order": {
-    "catalog": 540
+    "catalog": 546
    }
   },
   {
@@ -30539,7 +30547,7 @@
     "semrush.com"
    ],
    "order": {
-    "catalog": 541
+    "catalog": 547
    }
   },
   {
@@ -30579,7 +30587,7 @@
     "ahrefs.com"
    ],
    "order": {
-    "catalog": 542
+    "catalog": 548
    }
   },
   {
@@ -30624,7 +30632,7 @@
     "shopify.com"
    ],
    "order": {
-    "catalog": 543
+    "catalog": 549
    }
   },
   {
@@ -30663,7 +30671,7 @@
     "hootsuite.com"
    ],
    "order": {
-    "catalog": 544
+    "catalog": 550
    }
   },
   {
@@ -30720,7 +30728,7 @@
     "engvid.com"
    ],
    "order": {
-    "catalog": 549,
+    "catalog": 555,
     "library": 355
    }
   },
@@ -30778,7 +30786,7 @@
     "perfect-english-grammar.com"
    ],
    "order": {
-    "catalog": 550,
+    "catalog": 556,
     "library": 356
    }
   },
@@ -30837,7 +30845,7 @@
     "dictionary.cambridge.org"
    ],
    "order": {
-    "catalog": 551,
+    "catalog": 557,
     "library": 357
    }
   },
@@ -30895,7 +30903,7 @@
     "youglish.com"
    ],
    "order": {
-    "catalog": 552,
+    "catalog": 558,
     "library": 358
    }
   },
@@ -30953,7 +30961,7 @@
     "talkpal.ai"
    ],
    "order": {
-    "catalog": 553,
+    "catalog": 559,
     "library": 359
    }
   },
@@ -31011,7 +31019,7 @@
     "busuu.com"
    ],
    "order": {
-    "catalog": 554,
+    "catalog": 560,
     "library": 360
    }
   },
@@ -31069,7 +31077,7 @@
     "learngerman.dw.com"
    ],
    "order": {
-    "catalog": 555,
+    "catalog": 561,
     "library": 361
    }
   },
@@ -31127,7 +31135,7 @@
     "loecsen.com"
    ],
    "order": {
-    "catalog": 556,
+    "catalog": 562,
     "library": 362
    }
   },
@@ -31185,7 +31193,7 @@
     "memrise.com"
    ],
    "order": {
-    "catalog": 557,
+    "catalog": 563,
     "library": 363
    }
   },
@@ -31243,7 +31251,7 @@
     "deepl.com/translator"
    ],
    "order": {
-    "catalog": 558,
+    "catalog": 564,
     "library": 364
    }
   },
@@ -31301,7 +31309,7 @@
     "almaany.com"
    ],
    "order": {
-    "catalog": 559,
+    "catalog": 565,
     "library": 365
    }
   },
@@ -31359,7 +31367,7 @@
     "translate.google.com"
    ],
    "order": {
-    "catalog": 560,
+    "catalog": 566,
     "library": 366
    }
   },
@@ -31417,7 +31425,7 @@
     "context.reverso.net"
    ],
    "order": {
-    "catalog": 561,
+    "catalog": 567,
     "library": 367
    }
   },
@@ -31475,7 +31483,7 @@
     "linguee.com"
    ],
    "order": {
-    "catalog": 562,
+    "catalog": 568,
     "library": 368
    }
   },
@@ -31533,7 +31541,7 @@
     "deepl.com/en"
    ],
    "order": {
-    "catalog": 563,
+    "catalog": 569,
     "library": 369
    }
   },
@@ -31597,7 +31605,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 564,
+    "catalog": 570,
     "library": 370
    }
   },
@@ -31659,7 +31667,7 @@
     "hindawi.org"
    ],
    "order": {
-    "catalog": 565,
+    "catalog": 571,
     "library": 371
    }
   },
@@ -31723,7 +31731,7 @@
     "archive.org"
    ],
    "order": {
-    "catalog": 566,
+    "catalog": 572,
     "library": 372
    }
   },
@@ -31785,7 +31793,7 @@
     "openlibrary.org"
    ],
    "order": {
-    "catalog": 567,
+    "catalog": 573,
     "library": 373
    }
   },
@@ -31844,7 +31852,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 568,
+    "catalog": 574,
     "library": 374
    }
   },
@@ -31903,7 +31911,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 569,
+    "catalog": 575,
     "library": 375
    }
   },
@@ -31962,7 +31970,7 @@
     "britishmuseum.org/collection"
    ],
    "order": {
-    "catalog": 570,
+    "catalog": 576,
     "library": 376
    }
   },
@@ -32020,7 +32028,7 @@
     "artsandculture.google.com"
    ],
    "order": {
-    "catalog": 571,
+    "catalog": 577,
     "library": 377
    }
   },
@@ -32079,7 +32087,7 @@
     "si.edu"
    ],
    "order": {
-    "catalog": 572,
+    "catalog": 578,
     "library": 378
    }
   },
@@ -32139,7 +32147,7 @@
     "bibalex.org"
    ],
    "order": {
-    "catalog": 573,
+    "catalog": 579,
     "library": 379
    }
   },
@@ -32197,7 +32205,7 @@
     "ted.com"
    ],
    "order": {
-    "catalog": 574,
+    "catalog": 580,
     "library": 380
    }
   },
@@ -32255,7 +32263,7 @@
     "bbc.com/arabic"
    ],
    "order": {
-    "catalog": 575,
+    "catalog": 581,
     "library": 381
    }
   },
@@ -32314,7 +32322,7 @@
     "ar.wikipedia.org"
    ],
    "order": {
-    "catalog": 576,
+    "catalog": 582,
     "library": 382
    }
   },
@@ -32354,7 +32362,7 @@
     "learningenglish.voanews.com"
    ],
    "order": {
-    "catalog": 577
+    "catalog": 583
    }
   },
   {
@@ -32393,7 +32401,7 @@
     "hellotalk.com"
    ],
    "order": {
-    "catalog": 578
+    "catalog": 584
    }
   },
   {
@@ -32432,7 +32440,7 @@
     "tandem.net"
    ],
    "order": {
-    "catalog": 579
+    "catalog": 585
    }
   },
   {
@@ -32477,7 +32485,7 @@
     "babbel.com"
    ],
    "order": {
-    "catalog": 580
+    "catalog": 586
    }
   },
   {
@@ -32522,7 +32530,7 @@
     "rosettastone.com"
    ],
    "order": {
-    "catalog": 581
+    "catalog": 587
    }
   },
   {
@@ -32579,7 +32587,7 @@
     "conjointly.com/kb"
    ],
    "order": {
-    "catalog": 582,
+    "catalog": 588,
     "library": 254
    }
   },
@@ -32638,7 +32646,7 @@
     "unesco.org/en/open-access"
    ],
    "order": {
-    "catalog": 583,
+    "catalog": 589,
     "library": 255
    }
   },
@@ -32698,7 +32706,7 @@
     "overleaf.com"
    ],
    "order": {
-    "catalog": 584,
+    "catalog": 590,
     "library": 256
    }
   },
@@ -32756,7 +32764,7 @@
     "thesiswhisperer.com"
    ],
    "order": {
-    "catalog": 585,
+    "catalog": 591,
     "library": 257
    }
   },
@@ -32821,7 +32829,7 @@
     "zotero.org"
    ],
    "order": {
-    "catalog": 586,
+    "catalog": 592,
     "library": 258
    }
   },
@@ -32879,7 +32887,7 @@
     "explainpaper.com"
    ],
    "order": {
-    "catalog": 587,
+    "catalog": 593,
     "library": 259
    }
   },
@@ -32937,7 +32945,7 @@
     "paperpal.com"
    ],
    "order": {
-    "catalog": 588,
+    "catalog": 594,
     "library": 260
    }
   },
@@ -32997,7 +33005,7 @@
     "rayyan.ai"
    ],
    "order": {
-    "catalog": 589,
+    "catalog": 595,
     "library": 261
    }
   },
@@ -33061,7 +33069,7 @@
     "connectedpapers.com"
    ],
    "order": {
-    "catalog": 590,
+    "catalog": 596,
     "library": 262
    }
   },
@@ -33119,7 +33127,7 @@
     "litmaps.com"
    ],
    "order": {
-    "catalog": 591,
+    "catalog": 597,
     "library": 263
    }
   },
@@ -33179,7 +33187,7 @@
     "mendeley.com"
    ],
    "order": {
-    "catalog": 592,
+    "catalog": 598,
     "library": 264
    }
   },
@@ -33247,7 +33255,7 @@
     "ekb.eg"
    ],
    "order": {
-    "catalog": 593,
+    "catalog": 599,
     "library": 265
    }
   },
@@ -33311,7 +33319,7 @@
     "scholar.google.com"
    ],
    "order": {
-    "catalog": 594,
+    "catalog": 600,
     "library": 266
    }
   },
@@ -33372,7 +33380,7 @@
     "arxiv.org"
    ],
    "order": {
-    "catalog": 595,
+    "catalog": 601,
     "library": 267
    }
   },
@@ -33433,7 +33441,7 @@
     "eric.ed.gov"
    ],
    "order": {
-    "catalog": 596,
+    "catalog": 602,
     "library": 268
    }
   },
@@ -33492,7 +33500,7 @@
     "academia.edu"
    ],
    "order": {
-    "catalog": 597,
+    "catalog": 603,
     "library": 269
    }
   },
@@ -33556,7 +33564,7 @@
     "openalex.org"
    ],
    "order": {
-    "catalog": 598,
+    "catalog": 604,
     "library": 270
    }
   },
@@ -33618,7 +33626,7 @@
     "pubmed.ncbi.nlm.nih.gov"
    ],
    "order": {
-    "catalog": 599,
+    "catalog": 605,
     "library": 271
    }
   },
@@ -33678,7 +33686,7 @@
     "base-search.net"
    ],
    "order": {
-    "catalog": 600,
+    "catalog": 606,
     "library": 272
    }
   },
@@ -33739,7 +33747,7 @@
     "doaj.org"
    ],
    "order": {
-    "catalog": 601,
+    "catalog": 607,
     "library": 273
    }
   },
@@ -33800,7 +33808,7 @@
     "doabooks.org"
    ],
    "order": {
-    "catalog": 602,
+    "catalog": 608,
     "library": 274
    }
   },
@@ -33858,7 +33866,7 @@
     "researchgate.net"
    ],
    "order": {
-    "catalog": 603,
+    "catalog": 609,
     "library": 275
    }
   },
@@ -33923,7 +33931,7 @@
     "semanticscholar.org"
    ],
    "order": {
-    "catalog": 604,
+    "catalog": 610,
     "library": 276
    }
   },
@@ -33984,7 +33992,7 @@
     "core.ac.uk"
    ],
    "order": {
-    "catalog": 605,
+    "catalog": 611,
     "library": 277
    }
   },
@@ -34042,7 +34050,7 @@
     "ssrn.com"
    ],
    "order": {
-    "catalog": 606,
+    "catalog": 612,
     "library": 278
    }
   },
@@ -34101,7 +34109,7 @@
     "owl.purdue.edu"
    ],
    "order": {
-    "catalog": 607,
+    "catalog": 613,
     "library": 279
    }
   },
@@ -34160,7 +34168,7 @@
     "apastyle.apa.org"
    ],
    "order": {
-    "catalog": 608,
+    "catalog": 614,
     "library": 280
    }
   },
@@ -34218,7 +34226,7 @@
     "mybib.com"
    ],
    "order": {
-    "catalog": 609,
+    "catalog": 615,
     "library": 281
    }
   },
@@ -34276,7 +34284,7 @@
     "citationmachine.net"
    ],
    "order": {
-    "catalog": 610,
+    "catalog": 616,
     "library": 282
    }
   },
@@ -34335,7 +34343,7 @@
     "zbib.org"
    ],
    "order": {
-    "catalog": 611,
+    "catalog": 617,
     "library": 283
    }
   },
@@ -34396,7 +34404,7 @@
     "jamovi.org"
    ],
    "order": {
-    "catalog": 612,
+    "catalog": 618,
     "library": 284
    }
   },
@@ -34455,7 +34463,7 @@
     "khanacademy.org/math/statistics-probability"
    ],
    "order": {
-    "catalog": 613,
+    "catalog": 619,
     "library": 285
    }
   },
@@ -34515,7 +34523,7 @@
     "statology.org"
    ],
    "order": {
-    "catalog": 614,
+    "catalog": 620,
     "library": 286
    }
   },
@@ -34577,7 +34585,7 @@
     "r-project.org"
    ],
    "order": {
-    "catalog": 615,
+    "catalog": 621,
     "library": 287
    }
   },
@@ -34638,7 +34646,7 @@
     "jasp-stats.org"
    ],
    "order": {
-    "catalog": 616,
+    "catalog": 622,
     "library": 288
    }
   },
@@ -34696,7 +34704,7 @@
     "typeform.com"
    ],
    "order": {
-    "catalog": 617,
+    "catalog": 623,
     "library": 289
    }
   },
@@ -34755,7 +34763,7 @@
     "kobotoolbox.org"
    ],
    "order": {
-    "catalog": 618,
+    "catalog": 624,
     "library": 290
    }
   },
@@ -34814,7 +34822,7 @@
     "limesurvey.org"
    ],
    "order": {
-    "catalog": 619,
+    "catalog": 625,
     "library": 291
    }
   },
@@ -34872,7 +34880,7 @@
     "docs.google.com/forms"
    ],
    "order": {
-    "catalog": 620,
+    "catalog": 626,
     "library": 292
    }
   },
@@ -34930,7 +34938,7 @@
     "scimagojr.com"
    ],
    "order": {
-    "catalog": 621,
+    "catalog": 627,
     "library": 293
    }
   },
@@ -34992,7 +35000,7 @@
     "orcid.org"
    ],
    "order": {
-    "catalog": 622,
+    "catalog": 628,
     "library": 294
    }
   },
@@ -35053,7 +35061,7 @@
     "thinkchecksubmit.org"
    ],
    "order": {
-    "catalog": 623,
+    "catalog": 629,
     "library": 295
    }
   },
@@ -35111,7 +35119,7 @@
     "retractionwatch.com"
    ],
    "order": {
-    "catalog": 624,
+    "catalog": 630,
     "library": 296
    }
   },
@@ -35170,7 +35178,7 @@
     "v2.sherpa.ac.uk/romeo"
    ],
    "order": {
-    "catalog": 625,
+    "catalog": 631,
     "library": 297
    }
   },
@@ -35211,7 +35219,7 @@
     "zenodo.org"
    ],
    "order": {
-    "catalog": 626
+    "catalog": 632
    }
   },
   {
@@ -35250,7 +35258,7 @@
     "link.springer.com"
    ],
    "order": {
-    "catalog": 627
+    "catalog": 633
    }
   },
   {
@@ -35291,7 +35299,7 @@
     "jstor.org"
    ],
    "order": {
-    "catalog": 628
+    "catalog": 634
    }
   },
   {
@@ -35330,7 +35338,7 @@
     "taylorfrancis.com"
    ],
    "order": {
-    "catalog": 629
+    "catalog": 635
    }
   },
   {
@@ -35373,7 +35381,7 @@
     "who.int"
    ],
    "order": {
-    "catalog": 630
+    "catalog": 636
    }
   },
   {
@@ -35416,7 +35424,7 @@
     "nhs.uk"
    ],
    "order": {
-    "catalog": 631
+    "catalog": 637
    }
   },
   {
@@ -35459,7 +35467,7 @@
     "medlineplus.gov"
    ],
    "order": {
-    "catalog": 632
+    "catalog": 638
    }
   },
   {
@@ -35502,7 +35510,7 @@
     "health.harvard.edu"
    ],
    "order": {
-    "catalog": 633
+    "catalog": 639
    }
   },
   {
@@ -35545,7 +35553,7 @@
     "headspace.com"
    ],
    "order": {
-    "catalog": 634
+    "catalog": 640
    }
   },
   {
@@ -35588,7 +35596,7 @@
     "noom.com"
    ],
    "order": {
-    "catalog": 635
+    "catalog": 641
    }
   },
   {
@@ -35645,7 +35653,7 @@
     "photopea.com"
    ],
    "order": {
-    "catalog": 636,
+    "catalog": 642,
     "library": 81
    }
   },
@@ -35703,7 +35711,7 @@
     "pixlr.com"
    ],
    "order": {
-    "catalog": 637,
+    "catalog": 643,
     "library": 82
    }
   },
@@ -35762,7 +35770,7 @@
     "gimp.org"
    ],
    "order": {
-    "catalog": 638,
+    "catalog": 644,
     "library": 83
    }
   },
@@ -35820,7 +35828,7 @@
     "cleanup.pictures"
    ],
    "order": {
-    "catalog": 639,
+    "catalog": 645,
     "library": 84
    }
   },
@@ -35879,7 +35887,7 @@
     "canva.com"
    ],
    "order": {
-    "catalog": 640,
+    "catalog": 646,
     "library": 85
    }
   },
@@ -35937,7 +35945,7 @@
     "adobe.com/express"
    ],
    "order": {
-    "catalog": 641,
+    "catalog": 647,
     "library": 86
    }
   },
@@ -35995,7 +36003,7 @@
     "create.vista.com"
    ],
    "order": {
-    "catalog": 642,
+    "catalog": 648,
     "library": 87
    }
   },
@@ -36054,7 +36062,7 @@
     "figma.com"
    ],
    "order": {
-    "catalog": 643,
+    "catalog": 649,
     "library": 88
    }
   },
@@ -36112,7 +36120,7 @@
     "smartmockups.com"
    ],
    "order": {
-    "catalog": 644,
+    "catalog": 650,
     "library": 89
    }
   },
@@ -36171,7 +36179,7 @@
     "freelogodesign.org"
    ],
    "order": {
-    "catalog": 645,
+    "catalog": 651,
     "library": 90
    }
   },
@@ -36229,7 +36237,7 @@
     "looka.com"
    ],
    "order": {
-    "catalog": 646,
+    "catalog": 652,
     "library": 91
    }
   },
@@ -36287,7 +36295,7 @@
     "shopify.com/tools/logo-maker"
    ],
    "order": {
-    "catalog": 647,
+    "catalog": 653,
     "library": 92
    }
   },
@@ -36345,7 +36353,7 @@
     "unsplash.com"
    ],
    "order": {
-    "catalog": 648,
+    "catalog": 654,
     "library": 93
    }
   },
@@ -36403,7 +36411,7 @@
     "pixabay.com"
    ],
    "order": {
-    "catalog": 649,
+    "catalog": 655,
     "library": 94
    }
   },
@@ -36461,7 +36469,7 @@
     "pexels.com"
    ],
    "order": {
-    "catalog": 650,
+    "catalog": 656,
     "library": 95
    }
   },
@@ -36519,7 +36527,7 @@
     "kaboompics.com"
    ],
    "order": {
-    "catalog": 651,
+    "catalog": 657,
     "library": 96
    }
   },
@@ -36577,7 +36585,7 @@
     "blackmagicdesign.com/products/davinciresolve"
    ],
    "order": {
-    "catalog": 652,
+    "catalog": 658,
     "library": 97
    }
   },
@@ -36636,7 +36644,7 @@
     "openshot.org"
    ],
    "order": {
-    "catalog": 653,
+    "catalog": 659,
     "library": 98
    }
   },
@@ -36695,7 +36703,7 @@
     "shotcut.org"
    ],
    "order": {
-    "catalog": 654,
+    "catalog": 660,
     "library": 99
    }
   },
@@ -36753,7 +36761,7 @@
     "clipchamp.com"
    ],
    "order": {
-    "catalog": 655,
+    "catalog": 661,
     "library": 100
    }
   },
@@ -36812,7 +36820,7 @@
     "kdenlive.org"
    ],
    "order": {
-    "catalog": 656,
+    "catalog": 662,
     "library": 101
    }
   },
@@ -36871,7 +36879,7 @@
     "blender.org"
    ],
    "order": {
-    "catalog": 657,
+    "catalog": 663,
     "library": 102
    }
   },
@@ -36929,7 +36937,7 @@
     "animaker.com"
    ],
    "order": {
-    "catalog": 658,
+    "catalog": 664,
     "library": 103
    }
   },
@@ -36987,7 +36995,7 @@
     "rive.app"
    ],
    "order": {
-    "catalog": 659,
+    "catalog": 665,
     "library": 104
    }
   },
@@ -37045,7 +37053,7 @@
     "lottiefiles.com"
    ],
    "order": {
-    "catalog": 660,
+    "catalog": 666,
     "library": 105
    }
   },
@@ -37103,7 +37111,7 @@
     "freepik.com"
    ],
    "order": {
-    "catalog": 661,
+    "catalog": 667,
     "library": 106
    }
   },
@@ -37161,7 +37169,7 @@
     "undraw.co"
    ],
    "order": {
-    "catalog": 662,
+    "catalog": 668,
     "library": 107
    }
   },
@@ -37219,7 +37227,7 @@
     "iconduck.com"
    ],
    "order": {
-    "catalog": 663,
+    "catalog": 669,
     "library": 108
    }
   },
@@ -37277,7 +37285,7 @@
     "fonts.google.com"
    ],
    "order": {
-    "catalog": 664,
+    "catalog": 670,
     "library": 109
    }
   },
@@ -37335,7 +37343,7 @@
     "storyset.com"
    ],
    "order": {
-    "catalog": 665,
+    "catalog": 671,
     "library": 110
    }
   },
@@ -37393,7 +37401,7 @@
     "flaticon.com"
    ],
    "order": {
-    "catalog": 666,
+    "catalog": 672,
     "library": 111
    }
   },
@@ -37451,7 +37459,7 @@
     "coverr.co"
    ],
    "order": {
-    "catalog": 667,
+    "catalog": 673,
     "library": 112
    }
   },
@@ -37509,7 +37517,7 @@
     "colorhunt.co"
    ],
    "order": {
-    "catalog": 668,
+    "catalog": 674,
     "library": 113
    }
   },
@@ -37567,7 +37575,7 @@
     "coolors.co"
    ],
    "order": {
-    "catalog": 669,
+    "catalog": 675,
     "library": 114
    }
   },
@@ -37625,7 +37633,7 @@
     "mixkit.co"
    ],
    "order": {
-    "catalog": 670,
+    "catalog": 676,
     "library": 115
    }
   },
@@ -37667,7 +37675,7 @@
     "audacityteam.org"
    ],
    "order": {
-    "catalog": 671
+    "catalog": 677
    }
   },
   {
@@ -37706,7 +37714,7 @@
     "obsproject.com"
    ],
    "order": {
-    "catalog": 672
+    "catalog": 678
    }
   },
   {
@@ -37763,7 +37771,7 @@
     "create.microsoft.com"
    ],
    "order": {
-    "catalog": 673,
+    "catalog": 679,
     "library": 403
    }
   },
@@ -37821,7 +37829,7 @@
     "template.net"
    ],
    "order": {
-    "catalog": 674,
+    "catalog": 680,
     "library": 404
    }
   },
@@ -37879,7 +37887,7 @@
     "vertex42.com"
    ],
    "order": {
-    "catalog": 675,
+    "catalog": 681,
     "library": 405
    }
   },
@@ -37937,7 +37945,7 @@
     "excel-easy.com"
    ],
    "order": {
-    "catalog": 676,
+    "catalog": 682,
     "library": 406
    }
   },
@@ -37996,7 +38004,7 @@
     "chandoo.org"
    ],
    "order": {
-    "catalog": 677,
+    "catalog": 683,
     "library": 407
    }
   },
@@ -38054,7 +38062,7 @@
     "pitch.com"
    ],
    "order": {
-    "catalog": 678,
+    "catalog": 684,
     "library": 408
    }
   },
@@ -38115,7 +38123,7 @@
     "slidesgo.com"
    ],
    "order": {
-    "catalog": 679,
+    "catalog": 685,
     "library": 409
    }
   },
@@ -38176,7 +38184,7 @@
     "slidescarnival.com"
    ],
    "order": {
-    "catalog": 680,
+    "catalog": 686,
     "library": 410
    }
   },
@@ -38236,7 +38244,7 @@
     "smartsheet.com/content/report-templates"
    ],
    "order": {
-    "catalog": 681,
+    "catalog": 687,
     "library": 411
    }
   },
@@ -38294,7 +38302,7 @@
     "bplans.com"
    ],
    "order": {
-    "catalog": 682,
+    "catalog": 688,
     "library": 412
    }
   },
@@ -38353,7 +38361,7 @@
     "score.org/resource/business-plan-template-startup-business"
    ],
    "order": {
-    "catalog": 683,
+    "catalog": 689,
     "library": 413
    }
   },
@@ -38413,7 +38421,7 @@
     "smartsheet.com/template-gallery/strategic-plan"
    ],
    "order": {
-    "catalog": 684,
+    "catalog": 690,
     "library": 414
    }
   },
@@ -38471,7 +38479,7 @@
     "projectmanager.com/templates"
    ],
    "order": {
-    "catalog": 685,
+    "catalog": 691,
     "library": 415
    }
   },
@@ -38531,7 +38539,7 @@
     "smartsheet.com/free-project-management-templates"
    ],
    "order": {
-    "catalog": 686,
+    "catalog": 692,
     "library": 416
    }
   },
@@ -38589,7 +38597,7 @@
     "trello.com/templates"
    ],
    "order": {
-    "catalog": 687,
+    "catalog": 693,
     "library": 417
    }
   },
@@ -38647,7 +38655,7 @@
     "canva.com/resumes/templates"
    ],
    "order": {
-    "catalog": 688,
+    "catalog": 694,
     "library": 418
    }
   },
@@ -38705,7 +38713,7 @@
     "overleaf.com/latex/templates/tagged/cv"
    ],
    "order": {
-    "catalog": 689,
+    "catalog": 695,
     "library": 419
    }
   },
@@ -38763,7 +38771,7 @@
     "novoresume.com"
    ],
    "order": {
-    "catalog": 690,
+    "catalog": 696,
     "library": 420
    }
   },
@@ -38821,7 +38829,7 @@
     "europass.europa.eu"
    ],
    "order": {
-    "catalog": 691,
+    "catalog": 697,
     "library": 421
    }
   },
@@ -38881,7 +38889,7 @@
     "smartsheet.com/free-employee-performance-review-templates"
    ],
    "order": {
-    "catalog": 692,
+    "catalog": 698,
     "library": 422
    }
   },
@@ -38939,7 +38947,7 @@
     "sessionlab.com/library"
    ],
    "order": {
-    "catalog": 693,
+    "catalog": 699,
     "library": 423
    }
   },
@@ -38999,7 +39007,7 @@
     "smartsheet.com/content/feasibility-study-templates"
    ],
    "order": {
-    "catalog": 694,
+    "catalog": 700,
     "library": 424
    }
   },
@@ -39038,7 +39046,7 @@
     "calendar.google.com"
    ],
    "order": {
-    "catalog": 695
+    "catalog": 701
    }
   },
   {
@@ -39076,7 +39084,7 @@
     "keep.google.com"
    ],
    "order": {
-    "catalog": 696
+    "catalog": 702
    }
   },
   {
@@ -39117,7 +39125,7 @@
     "libreoffice.org"
    ],
    "order": {
-    "catalog": 697
+    "catalog": 703
    }
   },
   {
@@ -39156,7 +39164,7 @@
     "workspace.google.com"
    ],
    "order": {
-    "catalog": 698
+    "catalog": 704
    }
   },
   {
@@ -39195,7 +39203,7 @@
     "microsoft.com/microsoft-365"
    ],
    "order": {
-    "catalog": 699
+    "catalog": 705
    }
   },
   {
@@ -39234,7 +39242,7 @@
     "monday.com"
    ],
    "order": {
-    "catalog": 700
+    "catalog": 706
    }
   },
   {
@@ -39273,7 +39281,7 @@
     "smartsheet.com"
    ],
    "order": {
-    "catalog": 701
+    "catalog": 707
    }
   },
   {
@@ -39314,7 +39322,7 @@
     "wordpress.org"
    ],
    "order": {
-    "catalog": 702
+    "catalog": 708
    }
   },
   {
@@ -39355,7 +39363,7 @@
     "wordpress.com"
    ],
    "order": {
-    "catalog": 703
+    "catalog": 709
    }
   },
   {
@@ -39394,7 +39402,7 @@
     "airtable.com"
    ],
    "order": {
-    "catalog": 704
+    "catalog": 710
    }
   },
   {
@@ -39433,7 +39441,7 @@
     "glideapps.com"
    ],
    "order": {
-    "catalog": 705
+    "catalog": 711
    }
   },
   {
@@ -39472,7 +39480,7 @@
     "softr.io"
    ],
    "order": {
-    "catalog": 706
+    "catalog": 712
    }
   },
   {
@@ -39511,7 +39519,7 @@
     "webflow.com"
    ],
    "order": {
-    "catalog": 707
+    "catalog": 713
    }
   },
   {
@@ -39550,7 +39558,7 @@
     "google.com/alerts"
    ],
    "order": {
-    "catalog": 708
+    "catalog": 714
    }
   },
   {
@@ -39589,7 +39597,7 @@
     "feedly.com"
    ],
    "order": {
-    "catalog": 709
+    "catalog": 715
    }
   },
   {
@@ -39628,7 +39636,7 @@
     "changedetection.io"
    ],
    "order": {
-    "catalog": 710
+    "catalog": 716
    }
   },
   {
@@ -39667,7 +39675,7 @@
     "search.google.com/search-console/about"
    ],
    "order": {
-    "catalog": 711
+    "catalog": 717
    }
   },
   {
@@ -39710,7 +39718,7 @@
     "python.org"
    ],
    "order": {
-    "catalog": 712
+    "catalog": 718
    }
   },
   {
@@ -39753,7 +39761,7 @@
     "jupyter.org"
    ],
    "order": {
-    "catalog": 713
+    "catalog": 719
    }
   },
   {
@@ -39793,7 +39801,7 @@
     "public.tableau.com"
    ],
    "order": {
-    "catalog": 714
+    "catalog": 720
    }
   },
   {
@@ -39841,7 +39849,7 @@
     "ibm.com/products/spss-statistics"
    ],
    "order": {
-    "catalog": 715
+    "catalog": 721
    }
   },
   {
@@ -39889,7 +39897,7 @@
     "stata.com"
    ],
    "order": {
-    "catalog": 716
+    "catalog": 722
    }
   },
   {
@@ -39930,7 +39938,7 @@
     "lumivero.com/products/nvivo"
    ],
    "order": {
-    "catalog": 717
+    "catalog": 723
    }
   },
   {
@@ -39971,7 +39979,7 @@
     "qualtrics.com"
    ],
    "order": {
-    "catalog": 718
+    "catalog": 724
    }
   },
   {
@@ -40013,7 +40021,7 @@
     "nrea.gov.eg"
    ],
    "order": {
-    "catalog": 719
+    "catalog": 725
    }
   },
   {
@@ -40054,7 +40062,7 @@
     "eea.europa.eu/en"
    ],
    "order": {
-    "catalog": 720
+    "catalog": 726
    }
   },
   {
@@ -40095,7 +40103,7 @@
     "cbd.int"
    ],
    "order": {
-    "catalog": 721
+    "catalog": 727
    }
   },
   {
@@ -40136,7 +40144,7 @@
     "unfccc.int"
    ],
    "order": {
-    "catalog": 722
+    "catalog": 728
    }
   },
   {
@@ -40177,7 +40185,7 @@
     "fao.org"
    ],
    "order": {
-    "catalog": 723
+    "catalog": 729
    }
   },
   {
@@ -40218,7 +40226,7 @@
     "fao.org/egypt/en"
    ],
    "order": {
-    "catalog": 724
+    "catalog": 730
    }
   },
   {
@@ -40259,7 +40267,7 @@
     "greenclimate.fund"
    ],
    "order": {
-    "catalog": 725
+    "catalog": 731
    }
   },
   {
@@ -40300,7 +40308,7 @@
     "worldbank.org/en/topic/climatechange"
    ],
    "order": {
-    "catalog": 726
+    "catalog": 732
    }
   },
   {
@@ -40341,7 +40349,7 @@
     "sdgs.un.org"
    ],
    "order": {
-    "catalog": 727
+    "catalog": 733
    }
   },
   {
@@ -40382,7 +40390,7 @@
     "gov.uk/browse/visas-immigration"
    ],
    "order": {
-    "catalog": 732
+    "catalog": 738
    }
   },
   {
@@ -40423,7 +40431,7 @@
     "gov.uk/check-uk-visa"
    ],
    "order": {
-    "catalog": 733
+    "catalog": 739
    }
   },
   {
@@ -40464,7 +40472,7 @@
     "immi.homeaffairs.gov.au"
    ],
    "order": {
-    "catalog": 734
+    "catalog": 740
    }
   },
   {
@@ -40505,7 +40513,7 @@
     "home-affairs.ec.europa.eu/index_en"
    ],
    "order": {
-    "catalog": 735
+    "catalog": 741
    }
   },
   {
@@ -40546,7 +40554,7 @@
     "enic-naric.net"
    ],
    "order": {
-    "catalog": 736
+    "catalog": 742
    }
   },
   {
@@ -40593,7 +40601,7 @@
     "wes.org"
    ],
    "order": {
-    "catalog": 737
+    "catalog": 743
    }
   },
   {
@@ -40634,7 +40642,7 @@
     "unhcr.org/eg"
    ],
    "order": {
-    "catalog": 738
+    "catalog": 744
    }
   },
   {
@@ -40691,7 +40699,7 @@
     "dalecarnegie.com"
    ],
    "order": {
-    "catalog": 739,
+    "catalog": 745,
     "library": 383
    }
   },
@@ -40749,7 +40757,7 @@
     "personalmba.com"
    ],
    "order": {
-    "catalog": 740,
+    "catalog": 746,
     "library": 384
    }
   },
@@ -40807,7 +40815,7 @@
     "franklincovey.com/blog"
    ],
    "order": {
-    "catalog": 741,
+    "catalog": 747,
     "library": 385
    }
   },
@@ -40866,7 +40874,7 @@
     "toastmasters.org"
    ],
    "order": {
-    "catalog": 742,
+    "catalog": 748,
     "library": 386
    }
   },
@@ -40924,7 +40932,7 @@
     "sixminutes.dlugan.com"
    ],
    "order": {
-    "catalog": 743,
+    "catalog": 749,
     "library": 387
    }
   },
@@ -40982,7 +40990,7 @@
     "kialo.com"
    ],
    "order": {
-    "catalog": 744,
+    "catalog": 750,
     "library": 388
    }
   },
@@ -41041,7 +41049,7 @@
     "criticalthinking.org"
    ],
    "order": {
-    "catalog": 745,
+    "catalog": 751,
     "library": 389
    }
   },
@@ -41099,7 +41107,7 @@
     "pomofocus.io"
    ],
    "order": {
-    "catalog": 746,
+    "catalog": 752,
     "library": 390
    }
   },
@@ -41160,7 +41168,7 @@
     "todoist.com"
    ],
    "order": {
-    "catalog": 747,
+    "catalog": 753,
     "library": 391
    }
   },
@@ -41218,7 +41226,7 @@
     "clockify.me"
    ],
    "order": {
-    "catalog": 748,
+    "catalog": 754,
     "library": 392
    }
   },
@@ -41276,7 +41284,7 @@
     "obsidian.md"
    ],
    "order": {
-    "catalog": 749,
+    "catalog": 755,
     "library": 393
    }
   },
@@ -41334,7 +41342,7 @@
     "rescuetime.com"
    ],
    "order": {
-    "catalog": 750,
+    "catalog": 756,
     "library": 394
    }
   },
@@ -41392,7 +41400,7 @@
     "habitica.com"
    ],
    "order": {
-    "catalog": 751,
+    "catalog": 757,
     "library": 395
    }
   },
@@ -41451,7 +41459,7 @@
     "pon.harvard.edu"
    ],
    "order": {
-    "catalog": 752,
+    "catalog": 758,
     "library": 396
    }
   },
@@ -41510,7 +41518,7 @@
     "beyondintractability.org"
    ],
    "order": {
-    "catalog": 753,
+    "catalog": 759,
     "library": 397
    }
   },
@@ -41568,7 +41576,7 @@
     "lucidchart.com"
    ],
    "order": {
-    "catalog": 754,
+    "catalog": 760,
     "library": 398
    }
   },
@@ -41626,7 +41634,7 @@
     "miro.com"
    ],
    "order": {
-    "catalog": 755,
+    "catalog": 761,
     "library": 399
    }
   },
@@ -41684,7 +41692,7 @@
     "wuzzuf.net"
    ],
    "order": {
-    "catalog": 756,
+    "catalog": 762,
     "library": 400
    }
   },
@@ -41742,7 +41750,7 @@
     "indeed.com/career-advice"
    ],
    "order": {
-    "catalog": 757,
+    "catalog": 763,
     "library": 401
    }
   },
@@ -41800,7 +41808,7 @@
     "linkedin.com"
    ],
    "order": {
-    "catalog": 758,
+    "catalog": 764,
     "library": 402
    }
   },
@@ -41834,7 +41842,7 @@
     "digital.gov.eg/gov-services/%d8%a7%d9%84%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%8a%d8%a9/04"
    ],
    "order": {
-    "catalog": 759
+    "catalog": 765
    }
   },
   {
@@ -41867,7 +41875,7 @@
     "digital.gov.eg/gov-services/%d8%a7%d9%84%d8%aa%d8%b6%d8%a7%d9%85%d9%86-%d8%a7%d9%84%d8%a3%d8%ac%d8%aa%d9%85%d8%a7%d8%b9%d9%89/10"
    ],
    "order": {
-    "catalog": 760
+    "catalog": 766
    }
   },
   {
@@ -41900,7 +41908,7 @@
     "digital.gov.eg/gov-services/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%af%d9%86%d9%8a%d8%a9/06"
    ],
    "order": {
-    "catalog": 761
+    "catalog": 767
    }
   },
   {
@@ -41933,7 +41941,7 @@
     "digital.gov.eg/government-reference"
    ],
    "order": {
-    "catalog": 762
+    "catalog": 768
    }
   },
   {
@@ -41966,7 +41974,7 @@
     "digital.gov.eg/categories"
    ],
    "order": {
-    "catalog": 763
+    "catalog": 769
    }
   },
   {
@@ -42001,7 +42009,7 @@
     "ncpd.gov.eg"
    ],
    "order": {
-    "catalog": 764
+    "catalog": 770
    }
   },
   {
@@ -42037,7 +42045,7 @@
     "moss.gov.eg/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%a7%d9%84%d8%a3%d8%b4%d8%ae%d8%a7%d8%b5-%d8%b0%d9%88%d9%8a-%d8%a7%d9%84%d8%a7%d8%b9%d8%a7%d9%82%d8%a9/%d8%a8%d8%b7%d8%a7%d9%82%d8%a9-%d8%a5%d8%ab%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d8%b9%d8%a7%d9%82%d8%a9-%d9%88%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d8%a9-%d9%84%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d9%88%d8%a7%d9%84%d8%aa%d9%88%d8%ac%d9%8a%d9%87"
    ],
    "order": {
-    "catalog": 765
+    "catalog": 771
    }
   },
   {
@@ -42072,7 +42080,7 @@
     "rdis.moss.gov.eg/edr/onlineregistration/onlinehome"
    ],
    "order": {
-    "catalog": 766
+    "catalog": 772
    }
   },
   {
@@ -42106,7 +42114,7 @@
     "nvaccess.org"
    ],
    "order": {
-    "catalog": 767
+    "catalog": 773
    }
   },
   {
@@ -42140,7 +42148,7 @@
     "nvda-ar.org"
    ],
    "order": {
-    "catalog": 768
+    "catalog": 774
    }
   },
   {
@@ -42174,7 +42182,7 @@
     "w3.org/wai"
    ],
    "order": {
-    "catalog": 769
+    "catalog": 775
    }
   },
   {
@@ -42208,7 +42216,7 @@
     "daisy.org"
    ],
    "order": {
-    "catalog": 770
+    "catalog": 776
    }
   },
   {
@@ -42243,7 +42251,7 @@
     "bookshare.org"
    ],
    "order": {
-    "catalog": 771
+    "catalog": 777
    }
   },
   {
@@ -42279,7 +42287,7 @@
     "almanarah.org/%d8%b9%d8%b1%d8%a8-%d9%83%d8%a7%d8%b3%d8%aa-%d8%a8%d9%88%d9%83%d8%b3/?lang=ar"
    ],
    "order": {
-    "catalog": 772
+    "catalog": 778
    }
   },
   {
@@ -42314,7 +42322,7 @@
     "readwm.com"
    ],
    "order": {
-    "catalog": 773
+    "catalog": 779
    }
   },
   {
@@ -42348,7 +42356,7 @@
     "wave.webaim.org"
    ],
    "order": {
-    "catalog": 774
+    "catalog": 780
    }
   },
   {
@@ -42383,7 +42391,7 @@
     "academy.mathla.org/courses/egyptian-sign-language-level-1"
    ],
    "order": {
-    "catalog": 775
+    "catalog": 781
    }
   },
   {
@@ -42419,7 +42427,7 @@
     "uopeople.edu/programs/online-masters"
    ],
    "order": {
-    "catalog": 783
+    "catalog": 789
    }
   },
   {
@@ -42453,7 +42461,7 @@
     "takeielts.britishcouncil.org"
    ],
    "order": {
-    "catalog": 784
+    "catalog": 790
    }
   },
   {
@@ -42487,7 +42495,7 @@
     "idp.com/ielts"
    ],
    "order": {
-    "catalog": 785
+    "catalog": 791
    }
   },
   {
@@ -42521,7 +42529,7 @@
     "ets.org/toefl.html"
    ],
    "order": {
-    "catalog": 786
+    "catalog": 792
    }
   },
   {
@@ -42554,7 +42562,7 @@
     "hala.academy/courses"
    ],
    "order": {
-    "catalog": 787
+    "catalog": 793
    }
   },
   {
@@ -42595,7 +42603,7 @@
     "iu-fernstudium.de/en/master/computer-science"
    ],
    "order": {
-    "catalog": 788
+    "catalog": 794
    }
   },
   {
@@ -42629,7 +42637,7 @@
     "oapen.org"
    ],
    "order": {
-    "catalog": 795
+    "catalog": 801
    }
   },
   {
@@ -42663,7 +42671,7 @@
     "oatd.org"
    ],
    "order": {
-    "catalog": 796
+    "catalog": 802
    }
   },
   {
@@ -42697,7 +42705,7 @@
     "unpaywall.org"
    ],
    "order": {
-    "catalog": 797
+    "catalog": 803
    }
   },
   {
@@ -42731,7 +42739,7 @@
     "freeapcjournals.com"
    ],
    "order": {
-    "catalog": 798
+    "catalog": 804
    }
   },
   {
@@ -42765,7 +42773,7 @@
     "open.umn.edu/opentextbooks"
    ],
    "order": {
-    "catalog": 799
+    "catalog": 805
    }
   },
   {
@@ -42799,7 +42807,7 @@
     "search.worldcat.org"
    ],
    "order": {
-    "catalog": 800
+    "catalog": 806
    }
   },
   {
@@ -42834,7 +42842,7 @@
     "zendy.io"
    ],
    "order": {
-    "catalog": 801
+    "catalog": 807
    }
   },
   {
@@ -42868,7 +42876,7 @@
     "mdpi.com/journal/admsci"
    ],
    "order": {
-    "catalog": 802
+    "catalog": 808
    }
   },
   {
@@ -42903,7 +42911,7 @@
     "ajajournal.org"
    ],
    "order": {
-    "catalog": 803
+    "catalog": 809
    }
   },
   {
@@ -42935,7 +42943,7 @@
     "jemi.edu.pl"
    ],
    "order": {
-    "catalog": 804
+    "catalog": 810
    }
   },
   {
@@ -42969,7 +42977,7 @@
     "jair.org"
    ],
    "order": {
-    "catalog": 805
+    "catalog": 811
    }
   },
   {
@@ -43003,7 +43011,7 @@
     "frontiersin.org/journals/artificial-intelligence"
    ],
    "order": {
-    "catalog": 806
+    "catalog": 812
    }
   },
   {
@@ -43037,7 +43045,7 @@
     "artint.info"
    ],
    "order": {
-    "catalog": 807
+    "catalog": 813
    }
   },
   {
@@ -43071,7 +43079,7 @@
     "mdpi.com/journal/automation"
    ],
    "order": {
-    "catalog": 808
+    "catalog": 814
    }
   },
   {
@@ -43105,7 +43113,7 @@
     "mdpi.com/journal/robotics"
    ],
    "order": {
-    "catalog": 809
+    "catalog": 815
    }
   },
   {
@@ -43139,7 +43147,7 @@
     "nodered.org"
    ],
    "order": {
-    "catalog": 810
+    "catalog": 816
    }
   },
   {
@@ -43176,7 +43184,7 @@
     "eprint.iacr.org"
    ],
    "order": {
-    "catalog": 811
+    "catalog": 817
    }
   },
   {
@@ -43213,7 +43221,7 @@
     "academic.oup.com/cybersecurity"
    ],
    "order": {
-    "catalog": 812
+    "catalog": 818
    }
   },
   {
@@ -43247,7 +43255,7 @@
     "gemconsortium.org"
    ],
    "order": {
-    "catalog": 813
+    "catalog": 819
    }
   },
   {
@@ -43281,7 +43289,7 @@
     "languagetool.org"
    ],
    "order": {
-    "catalog": 814
+    "catalog": 820
    }
   },
   {
@@ -43316,7 +43324,7 @@
     "turnitin.com"
    ],
    "order": {
-    "catalog": 815
+    "catalog": 821
    }
   },
   {
@@ -43350,7 +43358,7 @@
     "/studies"
    ],
    "order": {
-    "catalog": 816
+    "catalog": 822
    }
   },
   {
@@ -43385,7 +43393,7 @@
     "bibalex.org/ar/center/details/thesesanddissertations"
    ],
    "order": {
-    "catalog": 817
+    "catalog": 823
    }
   },
   {
@@ -43419,7 +43427,7 @@
     "fount.aucegypt.edu/etds/index.html"
    ],
    "order": {
-    "catalog": 818
+    "catalog": 824
    }
   },
   {
@@ -43453,7 +43461,7 @@
     "openknowledge.worldbank.org"
    ],
    "order": {
-    "catalog": 819
+    "catalog": 825
    }
   },
   {
@@ -43487,7 +43495,7 @@
     "openstax.org/subjects/business"
    ],
    "order": {
-    "catalog": 820
+    "catalog": 826
    }
   },
   {
@@ -43521,7 +43529,7 @@
     "openstax.org/details/books/entrepreneurship"
    ],
    "order": {
-    "catalog": 821
+    "catalog": 827
    }
   },
   {
@@ -43556,7 +43564,7 @@
     "papers.ssrn.com"
    ],
    "order": {
-    "catalog": 822
+    "catalog": 828
    }
   },
   {
@@ -43593,7 +43601,7 @@
     "link.springer.com/journal/42400"
    ],
    "order": {
-    "catalog": 823
+    "catalog": 829
    }
   },
   {
@@ -43627,7 +43635,7 @@
     "huggingface.co/papers"
    ],
    "order": {
-    "catalog": 824
+    "catalog": 830
    }
   },
   {
@@ -43660,7 +43668,7 @@
     "link.springer.com/journal/43681"
    ],
    "order": {
-    "catalog": 825
+    "catalog": 831
    }
   },
   {
@@ -43703,7 +43711,7 @@
     "nzjabr.ac.nz/index.php/nzjabr"
    ],
    "order": {
-    "catalog": 826
+    "catalog": 832
    }
   },
   {
@@ -43746,7 +43754,7 @@
     "freeapcjournals.com/journals/journal-of-entrepreneurship-management-and-innovation"
    ],
    "order": {
-    "catalog": 827
+    "catalog": 833
    }
   },
   {
@@ -43791,7 +43799,7 @@
     "journals.ekb.eg"
    ],
    "order": {
-    "catalog": 828
+    "catalog": 834
    }
   },
   {
@@ -43836,7 +43844,7 @@
     "digitalcommons.aaru.edu.jo"
    ],
    "order": {
-    "catalog": 829
+    "catalog": 835
    }
   },
   {
@@ -43880,7 +43888,7 @@
     "docs.ros.org/en/rolling"
    ],
    "order": {
-    "catalog": 830
+    "catalog": 836
    }
   },
   {
@@ -43925,7 +43933,7 @@
     "enisa.europa.eu"
    ],
    "order": {
-    "catalog": 831
+    "catalog": 837
    }
   },
   {
@@ -43982,7 +43990,7 @@
     "antigravity.google"
    ],
    "order": {
-    "catalog": 832,
+    "catalog": 838,
     "library": 426
    }
   },
@@ -44040,7 +44048,7 @@
     "bolt.new"
    ],
    "order": {
-    "catalog": 833,
+    "catalog": 839,
     "library": 427
    }
   },
@@ -44098,7 +44106,7 @@
     "clipdrop.co"
    ],
    "order": {
-    "catalog": 834,
+    "catalog": 840,
     "library": 428
    }
   },
@@ -44156,7 +44164,7 @@
     "upscayl.org"
    ],
    "order": {
-    "catalog": 835,
+    "catalog": 841,
     "library": 429
    }
   },
@@ -44214,7 +44222,7 @@
     "voxcribe.net"
    ],
    "order": {
-    "catalog": 836,
+    "catalog": 842,
     "library": 430
    }
   },
@@ -44272,7 +44280,7 @@
     "explore.openaire.eu"
    ],
    "order": {
-    "catalog": 837,
+    "catalog": 843,
     "library": 431
    }
   },
@@ -44318,7 +44326,7 @@
     "shodhganga.inflibnet.ac.in"
    ],
    "order": {
-    "catalog": 838
+    "catalog": 844
    }
   },
   {
@@ -44375,7 +44383,7 @@
     "cadcraft.org"
    ],
    "order": {
-    "catalog": 839,
+    "catalog": 845,
     "library": 432
    }
   },
@@ -44433,7 +44441,7 @@
     "loopcv.pro"
    ],
    "order": {
-    "catalog": 840,
+    "catalog": 846,
     "library": 433
    }
   },
@@ -44491,7 +44499,7 @@
     "copy.mom"
    ],
    "order": {
-    "catalog": 841,
+    "catalog": 847,
     "library": 434
    }
   },
@@ -44549,7 +44557,7 @@
     "vocalremover.org"
    ],
    "order": {
-    "catalog": 842,
+    "catalog": 848,
     "library": 435
    }
   },
@@ -44595,7 +44603,7 @@
     "mdpi.com/journal/jcp"
    ],
    "order": {
-    "catalog": 843
+    "catalog": 849
    }
   },
   {
@@ -44652,7 +44660,7 @@
     "belmasry.aic.gov.eg"
    ],
    "order": {
-    "catalog": 844,
+    "catalog": 850,
     "library": 436
    }
   },
@@ -44710,7 +44718,7 @@
     "chat.fanar.qa"
    ],
    "order": {
-    "catalog": 845,
+    "catalog": 851,
     "library": 437
    }
   },
@@ -44769,7 +44777,7 @@
     "vids.new"
    ],
    "order": {
-    "catalog": 846,
+    "catalog": 852,
     "library": 438
    }
   },
@@ -44819,7 +44827,7 @@
     "journals.nauss.edu.sa/jiscr/ar"
    ],
    "order": {
-    "catalog": 847
+    "catalog": 853
    }
   },
   {
@@ -44876,7 +44884,7 @@
     "translatex.lisan.com"
    ],
    "order": {
-    "catalog": 851,
+    "catalog": 857,
     "library": 439
    }
   },
@@ -44934,7 +44942,7 @@
     "dohadictionary.org"
    ],
    "order": {
-    "catalog": 852,
+    "catalog": 858,
     "library": 440
    }
   },
@@ -44992,7 +45000,7 @@
     "qdl.qa/en"
    ],
    "order": {
-    "catalog": 853,
+    "catalog": 859,
     "library": 441
    }
   },
@@ -45051,7 +45059,7 @@
     "play.google.com/store/apps/details?id=ai.wabi.android.app"
    ],
    "order": {
-    "catalog": 854,
+    "catalog": 860,
     "library": 442
    }
   },
@@ -45111,7 +45119,7 @@
     "nabigaai.com"
    ],
    "order": {
-    "catalog": 855,
+    "catalog": 861,
     "library": 443
    }
   },
@@ -45171,7 +45179,7 @@
     "fathom.ai"
    ],
    "order": {
-    "catalog": 856,
+    "catalog": 862,
     "library": 453
    }
   },
@@ -45231,7 +45239,7 @@
     "magicschool.ai"
    ],
    "order": {
-    "catalog": 857,
+    "catalog": 863,
     "library": 454
    }
   },
@@ -45292,7 +45300,7 @@
     "caoa.gov.eg"
    ],
    "order": {
-    "catalog": 858,
+    "catalog": 864,
     "library": 455
    }
   },
@@ -45352,7 +45360,7 @@
     "arado.org"
    ],
    "order": {
-    "catalog": 859,
+    "catalog": 865,
     "library": 456
    }
   },
@@ -45398,7 +45406,7 @@
     "journals.uokerbala.edu.iq/index.php/ijas"
    ],
    "order": {
-    "catalog": 860
+    "catalog": 866
    }
   },
   {
@@ -45458,7 +45466,7 @@
     "khamsat.com"
    ],
    "order": {
-    "catalog": 861,
+    "catalog": 867,
     "library": 457
    },
    "group": "khamsat.com"
@@ -45520,7 +45528,7 @@
     "mostaql.com"
    ],
    "order": {
-    "catalog": 862,
+    "catalog": 868,
     "library": 458
    },
    "group": "mostaql.com"
@@ -45582,7 +45590,7 @@
     "fiverr.com"
    ],
    "order": {
-    "catalog": 863,
+    "catalog": 869,
     "library": 459
    },
    "group": "fiverr.com"
@@ -45644,7 +45652,7 @@
     "upwork.com"
    ],
    "order": {
-    "catalog": 864,
+    "catalog": 870,
     "library": 460
    },
    "group": "upwork.com"
@@ -45706,7 +45714,7 @@
     "freelancer.com"
    ],
    "order": {
-    "catalog": 865,
+    "catalog": 871,
     "library": 461
    },
    "group": "freelancer.com"
@@ -45768,7 +45776,7 @@
     "guru.com"
    ],
    "order": {
-    "catalog": 866,
+    "catalog": 872,
     "library": 462
    }
   },
@@ -45829,7 +45837,7 @@
     "udemy.com/teaching"
    ],
    "order": {
-    "catalog": 867,
+    "catalog": 873,
     "library": 463
    }
   },
@@ -45890,7 +45898,7 @@
     "kdp.amazon.com"
    ],
    "order": {
-    "catalog": 868,
+    "catalog": 874,
     "library": 464
    }
   },
@@ -45951,7 +45959,7 @@
     "preply.com/en/teach"
    ],
    "order": {
-    "catalog": 869,
+    "catalog": 875,
     "library": 465
    }
   },
@@ -46012,7 +46020,7 @@
     "youtube.com/creators"
    ],
    "order": {
-    "catalog": 870,
+    "catalog": 876,
     "library": 466
    }
   },
@@ -46073,7 +46081,7 @@
     "contributor.stock.adobe.com"
    ],
    "order": {
-    "catalog": 871,
+    "catalog": 877,
     "library": 467
    }
   },
@@ -46134,7 +46142,7 @@
     "submit.shutterstock.com"
    ],
    "order": {
-    "catalog": 872,
+    "catalog": 878,
     "library": 468
    }
   },
@@ -46195,7 +46203,7 @@
     "etsy.com/sell"
    ],
    "order": {
-    "catalog": 873,
+    "catalog": 879,
     "library": 469
    }
   },
@@ -46256,7 +46264,7 @@
     "weworkremotely.com"
    ],
    "order": {
-    "catalog": 874,
+    "catalog": 880,
     "library": 471
    }
   },
@@ -46317,7 +46325,7 @@
     "bayt.com"
    ],
    "order": {
-    "catalog": 875,
+    "catalog": 881,
     "library": 472
    },
    "group": "bayt.com"
@@ -46379,7 +46387,7 @@
     "toptal.com"
    ],
    "order": {
-    "catalog": 876,
+    "catalog": 882,
     "library": 473
    }
   },
@@ -46440,7 +46448,7 @@
     "99designs.com"
    ],
    "order": {
-    "catalog": 877,
+    "catalog": 883,
     "library": 475
    }
   },
@@ -46501,7 +46509,7 @@
     "contra.com"
    ],
    "order": {
-    "catalog": 878,
+    "catalog": 884,
     "library": 476
    }
   },
@@ -46562,7 +46570,7 @@
     "bahr.sa"
    ],
    "order": {
-    "catalog": 879,
+    "catalog": 885,
     "library": 477
    }
   },
@@ -46623,7 +46631,7 @@
     "teachable.com"
    ],
    "order": {
-    "catalog": 880,
+    "catalog": 886,
     "library": 478
    }
   },
@@ -46684,7 +46692,7 @@
     "thinkific.com"
    ],
    "order": {
-    "catalog": 881,
+    "catalog": 887,
     "library": 479
    }
   },
@@ -46745,7 +46753,7 @@
     "skillshare.com/en/teach"
    ],
    "order": {
-    "catalog": 882,
+    "catalog": 888,
     "library": 480
    }
   },
@@ -46806,7 +46814,7 @@
     "gumroad.com"
    ],
    "order": {
-    "catalog": 883,
+    "catalog": 889,
     "library": 481
    }
   },
@@ -46867,7 +46875,7 @@
     "ko-fi.com"
    ],
    "order": {
-    "catalog": 884,
+    "catalog": 890,
     "library": 482
    }
   },
@@ -46928,7 +46936,7 @@
     "patreon.com"
    ],
    "order": {
-    "catalog": 885,
+    "catalog": 891,
     "library": 483
    }
   },
@@ -46989,7 +46997,7 @@
     "medium.com/creators"
    ],
    "order": {
-    "catalog": 886,
+    "catalog": 892,
     "library": 484
    }
   },
@@ -47050,7 +47058,7 @@
     "substack.com"
    ],
    "order": {
-    "catalog": 887,
+    "catalog": 893,
     "library": 485
    }
   },
@@ -47111,7 +47119,7 @@
     "creators.snap.com"
    ],
    "order": {
-    "catalog": 888,
+    "catalog": 894,
     "library": 486
    }
   },
@@ -47172,7 +47180,7 @@
     "creativemarket.com"
    ],
    "order": {
-    "catalog": 889,
+    "catalog": 895,
     "library": 487
    }
   },
@@ -47233,7 +47241,7 @@
     "redbubble.com"
    ],
    "order": {
-    "catalog": 890,
+    "catalog": 896,
     "library": 488
    }
   },
@@ -47294,7 +47302,7 @@
     "printful.com"
    ],
    "order": {
-    "catalog": 891,
+    "catalog": 897,
     "library": 489
    }
   },
@@ -47355,7 +47363,7 @@
     "audiojungle.net"
    ],
    "order": {
-    "catalog": 892,
+    "catalog": 898,
     "library": 490
    }
   },
@@ -47416,7 +47424,7 @@
     "affiliate-program.amazon.com"
    ],
    "order": {
-    "catalog": 893,
+    "catalog": 899,
     "library": 491
    }
   },
@@ -47477,7 +47485,7 @@
     "usertesting.com/get-paid-to-test"
    ],
    "order": {
-    "catalog": 894,
+    "catalog": 900,
     "library": 492
    }
   },
@@ -47540,7 +47548,7 @@
     "flexjobs.com"
    ],
    "order": {
-    "catalog": 895,
+    "catalog": 901,
     "library": 493
    }
   },
@@ -47601,7 +47609,7 @@
     "himalayas.app"
    ],
    "order": {
-    "catalog": 896,
+    "catalog": 902,
     "library": 495
    }
   },
@@ -47662,7 +47670,7 @@
     "indiehackers.com"
    ],
    "order": {
-    "catalog": 897,
+    "catalog": 903,
     "library": 496
    }
   },
@@ -47723,7 +47731,7 @@
     "producthunt.com"
    ],
    "order": {
-    "catalog": 898,
+    "catalog": 904,
     "library": 497
    }
   },
@@ -47784,7 +47792,7 @@
     "reddit.com/r/beermoney"
    ],
    "order": {
-    "catalog": 899,
+    "catalog": 905,
     "library": 498
    }
   },
@@ -47845,7 +47853,7 @@
     "reddit.com/r/freelance"
    ],
    "order": {
-    "catalog": 900,
+    "catalog": 906,
     "library": 499
    }
   },
@@ -47889,7 +47897,7 @@
     "edaegypt.gov.eg/ar"
    ],
    "order": {
-    "catalog": 901
+    "catalog": 907
    }
   },
   {
@@ -47932,7 +47940,7 @@
     "emro.who.int/ar"
    ],
    "order": {
-    "catalog": 902
+    "catalog": 908
    }
   },
   {
@@ -47975,7 +47983,7 @@
     "data.worldbank.org"
    ],
    "order": {
-    "catalog": 903
+    "catalog": 909
    }
   },
   {
@@ -48018,7 +48026,7 @@
     "data.un.org"
    ],
    "order": {
-    "catalog": 904
+    "catalog": 910
    }
   },
   {
@@ -48061,7 +48069,7 @@
     "gov.uk/foreign-travel-advice/egypt"
    ],
    "order": {
-    "catalog": 905
+    "catalog": 911
    }
   },
   {
@@ -48104,7 +48112,7 @@
     "egymonuments.gov.eg"
    ],
    "order": {
-    "catalog": 906
+    "catalog": 912
    }
   },
   {
@@ -48147,7 +48155,7 @@
     "egyptair.com/ar"
    ],
    "order": {
-    "catalog": 907
+    "catalog": 913
    }
   },
   {
@@ -48191,7 +48199,7 @@
     "isharty.com"
    ],
    "order": {
-    "catalog": 910
+    "catalog": 916
    }
   },
   {
@@ -48236,7 +48244,7 @@
     "kalmnyishara.com"
    ],
    "order": {
-    "catalog": 911
+    "catalog": 917
    }
   },
   {
@@ -48280,7 +48288,7 @@
     "naid.gov.eg"
    ],
    "order": {
-    "catalog": 912
+    "catalog": 918
    }
   },
   {
@@ -48324,7 +48332,7 @@
     "efd-deaf.org"
    ],
    "order": {
-    "catalog": 913
+    "catalog": 919
    }
   },
   {
@@ -48368,7 +48376,7 @@
     "signwriting.org"
    ],
    "order": {
-    "catalog": 914
+    "catalog": 920
    }
   },
   {
@@ -48412,7 +48420,7 @@
     "handspeak.com"
    ],
    "order": {
-    "catalog": 915
+    "catalog": 921
    }
   },
   {
@@ -48456,7 +48464,7 @@
     "lifeprint.com"
    ],
    "order": {
-    "catalog": 916
+    "catalog": 922
    }
   },
   {
@@ -48500,7 +48508,7 @@
     "signasl.org"
    ],
    "order": {
-    "catalog": 917
+    "catalog": 923
    }
   },
   {
@@ -48544,7 +48552,7 @@
     "spreadthesign.com"
    ],
    "order": {
-    "catalog": 918
+    "catalog": 924
    }
   },
   {
@@ -48588,7 +48596,7 @@
     "un.org/ar/observances/sign-languages-day"
    ],
    "order": {
-    "catalog": 919
+    "catalog": 925
    }
   },
   {
@@ -48632,7 +48640,7 @@
     "edx.org/learn/sign-language"
    ],
    "order": {
-    "catalog": 920
+    "catalog": 926
    }
   },
   {
@@ -48679,7 +48687,7 @@
     "ilostat.ilo.org/data"
    ],
    "order": {
-    "catalog": 921
+    "catalog": 927
    }
   },
   {
@@ -48723,7 +48731,7 @@
     "worldbank.org/en/businessready"
    ],
    "order": {
-    "catalog": 922
+    "catalog": 930
    }
   },
   {
@@ -48767,7 +48775,7 @@
     "articles87.com/ai-education/ai-exploratory-situation-builder"
    ],
    "order": {
-    "catalog": 923
+    "catalog": 931
    }
   },
   {
@@ -48824,7 +48832,7 @@
     "siwar.ksaa.gov.sa"
    ],
    "order": {
-    "catalog": 924,
+    "catalog": 932,
     "library": 500
    }
   },
@@ -48882,7 +48890,7 @@
     "ocr.arabic.aidrc.tii.ae"
    ],
    "order": {
-    "catalog": 925,
+    "catalog": 933,
     "library": 501
    }
   },
@@ -48940,7 +48948,7 @@
     "arabicacademy.gov.eg/ar"
    ],
    "order": {
-    "catalog": 1024,
+    "catalog": 1032,
     "library": 597
    }
   },
@@ -48997,7 +49005,7 @@
     "fs.blog"
    ],
    "order": {
-    "catalog": 1060,
+    "catalog": 1068,
     "library": 608
    }
   },
@@ -49054,7 +49062,7 @@
     "cipd.org/en/knowledge"
    ],
    "order": {
-    "catalog": 1061,
+    "catalog": 1069,
     "library": 609
    }
   },
@@ -49111,7 +49119,7 @@
     "betterevaluation.org"
    ],
    "order": {
-    "catalog": 1062,
+    "catalog": 1070,
     "library": 610
    }
   },
@@ -49168,7 +49176,7 @@
     "undrr.org"
    ],
    "order": {
-    "catalog": 1063,
+    "catalog": 1071,
     "library": 611
    }
   },
@@ -49225,7 +49233,7 @@
     "imf.org/en/topics/fiscal-policies"
    ],
    "order": {
-    "catalog": 1064,
+    "catalog": 1072,
     "library": 612
    }
   },
@@ -49282,7 +49290,7 @@
     "unssc.org"
    ],
    "order": {
-    "catalog": 1065,
+    "catalog": 1073,
     "library": 613
    }
   },
@@ -49339,7 +49347,7 @@
     "nist.gov"
    ],
    "order": {
-    "catalog": 1066,
+    "catalog": 1074,
     "library": 614
    }
   },
@@ -49396,7 +49404,7 @@
     "scribbr.com/category/methodology"
    ],
    "order": {
-    "catalog": 1078,
+    "catalog": 1086,
     "library": 618
    }
   },
@@ -49453,7 +49461,7 @@
     "scribbr.com/category/dissertation"
    ],
    "order": {
-    "catalog": 1079,
+    "catalog": 1087,
     "library": 619
    }
   },
@@ -49510,7 +49518,7 @@
     "maze.co"
    ],
    "order": {
-    "catalog": 1086,
+    "catalog": 1094,
     "library": 624
    }
   },
@@ -49567,7 +49575,7 @@
     "postermywall.com"
    ],
    "order": {
-    "catalog": 1087,
+    "catalog": 1095,
     "library": 625
    }
   },
@@ -49624,7 +49632,7 @@
     "tools4dev.org/resources"
    ],
    "order": {
-    "catalog": 1109,
+    "catalog": 1117,
     "library": 654
    }
   },
@@ -49681,7 +49689,7 @@
     "trainingforchange.org/tools"
    ],
    "order": {
-    "catalog": 1110,
+    "catalog": 1118,
     "library": 655
    }
   },
@@ -49738,7 +49746,7 @@
     "managementstudyguide.com"
    ],
    "order": {
-    "catalog": 1139,
+    "catalog": 1147,
     "library": 688
    }
   },
@@ -49795,7 +49803,7 @@
     "score.org/templates-resources"
    ],
    "order": {
-    "catalog": 1140,
+    "catalog": 1148,
     "library": 689
    }
   },
@@ -49852,7 +49860,7 @@
     "impact.com"
    ],
    "order": {
-    "catalog": 1141,
+    "catalog": 1149,
     "library": 690
    }
   },
@@ -49909,7 +49917,7 @@
     "exceljet.net"
    ],
    "order": {
-    "catalog": 1143,
+    "catalog": 1151,
     "library": 692
    }
   },
@@ -49966,7 +49974,7 @@
     "shrm.org/topics-tools/tools/forms"
    ],
    "order": {
-    "catalog": 1144,
+    "catalog": 1152,
     "library": 693
    }
   },
@@ -50023,7 +50031,7 @@
     "pon.harvard.edu/free-reports"
    ],
    "order": {
-    "catalog": 1149,
+    "catalog": 1157,
     "library": 694
    }
   },
@@ -50081,7 +50089,7 @@
     "grok.com"
    ],
    "order": {
-    "catalog": 926,
+    "catalog": 934,
     "library": 502
    }
   },
@@ -50139,7 +50147,7 @@
     "chat.mistral.ai"
    ],
    "order": {
-    "catalog": 927,
+    "catalog": 935,
     "library": 503
    }
   },
@@ -50197,7 +50205,7 @@
     "monica.im"
    ],
    "order": {
-    "catalog": 928,
+    "catalog": 936,
     "library": 504
    }
   },
@@ -50255,7 +50263,7 @@
     "theresanaiforthat.com"
    ],
    "order": {
-    "catalog": 929,
+    "catalog": 937,
     "library": 505
    }
   },
@@ -50313,7 +50321,7 @@
     "turboscribe.ai"
    ],
    "order": {
-    "catalog": 930,
+    "catalog": 938,
     "library": 506
    }
   },
@@ -50371,7 +50379,7 @@
     "podcast.adobe.com"
    ],
    "order": {
-    "catalog": 931,
+    "catalog": 939,
     "library": 507
    }
   },
@@ -50431,7 +50439,7 @@
     "veed.io"
    ],
    "order": {
-    "catalog": 1088,
+    "catalog": 1096,
     "library": 626
    }
   },
@@ -50489,7 +50497,7 @@
     "kapwing.com"
    ],
    "order": {
-    "catalog": 1089,
+    "catalog": 1097,
     "library": 627
    }
   },
@@ -50547,7 +50555,7 @@
     "brevo.com"
    ],
    "order": {
-    "catalog": 545,
+    "catalog": 551,
     "library": 221
    }
   },
@@ -50605,7 +50613,7 @@
     "beehiiv.com"
    ],
    "order": {
-    "catalog": 546,
+    "catalog": 552,
     "library": 222
    }
   },
@@ -50663,7 +50671,7 @@
     "publer.com"
    ],
    "order": {
-    "catalog": 547,
+    "catalog": 553,
     "library": 223
    }
   },
@@ -50721,7 +50729,7 @@
     "scholarcy.com"
    ],
    "order": {
-    "catalog": 1080,
+    "catalog": 1088,
     "library": 620
    }
   },
@@ -50779,7 +50787,7 @@
     "inciteful.xyz"
    ],
    "order": {
-    "catalog": 1081,
+    "catalog": 1089,
     "library": 621
    }
   },
@@ -50821,7 +50829,7 @@
     "ilovepdf.com"
    ],
    "order": {
-    "catalog": 1145
+    "catalog": 1153
    }
   },
   {
@@ -50862,7 +50870,7 @@
     "stirlingpdf.com"
    ],
    "order": {
-    "catalog": 1146
+    "catalog": 1154
    }
   },
   {
@@ -50903,7 +50911,7 @@
     "getgrist.com"
    ],
    "order": {
-    "catalog": 1147
+    "catalog": 1155
    }
   },
   {
@@ -50944,7 +50952,7 @@
     "excalidraw.com"
    ],
    "order": {
-    "catalog": 1150
+    "catalog": 1158
    }
   },
   {
@@ -51001,7 +51009,7 @@
     "otter.ai"
    ],
    "order": {
-    "catalog": 932,
+    "catalog": 940,
     "library": 508
    }
   },
@@ -51059,7 +51067,7 @@
     "rytr.me"
    ],
    "order": {
-    "catalog": 933,
+    "catalog": 941,
     "library": 509
    }
   },
@@ -51117,7 +51125,7 @@
     "jenni.ai"
    ],
    "order": {
-    "catalog": 1082,
+    "catalog": 1090,
     "library": 622
    }
   },
@@ -51175,7 +51183,7 @@
     "granola.ai"
    ],
    "order": {
-    "catalog": 934,
+    "catalog": 942,
     "library": 510
    }
   },
@@ -51233,7 +51241,7 @@
     "pipedream.com"
    ],
    "order": {
-    "catalog": 935,
+    "catalog": 943,
     "library": 511
    }
   },
@@ -51291,7 +51299,7 @@
     "speechma.com"
    ],
    "order": {
-    "catalog": 936,
+    "catalog": 944,
     "library": 512
    }
   },
@@ -51349,7 +51357,7 @@
     "otranscribe.com"
    ],
    "order": {
-    "catalog": 937,
+    "catalog": 945,
     "library": 513
    }
   },
@@ -51407,7 +51415,7 @@
     "langflow.org"
    ],
    "order": {
-    "catalog": 1067,
+    "catalog": 1075,
     "library": 445
    }
   },
@@ -51465,7 +51473,7 @@
     "futurepedia.io"
    ],
    "order": {
-    "catalog": 938,
+    "catalog": 946,
     "library": 514
    }
   },
@@ -51523,7 +51531,7 @@
     "artificialanalysis.ai"
    ],
    "order": {
-    "catalog": 939,
+    "catalog": 947,
     "library": 515
    }
   },
@@ -51581,7 +51589,7 @@
     "handlytech.com"
    ],
    "order": {
-    "catalog": 940,
+    "catalog": 948,
     "library": 516
    }
   },
@@ -51639,7 +51647,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1090,
+    "catalog": 1098,
     "library": 628
    }
   },
@@ -51697,7 +51705,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1091,
+    "catalog": 1099,
     "library": 629
    }
   },
@@ -51755,7 +51763,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1092,
+    "catalog": 1100,
     "library": 630
    }
   },
@@ -51813,7 +51821,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1093,
+    "catalog": 1101,
     "library": 631
    }
   },
@@ -51871,7 +51879,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1094,
+    "catalog": 1102,
     "library": 632
    }
   },
@@ -51929,7 +51937,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1095,
+    "catalog": 1103,
     "library": 633
    }
   },
@@ -51987,7 +51995,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1096,
+    "catalog": 1104,
     "library": 634
    }
   },
@@ -52045,7 +52053,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1097,
+    "catalog": 1105,
     "library": 635
    }
   },
@@ -52103,7 +52111,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1098,
+    "catalog": 1106,
     "library": 636
    }
   },
@@ -52161,7 +52169,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1099,
+    "catalog": 1107,
     "library": 637
    }
   },
@@ -52219,7 +52227,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1100,
+    "catalog": 1108,
     "library": 638
    }
   },
@@ -52277,7 +52285,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1101,
+    "catalog": 1109,
     "library": 639
    }
   },
@@ -52335,7 +52343,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1102,
+    "catalog": 1110,
     "library": 640
    }
   },
@@ -52393,7 +52401,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1103,
+    "catalog": 1111,
     "library": 641
    }
   },
@@ -52451,7 +52459,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1104,
+    "catalog": 1112,
     "library": 642
    }
   },
@@ -52509,7 +52517,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1105,
+    "catalog": 1113,
     "library": 643
    }
   },
@@ -52567,7 +52575,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1106,
+    "catalog": 1114,
     "library": 644
    }
   },
@@ -52625,7 +52633,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 1107,
+    "catalog": 1115,
     "library": 645
    }
   },
@@ -52683,7 +52691,7 @@
     "stitch.withgoogle.com"
    ],
    "order": {
-    "catalog": 1068,
+    "catalog": 1076,
     "library": 446
    }
   },
@@ -52741,7 +52749,7 @@
     "flowmusic.app"
    ],
    "order": {
-    "catalog": 941,
+    "catalog": 949,
     "library": 517
    }
   },
@@ -52799,7 +52807,7 @@
     "aucegypt.edu"
    ],
    "order": {
-    "catalog": 1025,
+    "catalog": 1033,
     "library": 598
    }
   },
@@ -52857,7 +52865,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1111,
+    "catalog": 1119,
     "library": 656
    }
   },
@@ -52915,7 +52923,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1112,
+    "catalog": 1120,
     "library": 657
    }
   },
@@ -52973,7 +52981,7 @@
     "string.education"
    ],
    "order": {
-    "catalog": 1113,
+    "catalog": 1121,
     "library": 658
    }
   },
@@ -53031,7 +53039,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1114,
+    "catalog": 1122,
     "library": 659
    }
   },
@@ -53089,7 +53097,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1115,
+    "catalog": 1123,
     "library": 660
    }
   },
@@ -53147,7 +53155,7 @@
     "skills.google"
    ],
    "order": {
-    "catalog": 1116,
+    "catalog": 1124,
     "library": 661
    }
   },
@@ -53205,7 +53213,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1117,
+    "catalog": 1125,
     "library": 662
    }
   },
@@ -53263,7 +53271,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1118,
+    "catalog": 1126,
     "library": 663
    }
   },
@@ -53321,7 +53329,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1119,
+    "catalog": 1127,
     "library": 664
    }
   },
@@ -53379,7 +53387,7 @@
     "open.edu"
    ],
    "order": {
-    "catalog": 1120,
+    "catalog": 1128,
     "library": 665
    }
   },
@@ -53437,7 +53445,7 @@
     "ruben.substack.com"
    ],
    "order": {
-    "catalog": 942,
+    "catalog": 950,
     "library": 518
    }
   },
@@ -53495,7 +53503,7 @@
     "ruben.substack.com"
    ],
    "order": {
-    "catalog": 1121,
+    "catalog": 1129,
     "library": 666
    }
   },
@@ -53553,7 +53561,7 @@
     "studio.vivix.ai"
    ],
    "order": {
-    "catalog": 943,
+    "catalog": 951,
     "library": 519
    }
   },
@@ -53611,7 +53619,7 @@
     "noor-book.com"
    ],
    "order": {
-    "catalog": 1083,
+    "catalog": 1091,
     "library": 599
    }
   },
@@ -53669,7 +53677,7 @@
     "noor-book.com"
    ],
    "order": {
-    "catalog": 944,
+    "catalog": 952,
     "library": 520
    }
   },
@@ -53729,7 +53737,7 @@
     "netacad.com"
    ],
    "order": {
-    "catalog": 848,
+    "catalog": 854,
     "library": 447
    }
   },
@@ -53789,7 +53797,7 @@
     "netacad.com"
    ],
    "order": {
-    "catalog": 353,
+    "catalog": 357,
     "library": 667
    }
   },
@@ -53849,7 +53857,7 @@
     "netacad.com"
    ],
    "order": {
-    "catalog": 354,
+    "catalog": 358,
     "library": 668
    }
   },
@@ -53909,7 +53917,7 @@
     "netacad.com"
    ],
    "order": {
-    "catalog": 355,
+    "catalog": 359,
     "library": 669
    }
   },
@@ -53969,7 +53977,7 @@
     "course.fast.ai"
    ],
    "order": {
-    "catalog": 356,
+    "catalog": 360,
     "library": 670
    }
   },
@@ -54029,7 +54037,7 @@
     "cognitiveclass.ai"
    ],
    "order": {
-    "catalog": 357,
+    "catalog": 361,
     "library": 671
    }
   },
@@ -54089,7 +54097,7 @@
     "slidesai.io"
    ],
    "order": {
-    "catalog": 945,
+    "catalog": 953,
     "library": 521
    }
   },
@@ -54149,7 +54157,7 @@
     "github.com"
    ],
    "order": {
-    "catalog": 946,
+    "catalog": 954,
     "library": 522
    }
   },
@@ -54209,7 +54217,7 @@
     "library.ium.edu.so"
    ],
    "order": {
-    "catalog": 1084,
+    "catalog": 1092,
     "library": 623
    }
   },
@@ -54269,7 +54277,7 @@
     "ai.anaweencenter.org"
    ],
    "order": {
-    "catalog": 947,
+    "catalog": 955,
     "library": 523
    }
   },
@@ -54330,7 +54338,7 @@
     "tldv.io"
    ],
    "order": {
-    "catalog": 948,
+    "catalog": 956,
     "library": 524
    }
   },
@@ -54391,7 +54399,7 @@
     "loom.com"
    ],
    "order": {
-    "catalog": 949,
+    "catalog": 957,
     "library": 525
    }
   },
@@ -54452,7 +54460,7 @@
     "reclaim.ai"
    ],
    "order": {
-    "catalog": 950,
+    "catalog": 958,
     "library": 526
    }
   },
@@ -54513,7 +54521,7 @@
     "sparkmailapp.com"
    ],
    "order": {
-    "catalog": 951,
+    "catalog": 959,
     "library": 527
    }
   },
@@ -54574,7 +54582,7 @@
     "guidde.com"
    ],
    "order": {
-    "catalog": 952,
+    "catalog": 960,
     "library": 528
    }
   },
@@ -54635,7 +54643,7 @@
     "lindy.ai"
    ],
    "order": {
-    "catalog": 953,
+    "catalog": 961,
     "library": 529
    }
   },
@@ -54696,7 +54704,7 @@
     "notegpt.io"
    ],
    "order": {
-    "catalog": 954,
+    "catalog": 962,
     "library": 530
    }
   },
@@ -54757,7 +54765,7 @@
     "freesummarizer.com"
    ],
    "order": {
-    "catalog": 955,
+    "catalog": 963,
     "library": 531
    }
   },
@@ -54818,7 +54826,7 @@
     "ocr.space"
    ],
    "order": {
-    "catalog": 956,
+    "catalog": 964,
     "library": 532
    }
   },
@@ -54879,7 +54887,7 @@
     "lightpdf.com"
    ],
    "order": {
-    "catalog": 957,
+    "catalog": 965,
     "library": 533
    }
   },
@@ -54940,7 +54948,7 @@
     "dictation.io"
    ],
    "order": {
-    "catalog": 958,
+    "catalog": 966,
     "library": 534
    }
   },
@@ -55001,7 +55009,7 @@
     "file-converter.org"
    ],
    "order": {
-    "catalog": 959,
+    "catalog": 967,
     "library": 535
    }
   },
@@ -55062,7 +55070,7 @@
     "aiva.ai"
    ],
    "order": {
-    "catalog": 960,
+    "catalog": 968,
     "library": 536
    }
   },
@@ -55123,7 +55131,7 @@
     "mubert.com"
    ],
    "order": {
-    "catalog": 961,
+    "catalog": 969,
     "library": 537
    }
   },
@@ -55185,7 +55193,7 @@
     "play.ht"
    ],
    "order": {
-    "catalog": 962,
+    "catalog": 970,
     "library": 538
    }
   },
@@ -55246,7 +55254,7 @@
     "moises.ai"
    ],
    "order": {
-    "catalog": 963,
+    "catalog": 971,
     "library": 539
    }
   },
@@ -55307,7 +55315,7 @@
     "fliki.ai"
    ],
    "order": {
-    "catalog": 964,
+    "catalog": 972,
     "library": 540
    }
   },
@@ -55368,7 +55376,7 @@
     "arcade.software"
    ],
    "order": {
-    "catalog": 965,
+    "catalog": 973,
     "library": 541
    }
   },
@@ -55429,7 +55437,7 @@
     "creator.nightcafe.studio"
    ],
    "order": {
-    "catalog": 966,
+    "catalog": 974,
     "library": 542
    }
   },
@@ -55490,7 +55498,7 @@
     "letsenhance.io"
    ],
    "order": {
-    "catalog": 967,
+    "catalog": 975,
     "library": 543
    }
   },
@@ -55551,7 +55559,7 @@
     "imgupscaler.com"
    ],
    "order": {
-    "catalog": 968,
+    "catalog": 976,
     "library": 544
    }
   },
@@ -55612,7 +55620,7 @@
     "bigjpg.com"
    ],
    "order": {
-    "catalog": 969,
+    "catalog": 977,
     "library": 545
    }
   },
@@ -55673,7 +55681,7 @@
     "tineye.com"
    ],
    "order": {
-    "catalog": 970,
+    "catalog": 978,
     "library": 546
    }
   },
@@ -55734,7 +55742,7 @@
     "hyperwriteai.com"
    ],
    "order": {
-    "catalog": 971,
+    "catalog": 979,
     "library": 547
    }
   },
@@ -55795,7 +55803,7 @@
     "pdfgear.com"
    ],
    "order": {
-    "catalog": 972,
+    "catalog": 980,
     "library": 548
    }
   },
@@ -55856,7 +55864,7 @@
     "onlinedoctranslator.com"
    ],
    "order": {
-    "catalog": 1026,
+    "catalog": 1034,
     "library": 600
    }
   },
@@ -55917,7 +55925,7 @@
     "matecat.com"
    ],
    "order": {
-    "catalog": 1027,
+    "catalog": 1035,
     "library": 601
    }
   },
@@ -55978,7 +55986,7 @@
     "reverso.net"
    ],
    "order": {
-    "catalog": 1028,
+    "catalog": 1036,
     "library": 602
    }
   },
@@ -56039,7 +56047,7 @@
     "socrative.com"
    ],
    "order": {
-    "catalog": 1122,
+    "catalog": 1130,
     "library": 672
    }
   },
@@ -56100,7 +56108,7 @@
     "iask.ai"
    ],
    "order": {
-    "catalog": 973,
+    "catalog": 981,
     "library": 549
    }
   },
@@ -56161,7 +56169,7 @@
     "speechnotes.co"
    ],
    "order": {
-    "catalog": 974,
+    "catalog": 982,
     "library": 550
    }
   },
@@ -56222,7 +56230,7 @@
     "speechtexter.com"
    ],
    "order": {
-    "catalog": 975,
+    "catalog": 983,
     "library": 551
    }
   },
@@ -56283,7 +56291,7 @@
     "onlineocr.net"
    ],
    "order": {
-    "catalog": 976,
+    "catalog": 984,
     "library": 552
    }
   },
@@ -56344,7 +56352,7 @@
     "tinywow.com"
    ],
    "order": {
-    "catalog": 977,
+    "catalog": 985,
     "library": 553
    }
   },
@@ -56405,7 +56413,7 @@
     "humata.ai"
    ],
    "order": {
-    "catalog": 978,
+    "catalog": 986,
     "library": 554
    }
   },
@@ -56466,7 +56474,7 @@
     "paperguide.ai"
    ],
    "order": {
-    "catalog": 979,
+    "catalog": 987,
     "library": 555
    }
   },
@@ -56527,7 +56535,7 @@
     "read.ai"
    ],
    "order": {
-    "catalog": 980,
+    "catalog": 988,
     "library": 556
    }
   },
@@ -56588,7 +56596,7 @@
     "beautiful.ai"
    ],
    "order": {
-    "catalog": 981,
+    "catalog": 989,
     "library": 557
    }
   },
@@ -56649,7 +56657,7 @@
     "snipd.app"
    ],
    "order": {
-    "catalog": 982,
+    "catalog": 990,
     "library": 558
    }
   },
@@ -56710,7 +56718,7 @@
     "whimsical.com"
    ],
    "order": {
-    "catalog": 983,
+    "catalog": 991,
     "library": 559
    }
   },
@@ -56771,7 +56779,7 @@
     "web.diffit.me"
    ],
    "order": {
-    "catalog": 1123,
+    "catalog": 1131,
     "library": 673
    }
   },
@@ -56832,7 +56840,7 @@
     "conker.ai"
    ],
    "order": {
-    "catalog": 1124,
+    "catalog": 1132,
     "library": 674
    }
   },
@@ -56893,7 +56901,7 @@
     "answerthis.io"
    ],
    "order": {
-    "catalog": 984,
+    "catalog": 992,
     "library": 560
    }
   },
@@ -56954,7 +56962,7 @@
     "wisprflow.ai"
    ],
    "order": {
-    "catalog": 985,
+    "catalog": 993,
     "library": 561
    }
   },
@@ -57015,7 +57023,7 @@
     "mylens.ai"
    ],
    "order": {
-    "catalog": 986,
+    "catalog": 994,
     "library": 562
    }
   },
@@ -57076,7 +57084,7 @@
     "speechlogger.appspot.com"
    ],
    "order": {
-    "catalog": 987,
+    "catalog": 995,
     "library": 563
    }
   },
@@ -57137,7 +57145,7 @@
     "auphonic.com"
    ],
    "order": {
-    "catalog": 1108,
+    "catalog": 1116,
     "library": 646
    }
   },
@@ -57198,7 +57206,7 @@
     "immersivetranslate.com"
    ],
    "order": {
-    "catalog": 1029,
+    "catalog": 1037,
     "library": 603
    }
   },
@@ -57259,7 +57267,7 @@
     "chatdoc.com"
    ],
    "order": {
-    "catalog": 988,
+    "catalog": 996,
     "library": 564
    }
   },
@@ -57320,7 +57328,7 @@
     "unriddle.ai"
    ],
    "order": {
-    "catalog": 989,
+    "catalog": 997,
     "library": 565
    }
   },
@@ -57381,7 +57389,7 @@
     "easemate.ai"
    ],
    "order": {
-    "catalog": 990,
+    "catalog": 998,
     "library": 566
    }
   },
@@ -57442,7 +57450,7 @@
     "taskade.com"
    ],
    "order": {
-    "catalog": 1148,
+    "catalog": 1156,
     "library": 224
    }
   },
@@ -57503,7 +57511,7 @@
     "scinapse.io"
    ],
    "order": {
-    "catalog": 991,
+    "catalog": 999,
     "library": 567
    }
   },
@@ -57564,7 +57572,7 @@
     "lmarena.ai"
    ],
    "order": {
-    "catalog": 992,
+    "catalog": 1000,
     "library": 568
    }
   },
@@ -57626,7 +57634,7 @@
     "thegigabrain.com"
    ],
    "order": {
-    "catalog": 993,
+    "catalog": 1001,
     "library": 569
    }
   },
@@ -57687,7 +57695,7 @@
     "speechify.com"
    ],
    "order": {
-    "catalog": 994,
+    "catalog": 1002,
     "library": 570
    }
   },
@@ -57748,7 +57756,7 @@
     "voicemod.net"
    ],
    "order": {
-    "catalog": 995,
+    "catalog": 1003,
     "library": 571
    }
   },
@@ -57809,7 +57817,7 @@
     "poppop.ai"
    ],
    "order": {
-    "catalog": 996,
+    "catalog": 1004,
     "library": 572
    }
   },
@@ -57870,7 +57878,7 @@
     "mapify.so"
    ],
    "order": {
-    "catalog": 997,
+    "catalog": 1005,
     "library": 573
    }
   },
@@ -57931,7 +57939,7 @@
     "machinetranslation.com"
    ],
    "order": {
-    "catalog": 1030,
+    "catalog": 1038,
     "library": 604
    }
   },
@@ -57992,7 +58000,7 @@
     "felo.ai"
    ],
    "order": {
-    "catalog": 998,
+    "catalog": 1006,
     "library": 574
    }
   },
@@ -58053,7 +58061,7 @@
     "gliglish.com"
    ],
    "order": {
-    "catalog": 1031,
+    "catalog": 1039,
     "library": 605
    }
   },
@@ -58114,7 +58122,7 @@
     "deepai.org"
    ],
    "order": {
-    "catalog": 999,
+    "catalog": 1007,
     "library": 575
    }
   },
@@ -58175,7 +58183,7 @@
     "downsub.com"
    ],
    "order": {
-    "catalog": 1000,
+    "catalog": 1008,
     "library": 576
    }
   },
@@ -58236,7 +58244,7 @@
     "tactiq.io"
    ],
    "order": {
-    "catalog": 1001,
+    "catalog": 1009,
     "library": 577
    }
   },
@@ -58297,7 +58305,7 @@
     "youtube-transcript.io"
    ],
    "order": {
-    "catalog": 1002,
+    "catalog": 1010,
     "library": 578
    }
   },
@@ -58358,7 +58366,7 @@
     "refseek.com"
    ],
    "order": {
-    "catalog": 1003,
+    "catalog": 1011,
     "library": 579
    }
   },
@@ -58419,7 +58427,7 @@
     "ayaspell.sourceforge.net"
    ],
    "order": {
-    "catalog": 1032,
+    "catalog": 1040,
     "library": 606
    }
   },
@@ -58480,7 +58488,7 @@
     "erase.bg"
    ],
    "order": {
-    "catalog": 776,
+    "catalog": 782,
     "library": 647
    }
   },
@@ -58541,7 +58549,7 @@
     "upscale.media"
    ],
    "order": {
-    "catalog": 777,
+    "catalog": 783,
     "library": 648
    }
   },
@@ -58602,7 +58610,7 @@
     "wisecut.video"
    ],
    "order": {
-    "catalog": 778,
+    "catalog": 784,
     "library": 649
    }
   },
@@ -58663,7 +58671,7 @@
     "app.youlearn.ai"
    ],
    "order": {
-    "catalog": 1125,
+    "catalog": 1133,
     "library": 675
    }
   },
@@ -58724,7 +58732,7 @@
     "storm.genie.stanford.edu"
    ],
    "order": {
-    "catalog": 1004,
+    "catalog": 1012,
     "library": 580
    }
   },
@@ -58785,7 +58793,7 @@
     "khanmigo.ai"
    ],
    "order": {
-    "catalog": 1126,
+    "catalog": 1134,
     "library": 676
    }
   },
@@ -58846,7 +58854,7 @@
     "uizard.io"
    ],
    "order": {
-    "catalog": 1005,
+    "catalog": 1013,
     "library": 581
    }
   },
@@ -58907,7 +58915,7 @@
     "bardeen.ai"
    ],
    "order": {
-    "catalog": 1006,
+    "catalog": 1014,
     "library": 582
    }
   },
@@ -58968,7 +58976,7 @@
     "raycast.com"
    ],
    "order": {
-    "catalog": 1007,
+    "catalog": 1015,
     "library": 583
    }
   },
@@ -59029,7 +59037,7 @@
     "exa.ai"
    ],
    "order": {
-    "catalog": 1008,
+    "catalog": 1016,
     "library": 584
    }
   },
@@ -59090,7 +59098,7 @@
     "flexclip.com"
    ],
    "order": {
-    "catalog": 779,
+    "catalog": 785,
     "library": 650
    }
   },
@@ -59152,7 +59160,7 @@
     "invideo.io"
    ],
    "order": {
-    "catalog": 1009,
+    "catalog": 1017,
     "library": 585
    }
   },
@@ -59213,7 +59221,7 @@
     "pika.art"
    ],
    "order": {
-    "catalog": 1010,
+    "catalog": 1018,
     "library": 586
    }
   },
@@ -59274,7 +59282,7 @@
     "lalal.ai"
    ],
    "order": {
-    "catalog": 780,
+    "catalog": 786,
     "library": 651
    }
   },
@@ -59335,7 +59343,7 @@
     "hotpot.ai"
    ],
    "order": {
-    "catalog": 1011,
+    "catalog": 1019,
     "library": 587
    }
   },
@@ -59396,7 +59404,7 @@
     "framer.com"
    ],
    "order": {
-    "catalog": 1069,
+    "catalog": 1077,
     "library": 448
    }
   },
@@ -59457,7 +59465,7 @@
     "mintlify.com"
    ],
    "order": {
-    "catalog": 1070,
+    "catalog": 1078,
     "library": 449
    }
   },
@@ -59518,7 +59526,7 @@
     "aider.chat"
    ],
    "order": {
-    "catalog": 1071,
+    "catalog": 1079,
     "library": 450
    }
   },
@@ -59579,7 +59587,7 @@
     "cline.bot"
    ],
    "order": {
-    "catalog": 1072,
+    "catalog": 1080,
     "library": 451
    }
   },
@@ -59640,7 +59648,7 @@
     "onlinepngtools.com"
    ],
    "order": {
-    "catalog": 781,
+    "catalog": 787,
     "library": 652
    }
   },
@@ -59701,7 +59709,7 @@
     "agentgpt.reworkd.ai"
    ],
    "order": {
-    "catalog": 1012,
+    "catalog": 1020,
     "library": 588
    }
   },
@@ -59762,7 +59770,7 @@
     "limewire.com"
    ],
    "order": {
-    "catalog": 1073,
+    "catalog": 1081,
     "library": 452
    }
   },
@@ -59823,7 +59831,7 @@
     "online-video-cutter.com"
    ],
    "order": {
-    "catalog": 782,
+    "catalog": 788,
     "library": 653
    }
   },
@@ -59884,7 +59892,7 @@
     "dzine.ai"
    ],
    "order": {
-    "catalog": 1013,
+    "catalog": 1021,
     "library": 589
    }
   },
@@ -59945,7 +59953,7 @@
     "plask.ai"
    ],
    "order": {
-    "catalog": 1014,
+    "catalog": 1022,
     "library": 590
    }
   },
@@ -60006,7 +60014,7 @@
     "scira.app"
    ],
    "order": {
-    "catalog": 1015,
+    "catalog": 1023,
     "library": 591
    }
   },
@@ -60067,7 +60075,7 @@
     "translation2.paralink.com"
    ],
    "order": {
-    "catalog": 1033,
+    "catalog": 1041,
     "library": 607
    }
   },
@@ -60128,7 +60136,7 @@
     "academy.openai.com"
    ],
    "order": {
-    "catalog": 1127,
+    "catalog": 1135,
     "library": 677
    }
   },
@@ -60189,7 +60197,7 @@
     "zerogpt.com"
    ],
    "order": {
-    "catalog": 1128,
+    "catalog": 1136,
     "library": 678
    }
   },
@@ -60250,7 +60258,7 @@
     "andisearch.com"
    ],
    "order": {
-    "catalog": 1016,
+    "catalog": 1024,
     "library": 592
    }
   },
@@ -60311,7 +60319,7 @@
     "learning.google.com"
    ],
    "order": {
-    "catalog": 1129,
+    "catalog": 1137,
     "library": 679
    }
   },
@@ -60372,7 +60380,7 @@
     "chat.falconllm.tii.ae"
    ],
    "order": {
-    "catalog": 1017,
+    "catalog": 1025,
     "library": 593
    }
   },
@@ -60416,7 +60424,7 @@
     "www.cochrane.org"
    ],
    "order": {
-    "catalog": 1085
+    "catalog": 1093
    }
   },
   {
@@ -60459,7 +60467,7 @@
     "online.fliphtml5.com/rtffq"
    ],
    "order": {
-    "catalog": 1162
+    "catalog": 1170
    }
   },
   {
@@ -60502,7 +60510,7 @@
     "cu.edu.eg/cu.ai"
    ],
    "order": {
-    "catalog": 1163
+    "catalog": 1171
    }
   },
   {
@@ -60545,7 +60553,7 @@
     "ai.gov.eg/ar/charter"
    ],
    "order": {
-    "catalog": 1164
+    "catalog": 1172
    }
   },
   {
@@ -60604,7 +60612,7 @@
     "runwayml.com"
    ],
    "order": {
-    "catalog": 1018,
+    "catalog": 1026,
     "library": 594
    }
   },
@@ -60664,7 +60672,7 @@
     "lumalabs.ai"
    ],
    "order": {
-    "catalog": 1019,
+    "catalog": 1027,
     "library": 595
    }
   },
@@ -60724,7 +60732,7 @@
     "synthesia.io"
    ],
    "order": {
-    "catalog": 1020,
+    "catalog": 1028,
     "library": 596
    }
   },
@@ -60782,7 +60790,7 @@
     "hozifa1.blogspot.com"
    ],
    "order": {
-    "catalog": 1142,
+    "catalog": 1150,
     "library": 691
    }
   },
@@ -60842,7 +60850,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1130,
+    "catalog": 1138,
     "library": 680
    }
   },
@@ -60902,7 +60910,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1131,
+    "catalog": 1139,
     "library": 681
    }
   },
@@ -60962,7 +60970,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1132,
+    "catalog": 1140,
     "library": 682
    }
   },
@@ -61022,7 +61030,7 @@
     "udemy.com"
    ],
    "order": {
-    "catalog": 1133,
+    "catalog": 1141,
     "library": 683
    }
   },
@@ -61082,7 +61090,7 @@
     "luma.com"
    ],
    "order": {
-    "catalog": 1134,
+    "catalog": 1142,
     "library": 684
    }
   },
@@ -61142,7 +61150,7 @@
     "anthropic.com"
    ],
    "order": {
-    "catalog": 1135,
+    "catalog": 1143,
     "library": 685
    }
   },
@@ -61202,7 +61210,7 @@
     "classcentral.com"
    ],
    "order": {
-    "catalog": 1136,
+    "catalog": 1144,
     "library": 686
    }
   },
@@ -61262,7 +61270,7 @@
     "stabileo.com"
    ],
    "order": {
-    "catalog": 1074,
+    "catalog": 1082,
     "library": 615
    }
   },
@@ -61322,7 +61330,7 @@
     "dhondt.de"
    ],
    "order": {
-    "catalog": 1075,
+    "catalog": 1083,
     "library": 616
    }
   },
@@ -61382,7 +61390,7 @@
     "civilstrcalc.com"
    ],
    "order": {
-    "catalog": 1076,
+    "catalog": 1084,
     "library": 617
    }
   },
@@ -61453,7 +61461,7 @@
     "promptak.blogspot.com"
    ],
    "order": {
-    "catalog": 1137,
+    "catalog": 1145,
     "library": 687
    }
   },
@@ -61497,7 +61505,7 @@
     "promptak.blogspot.com"
    ],
    "order": {
-    "catalog": 445
+    "catalog": 451
    }
   },
   {
@@ -61538,7 +61546,7 @@
     "daad.de"
    ],
    "order": {
-    "catalog": 789
+    "catalog": 795
    }
   },
   {
@@ -61579,7 +61587,7 @@
     "profellow.com"
    ],
    "order": {
-    "catalog": 790
+    "catalog": 796
    }
   },
   {
@@ -61620,7 +61628,7 @@
     "attack.mitre.org"
    ],
    "order": {
-    "catalog": 849
+    "catalog": 855
    }
   },
   {
@@ -61662,7 +61670,7 @@
     "almentor.net"
    ],
    "order": {
-    "catalog": 358
+    "catalog": 362
    }
   },
   {
@@ -61704,7 +61712,7 @@
     "cisa.gov"
    ],
    "order": {
-    "catalog": 850
+    "catalog": 856
    }
   },
   {
@@ -61746,7 +61754,7 @@
     "unep.org"
    ],
    "order": {
-    "catalog": 728
+    "catalog": 734
    }
   },
   {
@@ -61788,7 +61796,7 @@
     "irena.org"
    ],
    "order": {
-    "catalog": 729
+    "catalog": 735
    }
   },
   {
@@ -61830,7 +61838,7 @@
     "ipcc.ch"
    ],
    "order": {
-    "catalog": 730
+    "catalog": 736
    }
   },
   {
@@ -61872,7 +61880,7 @@
     "fao.org"
    ],
    "order": {
-    "catalog": 731
+    "catalog": 737
    }
   },
   {
@@ -61914,7 +61922,7 @@
     "mastersportal.com"
    ],
    "order": {
-    "catalog": 791
+    "catalog": 797
    }
   },
   {
@@ -61956,7 +61964,7 @@
     "phdportal.com"
    ],
    "order": {
-    "catalog": 792
+    "catalog": 798
    }
   },
   {
@@ -61998,7 +62006,7 @@
     "findamasters.com"
    ],
    "order": {
-    "catalog": 793
+    "catalog": 799
    }
   },
   {
@@ -62040,7 +62048,7 @@
     "daad.eg"
    ],
    "order": {
-    "catalog": 794
+    "catalog": 800
    }
   },
   {
@@ -62082,7 +62090,7 @@
     "chevening.org"
    ],
    "order": {
-    "catalog": 373
+    "catalog": 377
    }
   },
   {
@@ -62124,7 +62132,7 @@
     "mastercardfdn.org"
    ],
    "order": {
-    "catalog": 374
+    "catalog": 378
    }
   },
   {
@@ -62166,7 +62174,7 @@
     "whc.unesco.org"
    ],
    "order": {
-    "catalog": 908
+    "catalog": 914
    }
   },
   {
@@ -62208,7 +62216,7 @@
     "mfa.gov.eg"
    ],
    "order": {
-    "catalog": 909
+    "catalog": 915
    }
   },
   {
@@ -62250,7 +62258,7 @@
     "egyptscholars.org"
    ],
    "order": {
-    "catalog": 375
+    "catalog": 379
    }
   },
   {
@@ -62292,7 +62300,7 @@
     "fulbright-egypt.org"
    ],
    "order": {
-    "catalog": 376
+    "catalog": 380
    }
   },
   {
@@ -62334,7 +62342,7 @@
     "britishcouncil.org.eg"
    ],
    "order": {
-    "catalog": 377
+    "catalog": 381
    }
   },
   {
@@ -62376,7 +62384,7 @@
     "mastersportal.com"
    ],
    "order": {
-    "catalog": 378
+    "catalog": 382
    }
   },
   {
@@ -62418,7 +62426,7 @@
     "scholars4dev.com"
    ],
    "order": {
-    "catalog": 379
+    "catalog": 383
    }
   },
   {
@@ -62495,7 +62503,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1165,
+    "catalog": 1173,
     "library": 695
    }
   },
@@ -62573,7 +62581,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1166,
+    "catalog": 1174,
     "library": 696
    }
   },
@@ -62651,7 +62659,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1167,
+    "catalog": 1175,
     "library": 697
    }
   },
@@ -62729,7 +62737,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1151,
+    "catalog": 1159,
     "library": 698
    }
   },
@@ -62807,7 +62815,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1168,
+    "catalog": 1176,
     "library": 699
    }
   },
@@ -62885,7 +62893,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1169,
+    "catalog": 1177,
     "library": 700
    }
   },
@@ -62963,7 +62971,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1170,
+    "catalog": 1178,
     "library": 701
    }
   },
@@ -63041,7 +63049,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1171,
+    "catalog": 1179,
     "library": 702
    }
   },
@@ -63119,7 +63127,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1172,
+    "catalog": 1180,
     "library": 703
    }
   },
@@ -63197,7 +63205,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1173,
+    "catalog": 1181,
     "library": 704
    }
   },
@@ -63275,7 +63283,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1174,
+    "catalog": 1182,
     "library": 705
    }
   },
@@ -63353,7 +63361,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1034,
+    "catalog": 1042,
     "library": 706
    }
   },
@@ -63431,7 +63439,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1175,
+    "catalog": 1183,
     "library": 707
    }
   },
@@ -63509,7 +63517,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1176,
+    "catalog": 1184,
     "library": 708
    }
   },
@@ -63587,7 +63595,7 @@
     "nl.wikisource.org"
    ],
    "order": {
-    "catalog": 1035,
+    "catalog": 1043,
     "library": 709
    }
   },
@@ -63665,7 +63673,7 @@
     "hi.wikisource.org"
    ],
    "order": {
-    "catalog": 1177,
+    "catalog": 1185,
     "library": 710
    }
   },
@@ -63743,7 +63751,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1178,
+    "catalog": 1186,
     "library": 711
    }
   },
@@ -63821,7 +63829,7 @@
     "aco.dlib.nyu.edu"
    ],
    "order": {
-    "catalog": 1152,
+    "catalog": 1160,
     "library": 712
    }
   },
@@ -63899,7 +63907,7 @@
     "bibalex.org"
    ],
    "order": {
-    "catalog": 1153,
+    "catalog": 1161,
     "library": 713
    }
   },
@@ -63977,7 +63985,7 @@
     "nobelprize.org"
    ],
    "order": {
-    "catalog": 1154,
+    "catalog": 1162,
     "library": 714
    }
   },
@@ -64055,7 +64063,7 @@
     "aozora.gr.jp"
    ],
    "order": {
-    "catalog": 1036,
+    "catalog": 1044,
     "library": 715
    }
   },
@@ -64133,7 +64141,7 @@
     "ctext.org"
    ],
    "order": {
-    "catalog": 1037,
+    "catalog": 1045,
     "library": 716
    }
   },
@@ -64211,7 +64219,7 @@
     "ganjoor.net"
    ],
    "order": {
-    "catalog": 1179,
+    "catalog": 1187,
     "library": 717
    }
   },
@@ -64289,7 +64297,7 @@
     "rekhta.org"
    ],
    "order": {
-    "catalog": 1180,
+    "catalog": 1188,
     "library": 718
    }
   },
@@ -64367,7 +64375,7 @@
     "wolnelektury.pl"
    ],
    "order": {
-    "catalog": 1038,
+    "catalog": 1046,
     "library": 719
    }
   },
@@ -64445,7 +64453,7 @@
     "litteraturbanken.se"
    ],
    "order": {
-    "catalog": 1039,
+    "catalog": 1047,
     "library": 720
    }
   },
@@ -64523,7 +64531,7 @@
     "projekt-gutenberg.org"
    ],
    "order": {
-    "catalog": 1040,
+    "catalog": 1048,
     "library": 721
    }
   },
@@ -64601,7 +64609,7 @@
     "gallica.bnf.fr"
    ],
    "order": {
-    "catalog": 1155,
+    "catalog": 1163,
     "library": 722
    }
   },
@@ -64679,7 +64687,7 @@
     "europeana.eu"
    ],
    "order": {
-    "catalog": 1156,
+    "catalog": 1164,
     "library": 723
    }
   },
@@ -64757,7 +64765,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1157,
+    "catalog": 1165,
     "library": 724
    }
   },
@@ -64835,7 +64843,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1181,
+    "catalog": 1189,
     "library": 725
    }
   },
@@ -64913,7 +64921,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1041,
+    "catalog": 1049,
     "library": 726
    }
   },
@@ -64991,7 +64999,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1042,
+    "catalog": 1050,
     "library": 727
    }
   },
@@ -65069,7 +65077,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1043,
+    "catalog": 1051,
     "library": 728
    }
   },
@@ -65147,7 +65155,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1158,
+    "catalog": 1166,
     "library": 729
    }
   },
@@ -65225,7 +65233,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1044,
+    "catalog": 1052,
     "library": 730
    }
   },
@@ -65303,7 +65311,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1045,
+    "catalog": 1053,
     "library": 731
    }
   },
@@ -65381,7 +65389,7 @@
     "standardebooks.org"
    ],
    "order": {
-    "catalog": 1046,
+    "catalog": 1054,
     "library": 732
    }
   },
@@ -65459,7 +65467,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1182,
+    "catalog": 1190,
     "library": 733
    }
   },
@@ -65537,7 +65545,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1183,
+    "catalog": 1191,
     "library": 734
    }
   },
@@ -65615,7 +65623,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1184,
+    "catalog": 1192,
     "library": 735
    }
   },
@@ -65693,7 +65701,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1185,
+    "catalog": 1193,
     "library": 736
    }
   },
@@ -65771,7 +65779,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1047,
+    "catalog": 1055,
     "library": 737
    }
   },
@@ -65849,7 +65857,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1048,
+    "catalog": 1056,
     "library": 738
    }
   },
@@ -65927,7 +65935,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1049,
+    "catalog": 1057,
     "library": 739
    }
   },
@@ -66005,7 +66013,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1186,
+    "catalog": 1194,
     "library": 740
    }
   },
@@ -66083,7 +66091,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1187,
+    "catalog": 1195,
     "library": 741
    }
   },
@@ -66161,7 +66169,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1159,
+    "catalog": 1167,
     "library": 742
    }
   },
@@ -66239,7 +66247,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1188,
+    "catalog": 1196,
     "library": 743
    }
   },
@@ -66317,7 +66325,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1189,
+    "catalog": 1197,
     "library": 744
    }
   },
@@ -66395,7 +66403,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1190,
+    "catalog": 1198,
     "library": 745
    }
   },
@@ -66473,7 +66481,7 @@
     "ar.wikisource.org"
    ],
    "order": {
-    "catalog": 1160,
+    "catalog": 1168,
     "library": 746
    }
   },
@@ -66551,7 +66559,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1191,
+    "catalog": 1199,
     "library": 747
    }
   },
@@ -66629,7 +66637,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1192,
+    "catalog": 1200,
     "library": 748
    }
   },
@@ -66707,7 +66715,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1193,
+    "catalog": 1201,
     "library": 749
    }
   },
@@ -66785,7 +66793,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1194,
+    "catalog": 1202,
     "library": 750
    }
   },
@@ -66863,7 +66871,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1195,
+    "catalog": 1203,
     "library": 751
    }
   },
@@ -66941,7 +66949,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1196,
+    "catalog": 1204,
     "library": 752
    }
   },
@@ -67019,7 +67027,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1050,
+    "catalog": 1058,
     "library": 753
    }
   },
@@ -67097,7 +67105,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1051,
+    "catalog": 1059,
     "library": 754
    }
   },
@@ -67175,7 +67183,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1052,
+    "catalog": 1060,
     "library": 755
    }
   },
@@ -67253,7 +67261,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1053,
+    "catalog": 1061,
     "library": 756
    }
   },
@@ -67331,7 +67339,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1054,
+    "catalog": 1062,
     "library": 757
    }
   },
@@ -67409,7 +67417,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1055,
+    "catalog": 1063,
     "library": 758
    }
   },
@@ -67487,7 +67495,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1056,
+    "catalog": 1064,
     "library": 759
    }
   },
@@ -67565,7 +67573,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1057,
+    "catalog": 1065,
     "library": 760
    }
   },
@@ -67643,7 +67651,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1197,
+    "catalog": 1205,
     "library": 761
    }
   },
@@ -67721,7 +67729,7 @@
     "safahat.org"
    ],
    "order": {
-    "catalog": 1198,
+    "catalog": 1206,
     "library": 762
    }
   },
@@ -67799,7 +67807,7 @@
     "gutenberg.org"
    ],
    "order": {
-    "catalog": 1199,
+    "catalog": 1207,
     "library": 763
    }
   },
@@ -67877,7 +67885,7 @@
     "arabicfiction.org"
    ],
    "order": {
-    "catalog": 1161,
+    "catalog": 1169,
     "library": 764
    }
   },
@@ -67955,7 +67963,7 @@
     "librivox.org"
    ],
    "order": {
-    "catalog": 1200,
+    "catalog": 1208,
     "library": 765
    }
   },
@@ -67997,7 +68005,7 @@
     "raphael.app"
    ],
    "order": {
-    "catalog": 1021
+    "catalog": 1029
    }
   },
   {
@@ -68038,7 +68046,7 @@
     "chat.qwen.ai"
    ],
    "order": {
-    "catalog": 1022
+    "catalog": 1030
    }
   },
   {
@@ -68079,7 +68087,7 @@
     "answerthepublic.com"
    ],
    "order": {
-    "catalog": 548
+    "catalog": 554
    }
   },
   {
@@ -68120,7 +68128,7 @@
     "quizlet.com"
    ],
    "order": {
-    "catalog": 1138
+    "catalog": 1146
    }
   },
   {
@@ -68161,7 +68169,7 @@
     "v0.dev"
    ],
    "order": {
-    "catalog": 1077
+    "catalog": 1085
    }
   },
   {
@@ -68202,7 +68210,7 @@
     "play.google.com"
    ],
    "order": {
-    "catalog": 1058
+    "catalog": 1066
    }
   },
   {
@@ -68243,7 +68251,7 @@
     "play.google.com"
    ],
    "order": {
-    "catalog": 1059
+    "catalog": 1067
    }
   },
   {
@@ -68284,7 +68292,7 @@
     "play.google.com"
    ],
    "order": {
-    "catalog": 1023
+    "catalog": 1031
    }
   },
   {
@@ -68327,7 +68335,7 @@
     }
    },
    "order": {
-    "catalog": 119
+    "catalog": 1209
    }
   },
   {
@@ -68370,17 +68378,345 @@
     }
    },
    "order": {
-    "catalog": 120
+    "catalog": 1210
+   }
+  },
+  {
+   "eid": "UNI-12",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "UNI",
+     "sub": "أدلة الجامعات",
+     "name": "يوني رانك",
+     "url": "https://www.4icu.org/",
+     "desc": "دليل غير رسمي لأكثر من ١٣ ألف جامعة في العالم: ترتيب حسب الحضور الرقمي، بيانات الاتصال والموقع، والاعتماد المعلن لكل جامعة. التصفح مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "دليل",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "uniRank (4icu.org)",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "UNI-12",
+     "secn": 5,
+     "tags": [
+      "أدلة الجامعات",
+      "دليل",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "4icu.org"
+   ],
+   "order": {
+    "catalog": 339
+   }
+  },
+  {
+   "eid": "UNI-13",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "UNI",
+     "sub": "تصنيفات الجامعات",
+     "name": "تصنيف QS",
+     "url": "https://www.topuniversities.com/",
+     "desc": "تصنيف QS العالمي للجامعات مع منهجية معلنة، وبحث بالدولة والتخصص، وأدلة عن الدراسة في الخارج. التصفح والاطلاع على التصنيفات مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "QS World University Rankings",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "UNI-13",
+     "secn": 5,
+     "tags": [
+      "تصنيفات الجامعات",
+      "مرجع",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "topuniversities.com"
+   ],
+   "order": {
+    "catalog": 340
+   }
+  },
+  {
+   "eid": "UNI-14",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "UNI",
+     "sub": "تصنيفات الجامعات",
+     "name": "التصنيف الأكاديمي لجامعات العالم",
+     "url": "https://www.shanghairanking.com/",
+     "desc": "التصنيف الأكاديمي الصيني (شانغهاي) للجامعات عالميًا، بمنهجية قائمة على مخرجات البحث والجوائز. التصنيفات والمنهجية متاحة مجانًا.",
+     "country": "CN",
+     "lang": "multi",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "ShanghaiRanking (ARWU)",
+     "cost_ar": "مجاني",
+     "country_ar": "الصين",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "UNI-14",
+     "secn": 5,
+     "tags": [
+      "تصنيفات الجامعات",
+      "مرجع",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "shanghairanking.com"
+   ],
+   "order": {
+    "catalog": 341
+   }
+  },
+  {
+   "eid": "UNI-15",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "UNI",
+     "sub": "صحافة التعليم العالي",
+     "name": "يونيفرسيتي وورلد نيوز",
+     "url": "https://www.universityworldnews.com/",
+     "desc": "صحيفة إلكترونية متخصصة في أخبار وسياسات التعليم العالي عالميًا وإقليميًا، مجانية بالكامل. مفيدة لمتابعة تغيرات القبول والاعتماد والتمويل.",
+     "country": "global",
+     "lang": "multi",
+     "type": "صحافة",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "University World News",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "UNI-15",
+     "secn": 5,
+     "tags": [
+      "صحافة التعليم العالي",
+      "صحافة",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "universityworldnews.com"
+   ],
+   "order": {
+    "catalog": 342
+   }
+  },
+  {
+   "eid": "SME-10",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "SME",
+     "sub": "مراجع وسياسات",
+     "name": "البنك الدولي — المشروعات الصغيرة",
+     "url": "https://www.worldbank.org/en/topic/smallandmediumenterprises",
+     "desc": "صفحة البنك الدولي المتخصصة في المشروعات الصغيرة والمتوسطة: تقارير، بيانات، وأدلة سياسات حول التمويل وبيئة الأعمال. مجانية.",
+     "country": "global",
+     "lang": "multi",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "World Bank SME Topic",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "SME-10",
+     "secn": 10,
+     "tags": [
+      "مراجع وسياسات",
+      "جهة دولية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "worldbank.org"
+   ],
+   "order": {
+    "catalog": 405
+   }
+  },
+  {
+   "eid": "SME-11",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "SME",
+     "sub": "جهات دعم رسمية",
+     "name": "برنامج الأمم المتحدة الإنمائي — مصر",
+     "url": "https://www.undp.org/ar/egypt",
+     "desc": "مكتب الأمم المتحدة الإنمائي في مصر: برامج دعم المشروعات والتمكين الاقتصادي وريادة الأعمال، وتقارير تنمية، وفرص شراكة وتدريب. المحتوى والتقديم على البرامج مجاني.",
+     "country": "EG",
+     "lang": "ar",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "UNDP Egypt",
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "SME-11",
+     "secn": 10,
+     "tags": [
+      "جهات دعم رسمية",
+      "جهة دولية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "undp.org"
+   ],
+   "order": {
+    "catalog": 406
+   }
+  },
+  {
+   "eid": "STAT-11",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "STAT",
+     "sub": "قواعد بيانات مفتوحة",
+     "name": "بيانات صندوق النقد الدولي",
+     "url": "https://www.imf.org/en/Data",
+     "desc": "قواعد بيانات صندوق النقد الدولي: مؤشرات اقتصادية ومالية عالمية، توقعات، وإحصاءات مالية حكومية، مع تنزيل مجاني.",
+     "country": "global",
+     "lang": "multi",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "IMF Data",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "STAT-11",
+     "secn": 21,
+     "tags": [
+      "قواعد بيانات مفتوحة",
+      "جهة دولية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "imf.org"
+   ],
+   "order": {
+    "catalog": 928
+   }
+  },
+  {
+   "eid": "STAT-12",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "STAT",
+     "sub": "بيانات الطاقة",
+     "name": "وكالة الطاقة الدولية",
+     "url": "https://www.iea.org/",
+     "desc": "وكالة الطاقة الدولية: إحصاءات إنتاج واستهلاك الطاقة عالميًا، تقارير أسواق الطاقة، وسياسات، ببيانات مجانية قابلة للتنزيل.",
+     "country": "global",
+     "lang": "multi",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "IEA",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "متعدد اللغات",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23",
+     "id": "STAT-12",
+     "secn": 21,
+     "tags": [
+      "بيانات الطاقة",
+      "جهة دولية",
+      "مجاني"
+     ]
+    }
+   },
+   "links": [
+    "iea.org"
+   ],
+   "order": {
+    "catalog": 929
    }
   }
  ],
  "counts": {
-  "entries": 1203,
+  "entries": 1211,
   "library_records": 766,
-  "catalog_records": 1203,
+  "catalog_records": 1211,
   "matched_exact": 762,
   "matched_by_name": 4,
   "library_only": 0,
-  "shared_link_groups": 20
+  "shared_link_groups": 21
  }
 }
