@@ -3282,7 +3282,9 @@
     "BOOK-129",
     "BOOK-130",
     "BOOK-131",
-    "BOOK-132"
+    "BOOK-132",
+    "BOOK-0133",
+    "BOOK-0134"
    ]
   }
  },
@@ -68284,12 +68286,98 @@
    "order": {
     "catalog": 1023
    }
+  },
+  {
+   "eid": "BOOK-0133",
+   "origin": "catalog",
+   "match": null,
+   "links": [
+    "journal.alrefak.edu.ly"
+   ],
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "الرفاق للمعرفة",
+     "url": "https://journal.alrefak.edu.ly/",
+     "desc": "مجلة نصف سنوية محكمة من جامعة الرفاق (طرابلس، ليبيا)، عربية وإنجليزية، في العلوم التطبيقية والإنسانية والاقتصاد والإدارة. كل مقال له DOI على Crossref وكل عدد محفوظ على Zenodo، والوصول مجاني بلا حساب برخصة CC BY 4.0 وبلا أي رسوم على الباحث. تنبيه: مصنفة في الربع D في دليل المجلات الليبية 2025 و2026، وليست في DOAJ ولا Scopus ولا Web of Science.",
+     "country": "global",
+     "lang": "ar",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "Alrefak Journal for Knowledge",
+     "id": "BOOK-0133",
+     "secn": 17,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "مصادر مكتبة الدراسات",
+      "مرجع",
+      "مجاني"
+     ],
+     "studies_page": "business",
+     "studies_title": "مكتبة الدراسات — إدارة الأعمال",
+     "added": "2026-12-23"
+    }
+   },
+   "order": {
+    "catalog": 119
+   }
+  },
+  {
+   "eid": "BOOK-0134",
+   "origin": "catalog",
+   "match": null,
+   "links": [
+    "hiast-cie.sy"
+   ],
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "مصادر مكتبة الدراسات",
+     "name": "توظيف الذكاء الاصطناعي في البحث العلمي",
+     "url": "https://www.hiast-cie.sy/using_ai_in_research",
+     "desc": "كتيّب ٧٢ صفحة من مركز الابتكار والريادة بالمعهد العالي للعلوم التطبيقية والتكنولوجيا (دمشق، ديسمبر ٢٠٢٦): هندسة الأوامر والسياق، ولغة الباحث ومراجعة الإنجليزية مع الحفاظ على صوته، وتطبيقات بحثية، والإذن وسرية المواد، والإفصاح والتشابه. تحميل مجاني بدون حساب، ومفيش ترخيص مفتوح معلن فالاستخدام بالربط للقراءة والاستشهاد.",
+     "country": "global",
+     "lang": "ar",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "Using AI in Research (HIAST-CIE, 2026)",
+     "id": "BOOK-0134",
+     "secn": 17,
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "مصادر مكتبة الدراسات",
+      "مرجع",
+      "مجاني"
+     ],
+     "studies_page": "ai",
+     "studies_title": "مكتبة الدراسات — الذكاء الاصطناعي",
+     "added": "2026-12-23"
+    }
+   },
+   "order": {
+    "catalog": 120
+   }
   }
  ],
  "counts": {
-  "entries": 1201,
+  "entries": 1203,
   "library_records": 766,
-  "catalog_records": 1201,
+  "catalog_records": 1203,
   "matched_exact": 762,
   "matched_by_name": 4,
   "library_only": 0,
