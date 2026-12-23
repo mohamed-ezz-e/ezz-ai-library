@@ -36,6 +36,9 @@ import sys
 
 CANON = 'data/canonical.json'
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from check_dupes import norm_name as dup_name  # noqa: E402  (library-wide duplicate guard)
+
 
 def norm(u):
     u = (u or '').strip().lower()
@@ -81,12 +84,16 @@ def apply_batch(batch_path):
 
     entries = {e['eid']: e for e in canon['entries']}
     taken = set()
+    taken_names = set()
     for e in canon['entries']:
         for rec in e['views'].values():
             if rec.get('url'):
                 taken.add(norm(rec['url']))
             if rec.get('u'):
                 taken.add(norm(rec['u']))
+            nm = rec.get('name') or rec.get('n') or rec.get('en')
+            if nm:
+                taken_names.add(dup_name(nm))
 
     # optional: new subcategories declared by the batch (library view only)
     for sub in batch.get('new_subs', []):
@@ -116,11 +123,18 @@ def apply_batch(batch_path):
         else:
             order.insert(last + 1, eid)
 
-    added, skipped = [], []
+    added, skipped, skipped_names = [], [], []
     for item in batch['items']:
         url = item['url']
         if norm(url) in taken:
             skipped.append(url)
+            continue
+        names = [item['cat'].get('name'), item['cat'].get('en')]
+        if item.get('lib'):
+            names += [item['lib'].get('n'), item['lib'].get('name'), item['lib'].get('e')]
+        hit_name = next((dup_name(n) for n in names if n and dup_name(n) in taken_names), None)
+        if hit_name:
+            skipped_names.append((url, item['cat'].get('en') or item['cat'].get('name')))
             continue
         sec = item['cat']['sec']
         maxnum[sec] += 1
@@ -152,6 +166,9 @@ def apply_batch(batch_path):
         entries[eid] = entry
         canon['entries'].append(entry)
         taken.add(norm(url))
+        for n in (cat.get('name'), cat.get('en'), (lib or {}).get('n'), (lib or {}).get('e')):
+            if n:
+                taken_names.add(dup_name(n))
 
         insert_after_block(canon['views']['catalog']['order'], eid, sec, 'catalog')
         if lib:
@@ -164,11 +181,14 @@ def apply_batch(batch_path):
 
     open(CANON, 'w', encoding='utf-8').write(json.dumps(canon, ensure_ascii=False, indent=1))
 
-    print('added %d, skipped %d (already present)' % (len(added), len(skipped)))
+    print('added %d, skipped %d (already present), blocked %d (duplicate name)'
+          % (len(added), len(skipped), len(skipped_names)))
     for eid, en in added:
         print('  +', eid, en)
     for u in skipped:
         print('  = already there:', u)
+    for u, nm in skipped_names:
+        print('  x duplicate name (%s): %s' % (nm, u))
     return 0
 
 
