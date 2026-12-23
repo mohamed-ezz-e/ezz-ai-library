@@ -22,19 +22,19 @@
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 1107,
+    "records": 1117,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 982,
+    "verified": 992,
     "checked": 125,
     "pending_links": 54,
-    "link_works": 1085,
+    "link_works": 1095,
     "link_review": 21,
     "link_down": 1,
-    "cost_free": 640,
-    "cost_free_partial": 323,
+    "cost_free": 649,
+    "cost_free_partial": 324,
     "cost_paid": 30,
     "cost_conditional": 12,
     "cost_unknown": 102,
@@ -53,8 +53,8 @@
   },
   "reconcile": {
     "library_resources": 699,
-    "catalog_records": 1107,
-    "catalog_distinct_links": 1087,
+    "catalog_records": 1117,
+    "catalog_distinct_links": 1097,
     "exact_link_matches": 695,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
@@ -64,16 +64,16 @@
       "قوالب تقييم الأداء"
     ],
     "library_only": 0,
-    "catalog_only": 392,
-    "catalog_only_entries": 408,
-    "shared_link_groups": 11,
+    "catalog_only": 402,
+    "catalog_only_entries": 418,
+    "shared_link_groups": 12,
     "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
   },
   "pulse": {
     "window_start": "2026-12-17",
     "window_end": "2026-12-23",
-    "added_7d": 312,
+    "added_7d": 322,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
