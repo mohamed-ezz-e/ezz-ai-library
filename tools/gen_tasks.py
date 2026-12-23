@@ -72,7 +72,7 @@ def main():
             '<link rel="canonical" href="https://ezz-library.pages.dev/tasks.html">'
             '<link rel="stylesheet" href="fonts.css"><style>%s</style></head><body>'
             '<header class="hdr"><div class="wrap"><a href="index.html">→ مكتبة عز</a><h1>ابدأ من مهمتك</h1></div></header>'
-            '<main class="wrap"><p class="intro">اختار اللي عايز تعمله، وهتلاقي ٣ أدوات مجانية من المكتبة تخلصه بيها.</p>%s</main></body></html>\n') % (CSS, ''.join(blocks))
+            '<main class="wrap"><p class="intro">اختار اللي عايز تعمله، وهتلاقي ٣ أدوات مجانية من المكتبة تخلصه بيها.</p>%s</main><script src="count.js"></script></body></html>\n') % (CSS, ''.join(blocks))
     open('tasks.html', 'w', encoding='utf-8').write(html)
     print('tasks.html written: %d tasks' % len(blocks))
     return 0
