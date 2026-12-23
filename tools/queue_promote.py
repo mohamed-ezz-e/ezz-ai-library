@@ -80,6 +80,16 @@ def entry_for(slot, dt, now):
     # every post on the page ends with the group line, including a slot queued
     # before that rule existed; with_group_line never adds it twice
     desc = with_group_line(desc)
+    # The caption quotes library totals. Refresh them from the data at the moment
+    # the slot is promoted, so a slot queued days ago can never reach the page
+    # with yesterday's numbers (a cached feed once posted 764 while the library
+    # had 944). Never trust a number stored in the slot itself.
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+        from sync_queue_numbers import numbers as _numbers, rewrite as _rewrite, with_date_line as _dated
+        desc = _dated(_rewrite(desc, _numbers()), now.astimezone(CAIRO).strftime('%Y-%m-%d'))
+    except Exception as exc:  # never block a post on the refresh; check_canonical catches drift
+        print('warning: caption numbers not refreshed: %s' % exc)
     return {
         'guid': slot['guid'],
         'title': (slot.get('title') or '').strip() or 'مكتبة عز للذكاء الاصطناعي',
