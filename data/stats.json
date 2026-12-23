@@ -8,33 +8,33 @@
     "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
   "library": {
-    "resources": 593,
+    "resources": 586,
     "sections": 12,
     "subcategories": 102,
     "free_share": 100,
-    "free_basis_ar": "كل الـ٥٩٣ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
+    "free_basis_ar": "كل الـ٥٨٦ مورد في المكتبة الرئيسية مجانية الاستخدام؛ المكتبة ما بتنشرش أدوات مدفوعة فقط. الخطة المدفوعة الاختيارية مش بتلغي المجانية.",
     "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٢ مكتبة متخصصة",
     "updated": "2026-12-20",
     "ui_sections": 16,
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 1002,
+    "records": 986,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 875,
-    "checked": 127,
+    "verified": 861,
+    "checked": 125,
     "pending_links": 54,
-    "link_works": 980,
+    "link_works": 964,
     "link_review": 21,
     "link_down": 1,
-    "cost_free": 607,
-    "cost_free_partial": 246,
+    "cost_free": 596,
+    "cost_free_partial": 242,
     "cost_paid": 33,
     "cost_conditional": 12,
-    "cost_unknown": 104,
+    "cost_unknown": 103,
     "scope_ar": "الفهرس الشامل: تعليم وتدريب ومنح ووظائف وقانون واستثمار في ٢٦ قسمًا",
     "built": "2026-12-15",
     "daily": {
@@ -49,10 +49,10 @@
     "last_check_ar": "٢٢ ديسمبر ٢٠٢٦"
   },
   "reconcile": {
-    "library_resources": 593,
-    "catalog_records": 1002,
-    "catalog_distinct_links": 958,
-    "exact_link_matches": 589,
+    "library_resources": 586,
+    "catalog_records": 986,
+    "catalog_distinct_links": 954,
+    "exact_link_matches": 582,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -61,8 +61,8 @@
       "قوالب تقييم الأداء"
     ],
     "library_only": 0,
-    "catalog_only": 387,
-    "catalog_only_entries": 409,
+    "catalog_only": 384,
+    "catalog_only_entries": 400,
     "shared_link_groups": 14,
     "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
@@ -70,7 +70,7 @@
   "pulse": {
     "window_start": "2026-12-16",
     "window_end": "2026-12-22",
-    "added_7d": 250,
+    "added_7d": 243,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
@@ -91,7 +91,7 @@
   },
   "libraries": {
     "count": 16,
-    "resources": 810,
+    "resources": 803,
     "subcategories": 134,
     "note_ar": "الـ16 مكتبة: ١١ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
     "breakdown": [
@@ -99,7 +99,7 @@
         "id": "core",
         "name_ar": "المكتبات الأساسية",
         "libraries": 12,
-        "resources": 593,
+        "resources": 586,
         "subcategories": 102,
         "source": "data/canonical.json"
       },

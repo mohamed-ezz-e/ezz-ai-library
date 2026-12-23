@@ -82,16 +82,16 @@ def main(root):
           and all(k in cat['records'][0] for k in ('id', 'sec', 'name', 'url', 'cost', 'status3')))
 
     expect = {
-        ('library', 'resources'): 593, ('library', 'sections'): 12, ('library', 'subcategories'): 102,
+        ('library', 'resources'): 586, ('library', 'sections'): 12, ('library', 'subcategories'): 102,
         # the totals the cover and the captions show: every library, not just the main one
-        ('libraries', 'count'): 16, ('libraries', 'resources'): 810, ('libraries', 'subcategories'): 134,
-        ('catalog', 'records'): 1002, ('catalog', 'sections'): 26, ('catalog', 'sections_live'): 26,
-        ('catalog', 'sections_partial'): 0, ('catalog', 'verified'): 875, ('catalog', 'checked'): 127,
-        ('catalog', 'link_works'): 980, ('catalog', 'link_review'): 21, ('catalog', 'link_down'): 1,
-        ('catalog', 'cost_free'): 607, ('catalog', 'cost_paid'): 33,
-        ('reconcile', 'exact_link_matches'): 589, ('reconcile', 'matched_by_name_only'): 4,
-        ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 387,
-        ('reconcile', 'catalog_only_entries'): 409, ('reconcile', 'catalog_distinct_links'): 958,
+        ('libraries', 'count'): 16, ('libraries', 'resources'): 803, ('libraries', 'subcategories'): 134,
+        ('catalog', 'records'): 986, ('catalog', 'sections'): 26, ('catalog', 'sections_live'): 26,
+        ('catalog', 'sections_partial'): 0, ('catalog', 'verified'): 861, ('catalog', 'checked'): 125,
+        ('catalog', 'link_works'): 964, ('catalog', 'link_review'): 21, ('catalog', 'link_down'): 1,
+        ('catalog', 'cost_free'): 596, ('catalog', 'cost_paid'): 33,
+        ('reconcile', 'exact_link_matches'): 582, ('reconcile', 'matched_by_name_only'): 4,
+        ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 384,
+        ('reconcile', 'catalog_only_entries'): 400, ('reconcile', 'catalog_distinct_links'): 954,
         ('studies', 'sources'): 70, ('studies', 'prompts'): 71, ('studies', 'tools'): 15,
         ('studies', 'fields'): 5,
     }
