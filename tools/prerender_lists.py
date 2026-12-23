@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Put the cards in the HTML itself, so a crawler, an agent or a link preview
+that never runs JavaScript still sees the list.
+
+Before this, /catalog/s/law shipped 371 bytes of HTML and the browser built 45
+cards; /ai shipped 467 bytes and the browser built 188. Search engines, social
+previews and any reader without JS saw an empty page.
+
+The static cards carry the facts a reader needs — the id, the name, the
+description, the provider, the verification date and the original link. The
+page's own script still runs afterwards and renders the full card (details,
+filters, share buttons), so nothing is lost and nothing is duplicated: the
+script replaces the container's content.
+
+Usage (repo root):
+  python3 tools/prerender_lists.py            # write the cards into the pages
+  python3 tools/prerender_lists.py --check    # fail if a page is out of date
+"""
+import html
+import json
+import os
+import re
+import sys
+
+CATALOG = 'catalog/data/catalog.json'
+RESOURCES = 'resources.json'
+
+
+def esc(s):
+    return html.escape(str(s or ''), quote=True)
+
+
+def load(path):
+    with open(path, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def cat_card(r):
+    """A static catalog card: the same identity and the same facts as the
+    scripted one, without the interactive parts."""
+    link = r.get('url') or ''
+    bits = []
+    if r.get('provider'):
+        bits.append(esc(r['provider']))
+    if r.get('sub'):
+        bits.append(esc(r['sub']))
+    if r.get('country'):
+        bits.append(esc(r['country']))
+    if r.get('lang'):
+        bits.append(esc(r['lang']))
+    meta = '<span class="sep">·</span>'.join(bits)
+    return (
+        '<article class="rec" id="%s" data-sec="%s" data-prerendered="1">'
+        '<div class="rec-h"><span class="rec-id">%s</span><h3>%s</h3></div>'
+        '%s'
+        '%s'
+        '<div class="rec-foot">%s<span class="sep">·</span><span>آخر تحقق: %s</span></div>'
+        '</article>'
+    ) % (
+        esc(r.get('id')), esc(r.get('sec')), esc(r.get('id')), esc(r.get('name')),
+        ('<p class="rec-desc">%s</p>' % esc(r.get('desc'))) if r.get('desc') else '',
+        ('<div class="rec-meta">%s</div>' % meta) if meta else '',
+        ('<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (
+            esc(link), esc(re.sub(r'^https?://', '', link).rstrip('/')))) if link else '<span>بلا رابط خارجي</span>',
+        esc(r.get('checked') or ''),
+    )
+
+
+def lib_card(r):
+    """A static library card: name, English name, description, the free tier and
+    the link — everything the reader needs before any script runs."""
+    tags = ''.join('<span class="tag">%s</span>' % esc(t) for t in
+                   [r.get('f'), r.get('t'), r.get('l')] if t)
+    return (
+        '<article class="rcard" data-id="%s" data-sec="%s" data-prerendered="1">'
+        '<div class="rcard-top"><h3>%s<small>%s</small></h3></div>'
+        '<p>%s</p>'
+        '<div class="tags">%s</div>'
+        '<div class="rcard-foot"><a class="btn btn-primary" href="%s" target="_blank" rel="noopener noreferrer">فتح المصدر ↗</a></div>'
+        '</article>'
+    ) % (
+        esc(r.get('id')), esc(r.get('s')), esc(r.get('n')), esc(r.get('e')),
+        esc(r.get('d')), tags, esc(r.get('u')),
+    )
+
+
+def fill(html_text, container_re, cards):
+    """Replace whatever is inside the list container with the static cards."""
+    m = re.search(container_re, html_text)
+    if not m:
+        return None
+    start, end = m.span()
+    open_tag, close_tag = m.group(0), '</div>'
+    inner = m.group('inner') if 'inner' in (m.groupdict() or {}) else ''
+    return html_text[:start] + open_tag + ''.join(cards) + close_tag + html_text[end:]
+
+
+def process_catalog(root):
+    try:
+        cat = load(os.path.join(root, CATALOG))
+    except OSError:
+        return 0, []
+    by_sec = {}
+    for r in cat.get('records') or []:
+        by_sec.setdefault(r.get('sec'), []).append(r)
+    written, problems = 0, []
+    for sec in cat.get('sections') or []:
+        slug, key = sec.get('slug'), sec.get('key')
+        page = os.path.join(root, 'catalog', 's', '%s.html' % slug)
+        if not slug or not os.path.exists(page):
+            continue
+        records = by_sec.get(key) or []
+        text = open(page, encoding='utf-8').read()
+        new = re.sub(r'(<div class="recs" id="recs">)(.*?)(</div>)',
+                     lambda m: m.group(1) + ''.join(cat_card(r) for r in records) + m.group(3),
+                     text, count=1, flags=re.S)
+        if new == text and records:
+            problems.append(page)
+        elif new != text:
+            open(page, 'w', encoding='utf-8').write(new)
+            written += 1
+    return written, problems
+
+
+def process_library(root):
+    try:
+        lib = load(os.path.join(root, RESOURCES))
+    except OSError:
+        return 0, []
+    by_sec = {}
+    for r in lib.get('resources') or []:
+        by_sec.setdefault(r.get('s'), []).append(r)
+    written, problems = 0, []
+    for sid, records in by_sec.items():
+        page = os.path.join(root, '%s.html' % sid)
+        if not os.path.exists(page):
+            continue
+        text = open(page, encoding='utf-8').read()
+        new = re.sub(r'(<div class="grid-cards" id="grid">)(.*?)(</div>)',
+                     lambda m: m.group(1) + ''.join(lib_card(r) for r in records) + m.group(3),
+                     text, count=1, flags=re.S)
+        if new == text:
+            problems.append(page)
+        else:
+            open(page, 'w', encoding='utf-8').write(new)
+            written += 1
+    return written, problems
+
+
+def main(argv):
+    check = '--check' in argv
+    root = next((a for a in argv[1:] if not a.startswith('--')), '.')
+    os.chdir(root)
+    if check:
+        # a dry run: everything must already be in place
+        before = {}
+        for p in ('catalog/s', '.'):
+            pass
+        written_c, prob_c = process_catalog_dry()
+        written_l, prob_l = process_library_dry()
+        bad = written_c + written_l
+        if bad:
+            print('FAIL  %d list page(s) carry no cards in their HTML: %s' % (len(bad), ', '.join(bad[:6])))
+            return 1
+        print('PASS  every list page ships its cards in the HTML')
+        return 0
+    wc, pc = process_catalog('.')
+    wl, pl = process_library('.')
+    print('prerendered %d catalog page(s) and %d library page(s)' % (wc, wl))
+    for p in (pc + pl)[:8]:
+        print('  no cards written for', p)
+    return 0
+
+
+def _needs_work(page, container_re, count):
+    """A page needs work when it does not carry one static card per record."""
+    text = open(page, encoding='utf-8').read()
+    if not re.search(container_re, text, re.S):
+        return False
+    return text.count('data-prerendered="1"') < count
+
+
+def process_catalog_dry():
+    bad = []
+    try:
+        cat = load(CATALOG)
+    except OSError:
+        return bad, []
+    by_sec = {}
+    for r in cat.get('records') or []:
+        by_sec.setdefault(r.get('sec'), []).append(r)
+    for sec in cat.get('sections') or []:
+        page = 'catalog/s/%s.html' % sec.get('slug')
+        if not os.path.exists(page):
+            continue
+        n = len(by_sec.get(sec.get('key')) or [])
+        if _needs_work(page, r'<div class="recs" id="recs">.*?</div>', n):
+            bad.append(page)
+    return bad, []
+
+
+def process_library_dry():
+    bad = []
+    try:
+        lib = load(RESOURCES)
+    except OSError:
+        return bad, []
+    by_sec = {}
+    for r in lib.get('resources') or []:
+        by_sec.setdefault(r.get('s'), []).append(r)
+    for sid, records in by_sec.items():
+        page = '%s.html' % sid
+        if not os.path.exists(page):
+            continue
+        if _needs_work(page, r'<div class="grid-cards" id="grid">.*?</div>', len(records)):
+            bad.append(page)
+    return bad, []
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

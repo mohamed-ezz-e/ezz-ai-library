@@ -67,12 +67,13 @@ def main():
         blocks.append('<section class="task"><h2>%s</h2><div class="sub">%s — ٣ أدوات مختارة من المكتبة</div><div class="tools">%s</div></section>' % (title, sub, ''.join(cards)))
     html = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' https:; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https:; connect-src \'self\' https:; font-src \'self\' data:; object-src \'none\'; base-uri \'self\'; form-action \'self\'">'
             '<title>ابدأ من مهمتك | مكتبة عز للذكاء الاصطناعي</title>'
             '<meta name="description" content="اختار مهمتك وهاتها في ٣ أدوات مجانية من المكتبة.">'
             '<link rel="canonical" href="https://ezz-library.pages.dev/tasks.html">'
-            '<link rel="stylesheet" href="fonts.css"><style>%s</style></head><body>'
+            '<link rel="stylesheet" href="fonts.css"><style>%s</style></head><body><a class="skip" href="#main">تخطي إلى المحتوى</a>'
             '<header class="hdr"><div class="wrap"><a href="index.html">→ مكتبة عز</a><h1>ابدأ من مهمتك</h1></div></header>'
-            '<main class="wrap"><p class="intro">اختار اللي عايز تعمله، وهتلاقي ٣ أدوات مجانية من المكتبة تخلصه بيها.</p>%s</main><script src="count.js"></script></body></html>\n') % (CSS, ''.join(blocks))
+            '<main class="wrap" id="main"><p class="intro">اختار اللي عايز تعمله، وهتلاقي ٣ أدوات مجانية من المكتبة تخلصه بيها.</p>%s</main><script src="count.js"></script><script src="a11y.js" defer></script></body></html>\n') % (CSS, ''.join(blocks))
     open('tasks.html', 'w', encoding='utf-8').write(html)
     print('tasks.html written: %d tasks' % len(blocks))
     return 0
