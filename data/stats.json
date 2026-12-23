@@ -8,32 +8,32 @@
     "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
   "library": {
-    "resources": 737,
+    "resources": 744,
     "sections": 13,
     "subcategories": 122,
-    "free_count": 735,
+    "free_count": 742,
     "paid_count": 2,
     "unknown_cost_count": 0,
     "free_share": 99,
-    "free_basis_ar": "٧٣٥ من ٧٣٧ موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ و٢ مدفوع و٠ غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها.",
+    "free_basis_ar": "٧٤٢ من ٧٤٤ موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ و٢ مدفوع و٠ غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها.",
     "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٣ مكتبة متخصصة",
     "updated": "2026-12-20",
     "ui_sections": 17,
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 1164,
+    "records": 1171,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 1039,
+    "verified": 1046,
     "checked": 125,
     "pending_links": 54,
-    "link_works": 1142,
+    "link_works": 1149,
     "link_review": 21,
     "link_down": 1,
-    "cost_free": 696,
+    "cost_free": 703,
     "cost_free_partial": 324,
     "cost_paid": 30,
     "cost_conditional": 12,
@@ -52,27 +52,27 @@
     "last_check_ar": "٢٣ ديسمبر ٢٠٢٦"
   },
   "lit": {
-    "resources": 38,
+    "resources": 45,
     "sections": 20,
     "sections_with_records": 15,
-    "countries": 22,
+    "countries": 23,
     "languages": 13,
     "rights": {
-      "pd": 28,
+      "pd": 31,
       "cc": 1,
-      "licensed": 3,
+      "licensed": 7,
       "read-only": 6
     },
-    "downloadable": 17,
+    "downloadable": 21,
     "last_check": "2026-12-23",
     "last_check_ar": "٢٣ ديسمبر ٢٠٢٦",
     "scope_ar": "مكتبة الأدب والفكر والثقافة والإبداع: أعمال ومصادر أدبية وثقافية بلغات العالم"
   },
   "reconcile": {
-    "library_resources": 737,
-    "catalog_records": 1164,
-    "catalog_distinct_links": 1144,
-    "exact_link_matches": 733,
+    "library_resources": 744,
+    "catalog_records": 1171,
+    "catalog_distinct_links": 1151,
+    "exact_link_matches": 740,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -90,7 +90,7 @@
   "pulse": {
     "window_start": "2026-12-17",
     "window_end": "2026-12-23",
-    "added_7d": 369,
+    "added_7d": 376,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
@@ -111,7 +111,7 @@
   },
   "libraries": {
     "count": 17,
-    "resources": 992,
+    "resources": 999,
     "subcategories": 154,
     "note_ar": "١٧ مكتبة: ١٣ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
     "breakdown": [
@@ -119,7 +119,7 @@
         "id": "core",
         "name_ar": "المكتبات الأساسية",
         "libraries": 13,
-        "resources": 737,
+        "resources": 744,
         "subcategories": 122,
         "source": "data/canonical.json"
       },
