@@ -366,3 +366,9 @@ body[data-page="report"] .panel.sync{display:block;max-width:720px;margin-inline
 .dead-note{margin:.3rem 0 .1rem;font-size:.82rem;color:#9B2C2C;font-weight:700}
 .btn-arch{background:#F2F5F9;color:#0A1A33;border:1px solid #E3E8EF}
 .wa{background:#25D366;color:#fff;border:0;border-radius:10px;padding:.45rem .7rem;font:inherit;font-size:.85rem;cursor:pointer}
+
+/* حقائق الطبقة المجانية: اللي الأداة بتديه فعلًا مش اللي في الإعلان */
+.ffacts, .rec-ff { margin-top: 10px; padding: 9px 11px; border-radius: 10px;
+  background: #F3F7FC; border: 1px solid #DCE7F3; font-size: .86rem; line-height: 1.7; color: #33445C; }
+.ffacts b, .rec-ff b { color: #0A1A33; }
+.ffacts a, .rec-ff a { color: #1B5FB0; }

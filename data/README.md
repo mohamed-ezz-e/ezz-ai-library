@@ -32,3 +32,22 @@ python3 tools/verify_roundtrip.py .   # ٤٠ فحص: مفيش سجل ضاع، و
 2. `meta.count` و`meta.total` و`sections_live/partial` و`verified` و`checked` بيتحسبوا وقت التوليد، مش بيتكتبوا.
 3. الأصل هو الـcanonical. `build_canonical.py` استيراد عكسي للاسترجاع أو الهجرة فقط: بيلتقط أي تعديل مباشر في الملفين، ومش جزء من الدورة العادية.
 4. فحص الانحراف: `bash tools/check_canonical.sh` — بيرفض أي فرق بين الـcanonical والملفات المولّدة أو أي رقم مش مطابق، وبيتشغّل تلقائيًا في CI على كل دفعة.
+
+## `free_facts` — الطبقة المجانية الحقيقية
+
+أي بطاقة «مجاني جزئيًا» (أو مدفوعة ليها طبقة مجانية) بتاخد الحقل ده جوه سجل العرض:
+
+```json
+"free_facts": {
+  "free": "٣ مشاريع/شهر",
+  "quality": "٧٢٠p · ٣٠ ثانية",
+  "wm": false,
+  "comm": true,
+  "src": "https://…/pricing",
+  "checked": "2026-12-23"
+}
+```
+
+- `free` المجاني بالظبط (كام وكام مرة) · `quality` أقصى مدة/دقة · `wm` علامة مائية (true/false) · `comm` استخدام تجاري (true/false).
+- `src` رابط الصفحة اللي منها الأرقام، و`checked` تاريخ قراءتها. ممنوع رقم من غير `src`.
+- الحارس: `tools/check_free_facts.py` (خطوة ١٤/١٤ في `check_canonical.sh`).

@@ -111,6 +111,12 @@
       +'<div class="rec-h"><span class="rec-id">'+esc(r.id)+'</span><h3>'+esc(r.name)+'</h3></div>'
       +(r.desc?'<p class="rec-desc">'+esc(r.desc)+'</p>':'')
       +'<div class="rec-meta">'+meta.join('<span class="sep">·</span>')+'</div>'
+      +(r.ff?'<div class="rec-ff"><b>المجاني فعليًا:</b> '+esc(r.ff.free||'')
+        +(r.ff.quality?' · <b>أقصى جودة/مدة:</b> '+esc(r.ff.quality):'')
+        +' · <b>علامة مائية:</b> '+(r.ff.wm===true?'موجودة':r.ff.wm===false?'مفيش':'مش مذكورة')
+        +' · <b>استخدام تجاري:</b> '+(r.ff.comm===true?'مسموح':r.ff.comm===false?'ممنوع':'مش مذكور')
+        +(r.ff.src?' · <a href="'+esc(r.ff.src)+'" target="_blank" rel="noopener nofollow">المصدر</a>':'')
+        +'</div>':'')
       +(r.alt_free?'<div class="rec-alt">'+(r.alt_free.kind==='cert'?'البديل المجاني للتعلم والتحضير: ':'البديل المجاني: ')+'<a href="'+esc(r.alt_free.u)+'" target="_blank" rel="noopener nofollow">'+esc(r.alt_free.n)+'</a>'+(r.alt_free.kind==='cert'?' — الشهادة نفسها برسوم':'')+'</div>':(r.alt_none?'<div class="rec-alt none">مفيش بديل مجاني مباشر</div>':''))
       +(r.arch?'<div class="rec-arch"><a href="'+esc(r.arch)+'" target="_blank" rel="noopener nofollow">نسخة مؤرشفة'+(r.arch_at?' ('+esc(r.arch_at)+')':'')+'</a></div>':'')
       +'<div class="rec-foot">'+linkHtml+'<span class="sep">·</span><span>آخر تحقق: '+esc(ad(r.checked||''))+'</span><span class="pill '+lk.c+'">'+lk.t+'</span>'+(r.link_detail?'<span class="ldet">'+esc(r.link_detail)+'</span>':'')+'</div>'
