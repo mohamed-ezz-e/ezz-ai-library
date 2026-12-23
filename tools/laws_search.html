@@ -35,12 +35,12 @@ mark{background:#FCE9A8;color:inherit;padding:0 .1em;border-radius:3px}
 .empty{color:var(--muted);padding:1rem 0}
 </style>
 </head>
-<body>
+<body><a class="skip" href="#main">تخطي إلى المحتوى</a>
 <header class="hdr"><div class="wrap">
   <a href="index.html">→ المكتبة القانونية</a>
   <h1>البحث في نصوص القوانين</h1>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="main">
   <form id="f" role="search" onsubmit="return false">
     <input id="q" type="search" placeholder="اكتب كلمة أو رقم مادة… (مثال: ترخيص البناء)" autocomplete="off" enterkeyhint="search" aria-label="بحث في نصوص القوانين">
   </form>
@@ -124,5 +124,6 @@ document.getElementById('q').addEventListener('input', function(){
 });
 document.getElementById('q').addEventListener('focus', function(){ load(function(){}); });
 </script>
+<script src="../a11y.js" defer></script>
 </body>
 </html>

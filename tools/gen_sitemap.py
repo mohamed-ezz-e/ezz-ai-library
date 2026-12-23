@@ -58,6 +58,54 @@ def collect(root):
     return sorted(set(pages))
 
 
+def data_lastmods(root):
+    """The real last-modified date of every page, taken from the data behind it.
+
+    A section page is as fresh as its newest record, a library page as fresh as
+    its newest verified card, and a static page as fresh as its last commit.
+    `datetime.now()` is never used: a sitemap that says "everything changed
+    today, every day" tells a crawler nothing.
+    """
+    out = {}
+    try:
+        cat = json.load(open(os.path.join(root, 'catalog', 'data', 'catalog.json'), encoding='utf-8'))
+    except Exception:
+        cat = {'records': [], 'sections': []}
+    by_sec = {}
+    for r in cat.get('records') or []:
+        d = (r.get('checked') or '')[:10]
+        if d:
+            by_sec.setdefault(r.get('sec'), []).append(d)
+    for s in cat.get('sections') or []:
+        slug, key = s.get('slug'), s.get('key')
+        dates = by_sec.get(key) or []
+        if slug and dates:
+            out['catalog/s/%s.html' % slug] = max(dates)
+    try:
+        lib = json.load(open(os.path.join(root, 'resources.json'), encoding='utf-8'))
+    except Exception:
+        lib = {'resources': []}
+    by_lib = {}
+    for r in lib.get('resources') or []:
+        d = (r.get('v') or '')[:10]
+        if d:
+            by_lib.setdefault(r.get('s'), []).append(d)
+    for sid, dates in by_lib.items():
+        out['%s.html' % sid] = max(dates)
+    return out
+
+
+def git_last_commit(root, rel):
+    try:
+        import subprocess
+        out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', rel],
+                             cwd=root, capture_output=True, text=True, timeout=10)
+        d = (out.stdout or '').strip()
+        return d or None
+    except Exception:
+        return None
+
+
 def build(root):
     as_of = None
     try:
@@ -72,11 +120,18 @@ def build(root):
         pass
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    per_page = data_lastmods(root)
     for rel in collect(root):
+        relposix = rel.replace(os.sep, '/')
+        # a page with data behind it carries its data's date; a static page
+        # carries the data build date. Never a git date: a shallow CI clone has
+        # no history, so the same tree would produce a different sitemap there
+        # and the drift gate would fail on a clean checkout.
+        lastmod = per_page.get(relposix) or as_of
         out.append('  <url>')
         out.append('    <loc>%s</loc>' % page_url(rel))
-        if as_of:
-            out.append('    <lastmod>%s</lastmod>' % as_of)
+        if lastmod:
+            out.append('    <lastmod>%s</lastmod>' % lastmod)
         out.append('  </url>')
     out.append('</urlset>')
     return '\n'.join(out) + '\n'

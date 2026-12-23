@@ -56,6 +56,111 @@
    },
    "state": "approved",
    "approved_at": "2026-12-23T11:40:00+02:00"
+  },
+  {
+   "id": "PR-4",
+   "queued_at": "2026-12-23T18:04:15+0200",
+   "sec": "FIN",
+   "sec_reason": "استثمار وتمويل شخصي",
+   "name": "البورصة المصرية",
+   "url": "https://www.egx.com.eg/ar/homepage.aspx",
+   "why": "",
+   "item": {
+    "url": "https://www.egx.com.eg/ar/homepage.aspx",
+    "lib": null,
+    "cat": {
+     "sec": "FIN",
+     "sub": "مصادر القسم",
+     "name": "البورصة المصرية",
+     "url": "https://www.egx.com.eg/ar/homepage.aspx",
+     "desc": "الموقع الرسمي للبورصة المصرية: أسعار إغلاق يومية، بيانات الشركات المقيدة، الإفصاحات، مؤشرات السوق، وقواعد التداول. البيانات مجانية بلا حساب، ومناسبة لمتابعة الاستثمار أو البحث الأكاديمي في التمويل.",
+     "country": "EG",
+     "lang": "ar",
+     "type": "جهة رسمية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "The Egyptian Exchange",
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23"
+    }
+   },
+   "state": "pending"
+  },
+  {
+   "id": "PR-5",
+   "queued_at": "2026-12-23T18:04:15+0200",
+   "sec": "FIN",
+   "sec_reason": "استثمار وتمويل شخصي",
+   "name": "البنك المركزي المصري",
+   "url": "https://www.cbe.org.eg/ar",
+   "why": "",
+   "item": {
+    "url": "https://www.cbe.org.eg/ar",
+    "lib": null,
+    "cat": {
+     "sec": "FIN",
+     "sub": "مصادر القسم",
+     "name": "البنك المركزي المصري",
+     "url": "https://www.cbe.org.eg/ar",
+     "desc": "البنك المركزي: أسعار الفائدة وقرارات لجنة السياسة النقدية، التضخم، النشرات الإحصائية الشهرية والربع سنوية، وقواعد الرقابة على البنوك. مصدر رسمي مجاني لأي بحث في الاقتصاد المصري أو التمويل الشخصي.",
+     "country": "EG",
+     "lang": "ar",
+     "type": "جهة رسمية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "Central Bank of Egypt",
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23"
+    }
+   },
+   "state": "pending"
+  },
+  {
+   "id": "PR-6",
+   "queued_at": "2026-12-23T18:04:15+0200",
+   "sec": "TRAV",
+   "sec_reason": "سفر وهجرة",
+   "name": "مركز معلومات السفر — إياتا",
+   "url": "https://www.iatatravelcentre.com/",
+   "why": "",
+   "item": {
+    "url": "https://www.iatatravelcentre.com/",
+    "lib": null,
+    "cat": {
+     "sec": "TRAV",
+     "sub": "تأشيرات وهجرة",
+     "name": "مركز معلومات السفر — إياتا",
+     "url": "https://www.iatatravelcentre.com/",
+     "desc": "أداة رسمية من الاتحاد الدولي للنقل الجوي تعرض متطلبات التأشيرة والصحة والجواز حسب الجنسية والوجهة، مع تحذيرات السفر. الاستخدام مجاني بلا حساب، والمعلومة إرشادية تُطابق مع السفارة قبل السفر.",
+     "country": "EG",
+     "lang": "ar",
+     "type": "جهة رسمية",
+     "cost": "free",
+     "checked": "2026-12-23",
+     "link": "works",
+     "tier": "verified",
+     "en": "IATA Travel Centre",
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-23"
+    }
+   },
+   "state": "pending"
   }
  ]
 }
