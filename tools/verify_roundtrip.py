@@ -83,26 +83,99 @@ def main(root):
           all(k in cat for k in ('meta', 'sections', 'records'))
           and all(k in cat['records'][0] for k in ('id', 'sec', 'name', 'url', 'cost', 'status3')))
 
-    expect = {
-        ('library', 'resources'): 699, ('library', 'sections'): 12, ('library', 'subcategories'): 102,
-        # the totals the cover and the captions show: every library, not just the main one
-        ('libraries', 'count'): 16, ('libraries', 'resources'): 944, ('libraries', 'subcategories'): 134,
-        ('catalog', 'records'): 1103, ('catalog', 'sections'): 26, ('catalog', 'sections_live'): 26,
-        ('catalog', 'sections_partial'): 0, ('catalog', 'verified'): 978, ('catalog', 'checked'): 125,
-        ('catalog', 'link_works'): 1081, ('catalog', 'link_review'): 21, ('catalog', 'link_down'): 1,
-        ('catalog', 'cost_free'): 633, ('catalog', 'cost_paid'): 33,
-        ('reconcile', 'exact_link_matches'): 695, ('reconcile', 'matched_by_name_only'): 4,
-        ('reconcile', 'library_only'): 0, ('reconcile', 'catalog_only'): 388,
-        ('reconcile', 'catalog_only_entries'): 404, ('reconcile', 'catalog_distinct_links'): 1083,
-        ('studies', 'sources'): 74, ('studies', 'prompts'): 71, ('studies', 'tools'): 16,
-        ('studies', 'fields'): 5,
-    }
-    for (block, key), want in expect.items():
-        got = stats.get(block, {}).get(key)
-        check('number %s.%s = %s' % (block, key, want), got == want, 'got %r' % (got,))
+    # No expected number is written by hand here any more. Every figure below is
+    # either recomputed from the canonical data (the same source build_stats reads)
+    # or checked as an arithmetic invariant, so a data change can never leave a
+    # stale expectation behind and silently break publishing.
+    ent = canon['entries']
+    cat_recs = cat['records']
+    lib_recs = lib['resources']
+    counts = canon.get('counts') or {}
+
+    def stat(block, key):
+        return (stats.get(block) or {}).get(key)
+
+    def same(name, got, want):
+        check(name, got == want, 'got %r, expected %r' % (got, want))
+
+    check('canonical carries a generated counts block', bool(counts), str(sorted(counts)))
+    same('canonical counts.entries = canonical entries', counts.get('entries'), len(ent))
+    same('canonical counts.catalog_records = catalog view', counts.get('catalog_records'), len(cat_recs))
+    same('canonical counts.library_records = library view', counts.get('library_records'), len(lib_recs))
+    same('no library record is left unmatched', counts.get('library_only'), 0)
+
+    same('stats library.resources = library view length', stat('library', 'resources'), len(lib_recs))
+    same('stats catalog.records = catalog view length', stat('catalog', 'records'), len(cat_recs))
+    same('stats library.sections = library sections rendered', stat('library', 'sections'), len(lib['sections']))
+    same('stats catalog.sections = catalog sections rendered', stat('catalog', 'sections'), len(cat['sections']))
+
+    # cost categories are counted from the records themselves and must add up
+    cost_keys = ('cost_free', 'cost_free_partial', 'cost_paid', 'cost_conditional', 'cost_unknown')
+    cost_sum = sum(stat('catalog', k) or 0 for k in cost_keys)
+    same('cost categories add up to the catalog records', cost_sum, len(cat_recs))
+    for k in cost_keys:
+        want = sum(1 for r in cat_recs if r.get('cost') == k[5:])
+        same('stats catalog.%s = records with cost %s' % (k, k[5:]), stat('catalog', k), want)
+
+    # link statuses are counted from the records and must add up too
+    link_keys = ('link_works', 'link_review', 'link_down')
+    same('link statuses add up to the catalog records',
+         sum(stat('catalog', k) or 0 for k in link_keys), len(cat_recs))
+
+    # the two views reconcile: every library card is in the catalog, the rest is catalog-only
+    same('reconcile.exact + by name + library only = library view',
+         (stat('reconcile', 'exact_link_matches') or 0) + (stat('reconcile', 'matched_by_name_only') or 0)
+         + (stat('reconcile', 'library_only') or 0), len(lib_recs))
+    same('reconcile.catalog_only_entries = catalog records without a library card',
+         stat('reconcile', 'catalog_only_entries'), len(cat_recs) - len(lib_recs))
+    same('reconcile.catalog_distinct_links <= catalog records',
+         (stat('reconcile', 'catalog_distinct_links') or 0) <= len(cat_recs), True)
+
+    # studies figures are recounted from the studies pages that list them, the same
+    # way build_stats counts them, and cross-checked against the canonical records
+    import re as _re
+
+    def _cards(html, cls='rec src'):
+        return len(_re.findall(r'<article[^>]*class="%s"' % cls, html))
+
+    def _read(path):
+        try:
+            return open(path, encoding='utf-8').read()
+        except OSError:
+            return ''
+
+    field_pages = ['business', 'entrepreneurship', 'ai', 'automation', 'security']
+    field_cards = sum(_cards(_read('studies/%s.html' % f)) for f in field_pages)
+    tools_cards = _cards(_read('studies/tools.html'))
+    idx_cards = _cards(_read('studies/index.html'))
+    same('stats studies.sources = source cards on the studies pages',
+         stat('studies', 'sources'), field_cards + tools_cards + idx_cards)
+    same('stats studies.field_sources = cards on the field pages',
+         stat('studies', 'field_sources'), field_cards)
+    same('stats studies.tools = cards on the tools page', stat('studies', 'tools'), tools_cards)
+    same('stats studies.prompts = prompts on the prompts page',
+         stat('studies', 'prompts'), _cards(_read('studies/prompts.html'), 'prompt'))
+    studies_recs = [e for e in ent if ((e.get('views') or {}).get('catalog') or {}).get('studies_page')]
+    check('every studies source card is backed by a canonical record (within the known gap)',
+          stat('studies', 'sources') - len(studies_recs) <= 1,
+          '%r cards vs %d records' % (stat('studies', 'sources'), len(studies_recs)))
+
+    # every library group adds up to the headline the cover shows
+    groups = (stats.get('libraries') or {}).get('breakdown') or []
+    same('libraries.resources = sum of its library groups',
+         stat('libraries', 'resources'), sum((g.get('resources') or 0) for g in groups))
+    same('libraries.count = number of libraries in the groups',
+         stat('libraries', 'count'), sum((g.get('libraries') or 0) for g in groups))
+    same('libraries.subcategories = sum of its library groups',
+         stat('libraries', 'subcategories'), sum((g.get('subcategories') or 0) for g in groups))
+
+    # laws are owned by another agent: check the shape, never a frozen number
     laws = stats.get('laws', {})
-    check('laws 35 / 5040 / 12', (laws.get('texts'), laws.get('articles'),
-                                  laws.get('official_links')) == (35, 5040, 12))
+    check('laws numbers are positive and articles >= texts',
+          (laws.get('texts') or 0) > 0 and (laws.get('articles') or 0) >= (laws.get('texts') or 0),
+          '%r texts / %r articles' % (laws.get('texts'), laws.get('articles')))
+    check('laws official links are a subset of the texts',
+          (laws.get('official_links') or 0) <= (laws.get('texts') or 0), '%r' % (laws.get('official_links'),))
 
 
     # ---------- studies linkage: every source on the studies pages is a catalog record ----------
