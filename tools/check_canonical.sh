@@ -21,10 +21,14 @@ echo "== 7/9 facebook feed matches the data and every card image exists"
 python3 tools/gen_feed.py --check
 echo "== 8/9 post_queue caption numbers come from the data"
 python3 tools/sync_queue_numbers.py --check
-echo "== 9/11 poster numbers come from the data and the images were not hand-edited"
+echo "== 9/13 poster numbers come from the data and the images were not hand-edited"
 python3 tools/check_posters.py
-echo "== 10/11 every paid card names its free alternative"
+echo "== 10/13 every paid card names its free alternative"
 python3 tools/check_free_alt.py
-echo "== 11/11 no resource is repeated across the library or the catalog"
+echo "== 11/13 no resource is repeated across the library or the catalog"
 python3 tools/check_dupes.py .
+echo "== 12/13 changelog.json matches the additions in the data"
+python3 tools/gen_changelog.py . --check
+echo "== 13/13 every section has a share card and Open Graph tags"
+python3 tools/gen_og.py . --check
 echo "OK: no drift"

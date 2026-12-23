@@ -29,6 +29,7 @@ Full chain after a batch (run from the repo root, in this order):
   bash tools/check_canonical.sh                   # must print OK: no drift
 """
 import collections
+import datetime
 import json
 import os
 import re
@@ -38,6 +39,7 @@ CANON = 'data/canonical.json'
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_dupes import norm_name as dup_name  # noqa: E402  (library-wide duplicate guard)
+import pending_review  # noqa: E402  (human review gate for sensitive sections)
 
 
 def norm(u):
@@ -123,11 +125,15 @@ def apply_batch(batch_path):
         else:
             order.insert(last + 1, eid)
 
-    added, skipped, skipped_names = [], [], []
+    added, skipped, skipped_names, queued = [], [], [], []
     for item in batch['items']:
         url = item['url']
         if norm(url) in taken:
             skipped.append(url)
+            continue
+        if item['cat'].get('sec') in pending_review.SENSITIVE and '--approve-review' not in sys.argv:
+            rid = pending_review.queue_item(item)
+            queued.append((rid, item['cat'].get('name') or item['cat'].get('en') or '', url))
             continue
         names = [item['cat'].get('name'), item['cat'].get('en')]
         if item.get('lib'):
@@ -141,10 +147,12 @@ def apply_batch(batch_path):
         eid = '%s-%d' % (sec, maxnum[sec])
 
         cat = dict(item['cat'])
+        if not cat.get('url'):
+            cat['url'] = url
         cat['id'] = eid
         cat['secn'] = secn[sec]
         cat['tags'] = [cat['sub'], cat['type'], cat['cost_ar']]
-        cat.setdefault('added', '2026-12-22')
+        cat.setdefault('added', item.get('added') or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).strftime('%Y-%m-%d'))
 
         views = {'catalog': cat}
         lib = item.get('lib')
@@ -181,14 +189,16 @@ def apply_batch(batch_path):
 
     open(CANON, 'w', encoding='utf-8').write(json.dumps(canon, ensure_ascii=False, indent=1))
 
-    print('added %d, skipped %d (already present), blocked %d (duplicate name)'
-          % (len(added), len(skipped), len(skipped_names)))
+    print('added %d, skipped %d (already present), blocked %d (duplicate name), queued for review %d'
+          % (len(added), len(skipped), len(skipped_names), len(queued)))
     for eid, en in added:
         print('  +', eid, en)
     for u in skipped:
         print('  = already there:', u)
     for u, nm in skipped_names:
         print('  x duplicate name (%s): %s' % (nm, u))
+    for rid, nm, u in queued:
+        print('  ? %s waiting for approval (%s): %s' % (rid, nm, u))
     return 0
 
 
