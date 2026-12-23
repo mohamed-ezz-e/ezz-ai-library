@@ -742,12 +742,7 @@
     "MKT-0013",
     "MKT-0014",
     "MKT-0015",
-    "MKT-0016",
-    "MKT-0017",
     "MKT-0018",
-    "MKT-0019",
-    "MKT-0020",
-    "MKT-0021",
     "SME-0003",
     "MKT-0023",
     "MKT-0024",
@@ -941,7 +936,6 @@
     "ART-0016",
     "ART-0017",
     "ART-0018",
-    "ART-0019",
     "ART-0020",
     "ART-0021",
     "PROD-0001",
@@ -1030,7 +1024,6 @@
     "EARN-0034",
     "EARN-0035",
     "EARN-0036",
-    "EARN-0037",
     "JOB-0006",
     "EARN-0039",
     "EARN-0040",
@@ -2174,7 +2167,6 @@
     "CRS-0001",
     "CRS-0002",
     "CRS-0003",
-    "CRS-0004",
     "CRS-0005",
     "CRS-0006",
     "CRS-0007",
@@ -2342,13 +2334,7 @@
     "MKT-0013",
     "MKT-0014",
     "MKT-0015",
-    "MKT-0016",
-    "MKT-0017",
     "MKT-0018",
-    "MKT-0019",
-    "MKT-0020",
-    "MKT-0021",
-    "MKT-0022",
     "MKT-0023",
     "MKT-0024",
     "MKT-0025",
@@ -2401,7 +2387,6 @@
     "LANG-0027",
     "LANG-0028",
     "LANG-0029",
-    "LANG-0030",
     "LANG-0031",
     "LANG-0032",
     "LANG-0033",
@@ -2578,7 +2563,6 @@
     "ART-0016",
     "ART-0017",
     "ART-0018",
-    "ART-0019",
     "ART-0020",
     "ART-0021",
     "GOV-0026",
@@ -2641,7 +2625,6 @@
     "BOOK-0081",
     "DEV-0100",
     "SEC-0014",
-    "BOOK-0082",
     "DEV-0101",
     "DEV-0102",
     "MEDIA-0039",
@@ -2664,7 +2647,6 @@
     "BOOK-085",
     "AI-0112",
     "EDU-0130",
-    "DEV-0104",
     "AI-0113",
     "EDU-0131",
     "MGT-0201",
@@ -2685,7 +2667,6 @@
     "EARN-0013",
     "EARN-0014",
     "EARN-0015",
-    "EARN-0016",
     "EARN-0017",
     "EARN-0018",
     "EARN-0019",
@@ -2706,14 +2687,11 @@
     "EARN-0034",
     "EARN-0035",
     "EARN-0036",
-    "EARN-0037",
-    "EARN-0038",
     "EARN-0039",
     "EARN-0040",
     "EARN-0041",
     "EARN-0042",
     "EARN-0043",
-    "EARN-0044",
     "HLTH-0007",
     "HLTH-0008",
     "STAT-0008",
@@ -2730,7 +2708,6 @@
     "EDU-0138",
     "EDU-0139",
     "EDU-0140",
-    "EDU-0141",
     "EDU-0142",
     "EDU-0143",
     "STAT-0010",
@@ -21550,51 +21527,6 @@
    }
   },
   {
-   "eid": "CRS-0004",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "CRS",
-     "sub": "فرص متحققة من بوابة الفرص",
-     "name": "منصة مهارة-تك — مسارات تدريب تقني مجانية بالعربية",
-     "url": "https://maharatech.gov.eg/?lang=ar",
-     "desc": "منصة التعلم الإلكتروني الرسمية لمعهد تكنولوجيا المعلومات (ITI) التابع لوزارة الاتصالات وتكنولوجيا المعلومات: مسارات تعلم عربية مجانية من إنتاج مركز التعلم الإلكتروني بالمعهد، مع شهادات وشارات عند إتمام المسار.",
-     "country": "eg",
-     "lang": "ar",
-     "type": "دورة",
-     "cost": "free",
-     "accr": "جهة حكومية",
-     "terms": "إنشاء حساب على المنصة؛ إتمام وحدات المسار للوصول إلى الشهادة · المستندات: لا مستندات مطلوبة للتسجيل الإلكتروني",
-     "checked": "2026-12-22",
-     "link": "carried",
-     "tier": "verified",
-     "notes": "المنصة تقدم مسارات كثيرة؛ هذه بطاقة على مستوى المنصة وليست بطاقة دورة واحدة. إضافة دورات فردية من المنصة بمواعيدها وشروطها تأتي في الدفعة التالية.؛ لم يُتحقق من مدة كل مسار أو ساعاته لأنها تختلف بحسب المسار.",
-     "en": "Mahara-Tech — free Arabic tech learning tracks",
-     "id": "CRS-0004",
-     "secn": 7,
-     "cost_ar": "مجاني",
-     "country_ar": "مصر",
-     "lang_ar": "العربية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "فرص متحققة من بوابة الفرص",
-      "دورة",
-      "مجاني",
-      "مصر"
-     ],
-     "added": "2026-12-15"
-    }
-   },
-   "links": [
-    "maharatech.gov.eg/?lang=ar"
-   ],
-   "order": {
-    "catalog": 353
-   }
-  },
-  {
    "eid": "CRS-0005",
    "origin": "catalog",
    "match": null,
@@ -22941,8 +22873,8 @@
      "added": "2026-12-15",
      "alt_free": {
       "n": "مستقل",
-      "u": "https://mostaql.com",
-      "eid": "MKT-0021"
+      "u": "https://mostaql.com/",
+      "eid": "EARN-0002"
      }
     },
     "library": {
@@ -22961,8 +22893,8 @@
      "st": "تم التحقق",
      "alt": {
       "n": "مستقل",
-      "u": "https://mostaql.com",
-      "eid": "MKT-0021"
+      "u": "https://mostaql.com/",
+      "eid": "EARN-0002"
      }
     }
    },
@@ -29405,127 +29337,6 @@
    }
   },
   {
-   "eid": "MKT-0016",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "MKT",
-     "sub": "العمل الحر",
-     "name": "خمسات",
-     "url": "https://khamsat.com",
-     "desc": "منصة عربية للعمل الحر بخدمات تبدأ من خمسة دولارات.",
-     "country": "global",
-     "lang": "ar",
-     "type": "منصة",
-     "cost": "free",
-     "checked": "2026-12-22",
-     "link": "carried",
-     "tier": "verified",
-     "en": "Khamsat",
-     "also": [
-      "JOB"
-     ],
-     "id": "MKT-0016",
-     "secn": 15,
-     "cost_ar": "مجاني",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "العربية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "العمل الحر",
-      "منصة",
-      "مجاني"
-     ],
-     "added": "2026-12-15"
-    },
-    "library": {
-     "id": "khamsat-com",
-     "n": "خمسات",
-     "e": "Khamsat",
-     "s": "marketing",
-     "c": "freelance",
-     "d": "منصة عربية للعمل الحر بخدمات تبدأ من خمسة دولارات.",
-     "u": "https://khamsat.com",
-     "t": "منصة",
-     "l": "عربي",
-     "f": "مجاني بالكامل",
-     "r": true,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": true
-    }
-   },
-   "links": [
-    "khamsat.com"
-   ],
-   "order": {
-    "catalog": 521,
-    "library": 212
-   },
-   "group": "khamsat.com"
-  },
-  {
-   "eid": "MKT-0017",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "MKT",
-     "sub": "العمل الحر",
-     "name": "أب ورك",
-     "url": "https://www.upwork.com",
-     "desc": "أكبر منصة عمل حر عالمية بمشاريع مدفوعة.",
-     "country": "global",
-     "lang": "en",
-     "type": "منصة",
-     "cost": "free_partial",
-     "checked": "2026-12-22",
-     "link": "carried",
-     "tier": "verified",
-     "en": "Upwork",
-     "id": "MKT-0017",
-     "secn": 15,
-     "cost_ar": "مجاني جزئيًا",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "العمل الحر",
-      "منصة",
-      "مجاني جزئيًا"
-     ],
-     "added": "2026-12-15"
-    },
-    "library": {
-     "id": "upwork-com",
-     "n": "أب ورك",
-     "e": "Upwork",
-     "s": "marketing",
-     "c": "freelance",
-     "d": "أكبر منصة عمل حر عالمية بمشاريع مدفوعة.",
-     "u": "https://www.upwork.com",
-     "t": "منصة",
-     "l": "إنجليزي",
-     "f": "خطة مجانية",
-     "r": true,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": false
-    }
-   },
-   "links": [
-    "upwork.com"
-   ],
-   "order": {
-    "catalog": 522,
-    "library": 213
-   },
-   "group": "upwork.com"
-  },
-  {
    "eid": "MKT-0018",
    "origin": "catalog",
    "match": "exact",
@@ -29582,231 +29393,6 @@
     "catalog": 523,
     "library": 214
    }
-  },
-  {
-   "eid": "MKT-0019",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "MKT",
-     "sub": "العمل الحر",
-     "name": "فايفر",
-     "url": "https://www.fiverr.com",
-     "desc": "بيع خدمات رقمية جاهزة للعملاء حول العالم.",
-     "country": "global",
-     "lang": "multi",
-     "type": "منصة",
-     "cost": "free_partial",
-     "checked": "2026-12-22",
-     "link": "carried",
-     "tier": "verified",
-     "en": "Fiverr",
-     "id": "MKT-0019",
-     "secn": 15,
-     "cost_ar": "مجاني جزئيًا",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "متعدد اللغات",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "العمل الحر",
-      "منصة",
-      "مجاني جزئيًا"
-     ],
-     "added": "2026-12-15"
-    },
-    "library": {
-     "id": "fiverr-com",
-     "n": "فايفر",
-     "e": "Fiverr",
-     "s": "marketing",
-     "c": "freelance",
-     "d": "بيع خدمات رقمية جاهزة للعملاء حول العالم.",
-     "u": "https://www.fiverr.com",
-     "t": "منصة",
-     "l": "متعدد",
-     "f": "خطة مجانية",
-     "r": true,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": false
-    }
-   },
-   "links": [
-    "fiverr.com"
-   ],
-   "order": {
-    "catalog": 524,
-    "library": 215
-   },
-   "group": "fiverr.com"
-  },
-  {
-   "eid": "MKT-0020",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "MKT",
-     "sub": "العمل الحر",
-     "name": "فريلانسر",
-     "url": "https://www.freelancer.com",
-     "desc": "مشاريع ومسابقات عمل حر في كل التخصصات.",
-     "country": "global",
-     "lang": "multi",
-     "type": "منصة",
-     "cost": "free_partial",
-     "checked": "2026-12-22",
-     "link": "carried",
-     "tier": "verified",
-     "en": "Freelancer",
-     "also": [
-      "JOB"
-     ],
-     "id": "MKT-0020",
-     "secn": 15,
-     "cost_ar": "مجاني جزئيًا",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "متعدد اللغات",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "العمل الحر",
-      "منصة",
-      "مجاني جزئيًا"
-     ],
-     "added": "2026-12-15"
-    },
-    "library": {
-     "id": "freelancer-com",
-     "n": "فريلانسر",
-     "e": "Freelancer",
-     "s": "marketing",
-     "c": "freelance",
-     "d": "مشاريع ومسابقات عمل حر في كل التخصصات.",
-     "u": "https://www.freelancer.com",
-     "t": "منصة",
-     "l": "متعدد",
-     "f": "خطة مجانية",
-     "r": true,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": false
-    }
-   },
-   "links": [
-    "freelancer.com"
-   ],
-   "order": {
-    "catalog": 525,
-    "library": 216
-   },
-   "group": "freelancer.com"
-  },
-  {
-   "eid": "MKT-0021",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "MKT",
-     "sub": "العمل الحر",
-     "name": "مستقل",
-     "url": "https://mostaql.com",
-     "desc": "أكبر منصة عربية للمشاريع والعمل الحر.",
-     "country": "global",
-     "lang": "ar",
-     "type": "منصة",
-     "cost": "free",
-     "checked": "2026-12-22",
-     "link": "carried",
-     "tier": "verified",
-     "en": "Mostaql",
-     "also": [
-      "JOB"
-     ],
-     "id": "MKT-0021",
-     "secn": 15,
-     "cost_ar": "مجاني",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "العربية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "العمل الحر",
-      "منصة",
-      "مجاني"
-     ],
-     "added": "2026-12-15"
-    },
-    "library": {
-     "id": "mostaql-com",
-     "n": "مستقل",
-     "e": "Mostaql",
-     "s": "marketing",
-     "c": "freelance",
-     "d": "أكبر منصة عربية للمشاريع والعمل الحر.",
-     "u": "https://mostaql.com",
-     "t": "منصة",
-     "l": "عربي",
-     "f": "مجاني بالكامل",
-     "r": true,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": false
-    }
-   },
-   "links": [
-    "mostaql.com"
-   ],
-   "order": {
-    "catalog": 526,
-    "library": 217
-   },
-   "group": "mostaql.com"
-  },
-  {
-   "eid": "MKT-0022",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "MKT",
-     "sub": "ريادة الأعمال",
-     "name": "فلات 6 لابز",
-     "url": "https://www.flat6labs.com",
-     "desc": "حاضنة أعمال وتمويل للشركات الناشئة في مصر والمنطقة.",
-     "country": "global",
-     "lang": "multi",
-     "type": "منصة",
-     "cost": "free",
-     "checked": "2026-12-22",
-     "link": "carried",
-     "tier": "verified",
-     "en": "Flat6Labs",
-     "id": "MKT-0022",
-     "secn": 15,
-     "cost_ar": "مجاني",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "متعدد اللغات",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "ريادة الأعمال",
-      "منصة",
-      "مجاني"
-     ],
-     "added": "2026-12-15"
-    }
-   },
-   "links": [
-    "flat6labs.com"
-   ],
-   "order": {
-    "catalog": 527
-   },
-   "group": "flat6labs.com"
   },
   {
    "eid": "MKT-0023",
@@ -32562,45 +32148,6 @@
    ],
    "order": {
     "catalog": 579
-   }
-  },
-  {
-   "eid": "LANG-0030",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "LANG",
-     "sub": "مصادر القسم",
-     "name": "DeepL",
-     "url": "https://www.deepl.com/",
-     "desc": "ترجمة",
-     "country": "global",
-     "type": "لغة / ترجمة",
-     "cost": "unknown",
-     "checked": "2026-12-22",
-     "link": "ok",
-     "title": "DeepL AI Platform: Translation, Voice & API",
-     "tier": "checked",
-     "id": "LANG-0030",
-     "secn": 16,
-     "cost_ar": "غير محدد",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "غير محدد",
-     "tier_ar": "رابط مفحوص اليوم",
-     "status3": "works",
-     "tags": [
-      "مصادر القسم",
-      "لغة / ترجمة"
-     ],
-     "added": "2026-12-15"
-    }
-   },
-   "links": [
-    "deepl.com"
-   ],
-   "order": {
-    "catalog": 580
    }
   },
   {
@@ -41993,65 +41540,6 @@
    }
   },
   {
-   "eid": "ART-0019",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "ART",
-     "sub": "مهارات سوق العمل",
-     "name": "بيت",
-     "url": "https://www.bayt.com",
-     "desc": "وظائف في الخليج والشرق الأوسط وبناء سيرة ذاتية.",
-     "country": "global",
-     "lang": "ar",
-     "type": "موقع",
-     "cost": "free",
-     "checked": "2026-12-22",
-     "link": "carried",
-     "tier": "verified",
-     "en": "Bayt",
-     "id": "ART-0019",
-     "secn": 24,
-     "cost_ar": "مجاني",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "العربية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "مهارات سوق العمل",
-      "موقع",
-      "مجاني"
-     ],
-     "added": "2026-12-15"
-    },
-    "library": {
-     "id": "bayt-com",
-     "n": "بيت",
-     "e": "Bayt",
-     "s": "selfdev",
-     "c": "jobs",
-     "d": "وظائف في الخليج والشرق الأوسط وبناء سيرة ذاتية.",
-     "u": "https://www.bayt.com",
-     "t": "موقع",
-     "l": "عربي",
-     "f": "مجاني بالكامل",
-     "r": true,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": false
-    }
-   },
-   "links": [
-    "bayt.com"
-   ],
-   "order": {
-    "catalog": 757,
-    "library": 411
-   },
-   "group": "bayt.com"
-  },
-  {
    "eid": "ART-0020",
    "origin": "catalog",
    "match": "exact",
@@ -44292,50 +43780,6 @@
    }
   },
   {
-   "eid": "BOOK-0082",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "id": "BOOK-0082",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "مصادر مكتبة الدراسات",
-     "name": "مكتبة الدراسات والبحوث العلمية — دليل المكتبة",
-     "url": "/studies/index.html",
-     "desc": "دليل مكتبة الدراسات كامل: المجالات الدراسية الخمسة، ومصادرها من كتب ورسائل ومجلات، وأدوات البحث، والبرومبتات الجاهزة، وقواعد الاستخدام.",
-     "country": "global",
-     "lang": "ar",
-     "type": "مكتبة",
-     "cost": "free",
-     "checked": "2026-12-22",
-     "link": "internal",
-     "tier": "checked",
-     "status3": "works",
-     "studies_page": "index",
-     "studies_title": "مكتبة الدراسات — نظرة عامة",
-     "added": "2026-12-17",
-     "cost_ar": "مجاني",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "العربية",
-     "tier_ar": "رابط مفحوص اليوم",
-     "tags": [
-      "دليل",
-      "مكتبة الدراسات",
-      "بحث علمي"
-     ],
-     "notes": "الصفحة الكاملة لمكتبة الدراسات على الموقع.",
-     "en": "Ezz Studies Library"
-    }
-   },
-   "links": [
-    "/studies/index.html"
-   ],
-   "order": {
-    "catalog": 820
-   }
-  },
-  {
    "eid": "DEV-0101",
    "origin": "catalog",
    "match": "exact",
@@ -45521,50 +44965,6 @@
     "catalog": 842,
     "library": 454
    }
-  },
-  {
-   "eid": "DEV-0104",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "DEV",
-     "secn": 3,
-     "sub": "أدوات مفتوحة المصدر",
-     "name": "ميك",
-     "url": "https://www.make.com/",
-     "desc": "أتمتة سير العمل بين أكتر من ٣٥٠٠ تطبيق بمسارات مرئية من غير كود؛ نسخة مجانية بـ١٠٠٠ عملية شهريًا.",
-     "country": "global",
-     "lang": "en",
-     "type": "منصة",
-     "cost": "free",
-     "provider": "Make (Celonis)",
-     "checked": "2026-12-22",
-     "link": "ok",
-     "tier": "verified",
-     "status3": "works",
-     "en": "Make",
-     "id": "DEV-0104",
-     "cost_ar": "مجاني",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "tags": [
-      "أدوات مفتوحة المصدر",
-      "منصة",
-      "مجاني"
-     ],
-     "notes": "الخطة المجانية بحسب صفحة الأسعار ٢٠٢٦-١٢-٢٠: «Free $0/mo — 1,000 credits/month، باني مسارات مرئي، ٣٥٠٠+ تطبيق، فلاتر، ودعم، وأقل فاصل زمني بين التشغيلات ١٥ دقيقة». تم إنشاء حساب مجاني على حساب المكتبة المجاني في ٢٠٢٦-١٢-٢٠ وتأكيد الإيميل والدخول، لكن معالج الترحيب منع التأكد من اسم الخطة جوه الحساب.",
-     "added": "2026-12-20"
-    }
-   },
-   "links": [
-    "make.com"
-   ],
-   "order": {
-    "catalog": 843
-   },
-   "group": "make.com"
   },
   {
    "eid": "AI-0113",
@@ -46772,55 +46172,6 @@
     "library": 478
    },
    "group": "bayt.com"
-  },
-  {
-   "eid": "EARN-0016",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "EARN",
-     "sub": "الوظائف عن بُعد",
-     "name": "Remote OK",
-     "url": "https://remoteok.com/",
-     "desc": "لوحة وظائف عن بعد: الوظائف منشورة برواتب معلنة، وبتقدّم على الوظيفة من صفحتها مباشرة عند صاحب العمل.",
-     "country": "global",
-     "lang": "en",
-     "type": "لوحة وظائف",
-     "cost": "free",
-     "accr": "Remote OK",
-     "checked": "2026-12-22",
-     "link": "works",
-     "tier": "verified",
-     "en": "Remote OK",
-     "id": "EARN-0016",
-     "secn": 26,
-     "cost_ar": "مجاني",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-     "provider": "Remote OK",
-     "notes": "مُدرج كذلك في قسم الوظائف (JOB-0005) لأنه لوحة وظائف؛ هنا في سياق الربح من الإنترنت. البحث والتقديم مجاني.",
-     "tags": [
-      "وظائف",
-      "عن بعد",
-      "برمجة"
-     ],
-     "added": "2026-12-21",
-     "also": [
-      "JOB"
-     ]
-    }
-   },
-   "links": [
-    "remoteok.com"
-   ],
-   "order": {
-    "catalog": 864
-   },
-   "group": "remoteok.com"
   },
   {
    "eid": "EARN-0017",
@@ -48045,113 +47396,6 @@
    }
   },
   {
-   "eid": "EARN-0037",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "EARN",
-     "sub": "الوظائف عن بُعد",
-     "name": "Wellfound",
-     "url": "https://wellfound.com/",
-     "desc": "وظائف الشركات الناشئة: بروفايل واحد بيتقدّم بيه لشركات ناشئة، والإعلانات بتوضح المرحلة والراتب ونسبة الأسهم لو موجودة.",
-     "country": "global",
-     "lang": "en",
-     "type": "لوحة وظائف",
-     "cost": "free",
-     "accr": "Wellfound",
-     "checked": "2026-12-22",
-     "link": "works",
-     "tier": "verified",
-     "en": "Wellfound",
-     "id": "EARN-0037",
-     "secn": 26,
-     "cost_ar": "مجاني",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-     "provider": "Wellfound",
-     "notes": "التسجيل والتقديم مجاني؛ كتير من الوظائف عن بعد أو هجين.",
-     "tags": [
-      "وظائف",
-      "شركات ناشئة",
-      "عن بعد"
-     ],
-     "added": "2026-12-21"
-    },
-    "library": {
-     "id": "wellfound",
-     "n": "Wellfound",
-     "e": "Wellfound",
-     "s": "earn",
-     "c": "remote",
-     "d": "وظائف الشركات الناشئة: بروفايل واحد بيتقدّم بيه لشركات ناشئة، والإعلانات بتوضح المرحلة والراتب ونسبة الأسهم لو موجودة.",
-     "u": "https://wellfound.com/",
-     "t": "لوحة وظائف",
-     "l": "إنجليزي",
-     "f": "مجاني",
-     "r": true,
-     "v": "2026-12-21",
-     "st": "تم التحقق"
-    }
-   },
-   "links": [
-    "wellfound.com"
-   ],
-   "order": {
-    "catalog": 885,
-    "library": 500
-   }
-  },
-  {
-   "eid": "EARN-0038",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "EARN",
-     "sub": "الوظائف عن بُعد",
-     "name": "Remotive",
-     "url": "https://remotive.com/",
-     "desc": "لوحة وظائف عن بعد: إعلانات مفحوصة بأقسام تخصص، واشتراك مجاني بيوصلك الوظائف الجديدة بدري قبل نشرها للعموم.",
-     "country": "global",
-     "lang": "en",
-     "type": "لوحة وظائف",
-     "cost": "free",
-     "accr": "Remotive",
-     "checked": "2026-12-22",
-     "link": "works",
-     "tier": "verified",
-     "en": "Remotive",
-     "id": "EARN-0038",
-     "secn": 26,
-     "cost_ar": "مجاني",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-     "provider": "Remotive",
-     "notes": "التصفح والتقديم مجاني؛ فيه خدمة اشتراك اختيارية لتقديم الطلبات بدري.",
-     "tags": [
-      "وظائف",
-      "عن بعد",
-      "مفحوصة"
-     ],
-     "added": "2026-12-21"
-    }
-   },
-   "links": [
-    "remotive.com"
-   ],
-   "order": {
-    "catalog": 886
-   },
-   "group": "remotive.com"
-  },
-  {
    "eid": "EARN-0039",
    "origin": "catalog",
    "match": "exact",
@@ -48455,55 +47699,6 @@
     "catalog": 891,
     "library": 506
    }
-  },
-  {
-   "eid": "EARN-0044",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "EARN",
-     "sub": "العمل الحر",
-     "name": "PeoplePerHour",
-     "url": "https://www.peopleperhour.com/",
-     "desc": "سوق خدمات بريطاني: بتنشر «عرض خدمة» بسعر وتسليم، أو بتقدّم على مشاريع منشورة، والدفع بيمر عبر المنصة بعد قبول العميل.",
-     "country": "global",
-     "lang": "en",
-     "type": "منصة خدمات",
-     "cost": "free_partial",
-     "accr": "PeoplePerHour",
-     "checked": "2026-12-22",
-     "link": "works",
-     "tier": "verified",
-     "en": "PeoplePerHour",
-     "id": "EARN-0044",
-     "secn": 26,
-     "cost_ar": "مجاني جزئيًا",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-     "provider": "PeoplePerHour",
-     "notes": "التسجيل مجاني؛ عدد العروض المجانية محدود شهريًا والخطط المدفوعة بتوسّعه، والمنصة بتاخد عمولة. مُدرج كذلك في قسم الوظائف (JOB-0012).",
-     "tags": [
-      "عمل حر",
-      "خدمات",
-      "عالمي"
-     ],
-     "added": "2026-12-21",
-     "also": [
-      "JOB"
-     ]
-    }
-   },
-   "links": [
-    "peopleperhour.com"
-   ],
-   "order": {
-    "catalog": 892
-   },
-   "group": "peopleperhour.com"
   },
   {
    "eid": "HLTH-0007",
@@ -49201,51 +48396,6 @@
    "order": {
     "catalog": 908
    }
-  },
-  {
-   "eid": "EDU-0141",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "EDU",
-     "sub": "لغة الإشارة",
-     "name": "وزارة التضامن الاجتماعي — خدمات ذوي الإعاقة",
-     "url": "https://moss.gov.eg/",
-     "desc": "الموقع الرسمي لوزارة التضامن الاجتماعي: خدمات الأشخاص ذوي الإعاقة، والتأهيل، والمؤسسات والجمعيات المعنية، وأخبار الوزارة وخدماتها للمواطنين.",
-     "country": "eg",
-     "lang": "ar",
-     "type": "خدمة حكومية",
-     "cost": "free",
-     "checked": "2026-12-22",
-     "link": "works",
-     "tier": "verified",
-     "notes": "موقع حكومي رسمي يفتح؛ يُستخدم للتأكد من الخدمات الرسمية والجهات المعتمدة لذوي الإعاقة السمعية.",
-     "title": "وزارة التضامن الإجتماعى",
-     "id": "EDU-0141",
-     "secn": 4,
-     "cost_ar": "مجاني",
-     "country_ar": "مصر",
-     "lang_ar": "العربية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "tags": [
-      "لغة الإشارة",
-      "خدمة حكومية",
-      "مجاني",
-      "متخصص"
-     ],
-     "added": "2026-12-22",
-     "en": "Ministry of Social Solidarity"
-    }
-   },
-   "links": [
-    "moss.gov.eg"
-   ],
-   "order": {
-    "catalog": 909
-   },
-   "group": "moss.gov.eg"
   },
   {
    "eid": "EDU-0142",
