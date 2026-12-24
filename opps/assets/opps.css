@@ -27,7 +27,7 @@
   --radius-sm:10px;
   --shadow:0 10px 30px rgba(5,15,30,.10);
   --shadow-sm:0 2px 10px rgba(5,15,30,.06);
-  --font:'Cairo','Tajawal','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;
+  --font:'Cairo','CairoFallback','Tajawal','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;
   --max:1180px;
 }
 

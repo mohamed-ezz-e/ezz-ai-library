@@ -1,3 +1,14 @@
+/* fallback with Cairo's metrics: during the font swap it lays text out the same way,
+   so the swap moves nothing (CLS on /catalog/ was 0.26 from this swap alone) */
+@font-face {
+  font-family: 'CairoFallback';
+  src: local('Tahoma'), local('Segoe UI'), local('DejaVu Sans'), local('Arial');
+  size-adjust: 100.85%;
+  ascent-override: 80.31%;
+  descent-override: 32.72%;
+  line-gap-override: 0%;
+}
+
 /* arabic */
 @font-face {
   font-family: 'Cairo';
