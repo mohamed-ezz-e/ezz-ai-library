@@ -22,7 +22,7 @@ import sys
 LAWS = 'laws'
 INDEX = LAWS + '/search-index.json'
 PAGE = LAWS + '/search.html'
-SCRIPT_TAG = '<script src="assets/law-actions.js" defer></script>'
+SCRIPT_TAG = '<script src="../assets/law-actions.js" defer></script>'
 CAP = 4000          # characters of each article kept in the index
 
 
