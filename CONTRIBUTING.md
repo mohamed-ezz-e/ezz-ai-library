@@ -46,9 +46,21 @@ bash tools/check_canonical.sh                  # لازم يطبع: OK: no drift
 
 1. فرع جديد ← كوميت ← PR (ممنوع الدفع على `main` مباشرة).
 2. دمج الـPR.
-3. `rsync -a --delete --exclude='.git' --exclude='/tools/' --exclude='/opps/tools/' <repo>/ <deploy>/`
-   ثم احذف `deploy/tools` و`deploy/opps/tools` لو موجودين، وبعدها `wrangler pages deploy`.
-   مجلدات التطوير لا تُنشر.
+3. النشر على **مرحلتين منفصلتين** — مش أمر واحد:
+
+   **أ) المزامنة** (لوحدها، وبعدها اتأكد إن الشجرة كاملة قبل أي رفع):
+   ```bash
+   rsync -a --delete --exclude='.git' --exclude='/tools/' --exclude='/opps/tools/' <repo>/ <deploy>/
+   rm -rf <deploy>/tools <deploy>/opps/tools
+   ```
+   **ب) الرفع** (أمر تاني بعد ما المزامنة تخلص):
+   ```bash
+   wrangler pages deploy <deploy> --project-name ezz-library --branch main --commit-dirty=true
+   ```
+
+   السبب: مزامنة ٢٩٠ ميجا + رفع في أمر واحد بيعدّي مهلة الأوامر ويتقطع في النص،
+   وساعتها ممكن ترفع شجرة ناقصة أو تحسب النشر تم وهو ما تمّش. المرحلتين دول
+   الإجراء الافتراضي، مش استثناء. ومجلدات التطوير (`tools/` و`opps/tools/`) لا تُنشر.
 4. **اتأكد لايف** (كود 200 + الرقم/المحتوى الجديد) قبل ما تقول إن النشر تم.
 
 ## الأرقام
