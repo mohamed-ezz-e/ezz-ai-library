@@ -110,6 +110,7 @@
     return '<article class="rec" id="'+esc(r.id)+'" data-sec="'+esc(r.sec)+'">'
       +'<div class="rec-h"><span class="rec-id">'+esc(r.id)+'</span><h3>'+esc(r.name)+'</h3></div>'
       +(r.desc?'<p class="rec-desc">'+esc(r.desc)+'</p>':'')
+      +((r.notes)?'<p class="rec-note">'+esc(r.notes)+'</p>':((r.status3&&r.status3!=='works'&&r.link_detail)?'<p class="rec-note">'+esc(r.link_detail)+'</p>':''))
       +'<div class="rec-meta">'+meta.join('<span class="sep">·</span>')+'</div>'
       +((!r.ff&&r.terms)?'<div class="rec-ff"><b>الشروط المجانية الحقيقية:</b> '+esc(r.terms)+'</div>':'')
       +(r.ff?'<div class="rec-ff"><b>المجاني فعليًا:</b> '+esc(r.ff.free||'')
@@ -120,7 +121,7 @@
         +'</div>':'')
       +(r.alt_free?'<div class="rec-alt">'+(r.alt_free.kind==='cert'?'البديل المجاني للتعلم والتحضير: ':'البديل المجاني: ')+'<a href="'+esc(r.alt_free.u)+'" target="_blank" rel="noopener nofollow">'+esc(r.alt_free.n)+'</a>'+(r.alt_free.kind==='cert'?' — الشهادة نفسها برسوم':'')+'</div>':(r.alt_none?'<div class="rec-alt none">مفيش بديل مجاني مباشر</div>':''))
       +(r.arch?'<div class="rec-arch"><a href="'+esc(r.arch)+'" target="_blank" rel="noopener nofollow">نسخة مؤرشفة'+(r.arch_at?' ('+esc(r.arch_at)+')':'')+'</a></div>':'')
-      +'<div class="rec-foot">'+linkHtml+'<span class="sep">·</span><span>آخر تحقق: '+esc(ad(r.checked||''))+'</span><span class="pill '+lk.c+'">'+lk.t+'</span>'+(r.link_detail?'<span class="ldet">'+esc(r.link_detail)+'</span>':'')+'</div>'
+      +'<div class="rec-foot">'+linkHtml+'<span class="sep">·</span><span>آخر تحقق: '+esc(ad(r.checked||''))+'</span>'+((r.status3&&r.status3!=='works')?'<span class="pill '+(r.status3==='down'?'badge-down':'badge-review')+'" title="'+esc(String(r.notes||r.link_detail||'').slice(0,160))+'" aria-label="'+(r.status3==='down'?'متوقف':'قيد المراجعة')+': '+esc(String(r.notes||r.link_detail||'').slice(0,160))+'">'+(r.status3==='down'?'متوقف':'قيد المراجعة')+'</span>':'')+(r.link_detail?'<span class="ldet">'+esc(r.link_detail)+'</span>':'')+'</div>'
       +'<details><summary>تفاصيل البطاقة</summary><dl class="more">'+more.join('')+'</dl></details>'
       +'</article>';
   }

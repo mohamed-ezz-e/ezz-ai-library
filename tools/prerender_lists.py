@@ -49,20 +49,42 @@ def cat_card(r):
     if r.get('lang'):
         bits.append(esc(r['lang']))
     meta = '<span class="sep">·</span>'.join(bits)
+    # A record whose link is not working must not look like the rest: the reader
+    # clicks a dead link and blames the library. The state is written in words
+    # inside the badge (not colour alone), and the reason rides on title and
+    # aria-label so a screen reader hears it too. The link itself stays as it is.
+    state = r.get('status3') or 'works'
+    reason = (r.get('notes') or r.get('link_detail') or '').strip()
+    short = re.sub(r'\s+', ' ', reason)[:160]
+    badge = ''
+    if state in ('review', 'down'):
+        label = 'متوقف' if state == 'down' else 'قيد المراجعة'
+        cls = 'badge-down' if state == 'down' else 'badge-review'
+        badge = '<span class="pill %s" title="%s" aria-label="%s: %s">%s</span>' % (
+            cls, esc(short), label, esc(short), label)
+    if r.get('notes'):
+        note = '<p class="rec-note">%s</p>' % esc(r['notes'])
+    elif state != 'works' and reason:
+        note = '<p class="rec-note">%s</p>' % esc(reason)
+    else:
+        note = ''
     return (
         '<article class="rec" id="%s" data-sec="%s" data-prerendered="1">'
         '<div class="rec-h"><span class="rec-id">%s</span><h3>%s</h3></div>'
         '%s'
         '%s'
-        '<div class="rec-foot">%s<span class="sep">·</span><span>آخر تحقق: %s</span></div>'
+        '%s'
+        '<div class="rec-foot">%s<span class="sep">·</span><span>آخر تحقق: %s</span>%s</div>'
         '</article>'
     ) % (
         esc(r.get('id')), esc(r.get('sec')), esc(r.get('id')), esc(r.get('name')),
         ('<p class="rec-desc">%s</p>' % esc(r.get('desc'))) if r.get('desc') else '',
         ('<div class="rec-meta">%s</div>' % meta) if meta else '',
+        note,
         ('<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (
             esc(link), esc(re.sub(r'^https?://', '', link).rstrip('/')))) if link else '<span>بلا رابط خارجي</span>',
         esc(r.get('checked') or ''),
+        badge,
     )
 
 
