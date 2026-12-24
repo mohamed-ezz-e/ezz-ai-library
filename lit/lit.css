@@ -85,3 +85,22 @@ html[data-theme="dark"] .lc-desc,html[data-theme="dark"] .lc-author,html[data-th
 html[data-theme="dark"] .gate,html[data-theme="dark"] .lbar input{background:#121C2E;border-color:rgba(255,255,255,.12);color:#E9EEF7}
 @media(max-width:900px){.secgrid{grid-template-columns:repeat(2,1fr)}.gates{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.clist,.clist.wide{grid-template-columns:1fr 1fr}.lc-more dl{grid-template-columns:1fr}}
 @media(max-width:560px){.secgrid{grid-template-columns:1fr}.clist,.clist.wide{grid-template-columns:1fr}.hero{padding:38px 0 28px}.lbar select{flex:1 1 45%}}
+
+.ai-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.ai-panel{background:#fff;border:1px solid var(--lit-line);border-radius:14px;padding:16px}
+.ai-panel h2{font-size:1.05rem;margin:0 0 10px;color:var(--lit-navy)}
+.ai-modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ai-mode{background:#F1F5FA;border:1px solid var(--lit-line);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:#3C4E66;cursor:pointer;font-family:inherit}
+.ai-mode[aria-pressed="true"]{background:#0A1A33;color:#E7CE94;border-color:#0A1A33}
+.ai-row{display:flex;gap:8px;flex-wrap:wrap}
+.ai-row input{flex:1 1 260px;padding:11px 13px;border:1px solid var(--lit-line);border-radius:11px;font-family:inherit;font-size:14px}
+.ai-out{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.ai-answer{background:#F8FAFD;border:1px solid var(--lit-line);border-right:4px solid var(--lit-gold);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.95;color:#33465E;white-space:pre-wrap}
+.ai-hint{font-size:12px;color:#6E819A;margin:8px 0 0}
+.gloss dt{font-weight:800;color:var(--lit-navy);margin-top:10px}
+.gloss dd{margin:2px 0 0;font-size:12.8px;line-height:1.85;color:#4A5F79}
+.ai-rules{margin:10px 0 0;padding-inline-start:18px;font-size:12.5px;line-height:1.9;color:#5A6B82}
+@media(max-width:900px){.ai-wrap{grid-template-columns:1fr}}
+html[data-theme="dark"] .ai-panel,html[data-theme="dark"] .ai-answer{background:#121C2E;border-color:rgba(255,255,255,.12);color:#E9EEF7}
+html[data-theme="dark"] .ai-mode{background:#16233A;color:#C8D3E2;border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .gloss dd,html[data-theme="dark"] .ai-rules{color:#C8D3E2}
