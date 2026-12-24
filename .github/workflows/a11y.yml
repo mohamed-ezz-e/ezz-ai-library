@@ -1,0 +1,40 @@
+name: إتاحة الوصول (axe)
+
+# فحص WCAG آلي بـaxe-core على الصفحات الأساسية — بيكمّل tools/audit_a11y.py البنيوي.
+# مجاني: axe-core مفتوح المصدر وبيتشغّل عبر npm على الـrunner.
+
+on:
+  schedule:
+    - cron: "15 4 * * *"     # يومي 04:15 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "a11y.js"
+      - "style.css"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: الفحص البنيوي (سريع)
+        run: python3 tools/audit_a11y.py
+      - name: axe-core على 4 صفحات
+        run: |
+          set -euo pipefail
+          npx --yes @axe-core/cli@4 \
+            --exit \
+            --tags wcag2a,wcag2aa \
+            https://ezz-library.pages.dev/ \
+            https://ezz-library.pages.dev/catalog/ \
+            https://ezz-library.pages.dev/catalog/s/ai \
+            https://ezz-library.pages.dev/team

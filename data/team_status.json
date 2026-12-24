@@ -3,9 +3,9 @@
  "note": "حالة محسوبة من وجود الأدلة في المستودع. ممنوع تعديلها باليد.",
  "verified_at": "2026-12-24",
  "counts": {
-  "working": 7,
-  "partial": 8,
-  "missing": 11
+  "working": 16,
+  "partial": 6,
+  "missing": 4
  },
  "roles": [
   {
@@ -25,8 +25,11 @@
    "name": "الباحث العالمي",
    "engine": "الاكتشاف",
    "risk": 1,
-   "status": "missing",
-   "evidence_found": [],
+   "status": "working",
+   "evidence_found": [
+    "tools/discover.py",
+    ".github/workflows/discover.yml"
+   ],
    "evidence_missing": []
   },
   {
@@ -34,8 +37,11 @@
    "name": "الباحث العربي",
    "engine": "الاكتشاف",
    "risk": 1,
-   "status": "missing",
-   "evidence_found": [],
+   "status": "partial",
+   "evidence_found": [
+    "tools/discover.py",
+    "data/discovery_sources.json"
+   ],
    "evidence_missing": []
   },
   {
@@ -43,8 +49,11 @@
    "name": "كشاف الأدوات المجانية",
    "engine": "الاكتشاف",
    "risk": 1,
-   "status": "missing",
-   "evidence_found": [],
+   "status": "working",
+   "evidence_found": [
+    "tools/discover.py",
+    "data/discovery_sources.json"
+   ],
    "evidence_missing": []
   },
   {
@@ -66,8 +75,10 @@
    "name": "مكتشف الأقسام الجديدة",
    "engine": "الاكتشاف",
    "risk": 1,
-   "status": "missing",
-   "evidence_found": [],
+   "status": "working",
+   "evidence_found": [
+    "tools/discover.py"
+   ],
    "evidence_missing": []
   },
   {
@@ -122,8 +133,8 @@
    "risk": 2,
    "status": "working",
    "evidence_found": [
-    "tools/audit_security.py",
-    ".github/workflows/security.yml"
+    ".github/workflows/security.yml",
+    "tools/audit_security.py"
    ],
    "evidence_missing": []
   },
@@ -143,10 +154,10 @@
    "name": "مراقب الجودة",
    "engine": "التحقق",
    "risk": 2,
-   "status": "partial",
+   "status": "working",
    "evidence_found": [
     "tools/check_publish.py",
-    "tools/check_caption_numbers.py"
+    "tests/test_pipeline.py"
    ],
    "evidence_missing": []
   },
@@ -184,8 +195,10 @@
    "name": "خبير الأداء",
    "engine": "الواجهة",
    "risk": 1,
-   "status": "missing",
-   "evidence_found": [],
+   "status": "working",
+   "evidence_found": [
+    ".github/workflows/lighthouse.yml"
+   ],
    "evidence_missing": []
   },
   {
@@ -193,10 +206,10 @@
    "name": "خبير الوصول الرقمي",
    "engine": "الواجهة",
    "risk": 1,
-   "status": "partial",
+   "status": "working",
    "evidence_found": [
-    "tools/audit_a11y.py",
-    ".github/workflows/site-audit.yml"
+    ".github/workflows/a11y.yml",
+    "tools/audit_a11y.py"
    ],
    "evidence_missing": []
   },
@@ -216,10 +229,10 @@
    "name": "الاختبار والنشر",
    "engine": "النشر",
    "risk": 3,
-   "status": "partial",
+   "status": "working",
    "evidence_found": [
-    ".github/workflows/pages.yml",
-    "tools/check_publish.py"
+    ".github/workflows/publish-check.yml",
+    "tests/test_pipeline.py"
    ],
    "evidence_missing": []
   },
@@ -265,8 +278,11 @@
    "name": "مسؤول المجتمع",
    "engine": "التواصل",
    "risk": 1,
-   "status": "missing",
-   "evidence_found": [],
+   "status": "working",
+   "evidence_found": [
+    ".github/ISSUE_TEMPLATE/suggestion.yml",
+    ".github/workflows/community-intake.yml"
+   ],
    "evidence_missing": []
   },
   {
@@ -274,8 +290,10 @@
    "name": "محلل النمو",
    "engine": "التواصل",
    "risk": 1,
-   "status": "missing",
-   "evidence_found": [],
+   "status": "working",
+   "evidence_found": [
+    "tools/growth_report.py"
+   ],
    "evidence_missing": []
   },
   {

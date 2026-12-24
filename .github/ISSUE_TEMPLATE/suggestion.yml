@@ -1,0 +1,82 @@
+name: اقتراح مورد أو إبلاغ عن رابط
+description: اقترح مصدرًا مجانيًا مفيدًا، أو أبلغ عن رابط متوقف.
+title: "[اقتراح] "
+labels: ["community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكرًا لمساهمتك. الاقتراح بيتراجع بنفس معيار المكتبة: مصدر حقيقي، مجاني، ورابط شغّال بتاريخ اليوم.
+        **متبعتش بيانات شخصية** — مش محتاجين اسمك ولا بريدك.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: نوع المشاركة
+      options:
+        - مورد جديد
+        - رابط متوقف
+        - تصحيح معلومة
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: الرابط
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: الاسم الرسمي للمصدر
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: القسم المقترح
+      options:
+        - الذكاء الاصطناعي
+        - البرمجة والتطوير
+        - الأمن السيبراني
+        - التعليم
+        - الجامعات
+        - الدراسات العليا
+        - الكتب والمكتبات
+        - اللغات
+        - الدورات
+        - المنح
+        - الوظائف
+        - السفر
+        - المشروعات الصغيرة
+        - الإدارة
+        - الاقتصاد والاستثمار
+        - التسويق
+        - القانون
+        - الخدمات الحكومية
+        - الصحة
+        - التصميم والمحتوى
+        - الإنتاجية
+        - الإحصاء
+        - البيئة
+        - الثقافة
+        - ذوو الإعاقة
+        - الربح من الإنترنت
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: ليه مفيد؟ وإيه اللي مجاني فيه؟
+      placeholder: وصف مختصر — خدمة إيه، ومجاني إزاي، وهل محتاج تسجيل أو بطاقة.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: تأكيد
+      options:
+        - label: الرابط شغّال وفتحته بنفسي
+          required: true
+        - label: المصدر مجاني أو فيه خطة مجانية واضحة
+          required: true

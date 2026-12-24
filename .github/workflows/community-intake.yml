@@ -1,0 +1,45 @@
+name: استقبال اقتراحات الزوار
+
+# كل Issue جديد من نموذج الاقتراح بيتوسم ويتضاف لقائمة المراجعة،
+# وبيرد عليه بتعليق فيه معيار القبول — عشان الزائر يعرف إيه اللي هيحصل.
+# مفيش نشر آلي: الاقتراح بيدخل data/community_queue.json للمراجعة البشرية.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  intake:
+    if: contains(github.event.issue.labels.*.name, 'community')
+    runs-on: ubuntu-latest
+    steps:
+      - name: تعليق بمعيار القبول
+        uses: peter-evans/create-or-update-comment@v4
+        with:
+          issue-number: ${{ github.event.issue.number }}
+          body: |
+            وصلنا اقتراحك، شكرًا.
+
+            **معيار القبول في المكتبة:**
+            1. الرابط بيفتح فعلًا وبيوصل للمصدر الرسمي (مش صفحة تجميع).
+            2. مجاني، أو فيه خطة مجانية واضحة بلا بطاقة بنكية.
+            3. مش موجود عندنا بالفعل (منع التكرار بالرابط والاسم).
+            4. الوصف بيقول فايدته بصراحة بلا وعود.
+
+            **اللي بيحصل بعد كده:** المرشح بيتحول لبطاقة بحالة `CANDIDATE`، وبيعدّي على مدقق المصادر. لو اتقبل، بيظهر في المكتبة بتاريخ تحقق. لو اترفض، بنكتب السبب هنا.
+
+            مفيش مواعيد ملزمة — المكتبة بتتحدث على دفعات.
+      - name: وسم للمراجعة
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              labels: ['needs-review']
+            })

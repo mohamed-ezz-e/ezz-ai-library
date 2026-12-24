@@ -131,6 +131,7 @@ def build(roles, status, verified_at):
     </div>
   </div>
 </footer>
+<script src="a11y.js" defer></script>
 </body>
 </html>
 """
