@@ -31,7 +31,7 @@ jobs:
         run: |
           set -x
           python3 -m pip install --upgrade pip
-          python3 -m pip install --retries 5 --timeout 60 pillow numpy
+          python3 -m pip install --retries 5 --timeout 60 pillow==12.3.0 numpy
 
       - name: Confirm the drawing libraries import
         timeout-minutes: 3

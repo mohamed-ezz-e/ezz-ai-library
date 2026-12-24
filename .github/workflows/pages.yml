@@ -3,6 +3,12 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # commits made by the Post queue workflow use GITHUB_TOKEN, and a token-made
+  # commit does not trigger a push workflow. Chaining on the queue's completion
+  # is what actually deploys the feed it just rewrote.
+  workflow_run:
+    workflows: ["Post queue"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
