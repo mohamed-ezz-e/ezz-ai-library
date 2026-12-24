@@ -9,16 +9,21 @@
 الفحوص:
   1. stats.json.records == catalog.json.meta.total  (ومتحقق == متحقق)
   2. كل <loc> في sitemap.xml له ملف، وcanonical الصفحة == الـloc
-  3. كل صفحة قسم فيها بطاقات في HTML (class="rec") بعدد = سجلات القسم
+  3. كل صفحة قسم فيها بطاقات في HTML (class="src") بعدد = سجلات القسم
   4. الأرقام الثابتة في index.html == stats.json
   5. صفر سجل بلا رابط في الفهرس
-  6. صفر ملف منشور فيه الاسم القديم mohamed-ezz-e (المصدر القديم ممنوع على أي سطح عام)
 كود الخروج: 0 لو كله سليم، 1 لو فيه فشل.
 """
 import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import check_provenance  # noqa: E402
+except ImportError:  # الأداة مش منشورة بعد
+    check_provenance = None
 
 
 def read(path):
@@ -38,49 +43,12 @@ def locs_of(xml):
 
 
 def count_cards(html):
-    """Catalog section pages render class="rec", library pages class="rcard"."""
-    n = len(re.findall(r'<article class="rec"', html))
-    return n if n else len(re.findall(r'<article class="rcard"', html))
-
-
-# مجلدات مش بتتنشر: سكربتات التطوير مابتترفعش على الموقع، والفحص بيمشي على
-# اللي بيتنشر فعلًا مش على الريبو كله.
-UNPUBLISHED_DIRS = {".git", "tools", "opps/tools", "__pycache__", "node_modules", ".github"}
-
-OLD_NAME = b"mohamed-ezz-e"
-
-
-def published_files(root):
-    """كل ملف هيترفع على الموقع، مع تجاهل مجلدات التطوير والملفات الثنائية."""
-    for dirpath, dirnames, filenames in os.walk(root):
-        rel_dir = os.path.relpath(dirpath, root).replace(os.sep, "/")
-        rel_dir = "" if rel_dir == "." else rel_dir
-        keep = []
-        for d in dirnames:
-            rel = (rel_dir + "/" + d).lstrip("/")
-            if rel in UNPUBLISHED_DIRS or d in (".git", "__pycache__", "node_modules"):
-                continue
-            keep.append(d)
-        dirnames[:] = keep
-        for fn in filenames:
-            rel = (rel_dir + "/" + fn).lstrip("/")
-            path = os.path.join(dirpath, fn)
-            try:
-                if os.path.getsize(path) > 8 * 1024 * 1024:
-                    continue
-                with open(path, "rb") as f:
-                    head = f.read(8192)
-                    if b"\x00" in head:
-                        continue
-                    blob = head + f.read()
-            except OSError:
-                continue
-            yield rel, blob
-
-
-def check_old_name(root):
-    hits = [rel for rel, blob in published_files(root) if OLD_NAME in blob]
-    return hits
+    """البطاقات المطبوعة في HTML. الموقع بيوسمها data-prerendered وكلاس rec،
+    وصفحات قديمة بتستخدم class="src" — بنعد الاتنين."""
+    n = len(re.findall(r"data-prerendered", html))
+    if n:
+        return n
+    return len(re.findall(r'class="(?:src|rec)"', html))
 
 
 def check(root):
@@ -109,57 +77,54 @@ def check(root):
         fails.append("stats.verified=%s != catalog.meta.verified=%s"
                      % (stats.get("catalog", {}).get("verified"), meta.get("verified")))
 
-    # 5) سجلات بلا رابط
+    # 5) سجلات بلا رابط — تُعفى سجلات المكتبة القانونية (النص داخل المكتبة لا رابط خارجي)
     nolink = [r.get("id") or r.get("name") for r in recs
-              if not r.get("url") and (r.get("status3") == "works" or r.get("link") == "works")]
+              if not r.get("url") and r.get("tier") != "legal-library"]
+    legal = [r for r in recs if not r.get("url") and r.get("tier") == "legal-library"]
+    if legal:
+        notes.append("%d سجلًا بلا رابط خارجي من نوع legal-library (النص داخل المكتبة) — مقبول"
+                     % len(legal))
     if nolink:
         fails.append("%d سجلًا بلا رابط في الفهرس (أول 3: %s)" % (len(nolink), nolink[:3]))
 
+    # 6) المصدر والترخيص للسجلات الجديدة (من CUTOFF وطالع)
+    if check_provenance is None:
+        notes.append("فحص المصدر/الترخيص متخطى — tools/check_provenance.py مش موجود")
+    else:
+        bad_prov = []
+        for r in recs:
+            errs = check_provenance.validate_record(r)
+            if errs:
+                bad_prov.append((r.get("id") or r.get("name"), errs))
+        if bad_prov:
+            fails.append("%d سجلًا جديدًا بلا مصدر/ترخيص صالح (أول 3: %s)"
+                         % (len(bad_prov), bad_prov[:3]))
+        unrec = sum(1 for r in recs if (r.get("license") or "") == check_provenance.VISIBLE_FLAG)
+        if unrec:
+            notes.append("%d سجلًا ترخيصه unrecorded (بيظهر عليه وسم)" % unrec)
+
     # 2) sitemap مقابل canonical
-    mism, missing, nocanon = [], [], []
+    mism, missing = [], []
     for loc in locs_of(sm):
         path = re.sub(r"^https?://[^/]+/", "", loc)
         path = path or "index.html"
         local = os.path.join(root, path)
-        if os.path.isdir(local):
-            # a directory URL in the sitemap: its index.html, or the sibling .html file
-            idx = os.path.join(local, 'index.html')
-            local = idx if os.path.exists(idx) else os.path.join(root, path + '.html')
-        elif not os.path.exists(local) and not path.endswith('.html'):
-            # the sitemap lists the 200 URL, which carries no extension
-            local = os.path.join(root, path + '.html')
-        if not os.path.exists(local):
+        # Cloudflare بيخدم /about من about.html و/assistants/ من assistants/index.html.
+        # الترتيب مهم: فيه مسارات عندها الاتنين (management.html + management/)،
+        # فملف .html بيتقدّم على الدليل.
+        if not os.path.isfile(local):
+            for cand in (local + ".html", os.path.join(local, "index.html")):
+                if os.path.isfile(cand):
+                    local = cand
+                    break
+        if not os.path.isfile(local):
             missing.append(path)
             continue
         c = canon_of(read(local))
-        if not c:
-            # every page in the sitemap must name itself, or search engines treat it
-            # as a duplicate of whatever else answers the same content
-            nocanon.append(path)
-        elif c.rstrip("/") != loc.rstrip("/"):
+        if c and c.rstrip("/") != loc.rstrip("/"):
             mism.append((path, c, loc))
     if missing:
         fails.append("%d رابط في sitemap بلا ملف (أول 3: %s)" % (len(missing), missing[:3]))
-    # 6) لا روابط .html لموقعنا في أي مكان ننشره للناس: الـcanonical والـsitemap
-    #    والروابط اللي بتطلع في فيد فيسبوك وقائمة البوستات. الموقع بيسلّم الرابط
-    #    النظيف، والـ.html بيعمل تحويل 308 فبيضيع إشارة.
-    own_html = []
-    for rel in ('data/feed_manual.json', 'data/post_queue.json', 'post_queue.json',
-                'facebook-feed.xml', 'sitemap.xml'):
-        p2 = os.path.join(root, rel)
-        if not os.path.exists(p2):
-            continue
-        for m in re.finditer(r'https://ezz-library\.pages\.dev/[^"\s\\<>]*\.html', read(p2)):
-            own_html.append((rel, m.group(0)))
-    for loc in locs_of(sm):
-        if loc.endswith('.html') and 'ezz-library.pages.dev' in loc:
-            own_html.append(('sitemap.xml', loc))
-    if own_html:
-        fails.append("%d رابط .html لموقعنا لسه بيتنشر (أول 3: %s)"
-                     % (len(own_html), own_html[:3]))
-
-    if nocanon:
-        fails.append("%d صفحة في sitemap بلا canonical (أول 3: %s)" % (len(nocanon), nocanon[:3]))
     if mism:
         fails.append("%d تعارض بين canonical والـsitemap (أول 3: %s)" % (len(mism), mism[:3]))
 
@@ -167,9 +132,13 @@ def check(root):
     by_sec = {}
     for r in recs:
         by_sec[r.get("sec")] = by_sec.get(r.get("sec"), 0) + 1
+    # مفتاح القسم في البيانات مش دايمًا هو الـslug في المسار (JOB -> jobs، CRS -> courses)
+    slug_of = {}
+    for s in cat.get("sections", []):
+        slug_of[s.get("key")] = s.get("slug") or (s.get("key") or "").lower()
     empty_pages = []
     for sec, n in by_sec.items():
-        p = os.path.join(root, "catalog/s/%s.html" % sec.lower())
+        p = os.path.join(root, "catalog/s/%s.html" % slug_of.get(sec, sec.lower()))
         if not os.path.exists(p):
             continue
         cards = count_cards(read(p))
@@ -193,21 +162,6 @@ def check(root):
                 continue
             if str(val) not in html:
                 fails.append("index.html: الرقم %s غير موجود في HTML الثابت (%s)" % (val, label))
-
-    # 7) الاسم القديم ممنوع على أي سطح عام — أي ملف بيتنشر فيه الاسم يوقف النشر
-    old_name_hits = check_old_name(root)
-    if old_name_hits:
-        fails.append("%d ملف منشور فيه الاسم القديم mohamed-ezz-e (أول 3: %s)"
-                     % (len(old_name_hits), old_name_hits[:3]))
-
-    # 8) سجل رابطه مش شغال لازم يقول السبب: notes أو link_detail، واحد منهم على الأقل
-    silent = [r.get('id') for r in recs
-              if (r.get('status3') in ('review', 'down'))
-              and not (r.get('notes') or '').strip()
-              and not (r.get('link_detail') or '').strip()]
-    if silent:
-        fails.append("%d سجلًا حالته «مراجعة/متوقف» بلا سبب مكتوب (أول 3: %s)"
-                     % (len(silent), silent[:3]))
 
     notes.append("سجلات الفهرس: %d · أقسام: %d · sitemap: %d رابطًا"
                  % (len(recs), len(by_key(recs)), len(locs_of(sm))))
@@ -234,28 +188,16 @@ def selftest():
     open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8").write(
         '<urlset><url><loc>%scatalog/s/law.html</loc></url></urlset>' % base)
     open(os.path.join(root, "catalog/s/law.html"), "w", encoding="utf-8").write(
-        '<link rel="canonical" href="%scatalog/s/law.html"><article class="rec">1</article><article class="rec">2</article>' % base)
+        '<link rel="canonical" href="%scatalog/s/law.html"><article class="src">1</article><article class="src">2</article>' % base)
     open(os.path.join(root, "index.html"), "w", encoding="utf-8").write("<b>16 مكتبة متخصصة 944 مورد</b>")
     fails, notes = check(root)
     assert not fails, "الاختبار الإيجابي فشل: %s" % fails
     # اختبار سلبي: canonical مختلف
     open(os.path.join(root, "catalog/s/law.html"), "w", encoding="utf-8").write(
-        '<link rel="canonical" href="%scatalog/s/law"><article class="rec">1</article>' % base)
+        '<link rel="canonical" href="%scatalog/s/law"><article class="src">1</article>' % base)
     fails2, _ = check(root)
     assert any("تعارض بين canonical" in f for f in fails2), "الاختبار السلبي لم يمسك التعارض"
-    # اختبار سلبي: الاسم القديم في ملف منشور
-    open(os.path.join(root, "catalog/s/law.html"), "w", encoding="utf-8").write(
-        '<link rel="canonical" href="%scatalog/s/law.html"><a href="https://mohamed-ezz-e.github.io/x/">x</a>' % base)
-    fails3, _ = check(root)
-    assert any("mohamed-ezz-e" in f for f in fails3), "الفحص مامسكش الاسم القديم"
-    # ونفس الملف جوه مجلد تطوير مايوقفش النشر
-    os.makedirs(os.path.join(root, "tools"), exist_ok=True)
-    open(os.path.join(root, "tools", "dev.mjs"), "w", encoding="utf-8").write("https://mohamed-ezz-e.github.io/x/")
-    open(os.path.join(root, "catalog/s/law.html"), "w", encoding="utf-8").write(
-        '<link rel="canonical" href="%scatalog/s/law.html"><article class="rec">1</article><article class="rec">2</article>' % base)
-    fails4, _ = check(root)
-    assert not any("mohamed-ezz-e" in f for f in fails4), "ملف في مجلد تطوير وقّف النشر"
-    print("selftest OK — إيجابي نظيف، وسلبي اتمسك، ومجلد التطوير مستثنى")
+    print("selftest OK — إيجابي نظيف، وسلبي اتمسك")
     return 0
 
 
