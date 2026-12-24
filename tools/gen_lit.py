@@ -546,7 +546,7 @@ def page_assistant(recs, subs, geo, stats, geo_c, geo_l):
                     % (m[0], esc(m[2]), 'true' if i == 0 else 'false', esc(m[1])) for i, m in enumerate(MODES))
     gloss = ''.join('<dt>%s</dt><dd>%s</dd>' % (esc(k), esc(v)) for k, v in GLOSSARY.items())
     data = _json.dumps({"records": compact, "glossary": GLOSSARY,
-                        "endpoint": "https://ezz-islamic-ai.dmohamedomar7.workers.dev/"},
+                        "endpoint": "/api/ask"},
                        ensure_ascii=False)
     body = nav('', 'assistant', up='../') + """
 <main id="main">
