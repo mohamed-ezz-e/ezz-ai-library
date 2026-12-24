@@ -1,6 +1,14 @@
 {
  "change_log": [
   {
+   "date": "2026-12-24",
+   "opp_id": "courses-batch-1",
+   "field": "dataset",
+   "from": null,
+   "to": "كورسان إنجليزي مجانيان",
+   "note_ar": "AUC Road to College (101–202) وBritish Council LearnEnglish — مجانيان بالكامل وبدون شهادة، والملاحظة ظاهرة على البطاقة."
+  },
+  {
    "date": "2026-12-23",
    "opp_id": "jobs-batch-5",
    "field": "dataset",
@@ -410,13 +418,13 @@
  "coverage": {
   "note_ar": "تقرير التغطية هذا مقصود: يوضح ما هو مُوثّق فعلًا وما هو فارغ، بدلًا من ملء الصفحات بعناصر غير محققة.",
   "counts": {
-   "total": 55,
-   "courses": 9,
+   "total": 57,
+   "courses": 11,
    "scholarships": 10,
    "fellowships_internships": 3,
    "jobs": 33,
    "jobs_technical_services": 6,
-   "open": 50,
+   "open": 52,
    "upcoming": 3,
    "pending": 2
   },
