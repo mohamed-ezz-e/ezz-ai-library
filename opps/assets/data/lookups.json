@@ -847,6 +847,22 @@
    "type": "private",
    "country": "eg",
    "url": "https://egywork.labour.gov.eg/jobs"
+  },
+  {
+   "id": "auc",
+   "ar": "الجامعة الأمريكية بالقاهرة (AUC)",
+   "en": "The American University in Cairo (AUC)",
+   "type": "university",
+   "country": "eg",
+   "url": "https://www.aucegypt.edu/"
+  },
+  {
+   "id": "british-council",
+   "ar": "المجلس الثقافي البريطاني (British Council)",
+   "en": "British Council",
+   "type": "intl",
+   "country": "gb",
+   "url": "https://learnenglish.britishcouncil.org/"
   }
  ],
  "sources": [
@@ -1137,6 +1153,22 @@
    "url": "https://egywork.labour.gov.eg/jobs",
    "publisher_ar": "وزارة العمل — جمهورية مصر العربية",
    "checked": "2026-12-23"
+  },
+  {
+   "id": "src-auc-open-english",
+   "class": "A",
+   "title_ar": "صفحة الأسئلة الشائعة لبرنامج AUC Road to College — الجامعة الأمريكية بالقاهرة",
+   "url": "https://www.aucegypt.edu/academics/free-english-courses/frequently-asked-questions",
+   "publisher_ar": "الجامعة الأمريكية بالقاهرة",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "src-bc-learnenglish",
+   "class": "A",
+   "title_ar": "الأسئلة الشائعة على LearnEnglish — المجلس الثقافي البريطاني",
+   "url": "https://learnenglish.britishcouncil.org/frequently-asked-questions",
+   "publisher_ar": "المجلس الثقافي البريطاني",
+   "checked": "2026-12-24"
   }
  ]
 }

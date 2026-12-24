@@ -55,7 +55,7 @@
   function nameOf(kind, id) { var x = map(kind + ':' + id); return x ? t(x) : id; }
 
   /* ---------- boot ---------- */
-  var FILES = ['lookups', 'opps-courses-a', 'opps-courses-b', 'opps-scholarships-a', 'opps-scholarships-b', 'opps-careers', 'opps-week2-scholarships', 'opps-week2-courses', 'opps-jobs', 'opps-jobs-2', 'opps-jobs-3', 'opps-jobs-4', 'meta'];
+  var FILES = ['lookups', 'opps-courses-a', 'opps-courses-b', 'opps-scholarships-a', 'opps-scholarships-b', 'opps-careers', 'opps-week2-scholarships', 'opps-week2-courses', 'opps-jobs', 'opps-jobs-2', 'opps-jobs-3', 'opps-jobs-4', 'opps-courses-c', 'meta'];
 
   function fetchJSON(name) {
     return fetch('assets/data/' + name + '.json', { cache: 'no-cache' }).then(function (r) {
@@ -152,6 +152,10 @@
   var SECTORS = { gov: { ar: 'حكومي', en: 'Public' }, private: { ar: 'خاص', en: 'Private' }, intl: { ar: 'منظمات دولية', en: 'International org' }, ngo: { ar: 'منظمات أهلية', en: 'NGO' }, university: { ar: 'جامعة', en: 'University' }, platform: { ar: 'منصة', en: 'Platform' } };
   var REGIONS = { egypt: { ar: 'مصر', en: 'Egypt' }, gulf: { ar: 'الخليج', en: 'Gulf' }, europe: { ar: 'أوروبا', en: 'Europe' }, north_america: { ar: 'أمريكا الشمالية', en: 'North America' }, australia: { ar: 'أستراليا', en: 'Australia' }, remote: { ar: 'عن بُعد', en: 'Remote' }, other: { ar: 'أخرى', en: 'Other' } };
   var TRACKS = { professional: { ar: 'وظائف مهنية وإدارية', en: 'Professional & administrative' }, technical_services: { ar: 'وظائف فنية وخدمات', en: 'Technical & service jobs' } };
+  function certBadge(o) {
+    if (o.kind !== 'course' || !o.certificate || o.certificate.available !== false) return '';
+    return '<span class="badge expired">' + (lang === 'ar' ? 'مفيش شهادة' : 'No certificate') + '</span>';
+  }
   function trackBadge(o) {
     if (o.kind !== 'job' || !o.track) return '';
     var x = TRACKS[o.track]; if (!x) return '';
@@ -195,13 +199,11 @@
     var urgent = o.status === 'open' && n != null && n >= 0 && n <= 3;
     var kindLbl = { job: { ar: 'وظيفة', en: 'Job' }, course: { ar: 'دورة', en: 'Course' }, scholarship: { ar: 'منحة', en: 'Scholarship' }, fellowship: { ar: 'زمالة/بعثة', en: 'Fellowship' }, internship: { ar: 'تدريب مهني', en: 'Internship' } }[o.kind];
     return '<article class="card" data-id="' + esc(o.id) + '">' +
-      '<div class="badges">' + (kindLbl ? '<span class="badge soft">' + esc(kindLbl[lang] || kindLbl.ar) + '</span>' : '') + (urgent ? '<span class="badge expired">' + (lang === 'ar' ? 'عاجل' : 'Urgent') + '</span>' : '') + sectorBadge(o) + trackBadge(o) + egyptBadge(o) + statusBadge(o) + costBadge(o) + fundingBadge(o) + langsBadge(o) + '</div>' +
+      '<div class="badges">' + (kindLbl ? '<span class="badge soft">' + esc(kindLbl[lang] || kindLbl.ar) + '</span>' : '') + (urgent ? '<span class="badge expired">' + (lang === 'ar' ? 'عاجل' : 'Urgent') + '</span>' : '') + sectorBadge(o) + trackBadge(o) + certBadge(o) + egyptBadge(o) + statusBadge(o) + costBadge(o) + fundingBadge(o) + langsBadge(o) + '</div>' +
       '<h3><a href="opportunity.html?id=' + encodeURIComponent(o.id) + '">' + esc(t(o.name)) + '</a></h3>' +
       '<div class="org">' + esc(org ? t(org) : '') + ' — ' + esc(o.city || countryNames(o)) + '</div>' +
       '<p class="sum">' + esc(t(o.summary)) + '</p>' +
-      (o.kind === 'job' ? '<div class="pay">' + (lang === 'ar' ? 'الراتب: ' : 'Salary: ') +
-        (t(o.salary) ? esc(t(o.salary)) : '<span class="na">' + (lang === 'ar' ? 'غير معلن على المصدر' : 'Not stated at source') + '</span>') + '</div>' : '') +
-      (o.links && o.links.platform ? '<div class="srcnote">' + (lang === 'ar' ? 'التقديم على منصة العمل المصرية بحساب مواطن مجاني' : 'Apply on the Egypt Labour platform with a free citizen account') + '</div>' : '') +
+      (o.notes ? '<p class="sum" style="margin-top:.35rem;font-weight:600;color:#8A5B00"><span aria-hidden="true">⚠ </span>' + esc(t(o.notes)) + '</p>' : '') +
       '<div class="foot">' +
         '<span class="deadline' + (soon ? ' soon' : '') + '">' + esc(deadlineText(o)) + '</span>' +
         '<span class="verified">' + (lang === 'ar' ? 'تحقق: ' : 'Checked: ') + esc(fmtDate(o.verified)) + '</span>' +
@@ -522,11 +524,12 @@
         (steps.length ? '<h3 style="font-size:.95rem;margin-top:1rem">' + (lang === 'ar' ? 'خطوات التقديم' : 'Application steps') + '</h3><ol>' + steps.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ol>' : '') +
         (o.selection ? '<h3 style="font-size:.95rem;margin-top:1rem">' + (lang === 'ar' ? 'الاختيار والمقابلات' : 'Selection and interviews') + '</h3><p>' + esc(t(o.selection)) + '</p>' : '') +
       '</div><div>' +
+        (o.notes ? '<div class="notice warn" style="margin-bottom:1rem"><b>' + (lang === 'ar' ? 'ملاحظة مهمة: ' : 'Important: ') + '</b>' + esc(t(o.notes)) + '</div>' : '') +
         (o.kind === 'job' ? '' : '<div class="panel"><h3>' + (lang === 'ar' ? 'التمويل والتكلفة' : 'Funding and cost') + '</h3>' +
           '<table class="kv">' +
             row(lang === 'ar' ? (isCourse ? 'نوع التكلفة' : 'نوع التمويل') : (isCourse ? 'Cost type' : 'Funding type'), o.funding ? nameOf('funding_types', o.funding.type) : nameOf('course_cost_types', o.cost && o.cost.type)) +
             row(lang === 'ar' ? (isCourse ? 'التكلفة الحقيقية' : 'قيمة التمويل') : (isCourse ? 'Actual cost' : 'Funding value'), o.funding ? t(o.funding.value) : t(o.cost && o.cost.note)) +
-            (isCourse ? row(lang === 'ar' ? 'الشهادة' : 'Certificate', o.certificate ? (o.certificate.available ? (lang === 'ar' ? 'متاحة' : 'Available') : '—') : null) : '') +
+            (isCourse ? row(lang === 'ar' ? 'الشهادة' : 'Certificate', o.certificate ? (o.certificate.available ? (lang === 'ar' ? 'متاحة' : 'Available') : (lang === 'ar' ? 'لا تُمنح شهادة' : 'No certificate')) : null) : '') +
             (isCourse ? row(lang === 'ar' ? 'تكلفة الشهادة' : 'Certificate cost', o.certificate && o.certificate.cost != null ? String(o.certificate.cost) : null) : '') +
           '</table>' +
           (covers.length ? '<p style="font-size:.85rem;margin:.6rem 0 .2rem"><b>' + (lang === 'ar' ? 'يغطي:' : 'Covers:') + '</b></p><ul style="font-size:.85rem">' + covers.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
