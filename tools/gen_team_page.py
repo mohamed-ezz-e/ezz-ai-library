@@ -103,7 +103,7 @@ def build(roles, status, verified_at):
             ev = ", ".join(s.get("evidence_found", [])) or "—"
             body.append('      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">')
             body.append('        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">')
-            body.append('          <h3 style="margin:0;font-size:16px">%s <span style="opacity:.6;font-size:13px">%s</span></h3>'
+            body.append('          <h3 style="margin:0;font-size:16px">%s <span style="font-size:13px;color:#5C6F87">%s</span></h3>'
                         % (esc(r["name"]), esc(r["code"])))
             body.append('          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid %s;color:%s">%s</span>'
                         % (color, color, esc(label)))
