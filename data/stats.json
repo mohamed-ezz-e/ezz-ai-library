@@ -8,32 +8,32 @@
     "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
   "library": {
-    "resources": 766,
+    "resources": 769,
     "sections": 13,
     "subcategories": 122,
-    "free_count": 764,
+    "free_count": 767,
     "paid_count": 2,
     "unknown_cost_count": 0,
     "free_share": 99,
-    "free_basis_ar": "٧٦٤ من ٧٦٦ موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ و٢ مدفوع و٠ غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها.",
+    "free_basis_ar": "٧٦٧ من ٧٦٩ موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ و٢ مدفوع و٠ غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها.",
     "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٣ مكتبة متخصصة",
     "updated": "2026-12-20",
     "ui_sections": 17,
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 1297,
+    "records": 1300,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 1172,
+    "verified": 1175,
     "checked": 125,
     "pending_links": 54,
-    "link_works": 1275,
+    "link_works": 1278,
     "link_review": 21,
     "link_down": 1,
-    "cost_free": 816,
+    "cost_free": 819,
     "cost_free_partial": 337,
     "cost_paid": 30,
     "cost_conditional": 12,
@@ -69,10 +69,10 @@
     "scope_ar": "مكتبة الأدب والفكر والثقافة والإبداع: أعمال ومصادر أدبية وثقافية بلغات العالم"
   },
   "reconcile": {
-    "library_resources": 766,
-    "catalog_records": 1297,
-    "catalog_distinct_links": 1277,
-    "exact_link_matches": 762,
+    "library_resources": 769,
+    "catalog_records": 1300,
+    "catalog_distinct_links": 1280,
+    "exact_link_matches": 765,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -90,7 +90,7 @@
   "pulse": {
     "window_start": "2026-12-18",
     "window_end": "2026-12-24",
-    "added_7d": 494,
+    "added_7d": 497,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
@@ -111,7 +111,7 @@
   },
   "libraries": {
     "count": 17,
-    "resources": 1068,
+    "resources": 1071,
     "subcategories": 154,
     "note_ar": "١٧ مكتبة: ١٣ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
     "breakdown": [
@@ -119,7 +119,7 @@
         "id": "core",
         "name_ar": "المكتبات الأساسية",
         "libraries": 13,
-        "resources": 766,
+        "resources": 769,
         "subcategories": 122,
         "source": "data/canonical.json"
       },
