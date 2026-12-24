@@ -93,6 +93,18 @@ def main():
             if ar2int(m.group(1)) != opps_total:
                 problems.append((title, 'فرصة موثقة', m.group(1), opps_total))
 
+    # the site shows one "verified" number: the sum of the section numbers, which
+    # counts the legal-library full texts. canonical.json's tier tally is a subset
+    # (verified only) and must never be quoted to a visitor.
+    cat = load(ROOT + '/catalog/data/catalog.json')
+    sec_sum = sum(sec['verified'] for sec in cat['sections'])
+    if sec_sum != stats['catalog']['verified']:
+        problems.append(('الموقع', 'متحقق: مجموع الأقسام مقابل stats.json',
+                         sec_sum, stats['catalog']['verified']))
+    if cat['meta'].get('verified') != stats['catalog']['verified']:
+        problems.append(('الموقع', 'meta.verified مقابل stats.json',
+                         cat['meta'].get('verified'), stats['catalog']['verified']))
+
     if verbose and unchecked:
         print('numbers not judged (no data behind them):')
         for t, frag in unchecked[:10]:
