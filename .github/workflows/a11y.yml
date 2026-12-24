@@ -3,15 +3,16 @@ name: إتاحة الوصول (axe)
 # فحص WCAG آلي بـaxe-core على الصفحات الأساسية — بيكمّل tools/audit_a11y.py البنيوي.
 # مجاني: axe-core مفتوح المصدر وبيتشغّل عبر npm على الـrunner.
 
+# القياس بيتشغّل على الموقع **اللايف**، فمش من حقه يحكم على كود لسه ما اتنشر:
+# مفيش pull_request هنا. بيتشغّل بعد النشر + مسحة يومية + يدويًا.
 on:
   schedule:
     - cron: "15 4 * * *"     # يومي 04:15 UTC
   workflow_dispatch:
-  pull_request:
-    paths:
-      - "**/*.html"
-      - "a11y.js"
-      - "style.css"
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -19,6 +20,7 @@ permissions:
 
 jobs:
   axe:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
