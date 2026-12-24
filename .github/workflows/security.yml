@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --upgrade pip
-          python3 -m pip install --retries 5 --timeout 60 pillow==12.3.0 numpy pip-audit
+          python3 -m pip install --retries 5 --timeout 60 pillow==13.0.0 numpy pip-audit
       - name: pip-audit على البيئة المثبّتة
         run: |
           set -euo pipefail
