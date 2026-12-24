@@ -1,8 +1,12 @@
 name: فحص ما قبل النشر
 
-# فحص واحد بيجمع: كل رابط في الـsitemap له ملف، canonical كل صفحة = رابطها،
-# كل صفحة قسم فيها بطاقات، أرقام الرئيسية = stats.json، وسجل «منشور» بلا رابط.
-# في الأول تحذير مش بوابة (continue-on-error): بعد أسبوع من غير إنذارات كاذبة نخليه بوابة.
+# بوابة نشر حقيقية: أي فشل هنا بيمنع الدمج/النشر.
+# (كان continue-on-error: true — تحذير. اتشال بعد ما الفحص ثبت.)
+#
+# وظيفتان:
+#   gate  — tools/check_publish.py: sitemap مقابل canonical، بطاقات HTML، أرقام الرئيسية، سجلات بلا رابط
+#   tests — pytest على ثوابت البيانات والسكربتات (tests/test_pipeline.py)
+
 on:
   workflow_dispatch:
   pull_request:
@@ -10,7 +14,8 @@ on:
       - "**/*.html"
       - "catalog/data/**"
       - "data/**"
-      - "tools/check_publish.py"
+      - "tools/**"
+      - "tests/**"
   push:
     branches: [main]
     paths:
@@ -22,9 +27,10 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  gate:
+    name: بوابة النشر
     runs-on: ubuntu-latest
-    continue-on-error: true
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,3 +40,17 @@ jobs:
         run: python3 tools/check_publish.py --selftest
       - name: الفحص على المستودع
         run: python3 tools/check_publish.py
+
+  tests:
+    name: اختبارات الانحدار
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: تثبيت pytest
+        run: python3 -m pip install --quiet pytest
+      - name: تشغيل الاختبارات
+        run: python3 -m pytest -q
