@@ -34,6 +34,7 @@ STEPS = [
     ['python3', 'tools/team_status.py', '.'],  # الحالة من الأدلة، قبل الصفحة اللي بتعرضها
     ['python3', 'tools/gen_team_page.py', '.'],
     ['python3', 'tools/gen_laws_index.py'],
+    ['python3', 'tools/laws_stat.py', '.'],
     ['python3', 'tools/gen_tasks.py'],
     ['python3', 'tools/gen_lit.py'],
     ['python3', 'tools/preload_fonts.py', '.'],  # آخر خطوة: أي صفحة اتولدت فوق تاخد preload الخط

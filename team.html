@@ -57,8 +57,8 @@
           <h3 style="margin:0;font-size:16px">المدير العام <span style="font-size:13px;color:#5C6F87">00</span></h3>
           <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a6d1f;color:#8a6d1f">جزئي</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">التنسيق موجود كسلسلة بناء واحدة وقواعد نشر، لكن مفيش منسّق آلي يوقف تشغيلًا متعارضًا أو يفرض السقف اليومي.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: طبقة تنسيق فوق المحركات الستة — مش محرك سابع<br>خطورة: متوسط<br>الدليل: tools/chain.py, CONTRIBUTING.md</div>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">الإشراف العام شغال يوميًا: المشرف العام بيراجع كل اللي بيتضاف قبل النشر (صحة المصدر، حقوق النشر، الأمن، ملكية المكتبة)، والنشر مايعدّيش من غيره. الأتمتة المفروضة على البوابة لسه جزئية: pending_review.py بيوقف 8 أقسام حساسة بس، ومفيش فحص آلي بيفرض مراجعة بشرية على الباقي — عشان كده الدور «جزئي» بصدق.</p>
+        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: المشرف العام (main) + طبقة تنسيق فوق المحركات الستة<br>خطورة: متوسط<br>الدليل: tools/pending_review.py, CONTRIBUTING.md, tools/chain.py</div>
       </article>
     </div>
   </div></section>
