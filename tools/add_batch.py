@@ -40,6 +40,7 @@ CANON = 'data/canonical.json'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_dupes import norm_name as dup_name  # noqa: E402  (library-wide duplicate guard)
 import pending_review  # noqa: E402  (human review gate for sensitive sections)
+import check_provenance  # noqa: E402  (source_url + license gate)
 
 
 def norm(u):
@@ -136,6 +137,7 @@ def apply_batch(batch_path):
             order.insert(last + 1, eid)
 
     added, skipped, skipped_names, queued = [], [], [], []
+    skipped_prov = []
     for item in batch['items']:
         url = item['url']
         if norm(url) in taken:
@@ -151,6 +153,11 @@ def apply_batch(batch_path):
         hit_name = next((dup_name(n) for n in names if n and dup_name(n) in taken_names), None)
         if hit_name:
             skipped_names.append((url, item['cat'].get('en') or item['cat'].get('name')))
+            continue
+
+        prov_errors = check_provenance.validate_item(item)
+        if prov_errors:
+            skipped_prov.append((url, prov_errors))
             continue
         sec = item['cat']['sec']
         maxnum[sec] += 1
@@ -199,8 +206,11 @@ def apply_batch(batch_path):
 
     open(CANON, 'w', encoding='utf-8').write(json.dumps(canon, ensure_ascii=False, indent=1))
 
-    print('added %d, skipped %d (already present), blocked %d (duplicate name), queued for review %d'
-          % (len(added), len(skipped), len(skipped_names), len(queued)))
+    print('added %d, skipped %d (already present), blocked %d (duplicate name), '
+          'blocked %d (no source/license), queued for review %d'
+          % (len(added), len(skipped), len(skipped_names), len(skipped_prov), len(queued)))
+    for u, errs in skipped_prov:
+        print('  ! بلا مصدر/ترخيص (%s): %s' % ('; '.join(errs), u))
     for eid, en in added:
         print('  +', eid, en)
     for u in skipped:

@@ -27,6 +27,11 @@ def get_counter(key, fetcher):
     try:
         raw = fetcher(BASE + key)
         return int(json.loads(raw).get("value", 0)), None
+    except urllib.error.HTTPError as e:
+        # the counter service answers 404 for a key nobody has hit yet: that is 0 visits, not a failure
+        if e.code == 404:
+            return 0, None
+        return None, str(e)[:120]
     except Exception as e:
         return None, str(e)[:120]
 

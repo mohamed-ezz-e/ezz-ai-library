@@ -36,6 +36,7 @@ STEPS = [
     ['python3', 'tools/gen_laws_index.py'],
     ['python3', 'tools/gen_tasks.py'],
     ['python3', 'tools/gen_lit.py'],
+    ['python3', 'tools/preload_fonts.py', '.'],  # آخر خطوة: أي صفحة اتولدت فوق تاخد preload الخط
 ]
 
 
