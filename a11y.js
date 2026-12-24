@@ -22,6 +22,14 @@
     + '.a11y-panel[hidden]{display:none}'
     + '.a11y-panel button{background:#F3F5F9;border:1px solid #E1E6EE;border-radius:9px;padding:.5rem .7rem;font-size:.85rem;font-weight:700;color:#0F1C2E;cursor:pointer;text-align:start}'
     + '.a11y-panel button:hover{background:#E9EEF6}'
+    // على الشاشات الصغيرة الزر العايم كان بيغطي سطر من النص. بقى شريط رفيع
+    // بعرض الشاشة في آخرها، والصفحة بتحجز مساحته فمفيش نص بيتخبى تحته.
+    + '@media (max-width:480px){'
+    + '.a11y{inset-inline:0;bottom:0;padding:.3rem .5rem;background:rgba(255,255,255,.97);border-top:1px solid #E6EAF0}'
+    + '.a11y-toggle{width:100%;border-radius:10px;padding:.45rem .7rem;font-size:.8rem;box-shadow:none}'
+    + '.a11y-panel{bottom:3.1rem;inset-inline:.4rem;min-width:0}'
+    + 'body{padding-bottom:3.4rem}'
+    + '}'
     + '.a11y-panel button[aria-pressed="true"]{background:#0A1A33;color:#fff;border-color:#0A1A33}'
     + 'html[data-fs="sm"]{font-size:14px}'
     + 'html[data-fs="lg"]{font-size:18px}'
