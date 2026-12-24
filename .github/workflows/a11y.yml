@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: استنى النشر الفعلي (Cloudflare) يخلص
+        run: sleep 120
       - name: الفحص البنيوي (سريع)
         run: python3 tools/audit_a11y.py
       - name: axe-core على 4 صفحات
