@@ -98,7 +98,7 @@ button,input,select{font-family:inherit;font-size:1rem}
 .rec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.7rem .95rem;box-shadow:var(--shadow)}
 .rec-h{display:flex;align-items:flex-start;gap:.5rem;flex-wrap:wrap}
 .rec-h h3{margin:0;font-size:.98rem;font-weight:800;line-height:1.6}
-.rec-id{font-size:.7rem;font-weight:800;color:#9AA8B8;font-family:ui-monospace,monospace;direction:ltr;display:inline-block;margin-inline-end:.2rem}
+.rec-id{font-size:.7rem;font-weight:800;color:#55677D;font-family:ui-monospace,monospace;direction:ltr;display:inline-block;margin-inline-end:.2rem}
 .rec-desc{margin:.35rem 0 0;color:#37465A;font-size:.86rem;line-height:1.75}
 .rec-meta{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem;font-size:.74rem;color:var(--muted);align-items:center}
 .rec-meta .sep{opacity:.4}
