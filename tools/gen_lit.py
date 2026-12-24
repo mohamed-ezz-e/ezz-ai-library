@@ -156,7 +156,7 @@ def head(title, desc, path, canon_url, up='../'):
 def nav(path, cur, up='../'):
     items = [(up + 'index.html', 'الرئيسية', 'home'), (path + 'index.html', 'مكتبة الأدب', 'lit'),
              (path + 'countries.html', 'الدول', 'countries'), (path + 'languages.html', 'اللغات', 'languages'),
-             (path + 'rights.html', 'الحقوق', 'rights'), (up + 'catalog/index.html', 'الفهرس الشامل', 'catalog'),
+             (path + 'rights.html', 'الحقوق', 'rights'), (path + 'assistant.html', 'المساعد الأدبي', 'assistant'), (up + 'catalog/index.html', 'الفهرس الشامل', 'catalog'),
              (up + 'search.html', 'بحث المكتبة', 'search')]
     links = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if k == cur else '', t) for h, t, k in items)
     return """<a class="skip" href="#main">تخطي إلى المحتوى</a>
@@ -259,6 +259,16 @@ def build_languages(recs, geo):
     return rows, per
 
 
+def jsonld(items, name):
+    """Structured data built only from the cards on the page."""
+    import json as _j
+    lst = [{"@type": "ListItem", "position": i + 1, "name": r.get('name', ''),
+            "url": r.get('read_url') or r.get('url')} for i, r in enumerate(items[:60])]
+    obj = {"@context": "https://schema.org", "@type": "ItemList", "name": name,
+           "numberOfItems": len(items), "itemListElement": lst}
+    return '<script type="application/ld+json">' + _j.dumps(obj, ensure_ascii=False) + '</script>'
+
+
 def page_index(recs, subs, geo, stats, geo_c, geo_l):
     sc = sub_counts(recs, subs)
     countries = sorted({r['country'] for r in recs if r.get('country')})
@@ -307,7 +317,7 @@ def page_index(recs, subs, geo, stats, geo_c, geo_l):
 <li>حقوق الترجمة منفصلة عن حقوق النص الأصلي وبتُفحص لوحدها.</li></ul>
 <p><a class="btn" href="rights.html">سياسة الحقوق وآلية الإبلاغ</a></p></div></div></section>
 </main>""" % (ar(len(subs)), ar(len(recs)), ar(len(countries)), ar(len(langs)), last, cards, regions, langchips,
-              ar(len(recs)), toolbar(subs, cl, ll), ''.join(card(r, geo_c, geo_l) for r in recs))
+              ar(len(recs)), toolbar(subs, cl, ll), ''.join(card(r, geo_c, geo_l) for r in recs)) + jsonld(recs, 'مكتبة الأدب والفكر والثقافة والإبداع')
     return head('مكتبة الأدب والفكر والثقافة والإبداع — مكتبة عز',
                 'مكتبة أدبية وثقافية: %s مصدرًا متحققًا في %s قسمًا، بلغات العالم، بحقوق موثقة.' % (ar(len(recs)), ar(len(subs))),
                 '', SITE + '/lit/') + body + footer('', stats)
@@ -332,7 +342,7 @@ def page_sub(sub, recs, subs, geo_c, geo_l, stats):
 <h1>%s</h1><p class="en-sub">%s</p><p class="sub">%s</p></div></section>
 <section class="sec"><div class="wrap">%s<div class="grid" id="litgrid">%s</div>
 <p class="empty" id="lempty" %s>مفيش نتائج مطابقة.</p></div></section></main>""" % (
-        ar(idx), esc(sub['title']), esc(sub['en']), esc(lead), bar, grid, '' if mine else 'hidden')
+        ar(idx), esc(sub['title']), esc(sub['en']), esc(lead), bar, grid, '' if mine else 'hidden') + jsonld(mine, sub['title'])
     return head('%s — مكتبة الأدب' % sub['title'], '%s: %s' % (sub['title'], lead), '../',
                 SITE + '/lit/s/%s' % sub['id'], up='../../') + body + footer('../', stats, up='../../')
 
@@ -382,6 +392,198 @@ def page_rights(recs, stats):
 <li>كل رابط خارجي بيفتح في تاب جديد بـ rel="noopener noreferrer".</li></ul>
 </div></section></main>""" % rows
     return head('الحقوق والإبلاغ — مكتبة الأدب', 'سياسة الحقوق وأنواع الإتاحة وآلية الإبلاغ في مكتبة الأدب.', '../', SITE + '/lit/rights') + body + footer('../', stats)
+# -*- coding: utf-8 -*-
+"""Appended to tools/gen_lit.py: the literary assistant page (phase 5)."""
+ASSIST_CSS = """
+.ai-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.ai-panel{background:#fff;border:1px solid var(--lit-line);border-radius:14px;padding:16px}
+.ai-panel h2{font-size:1.05rem;margin:0 0 10px;color:var(--lit-navy)}
+.ai-modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ai-mode{background:#F1F5FA;border:1px solid var(--lit-line);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:#3C4E66;cursor:pointer;font-family:inherit}
+.ai-mode[aria-pressed="true"]{background:#0A1A33;color:#E7CE94;border-color:#0A1A33}
+.ai-row{display:flex;gap:8px;flex-wrap:wrap}
+.ai-row input{flex:1 1 260px;padding:11px 13px;border:1px solid var(--lit-line);border-radius:11px;font-family:inherit;font-size:14px}
+.ai-out{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.ai-answer{background:#F8FAFD;border:1px solid var(--lit-line);border-right:4px solid var(--lit-gold);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.95;color:#33465E;white-space:pre-wrap}
+.ai-hint{font-size:12px;color:#6E819A;margin:8px 0 0}
+.gloss dt{font-weight:800;color:var(--lit-navy);margin-top:10px}
+.gloss dd{margin:2px 0 0;font-size:12.8px;line-height:1.85;color:#4A5F79}
+.ai-rules{margin:10px 0 0;padding-inline-start:18px;font-size:12.5px;line-height:1.9;color:#5A6B82}
+@media(max-width:900px){.ai-wrap{grid-template-columns:1fr}}
+html[data-theme="dark"] .ai-panel,html[data-theme="dark"] .ai-answer{background:#121C2E;border-color:rgba(255,255,255,.12);color:#E9EEF7}
+html[data-theme="dark"] .ai-mode{background:#16233A;color:#C8D3E2;border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .gloss dd,html[data-theme="dark"] .ai-rules{color:#C8D3E2}
+"""
+
+ASSIST_JS = r"""(function(){
+  var D = window.LITAI || {records:[], glossary:{}, modes:{}};
+  var q = document.getElementById('aiq'), out = document.getElementById('aiout'),
+      mode = 'discover', go = document.getElementById('aigo'), hint = document.getElementById('aihint');
+  var chips = [].slice.call(document.querySelectorAll('.ai-mode'));
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function toAr(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function norm(s){ return (s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ىي]/g,'ي').replace(/ة/g,'ه').replace(/[\u064B-\u0652]/g,''); }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      mode = c.getAttribute('data-mode');
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', String(x === c)); });
+      q.placeholder = c.getAttribute('data-ph') || q.placeholder;
+      q.focus();
+    });
+  });
+  function score(r, terms){
+    var hay = norm([r.n, r.a, r.g, r.d, r.s, r.c, r.l].join(' ')), n = 0;
+    terms.forEach(function(t){ if(t && hay.indexOf(t) >= 0) n += (t.length > 3 ? 2 : 1); });
+    return n;
+  }
+  function matchRecords(text){
+    var terms = norm(text).split(/[\s،,.:;؟!()«»"']+/).filter(function(t){ return t.length > 1; });
+    var scored = D.records.map(function(r){ return {r:r, s:score(r, terms)}; })
+      .filter(function(x){ return x.s > 0; })
+      .sort(function(a,b){ return b.s - a.s; });
+    return scored.slice(0, 6).map(function(x){ return x.r; });
+  }
+  function card(r){
+    return '<article class="lcard"><div class="lc-top"><h3>'+r.n+'</h3><p class="lc-en">'+r.e+'</p></div>'+
+      '<p class="lc-author">'+r.a+'</p><div class="lc-meta"><span class="chip">'+r.c+'</span>'+
+      '<span class="chip">'+r.l+'</span><span class="chip">'+r.g+'</span><span class="chip '+(r.rc==='pd'?'r-pd':r.rc==='licensed'?'r-lic':r.rc==='cc'?'r-cc':'r-read')+'">'+r.rt+'</span></div>'+
+      '<p class="lc-desc">'+r.d+'</p><div class="lc-links"><a class="btn read" href="'+r.u+'" target="_blank" rel="noopener noreferrer">اقرأ على المصدر</a></div></article>';
+  }
+  function glossary(text){
+    var t = norm(text), hits = [];
+    Object.keys(D.glossary).forEach(function(k){
+      if (t.indexOf(norm(k)) >= 0) hits.push([k, D.glossary[k]]);
+    });
+    return hits;
+  }
+  function render(html){ out.insertAdjacentHTML('beforeend', html); }
+  function ask(){
+    var text = (q.value || '').trim();
+    if (!text) { q.focus(); return; }
+    out.innerHTML = '';
+    var gl = glossary(text);
+    if (gl.length) {
+      render('<div class="ai-answer"><b>مصطلح أدبي:</b>\n' + gl.map(function(g){ return g[0] + ': ' + g[1]; }).join('\n') + '</div>');
+    }
+    var found = matchRecords(text);
+    var ctx = found.map(function(r){
+      return '• ' + r.n + ' — ' + r.a + ' · ' + r.c + ' · ' + r.l + ' · ' + r.g + ' · ' + r.date +
+             ' · الإتاحة: ' + r.rt + ' · الرابط: ' + r.u + '\n  ' + r.d;
+    }).join('\n');
+    var head = '<div class="ai-answer" id="aimodel">' +
+      (found.length ? 'لقيت ' + toAr(found.length) + ' مصدرًا في القسم يناسب سؤالك:' : 'مفيش مصدر في القسم يطابق سؤالك ده. جرّب كلمة أعم أو اسم دولة أو لغة.') +
+      '</div>';
+    render(head);
+    if (found.length) render(found.map(card).join(''));
+    hint.textContent = 'الإجابات مبنية على بطاقات القسم نفسها فقط — مش على معرفة عامة.';
+    if (!found.length) return;
+    if (!window.fetch) return;
+    var box = document.getElementById('aimodel');
+    box.textContent += '\n\n(جاري سؤال المساعد الذكي على نفس المصادر…)';
+    fetch(D.endpoint, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({question: text, context: ctx, section: 'lit'})
+    }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if (d && d.answer) box.textContent = d.answer + '\n\n— المصادر المعروضة تحت مبنية على بطاقات القسم.';
+      else box.textContent = box.textContent.replace('\n\n(جاري سؤال المساعد الذكي على نفس المصادر…)', '') +
+        '\n\nالمساعد الذكي مش متاح دلوقتي؛ النتائج فوق من بيانات القسم مباشرة.';
+    }).catch(function(){
+      box.textContent = box.textContent.replace('\n\n(جاري سؤال المساعد الذكي على نفس المصادر…)', '') +
+        '\n\nالمساعد الذكي مش متاح دلوقتي؛ النتائج فوق من بيانات القسم مباشرة.';
+    });
+  }
+  if (go) go.addEventListener('click', ask);
+  if (q) q.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); ask(); } });
+})();
+"""
+
+GLOSSARY = {
+    "الرواية": "عمل سردي طويل يتتبع شخصيات وأحداثًا في زمن ومكان، ويُعد الشكل السردي الحديث الأوسع انتشارًا.",
+    "القصة القصيرة": "سرد قصير يركّز على لحظة أو موقف واحد ويكشف الشخصية من خلاله، لا على سلسلة أحداث طويلة.",
+    "الملحمة": "قصيدة سردية طويلة عن أبطال وأحداث كبرى، زي الإلياذة والأوديسة، تُنشد في الأصل شفاهة.",
+    "المقامة": "شكل نثري عربي كلاسيكي بحكاية وموقف وبطل بليغ، أشهر روّاده بديع الزمان الهمذاني والحريري.",
+    "الشعر الحر": "شعر حديث لا يلتزم وحدة البيت ولا قافية موحدة، ويعتمد على السطر الشعري والإيقاع الداخلي.",
+    "الشعر العمودي": "الشعر العربي الكلاسيكي بوحدة البيت والصدر والعجز والقافية، وهو أساس الديوان العربي القديم.",
+    "النقد الأدبي": "دراسة العمل الأدبي وتحليله وتقييمه وفق أدوات بلاغية وجمالية وتاريخية.",
+    "الواقعية": "مدرسة أدبية تصوّر الحياة اليومية كما هي، بشخصيات عادية وبيئات محددة، وتُركز على الظروف الاجتماعية.",
+    "الرمزية": "مدرسة تعتمد الإيحاء والصورة والرمز بدل الوصف المباشر، وتُرجع المعنى لجهد القارئ.",
+    "الحداثة الأدبية": "حركة تجديد في الشكل والمضمون بدأت أوائل القرن العشرين، وتشمل الشعر الحر والرواية الجديدة.",
+    "أدب الرحلات": "نصوص تسجّل سفر الرحّالة ومشاهداتهم، وتخلط الوصف الجغرافي بالسرد الأدبي، زي رحلة ابن بطوطة.",
+    "الفولكلور": "التراث الشعبي الشفهي من حكايات وأمثال وأغاني وأساطير، يُنتقل بالرواية لا بالكتاب.",
+    "السيرة الذاتية": "نص يروي فيه الكاتب حياته بنفسه، وقد يقترب من الرواية في البناء السردي.",
+    "المسرحية": "نص مكتوب للأداء على خشبة المسرح، يقوم على الحوار والصراع بين الشخصيات.",
+    "الحكاية الإطارية": "بناء سردي تُروى داخله حكايات أخرى، زي ألف ليلة وليلة حيث يحكي الإطار حكايات شهرزاد.",
+    "الأدب المترجم": "عمل أُعيدت كتابته بلغة أخرى؛ حقوقه تنقسم بين حقوق النص الأصلي وحقوق الترجمة، وكلاهما يُفحص منفصلًا.",
+}
+
+MODES = [
+    ("discover", "اكتشاف كتب حسب الاهتمام", "اكتب اهتمامك: التاريخ، الحب، الرحلات، الفلسفة…"),
+    ("country", "ترشيح حسب الدولة أو اللغة", "اكتب دولة أو لغة: مصر، المغرب، اليابان، الفارسية…"),
+    ("term", "شرح مصطلح أدبي", "اكتب المصطلح: المقامة، الرمزية، الملحمة…"),
+    ("work", "التعريف بكتاب ومؤلف", "اكتب اسم الكتاب أو المؤلف"),
+    ("simplify", "تبسيط نص", "اكتب عنوان العمل — هنشرح فكرته بكلمات بسيطة من بيانات البطاقة"),
+    ("character", "تحليل الشخصيات والبناء", "اكتب اسم عمل موجود في القسم"),
+    ("schools", "مقارنة المدارس الأدبية", "اكتب مدرستين: الواقعية والرمزية…"),
+    ("kids", "مساعدة الأطفال على القراءة", "اكتب سن الطفل أو اهتمامه"),
+    ("writing", "تعلّم الكتابة الإبداعية", "اكتب نوع الكتابة اللي عايز تتعلمها"),
+    ("culture", "التعريف بثقافة", "اكتب اسم شعب أو منطقة أو ثقافة"),
+]
+
+
+def page_assistant(recs, subs, geo, stats, geo_c, geo_l):
+    import json as _json
+    subname = {s['id']: s['title'] for s in subs}
+    compact = []
+    for r in recs:
+        compact.append({
+            "n": r.get('name', ''), "e": r.get('en', ''), "a": r.get('author', ''),
+            "c": r.get('country_ar') or geo_c.get(r.get('country'), ''), "l": r.get('lang_ar', ''),
+            "g": r.get('genre', ''), "date": r.get('date', ''), "d": r.get('desc', ''),
+            "u": r.get('read_url') or r.get('url'), "rt": RIGHTS_AR.get(r['rights_code'], ''),
+            "rc": r['rights_code'], "s": subname.get(r.get('sub'), ''), "lv": r.get('level', ''),
+        })
+    modes = ''.join('<button type="button" class="ai-mode" data-mode="%s" data-ph="%s" aria-pressed="%s">%s</button>'
+                    % (m[0], esc(m[2]), 'true' if i == 0 else 'false', esc(m[1])) for i, m in enumerate(MODES))
+    gloss = ''.join('<dt>%s</dt><dd>%s</dd>' % (esc(k), esc(v)) for k, v in GLOSSARY.items())
+    data = _json.dumps({"records": compact, "glossary": GLOSSARY,
+                        "endpoint": "https://ezz-islamic-ai.dmohamedomar7.workers.dev/"},
+                       ensure_ascii=False)
+    body = nav('', 'assistant', up='../') + """
+<main id="main">
+<section class="hero small"><div class="wrap">
+  <p class="crumb"><a href="index.html">مكتبة الأدب</a> / المساعد الأدبي</p>
+  <h1>المساعد الأدبي</h1>
+  <p class="sub">يشتغل على بطاقات القسم نفسها: %s مصدرًا متحققًا في %s قسمًا. مفيش معرفة عامة ولا اقتباسات مخترعة.</p>
+</div></section>
+<section class="sec"><div class="wrap"><div class="ai-wrap">
+  <div class="ai-panel">
+    <h2>اسأل أو اختار مهمة</h2>
+    <div class="ai-modes" role="group" aria-label="مهام المساعد">%s</div>
+    <div class="ai-row"><input type="search" id="aiq" placeholder="اكتب اهتمامك: التاريخ، الحب، الرحلات، الفلسفة…" aria-label="سؤال المساعد">
+    <button type="button" class="btn" id="aigo">اسأل</button></div>
+    <p class="ai-hint" id="aihint">النتائج بتتجيب من بطاقات القسم، وكل نتيجة بترجع لصفحة مصدرها.</p>
+    <div class="ai-out" id="aiout" aria-live="polite"></div>
+  </div>
+  <div class="ai-panel">
+    <h2>حدود المساعد — مكتوبة صريحة</h2>
+    <ul class="ai-rules">
+      <li>بيوصي بمصادر موجودة في القسم بس، وبيذكر رابط كل واحد؛ مفيش كتاب أو مؤلف مش في البيانات.</li>
+      <li>مفيش اقتباس منسوب لمؤلف إلا لو النص في المصدر نفسه، ومفيش نص كامل لعمل محمي.</li>
+      <li>«تبسيط النص» و«تحليل الشخصيات» بيتمّا على وصف العمل في بطاقته، لأن المكتبة مش بتستضيف نصوص كاملة.</li>
+      <li>الترجمة الآلية مش ترجمة أدبية احترافية، ومفيش نصوص مترجمة آليًا منسوبة لمترجم.</li>
+      <li>لو السؤال خارج القسم، بيقول مش موجود في مصادر القسم ويقترح كلمة أعم.</li>
+    </ul>
+    <h2 style="margin-top:16px">مصطلحات أدبية</h2>
+    <dl class="gloss">%s</dl>
+    <p class="ai-hint">التعريفات دي صياغة تحريرية للمكتبة، مش منقولة من مرجع، وبتتحدّث مع مراجعة القسم.</p>
+  </div>
+</div></div></section>
+</main>
+<script>window.LITAI = %s;</script>
+<script src="lit-assistant.js" defer></script>""" % (ar(len(recs)), ar(len(subs)), modes, gloss, data)
+    return (head('المساعد الأدبي — مكتبة الأدب', 'مساعد أدبي يوصي بمصادر القسم ويتحقق من كل معلومة على بطاقة مصدرها.',
+                 '', SITE + '/lit/assistant', up='../') + body
+            + footer('', stats, up='../'))
 
 CSS = """:root{--lit-navy:#0A1A33;--lit-gold:#C8A45C;--lit-paper:#F6F7F9;--lit-ink:#0F1C2E;--lit-line:#E2E8F0}
 body[data-page="lit"]{background:var(--lit-paper)}
@@ -525,11 +727,13 @@ def main(argv):
     pages = {'index.html': page_index(recs, subs, geo, stats, geo_c, geo_l),
              'countries.html': page_countries(recs, geo, stats),
              'languages.html': page_languages(recs, geo, stats),
-             'rights.html': page_rights(recs, stats)}
+             'rights.html': page_rights(recs, stats),
+             'assistant.html': page_assistant(recs, subs, geo, stats, geo_c, geo_l)}
     for s in subs:
         pages['s/%s.html' % s['id']] = page_sub(s, recs, subs, geo_c, geo_l, stats)
-    pages['lit.css'] = CSS
+    pages['lit.css'] = CSS + ASSIST_CSS
     pages['lit.js'] = JS
+    pages['lit-assistant.js'] = ASSIST_JS
     bad = []
     for rel, content in pages.items():
         p = os.path.join(OUT, rel)
