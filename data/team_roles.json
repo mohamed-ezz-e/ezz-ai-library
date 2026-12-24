@@ -1,0 +1,463 @@
+{
+ "_note": "سجل الأدوار الـ26. الحالة مش مكتوبة هنا: tools/team_status.py بيحسبها من وجود المسار في evidence ويكتبها في data/team_status.json.",
+ "version": 1,
+ "updated": "2026-12-24",
+ "engines": [
+  "الاكتشاف",
+  "التحقق",
+  "الكتالوج",
+  "النشر",
+  "الواجهة",
+  "التواصل",
+  "التنسيق"
+ ],
+ "roles": [
+  {
+   "code": "00",
+   "name": "المدير العام",
+   "sector": "الإدارة العليا",
+   "engine": "التنسيق",
+   "owner": "طبقة تنسيق فوق المحركات الستة — مش محرك سابع",
+   "inputs": "حالة الستة محركات + تقارير الفحص",
+   "outputs": "جدولة، منع تعارض، سقف يومي ٢٥، تقارير، إيقاف المخالف",
+   "risk": 2,
+   "evidence": [
+    {
+     "path": "tools/chain.py",
+     "proves": "partial"
+    },
+    {
+     "path": "CONTRIBUTING.md",
+     "proves": "partial"
+    }
+   ],
+   "note": "التنسيق موجود كسلسلة بناء واحدة وقواعد نشر، لكن مفيش منسّق آلي يوقف تشغيلًا متعارضًا أو يفرض السقف اليومي."
+  },
+  {
+   "code": "01",
+   "name": "الباحث العالمي",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "owner": "إنسان/وكيل + دفعات JSON",
+   "inputs": "مهمة بحث + قائمة مرشحين",
+   "outputs": "دفعة `data/*_batch_*.json` جاهزة للمراجعة",
+   "risk": 1,
+   "evidence": [],
+   "note": "مفيش اكتشاف آلي: البحث بيحصل بجهد وكيل ثم دفعة تُراجع."
+  },
+  {
+   "code": "02",
+   "name": "الباحث العربي",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "owner": "إنسان/وكيل + دفعات JSON",
+   "inputs": "مهمة بحث عربية",
+   "outputs": "دفعة مرشحين عربية",
+   "risk": 1,
+   "evidence": [],
+   "note": "نفس 01 — مفيش سكربت اكتشاف للمصادر العربية."
+  },
+  {
+   "code": "03",
+   "name": "كشاف الأدوات المجانية",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "owner": "إنسان/وكيل",
+   "inputs": "قوائم أدوات خارجية",
+   "outputs": "بطاقات مصنّفة بالتكلفة",
+   "risk": 1,
+   "evidence": [],
+   "note": "تصنيف التكلفة حقل يدوي في البطاقة، مفيش كاشف آلي."
+  },
+  {
+   "code": "04",
+   "name": "أمين المكتبة الذكي",
+   "sector": "البحث والمحتوى",
+   "engine": "الكتالوج",
+   "owner": "سكربتات الكتالوج",
+   "inputs": "دفعة JSON",
+   "outputs": "canonical محدّث + views + إحصاءات + تقييم ١٠٠",
+   "risk": 2,
+   "evidence": [
+    {
+     "path": "tools/add_batch.py",
+     "proves": "working"
+    },
+    {
+     "path": "tools/check_dupes.py",
+     "proves": "working"
+    },
+    {
+     "path": "tools/gen_views.py",
+     "proves": "working"
+    },
+    {
+     "path": "tools/build_stats.py",
+     "proves": "working"
+    }
+   ],
+   "note": "منع التكرار بالرابط وبالاسم شغال (صفر تكرار في 1,300 سجل)، والتوليد والإحصاءات آليين."
+  },
+  {
+   "code": "05",
+   "name": "مكتشف الأقسام الجديدة",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "owner": "إنسان",
+   "inputs": "احتياجات الجمهور",
+   "outputs": "اقتراح قسم جديد + تقييم فائدة",
+   "risk": 1,
+   "evidence": [],
+   "note": "مفيش تحليل احتياجات آلي."
+  },
+  {
+   "code": "06",
+   "name": "التعليم والثقافة",
+   "sector": "البحث والمحتوى",
+   "engine": "الكتالوج",
+   "owner": "إنسان/وكيل + صفحات المحتوى",
+   "inputs": "مناهج ومصادر تعليمية",
+   "outputs": "صفحات تعليمية وبطاقات",
+   "risk": 1,
+   "evidence": [],
+   "note": "محتوى يُبنى يدويًا؛ مفيش بوت."
+  },
+  {
+   "code": "07",
+   "name": "بوت الفرص",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "owner": "بيانات الفرص + فحص أسبوعي",
+   "inputs": "إعلانات منح/دورات/وظائف",
+   "outputs": "بطاقات فرص + فحص روابط",
+   "risk": 2,
+   "evidence": [
+    {
+     "path": ".github/workflows/opps-link-check.yml",
+     "proves": "partial"
+    },
+    {
+     "path": "opps",
+     "proves": "partial"
+    }
+   ],
+   "note": "الفحص الأسبوعي موجود، لكن مفيش اكتشاف آلي ولا أرشفة آلية للفرص المنتهية."
+  },
+  {
+   "code": "08",
+   "name": "مدقق المصادر",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "owner": "فحص الحقول + بوابة المراجعة",
+   "inputs": "بطاقة مرشحة",
+   "outputs": "بطاقة بتاريخ تحقق وحالة رابط",
+   "risk": 2,
+   "evidence": [
+    {
+     "path": "tools/pending_review.py",
+     "proves": "partial"
+    },
+    {
+     "path": "data/canonical.json",
+     "proves": "partial"
+    }
+   ],
+   "note": "حقول التحقق موجودة وبوابة المراجعة البشرية موجودة، لكن مفيش حفظ «دليل تحقق» لكل مصدر."
+  },
+  {
+   "code": "09",
+   "name": "مفتش الروابط",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "owner": "lychee + فحص داخلي",
+   "inputs": "كل روابط الموقع",
+   "outputs": "بلاغ بالروابط المكسورة + حالة رابط محدثة",
+   "risk": 2,
+   "evidence": [
+    {
+     "path": ".github/workflows/link-check.yml",
+     "proves": "working"
+    },
+    {
+     "path": ".github/workflows/opps-link-check.yml",
+     "proves": "working"
+    }
+   ],
+   "note": "فحص يومي آلي؛ أمس: 1,064 رابطًا فُحصت، صفر معطّل."
+  },
+  {
+   "code": "10",
+   "name": "حارس الأمن السيبراني",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "owner": "تدقيق أمني + فحص أسرار وتبعيات",
+   "inputs": "الكود والتبعيات",
+   "outputs": "بلاغ أمني",
+   "risk": 2,
+   "evidence": [
+    {
+     "path": "tools/audit_security.py",
+     "proves": "partial"
+    },
+    {
+     "path": ".github/workflows/security.yml",
+     "proves": "working"
+    }
+   ],
+   "note": "CSP وnoopener مفروضين آليًا، وgitleaks/pip-audit مضافين في دفعة التنفيذ 1."
+  },
+  {
+   "code": "11",
+   "name": "حارس الملكية الفكرية",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "owner": "حقول ترخيص في البطاقة",
+   "inputs": "بطاقة مصدر",
+   "outputs": "تسجيل الترخيص/شروط الاستخدام",
+   "risk": 2,
+   "evidence": [
+    {
+     "path": "data/canonical.json",
+     "proves": "partial"
+    }
+   ],
+   "note": "حقول حقوق الاستخدام موجودة في البطاقات، لكن مفيش فحص آلي للتراخيص."
+  },
+  {
+   "code": "12",
+   "name": "مراقب الجودة",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "owner": "فحوص ما قبل النشر",
+   "inputs": "صفحات وبيانات",
+   "outputs": "منع نشر إصدار ناقص",
+   "risk": 2,
+   "evidence": [
+    {
+     "path": "tools/check_publish.py",
+     "proves": "partial"
+    },
+    {
+     "path": "tools/check_caption_numbers.py",
+     "proves": "partial"
+    }
+   ],
+   "note": "بوابة الفحص مبنية وتشتغل كتحذير لحد ٢٧ ديسمبر، وبعدها بوابة تمنع النشر."
+  },
+  {
+   "code": "13",
+   "name": "حارس الخصوصية",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "owner": "سياسة + تصميم بلا تتبّع",
+   "inputs": "الكود وسياسة البيانات",
+   "outputs": "سياسة خصوصية مطابقة للكود",
+   "risk": 3,
+   "evidence": [
+    {
+     "path": "PRIVACY.md",
+     "proves": "working"
+    }
+   ],
+   "note": "الموقع فعليًا بلا كوكيز ولا تحليلات؛ السياسة المكتوبة في دفعة التنفيذ 1."
+  },
+  {
+   "code": "14",
+   "name": "المطور البرمجي",
+   "sector": "التطوير والتشغيل",
+   "engine": "النشر",
+   "owner": "إنسان/وكيل + فروع وPR",
+   "inputs": "بلاغ/مهمة تطوير",
+   "outputs": "فرع + PR + اختبار",
+   "risk": 3,
+   "evidence": [],
+   "note": "مفيش بوت يكتب كود؛ التطوير بشري/وكيلي عبر PR."
+  },
+  {
+   "code": "15",
+   "name": "مهندس UX/UI",
+   "sector": "التطوير والتشغيل",
+   "engine": "الواجهة",
+   "owner": "إنسان/وكيل",
+   "inputs": "ملاحظات استخدام",
+   "outputs": "تحسين واجهة",
+   "risk": 1,
+   "evidence": [],
+   "note": "مفيش قياس UX آلي."
+  },
+  {
+   "code": "16",
+   "name": "خبير الأداء",
+   "sector": "التطوير والتشغيل",
+   "engine": "الواجهة",
+   "owner": "غير موجود",
+   "inputs": "قياسات الأداء",
+   "outputs": "تقرير Core Web Vitals",
+   "risk": 1,
+   "evidence": [],
+   "note": "مفيش Lighthouse ولا قياس أداء."
+  },
+  {
+   "code": "17",
+   "name": "خبير الوصول الرقمي",
+   "sector": "التطوير والتشغيل",
+   "engine": "الواجهة",
+   "owner": "تدقيق إتاحة يومي",
+   "inputs": "صفحات HTML",
+   "outputs": "بلاغ بنقص الإتاحة",
+   "risk": 1,
+   "evidence": [
+    {
+     "path": "tools/audit_a11y.py",
+     "proves": "partial"
+    },
+    {
+     "path": ".github/workflows/site-audit.yml",
+     "proves": "partial"
+    }
+   ],
+   "note": "فحص بنيوي يومي (main، رابط تخطي، a11y.js) — مش فحص WCAG كامل."
+  },
+  {
+   "code": "18",
+   "name": "النسخ الاحتياطي",
+   "sector": "التطوير والتشغيل",
+   "engine": "النشر",
+   "owner": "workflow مجدول",
+   "inputs": "data/ والمستودع",
+   "outputs": "أرشيف يومي + snapshot أسبوعي",
+   "risk": 2,
+   "evidence": [
+    {
+     "path": ".github/workflows/backup.yml",
+     "proves": "working"
+    }
+   ],
+   "note": "الملف في دفعة التنفيذ 1 — الحالة بتتحول لـworking أول ما ينتشر."
+  },
+  {
+   "code": "19",
+   "name": "الاختبار والنشر",
+   "sector": "التطوير والتشغيل",
+   "engine": "النشر",
+   "owner": "نشر آلي + فحص قبل النشر",
+   "inputs": "main",
+   "outputs": "نشر الموقع",
+   "risk": 3,
+   "evidence": [
+    {
+     "path": ".github/workflows/pages.yml",
+     "proves": "partial"
+    },
+    {
+     "path": "tools/check_publish.py",
+     "proves": "partial"
+    }
+   ],
+   "note": "النشر آلي، والفحص قبل النشر موجود؛ مفيش pytest ولا Playwright."
+  },
+  {
+   "code": "20",
+   "name": "خبير SEO",
+   "sector": "النشر والانتشار",
+   "engine": "النشر",
+   "owner": "مولّدات SEO",
+   "inputs": "بيانات المكتبة",
+   "outputs": "sitemap + JSON-LD + بطاقات في HTML + canonical",
+   "risk": 1,
+   "evidence": [
+    {
+     "path": "tools/gen_sitemap.py",
+     "proves": "working"
+    },
+    {
+     "path": "tools/gen_jsonld.py",
+     "proves": "working"
+    },
+    {
+     "path": "tools/prerender_lists.py",
+     "proves": "working"
+    }
+   ],
+   "note": "منفّذ ومتحقق لايف: 26 صفحة قسم فيها 3 بلوكات JSON-LD مطابقة لعدد البطاقات."
+  },
+  {
+   "code": "21",
+   "name": "المحتوى الإعلامي",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "owner": "نشر مجدول",
+   "inputs": "طابور منشورات",
+   "outputs": "منشور فيسبوك + تليجرام",
+   "risk": 2,
+   "evidence": [
+    {
+     "path": ".github/workflows/telegram-post.yml",
+     "proves": "partial"
+    },
+    {
+     "path": ".github/workflows/post-queue.yml",
+     "proves": "partial"
+    }
+   ],
+   "note": "تليجرام آلي مباشر، وفيسبوك عبر RSS؛ إنستجرام لسه يدوي."
+  },
+  {
+   "code": "22",
+   "name": "مصمم الحملات",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "owner": "مولّدات بصرية",
+   "inputs": "بيانات البطاقة",
+   "outputs": "بوستر + كارت OG",
+   "risk": 1,
+   "evidence": [
+    {
+     "path": "tools/gen_posters.py",
+     "proves": "working"
+    },
+    {
+     "path": "tools/gen_og.py",
+     "proves": "working"
+    }
+   ],
+   "note": "توليد آلي للبوسترات وكروت المشاركة."
+  },
+  {
+   "code": "23",
+   "name": "مسؤول المجتمع",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "owner": "غير موجود",
+   "inputs": "اقتراحات وبلاغات الزوار",
+   "outputs": "مهام تطوير",
+   "risk": 1,
+   "evidence": [],
+   "note": "صفحة «ساهم» موجودة بلا مسار آلي لاستقبال الاقتراحات."
+  },
+  {
+   "code": "24",
+   "name": "محلل النمو",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "owner": "غير موجود",
+   "inputs": "بيانات زيارات",
+   "outputs": "توصيات نمو",
+   "risk": 1,
+   "evidence": [],
+   "note": "مفيش تحليلات زوار — Cloudflare Web Analytics مستني موافقة محمد."
+  },
+  {
+   "code": "25",
+   "name": "الشراكات المعرفية",
+   "sector": "النشر والانتشار",
+   "engine": "الاكتشاف",
+   "owner": "إنسان",
+   "inputs": "مبادرات ومكتبات مفتوحة",
+   "outputs": "فرص إدراج مشروع",
+   "risk": 1,
+   "evidence": [],
+   "note": "مفيش متابعة آلية للشراكات."
+  }
+ ]
+}
