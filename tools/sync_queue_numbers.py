@@ -54,6 +54,8 @@ def rewrite(text, n):
     # opportunities block
     t = re.sub(r'📖 \d+ أنواع من الفرص، \d+ فرصة موثقة:', f"📖 {n['opps_kinds']} أنواع من الفرص، {n['opps_total']} فرصة موثقة:", t)
     t = re.sub(r'✅ \d+ فرصة موثقة في بوابة الفرص\.', f"✅ {n['opps_total']} فرصة موثقة في بوابة الفرص.", t)
+    # the same line also appears as "في مكتبة الفرص", which the rule above missed
+    t = re.sub(r'✅ \d+ فرصة موثقة في مكتبة الفرص\.', f"✅ {n['opps_total']} فرصة موثقة في مكتبة الفرص.", t)
     if '🔹 دورات تدريبية.' in t or re.search(r'🔹 \d+ دورات تدريبية\.', t):
         t = re.sub(r'🔹 \d+ دورات تدريبية\.', f"🔹 {n['course']} دورات تدريبية.", t)
         t = re.sub(r'🔹 \d+ منح دراسية\.', f"🔹 {n['scholarship']} منح دراسية.", t)
@@ -122,13 +124,19 @@ def with_date_line(text, iso_day):
 def main():
     check = '--check' in sys.argv
     n = numbers()
+    counts = section_counts()
     path = ROOT + '/data/post_queue.json'
     data = load(path)
     changed = 0
     for slot in data['slots']:
         if 'description' not in slot:
             continue
-        new = with_date_line(rewrite(slot['description'], n), slot.get('slot', '')[:10])
+        # the per-section line ("N موردًا موثقًا في مكتبة X") was never synced:
+        # rewrite_section existed but nothing called it, so the queue kept the
+        # count it was written with while the feed published a fresher one.
+        slug = (slot.get('link') or '').rstrip('/').split('/')[-1]
+        text = rewrite_section(slot['description'], slug, counts)
+        new = with_date_line(rewrite(text, n), slot.get('slot', '')[:10])
         if new != slot['description']:
             changed += 1
             slot['description'] = new

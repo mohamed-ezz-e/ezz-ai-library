@@ -23,6 +23,7 @@ echo "== 7/18 facebook feed matches the data and every card image exists"
 python3 tools/gen_feed.py --check
 echo "== 8/18 post_queue caption numbers come from the data"
 python3 tools/sync_queue_numbers.py --check
+python3 tools/check_caption_numbers.py
 echo "== 9/18 poster numbers come from the data and the images were not hand-edited"
 python3 tools/check_posters.py
 echo "== 10/18 every paid card names its free alternative"

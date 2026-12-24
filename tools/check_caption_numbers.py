@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Fail when a post caption quotes a number that the data does not hold.
+
+Every figure a caption carries has to come from data/stats.json (or the section
+counts behind it), never from the moment the slot was written. The captions are
+published on a public Facebook page, so a stale number is a public claim.
+
+    python3 tools/check_caption_numbers.py           # exit 1 on any mismatch
+    python3 tools/check_caption_numbers.py --verbose # also list numbers it did not judge
+"""
+import glob
+import json
+import re
+import sys
+
+ROOT = __file__.rsplit('/tools/', 1)[0]
+AR = '٠١٢٣٤٥٦٧٨٩'
+
+
+def ar2int(tok):
+    return int(''.join(str(AR.index(c)) if c in AR else c for c in tok))
+
+
+def load(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def section_counts():
+    res = load(ROOT + '/resources.json')['resources']
+    out = {}
+    for r in res:
+        sid = r.get('s')
+        if sid:
+            out[sid] = out.get(sid, 0) + 1
+    return out
+
+
+def section_name(slug):
+    for sec in load(ROOT + '/resources.json')['sections']:
+        if sec.get('id') == slug:
+            return sec.get('title', slug)
+    return slug
+
+
+def opps_numbers():
+    kinds = {}
+    for path in sorted(glob.glob(ROOT + '/opps/assets/data/opps-*.json')):
+        for o in load(path).get('opportunities', []):
+            kinds[o.get('kind')] = kinds.get(o.get('kind'), 0) + 1
+    return sum(kinds.values()), len(kinds)
+
+
+NUM = r'([٠-٩]+|\d+)'
+
+
+def main():
+    verbose = '--verbose' in sys.argv
+    stats = load(ROOT + '/data/stats.json')
+    lib = stats['libraries']
+    counts = section_counts()
+    opps_total, opps_kinds = opps_numbers()
+    queue = load(ROOT + '/data/post_queue.json')
+    problems, unchecked = [], []
+
+    for slot in queue['slots']:
+        text = slot.get('description') or ''
+        if not text:
+            continue
+        title = slot.get('title', slot.get('guid', '?'))
+        slug = (slot.get('link') or '').rstrip('/').split('/')[-1]
+
+        for m in re.finditer(NUM + r'\s*مورد(?:ًا)?(?: موثقًا)? في مكتبة عز كلها', text):
+            if ar2int(m.group(1)) != lib['resources']:
+                problems.append((title, 'مورد في المكتبة كلها', m.group(1), lib['resources']))
+        for m in re.finditer(NUM + r'\s*مكتبة متخصصة', text):
+            if ar2int(m.group(1)) != lib['count']:
+                problems.append((title, 'مكتبة متخصصة', m.group(1), lib['count']))
+        for m in re.finditer(NUM + r'\s*تصنيفًا فرعيًا', text):
+            if ar2int(m.group(1)) != lib['subcategories']:
+                problems.append((title, 'تصنيفًا فرعيًا', m.group(1), lib['subcategories']))
+        for m in re.finditer(NUM + r'\s*مورد(?:ًا)? موثقًا في مكتبة ([^.\n]+)', text):
+            want = counts.get(slug)
+            if want is None:
+                unchecked.append((title, m.group(0)[:60]))
+            elif ar2int(m.group(1)) != want:
+                problems.append((title, 'مكتبة %s' % section_name(slug), m.group(1), want))
+        for m in re.finditer(NUM + r'\s*أنواع من الفرص', text):
+            if ar2int(m.group(1)) != opps_kinds:
+                problems.append((title, 'أنواع الفرص', m.group(1), opps_kinds))
+        for m in re.finditer(NUM + r'\s*فرصة موثقة', text):
+            if ar2int(m.group(1)) != opps_total:
+                problems.append((title, 'فرصة موثقة', m.group(1), opps_total))
+
+    if verbose and unchecked:
+        print('numbers not judged (no data behind them):')
+        for t, frag in unchecked[:10]:
+            print('  %s → %s' % (t, frag))
+    if problems:
+        print('FAIL %d caption number(s) disagree with the data:' % len(problems), file=sys.stderr)
+        for t, what, got, want in problems[:15]:
+            print('  %s · %s: الكابشن %s والبيانات %s' % (t, what, got, want), file=sys.stderr)
+        return 1
+    print('OK كل أرقام الكابشنات مطابقة للبيانات (%d كابشن)' %
+          len([s for s in queue['slots'] if s.get('description')]))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

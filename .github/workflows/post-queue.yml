@@ -6,7 +6,7 @@ name: Post queue
 #
 # Runs every five minutes, but GitHub sometimes coalesces scheduled runs to about
 # one an hour. A slot is never published before its time: the first run at or after
-# the slot time promotes it, and it stays eligible for late_grace_minutes (45) after
+# the slot time promotes it, and it stays eligible for late_grace_minutes (90) after
 # the slot, so a late run still publishes it. Past the grace it is reported as
 # MISSED and left pending rather than posted hours late.
 #
@@ -18,6 +18,11 @@ name: Post queue
 on:
   schedule:
     - cron: '*/5 * * * *'
+    # GitHub coalesces scheduled runs to roughly one an hour under load, which is
+    # how the 08:00 slot once waited past its grace. A second schedule at a
+    # different offset gives the same job a second independent chance; it costs
+    # nothing and needs no token.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
