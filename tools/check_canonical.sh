@@ -66,4 +66,22 @@ echo "== 17/18 every education path count equals the cards on its page"
 python3 tools/gen_edu_paths.py --check
 echo "== 18/18 every list page carries JSON-LD built from its own cards"
 python3 tools/gen_jsonld.py --check
+echo "== حالة الروابط: كل سجل «مراجعة» أو «متوقف» ليه شارة على صفحة قسمه"
+python3 - <<'CHK'
+import glob, io, json, sys
+st = json.load(io.open('data/stats.json', encoding='utf-8'))['catalog']
+rev = dn = 0
+for f in glob.glob('catalog/s/*.html'):
+    t = io.open(f, encoding='utf-8').read()
+    rev += t.count('badge-review')
+    dn += t.count('badge-down')
+bad = []
+if rev != st.get('link_review'):
+    bad.append('badge-review=%d وstats.link_review=%s' % (rev, st.get('link_review')))
+if dn != st.get('link_down'):
+    bad.append('badge-down=%d وstats.link_down=%s' % (dn, st.get('link_down')))
+if bad:
+    print('FAIL شارات الحالة مش مطابقة للأرقام: %s' % ' · '.join(bad)); sys.exit(1)
+print('PASS الشارات مطابقة: %d قيد المراجعة · %d متوقف' % (rev, dn))
+CHK
 echo "OK: no drift"

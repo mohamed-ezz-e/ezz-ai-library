@@ -200,6 +200,15 @@ def check(root):
         fails.append("%d ملف منشور فيه الاسم القديم mohamed-ezz-e (أول 3: %s)"
                      % (len(old_name_hits), old_name_hits[:3]))
 
+    # 8) سجل رابطه مش شغال لازم يقول السبب: notes أو link_detail، واحد منهم على الأقل
+    silent = [r.get('id') for r in recs
+              if (r.get('status3') in ('review', 'down'))
+              and not (r.get('notes') or '').strip()
+              and not (r.get('link_detail') or '').strip()]
+    if silent:
+        fails.append("%d سجلًا حالته «مراجعة/متوقف» بلا سبب مكتوب (أول 3: %s)"
+                     % (len(silent), silent[:3]))
+
     notes.append("سجلات الفهرس: %d · أقسام: %d · sitemap: %d رابطًا"
                  % (len(recs), len(by_key(recs)), len(locs_of(sm))))
     return fails, notes
