@@ -2,7 +2,7 @@
 // The assistant pages POST {question, context, section} here; this function
 // forwards the request to the Workers AI endpoint server-side, so no worker
 // hostname appears in any published page.
-const UPSTREAM = 'https://ezz-islamic-ai.dmohamedomar7.workers.dev/';
+const UPSTREAM = 'https://ezz-islamic-ask.dmohamedomar7.workers.dev/';
 
 function json(obj, status) {
   return new Response(JSON.stringify(obj), {

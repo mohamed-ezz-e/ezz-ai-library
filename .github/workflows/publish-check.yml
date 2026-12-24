@@ -38,6 +38,8 @@ jobs:
           python-version: "3.12"
       - name: الفحص الذاتي للأداة
         run: python3 tools/check_publish.py --selftest
+      - name: المساعد الإسلامي لازم يمر على /api/ask
+        run: python3 tools/check_endpoints.py
       - name: الفحص على المستودع
         run: python3 tools/check_publish.py
 
