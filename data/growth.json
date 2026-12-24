@@ -1,0 +1,73 @@
+{
+ "generated_by": "tools/growth_report.py",
+ "note": "أرقام من عدّاد الزيارات المجاني على الموقع. زيارات مجمّعة بلا كوكيز — مفيش زوار فريدين.",
+ "as_of": "2026-12-24",
+ "total_visits": 594,
+ "last_7_days": [
+  {
+   "date": "2026-12-18",
+   "visits": 43
+  },
+  {
+   "date": "2026-12-19",
+   "visits": 68
+  },
+  {
+   "date": "2026-12-20",
+   "visits": 72
+  },
+  {
+   "date": "2026-12-21",
+   "visits": 65
+  },
+  {
+   "date": "2026-12-22",
+   "visits": 18
+  },
+  {
+   "date": "2026-12-23",
+   "visits": 56
+  },
+  {
+   "date": "2026-12-24",
+   "visits": 25
+  }
+ ],
+ "week_total": 347,
+ "top_pages": [
+  {
+   "page": "home",
+   "visits": 30
+  }
+ ],
+ "errors": [
+  {
+   "key": "p-catalog",
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "key": "p-latest",
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "key": "p-team",
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "key": "p-about",
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "key": "p-catalog-s-ai",
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "key": "p-catalog-s-jobs",
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "key": "p-catalog-s-law",
+   "error": "HTTP Error 404: Not Found"
+  }
+ ]
+}
