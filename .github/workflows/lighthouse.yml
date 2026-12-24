@@ -4,25 +4,29 @@ name: الأداء (Lighthouse)
 # مجاني بالكامل: Lighthouse CI بيشتغل على الـrunner، ومحتاج Chrome المتاح افتراضيًا على ubuntu-latest.
 # الحدود من توثيق Google: LCP ≤ 2.5 ثانية · CLS ≤ 0.1 · TBT ≤ 300 مللي ثانية.
 
+# بيقيس الموقع اللايف، فمش من حقه يحكم على PR لسه ما اتنشر:
+# بعد النشر + مسحة يومية + يدويًا.
 on:
   schedule:
-    - cron: "0 4 * * 3"      # كل أربعاء 04:00 UTC
+    - cron: "0 4 * * *"      # يومي 04:00 UTC
   workflow_dispatch:
-  pull_request:
-    paths:
-      - "**/*.html"
-      - "**/*.css"
-      - "**/*.js"
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
   lighthouse:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: استنى النشر الفعلي (Cloudflare) يخلص
+        run: sleep 120
       - name: تشغيل Lighthouse على 3 صفحات
         uses: treosh/lighthouse-ci-action@v12
         with:
