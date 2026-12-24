@@ -1,0 +1,13 @@
+{
+ "_note": "مصادر محرك الاكتشاف. كل مصدر له نوع (rss | sitemap | html) ونطاق (global | arabic | tools) وقسم مقترح. أضف/شيل بحرية: أول تشغيل بيقول أي مصدر بيرجع محتوى وأي مصدر فشل في data/candidates.json → errors. مفيش نشر من هنا.",
+ "version": 1,
+ "updated": "2026-12-24",
+ "sources": [
+  {"id": "gh-blog", "name": "GitHub Blog", "url": "https://github.blog/feed/", "type": "rss", "scope": "tools", "section_hint": "DEV", "enabled": true},
+  {"id": "fcc-news", "name": "freeCodeCamp News", "url": "https://www.freecodecamp.org/news/rss/", "type": "rss", "scope": "tools", "section_hint": "CRS", "enabled": true},
+  {"id": "google-oss", "name": "Google Open Source Blog", "url": "https://opensource.googleblog.com/feeds/posts/default", "type": "rss", "scope": "tools", "section_hint": "DEV", "enabled": true},
+  {"id": "mit-ocw", "name": "MIT OpenCourseWare", "url": "https://ocw.mit.edu/sitemap.xml", "type": "sitemap", "scope": "global", "section_hint": "CRS", "enabled": true},
+  {"id": "openstax", "name": "OpenStax", "url": "https://openstax.org/sitemap.xml", "type": "sitemap", "scope": "global", "section_hint": "BOOK", "enabled": true},
+  {"id": "daad", "name": "DAAD", "url": "https://www.daad.de/en/sitemap.xml", "type": "sitemap", "scope": "global", "section_hint": "SCH", "enabled": true}
+ ]
+}

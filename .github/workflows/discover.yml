@@ -1,0 +1,73 @@
+name: الاكتشاف اليومي
+
+# يشغّل محرك الاكتشاف مرة في اليوم، ويرفع الناتج في PR — مش على main مباشرة.
+# الناتج ملف مرشحين بس (data/candidates.json). مايدخلش المكتبة غير بعد تحقق ومراجعة.
+#
+# السقف اليومي 25 مرشحًا (CAP في tools/discover.py) — السقف على القبول مش على الاكتشاف.
+
+on:
+  schedule:
+    - cron: "0 5 * * *"     # 05:00 UTC = 07:00 القاهرة
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: الفحص الذاتي للمحرك
+        run: python3 tools/discover.py --selftest
+
+      - name: تقرير الأقسام الناقصة
+        run: python3 tools/discover.py . --gaps | tee /tmp/gaps.txt
+
+      - name: تشغيل الاكتشاف
+        run: python3 tools/discover.py .
+
+      - name: ملخص التشغيل
+        id: summary
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          d = json.load(open("data/candidates.json", encoding="utf-8"))
+          print("count=%d" % d.get("count", 0))
+          print("errors=%d" % len(d.get("errors", [])))
+          lines = ["%s | %s | %s" % (c["section_hint"] or "-", c["title"][:60], c["url"])
+                   for c in d.get("candidates", [])[:15]]
+          print("sample<<EOF")
+          print("\n".join(lines) if lines else "(مفيش مرشحين جدد)")
+          print("EOF")
+          PY
+
+      - name: فتح PR بالمرشحين
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "اكتشاف: مرشحون جدد (%s)" 
+          title: "اكتشاف آلي: مرشحون جدد للمراجعة"
+          body: |
+            تشغيل آلي لمحرك الاكتشاف.
+
+            - مرشحون جدد: **${{ steps.summary.outputs.count }}** (السقف 25)
+            - مصادر فشلت: **${{ steps.summary.outputs.errors }}**
+            - الملف: `data/candidates.json`
+
+            عينة:
+            ```
+            ${{ steps.summary.outputs.sample }}
+            ```
+          branch: discovery/auto
+          delete-branch: true
+          labels: discovery
