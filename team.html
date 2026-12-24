@@ -43,7 +43,7 @@
   <section class="block" style="padding-bottom:0">
     <div class="wrap">
       <div class="prose">
-        <p><strong>7 شغال</strong> · <strong>8 جزئي</strong> · <strong>11 غير موجود</strong> — آخر تحقق: 2026-12-24</p>
+        <p><strong>16 شغال</strong> · <strong>6 جزئي</strong> · <strong>4 غير موجود</strong> — آخر تحقق: 2026-12-24</p>
         <p>الحالة بتتغير لوحدها: أول ما ملف الدليل ينتشر في المستودع، الدور بيتحول من «غير موجود» لـ«شغال» في التوليد الجاي. مفيش حد بيعدّل الحالة بإيده.</p>
       </div>
     </div>
@@ -67,34 +67,34 @@
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <h3 style="margin:0;font-size:16px">الباحث العالمي <span style="opacity:.6;font-size:13px">01</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a2b2b;color:#8a2b2b">غير موجود</span>
+          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">مفيش اكتشاف آلي: البحث بيحصل بجهد وكيل ثم دفعة تُراجع.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان/وكيل + دفعات JSON<br>خطورة: منخفض<br>الدليل: —</div>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">محرك اكتشاف واحد (tools/discover.py) بيقرأ مصادر RSS وسايت ماب وصفحات، وبينتج مرشحين بس. مفيش نشر آلي.</p>
+        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان/وكيل + دفعات JSON<br>خطورة: منخفض<br>الدليل: tools/discover.py, .github/workflows/discover.yml</div>
       </article>
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <h3 style="margin:0;font-size:16px">الباحث العربي <span style="opacity:.6;font-size:13px">02</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a2b2b;color:#8a2b2b">غير موجود</span>
+          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a6d1f;color:#8a6d1f">جزئي</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">نفس 01 — مفيش سكربت اكتشاف للمصادر العربية.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان/وكيل + دفعات JSON<br>خطورة: منخفض<br>الدليل: —</div>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">نفس المحرك، بس قائمة المصادر العربية لسه محتاجة إضافة — الدور جزئي بصدق.</p>
+        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان/وكيل + دفعات JSON<br>خطورة: منخفض<br>الدليل: tools/discover.py, data/discovery_sources.json</div>
       </article>
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <h3 style="margin:0;font-size:16px">كشاف الأدوات المجانية <span style="opacity:.6;font-size:13px">03</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a2b2b;color:#8a2b2b">غير موجود</span>
+          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">تصنيف التكلفة حقل يدوي في البطاقة، مفيش كاشف آلي.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان/وكيل<br>خطورة: منخفض<br>الدليل: —</div>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">نفس المحرك بنطاق tools: مصادر أدوات وبرمجة بتغذيه.</p>
+        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان/وكيل<br>خطورة: منخفض<br>الدليل: tools/discover.py, data/discovery_sources.json</div>
       </article>
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <h3 style="margin:0;font-size:16px">مكتشف الأقسام الجديدة <span style="opacity:.6;font-size:13px">05</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a2b2b;color:#8a2b2b">غير موجود</span>
+          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">مفيش تحليل احتياجات آلي.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان<br>خطورة: منخفض<br>الدليل: —</div>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">تقارير الأقسام الناقصة من نفس المحرك (--gaps) بدل بوت منفصل.</p>
+        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان<br>خطورة: منخفض<br>الدليل: tools/discover.py</div>
       </article>
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
@@ -159,8 +159,8 @@
           <h3 style="margin:0;font-size:16px">حارس الأمن السيبراني <span style="opacity:.6;font-size:13px">10</span></h3>
           <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">CSP وnoopener مفروضين آليًا، وgitleaks/pip-audit مضافين في دفعة التنفيذ 1.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: تدقيق أمني + فحص أسرار وتبعيات<br>خطورة: متوسط<br>الدليل: tools/audit_security.py, .github/workflows/security.yml</div>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">gitleaks على التاريخ الكامل + pip-audit + CSP/noopener مفروضين.</p>
+        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: تدقيق أمني + فحص أسرار وتبعيات<br>خطورة: متوسط<br>الدليل: .github/workflows/security.yml, tools/audit_security.py</div>
       </article>
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
@@ -173,17 +173,17 @@
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <h3 style="margin:0;font-size:16px">مراقب الجودة <span style="opacity:.6;font-size:13px">12</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a6d1f;color:#8a6d1f">جزئي</span>
+          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">بوابة الفحص مبنية وتشتغل كتحذير لحد ٢٧ ديسمبر، وبعدها بوابة تمنع النشر.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: فحوص ما قبل النشر<br>خطورة: متوسط<br>الدليل: tools/check_publish.py, tools/check_caption_numbers.py</div>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">الفحص بقى بوابة تمنع النشر + اختبارات انحدار في CI.</p>
+        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: فحوص ما قبل النشر<br>خطورة: متوسط<br>الدليل: tools/check_publish.py, tests/test_pipeline.py</div>
       </article>
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <h3 style="margin:0;font-size:16px">حارس الخصوصية <span style="opacity:.6;font-size:13px">13</span></h3>
           <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">الموقع فعليًا بلا كوكيز ولا تحليلات؛ السياسة المكتوبة في دفعة التنفيذ 1.</p>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">سياسة خصوصية مكتوبة مطابقة للكود (حساب مجهول، Firestore = مفضلة ونجوم).</p>
         <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: سياسة + تصميم بلا تتبّع<br>خطورة: مرتفع<br>الدليل: PRIVACY.md</div>
       </article>
     </div>
@@ -204,16 +204,16 @@
           <h3 style="margin:0;font-size:16px">النسخ الاحتياطي <span style="opacity:.6;font-size:13px">18</span></h3>
           <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">الملف في دفعة التنفيذ 1 — الحالة بتتحول لـworking أول ما ينتشر.</p>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">نسخة يومية لـdata/ وsnapshot أسبوعي على Releases.</p>
         <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: workflow مجدول<br>خطورة: متوسط<br>الدليل: .github/workflows/backup.yml</div>
       </article>
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <h3 style="margin:0;font-size:16px">الاختبار والنشر <span style="opacity:.6;font-size:13px">19</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a6d1f;color:#8a6d1f">جزئي</span>
+          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">النشر آلي، والفحص قبل النشر موجود؛ مفيش pytest ولا Playwright.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: نشر آلي + فحص قبل النشر<br>خطورة: مرتفع<br>الدليل: .github/workflows/pages.yml, tools/check_publish.py</div>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">بوابة نشر فعلية (مش تحذير) + pytest على ثوابت البيانات.</p>
+        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: نشر آلي + فحص قبل النشر<br>خطورة: مرتفع<br>الدليل: .github/workflows/publish-check.yml, tests/test_pipeline.py</div>
       </article>
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
@@ -239,18 +239,18 @@
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <h3 style="margin:0;font-size:16px">خبير الأداء <span style="opacity:.6;font-size:13px">16</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a2b2b;color:#8a2b2b">غير موجود</span>
+          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">مفيش Lighthouse ولا قياس أداء.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: غير موجود<br>خطورة: منخفض<br>الدليل: —</div>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">Lighthouse أسبوعي على 3 صفحات بميزانيات LCP/CLS/TBT.</p>
+        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: غير موجود<br>خطورة: منخفض<br>الدليل: .github/workflows/lighthouse.yml</div>
       </article>
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <h3 style="margin:0;font-size:16px">خبير الوصول الرقمي <span style="opacity:.6;font-size:13px">17</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a6d1f;color:#8a6d1f">جزئي</span>
+          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">فحص بنيوي يومي (main، رابط تخطي، a11y.js) — مش فحص WCAG كامل.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: تدقيق إتاحة يومي<br>خطورة: منخفض<br>الدليل: tools/audit_a11y.py, .github/workflows/site-audit.yml</div>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">فحص بنيوي يومي + axe-core على 4 صفحات.</p>
+        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: تدقيق إتاحة يومي<br>خطورة: منخفض<br>الدليل: .github/workflows/a11y.yml, tools/audit_a11y.py</div>
       </article>
     </div>
   </div></section>
@@ -276,18 +276,18 @@
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <h3 style="margin:0;font-size:16px">مسؤول المجتمع <span style="opacity:.6;font-size:13px">23</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a2b2b;color:#8a2b2b">غير موجود</span>
+          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">صفحة «ساهم» موجودة بلا مسار آلي لاستقبال الاقتراحات.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: غير موجود<br>خطورة: منخفض<br>الدليل: —</div>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">نموذج اقتراح على GitHub + استقبال آلي بتعليق ووسم.</p>
+        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: غير موجود<br>خطورة: منخفض<br>الدليل: .github/ISSUE_TEMPLATE/suggestion.yml, .github/workflows/community-intake.yml</div>
       </article>
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <h3 style="margin:0;font-size:16px">محلل النمو <span style="opacity:.6;font-size:13px">24</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a2b2b;color:#8a2b2b">غير موجود</span>
+          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">مفيش تحليلات زوار — Cloudflare Web Analytics مستني موافقة محمد.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: غير موجود<br>خطورة: منخفض<br>الدليل: —</div>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">تقرير نمو من عدّاد الزيارات الموجود — أرقام حقيقية بلا تقديرات.</p>
+        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: غير موجود<br>خطورة: منخفض<br>الدليل: tools/growth_report.py</div>
       </article>
     </div>
   </div></section>
@@ -306,5 +306,6 @@
     </div>
   </div>
 </footer>
+<script src="a11y.js" defer></script>
 </body>
 </html>

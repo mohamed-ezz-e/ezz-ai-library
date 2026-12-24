@@ -42,8 +42,17 @@
    "inputs": "مهمة بحث + قائمة مرشحين",
    "outputs": "دفعة `data/*_batch_*.json` جاهزة للمراجعة",
    "risk": 1,
-   "evidence": [],
-   "note": "مفيش اكتشاف آلي: البحث بيحصل بجهد وكيل ثم دفعة تُراجع."
+   "evidence": [
+    {
+     "path": "tools/discover.py",
+     "proves": "working"
+    },
+    {
+     "path": ".github/workflows/discover.yml",
+     "proves": "working"
+    }
+   ],
+   "note": "محرك اكتشاف واحد (tools/discover.py) بيقرأ مصادر RSS وسايت ماب وصفحات، وبينتج مرشحين بس. مفيش نشر آلي."
   },
   {
    "code": "02",
@@ -54,8 +63,17 @@
    "inputs": "مهمة بحث عربية",
    "outputs": "دفعة مرشحين عربية",
    "risk": 1,
-   "evidence": [],
-   "note": "نفس 01 — مفيش سكربت اكتشاف للمصادر العربية."
+   "evidence": [
+    {
+     "path": "tools/discover.py",
+     "proves": "partial"
+    },
+    {
+     "path": "data/discovery_sources.json",
+     "proves": "partial"
+    }
+   ],
+   "note": "نفس المحرك، بس قائمة المصادر العربية لسه محتاجة إضافة — الدور جزئي بصدق."
   },
   {
    "code": "03",
@@ -66,8 +84,17 @@
    "inputs": "قوائم أدوات خارجية",
    "outputs": "بطاقات مصنّفة بالتكلفة",
    "risk": 1,
-   "evidence": [],
-   "note": "تصنيف التكلفة حقل يدوي في البطاقة، مفيش كاشف آلي."
+   "evidence": [
+    {
+     "path": "tools/discover.py",
+     "proves": "working"
+    },
+    {
+     "path": "data/discovery_sources.json",
+     "proves": "working"
+    }
+   ],
+   "note": "نفس المحرك بنطاق tools: مصادر أدوات وبرمجة بتغذيه."
   },
   {
    "code": "04",
@@ -107,8 +134,13 @@
    "inputs": "احتياجات الجمهور",
    "outputs": "اقتراح قسم جديد + تقييم فائدة",
    "risk": 1,
-   "evidence": [],
-   "note": "مفيش تحليل احتياجات آلي."
+   "evidence": [
+    {
+     "path": "tools/discover.py",
+     "proves": "working"
+    }
+   ],
+   "note": "تقارير الأقسام الناقصة من نفس المحرك (--gaps) بدل بوت منفصل."
   },
   {
    "code": "06",
@@ -196,15 +228,15 @@
    "risk": 2,
    "evidence": [
     {
-     "path": "tools/audit_security.py",
-     "proves": "partial"
+     "path": ".github/workflows/security.yml",
+     "proves": "working"
     },
     {
-     "path": ".github/workflows/security.yml",
+     "path": "tools/audit_security.py",
      "proves": "working"
     }
    ],
-   "note": "CSP وnoopener مفروضين آليًا، وgitleaks/pip-audit مضافين في دفعة التنفيذ 1."
+   "note": "gitleaks على التاريخ الكامل + pip-audit + CSP/noopener مفروضين."
   },
   {
    "code": "11",
@@ -235,14 +267,14 @@
    "evidence": [
     {
      "path": "tools/check_publish.py",
-     "proves": "partial"
+     "proves": "working"
     },
     {
-     "path": "tools/check_caption_numbers.py",
-     "proves": "partial"
+     "path": "tests/test_pipeline.py",
+     "proves": "working"
     }
    ],
-   "note": "بوابة الفحص مبنية وتشتغل كتحذير لحد ٢٧ ديسمبر، وبعدها بوابة تمنع النشر."
+   "note": "الفحص بقى بوابة تمنع النشر + اختبارات انحدار في CI."
   },
   {
    "code": "13",
@@ -259,7 +291,7 @@
      "proves": "working"
     }
    ],
-   "note": "الموقع فعليًا بلا كوكيز ولا تحليلات؛ السياسة المكتوبة في دفعة التنفيذ 1."
+   "note": "سياسة خصوصية مكتوبة مطابقة للكود (حساب مجهول، Firestore = مفضلة ونجوم)."
   },
   {
    "code": "14",
@@ -294,8 +326,13 @@
    "inputs": "قياسات الأداء",
    "outputs": "تقرير Core Web Vitals",
    "risk": 1,
-   "evidence": [],
-   "note": "مفيش Lighthouse ولا قياس أداء."
+   "evidence": [
+    {
+     "path": ".github/workflows/lighthouse.yml",
+     "proves": "working"
+    }
+   ],
+   "note": "Lighthouse أسبوعي على 3 صفحات بميزانيات LCP/CLS/TBT."
   },
   {
    "code": "17",
@@ -308,15 +345,15 @@
    "risk": 1,
    "evidence": [
     {
-     "path": "tools/audit_a11y.py",
-     "proves": "partial"
+     "path": ".github/workflows/a11y.yml",
+     "proves": "working"
     },
     {
-     "path": ".github/workflows/site-audit.yml",
-     "proves": "partial"
+     "path": "tools/audit_a11y.py",
+     "proves": "working"
     }
    ],
-   "note": "فحص بنيوي يومي (main، رابط تخطي، a11y.js) — مش فحص WCAG كامل."
+   "note": "فحص بنيوي يومي + axe-core على 4 صفحات."
   },
   {
    "code": "18",
@@ -333,7 +370,7 @@
      "proves": "working"
     }
    ],
-   "note": "الملف في دفعة التنفيذ 1 — الحالة بتتحول لـworking أول ما ينتشر."
+   "note": "نسخة يومية لـdata/ وsnapshot أسبوعي على Releases."
   },
   {
    "code": "19",
@@ -346,15 +383,15 @@
    "risk": 3,
    "evidence": [
     {
-     "path": ".github/workflows/pages.yml",
-     "proves": "partial"
+     "path": ".github/workflows/publish-check.yml",
+     "proves": "working"
     },
     {
-     "path": "tools/check_publish.py",
-     "proves": "partial"
+     "path": "tests/test_pipeline.py",
+     "proves": "working"
     }
    ],
-   "note": "النشر آلي، والفحص قبل النشر موجود؛ مفيش pytest ولا Playwright."
+   "note": "بوابة نشر فعلية (مش تحذير) + pytest على ثوابت البيانات."
   },
   {
    "code": "20",
@@ -432,8 +469,17 @@
    "inputs": "اقتراحات وبلاغات الزوار",
    "outputs": "مهام تطوير",
    "risk": 1,
-   "evidence": [],
-   "note": "صفحة «ساهم» موجودة بلا مسار آلي لاستقبال الاقتراحات."
+   "evidence": [
+    {
+     "path": ".github/ISSUE_TEMPLATE/suggestion.yml",
+     "proves": "working"
+    },
+    {
+     "path": ".github/workflows/community-intake.yml",
+     "proves": "working"
+    }
+   ],
+   "note": "نموذج اقتراح على GitHub + استقبال آلي بتعليق ووسم."
   },
   {
    "code": "24",
@@ -444,8 +490,13 @@
    "inputs": "بيانات زيارات",
    "outputs": "توصيات نمو",
    "risk": 1,
-   "evidence": [],
-   "note": "مفيش تحليلات زوار — Cloudflare Web Analytics مستني موافقة محمد."
+   "evidence": [
+    {
+     "path": "tools/growth_report.py",
+     "proves": "working"
+    }
+   ],
+   "note": "تقرير نمو من عدّاد الزيارات الموجود — أرقام حقيقية بلا تقديرات."
   },
   {
    "code": "25",
