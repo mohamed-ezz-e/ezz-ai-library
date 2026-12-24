@@ -229,7 +229,7 @@ body[data-page="home"] .stat span em{display:block;font-style:normal;font-size:.
 .grid-sections--home .scard{padding:1.25rem 1.1rem;gap:.35rem;border-radius:16px}
 .grid-sections--home .scard .ico{width:44px;height:44px;border-radius:12px;background:#F2F5F9;color:var(--navy)}
 .grid-sections--home .scard h3{font-size:.95rem;font-weight:800;color:var(--navy);line-height:1.4;margin:.35rem 0 0}
-.grid-sections--home .scard p.sen{margin:0;font-size:.66rem;font-weight:700;color:var(--gold);direction:ltr;text-align:right;letter-spacing:.03em;display:block;-webkit-line-clamp:unset;overflow:visible}
+.grid-sections--home .scard p.sen{margin:0;font-size:.66rem;font-weight:700;color:#8A6D1F;direction:ltr;text-align:right;letter-spacing:.03em;display:block;-webkit-line-clamp:unset;overflow:visible}
 .grid-sections--home .scard .scnt{margin-top:auto;padding-top:.65rem;border-top:1px solid #EFF2F7;font-size:.72rem;font-weight:600;color:var(--muted-2);letter-spacing:0}
 .grid-sections--home .scard .scnt em{display:block;font-style:normal;font-size:.63rem;color:#5C6F87;direction:ltr;text-align:right}
 /* the home nav carries eleven links; tighten spacing below 1400px so the header cannot overflow */
