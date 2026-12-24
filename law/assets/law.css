@@ -4,7 +4,7 @@
   --paper:#F7F8FA; --ink:#0F1C2E; --muted:#5C6F87; --line:#E3E8EF;
   --ok:#1F7A55; --warn:#8A5D0A; --bad:#9B2C2C; --info:#1D4E89;
   --r:14px; --shadow:0 8px 24px rgba(8,20,38,.07);
-  --font:'Cairo','Tajawal','Segoe UI',Tahoma,system-ui,sans-serif;
+  --font:'Cairo','CairoFallback','Tajawal','Segoe UI',Tahoma,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}

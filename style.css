@@ -5,7 +5,7 @@
   --white:#F6F7F9; --ink:#0F1C2E; --muted:#9FB0C7; --muted-2:#6E819A;
   --card:#FFFFFF; --line:rgba(200,164,92,.22); --line-2:rgba(255,255,255,.10);
   --ok:#2E9E6B; --radius:16px; --shadow:0 10px 30px rgba(5,15,30,.10);
-  --font:'Cairo','Tajawal','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;
+  --font:'Cairo','CairoFallback','Tajawal','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
