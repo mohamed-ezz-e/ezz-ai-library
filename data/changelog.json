@@ -4,9 +4,20 @@
  "days": [
   {
    "date": "2026-12-24",
-   "count": 63,
-   "in_library": 3,
+   "count": 64,
+   "in_library": 4,
    "items": [
+    {
+     "id": "AI-214",
+     "name": "باتشات",
+     "en": "Pachat",
+     "url": "https://pachat.ai",
+     "sec": "AI",
+     "secn": 1,
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "مجاني",
+     "lib": true
+    },
     {
      "id": "CRS-16",
      "name": "داتاكامب",
@@ -125,17 +136,6 @@
      "sec": "ENV",
      "secn": 22,
      "sub": "أبحاث بيئية",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "ENV-20",
-     "name": "صندوق التكيف",
-     "en": "Adaptation Fund",
-     "url": "https://www.adaptation-fund.org/",
-     "sec": "ENV",
-     "secn": 22,
-     "sub": "تمويل مناخي",
      "cost": "مجاني",
      "lib": false
     }
