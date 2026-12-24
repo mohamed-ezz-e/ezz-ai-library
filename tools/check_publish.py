@@ -12,6 +12,7 @@
   3. كل صفحة قسم فيها بطاقات في HTML (class="rec") بعدد = سجلات القسم
   4. الأرقام الثابتة في index.html == stats.json
   5. صفر سجل بلا رابط في الفهرس
+  6. صفر ملف منشور فيه الاسم القديم mohamed-ezz-e (المصدر القديم ممنوع على أي سطح عام)
 كود الخروج: 0 لو كله سليم، 1 لو فيه فشل.
 """
 import json
@@ -40,6 +41,46 @@ def count_cards(html):
     """Catalog section pages render class="rec", library pages class="rcard"."""
     n = len(re.findall(r'<article class="rec"', html))
     return n if n else len(re.findall(r'<article class="rcard"', html))
+
+
+# مجلدات مش بتتنشر: سكربتات التطوير مابتترفعش على الموقع، والفحص بيمشي على
+# اللي بيتنشر فعلًا مش على الريبو كله.
+UNPUBLISHED_DIRS = {".git", "tools", "opps/tools", "__pycache__", "node_modules", ".github"}
+
+OLD_NAME = b"mohamed-ezz-e"
+
+
+def published_files(root):
+    """كل ملف هيترفع على الموقع، مع تجاهل مجلدات التطوير والملفات الثنائية."""
+    for dirpath, dirnames, filenames in os.walk(root):
+        rel_dir = os.path.relpath(dirpath, root).replace(os.sep, "/")
+        rel_dir = "" if rel_dir == "." else rel_dir
+        keep = []
+        for d in dirnames:
+            rel = (rel_dir + "/" + d).lstrip("/")
+            if rel in UNPUBLISHED_DIRS or d in (".git", "__pycache__", "node_modules"):
+                continue
+            keep.append(d)
+        dirnames[:] = keep
+        for fn in filenames:
+            rel = (rel_dir + "/" + fn).lstrip("/")
+            path = os.path.join(dirpath, fn)
+            try:
+                if os.path.getsize(path) > 8 * 1024 * 1024:
+                    continue
+                with open(path, "rb") as f:
+                    head = f.read(8192)
+                    if b"\x00" in head:
+                        continue
+                    blob = head + f.read()
+            except OSError:
+                continue
+            yield rel, blob
+
+
+def check_old_name(root):
+    hits = [rel for rel, blob in published_files(root) if OLD_NAME in blob]
+    return hits
 
 
 def check(root):
@@ -153,6 +194,12 @@ def check(root):
             if str(val) not in html:
                 fails.append("index.html: الرقم %s غير موجود في HTML الثابت (%s)" % (val, label))
 
+    # 7) الاسم القديم ممنوع على أي سطح عام — أي ملف بيتنشر فيه الاسم يوقف النشر
+    old_name_hits = check_old_name(root)
+    if old_name_hits:
+        fails.append("%d ملف منشور فيه الاسم القديم mohamed-ezz-e (أول 3: %s)"
+                     % (len(old_name_hits), old_name_hits[:3]))
+
     notes.append("سجلات الفهرس: %d · أقسام: %d · sitemap: %d رابطًا"
                  % (len(recs), len(by_key(recs)), len(locs_of(sm))))
     return fails, notes
@@ -187,7 +234,19 @@ def selftest():
         '<link rel="canonical" href="%scatalog/s/law"><article class="rec">1</article>' % base)
     fails2, _ = check(root)
     assert any("تعارض بين canonical" in f for f in fails2), "الاختبار السلبي لم يمسك التعارض"
-    print("selftest OK — إيجابي نظيف، وسلبي اتمسك")
+    # اختبار سلبي: الاسم القديم في ملف منشور
+    open(os.path.join(root, "catalog/s/law.html"), "w", encoding="utf-8").write(
+        '<link rel="canonical" href="%scatalog/s/law.html"><a href="https://mohamed-ezz-e.github.io/x/">x</a>' % base)
+    fails3, _ = check(root)
+    assert any("mohamed-ezz-e" in f for f in fails3), "الفحص مامسكش الاسم القديم"
+    # ونفس الملف جوه مجلد تطوير مايوقفش النشر
+    os.makedirs(os.path.join(root, "tools"), exist_ok=True)
+    open(os.path.join(root, "tools", "dev.mjs"), "w", encoding="utf-8").write("https://mohamed-ezz-e.github.io/x/")
+    open(os.path.join(root, "catalog/s/law.html"), "w", encoding="utf-8").write(
+        '<link rel="canonical" href="%scatalog/s/law.html"><article class="rec">1</article><article class="rec">2</article>' % base)
+    fails4, _ = check(root)
+    assert not any("mohamed-ezz-e" in f for f in fails4), "ملف في مجلد تطوير وقّف النشر"
+    print("selftest OK — إيجابي نظيف، وسلبي اتمسك، ومجلد التطوير مستثنى")
     return 0
 
 
