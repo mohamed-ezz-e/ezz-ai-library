@@ -1,0 +1,67 @@
+name: فحص أمني
+
+# فحصان مجانيان تمامًا، مستقلان عن أي خدمة مدفوعة:
+#   • gitleaks  — كشف الأسرار المكشوفة في الكود والتاريخ (المفتاح/التوكن اللي بيتسرّب مرة بيفضل في التاريخ).
+#   • pip-audit — فحص الحزم المثبّتة في بيئة التشغيل مقابل قاعدة ثغرات PyPI.
+#
+# ليه workflow مستقل ومش جوه site-audit: ده فحص أمني، والأخطاء بتاعته لازم تبقى واضحة لوحدها.
+# التوقيت: كل اثنين 03:00 UTC (قبل الأسبوع بيبدأ) + على كل PR + يدوي.
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  secrets:
+    name: كشف الأسرار
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # التاريخ الكامل — التسريب ممكن يكون في كوميت قديم
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # الحساب الشخصي مجاني بلا مفتاح. لو المستودع انتقل لحساب منظمة،
+          # يتحط GITLEAKS_LICENSE كـsecret — وبلا كده الفحص بيفشل بخطأ واضح.
+
+  deps:
+    name: فحص التبعيات
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: تثبيت نفس تبعيات سلسلة البناء
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --retries 5 --timeout 60 pillow==13.0.0 numpy pip-audit
+      - name: pip-audit على البيئة المثبّتة
+        run: |
+          set -euo pipefail
+          # CVE-2026-137940 في pillow 13.0.0 بلا إصدار مُصلح لحد ٢٠٢٦-١٢-٢٤.
+          # الاستخدام هنا توليد صور من بيانات المستودع نفسها، مش صور من المستخدمين،
+          # فالتعرض محدود. الاستثناء ده يُراجع شهريًا ويتشال أول ما ينزل إصدار مُصلح.
+          pip-audit --progress-spinner off --ignore-vuln CVE-2026-137940 || {
+            echo "::warning title=تبعيات::pip-audit لقى ثغرة أو تعذّر الفحص — راجع المخرجات فوق."
+            exit 1
+          }
+      - name: npm audit لو ظهر package.json مستقبلًا
+        run: |
+          if [ -f package.json ]; then
+            npm audit --omit=dev --audit-level=high
+          else
+            echo "مفيش package.json — الفحص ده بيتخطى"
+          fi

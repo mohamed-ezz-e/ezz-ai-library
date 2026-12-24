@@ -1,0 +1,131 @@
+name: نسخ احتياطي
+
+# نسختان مجانيتان بلا أي خدمة خارجية:
+#   • يومية: مجلد data/ فقط (52 ملفًا — أهم أصل في المستودع) كأرشيف zip على Release.
+#   • أسبوعية: snapshot كامل للمستودع (git archive) كأرشيف zip على Release.
+# الأرشفة على Releases مش على فرع، عشان حجم المستودع ما يتضخمش مع كل يوم.
+# الاستبقاء: 30 نسخة يومية و8 أسبوعية، والأقدم بيتحذف تلقائيًا.
+#
+# التشغيل اليدوي: Actions → نسخ احتياطي → Run workflow → mode = daily أو full.
+
+on:
+  schedule:
+    - cron: "15 1 * * *"    # يومي 01:15 UTC = 03:15 القاهرة
+    - cron: "30 2 * * 0"    # أسبوعي الأحد 02:30 UTC
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "daily = data فقط · full = snapshot كامل"
+        required: true
+        default: "daily"
+        type: choice
+        options: [daily, full]
+
+permissions:
+  contents: write
+
+env:
+  KEEP_DAILY: "30"
+  KEEP_WEEKLY: "8"
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: سحب الكود
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: تحديد نوع النسخة
+        id: mode
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ inputs.mode }}"
+          elif [ "${{ github.event.schedule }}" = "30 2 * * 0" ]; then
+            MODE="full"
+          else
+            MODE="daily"
+          fi
+          DATE=$(date -u +%Y-%m-%d)
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          echo "tag=backup-$MODE-$DATE" >> "$GITHUB_OUTPUT"
+          echo "النوع: $MODE · التاريخ: $DATE"
+
+      - name: تجهيز الأرشيف
+        id: pack
+        run: |
+          set -euo pipefail
+          MODE="${{ steps.mode.outputs.mode }}"
+          DATE="${{ steps.mode.outputs.date }}"
+          mkdir -p /tmp/out
+          if [ "$MODE" = "full" ]; then
+            git archive --format=zip --prefix="ezz-library-$DATE/" -o "/tmp/out/ezz-full-$DATE.zip" HEAD
+            echo "file=/tmp/out/ezz-full-$DATE.zip" >> "$GITHUB_OUTPUT"
+          else
+            # data/ فقط — مع فحص إن المجلد مش فاضي قبل ما نعلن نجاح
+            COUNT=$(find data -maxdepth 1 -type f | wc -l)
+            if [ "$COUNT" -lt 1 ]; then
+              echo "::error::مجلد data فاضي — النسخة الاحتياطية مش هتتعمل"
+              exit 1
+            fi
+            tar -czf "/tmp/out/ezz-data-$DATE.tar.gz" data
+            echo "file=/tmp/out/ezz-data-$DATE.tar.gz" >> "$GITHUB_OUTPUT"
+            echo "ملفات data: $COUNT"
+          fi
+          ls -lh /tmp/out/
+
+      - name: رفع النسخة على Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.mode.outputs.tag }}"
+          MODE="${{ steps.mode.outputs.mode }}"
+          FILE="${{ steps.pack.outputs.file }}"
+          TITLE="نسخة احتياطية — $MODE — ${{ steps.mode.outputs.date }}"
+          gh release create "$TAG" "$FILE" \
+            --title "$TITLE" \
+            --notes "نسخة آلية من سلسلة النسخ الاحتياطي. النوع: $MODE. المصدر: commit ${{ github.sha }}." \
+            --latest=false
+          echo "اترفعت: $TAG"
+
+      - name: حذف النسخ الأقدم من حد الاستبقاء
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          prune () {
+            local mode="$1" keep="$2"
+            local tags
+            tags=$(gh release list --limit 200 --json tagName --jq ".[].tagName" | grep "^backup-$mode-" | sort || true)
+            local total
+            total=$(printf '%s\n' "$tags" | grep -c . || true)
+            if [ "${total:-0}" -le "$keep" ]; then
+              echo "$mode: $total نسخة، مش محتاج حذف (الحد $keep)"
+              return 0
+            fi
+            local excess=$((total - keep))
+            printf '%s\n' "$tags" | head -n "$excess" | while read -r t; do
+              [ -z "$t" ] && continue
+              echo "حذف $t"
+              gh release delete "$t" --yes --cleanup-tag
+            done
+          }
+          prune daily "$KEEP_DAILY"
+          prune full "$KEEP_WEEKLY"
+
+      - name: التحقق النهائي
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.mode.outputs.tag }}"
+          gh release view "$TAG" --json tagName,assets --jq '.tagName + " · أصول: " + ([.assets[].name] | join(", "))'
