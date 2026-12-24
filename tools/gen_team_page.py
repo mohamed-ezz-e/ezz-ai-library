@@ -78,7 +78,7 @@ def build(roles, status, verified_at):
   </section>
 """ % (CSP, BASE, len(roles), len([e for e in engines if e != "التنسيق"]))
 
-    summary = """  <section class="block">
+    summary = """  <section class="block" style="padding-bottom:0">
     <div class="wrap">
       <div class="prose">
         <p><strong>%d شغال</strong> · <strong>%d جزئي</strong> · <strong>%d غير موجود</strong> — آخر تحقق: %s</p>
@@ -93,15 +93,15 @@ def build(roles, status, verified_at):
         group = [r for r in roles if r["engine"] == eng]
         if not group:
             continue
-        body.append('  <section class="block"><div class="wrap">')
+        body.append('  <section class="block" style="padding-top:1.4rem"><div class="wrap">')
         body.append('    <h2>%s <span style="font-size:14px;font-weight:400;opacity:.7">(%d)</span></h2>'
                     % (esc(eng), len(group)))
-        body.append('    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px">')
+        body.append('    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px">')
         for r in group:
             s = st.get(r["code"], {})
             label, color = STATUS_LABEL.get(s.get("status", "missing"), ("—", "#666"))
             ev = ", ".join(s.get("evidence_found", [])) or "—"
-            body.append('      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">')
+            body.append('      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">')
             body.append('        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">')
             body.append('          <h3 style="margin:0;font-size:16px">%s <span style="opacity:.6;font-size:13px">%s</span></h3>'
                         % (esc(r["name"]), esc(r["code"])))
