@@ -71,3 +71,10 @@ bash tools/check_canonical.sh                  # لازم يطبع: OK: no drift
 
 `tools/check_publish.py` بيفشل النشر لو أي ملف منشور فيه اسم الحساب القديم على GitHub (اللي بيبدأ بـ`mohamed-`) أو رابطه القديم،
 أو لو الأرقام/الـcanonical/الـsitemap مش متسقة. شغّله قبل أي PR.
+
+## بوابات تانية في `chain.py`
+
+- `tools/check_provenance.py`: كل سجل جديد لازم `source_url` + `license` من القائمة المغلقة. القديم اتعلم `legacy` مرة واحدة بـ`--backfill`.
+- `tools/check_endpoints.py`: المساعد الإسلامي يمر على `/api/ask` دايمًا، وممنوع رابط worker مباشر في أي صفحة منشورة.
+- `tools/preload_fonts.py`: preload لخط Cairo العربي في كل صفحة (بدون كده الـCLS بيرجع 0.26).
+- `tools/laws_stat.py`: رقم نصوص القوانين بيتقسم من الصفحات نفسها (كامل / قيد الاستخراج).
