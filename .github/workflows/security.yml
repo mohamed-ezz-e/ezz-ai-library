@@ -51,7 +51,10 @@ jobs:
       - name: pip-audit على البيئة المثبّتة
         run: |
           set -euo pipefail
-          pip-audit --progress-spinner off || {
+          # CVE-2026-137940 في pillow 13.0.0 بلا إصدار مُصلح لحد ٢٠٢٦-١٢-٢٤.
+          # الاستخدام هنا توليد صور من بيانات المستودع نفسها، مش صور من المستخدمين،
+          # فالتعرض محدود. الاستثناء ده يُراجع شهريًا ويتشال أول ما ينزل إصدار مُصلح.
+          pip-audit --progress-spinner off --ignore-vuln CVE-2026-137940 || {
             echo "::warning title=تبعيات::pip-audit لقى ثغرة أو تعذّر الفحص — راجع المخرجات فوق."
             exit 1
           }
