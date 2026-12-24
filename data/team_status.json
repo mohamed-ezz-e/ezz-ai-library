@@ -1,0 +1,291 @@
+{
+ "generated_by": "tools/team_status.py",
+ "note": "حالة محسوبة من وجود الأدلة في المستودع. ممنوع تعديلها باليد.",
+ "verified_at": "2026-12-24",
+ "counts": {
+  "working": 7,
+  "partial": 8,
+  "missing": 11
+ },
+ "roles": [
+  {
+   "code": "00",
+   "name": "المدير العام",
+   "engine": "التنسيق",
+   "risk": 2,
+   "status": "partial",
+   "evidence_found": [
+    "tools/chain.py",
+    "CONTRIBUTING.md"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "01",
+   "name": "الباحث العالمي",
+   "engine": "الاكتشاف",
+   "risk": 1,
+   "status": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "code": "02",
+   "name": "الباحث العربي",
+   "engine": "الاكتشاف",
+   "risk": 1,
+   "status": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "code": "03",
+   "name": "كشاف الأدوات المجانية",
+   "engine": "الاكتشاف",
+   "risk": 1,
+   "status": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "code": "04",
+   "name": "أمين المكتبة الذكي",
+   "engine": "الكتالوج",
+   "risk": 2,
+   "status": "working",
+   "evidence_found": [
+    "tools/add_batch.py",
+    "tools/check_dupes.py",
+    "tools/gen_views.py",
+    "tools/build_stats.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "05",
+   "name": "مكتشف الأقسام الجديدة",
+   "engine": "الاكتشاف",
+   "risk": 1,
+   "status": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "code": "06",
+   "name": "التعليم والثقافة",
+   "engine": "الكتالوج",
+   "risk": 1,
+   "status": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "code": "07",
+   "name": "بوت الفرص",
+   "engine": "الاكتشاف",
+   "risk": 2,
+   "status": "partial",
+   "evidence_found": [
+    ".github/workflows/opps-link-check.yml",
+    "opps"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "08",
+   "name": "مدقق المصادر",
+   "engine": "التحقق",
+   "risk": 2,
+   "status": "partial",
+   "evidence_found": [
+    "tools/pending_review.py",
+    "data/canonical.json"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "09",
+   "name": "مفتش الروابط",
+   "engine": "التحقق",
+   "risk": 2,
+   "status": "working",
+   "evidence_found": [
+    ".github/workflows/link-check.yml",
+    ".github/workflows/opps-link-check.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "10",
+   "name": "حارس الأمن السيبراني",
+   "engine": "التحقق",
+   "risk": 2,
+   "status": "working",
+   "evidence_found": [
+    "tools/audit_security.py",
+    ".github/workflows/security.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "11",
+   "name": "حارس الملكية الفكرية",
+   "engine": "التحقق",
+   "risk": 2,
+   "status": "partial",
+   "evidence_found": [
+    "data/canonical.json"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "12",
+   "name": "مراقب الجودة",
+   "engine": "التحقق",
+   "risk": 2,
+   "status": "partial",
+   "evidence_found": [
+    "tools/check_publish.py",
+    "tools/check_caption_numbers.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "13",
+   "name": "حارس الخصوصية",
+   "engine": "التحقق",
+   "risk": 3,
+   "status": "working",
+   "evidence_found": [
+    "PRIVACY.md"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "14",
+   "name": "المطور البرمجي",
+   "engine": "النشر",
+   "risk": 3,
+   "status": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "code": "15",
+   "name": "مهندس UX/UI",
+   "engine": "الواجهة",
+   "risk": 1,
+   "status": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "code": "16",
+   "name": "خبير الأداء",
+   "engine": "الواجهة",
+   "risk": 1,
+   "status": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "code": "17",
+   "name": "خبير الوصول الرقمي",
+   "engine": "الواجهة",
+   "risk": 1,
+   "status": "partial",
+   "evidence_found": [
+    "tools/audit_a11y.py",
+    ".github/workflows/site-audit.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "18",
+   "name": "النسخ الاحتياطي",
+   "engine": "النشر",
+   "risk": 2,
+   "status": "working",
+   "evidence_found": [
+    ".github/workflows/backup.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "19",
+   "name": "الاختبار والنشر",
+   "engine": "النشر",
+   "risk": 3,
+   "status": "partial",
+   "evidence_found": [
+    ".github/workflows/pages.yml",
+    "tools/check_publish.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "20",
+   "name": "خبير SEO",
+   "engine": "النشر",
+   "risk": 1,
+   "status": "working",
+   "evidence_found": [
+    "tools/gen_sitemap.py",
+    "tools/gen_jsonld.py",
+    "tools/prerender_lists.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "21",
+   "name": "المحتوى الإعلامي",
+   "engine": "التواصل",
+   "risk": 2,
+   "status": "partial",
+   "evidence_found": [
+    ".github/workflows/telegram-post.yml",
+    ".github/workflows/post-queue.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "22",
+   "name": "مصمم الحملات",
+   "engine": "التواصل",
+   "risk": 1,
+   "status": "working",
+   "evidence_found": [
+    "tools/gen_posters.py",
+    "tools/gen_og.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "23",
+   "name": "مسؤول المجتمع",
+   "engine": "التواصل",
+   "risk": 1,
+   "status": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "code": "24",
+   "name": "محلل النمو",
+   "engine": "التواصل",
+   "risk": 1,
+   "status": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "code": "25",
+   "name": "الشراكات المعرفية",
+   "engine": "الاكتشاف",
+   "risk": 1,
+   "status": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  }
+ ]
+}
