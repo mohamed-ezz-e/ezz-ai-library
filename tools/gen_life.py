@@ -117,11 +117,29 @@ CSS = """
 io.open(os.path.join(OUT, 'life.css'), 'w', encoding='utf-8').write(CSS)
 
 AUTS = {a['id']: a for a in json.load(io.open('data/life_authorities.json', encoding='utf-8'))['authorities']}
+AUT_CHECKED = ar_date(max([a['verified'] for a in AUTS.values() if a.get('verified')] or ['1970-01-01']))
 SUBS = D['subsections']
 SVCS = D['services']
 # the newest verification date in the data: the index must never show an older
 # date than the service pages it links to
 CHECKED = ar_date(max([D['checked']] + [s['verified'] for s in D['services'] if s.get('verified')]))
+REMOVED = D.get('removed', [])
+
+# تاريخ التحقق بيتحسب من بيانات الصفحة نفسها مش من تاريخ عام، عشان كل صفحة تعرض
+# آخر يوم اتحققت فيه خدماتها هي، وميبقاش فيها تاريخ أحدث من الواقع
+def sub_date(k):
+    ds = [s['verified'] for s in SVCS if s['sub'] == k and s.get('verified')]
+    return ar_date(max(ds)) if ds else 'لا يوجد بعد'
+
+# حالة الرابط بتتعرض بالعربي. 'works' معناها الصفحة شغالة والجهة بتنشر بيانات مختصرة،
+# مش إن الخدمة مش متحققة — التفصيل في ملاحظات الخدمة
+STATUS_AR = {'ok': 'متحقق', 'works': 'متحقق · بيانات مختصرة'}
+
+def status_ar(s):
+    return STATUS_AR.get(s['status'], s['status'])
+
+def status_live(s):
+    return 'يعمل ومتحقق منه' if s['status'] in ('ok', 'works') else s['status']
 
 def sub_name(k):
     return next(s['ar'] for s in SUBS if s['key'] == k)
@@ -136,7 +154,7 @@ def svc_block(s):
             ('الرسوم المعلنة', s['fees']), ('المدة الزمنية', s['duration']),
             ('وسيلة تواصل رسمية', s['phone']), ('صفحة رسمية', s['social']),
             ('نوع الخدمة', s['cost']), ('آخر تحقق', ar_date(s['verified'])),
-            ('حالة الرابط', 'يعمل ومتحقق منه' if s['status'] == 'ok' else s['status'])]
+            ('حالة الرابط', status_live(s))]
     a = AUTS.get(s.get('authority') or '')
     if a:
         rows += [('الخط الساخن', a['hotline'] or 'الجهة لا تنشر'),
@@ -156,8 +174,8 @@ def svc_block(s):
             '<div class="ent">%s · %s</div>'
             '<p class="dsc">%s</p><table>%s%s</table>%s'
             '<a class="go" href="%s" target="_blank" rel="noopener nofollow">فتح الموقع الرسمي</a>%s</article>'
-            % (esc(s['id']), esc(s['name']), '' if s['status'] == 'ok' else ' warn',
-               'متحقق' if s['status'] == 'ok' else esc(s['status']),
+            % (esc(s['id']), esc(s['name']), '' if s['status'] in STATUS_AR else ' warn',
+               esc(status_ar(s)),
                esc(s['entity']), esc(sub_name(s['sub'])), esc(s['desc']), trs, steps, note, esc(s['url']),
                ('<a class="go go2" href="authorities.html#%s">بيانات الجهة والتواصل</a>' % esc(a['key'])) if a else ''))
 
@@ -167,6 +185,13 @@ def build_index():
         '<span class="c">%s خدمة</span></a>' % (s['key'], s['icon'], esc(s['ar']), esc(s['desc']), arabic(count_in(s['key'])))
         for s in SUBS)
     unv = ''.join('<li><b>%s</b> — %s (%s)</li>' % (esc(u['name']), esc(u['reason']), esc(u['url'])) for u in D['unverified'])
+    removed_block = ''
+    if REMOVED:
+        removed_block = ('<h2 style="margin-top:26px">خدمات أُزيلت من الدليل</h2>'
+                         '<ul class="lead" style="line-height:2">%s</ul>'
+                         % ''.join('<li><b>%s</b> — أُزيلت في %s: %s</li>'
+                                   % (esc(r['name']), esc(ar_date(r['removed'])), esc(r['reason']))
+                                   for r in REMOVED))
     aut_link = ('<div class="note" style="margin:14px 0 0">تحت كل خدمة لاقي خط الجهة الساخن وبواباتها ورابط الشكاوى. '
                 'وكل الجهات مجمّعة في صفحة واحدة: <a href="authorities.html">الجهات الرسمية والتواصل</a>.</div>')
     body = ('<section class="life-hero"><div class="wrap">'
@@ -188,10 +213,11 @@ def build_index():
             'والمكتوب عليها «غير متاح» لم يُقرأ من مصدر رسمي حتى الآن.</div>'
             '<h2 style="margin-top:26px">مصادر حاولنا التحقق منها ولم تُدرج</h2>'
             '<ul class="lead" style="line-height:2">%s</ul>'
+            '%s'
             '<p class="lead">قاعدة العمل: لا يُدرج رابط لمجرد أنه يفتح؛ لازم الجهة المالكة تتأكد من صفحتها نفسها. '
             'ولا تُنشر أرقام هواتف أو رسوم أو خطوات من غير مصدر رسمي وتاريخ تحقق.</p>'
             '</div></section>' % (esc(D['title_ar']), esc(D['tagline']), arabic(len(SUBS)), arabic(len(SVCS)),
-                                  arabic(len(D['countries'])), esc(CHECKED), cards, aut_link, unv))
+                                  arabic(len(D['countries'])), esc(CHECKED), cards, aut_link, unv, removed_block))
     return page('%s — مكتبة عز' % D['title_ar'],
                 'دليل الخدمات اليومية: روابط رسمية متحقق منها للخدمات الحكومية والصحية والمرافق والمعاشات وغيرها.',
                 body, path='life/index.html')
@@ -209,7 +235,7 @@ def build_sub(s):
             '<h1 style="font-size:28px;margin-top:10px">%s<span>%s</span></h1>'
             '<p>%s خدمة متحقق منها · آخر تحقق %s · الدولة: مصر</p></div></section>'
             '<section class="life-sec"><div class="wrap">%s</div></section>'
-            % (esc(s['ar']), esc(s['en']), arabic(len(items)), esc(CHECKED), content))
+            % (esc(s['ar']), esc(s['en']), arabic(len(items)), esc(sub_date(s['key'])), content))
     return page('%s — دليل الخدمات | مكتبة عز' % s['ar'], s['desc'], body, path='life/%s.html' % s['key'])
 
 def build_search():
@@ -220,13 +246,15 @@ def build_search():
             '<a href="index.html" style="color:#C8A45C;text-decoration:none">→ رجوع إلى الدليل</a>'
             '<h1 style="font-size:28px;margin-top:10px">البحث في خدمات الدليل<span>Search &amp; filters</span></h1>'
             '<p>ابحث باسم الخدمة أو الجهة أو الكلمة المفتاحية، وصفِّ حسب المكتبة أو نوع الخدمة. كل النتائج روابط رسمية فقط.</p>'
+            '<p>%s خدمة متحقق منها · آخر تحقق %s</p>'
             '</div></section><section class="life-sec"><div class="wrap">'
             '<div class="filters">'
             '<input id="q" type="search" placeholder="اكتب اسم الخدمة أو الجهة…" aria-label="بحث">'
             '<select id="fs"><option value="">كل المكتبات</option>%s</select>'
             '<select id="fa"><option value="">كل المستفيدين</option>%s</select>'
             '</div><div class="res" id="res"></div><div id="out"></div></div></section>'
-            % (''.join('<option value="%s">%s</option>' % (s['key'], esc(s['ar'])) for s in SUBS),
+            % (arabic(len(SVCS)), esc(CHECKED),
+               ''.join('<option value="%s">%s</option>' % (s['key'], esc(s['ar'])) for s in SUBS),
                ''.join('<option value="%s">%s</option>' % (a, a) for a in sorted({a for s in SVCS for a in s['audience']}))))
     script = ('<script>\nvar S=%s;\n'
               'var q=document.getElementById("q"),fs=document.getElementById("fs"),fa=document.getElementById("fa"),'
@@ -252,11 +280,12 @@ def build_guide():
             '<h1 style="font-size:28px;margin-top:10px">المساعد الإرشادي<span>Service guide</span></h1>'
             '<p>اكتب ما تحتاجه بكلماتك (مثال: «أريد شهادة ميلاد» أو «شكوى فاتورة كهرباء») فيعرض لك الخدمة والجهة الرسمية ورابطها. '
             'المساعد لا يطلب أي بيانات شخصية، ولا يقدّم فتوى قانونية أو طبية، والجهة الرسمية هي المرجع النهائي.</p>'
+            '<p>%s خدمة متحقق منها · آخر تحقق %s</p>'
             '</div></section><section class="life-sec"><div class="wrap">'
             '<div class="filters"><input id="q" type="search" placeholder="اكتب ما تحتاجه…" aria-label="سؤالك">'
             '<button class="go" id="go" style="border:0;cursor:pointer">اعرض الخدمة</button></div>'
             '<div id="out"><div class="note">أمثلة: «معاش» · «فاتورة كهرباء» · «شكوى» · «مترو» · «بنك» · «تأمين صحي» · «بريد».</div></div>'
-            '</div></section>')
+            '</div></section>' % (arabic(len(SVCS)), esc(CHECKED)))
     script = ('<script>\nvar G=%s;\n'
               'var q=document.getElementById("q"),out=document.getElementById("out");\n'
               'function run(){var t=(q.value||"").trim();if(!t){out.innerHTML=\'<div class="note">اكتب كلمة أولًا.</div>\';return;}'
@@ -293,11 +322,12 @@ def build_authorities():
     body = ('<section class="life-hero"><div class="wrap"><div class="crumb"><a href="index.html">دليل الخدمات</a> / الجهات</div>'
             '<h1>الجهات الرسمية والتواصل</h1>'
             '<p>لكل جهة في الدليل: موقعها، وخطها الساخن، وبوابات خدماتها، ورابط الشكاوى والمقترحات. '
-            'اللي الجهة مش ناشرة له رقم أو بريد مكتوب عليه «الجهة لا تنشر» — مفيش أرقام مخترعة.</p></div></section>'
+            'اللي الجهة مش ناشرة له رقم أو بريد مكتوب عليه «الجهة لا تنشر» — مفيش أرقام مخترعة.</p>'
+            '<p>آخر تحقق %s · %s جهة رسمية</p></div></section>'
             '<section class="block"><div class="wrap">%s</div></section>'
             '<section class="block"><div class="wrap"><div class="note">'
             'الشكاوى الحكومية الموحدة: <b>١٦٥٢٨</b> — وبوابة shakwa.gov.eg لم تفتح وقت الفحص بتاريخ ٢٢ ديسمبر ٢٠٢٦، فمكتوبة هنا كرقم فقط لحد ما ترجع تفتح.'
-            '</div></div></section>' % ''.join(parts))
+            '</div></div></section>' % (AUT_CHECKED, arabic(len(AUTS)), ''.join(parts)))
     return page('الجهات الرسمية والتواصل — دليل الخدمات | مكتبة عز',
                 'بيانات التواصل الرسمية لجهات دليل الخدمات: المواقع والخطوط الساخنة وبوابات الخدمات والشكاوى.',
                 body, path='life/authorities.html')
