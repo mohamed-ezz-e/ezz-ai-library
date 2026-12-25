@@ -39,7 +39,8 @@ STEPS = [
     ['python3', 'tools/gen_tasks.py'],
     ['python3', 'tools/gen_lit.py'],
     ['python3', 'tools/check_endpoints.py', '.'],  # المساعد لازم يمر على /api/ask — يفشل بدل ما يرجع للرابط القديم
-    ['python3', 'tools/preload_fonts.py', '.'],  # آخر خطوة: أي صفحة اتولدت فوق تاخد preload الخط
+    ['python3', 'tools/preload_fonts.py', '.'],
+    ['python3', 'tools/check_edu_subjects.py', '.'],  # صفحات التعليم مش مولّدة — الفحص ده هو خطوة الـchain بتاعتها  # آخر خطوة: أي صفحة اتولدت فوق تاخد preload الخط
 ]
 
 
