@@ -66,6 +66,16 @@ def cat_card(r):
     if (r.get('license') or '') == 'unrecorded':
         badge += ('<span class="pill badge-license" title="الترخيص غير مسجل" '
                   'aria-label="الترخيص غير مسجل">الترخيص غير مسجل</span>')
+    # حدود المجانية: بنعرض بس اللي متأكدين منه — unknown ما بياخدش وسم عشان مايبقاش ادعاء
+    if r.get('card_required') == 'yes':
+        badge += ('<span class="pill badge-card" title="بيطلب كارت بنكي عند التسجيل" '
+                  'aria-label="بيطلب كارت">بيطلب كارت</span>')
+    elif r.get('card_required') == 'no':
+        badge += ('<span class="pill badge-nocard" title="مش بيطلب كارت" '
+                  'aria-label="بلا كارت">بلا كارت</span>')
+    if r.get('tier_kind') == 'trial':
+        badge += ('<span class="pill badge-trial" title="تجربة مش خطة مجانية دائمة" '
+                  'aria-label="تجربة">تجربة</span>')
     if r.get('notes'):
         note = '<p class="rec-note">%s</p>' % esc(r['notes'])
     elif state != 'works' and reason:
