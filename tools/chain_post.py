@@ -13,10 +13,14 @@
 التحويلات هنا لازم تفضل مطابقة لـpreload_fonts.py وinject_counter.py. لو اتغيروا،
 السكربت ده بيوقفهم: فيه فحص في الآخر بيتأكد إن الناتج بعد التحويل == الملف الحقيقي.
 """
+import os
 import re
+import sys
 
-FONT_TAG = ('<link rel="preload" href="/fonts/SLXVc1nY6HkvangtZmpDkhzfH5lkSscQyyS4J0.woff2" '
-            'as="font" type="font/woff2" crossorigin>')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from font_preload import font_tag  # noqa: E402  الاسم من fonts.css، مش مكتوب بالإيد
+
+FONT_TAG = font_tag()
 FONTS_LINK = re.compile(r'[ \t]*<link rel="stylesheet" href="[^"]*fonts\.css">')
 COUNTER_HOST = "https://abacus.jasoncameron.dev"
 EXCLUDE_DIRS = ("tools/", "opps/tools/")

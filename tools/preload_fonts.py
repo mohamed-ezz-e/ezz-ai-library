@@ -16,9 +16,12 @@ import os
 import re
 import sys
 
-FONT = "/fonts/SLXVc1nY6HkvangtZmpDkhzfH5lkSscQyyS4J0.woff2"
-TAG = ('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>'
-       % FONT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from font_preload import font_tag  # noqa: E402  الاسم من fonts.css، مش مكتوب بالإيد
+
+TAG = font_tag()
+# أي وسم preload لخط — الصح والغلط — بيتشال قبل ما نحط وسم واحد صح
+PRELOAD_RE = re.compile(r'[ \t]*<link rel="preload"[^>]*\.woff2[^>]*>\n?')
 LINK_RE = re.compile(r'[ \t]*<link rel="stylesheet" href="[^"]*fonts\.css">')
 
 
@@ -29,14 +32,16 @@ def patch(root="."):
         if "/.git/" in path or path.endswith("/tools/") or "/tools/" in path:
             continue
         s = io.open(path, encoding="utf-8").read()
-        if "fonts.css" not in s or TAG in s:
+        if "fonts.css" not in s:
             continue
-        m = LINK_RE.search(s)
+        cleaned = PRELOAD_RE.sub("", s)          # يشيل أي وسم قديم أو مكرر
+        m = LINK_RE.search(cleaned)
         if not m:
             continue
-        io.open(path, "w", encoding="utf-8").write(
-            s[:m.start()] + "  " + TAG + "\n" + s[m.start():])
-        done += 1
+        out = cleaned[:m.start()] + "  " + TAG + "\n" + cleaned[m.start():]
+        if out != s:
+            io.open(path, "w", encoding="utf-8").write(out)
+            done += 1
     return done
 
 
@@ -48,8 +53,8 @@ def main(root="."):
             s = io.open(path, encoding="utf-8").read()
             if "fonts.css" in s:
                 total += 1
-                if TAG not in s:
-                    print("  ✗ preload missing: %s" % path)
+                if s.count(TAG) != 1 or len(PRELOAD_RE.findall(s)) != 1:
+                    print("  ✗ preload مش وسم واحد بالظبط: %s" % path)
     print("preload: %d page(s) patched, %d page(s) link fonts.css" % (n, total))
     return 0
 
