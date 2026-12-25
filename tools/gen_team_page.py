@@ -93,17 +93,18 @@ def build(roles, status, verified_at):
         group = [r for r in roles if r["engine"] == eng]
         if not group:
             continue
-        body.append('  <section class="block" style="padding-top:1.4rem"><div class="wrap">')
+        body.append('  <section class="block"%s><div class="wrap">'
+                    % (' style="padding-top:1.4rem"' if not body else ''))
         body.append('    <h2>%s <span style="font-size:14px;font-weight:400;opacity:.7">(%d)</span></h2>'
                     % (esc(eng), len(group)))
-        body.append('    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px">')
+        body.append('    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px">')
         for r in group:
             s = st.get(r["code"], {})
             label, color = STATUS_LABEL.get(s.get("status", "missing"), ("—", "#666"))
             ev = ", ".join(s.get("evidence_found", [])) or "—"
-            body.append('      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);max-width:380px">')
+            body.append('      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">')
             body.append('        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">')
-            body.append('          <h3 style="margin:0;font-size:16px">%s <span style="font-size:13px;color:#5C6F87">%s</span></h3>'
+            body.append('          <h3 style="margin:0;font-size:16px">%s <span style="opacity:.6;font-size:13px">%s</span></h3>'
                         % (esc(r["name"]), esc(r["code"])))
             body.append('          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid %s;color:%s">%s</span>'
                         % (color, color, esc(label)))

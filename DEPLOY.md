@@ -56,7 +56,7 @@ python3 tools/chain.py
 # 3) الحالة والفحوص
 python3 tools/team_status.py . && python3 tools/gen_team_page.py .
 python3 tools/check_publish.py .        # بوابة: sitemap/canonical/بطاقات/أرقام/مصدر وترخيص
-python3 tools/daily_cap.py .            # سقف 25 سجلًا/يوم + reviewed_by لكل جديد
+python3 tools/daily_cap.py .            # سقف 25 سجلًا/يوم + إثبات مراجعة كامل لكل جديد
 python3 -m pytest -q                    # اختبارات الانحدار
 
 # 4) النشر
@@ -64,6 +64,27 @@ git push origin <branch>   →   PR   →   دمج على main
 ```
 
 **الترتيب في `chain.py` مش اختياري:** البوسترات قبل كابشنات الطابور، و`prerender_lists` قبل `gen_jsonld` (الـJSON-LD بيعدّ البطاقات بعد ما تتكتب في HTML). أي خطوة في غير مكانها بتطلّع أرقام قديمة والفحص ممكن يعدّي وهي غلط.
+
+---
+
+## ٤-ب) المراجعة قبل `reviewed_by` — مش توقيع شكلي
+
+كل سجل أُضيف من **2026-12-25** لازم يعدّي مراجعة بشرية حقيقية، وإثباتها أربعة حقول في `views.catalog`:
+
+| الحقل | معناه |
+|---|---|
+| `reviewed_by` | اسم المراجع. مرفوض: `auto` / `bot` / `system` / `legacy-batch` / فاضي |
+| `reviewed_at` | تاريخ المراجعة — ممنوع يكون قبل تاريخ الإضافة |
+| `review_checks.source_opened` | `true` لما المراجع يفتح المصدر بنفسه |
+| `review_checks.number_matched` | `true` لما يطابق الرقم/الاسم في المكتبة مع اللي في المصدر |
+
+الختم مش بيحصل تلقائيًا. الطريقة الوحيدة:
+
+```bash
+python3 tools/daily_cap.py . --review <EID> --by "اسم المراجع" --source-opened --number-matched
+```
+
+من غير `--source-opened` و`--number-matched` مع بعض، الأمر بيرفض. و`--backfill` بيختم **السجلات القديمة قبل 2026-12-25 فقط** بعلامة `legacy-batch`، وما بيلمسش سجلات النهاردة.
 
 ---
 
@@ -79,7 +100,7 @@ git push origin <branch>   →   PR   →   دمج على main
 | `security.yml` | gitleaks + pip-audit | ✅ يفشل |
 | `a11y.yml` | axe-core (WCAG 2 A/AA) | ✅ يفشل |
 | `lighthouse.yml` | LCP/CLS/TBT | ✅ يفشل |
-| `daily_cap` (جوه البوابة) | السقف اليومي + `reviewed_by` | ✅ يفشل |
+| `daily-cap.yml` | السقف اليومي (25) + إثبات المراجعة الرباعي | ✅ يفشل |
 
 ---
 
