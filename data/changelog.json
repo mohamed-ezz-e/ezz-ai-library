@@ -3,6 +3,24 @@
  "note": "كل يوم وعدد اللي اتضاف فيه؛ المصدر: data/canonical.json (حقل added).",
  "days": [
   {
+   "date": "2026-12-25",
+   "count": 1,
+   "in_library": 0,
+   "items": [
+    {
+     "id": "AI-215",
+     "name": "زد سكاي",
+     "en": "ZSky AI",
+     "url": "https://zsky.ai/create",
+     "sec": "AI",
+     "secn": 1,
+     "sub": "صناعة الفيديو",
+     "cost": "مجاني",
+     "lib": false
+    }
+   ]
+  },
+  {
    "date": "2026-12-24",
    "count": 64,
    "in_library": 4,
