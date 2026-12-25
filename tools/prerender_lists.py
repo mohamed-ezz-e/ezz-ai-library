@@ -62,6 +62,10 @@ def cat_card(r):
         cls = 'badge-down' if state == 'down' else 'badge-review'
         badge = '<span class="pill %s" title="%s" aria-label="%s: %s">%s</span>' % (
             cls, esc(short), label, esc(short), label)
+    # الترخيص غير المسجّل بيبان على البطاقة، مش في البيانات بس (قاعدة بوابة المصدر)
+    if (r.get('license') or '') == 'unrecorded':
+        badge += ('<span class="pill badge-license" title="الترخيص غير مسجل" '
+                  'aria-label="الترخيص غير مسجل">الترخيص غير مسجل</span>')
     if r.get('notes'):
         note = '<p class="rec-note">%s</p>' % esc(r['notes'])
     elif state != 'works' and reason:
