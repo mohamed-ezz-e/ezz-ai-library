@@ -592,7 +592,7 @@
     "deadline": "2026-12-24",
     "next_round": null
    },
-   "status": "open",
+   "status": "expired",
    "links": {
     "announcement": "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/job/38121",
     "apply": "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/job/38121",
@@ -604,7 +604,7 @@
      "أعمال سابقة (portfolio) إن طُلب في الإعلان"
     ]
    },
-   "verified": "2026-12-23",
+   "verified": "2026-12-25",
    "source_id": "src-undp-job",
    "source_class": "C",
    "evidence": [
@@ -612,6 +612,12 @@
      "id": "ev-undp-1",
      "date": "2026-12-23",
      "fact_ar": "صفحة الشاغر 38121: Home based، مفتوحة لكل المتقدمين، تاريخ النشر 17 ديسمبر 2026؛ وقائمة وظائف UNDP الرسمية تذكر آخر موعد 24 ديسمبر 2026.",
+     "url": "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/job/38121"
+    },
+    {
+     "id": "ev-undp-38121-closed",
+     "date": "2026-12-25",
+     "fact_ar": "صفحة الوظيفة على نظام التوظيف الرسمي (Oracle/UNDP) تعرض: «This job is no longer available» — أُغلق الإعلان بعد موعده 24 ديسمبر 2026.",
      "url": "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/job/38121"
     }
    ],
