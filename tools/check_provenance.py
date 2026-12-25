@@ -17,10 +17,26 @@ import json
 import sys
 
 CUTOFF = "2026-12-25"
-LICENSES = {
+# قائمة المفردات الواحدة — مصدرها data/licenses.json عشان الفهرس ومكتبة الأدب
+# مايبقوش بمفردتين مختلفتين لحق واحد.
+LICENSE_FILE = "data/licenses.json"
+_FALLBACK = {
     "CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "MIT", "Apache-2.0", "GPL", "LGPL",
-    "public-domain", "proprietary-free", "unrecorded", "legacy",
+    "public-domain", "pd", "cc", "licensed", "read-only", "protected",
+    "proprietary-free", "unrecorded", "legacy",
 }
+
+
+def load_licenses(root="."):
+    import os
+    path = os.path.join(root, LICENSE_FILE)
+    if not os.path.exists(path):
+        return set(_FALLBACK)
+    data = json.load(open(path, encoding="utf-8"))
+    return set((data.get("values") or {}).keys())
+
+
+LICENSES = load_licenses()
 VISIBLE_FLAG = "unrecorded"   # بيظهر وسم «الترخيص غير مسجل» على البطاقة
 
 
@@ -52,6 +68,30 @@ def validate_item(item):
     elif lic not in LICENSES:
         errs.append("license غير معروف: %s" % lic)
     return errs
+
+
+def licenses_report(root="."):
+    """تقرير واحد للمفردتين: الفهرس الشامل + مكتبة الأدب."""
+    import collections
+    import os
+    canon = json.load(open(os.path.join(root, "data/canonical.json"), encoding="utf-8"))
+    cat = collections.Counter()
+    lit = collections.Counter()
+    for e in canon.get("entries", []):
+        rec = e.get("views", {}).get("catalog") or {}
+        if rec.get("license"):
+            cat[rec["license"]] += 1
+        if rec.get("rights_code"):
+            lit[rec["rights_code"]] += 1
+    unknown = [k for k in list(cat) + list(lit) if k not in LICENSES]
+    print("مفردات القائمة: %d · مصدرها %s" % (len(LICENSES), LICENSE_FILE))
+    print("الفهرس: " + " · ".join("%s=%d" % kv for kv in cat.most_common()))
+    print("مكتبة الأدب: " + (" · ".join("%s=%d" % kv for kv in lit.most_common()) or "—"))
+    if unknown:
+        print("::error::مفردات خارج القائمة: %s" % ", ".join(sorted(set(unknown))))
+        return 1
+    print("كل المفردات المستخدمة موجودة في القائمة الواحدة.")
+    return 0
 
 
 def scan(canon):
@@ -94,6 +134,8 @@ def backfill(canon):
 def main(root, argv):
     if "--selftest" in argv:
         return selftest()
+    if "--licenses-report" in argv:
+        return licenses_report(root)
     import os
     canon = json.load(open(os.path.join(root, "data/canonical.json"), encoding="utf-8"))
     if "--backfill" in argv:

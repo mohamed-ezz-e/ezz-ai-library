@@ -72,6 +72,11 @@ def cat_card(r):
         note = '<p class="rec-note">%s</p>' % esc(reason)
     else:
         note = ''
+    if r.get('evidence_url'):
+        note += ('<div class="rec-arch ev"><a href="%s" target="_blank" rel="noopener nofollow">'
+                 'دليل التحقق: نسخة مؤرشفة%s</a> <small>بتاريخ النسخة — الأرشيف مش دليل إن الرابط شغال دلوقتي</small></div>'
+                 % (esc(r['evidence_url']),
+                    (' (%s)' % esc(r['evidence_date'])) if r.get('evidence_date') else ''))
     return (
         '<article class="rec" id="%s" data-sec="%s" data-prerendered="1">'
         '<div class="rec-h"><span class="rec-id">%s</span><h3>%s</h3></div>'
