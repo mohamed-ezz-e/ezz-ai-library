@@ -4,8 +4,8 @@
  "days": [
   {
    "date": "2026-12-25",
-   "count": 1,
-   "in_library": 0,
+   "count": 3,
+   "in_library": 2,
    "items": [
     {
      "id": "AI-215",
@@ -17,6 +17,28 @@
      "sub": "صناعة الفيديو",
      "cost": "مجاني",
      "lib": false
+    },
+    {
+     "id": "DEV-117",
+     "name": "أنويسيس",
+     "en": "aNOWysis",
+     "url": "https://anowysis.com/analysis-tools/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "هندسة وعلوم تطبيقية",
+     "cost": "مجاني",
+     "lib": true
+    },
+    {
+     "id": "DEV-118",
+     "name": "إنجي ريف",
+     "en": "EngiRef",
+     "url": "https://engiref.app/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "هندسة وعلوم تطبيقية",
+     "cost": "مجاني",
+     "lib": true
     }
    ]
   },
