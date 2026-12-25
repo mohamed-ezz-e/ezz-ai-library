@@ -12,6 +12,10 @@ import subprocess
 import sys
 
 STEPS = [
+    # محلي وحتمي وبلا شبكة: يضمن إن كل سجل عنده card_required/tier_kind/recheck_by
+    # قبل أي توليد. الأرشيف واستخراج الرخصة **مش** هنا — دول بيكلموا خدمات خارجية
+    # ومكانهم .github/workflows/evidence-refresh.yml عشان 429 مايوقفش النشر.
+    ['python3', 'tools/free_terms.py', '.', '--backfill-unknown'],
     ['python3', 'tools/gen_free_alt.py'],
     ['python3', 'tools/gen_views.py', '.'],
     ['python3', 'tools/build_stats.py', '.'],
