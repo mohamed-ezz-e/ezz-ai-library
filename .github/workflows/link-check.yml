@@ -65,6 +65,42 @@ jobs:
           fail: false
           output: lychee-report.md
 
+      # المواقع الحكومية بطيئة بطبعها: بنعيد المحاولة مرة واحدة بحد ٤٠ ثانية
+      # بدل ما نعتبرها مكسورة.
+      - name: تجهيز إعادة محاولة المواقع الحكومية
+        run: |
+          set -euo pipefail
+          python3 tools/link_report.py gov-list lychee-report.md > /tmp/gov.txt
+          if [ -s /tmp/gov.txt ]; then
+            cp /tmp/gov.txt gov-retry.txt
+            echo "هيتم إعادة محاولة $(wc -l < gov-retry.txt) رابط حكومي بحد ٤٠ ثانية."
+          else
+            rm -f gov-retry.txt
+            echo "مفيش مواقع حكومية بطيئة."
+          fi
+
+      - name: إعادة محاولة المواقع الحكومية
+        if: hashFiles('gov-retry.txt') != ''
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-concurrency 4 --timeout 40 --retry-wait-time 2 --max-retries 1
+            --accept 200,206,301,302,307,308,403,429
+            --max-redirects 5
+            gov-retry.txt
+          fail: false
+          output: lychee-retry.md
+
+      # التصنيف: مش كل شكوى من الفاحص = رابط مكسور. المكسور فعلاً بيفشّل،
+      # والمحجوب عن الفحص (بوت/شهادة ناقصة/HTTP2) بيتسجل ومش بيفشّل.
+      - name: تصنيف النتائج
+        run: |
+          set -euo pipefail
+          ARGS="lychee-report.md"
+          if [ -f lychee-retry.md ]; then ARGS="$ARGS --retry lychee-retry.md"; fi
+          python3 tools/link_report.py build $ARGS
+          echo "أخطاء حقيقية: $(cat link-real-count.txt)"
+
       - name: فتح أو تحديث البلاغ المتجدد
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -74,24 +110,31 @@ jobs:
           NUM=$(gh issue list --label link-check --state open --limit 100 \
                  --json number,title \
                  --jq '.[] | select(.title == env.ROLLING_TITLE) | .number' | head -n1)
-          if [ "${{ steps.lychee.outputs.exit_code }}" != "0" ]; then
+          REAL=$(cat link-real-count.txt)
+          if [ "$REAL" -gt 0 ]; then
             {
               echo "آخر فحص: $DATE"
               echo
-              cat lychee-report.md
-            } > rolling-body.md
+              cat rolling-body.md
+            } > body.md
             if [ -z "${NUM:-}" ]; then
-              gh issue create --title "$ROLLING_TITLE" --label link-check --body-file rolling-body.md
+              gh issue create --title "$ROLLING_TITLE" --label link-check --body-file body.md
             else
-              gh issue edit "$NUM" --body-file rolling-body.md
-              gh issue comment "$NUM" --body "تحديث تلقائي $DATE — فيه روابط محتاجة مراجعة."
+              gh issue edit "$NUM" --body-file body.md
+              gh issue comment "$NUM" --body "تحديث تلقائي $DATE — فيه روابط مكسورة فعلاً محتاجة مراجعة."
             fi
           else
             if [ -n "${NUM:-}" ]; then
-              gh issue comment "$NUM" --body "آخر فحص $DATE: مفيش روابط محتاجة مراجعة — البلاغ بيتقفل."
+              {
+                echo "آخر فحص: $DATE"
+                echo
+                cat rolling-body.md
+              } > body.md
+              gh issue edit "$NUM" --body-file body.md
+              gh issue comment "$NUM" --body "آخر فحص $DATE: مفيش روابط مكسورة — المحجوب عن الفحص والبطيء مسجلين فوق — البلاغ بيتقفل."
               gh issue close "$NUM" --reason completed
             fi
-            echo "الطابور فاضي — مفيش بلاغ مفتوح."
+            echo "مفيش روابط مكسورة — مفيش بلاغ مفتوح."
           fi
 
       - name: دمج البلاغات القديمة (مرة واحدة)
