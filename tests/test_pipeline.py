@@ -115,9 +115,11 @@ def test_sitemap_canonical_consistent():
 def test_team_roles_complete():
     d = jload("data/team_roles.json")
     roles = d["roles"]
-    assert len(roles) == 26, "عدد الأدوار %d مش 26" % len(roles)
+    # العدد مش مكتوب بالإيد: السجل هو المرجع، والفحص بيتأكد إنه متصل من 00 بلا فجوات
+    assert len(roles) >= 26, "عدد الأدوار %d أقل من 26" % len(roles)
     codes = [r["code"] for r in roles]
-    assert len(set(codes)) == 26, "أكواد مكررة في السجل"
+    assert len(set(codes)) == len(roles), "أكواد مكررة في السجل"
+    assert codes == ["%02d" % i for i in range(len(roles))], "ترقيم الأدوار مش متصل من 00"
     engines = set(d["engines"])
     for r in roles:
         assert r["engine"] in engines, "محرك غير معروف في الدور %s" % r["code"]
@@ -128,8 +130,9 @@ def test_team_roles_complete():
 def test_team_status_is_generated_not_handwritten():
     st = jload("data/team_status.json")
     assert st.get("generated_by") == "tools/team_status.py", "team_status.json مش مولّد بالأداة"
-    assert len(st["roles"]) == 26
-    assert sum(st["counts"].values()) == 26
+    roles = jload("data/team_roles.json")["roles"]
+    assert len(st["roles"]) == len(roles), "حالة الفريق مش مغطية كل دور"
+    assert sum(st["counts"].values()) == len(roles)
 
 
 # ---------- الفحوص الذاتية للسكربتات ----------

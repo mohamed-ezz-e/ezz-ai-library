@@ -3,7 +3,7 @@
  "note": "حالة محسوبة من وجود الأدلة في المستودع. ممنوع تعديلها باليد.",
  "verified_at": "2026-12-25",
  "counts": {
-  "working": 21,
+  "working": 22,
   "partial": 1,
   "missing": 4
  },
@@ -308,6 +308,18 @@
    "risk": 1,
    "status": "missing",
    "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "code": "26",
+   "name": "الباحث المتعمق والناقد",
+   "engine": "الاكتشاف",
+   "risk": 2,
+   "status": "working",
+   "evidence_found": [
+    "docs/WEEKLY-PROPOSAL-CYCLE.md",
+    "data/team_roles.json"
+   ],
    "evidence_missing": []
   }
  ]
