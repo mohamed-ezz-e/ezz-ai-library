@@ -36,6 +36,7 @@ jobs:
           args: >-
             --no-progress --max-concurrency 8 --timeout 20 --retry-wait-time 2 --max-retries 2
             --accept 200,206,301,302,403,429
+            --base-url https://ezz-library.pages.dev
             './**/*.html'
           fail: false
           output: lychee-report.md
