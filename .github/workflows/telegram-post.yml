@@ -35,6 +35,14 @@ on:
         description: 'Do everything except the Bot API calls'
         type: boolean
         default: false
+      video_url:
+        description: 'Public URL of a video to post with sendVideo (empty = normal queue run)'
+        required: false
+        default: ''
+      video_caption_file:
+        description: 'Caption file in the repo, used with video_url'
+        required: false
+        default: 'media/ezz-library-ad-9x16.caption.txt'
 
 permissions:
   contents: write
@@ -67,7 +75,23 @@ jobs:
       - name: Generate the posters and the feed, then verify every number
         run: bash tools/prepare_publish.sh
 
+      # فيديو الإعلان: بينزل من الموقع نفسه (الرابط العام اللي فيسبوك كمان بياخده)
+      # وبيروح بـsendVideo بالنص المعتمد في الملف. مابيلمسش طابور المنشورات.
+      - name: Post the video ad
+        if: inputs.video_url != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
+          VIDEO_URL: ${{ inputs.video_url }}
+          CAPTION_FILE: ${{ inputs.video_caption_file }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 120 "$VIDEO_URL" -o /tmp/ad.mp4
+          ls -l /tmp/ad.mp4
+          python3 tools/telegram_publish.py --video /tmp/ad.mp4 --text-file "$CAPTION_FILE" --write
+
       - name: Post the due slot
+        if: inputs.video_url == ''
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
