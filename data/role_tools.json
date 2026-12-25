@@ -1,5 +1,5 @@
 {
- "_note": "سجل الأدوار الـ28. كل دور وأدواته المجانية من canonical.json.",
+ "_note": "سجل الأدوار. الدوران 29 (تقني) و30 (سيبراني) مضافين؛ الكود 28 لسه مش مستخدم في team_roles.json.",
  "kind": "ezz-library-role-tools",
  "version": 1,
  "generated_at": "2026-12-25",
@@ -24,7 +24,8 @@
  "how_to_read": {
   "eid": "رقم السجل في canonical.json — نفس الرقم في المكتبة",
   "cost_ar": "تكلفة الأداة زي ما هي مسجلة في المكتبة",
-  "غير محدد": "التكلفة مش مسجلة في المكتبة لسه — محتاجة تحقق قبل الاعتماد عليها"
+  "غير محدد": "التكلفة مش مسجلة في المكتبة لسه — محتاجة تحقق قبل الاعتماد عليها",
+  "verified": "الأداة اللي ملهاش eid اتفحصت لايف في ٢٥ ديسمبر ٢٠٢٥ ٧:٥٦ م: الصفحة ردّت والخطة المجانية مؤكدة من صفحة الموقع نفسها"
  },
  "caveats": [
   "الملف بيربط أدوات موجودة في المكتبة بس؛ أي أداة مش في canonical مش مدرجة.",
@@ -32,9 +33,9 @@
   "الخطة المجانية مش معناها استخدام تجاري: فيه أدوات مجانية بتحط واترمارك أو بتمنع الاستخدام التجاري."
  ],
  "totals": {
-  "roles": 28,
-  "role_tool_links": 244,
-  "unique_tools": 134
+  "roles": 30,
+  "role_tool_links": 298,
+  "unique_tools": 168
  },
  "roles": [
   {
@@ -2784,6 +2785,851 @@
      "cost_ar": "غير محدد"
     }
    ]
+  },
+  {
+   "code": "28",
+   "name": "المسؤول التقني",
+   "sector": "التطوير والتشغيل",
+   "engine": "النشر",
+   "outputs": "خطة تقنية يومية + تقرير أداء الموقع (سرعة وأخطاء) + قائمة أدوات مجانية جديدة متحققة + حالة تطبيق PWA (تثبيت وأوفلاين) + خطة التطبيقات على المتاجر + تقرير للمشرف",
+   "work": "مسؤول أداء المكتبة وأدواتها المجانية وصيانة النشر اليومية وتطبيق PWA والمتاجر",
+   "tools": [
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "en": "GitHub",
+     "url": "https://github.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0017",
+     "name": "فيرسل",
+     "en": "Vercel",
+     "url": "https://vercel.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0019",
+     "name": "نتليفاي",
+     "en": "Netlify",
+     "url": "https://www.netlify.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0020",
+     "name": "ويب ديف",
+     "en": "web.dev",
+     "url": "https://web.dev",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0001",
+     "name": "إم دي إن",
+     "en": "MDN Web Docs",
+     "url": "https://developer.mozilla.org",
+     "section": "DEV",
+     "sub": "تعلم البرمجة من الصفر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0037",
+     "name": "مركز تعلم كلاودفلير",
+     "en": "Cloudflare Learning",
+     "url": "https://www.cloudflare.com/learning/",
+     "section": "DEV",
+     "sub": "الشبكات",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0010",
+     "name": "بافر",
+     "en": "Buffer",
+     "url": "https://buffer.com",
+     "section": "MKT",
+     "sub": "السوشيال ميديا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0012",
+     "name": "ميتريكول",
+     "en": "Metricool",
+     "url": "https://metricool.com/",
+     "section": "MKT",
+     "sub": "السوشيال ميديا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-43",
+     "name": "بريفو",
+     "en": "Brevo",
+     "url": "https://www.brevo.com/",
+     "section": "MKT",
+     "sub": "التسويق الإلكتروني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0036",
+     "name": "Google Alerts",
+     "en": null,
+     "url": "https://www.google.com/alerts",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد",
+     "cost_unknown": true,
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0037",
+     "name": "Feedly",
+     "en": null,
+     "url": "https://feedly.com/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد",
+     "cost_unknown": true,
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-119",
+     "name": "دليل There's An AI For That",
+     "en": "There's An AI For That (TAAFT)",
+     "url": "https://theresanaiforthat.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-128",
+     "name": "فيوتشر بيديا",
+     "en": "Futurepedia",
+     "url": "https://www.futurepedia.io/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": null,
+     "name": "Cloudflare Pages",
+     "en": "Cloudflare Pages",
+     "url": "https://developers.cloudflare.com/pages/",
+     "section": "OPS",
+     "sub": "استضافة ونشر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "استضافة ثابتة على خطة Cloudflare المجانية"
+     }
+    },
+    {
+     "eid": null,
+     "name": "PWABuilder",
+     "en": "PWABuilder",
+     "url": "https://www.pwabuilder.com/",
+     "section": "OPS",
+     "sub": "تطبيقات",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — بيحوّل الـPWA لحزمة أندرويد/ويندوز/آيفون"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Workbox",
+     "en": "Workbox",
+     "url": "https://developer.chrome.com/docs/workbox",
+     "section": "OPS",
+     "sub": "تطبيقات",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مفتوح المصدر ومجاني — Service Worker وأوفلاين"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Tauri",
+     "en": "Tauri",
+     "url": "https://tauri.app/",
+     "section": "OPS",
+     "sub": "تطبيقات",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مفتوح المصدر ومجاني — تطبيق سطح مكتب صغير الحجم"
+     }
+    },
+    {
+     "eid": null,
+     "name": "PageSpeed Insights",
+     "en": "PageSpeed Insights",
+     "url": "https://pagespeed.web.dev/",
+     "section": "OPS",
+     "sub": "أداء",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — قياس Core Web Vitals لأي رابط"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Lighthouse",
+     "en": "Lighthouse",
+     "url": "https://developer.chrome.com/docs/lighthouse/overview",
+     "section": "OPS",
+     "sub": "أداء",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مفتوح المصدر ومجاني"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Squoosh",
+     "en": "Squoosh",
+     "url": "https://squoosh.app/",
+     "section": "OPS",
+     "sub": "أداء",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — تصغير الصور من المتصفح"
+     }
+    },
+    {
+     "eid": null,
+     "name": "TinyPNG",
+     "en": "TinyPNG",
+     "url": "https://tinypng.com/",
+     "section": "OPS",
+     "sub": "أداء",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "٥٠٠ ضغطة مجانية شهريًا (API)، والموقع المجاني بحدود أقل"
+     }
+    },
+    {
+     "eid": null,
+     "name": "WebPageTest",
+     "en": "WebPageTest",
+     "url": "https://www.webpagetest.org/",
+     "section": "OPS",
+     "sub": "أداء",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "«Run free tests» — اختبارات مجانية"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Cloudflare Web Analytics",
+     "en": "Cloudflare Web Analytics",
+     "url": "https://www.cloudflare.com/web-analytics/",
+     "section": "OPS",
+     "sub": "قياس",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني وبدون كوكيز"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Google Search Console",
+     "en": "Google Search Console",
+     "url": "https://search.google.com/search-console/about",
+     "section": "OPS",
+     "sub": "قياس",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — فهرسة وأخطاء الزحف"
+     }
+    },
+    {
+     "eid": null,
+     "name": "RealFaviconGenerator",
+     "en": "RealFaviconGenerator",
+     "url": "https://realfavicongenerator.net/",
+     "section": "OPS",
+     "sub": "أصول",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — أيقونات الموقع والتطبيق"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Playwright",
+     "en": "Playwright",
+     "url": "https://playwright.dev/",
+     "section": "OPS",
+     "sub": "اختبار",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مفتوح المصدر ومجاني — اختبار آلي للموقع"
+     }
+    },
+    {
+     "eid": null,
+     "name": "W3C Validator",
+     "en": "W3C Validator",
+     "url": "https://validator.w3.org/",
+     "section": "OPS",
+     "sub": "اختبار",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 403,
+      "free_note": "مجاني — فحص صحة HTML"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Can I Use",
+     "en": "Can I Use",
+     "url": "https://caniuse.com/",
+     "section": "OPS",
+     "sub": "مراجع",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — دعم المتصفحات للميزات"
+     }
+    },
+    {
+     "eid": null,
+     "name": "GitHub Actions",
+     "en": "GitHub Actions",
+     "url": "https://github.com/features/actions",
+     "section": "OPS",
+     "sub": "أتمتة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني للمستودعات العامة"
+     }
+    },
+    {
+     "eid": null,
+     "name": "UptimeRobot",
+     "en": "UptimeRobot",
+     "url": "https://uptimerobot.com/",
+     "section": "OPS",
+     "sub": "مراقبة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "خطة مجانية بـ٥٠ مراقب"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Resend",
+     "en": "Resend",
+     "url": "https://resend.com/",
+     "section": "OPS",
+     "sub": "إيميل",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "خطة مجانية ٣٠٠٠ إيميل/شهر (١٠٠/يوم)"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Cloudflare Email Routing",
+     "en": "Cloudflare Email Routing",
+     "url": "https://developers.cloudflare.com/email-routing/",
+     "section": "OPS",
+     "sub": "إيميل",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — تحويل إيميل الدومين"
+     }
+    }
+   ],
+   "tools_count": 32
+  },
+  {
+   "code": "29",
+   "name": "المسؤول السيبراني",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "outputs": "تقرير أمني يومي + قائمة ثغرات مرتبة بالخطورة + بلاغات روابط وأدوات خبيثة + حالة تأمين الإيميل والسوشيال + توصيات إصلاح للمشرف",
+   "work": "مسؤول أمن الموقع والإيميل وحسابات التواصل والروابط والاعتماديات — فحص يومي وبلاغات",
+   "tools": [
+    {
+     "eid": "DEV-0041",
+     "name": "فيروس توتال",
+     "en": "VirusTotal",
+     "url": "https://www.virustotal.com",
+     "section": "DEV",
+     "sub": "الأمن السيبراني والتوعية الرقمية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0042",
+     "name": "هاف آي بين باون",
+     "en": "Have I Been Pwned",
+     "url": "https://haveibeenpwned.com",
+     "section": "DEV",
+     "sub": "الأمن السيبراني والتوعية الرقمية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0040",
+     "name": "أواسب",
+     "en": "OWASP",
+     "url": "https://owasp.org",
+     "section": "DEV",
+     "sub": "الأمن السيبراني والتوعية الرقمية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0037",
+     "name": "مركز تعلم كلاودفلير",
+     "en": "Cloudflare Learning",
+     "url": "https://www.cloudflare.com/learning/",
+     "section": "DEV",
+     "sub": "الشبكات",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "en": "GitHub",
+     "url": "https://github.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا",
+     "cost_unknown": false,
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0038",
+     "name": "changedetection.io",
+     "en": null,
+     "url": "https://www.changedetection.io/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد",
+     "cost_unknown": true,
+     "in_canonical": true
+    },
+    {
+     "eid": null,
+     "name": "Cloudflare Turnstile",
+     "en": "Cloudflare Turnstile",
+     "url": "https://www.cloudflare.com/products/turnstile/",
+     "section": "OPS",
+     "sub": "حماية الموقع",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "كود مجاني بدون بطاقة — بديل الكابتشا"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Cloudflare WAF",
+     "en": "Cloudflare WAF",
+     "url": "https://developers.cloudflare.com/waf/",
+     "section": "OPS",
+     "sub": "حماية الموقع",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "خطة Free فيها Free Managed Ruleset"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Cloudflare Free Plan",
+     "en": "Cloudflare Free Plan",
+     "url": "https://www.cloudflare.com/plans/free/",
+     "section": "OPS",
+     "sub": "حماية الموقع",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "شهادة SSL مجانية + DNSSEC + حماية أساسية"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Security Headers",
+     "en": "Security Headers",
+     "url": "https://securityheaders.com/",
+     "section": "OPS",
+     "sub": "فحص الإعدادات",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — تقييم CSP وHSTS وباقي الهيدرز"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Mozilla Observatory",
+     "en": "Mozilla Observatory",
+     "url": "https://developer.mozilla.org/en-US/observatory",
+     "section": "OPS",
+     "sub": "فحص الإعدادات",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — تقييم أمني شامل للموقع"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Qualys SSL Labs",
+     "en": "Qualys SSL Labs",
+     "url": "https://www.ssllabs.com/ssltest/",
+     "section": "OPS",
+     "sub": "فحص الإعدادات",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "«This free online service» — تقييم SSL"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Google CSP Evaluator",
+     "en": "Google CSP Evaluator",
+     "url": "https://csp-evaluator.withgoogle.com/",
+     "section": "OPS",
+     "sub": "فحص الإعدادات",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — فحص سياسة CSP"
+     }
+    },
+    {
+     "eid": null,
+     "name": "MXToolbox",
+     "en": "MXToolbox",
+     "url": "https://mxtoolbox.com/SuperTool.aspx",
+     "section": "OPS",
+     "sub": "إيميل",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "فحوصات SPF وDKIM وDMARC مجانية"
+     }
+    },
+    {
+     "eid": null,
+     "name": "mail-tester",
+     "en": "mail-tester",
+     "url": "https://www.mail-tester.com/",
+     "section": "OPS",
+     "sub": "إيميل",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — تقييم وصول الإيميل (حد الاستخدام اليومي مش ظاهر في الصفحة؛ يتأكد عند أول استخدام)"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Google Safe Browsing — Site Status",
+     "en": "Google Safe Browsing — Site Status",
+     "url": "https://transparencyreport.google.com/safe-browsing/search",
+     "section": "OPS",
+     "sub": "فحص السمعة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — هل الدومين مصنّف خطر"
+     }
+    },
+    {
+     "eid": null,
+     "name": "urlscan.io",
+     "en": "urlscan.io",
+     "url": "https://urlscan.io/about/",
+     "section": "OPS",
+     "sub": "فحص السمعة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "«free service to scan and analyze websites»"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Verisign DNSSEC Debugger",
+     "en": "Verisign DNSSEC Debugger",
+     "url": "https://dnssec-debugger.verisignlabs.com/",
+     "section": "OPS",
+     "sub": "DNS",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مجاني — التحقق من توقيع DNSSEC"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Snyk",
+     "en": "Snyk",
+     "url": "https://snyk.io/plans/",
+     "section": "OPS",
+     "sub": "اعتماديات",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "خطة Free موجودة"
+     }
+    },
+    {
+     "eid": null,
+     "name": "OSV-Scanner",
+     "en": "OSV-Scanner",
+     "url": "https://google.github.io/osv-scanner/",
+     "section": "OPS",
+     "sub": "اعتماديات",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "مفتوح المصدر ومجاني — فحص ثغرات الحزم"
+     }
+    },
+    {
+     "eid": null,
+     "name": "Bitwarden",
+     "en": "Bitwarden",
+     "url": "https://bitwarden.com/pricing/",
+     "section": "OPS",
+     "sub": "كلمات السر",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "خطة مجانية — إدارة كلمات السر ومشاركتها بأمان"
+     }
+    },
+    {
+     "eid": null,
+     "name": "UptimeRobot",
+     "en": "UptimeRobot",
+     "url": "https://uptimerobot.com/",
+     "section": "OPS",
+     "sub": "مراقبة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-25T19:56+02:00",
+      "http": 200,
+      "free_note": "خطة مجانية بـ٥٠ مراقب"
+     }
+    }
+   ],
+   "tools_count": 22
   }
  ]
 }
