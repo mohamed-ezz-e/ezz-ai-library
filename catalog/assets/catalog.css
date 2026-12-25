@@ -197,3 +197,6 @@ ul.plain li{margin:.25rem 0}
 .rec-alt.none{color:#8A5D0A}
 .rec-arch{font-size:.8rem;margin:.2rem 0}
 .rec-arch a{color:#1D4E89;font-weight:700}
+
+/* الترخيص غير المسجّل: وسم صريح، مش لون لوحده */
+.badge-license{border-color:#8A6D1F;color:#8A6D1F;margin-inline-start:.4rem}
