@@ -2,6 +2,14 @@
  "change_log": [
   {
    "date": "2026-12-25",
+   "opp_id": "courses-batch-2",
+   "field": "dataset",
+   "from": null,
+   "to": "3 برامج تدريب حكومية",
+   "note_ar": "مليون مبرمج (مسار 15–17)، أكاديمية الأمن السيبراني NTI، وAI Brains — مع تحديث «مليون رخصة دولية». التسجيل: مفتوح / غير مؤكد / مغلق على الترتيب."
+  },
+  {
+   "date": "2026-12-25",
    "opp_id": "remote-undp-digital-content-design-analyst",
    "field": "status",
    "from": "open",
@@ -426,15 +434,16 @@
  "coverage": {
   "note_ar": "تقرير التغطية هذا مقصود: يوضح ما هو مُوثّق فعلًا وما هو فارغ، بدلًا من ملء الصفحات بعناصر غير محققة.",
   "counts": {
-   "total": 57,
-   "courses": 11,
+   "total": 60,
+   "courses": 14,
    "scholarships": 10,
    "fellowships_internships": 3,
    "jobs": 33,
    "jobs_technical_services": 6,
-   "open": 51,
+   "open": 52,
    "upcoming": 3,
-   "pending": 2
+   "pending": 3,
+   "closed_or_expired": 2
   },
   "gaps_ar": [
    "الوظائف: أُضيفت 11 وظيفة مصرية/عن بُعد (23 ديسمبر). التغطية الخاصة بالقطاع الخاص المصري والريموت الحقيقي ما زالت ضعيفة — الجولة القادمة.",
