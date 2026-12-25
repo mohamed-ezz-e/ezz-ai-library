@@ -45,6 +45,7 @@ STEPS = [
     ['python3', 'tools/gen_lit.py'],
     # «تابعنا» لازم بعد كل مولّد صفحات: gen_islamic/gen_tasks بيعيدوا بناء الصفحة
     # من غير البلوك، فمن غيره أي run للchain بيمسحه من ٤٨٠ صفحة.
+    ['python3', 'tools/add_footer_link.py'],  # لينك «كيف يعمل الفريق» في فوتر كل صفحة
     ['python3', 'tools/gen_downloads.py'],  # صفحة التحميلات من data/downloads.json
     ['python3', 'tools/add_follow_block.py'],
     ['python3', 'tools/add_pwa.py'],  # manifest + apple-touch + /pwa.js على كل صفحة (بعد المولّدات)

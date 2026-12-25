@@ -1,0 +1,2898 @@
+{
+ "_note": "خريطة ربط الفريق: كل دور ← أدواته وسبب كل ربط، ومين بيراجع شغله، ومين بيستلم مخرجاته. مفيش بيانات شخصية.",
+ "kind": "ezz-library-team-map",
+ "version": 1,
+ "updated": "2026-12-25",
+ "source": {
+  "role_tools": "data/role_tools.json",
+  "team_roles": "data/team_roles.json"
+ },
+ "principle": "فريق واحد: كل مخرج بيمشي في سلسلة موثقة، وكل دور بيعرف مين بيراجع شغله قبل ما يطلع.",
+ "chain": [
+  {
+   "from": "الاكتشاف (01,02,03,05,07)",
+   "to": "08 مدقق المصادر",
+   "artifact": "دفعة مرشحين"
+  },
+  {
+   "from": "08 مدقق المصادر + 09 مفتش الروابط + 11 الملكية الفكرية",
+   "to": "04 أمين المكتبة الذكي",
+   "artifact": "بطاقة مصدر متحققة"
+  },
+  {
+   "from": "04 أمين المكتبة الذكي",
+   "to": "12 مراقب الجودة",
+   "artifact": "canonical + views + إحصاءات"
+  },
+  {
+   "from": "12 مراقب الجودة",
+   "to": "19 الاختبار والنشر",
+   "artifact": "موافقة نشر إصدار"
+  },
+  {
+   "from": "14,15,16,17,28",
+   "to": "19 الاختبار والنشر",
+   "artifact": "فرع + PR + تقارير أداء وإتاحة"
+  },
+  {
+   "from": "19 الاختبار والنشر",
+   "to": "المشرف العام",
+   "artifact": "تقرير نشر + الرابط اللايف"
+  },
+  {
+   "from": "21,22,23,24",
+   "to": "27 مسؤول الميديا",
+   "artifact": "مسودات وأرقام وردود"
+  },
+  {
+   "from": "27 مسؤول الميديا",
+   "to": "المشرف العام",
+   "artifact": "مسودات كاملة + تقرير يومي"
+  },
+  {
+   "from": "10,13,18,29",
+   "to": "المشرف العام",
+   "artifact": "بلاغ أمني / خصوصية / نسخة احتياطية"
+  }
+ ],
+ "totals": {
+  "roles": 30,
+  "links": 298
+ },
+ "roles": [
+  {
+   "code": "00",
+   "name": "المدير العام",
+   "sector": "الإدارة العليا",
+   "engine": "التنسيق",
+   "work": "جدولة، منع تعارض، سقف ٢٥ سجل/يوم، تقارير، إيقاف المخالف",
+   "outputs": "جدولة، منع تعارض، سقف يومي ٢٥، تقارير، إيقاف المخالف",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "MKT-0028",
+     "name": "نوشن",
+     "url": "https://www.notion.com",
+     "cost": "free_partial",
+     "why": "تنظيم الخطة والمهام في صفحات",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0030",
+     "name": "تريلو",
+     "url": "https://trello.com",
+     "cost": "free_partial",
+     "why": "لوحة مهام بسيطة (كانبان)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0031",
+     "name": "كليك أب",
+     "url": "https://clickup.com",
+     "cost": "free_partial",
+     "why": "إدارة مهام ومشروعات (خطة مجانية)",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-47",
+     "name": "تاسكيد",
+     "url": "https://taskade.com/",
+     "cost": "free_partial",
+     "why": "مهام وملاحظات في مكان واحد",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0023",
+     "name": "Google Calendar",
+     "url": "https://calendar.google.com/",
+     "cost": "unknown",
+     "why": "تنظيم المواعيد والمواعيد النهائية",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0024",
+     "name": "Google Keep",
+     "url": "https://keep.google.com/",
+     "cost": "unknown",
+     "why": "ملاحظات سريعة ومهام قصيرة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "url": "https://gemini.google.com/",
+     "cost": "free_partial",
+     "why": "صياغة وتلخيص وترجمة — المسودة الأولى للردود والتقارير",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0025",
+     "name": "LibreOffice",
+     "url": "https://www.libreoffice.org/",
+     "cost": "free",
+     "why": "تحرير مستندات وجداول بدون ترخيص",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش تجاوز سقف ٢٥ سجل/يوم، ومفيش ختم مراجعة تلقائي",
+   "reviewed_by": "المشرف العام",
+   "hands_to": "المشرف العام",
+   "artifact": "تقرير تنسيقي يومي + سقف ٢٥ سجل + قائمة المخالفين"
+  },
+  {
+   "code": "01",
+   "name": "الباحث العالمي",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "work": "بحث وتجميع مصادر عالمية ومرشحين للكتالوج",
+   "outputs": "دفعة `data/*_batch_*.json` جاهزة للمراجعة",
+   "tools_count": 12,
+   "tools": [
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "url": "https://www.perplexity.ai/",
+     "cost": "free_partial",
+     "why": "بحث بإجابات موثقة بالمصادر — أسرع طريق للتحقق",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "url": "https://gemini.google.com/",
+     "cost": "free_partial",
+     "why": "صياغة وتلخيص وترجمة — المسودة الأولى للردود والتقارير",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0009",
+     "name": "ديب سيك",
+     "url": "https://chat.deepseek.com/",
+     "cost": "free_partial",
+     "why": "نموذج استدلال قوي للتحليل والمراجعة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0008",
+     "name": "جينسبارك",
+     "url": "https://www.genspark.ai/",
+     "cost": "free_partial",
+     "why": "مساعد ذكاء اصطناعي عام للبحث والصياغة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0004",
+     "name": "ChatGPT",
+     "url": "https://chatgpt.com/",
+     "cost": "free_partial",
+     "why": "محادثة عامة — الحساب مقفول حاليًا، مفيش اعتماد عليه",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0076",
+     "name": "كونسنسوس",
+     "url": "https://consensus.app/",
+     "cost": "free_partial",
+     "why": "أدلة مبنية على أوراق علمية محكمة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0072",
+     "name": "إليست",
+     "url": "https://elicit.com/",
+     "cost": "free_partial",
+     "why": "استخراج بيانات من أوراق علمية",
+     "in_canonical": true
+    },
+    {
+     "eid": "BOOK-0023",
+     "name": "سيمانتيك سكولار",
+     "url": "https://www.semanticscholar.org/",
+     "cost": "free_partial",
+     "why": "بحث أكاديمي",
+     "in_canonical": true
+    },
+    {
+     "eid": "BOOK-0017",
+     "name": "أوبن أليكس",
+     "url": "https://openalex.org",
+     "cost": "free",
+     "why": "قاعدة بيانات مفتوحة للأبحاث والاستشهادات",
+     "in_canonical": true
+    },
+    {
+     "eid": "BOOK-0013",
+     "name": "جوجل سكولار",
+     "url": "https://scholar.google.com/",
+     "cost": "free_partial",
+     "why": "بحث أكاديمي وأرشفة مراجع",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0037",
+     "name": "Feedly",
+     "url": "https://feedly.com/",
+     "cost": "unknown",
+     "why": "متابعة مصادر ومدونات بشكل مستمر عبر RSS",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0036",
+     "name": "Google Alerts",
+     "url": "https://www.google.com/alerts",
+     "cost": "unknown",
+     "why": "تنبيه عند ظهور أي ذكر أو أداة جديدة",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش نشر أو تعديل في canonical — مرشحين بس",
+   "reviewed_by": "08 مدقق المصادر",
+   "hands_to": "08 مدقق المصادر",
+   "artifact": "دفعة مرشحين (اسم، رابط، وصف، تكلفة)"
+  },
+  {
+   "code": "02",
+   "name": "الباحث العربي",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "work": "بحث في المصادر العربية والتحقق منها",
+   "outputs": "دفعة مرشحين عربية",
+   "tools_count": 10,
+   "tools": [
+    {
+     "eid": "AI-110",
+     "name": "فنار",
+     "url": "https://chat.fanar.qa/",
+     "cost": "free",
+     "why": "نموذج عربي للفهم والتوليد",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-207",
+     "name": "فالكون",
+     "url": "https://chat.falconllm.tii.ae/",
+     "cost": "free",
+     "why": "نموذج عربي متخصص",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-115",
+     "name": "فالكون للتعرف على النص العربي",
+     "url": "https://ocr.arabic.aidrc.tii.ae/",
+     "cost": "free",
+     "why": "OCR عربي دقيق للصور والمستندات",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-137",
+     "name": "عناوين AI — الدليل العربي لأدوات الذكاء الاصطناعي",
+     "url": "https://ai.anaweencenter.org/anaween",
+     "cost": "free",
+     "why": "بحث عربي بالذكاء الاصطناعي",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-134",
+     "name": "حاور كتابك — نور بوت",
+     "url": "https://www.noor-book.com/en/chat/",
+     "cost": "free",
+     "why": "بحث في محتوى الكتب العربية",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "url": "https://www.perplexity.ai/",
+     "cost": "free_partial",
+     "why": "بحث بإجابات موثقة بالمصادر — أسرع طريق للتحقق",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "url": "https://gemini.google.com/",
+     "cost": "free_partial",
+     "why": "صياغة وتلخيص وترجمة — المسودة الأولى للردود والتقارير",
+     "in_canonical": true
+    },
+    {
+     "eid": "EDU-0033",
+     "name": "رواق",
+     "url": "https://www.rwaq.org",
+     "cost": "free",
+     "why": "دورات عربية مجانية (رواق)",
+     "in_canonical": true
+    },
+    {
+     "eid": "EDU-0029",
+     "name": "إدراك",
+     "url": "https://www.edraak.org",
+     "cost": "free",
+     "why": "دورات عربية مجانية",
+     "in_canonical": true
+    },
+    {
+     "eid": "EDU-0028",
+     "name": "مهارة تك",
+     "url": "https://maharatech.gov.eg",
+     "cost": "free",
+     "why": "تدريب تقني مصري مجاني",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش نشر أو تعديل في canonical — مرشحين بس",
+   "reviewed_by": "08 مدقق المصادر",
+   "hands_to": "08 مدقق المصادر",
+   "artifact": "دفعة مرشحين عربية (اسم، رابط، وصف، تكلفة)"
+  },
+  {
+   "code": "03",
+   "name": "كشاف الأدوات المجانية",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "work": "اكتشاف الأدوات المجانية وتصنيفها بالتكلفة",
+   "outputs": "بطاقات مصنّفة بالتكلفة",
+   "tools_count": 9,
+   "tools": [
+    {
+     "eid": "AI-119",
+     "name": "دليل There's An AI For That",
+     "url": "https://theresanaiforthat.com/",
+     "cost": "free",
+     "why": "دليل للبحث عن أدوات AI جديدة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-128",
+     "name": "فيوتشر بيديا",
+     "url": "https://www.futurepedia.io/",
+     "cost": "free",
+     "why": "دليل أدوات AI محدث باستمرار",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-129",
+     "name": "أناليسيس أرتفشل",
+     "url": "https://artificialanalysis.ai/",
+     "cost": "free",
+     "why": "مقارنة أداء ونماذج AI",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-182",
+     "name": "إل إم أرينا",
+     "url": "https://lmarena.ai/",
+     "cost": "free",
+     "why": "مساعد ذكاء اصطناعي عام للبحث والصياغة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0013",
+     "name": "هاجينج فيس",
+     "url": "https://huggingface.co/",
+     "cost": "free_partial",
+     "why": "مساعد ذكاء اصطناعي عام للبحث والصياغة",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "url": "https://github.com",
+     "cost": "free_partial",
+     "why": "المستودع والنشر والنسخ الاحتياطي وفحص الثغرات",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0038",
+     "name": "changedetection.io",
+     "url": "https://www.changedetection.io/",
+     "cost": "unknown",
+     "why": "تتبّع تغيّر أي صفحة (أسعار/شروط) تلقائيًا",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0037",
+     "name": "Feedly",
+     "url": "https://feedly.com/",
+     "cost": "unknown",
+     "why": "متابعة مصادر ومدونات بشكل مستمر عبر RSS",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "url": "https://www.perplexity.ai/",
+     "cost": "free_partial",
+     "why": "بحث بإجابات موثقة بالمصادر — أسرع طريق للتحقق",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش إدخال أداة غير متحققة في قائمة معتمدة",
+   "reviewed_by": "08 مدقق المصادر",
+   "hands_to": "08 مدقق المصادر",
+   "artifact": "بطاقات أدوات مصنفة بالتكلفة"
+  },
+  {
+   "code": "04",
+   "name": "أمين المكتبة الذكي",
+   "sector": "البحث والمحتوى",
+   "engine": "الكتالوج",
+   "work": "تحديث canonical والـviews والإحصاءات وتقييم ١٠٠",
+   "outputs": "canonical محدّث + views + إحصاءات + تقييم ١٠٠",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "url": "https://github.com",
+     "cost": "free_partial",
+     "why": "المستودع والنشر والنسخ الاحتياطي وفحص الثغرات",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "url": "https://gemini.google.com/",
+     "cost": "free_partial",
+     "why": "صياغة وتلخيص وترجمة — المسودة الأولى للردود والتقارير",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0007",
+     "name": "جوجل إيه آي ستوديو",
+     "url": "https://aistudio.google.com",
+     "cost": "free_partial",
+     "why": "مساعد ذكاء اصطناعي عام للبحث والصياغة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0090",
+     "name": "Google Colab",
+     "url": "https://colab.research.google.com/",
+     "cost": "unknown",
+     "why": "أدوات تقنية مجانية",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-46",
+     "name": "جريست",
+     "url": "https://www.getgrist.com/",
+     "cost": "free_partial",
+     "why": "جداول بيانات مرنة (بديل مجاني)",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0025",
+     "name": "LibreOffice",
+     "url": "https://www.libreoffice.org/",
+     "cost": "free",
+     "why": "تحرير مستندات وجداول بدون ترخيص",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "url": "https://www.perplexity.ai/",
+     "cost": "free_partial",
+     "why": "بحث بإجابات موثقة بالمصادر — أسرع طريق للتحقق",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-162",
+     "name": "بي دي إف جير",
+     "url": "https://www.pdfgear.com/",
+     "cost": "free",
+     "why": "مساعد ذكاء اصطناعي عام للبحث والصياغة",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش تعديل مباشر في views أو stats — التوليد من canonical بس",
+   "reviewed_by": "12 مراقب الجودة",
+   "hands_to": "12 مراقب الجودة",
+   "artifact": "canonical محدّث + views + إحصاءات + تقييم ١٠٠"
+  },
+  {
+   "code": "05",
+   "name": "مكتشف الأقسام الجديدة",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "work": "اقتراح أقسام جديدة وتقييم فائدتها",
+   "outputs": "اقتراح قسم جديد + تقييم فائدة",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "AI-119",
+     "name": "دليل There's An AI For That",
+     "url": "https://theresanaiforthat.com/",
+     "cost": "free",
+     "why": "دليل للبحث عن أدوات AI جديدة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-128",
+     "name": "فيوتشر بيديا",
+     "url": "https://www.futurepedia.io/",
+     "cost": "free",
+     "why": "دليل أدوات AI محدث باستمرار",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0038",
+     "name": "Google Trends",
+     "url": "https://trends.google.com/",
+     "cost": "unknown",
+     "why": "معرفة المواضيع اللي الناس بتدور عليها",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-46",
+     "name": "أنسر ذي بابليك",
+     "url": "https://answerthepublic.com/",
+     "cost": "free_partial",
+     "why": "أسئلة الناس الحقيقية حول موضوع — لأفكار محتوى",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0036",
+     "name": "Google Alerts",
+     "url": "https://www.google.com/alerts",
+     "cost": "unknown",
+     "why": "تنبيه عند ظهور أي ذكر أو أداة جديدة",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0037",
+     "name": "Feedly",
+     "url": "https://feedly.com/",
+     "cost": "unknown",
+     "why": "متابعة مصادر ومدونات بشكل مستمر عبر RSS",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "url": "https://www.perplexity.ai/",
+     "cost": "free_partial",
+     "why": "بحث بإجابات موثقة بالمصادر — أسرع طريق للتحقق",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-129",
+     "name": "أناليسيس أرتفشل",
+     "url": "https://artificialanalysis.ai/",
+     "cost": "free",
+     "why": "مقارنة أداء ونماذج AI",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش إنشاء قسم جديد من غير موافقة",
+   "reviewed_by": "04 أمين المكتبة الذكي",
+   "hands_to": "04 أمين المكتبة الذكي",
+   "artifact": "اقتراح قسم جديد + تقييم فائدته"
+  },
+  {
+   "code": "06",
+   "name": "التعليم والثقافة",
+   "sector": "البحث والمحتوى",
+   "engine": "الكتالوج",
+   "work": "صفحات تعليمية وبطاقات تعليم وثقافة",
+   "outputs": "صفحات تعليمية وبطاقات",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "AI-0003",
+     "name": "نوتبوك إل إم (جيميناي نوتبوك)",
+     "url": "https://notebooklm.google.com",
+     "cost": "free",
+     "why": "تلخيص مستندات ومحاضرات وإجابة من الملف",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0069",
+     "name": "جاما",
+     "url": "https://gamma.app/",
+     "cost": "free_partial",
+     "why": "عروض تقديمية من نص في دقائق",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0006",
+     "name": "كانفا",
+     "url": "https://www.canva.com/",
+     "cost": "free_partial",
+     "why": "تصميم بقوالب جاهزة — بوسترات وكاروسيل وثمبنيل",
+     "in_canonical": true
+    },
+    {
+     "eid": "EDU-0002",
+     "name": "جوجل كلاس روم",
+     "url": "https://classroom.google.com",
+     "cost": "free",
+     "why": "إدارة صف أو مجموعة تعلم",
+     "in_canonical": true
+    },
+    {
+     "eid": "EDU-0015",
+     "name": "خان أكاديمي",
+     "url": "https://www.khanacademy.org",
+     "cost": "free",
+     "why": "شرح مجاني لكل المواد",
+     "in_canonical": true
+    },
+    {
+     "eid": "EDU-0098",
+     "name": "أكاديمية خان بالعربية",
+     "url": "https://ar.khanacademy.org/",
+     "cost": "free",
+     "why": "شرح بالعربي",
+     "in_canonical": true
+    },
+    {
+     "eid": "EDU-0029",
+     "name": "إدراك",
+     "url": "https://www.edraak.org",
+     "cost": "free",
+     "why": "دورات عربية مجانية",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0071",
+     "name": "نابكين",
+     "url": "https://www.napkin.ai",
+     "cost": "free_partial",
+     "why": "رسوم وشرح بصري من نص",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش محتوى منقول بدون ترخيص",
+   "reviewed_by": "12 مراقب الجودة",
+   "hands_to": "12 مراقب الجودة",
+   "artifact": "صفحات تعليمية وبطاقات"
+  },
+  {
+   "code": "07",
+   "name": "بوت الفرص",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "work": "بطاقات فرص (منح، تدريب، وظائف) وفحص روابطها",
+   "outputs": "بطاقات فرص + فحص روابط",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "PROD-0036",
+     "name": "Google Alerts",
+     "url": "https://www.google.com/alerts",
+     "cost": "unknown",
+     "why": "تنبيه عند ظهور أي ذكر أو أداة جديدة",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0037",
+     "name": "Feedly",
+     "url": "https://feedly.com/",
+     "cost": "unknown",
+     "why": "متابعة مصادر ومدونات بشكل مستمر عبر RSS",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "url": "https://www.perplexity.ai/",
+     "cost": "free_partial",
+     "why": "بحث بإجابات موثقة بالمصادر — أسرع طريق للتحقق",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "url": "https://gemini.google.com/",
+     "cost": "free_partial",
+     "why": "صياغة وتلخيص وترجمة — المسودة الأولى للردود والتقارير",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0024",
+     "name": "ومضة",
+     "url": "https://www.wamda.com",
+     "cost": "free",
+     "why": "أخبار ريادة الأعمال والتمويل في المنطقة",
+     "in_canonical": true
+    },
+    {
+     "eid": "BOOK-0013",
+     "name": "جوجل سكولار",
+     "url": "https://scholar.google.com/",
+     "cost": "free_partial",
+     "why": "بحث أكاديمي وأرشفة مراجع",
+     "in_canonical": true
+    },
+    {
+     "eid": "EDU-0029",
+     "name": "إدراك",
+     "url": "https://www.edraak.org",
+     "cost": "free",
+     "why": "دورات عربية مجانية",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-188",
+     "name": "فيلو",
+     "url": "https://felo.ai/",
+     "cost": "free",
+     "why": "مساعد ذكاء اصطناعي عام للبحث والصياغة",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش بطاقة فرصة من غير فحص رابط",
+   "reviewed_by": "08 مدقق المصادر",
+   "hands_to": "08 مدقق المصادر",
+   "artifact": "بطاقات فرص + فحص روابط"
+  },
+  {
+   "code": "08",
+   "name": "مدقق المصادر",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "work": "مراجعة كل مصدر بتاريخ تحقق وحالة رابط",
+   "outputs": "بطاقة بتاريخ تحقق وحالة رابط",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "LANG-0018",
+     "name": "أرشيف الإنترنت",
+     "url": "https://archive.org",
+     "cost": "free",
+     "why": "أرشيف الويب — للتحقق من نسخة قديمة لصفحة",
+     "in_canonical": true
+    },
+    {
+     "eid": "BOOK-0013",
+     "name": "جوجل سكولار",
+     "url": "https://scholar.google.com/",
+     "cost": "free_partial",
+     "why": "بحث أكاديمي وأرشفة مراجع",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "url": "https://www.perplexity.ai/",
+     "cost": "free_partial",
+     "why": "بحث بإجابات موثقة بالمصادر — أسرع طريق للتحقق",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0076",
+     "name": "كونسنسوس",
+     "url": "https://consensus.app/",
+     "cost": "free_partial",
+     "why": "أدلة مبنية على أوراق علمية محكمة",
+     "in_canonical": true
+    },
+    {
+     "eid": "BOOK-0017",
+     "name": "أوبن أليكس",
+     "url": "https://openalex.org",
+     "cost": "free",
+     "why": "قاعدة بيانات مفتوحة للأبحاث والاستشهادات",
+     "in_canonical": true
+    },
+    {
+     "eid": "BOOK-0041",
+     "name": "أوركيد",
+     "url": "https://orcid.org",
+     "cost": "free",
+     "why": "معرف باحث دائم",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0073",
+     "name": "جي بي تي زيرو",
+     "url": "https://gptzero.me/",
+     "cost": "free_partial",
+     "why": "بحث علمي بالذكاء الاصطناعي",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0038",
+     "name": "changedetection.io",
+     "url": "https://www.changedetection.io/",
+     "cost": "unknown",
+     "why": "تتبّع تغيّر أي صفحة (أسعار/شروط) تلقائيًا",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش بطاقة من غير تاريخ تحقق مكتوب",
+   "reviewed_by": "04 أمين المكتبة الذكي",
+   "hands_to": "04 أمين المكتبة الذكي",
+   "artifact": "بطاقة مصدر متحققة (تاريخ تحقق + حالة رابط + ترخيص)"
+  },
+  {
+   "code": "09",
+   "name": "مفتش الروابط",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "work": "فحص الروابط المكسورة وتحديث حالتها",
+   "outputs": "بلاغ بالروابط المكسورة + حالة رابط محدثة",
+   "tools_count": 7,
+   "tools": [
+    {
+     "eid": "PROD-0038",
+     "name": "changedetection.io",
+     "url": "https://www.changedetection.io/",
+     "cost": "unknown",
+     "why": "تتبّع تغيّر أي صفحة (أسعار/شروط) تلقائيًا",
+     "in_canonical": true
+    },
+    {
+     "eid": "LANG-0018",
+     "name": "أرشيف الإنترنت",
+     "url": "https://archive.org",
+     "cost": "free",
+     "why": "أرشيف الويب — للتحقق من نسخة قديمة لصفحة",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0041",
+     "name": "فيروس توتال",
+     "url": "https://www.virustotal.com",
+     "cost": "free",
+     "why": "فحص أي ملف أو رابط قبل الاعتماد عليه",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "url": "https://www.perplexity.ai/",
+     "cost": "free_partial",
+     "why": "بحث بإجابات موثقة بالمصادر — أسرع طريق للتحقق",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "url": "https://gemini.google.com/",
+     "cost": "free_partial",
+     "why": "صياغة وتلخيص وترجمة — المسودة الأولى للردود والتقارير",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0039",
+     "name": "Google Search Console",
+     "url": "https://search.google.com/search-console/about",
+     "cost": "unknown",
+     "why": "فهرسة الموقع وأخطاء الزحف",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0037",
+     "name": "مركز تعلم كلاودفلير",
+     "url": "https://www.cloudflare.com/learning/",
+     "cost": "free",
+     "why": "مرجع مجاني لأمن الشبكات وDNS وWAF",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش تعديل حالة رابط من غير فحص فعلي",
+   "reviewed_by": "04 أمين المكتبة الذكي",
+   "hands_to": "04 أمين المكتبة الذكي",
+   "artifact": "بلاغ روابط مكسورة + حالة رابط محدثة"
+  },
+  {
+   "code": "10",
+   "name": "حارس الأمن السيبراني",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "work": "بلاغات أمنية وفحص الروابط والملفات المشبوهة",
+   "outputs": "بلاغ أمني",
+   "tools_count": 6,
+   "tools": [
+    {
+     "eid": "DEV-0041",
+     "name": "فيروس توتال",
+     "url": "https://www.virustotal.com",
+     "cost": "free",
+     "why": "فحص أي ملف أو رابط قبل الاعتماد عليه",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0042",
+     "name": "هاف آي بين باون",
+     "url": "https://haveibeenpwned.com",
+     "cost": "free",
+     "why": "معرفة إن كان بريد أو حساب اتسرب في اختراق",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0040",
+     "name": "أواسب",
+     "url": "https://owasp.org",
+     "cost": "free",
+     "why": "مرجع معايير أمن التطبيقات",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0037",
+     "name": "مركز تعلم كلاودفلير",
+     "url": "https://www.cloudflare.com/learning/",
+     "cost": "free",
+     "why": "مرجع مجاني لأمن الشبكات وDNS وWAF",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0038",
+     "name": "واير شارك",
+     "url": "https://www.wireshark.org",
+     "cost": "free",
+     "why": "مرجع شبكات",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0039",
+     "name": "تراي هاك مي",
+     "url": "https://tryhackme.com",
+     "cost": "free_partial",
+     "why": "فحص أمني وتوعية",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش بلاغ خارجي أو تغيير إعدادات من غير موافقة",
+   "reviewed_by": "المشرف العام",
+   "hands_to": "المشرف العام",
+   "artifact": "بلاغ أمني"
+  },
+  {
+   "code": "11",
+   "name": "حارس الملكية الفكرية",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "work": "تسجيل الترخيص وشروط الاستخدام لكل مصدر",
+   "outputs": "تسجيل الترخيص/شروط الاستخدام",
+   "tools_count": 7,
+   "tools": [
+    {
+     "eid": "AI-160",
+     "name": "تاين آي — بحث عكسي بالصور",
+     "url": "https://tineye.com/",
+     "cost": "free_partial",
+     "why": "توليد وتحرير صور",
+     "in_canonical": true
+    },
+    {
+     "eid": "LANG-0018",
+     "name": "أرشيف الإنترنت",
+     "url": "https://archive.org",
+     "cost": "free",
+     "why": "أرشيف الويب — للتحقق من نسخة قديمة لصفحة",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0014",
+     "name": "أنسبلاش",
+     "url": "https://unsplash.com",
+     "cost": "free",
+     "why": "صور مجانية",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0015",
+     "name": "بيكسا باي",
+     "url": "https://pixabay.com",
+     "cost": "free",
+     "why": "صور مجانية",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0016",
+     "name": "بيكسلز",
+     "url": "https://www.pexels.com",
+     "cost": "free",
+     "why": "صور مجانية",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "url": "https://www.perplexity.ai/",
+     "cost": "free_partial",
+     "why": "بحث بإجابات موثقة بالمصادر — أسرع طريق للتحقق",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "url": "https://github.com",
+     "cost": "free_partial",
+     "why": "المستودع والنشر والنسخ الاحتياطي وفحص الثغرات",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش اعتماد ترخيص بالحدس — لازم نص من المصدر",
+   "reviewed_by": "12 مراقب الجودة",
+   "hands_to": "12 مراقب الجودة",
+   "artifact": "تسجيل الترخيص وشروط الاستخدام"
+  },
+  {
+   "code": "12",
+   "name": "مراقب الجودة",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "work": "منع نشر إصدار ناقص أو مكسور",
+   "outputs": "منع نشر إصدار ناقص",
+   "tools_count": 7,
+   "tools": [
+    {
+     "eid": "DIS-0011",
+     "name": "WAVE — أداة فحص إتاحة المواقع",
+     "url": "https://wave.webaim.org/",
+     "cost": "free",
+     "why": "فحص إتاحة صفحة (WCAG) — مجاني",
+     "in_canonical": true
+    },
+    {
+     "eid": "DIS-0006",
+     "name": "مبادرة إتاحة الويب — W3C WAI",
+     "url": "https://www.w3.org/WAI/",
+     "cost": "free",
+     "why": "معايير إتاحة الويب (W3C)",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0020",
+     "name": "ويب ديف",
+     "url": "https://web.dev",
+     "cost": "free",
+     "why": "مرجع أداء وإتاحة وتجربة استخدام من جوجل",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0001",
+     "name": "إم دي إن",
+     "url": "https://developer.mozilla.org",
+     "cost": "free",
+     "why": "مرجع تقني لـHTML/CSS/JS — أساس أي إصلاح",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0014",
+     "name": "ستاك أوفرفلو",
+     "url": "https://stackoverflow.com",
+     "cost": "free",
+     "why": "حلول تقنية عملية لمشاكل الكود",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "url": "https://github.com",
+     "cost": "free_partial",
+     "why": "المستودع والنشر والنسخ الاحتياطي وفحص الثغرات",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "url": "https://gemini.google.com/",
+     "cost": "free_partial",
+     "why": "صياغة وتلخيص وترجمة — المسودة الأولى للردود والتقارير",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش نشر إصدار ناقص مهما كان مستعجل",
+   "reviewed_by": "19 الاختبار والنشر",
+   "hands_to": "19 الاختبار والنشر",
+   "artifact": "موافقة نشر إصدار مكتمل"
+  },
+  {
+   "code": "13",
+   "name": "حارس الخصوصية",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "work": "سياسة خصوصية مطابقة للكود وفحص ما يُرسل للخارج",
+   "outputs": "سياسة خصوصية مطابقة للكود",
+   "tools_count": 5,
+   "tools": [
+    {
+     "eid": "DEV-0040",
+     "name": "أواسب",
+     "url": "https://owasp.org",
+     "cost": "free",
+     "why": "مرجع معايير أمن التطبيقات",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0037",
+     "name": "مركز تعلم كلاودفلير",
+     "url": "https://www.cloudflare.com/learning/",
+     "cost": "free",
+     "why": "مرجع مجاني لأمن الشبكات وDNS وWAF",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "url": "https://gemini.google.com/",
+     "cost": "free_partial",
+     "why": "صياغة وتلخيص وترجمة — المسودة الأولى للردود والتقارير",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0038",
+     "name": "changedetection.io",
+     "url": "https://www.changedetection.io/",
+     "cost": "unknown",
+     "why": "تتبّع تغيّر أي صفحة (أسعار/شروط) تلقائيًا",
+     "in_canonical": true
+    },
+    {
+     "eid": "DIS-0006",
+     "name": "مبادرة إتاحة الويب — W3C WAI",
+     "url": "https://www.w3.org/WAI/",
+     "cost": "free",
+     "why": "معايير إتاحة الويب (W3C)",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش نص خصوصية يقول حاجة والكود بيعمل حاجة تانية",
+   "reviewed_by": "المشرف العام",
+   "hands_to": "المشرف العام",
+   "artifact": "سياسة خصوصية مطابقة للكود"
+  },
+  {
+   "code": "14",
+   "name": "المطور البرمجي",
+   "sector": "التطوير والتشغيل",
+   "engine": "النشر",
+   "work": "فرع + PR + اختبار ونشر",
+   "outputs": "فرع + PR + اختبار",
+   "tools_count": 10,
+   "tools": [
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "url": "https://github.com",
+     "cost": "free_partial",
+     "why": "المستودع والنشر والنسخ الاحتياطي وفحص الثغرات",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0017",
+     "name": "فيرسل",
+     "url": "https://vercel.com",
+     "cost": "free_partial",
+     "why": "نشر بديل بخطة مجانية — بموافقة",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0019",
+     "name": "نتليفاي",
+     "url": "https://www.netlify.com",
+     "cost": "free_partial",
+     "why": "نشر بديل بخطة مجانية — بموافقة",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0018",
+     "name": "كود بن",
+     "url": "https://codepen.io",
+     "cost": "free_partial",
+     "why": "تجربة كود وواجهات سريعة",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0014",
+     "name": "ستاك أوفرفلو",
+     "url": "https://stackoverflow.com",
+     "cost": "free",
+     "why": "حلول تقنية عملية لمشاكل الكود",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0001",
+     "name": "إم دي إن",
+     "url": "https://developer.mozilla.org",
+     "cost": "free",
+     "why": "مرجع تقني لـHTML/CSS/JS — أساس أي إصلاح",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0030",
+     "name": "سوبا بيس",
+     "url": "https://supabase.com",
+     "cost": "free_partial",
+     "why": "قاعدة بيانات مجانية (خطة مجانية)",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0066",
+     "name": "Gemini CLI",
+     "url": "https://github.com/google-gemini/gemini-cli",
+     "cost": "free_partial",
+     "why": "أداة مفتوحة المصدر",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0101",
+     "name": "جوجل أنتيجرافيتي",
+     "url": "https://antigravity.google/",
+     "cost": "free_partial",
+     "why": "بناء ونشر الموقع",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-116",
+     "name": "في زيرو",
+     "url": "https://v0.dev/",
+     "cost": "free_partial",
+     "why": "توليد واجهة من وصف",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش دفع لفرع main مباشرة ولا نشر من غير مراجعة",
+   "reviewed_by": "19 الاختبار والنشر",
+   "hands_to": "19 الاختبار والنشر",
+   "artifact": "فرع + PR + اختبار"
+  },
+  {
+   "code": "15",
+   "name": "مهندس UX/UI",
+   "sector": "التطوير والتشغيل",
+   "engine": "الواجهة",
+   "work": "تحسين واجهة المكتبة وتجربة الاستخدام",
+   "outputs": "تحسين واجهة",
+   "tools_count": 10,
+   "tools": [
+    {
+     "eid": "MEDIA-0009",
+     "name": "Figma",
+     "url": "https://www.figma.com/",
+     "cost": "free_partial",
+     "why": "تصميم واجهات ونماذج (خطة مجانية)",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-195",
+     "name": "يوزارد",
+     "url": "https://uizard.io/",
+     "cost": "free_partial",
+     "why": "تحويل وصف لفكرة واجهة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-173",
+     "name": "ويمزيكال",
+     "url": "https://whimsical.com/",
+     "cost": "free_partial",
+     "why": "مخططات وخرائط ذهنية سريعة",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0035",
+     "name": "كولورز",
+     "url": "https://coolors.co",
+     "cost": "free_partial",
+     "why": "توليد باليت ألوان متناسق",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0034",
+     "name": "كولور هانت",
+     "url": "https://colorhunt.co",
+     "cost": "free",
+     "why": "قوالب وأصول تصميم",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0030",
+     "name": "جوجل فونتس",
+     "url": "https://fonts.google.com",
+     "cost": "free",
+     "why": "قوالب وأصول تصميم",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0028",
+     "name": "أن درو",
+     "url": "https://undraw.co",
+     "cost": "free",
+     "why": "قوالب وأصول تصميم",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0029",
+     "name": "أيكون دك",
+     "url": "https://iconduck.com",
+     "cost": "free",
+     "why": "قوالب وأصول تصميم",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0031",
+     "name": "ستوري سيت",
+     "url": "https://storyset.com",
+     "cost": "free_partial",
+     "why": "قوالب وأصول تصميم",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-107",
+     "name": "جوجل ستيتش",
+     "url": "https://stitch.withgoogle.com/",
+     "cost": "free",
+     "why": "توليد واجهات من وصف",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش تغيير هوية بصرية من غير موافقة",
+   "reviewed_by": "19 الاختبار والنشر",
+   "hands_to": "19 الاختبار والنشر",
+   "artifact": "تحسين واجهة + مقارنة قبل/بعد"
+  },
+  {
+   "code": "16",
+   "name": "خبير الأداء",
+   "sector": "التطوير والتشغيل",
+   "engine": "الواجهة",
+   "work": "تقرير Core Web Vitals وسرعة الموقع",
+   "outputs": "تقرير Core Web Vitals",
+   "tools_count": 7,
+   "tools": [
+    {
+     "eid": "DEV-0020",
+     "name": "ويب ديف",
+     "url": "https://web.dev",
+     "cost": "free",
+     "why": "مرجع أداء وإتاحة وتجربة استخدام من جوجل",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0001",
+     "name": "إم دي إن",
+     "url": "https://developer.mozilla.org",
+     "cost": "free",
+     "why": "مرجع تقني لـHTML/CSS/JS — أساس أي إصلاح",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0015",
+     "name": "سي إس إس تريكس",
+     "url": "https://css-tricks.com",
+     "cost": "free",
+     "why": "بناء ونشر الموقع",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0037",
+     "name": "مركز تعلم كلاودفلير",
+     "url": "https://www.cloudflare.com/learning/",
+     "cost": "free",
+     "why": "مرجع مجاني لأمن الشبكات وDNS وWAF",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0040",
+     "name": "أبسكايل",
+     "url": "https://upscayl.org/",
+     "cost": "free",
+     "why": "تحرير صور",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-158",
+     "name": "إمج أبسكيلر — تكبير الصور",
+     "url": "https://imgupscaler.com/",
+     "cost": "free_partial",
+     "why": "توليد وتحرير صور",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-47",
+     "name": "إف إف إمبيج",
+     "url": "https://github.com/FFmpeg/FFmpeg",
+     "cost": "free",
+     "why": "قص وضغط وتحويل الفيديو والصوت",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش رقم أداء من غير قياس بتاريخه",
+   "reviewed_by": "14 المطور البرمجي",
+   "hands_to": "14 المطور البرمجي",
+   "artifact": "تقرير Core Web Vitals"
+  },
+  {
+   "code": "17",
+   "name": "خبير الوصول الرقمي",
+   "sector": "التطوير والتشغيل",
+   "engine": "الواجهة",
+   "work": "بلاغ نقص الإتاحة وإصلاحه",
+   "outputs": "بلاغ بنقص الإتاحة",
+   "tools_count": 7,
+   "tools": [
+    {
+     "eid": "DIS-0011",
+     "name": "WAVE — أداة فحص إتاحة المواقع",
+     "url": "https://wave.webaim.org/",
+     "cost": "free",
+     "why": "فحص إتاحة صفحة (WCAG) — مجاني",
+     "in_canonical": true
+    },
+    {
+     "eid": "DIS-0006",
+     "name": "مبادرة إتاحة الويب — W3C WAI",
+     "url": "https://www.w3.org/WAI/",
+     "cost": "free",
+     "why": "معايير إتاحة الويب (W3C)",
+     "in_canonical": true
+    },
+    {
+     "eid": "DIS-0004",
+     "name": "NVDA — قارئ الشاشة مفتوح المصدر",
+     "url": "https://www.nvaccess.org/",
+     "cost": "free",
+     "why": "قارئ شاشة مجاني لاختبار الإتاحة",
+     "in_canonical": true
+    },
+    {
+     "eid": "DIS-0005",
+     "name": "موقع NVDA العربي",
+     "url": "https://www.nvda-ar.org/",
+     "cost": "free",
+     "why": "قارئ شاشة عربي",
+     "in_canonical": true
+    },
+    {
+     "eid": "DIS-0007",
+     "name": "DAISY Consortium",
+     "url": "https://daisy.org/",
+     "cost": "free",
+     "why": "معايير الكتب القابلة للوصول",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0001",
+     "name": "إم دي إن",
+     "url": "https://developer.mozilla.org",
+     "cost": "free",
+     "why": "مرجع تقني لـHTML/CSS/JS — أساس أي إصلاح",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0020",
+     "name": "ويب ديف",
+     "url": "https://web.dev",
+     "cost": "free",
+     "why": "مرجع أداء وإتاحة وتجربة استخدام من جوجل",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش تجاهل بلاغ إتاحة",
+   "reviewed_by": "14 المطور البرمجي",
+   "hands_to": "14 المطور البرمجي",
+   "artifact": "بلاغ نقص إتاحة + الإصلاح"
+  },
+  {
+   "code": "18",
+   "name": "النسخ الاحتياطي",
+   "sector": "التطوير والتشغيل",
+   "engine": "النشر",
+   "work": "أرشيف يومي وsnapshot أسبوعي",
+   "outputs": "أرشيف يومي + snapshot أسبوعي",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "url": "https://github.com",
+     "cost": "free_partial",
+     "why": "المستودع والنشر والنسخ الاحتياطي وفحص الثغرات",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0050",
+     "name": "Google Drive",
+     "url": "https://drive.google.com",
+     "cost": "free_partial",
+     "why": "تخزين سحابي للنسخ الاحتياطي",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0051",
+     "name": "Koofr",
+     "url": "https://koofr.eu/",
+     "cost": "free_partial",
+     "why": "تخزين سحابي للنسخ الاحتياطي",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0052",
+     "name": "MEGA",
+     "url": "https://mega.nz/",
+     "cost": "free_partial",
+     "why": "تخزين سحابي للنسخ الاحتياطي",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0054",
+     "name": "pCloud",
+     "url": "https://www.pcloud.com/",
+     "cost": "free_partial",
+     "why": "تخزين سحابي للنسخ الاحتياطي",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0055",
+     "name": "Proton Drive",
+     "url": "https://proton.me/drive",
+     "cost": "free_partial",
+     "why": "تخزين سحابي للنسخ الاحتياطي",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0056",
+     "name": "TeraBox",
+     "url": "https://www.terabox.com/",
+     "cost": "free_partial",
+     "why": "تخزين سحابي للنسخ الاحتياطي",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0049",
+     "name": "Dropbox",
+     "url": "https://www.dropbox.com/",
+     "cost": "free_partial",
+     "why": "تخزين سحابي للنسخ الاحتياطي",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش حذف نسخة احتياطية قبل التأكد من اللي بعدها",
+   "reviewed_by": "المشرف العام",
+   "hands_to": "المشرف العام",
+   "artifact": "أرشيف يومي + snapshot أسبوعي"
+  },
+  {
+   "code": "19",
+   "name": "الاختبار والنشر",
+   "sector": "التطوير والتشغيل",
+   "engine": "النشر",
+   "work": "نشر الموقع والتحقق بعد النشر",
+   "outputs": "نشر الموقع",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "DEV-0017",
+     "name": "فيرسل",
+     "url": "https://vercel.com",
+     "cost": "free_partial",
+     "why": "نشر بديل بخطة مجانية — بموافقة",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0019",
+     "name": "نتليفاي",
+     "url": "https://www.netlify.com",
+     "cost": "free_partial",
+     "why": "نشر بديل بخطة مجانية — بموافقة",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "url": "https://github.com",
+     "cost": "free_partial",
+     "why": "المستودع والنشر والنسخ الاحتياطي وفحص الثغرات",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0018",
+     "name": "كود بن",
+     "url": "https://codepen.io",
+     "cost": "free_partial",
+     "why": "تجربة كود وواجهات سريعة",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0102",
+     "name": "بولت",
+     "url": "https://bolt.new/",
+     "cost": "free_partial",
+     "why": "بناء ونشر الموقع",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-108",
+     "name": "فريمر",
+     "url": "https://www.framer.com/",
+     "cost": "free_partial",
+     "why": "موقع/لاندنج سريع",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-109",
+     "name": "مينتليفاي",
+     "url": "https://mintlify.com/",
+     "cost": "free_partial",
+     "why": "توثيق تقني منظم",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0030",
+     "name": "سوبا بيس",
+     "url": "https://supabase.com",
+     "cost": "free_partial",
+     "why": "قاعدة بيانات مجانية (خطة مجانية)",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش نشر من غير موافقة المشرف",
+   "reviewed_by": "المشرف العام",
+   "hands_to": "المشرف العام",
+   "artifact": "تقرير نشر + الرابط اللايف"
+  },
+  {
+   "code": "20",
+   "name": "خبير SEO",
+   "sector": "النشر والانتشار",
+   "engine": "النشر",
+   "work": "sitemap وJSON-LD وبطاقات HTML وcanonical",
+   "outputs": "sitemap + JSON-LD + بطاقات في HTML + canonical",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "PROD-0039",
+     "name": "Google Search Console",
+     "url": "https://search.google.com/search-console/about",
+     "cost": "unknown",
+     "why": "فهرسة الموقع وأخطاء الزحف",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0039",
+     "name": "Semrush",
+     "url": "https://www.semrush.com/",
+     "cost": "free_partial",
+     "why": "كلمات مفتاحية وتحليل منافسين (خطة مجانية)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0040",
+     "name": "Ahrefs",
+     "url": "https://ahrefs.com/",
+     "cost": "free_partial",
+     "why": "فحص روابط وبيانات SEO (خطة مجانية)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-46",
+     "name": "أنسر ذي بابليك",
+     "url": "https://answerthepublic.com/",
+     "cost": "free_partial",
+     "why": "أسئلة الناس الحقيقية حول موضوع — لأفكار محتوى",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0038",
+     "name": "Google Trends",
+     "url": "https://trends.google.com/",
+     "cost": "unknown",
+     "why": "معرفة المواضيع اللي الناس بتدور عليها",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0037",
+     "name": "Google Analytics",
+     "url": "https://analytics.google.com/",
+     "cost": "unknown",
+     "why": "قياس زيارات الموقع",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0020",
+     "name": "ويب ديف",
+     "url": "https://web.dev",
+     "cost": "free",
+     "why": "مرجع أداء وإتاحة وتجربة استخدام من جوجل",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "url": "https://www.perplexity.ai/",
+     "cost": "free_partial",
+     "why": "بحث بإجابات موثقة بالمصادر — أسرع طريق للتحقق",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش بيانات وصفية مكررة أو مخالفة للحقيقة",
+   "reviewed_by": "12 مراقب الجودة",
+   "hands_to": "12 مراقب الجودة",
+   "artifact": "sitemap + JSON-LD + بطاقات HTML + canonical"
+  },
+  {
+   "code": "21",
+   "name": "المحتوى الإعلامي",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "work": "منشورات فيسبوك وتيليجرام وصور وفيديوهات المكتبة",
+   "outputs": "منشور فيسبوك + تليجرام",
+   "tools_count": 10,
+   "tools": [
+    {
+     "eid": "MEDIA-0006",
+     "name": "كانفا",
+     "url": "https://www.canva.com/",
+     "cost": "free_partial",
+     "why": "تصميم بقوالب جاهزة — بوسترات وكاروسيل وثمبنيل",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0032",
+     "name": "كاب كات",
+     "url": "https://www.capcut.com/",
+     "cost": "free_partial",
+     "why": "مونتاج سريع وتقطيع الفيديو (المجاني بواترمارك)",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0045",
+     "name": "Dreamina",
+     "url": "https://dreamina.capcut.com/",
+     "cost": "free_partial",
+     "why": "توليد فيديو/صور من نص (واترمارك على المجاني)",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0024",
+     "name": "أيديوجرام",
+     "url": "https://ideogram.ai/",
+     "cost": "free_partial",
+     "why": "كتابة نص عربي جوه الصورة — أهم أداة للثمبنيل العربي",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0023",
+     "name": "أدوبي فايرفلاي",
+     "url": "https://firefly.adobe.com/",
+     "cost": "free_partial",
+     "why": "صور مجانية بلا واترمارك مع استخدام تجاري",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0062",
+     "name": "لهجاتي",
+     "url": "https://lahajati.ai/",
+     "cost": "free_partial",
+     "why": "صوت مصري طبيعي للفيديو (١٠ آلاف حرف/شهر)",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0054",
+     "name": "إيليفن لابز",
+     "url": "https://elevenlabs.io/",
+     "cost": "free_partial",
+     "why": "أصوات عالية الجودة — المجاني للاستخدام الشخصي",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0069",
+     "name": "جاما",
+     "url": "https://gamma.app/",
+     "cost": "free_partial",
+     "why": "عروض تقديمية من نص في دقائق",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0012",
+     "name": "ميتريكول",
+     "url": "https://metricool.com/",
+     "cost": "free_partial",
+     "why": "جدولة المنشورات وقياس المنصات (٢٠ منشور/شهر مجانًا)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0011",
+     "name": "ميتا بزنس سويت",
+     "url": "https://business.facebook.com",
+     "cost": "free",
+     "why": "إدارة صفحة فيسبوك وإنستجرام والردود",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش نشر من غير موافقة",
+   "reviewed_by": "27 مسؤول الميديا",
+   "hands_to": "27 مسؤول الميديا",
+   "artifact": "مسودة منشور (نص + صورة)"
+  },
+  {
+   "code": "22",
+   "name": "مصمم الحملات",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "work": "بوستر وكارت OG وحملات بصرية",
+   "outputs": "بوستر + كارت OG",
+   "tools_count": 10,
+   "tools": [
+    {
+     "eid": "MEDIA-0006",
+     "name": "كانفا",
+     "url": "https://www.canva.com/",
+     "cost": "free_partial",
+     "why": "تصميم بقوالب جاهزة — بوسترات وكاروسيل وثمبنيل",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0007",
+     "name": "أدوبي إكسبريس",
+     "url": "https://www.adobe.com/express/",
+     "cost": "free_partial",
+     "why": "تصميم بقوالب",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0009",
+     "name": "Figma",
+     "url": "https://www.figma.com/",
+     "cost": "free_partial",
+     "why": "تصميم واجهات ونماذج (خطة مجانية)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0008",
+     "name": "فيستا كريت",
+     "url": "https://create.vista.com",
+     "cost": "free_partial",
+     "why": "تصميم بقوالب",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0041",
+     "name": "PosterMyWall",
+     "url": "https://www.postermywall.com/",
+     "cost": "free_partial",
+     "why": "تصميم إعلاني",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0027",
+     "name": "فري بيك",
+     "url": "https://www.freepik.com/",
+     "cost": "free_partial",
+     "why": "قوالب وأصول تصميم",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0024",
+     "name": "أيديوجرام",
+     "url": "https://ideogram.ai/",
+     "cost": "free_partial",
+     "why": "كتابة نص عربي جوه الصورة — أهم أداة للثمبنيل العربي",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0027",
+     "name": "ريكرافت",
+     "url": "https://www.recraft.ai/",
+     "cost": "free_partial",
+     "why": "توليد وتحرير صور",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0010",
+     "name": "سموك أبس",
+     "url": "https://smartmockups.com",
+     "cost": "free_partial",
+     "why": "تصميم إعلاني",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0035",
+     "name": "كولورز",
+     "url": "https://coolors.co",
+     "cost": "free_partial",
+     "why": "توليد باليت ألوان متناسق",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش صور أو أصوات لأصحاب المكتبة",
+   "reviewed_by": "27 مسؤول الميديا",
+   "hands_to": "27 مسؤول الميديا",
+   "artifact": "بوستر + كارت OG"
+  },
+  {
+   "code": "23",
+   "name": "مسؤول المجتمع",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "work": "بلاغات واقتراحات المجتمع مصنّفة لقائمة مراجعة بشرية",
+   "outputs": "بلاغات واقتراحات مصنّفة تدخل قائمة مراجعة بشرية — مفيش نشر آلي",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "MKT-0011",
+     "name": "ميتا بزنس سويت",
+     "url": "https://business.facebook.com",
+     "cost": "free",
+     "why": "إدارة صفحة فيسبوك وإنستجرام والردود",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0012",
+     "name": "ميتريكول",
+     "url": "https://metricool.com/",
+     "cost": "free_partial",
+     "why": "جدولة المنشورات وقياس المنصات (٢٠ منشور/شهر مجانًا)",
+     "in_canonical": true
+    },
+    {
+     "eid": "BOOK-0039",
+     "name": "نماذج جوجل",
+     "url": "https://docs.google.com/forms",
+     "cost": "free",
+     "why": "نماذج واستبيانات للمجتمع",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0028",
+     "name": "نوشن",
+     "url": "https://www.notion.com",
+     "cost": "free_partial",
+     "why": "تنظيم الخطة والمهام في صفحات",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0030",
+     "name": "تريلو",
+     "url": "https://trello.com",
+     "cost": "free_partial",
+     "why": "لوحة مهام بسيطة (كانبان)",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "url": "https://gemini.google.com/",
+     "cost": "free_partial",
+     "why": "صياغة وتلخيص وترجمة — المسودة الأولى للردود والتقارير",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0006",
+     "name": "كانفا",
+     "url": "https://www.canva.com/",
+     "cost": "free_partial",
+     "why": "تصميم بقوالب جاهزة — بوسترات وكاروسيل وثمبنيل",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0010",
+     "name": "بافر",
+     "url": "https://buffer.com",
+     "cost": "free_partial",
+     "why": "جدولة نشر (٣ قنوات مجانًا)",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش رد على عضو من غير موافقة",
+   "reviewed_by": "27 مسؤول الميديا",
+   "hands_to": "27 مسؤول الميديا",
+   "artifact": "بلاغات واقتراحات مصنّفة"
+  },
+  {
+   "code": "24",
+   "name": "محلل النمو",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "work": "أرقام كل منصة وتوصيات نمو",
+   "outputs": "توصيات نمو",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "MKT-0012",
+     "name": "ميتريكول",
+     "url": "https://metricool.com/",
+     "cost": "free_partial",
+     "why": "جدولة المنشورات وقياس المنصات (٢٠ منشور/شهر مجانًا)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0037",
+     "name": "Google Analytics",
+     "url": "https://analytics.google.com/",
+     "cost": "unknown",
+     "why": "قياس زيارات الموقع",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0039",
+     "name": "Google Search Console",
+     "url": "https://search.google.com/search-console/about",
+     "cost": "unknown",
+     "why": "فهرسة الموقع وأخطاء الزحف",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0038",
+     "name": "Google Trends",
+     "url": "https://trends.google.com/",
+     "cost": "unknown",
+     "why": "معرفة المواضيع اللي الناس بتدور عليها",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0039",
+     "name": "Semrush",
+     "url": "https://www.semrush.com/",
+     "cost": "free_partial",
+     "why": "كلمات مفتاحية وتحليل منافسين (خطة مجانية)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0040",
+     "name": "Ahrefs",
+     "url": "https://ahrefs.com/",
+     "cost": "free_partial",
+     "why": "فحص روابط وبيانات SEO (خطة مجانية)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-43",
+     "name": "بريفو",
+     "url": "https://www.brevo.com/",
+     "cost": "free_partial",
+     "why": "إيميل تسويقي (٣٠٠ إيميل/يوم مجانًا)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-44",
+     "name": "بيهايف",
+     "url": "https://www.beehiiv.com/",
+     "cost": "free_partial",
+     "why": "صناعة محتوى",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش رقم مقدّر أو من غير مصدر",
+   "reviewed_by": "00 المدير العام",
+   "hands_to": "00 المدير العام",
+   "artifact": "توصيات نمو بالأرقام"
+  },
+  {
+   "code": "25",
+   "name": "الشراكات المعرفية",
+   "sector": "النشر والانتشار",
+   "engine": "الاكتشاف",
+   "work": "فرص إدراج المشروع وشراكات معرفية",
+   "outputs": "فرص إدراج مشروع",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "url": "https://www.perplexity.ai/",
+     "cost": "free_partial",
+     "why": "بحث بإجابات موثقة بالمصادر — أسرع طريق للتحقق",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "url": "https://gemini.google.com/",
+     "cost": "free_partial",
+     "why": "صياغة وتلخيص وترجمة — المسودة الأولى للردود والتقارير",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0036",
+     "name": "Google Alerts",
+     "url": "https://www.google.com/alerts",
+     "cost": "unknown",
+     "why": "تنبيه عند ظهور أي ذكر أو أداة جديدة",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0024",
+     "name": "ومضة",
+     "url": "https://www.wamda.com",
+     "cost": "free",
+     "why": "أخبار ريادة الأعمال والتمويل في المنطقة",
+     "in_canonical": true
+    },
+    {
+     "eid": "ART-0021",
+     "name": "لينكد إن",
+     "url": "https://www.linkedin.com",
+     "cost": "free_partial",
+     "why": "تواصل مهني وفرص شراكة",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-43",
+     "name": "بريفو",
+     "url": "https://www.brevo.com/",
+     "cost": "free_partial",
+     "why": "إيميل تسويقي (٣٠٠ إيميل/يوم مجانًا)",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0069",
+     "name": "جاما",
+     "url": "https://gamma.app/",
+     "cost": "free_partial",
+     "why": "عروض تقديمية من نص في دقائق",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0007",
+     "name": "جوجل بيزنس بروفايل",
+     "url": "https://www.google.com/business/",
+     "cost": "free",
+     "why": "تجارة إلكترونية",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش مراسلة جهة خارجية باسم المكتبة من غير موافقة",
+   "reviewed_by": "00 المدير العام",
+   "hands_to": "00 المدير العام",
+   "artifact": "فرص إدراج المشروع"
+  },
+  {
+   "code": "26",
+   "name": "الباحث المتعمق والناقد",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "work": "مقترح تطوير أسبوعي بأدوات مجانية بعد دورة ٥ مراحل",
+   "outputs": "مقترح تطوير أسبوعي بأدوات مجانية، بعد دورة ٥ مراحل",
+   "tools_count": 11,
+   "tools": [
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "url": "https://www.perplexity.ai/",
+     "cost": "free_partial",
+     "why": "بحث بإجابات موثقة بالمصادر — أسرع طريق للتحقق",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "url": "https://gemini.google.com/",
+     "cost": "free_partial",
+     "why": "صياغة وتلخيص وترجمة — المسودة الأولى للردود والتقارير",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0003",
+     "name": "نوتبوك إل إم (جيميناي نوتبوك)",
+     "url": "https://notebooklm.google.com",
+     "cost": "free",
+     "why": "تلخيص مستندات ومحاضرات وإجابة من الملف",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0009",
+     "name": "ديب سيك",
+     "url": "https://chat.deepseek.com/",
+     "cost": "free_partial",
+     "why": "نموذج استدلال قوي للتحليل والمراجعة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0004",
+     "name": "ChatGPT",
+     "url": "https://chatgpt.com/",
+     "cost": "free_partial",
+     "why": "محادثة عامة — الحساب مقفول حاليًا، مفيش اعتماد عليه",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0010",
+     "name": "كلود",
+     "url": "https://claude.ai",
+     "cost": "free_partial",
+     "why": "مساعد ذكاء اصطناعي عام للبحث والصياغة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0072",
+     "name": "إليست",
+     "url": "https://elicit.com/",
+     "cost": "free_partial",
+     "why": "استخراج بيانات من أوراق علمية",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0076",
+     "name": "كونسنسوس",
+     "url": "https://consensus.app/",
+     "cost": "free_partial",
+     "why": "أدلة مبنية على أوراق علمية محكمة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0075",
+     "name": "ساي سبيس",
+     "url": "https://typeset.io",
+     "cost": "free_partial",
+     "why": "بحث علمي بالذكاء الاصطناعي",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0074",
+     "name": "ريسرش رابيت",
+     "url": "https://www.researchrabbit.ai/",
+     "cost": "free_partial",
+     "why": "بحث علمي بالذكاء الاصطناعي",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-119",
+     "name": "دليل There's An AI For That",
+     "url": "https://theresanaiforthat.com/",
+     "cost": "free",
+     "why": "دليل للبحث عن أدوات AI جديدة",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش توصية بأداة غير متحققة",
+   "reviewed_by": "00 المدير العام",
+   "hands_to": "00 المدير العام",
+   "artifact": "مقترح تطوير أسبوعي"
+  },
+  {
+   "code": "27",
+   "name": "مسؤول الميديا ووسائل التواصل",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "work": "إدارة كل وسائل الإعلام والتواصل: يوتيوب وتيك توك وفيسبوك وتيليجرام وإنستجرام وأي قناة جديدة — إعداد الصور والفيديوهات والتعليقات، جدول نشر ومتابعة لكل منصة، رد على التعليقات والرسائل، وتقرير يومي للمشرف",
+   "outputs": "مسودات كاملة (نص + صورة/فيديو + منصة + توقيت) + متابعة أرقام يومية",
+   "tools_count": 20,
+   "tools": [
+    {
+     "eid": "MEDIA-0006",
+     "name": "كانفا",
+     "url": "https://www.canva.com/",
+     "cost": "free_partial",
+     "why": "تصميم بقوالب جاهزة — بوسترات وكاروسيل وثمبنيل",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0032",
+     "name": "كاب كات",
+     "url": "https://www.capcut.com/",
+     "cost": "free_partial",
+     "why": "مونتاج سريع وتقطيع الفيديو (المجاني بواترمارك)",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0045",
+     "name": "Dreamina",
+     "url": "https://dreamina.capcut.com/",
+     "cost": "free_partial",
+     "why": "توليد فيديو/صور من نص (واترمارك على المجاني)",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0024",
+     "name": "أيديوجرام",
+     "url": "https://ideogram.ai/",
+     "cost": "free_partial",
+     "why": "كتابة نص عربي جوه الصورة — أهم أداة للثمبنيل العربي",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0023",
+     "name": "أدوبي فايرفلاي",
+     "url": "https://firefly.adobe.com/",
+     "cost": "free_partial",
+     "why": "صور مجانية بلا واترمارك مع استخدام تجاري",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0062",
+     "name": "لهجاتي",
+     "url": "https://lahajati.ai/",
+     "cost": "free_partial",
+     "why": "صوت مصري طبيعي للفيديو (١٠ آلاف حرف/شهر)",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0054",
+     "name": "إيليفن لابز",
+     "url": "https://elevenlabs.io/",
+     "cost": "free_partial",
+     "why": "أصوات عالية الجودة — المجاني للاستخدام الشخصي",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0069",
+     "name": "جاما",
+     "url": "https://gamma.app/",
+     "cost": "free_partial",
+     "why": "عروض تقديمية من نص في دقائق",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0037",
+     "name": "Audacity",
+     "url": "https://www.audacityteam.org/",
+     "cost": "free",
+     "why": "تنضيف الصوت وتسجيل التعليق",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-45",
+     "name": "ريموشن",
+     "url": "https://github.com/remotion-dev/remotion",
+     "cost": "free_partial",
+     "why": "موشن جرافيك بالكود — بدون واترمارك",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-47",
+     "name": "إف إف إمبيج",
+     "url": "https://github.com/FFmpeg/FFmpeg",
+     "cost": "free",
+     "why": "قص وضغط وتحويل الفيديو والصوت",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0035",
+     "name": "بولو إيه آي",
+     "url": "https://pollo.ai/",
+     "cost": "free_partial",
+     "why": "تجميع موديلات فيديو متعددة (٢٠ كريدت مجاني)",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-215",
+     "name": "زد سكاي",
+     "url": "https://zsky.ai/create",
+     "cost": "free",
+     "why": "توليد فيديو مجاني",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0012",
+     "name": "ميتريكول",
+     "url": "https://metricool.com/",
+     "cost": "free_partial",
+     "why": "جدولة المنشورات وقياس المنصات (٢٠ منشور/شهر مجانًا)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0011",
+     "name": "ميتا بزنس سويت",
+     "url": "https://business.facebook.com",
+     "cost": "free",
+     "why": "إدارة صفحة فيسبوك وإنستجرام والردود",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0010",
+     "name": "بافر",
+     "url": "https://buffer.com",
+     "cost": "free_partial",
+     "why": "جدولة نشر (٣ قنوات مجانًا)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-45",
+     "name": "بابلر",
+     "url": "https://publer.com/",
+     "cost": "free_partial",
+     "why": "إدارة ونشر السوشيال",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "url": "https://gemini.google.com/",
+     "cost": "free_partial",
+     "why": "صياغة وتلخيص وترجمة — المسودة الأولى للردود والتقارير",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0038",
+     "name": "Google Trends",
+     "url": "https://trends.google.com/",
+     "cost": "unknown",
+     "why": "معرفة المواضيع اللي الناس بتدور عليها",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0036",
+     "name": "TikTok Academy",
+     "url": "https://ads.tiktok.com/business/learn",
+     "cost": "unknown",
+     "why": "تعلّم قواعد وترندات تيك توك",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش نشر ولا رد على أي منصة من غير موافقة المشرف",
+   "reviewed_by": "المشرف العام",
+   "hands_to": "المشرف العام",
+   "artifact": "مسودات كاملة (نص + صورة/فيديو + منصة + توقيت) + تقرير يومي"
+  },
+  {
+   "code": "28",
+   "name": "المسؤول التقني",
+   "sector": "التطوير والتشغيل",
+   "engine": "النشر",
+   "work": "مسؤول أداء المكتبة وأدواتها المجانية وصيانة النشر اليومية وتطبيق PWA والمتاجر",
+   "outputs": "خطة تقنية يومية + تقرير أداء الموقع (سرعة وأخطاء) + قائمة أدوات مجانية جديدة متحققة + حالة تطبيق PWA (تثبيت وأوفلاين) + خطة التطبيقات على المتاجر + تقرير للمشرف",
+   "tools_count": 32,
+   "tools": [
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "url": "https://github.com",
+     "cost": "free_partial",
+     "why": "المستودع والنشر والنسخ الاحتياطي وفحص الثغرات",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0017",
+     "name": "فيرسل",
+     "url": "https://vercel.com",
+     "cost": "free_partial",
+     "why": "نشر بديل بخطة مجانية — بموافقة",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0019",
+     "name": "نتليفاي",
+     "url": "https://www.netlify.com",
+     "cost": "free_partial",
+     "why": "نشر بديل بخطة مجانية — بموافقة",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0020",
+     "name": "ويب ديف",
+     "url": "https://web.dev",
+     "cost": "free",
+     "why": "مرجع أداء وإتاحة وتجربة استخدام من جوجل",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0001",
+     "name": "إم دي إن",
+     "url": "https://developer.mozilla.org",
+     "cost": "free",
+     "why": "مرجع تقني لـHTML/CSS/JS — أساس أي إصلاح",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0037",
+     "name": "مركز تعلم كلاودفلير",
+     "url": "https://www.cloudflare.com/learning/",
+     "cost": "free",
+     "why": "مرجع مجاني لأمن الشبكات وDNS وWAF",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0010",
+     "name": "بافر",
+     "url": "https://buffer.com",
+     "cost": "free_partial",
+     "why": "جدولة نشر (٣ قنوات مجانًا)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-0012",
+     "name": "ميتريكول",
+     "url": "https://metricool.com/",
+     "cost": "free_partial",
+     "why": "جدولة المنشورات وقياس المنصات (٢٠ منشور/شهر مجانًا)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MKT-43",
+     "name": "بريفو",
+     "url": "https://www.brevo.com/",
+     "cost": "free_partial",
+     "why": "إيميل تسويقي (٣٠٠ إيميل/يوم مجانًا)",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0036",
+     "name": "Google Alerts",
+     "url": "https://www.google.com/alerts",
+     "cost": "unknown",
+     "why": "تنبيه عند ظهور أي ذكر أو أداة جديدة",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0037",
+     "name": "Feedly",
+     "url": "https://feedly.com/",
+     "cost": "unknown",
+     "why": "متابعة مصادر ومدونات بشكل مستمر عبر RSS",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-119",
+     "name": "دليل There's An AI For That",
+     "url": "https://theresanaiforthat.com/",
+     "cost": "free",
+     "why": "دليل للبحث عن أدوات AI جديدة",
+     "in_canonical": true
+    },
+    {
+     "eid": "AI-128",
+     "name": "فيوتشر بيديا",
+     "url": "https://www.futurepedia.io/",
+     "cost": "free",
+     "why": "دليل أدوات AI محدث باستمرار",
+     "in_canonical": true
+    },
+    {
+     "eid": null,
+     "name": "Cloudflare Pages",
+     "url": "https://developers.cloudflare.com/pages/",
+     "cost": "free",
+     "why": "استضافة ثابتة على خطة Cloudflare المجانية",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "PWABuilder",
+     "url": "https://www.pwabuilder.com/",
+     "cost": "free",
+     "why": "مجاني — بيحوّل الـPWA لحزمة أندرويد/ويندوز/آيفون",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Workbox",
+     "url": "https://developer.chrome.com/docs/workbox",
+     "cost": "free",
+     "why": "مفتوح المصدر ومجاني — Service Worker وأوفلاين",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Tauri",
+     "url": "https://tauri.app/",
+     "cost": "free",
+     "why": "مفتوح المصدر ومجاني — تطبيق سطح مكتب صغير الحجم",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "PageSpeed Insights",
+     "url": "https://pagespeed.web.dev/",
+     "cost": "free",
+     "why": "مجاني — قياس Core Web Vitals لأي رابط",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Lighthouse",
+     "url": "https://developer.chrome.com/docs/lighthouse/overview",
+     "cost": "free",
+     "why": "مفتوح المصدر ومجاني",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Squoosh",
+     "url": "https://squoosh.app/",
+     "cost": "free",
+     "why": "مجاني — تصغير الصور من المتصفح",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "TinyPNG",
+     "url": "https://tinypng.com/",
+     "cost": "free",
+     "why": "٥٠٠ ضغطة مجانية شهريًا (API)، والموقع المجاني بحدود أقل",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "WebPageTest",
+     "url": "https://www.webpagetest.org/",
+     "cost": "free",
+     "why": "«Run free tests» — اختبارات مجانية",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Cloudflare Web Analytics",
+     "url": "https://www.cloudflare.com/web-analytics/",
+     "cost": "free",
+     "why": "مجاني وبدون كوكيز",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Google Search Console",
+     "url": "https://search.google.com/search-console/about",
+     "cost": "free",
+     "why": "مجاني — فهرسة وأخطاء الزحف",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "RealFaviconGenerator",
+     "url": "https://realfavicongenerator.net/",
+     "cost": "free",
+     "why": "مجاني — أيقونات الموقع والتطبيق",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Playwright",
+     "url": "https://playwright.dev/",
+     "cost": "free",
+     "why": "مفتوح المصدر ومجاني — اختبار آلي للموقع",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "W3C Validator",
+     "url": "https://validator.w3.org/",
+     "cost": "free",
+     "why": "مجاني — فحص صحة HTML",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Can I Use",
+     "url": "https://caniuse.com/",
+     "cost": "free",
+     "why": "مجاني — دعم المتصفحات للميزات",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "GitHub Actions",
+     "url": "https://github.com/features/actions",
+     "cost": "free",
+     "why": "مجاني للمستودعات العامة",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "UptimeRobot",
+     "url": "https://uptimerobot.com/",
+     "cost": "free",
+     "why": "خطة مجانية بـ٥٠ مراقب",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Resend",
+     "url": "https://resend.com/",
+     "cost": "free",
+     "why": "خطة مجانية ٣٠٠٠ إيميل/شهر (١٠٠/يوم)",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Cloudflare Email Routing",
+     "url": "https://developers.cloudflare.com/email-routing/",
+     "cost": "free",
+     "why": "مجاني — تحويل إيميل الدومين",
+     "in_canonical": false
+    }
+   ],
+   "never": "مفيش تغيير على الموقع أو التطبيق من غير موافقة، ومفيش أداة مدفوعة",
+   "reviewed_by": "19 الاختبار والنشر",
+   "hands_to": "19 الاختبار والنشر",
+   "artifact": "تقرير أداء + خطة تحديث PWA"
+  },
+  {
+   "code": "29",
+   "name": "المسؤول السيبراني",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "work": "مسؤول أمن الموقع والإيميل وحسابات التواصل والروابط والاعتماديات — فحص يومي وبلاغات",
+   "outputs": "تقرير أمني يومي + قائمة ثغرات مرتبة بالخطورة + بلاغات روابط وأدوات خبيثة + حالة تأمين الإيميل والسوشيال + توصيات إصلاح للمشرف",
+   "tools_count": 22,
+   "tools": [
+    {
+     "eid": "DEV-0041",
+     "name": "فيروس توتال",
+     "url": "https://www.virustotal.com",
+     "cost": "free",
+     "why": "فحص أي ملف أو رابط قبل الاعتماد عليه",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0042",
+     "name": "هاف آي بين باون",
+     "url": "https://haveibeenpwned.com",
+     "cost": "free",
+     "why": "معرفة إن كان بريد أو حساب اتسرب في اختراق",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0040",
+     "name": "أواسب",
+     "url": "https://owasp.org",
+     "cost": "free",
+     "why": "مرجع معايير أمن التطبيقات",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0037",
+     "name": "مركز تعلم كلاودفلير",
+     "url": "https://www.cloudflare.com/learning/",
+     "cost": "free",
+     "why": "مرجع مجاني لأمن الشبكات وDNS وWAF",
+     "in_canonical": true
+    },
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "url": "https://github.com",
+     "cost": "free_partial",
+     "why": "المستودع والنشر والنسخ الاحتياطي وفحص الثغرات",
+     "in_canonical": true
+    },
+    {
+     "eid": "PROD-0038",
+     "name": "changedetection.io",
+     "url": "https://www.changedetection.io/",
+     "cost": "unknown",
+     "why": "تتبّع تغيّر أي صفحة (أسعار/شروط) تلقائيًا",
+     "in_canonical": true
+    },
+    {
+     "eid": null,
+     "name": "Cloudflare Turnstile",
+     "url": "https://www.cloudflare.com/products/turnstile/",
+     "cost": "free",
+     "why": "كود مجاني بدون بطاقة — بديل الكابتشا",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Cloudflare WAF",
+     "url": "https://developers.cloudflare.com/waf/",
+     "cost": "free",
+     "why": "خطة Free فيها Free Managed Ruleset",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Cloudflare Free Plan",
+     "url": "https://www.cloudflare.com/plans/free/",
+     "cost": "free",
+     "why": "شهادة SSL مجانية + DNSSEC + حماية أساسية",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Security Headers",
+     "url": "https://securityheaders.com/",
+     "cost": "free",
+     "why": "مجاني — تقييم CSP وHSTS وباقي الهيدرز",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Mozilla Observatory",
+     "url": "https://developer.mozilla.org/en-US/observatory",
+     "cost": "free",
+     "why": "مجاني — تقييم أمني شامل للموقع",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Qualys SSL Labs",
+     "url": "https://www.ssllabs.com/ssltest/",
+     "cost": "free",
+     "why": "«This free online service» — تقييم SSL",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Google CSP Evaluator",
+     "url": "https://csp-evaluator.withgoogle.com/",
+     "cost": "free",
+     "why": "مجاني — فحص سياسة CSP",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "MXToolbox",
+     "url": "https://mxtoolbox.com/SuperTool.aspx",
+     "cost": "free",
+     "why": "فحوصات SPF وDKIM وDMARC مجانية",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "mail-tester",
+     "url": "https://www.mail-tester.com/",
+     "cost": "free",
+     "why": "مجاني — تقييم وصول الإيميل (حد الاستخدام اليومي مش ظاهر في الصفحة؛ يتأكد عند أول استخدام)",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Google Safe Browsing — Site Status",
+     "url": "https://transparencyreport.google.com/safe-browsing/search",
+     "cost": "free",
+     "why": "مجاني — هل الدومين مصنّف خطر",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "urlscan.io",
+     "url": "https://urlscan.io/about/",
+     "cost": "free",
+     "why": "«free service to scan and analyze websites»",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Verisign DNSSEC Debugger",
+     "url": "https://dnssec-debugger.verisignlabs.com/",
+     "cost": "free",
+     "why": "مجاني — التحقق من توقيع DNSSEC",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Snyk",
+     "url": "https://snyk.io/plans/",
+     "cost": "free",
+     "why": "خطة Free موجودة",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "OSV-Scanner",
+     "url": "https://google.github.io/osv-scanner/",
+     "cost": "free",
+     "why": "مفتوح المصدر ومجاني — فحص ثغرات الحزم",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "Bitwarden",
+     "url": "https://bitwarden.com/pricing/",
+     "cost": "free",
+     "why": "خطة مجانية — إدارة كلمات السر ومشاركتها بأمان",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "UptimeRobot",
+     "url": "https://uptimerobot.com/",
+     "cost": "free",
+     "why": "خطة مجانية بـ٥٠ مراقب",
+     "in_canonical": false
+    }
+   ],
+   "never": "مفيش تغيير إعدادات أمنية ولا رفع ملفات المكتبة لأي أداة فحص",
+   "reviewed_by": "المشرف العام",
+   "hands_to": "المشرف العام",
+   "artifact": "تقرير أمني + بلاغات مرتبة بالخطورة"
+  }
+ ]
+}
