@@ -20,7 +20,11 @@ name: Telegram post
 
 on:
   schedule:
+    # سطرين بإزاحة مختلفة: GitHub بيجمّع الـcron المتكرر وبيأخّره ٢٩–٣٧ دقيقة.
+    # السكربت بياخد أقدم سلوت مستحق وبيعلّمه published، ومجموعة الـconcurrency
+    # بتمنع تشغيلين متوازيين، فالتكرار مش خطر.
     - cron: '*/15 * * * *'
+    - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
     inputs:
       slot:
