@@ -1,0 +1,99 @@
+{
+ "version": 1,
+ "updated": "2026-12-25",
+ "note": "قائمة مفردات الترخيص الواحدة للمستودع كله: الفهرس الشامل ومكتبة الأدب. أي قيمة خارج القائمة دي بتفشل الفحص.",
+ "values": {
+  "CC0": {
+   "ar": "CC0 — ملك عام",
+   "free": true
+  },
+  "CC-BY": {
+   "ar": "CC-BY — إسناد",
+   "free": true
+  },
+  "CC-BY-SA": {
+   "ar": "CC-BY-SA — إسناد بالمثل",
+   "free": true
+  },
+  "CC-BY-NC": {
+   "ar": "CC-BY-NC — إسناد بلا استخدام تجاري",
+   "free": true
+  },
+  "MIT": {
+   "ar": "MIT",
+   "free": true
+  },
+  "Apache-2.0": {
+   "ar": "Apache 2.0",
+   "free": true
+  },
+  "GPL": {
+   "ar": "GPL",
+   "free": true
+  },
+  "LGPL": {
+   "ar": "LGPL",
+   "free": true
+  },
+  "public-domain": {
+   "ar": "ملك عام",
+   "free": true
+  },
+  "pd": {
+   "ar": "ملك عام (مفردة مكتبة الأدب)",
+   "free": true,
+   "alias_of": "public-domain"
+  },
+  "cc": {
+   "ar": "مشاع إبداعي — النوع غير مسجل",
+   "free": true,
+   "needs_review": true
+  },
+  "licensed": {
+   "ar": "مرخّص من الناشر",
+   "free": true
+  },
+  "read-only": {
+   "ar": "قراءة فقط — مش متاح للتحميل",
+   "free": true
+  },
+  "protected": {
+   "ar": "محمي — قراءة على المصدر",
+   "free": true
+  },
+  "proprietary-free": {
+   "ar": "مغلق المصدر بخطة مجانية",
+   "free": true
+  },
+  "unrecorded": {
+   "ar": "الترخيص غير مسجل",
+   "free": null,
+   "flag": true
+  },
+  "legacy": {
+   "ar": "غير مسجل — سجل قديم قبل 2026-12-25",
+   "free": null,
+   "flag": true
+  },
+  "BSD-2-Clause": {
+   "ar": "BSD 2-Clause",
+   "free": true
+  },
+  "BSD-3-Clause": {
+   "ar": "BSD 3-Clause",
+   "free": true
+  },
+  "MPL-2.0": {
+   "ar": "MPL 2.0",
+   "free": true
+  },
+  "ISC": {
+   "ar": "ISC",
+   "free": true
+  },
+  "Unlicense": {
+   "ar": "Unlicense (ملك عام)",
+   "free": true
+  }
+ }
+}
