@@ -285,8 +285,10 @@
    "risk": 1,
    "status": "working",
    "evidence_found": [
-    ".github/ISSUE_TEMPLATE/suggestion.yml",
-    ".github/workflows/community-intake.yml"
+    "report.html",
+    "report.js",
+    ".github/workflows/community-intake.yml",
+    ".github/ISSUE_TEMPLATE/suggestion.yml"
    ],
    "evidence_missing": []
   },

@@ -485,21 +485,29 @@
    "name": "مسؤول المجتمع",
    "sector": "النشر والانتشار",
    "engine": "التواصل",
-   "owner": "غير موجود",
-   "inputs": "اقتراحات وبلاغات الزوار",
-   "outputs": "مهام تطوير",
+   "owner": "المكتبة + نموذج بلاغ/اقتراح مباشر + قناة GitHub",
+   "inputs": "اقتراحات وبلاغات الزوار من report.html وقناة GitHub",
+   "outputs": "بلاغات واقتراحات مصنّفة تدخل قائمة مراجعة بشرية — مفيش نشر آلي",
    "risk": 1,
    "evidence": [
     {
-     "path": ".github/ISSUE_TEMPLATE/suggestion.yml",
+     "path": "report.html",
+     "proves": "working"
+    },
+    {
+     "path": "report.js",
      "proves": "working"
     },
     {
      "path": ".github/workflows/community-intake.yml",
      "proves": "working"
+    },
+    {
+     "path": ".github/ISSUE_TEMPLATE/suggestion.yml",
+     "proves": "working"
     }
    ],
-   "note": "نموذج اقتراح على GitHub + استقبال آلي بتعليق ووسم."
+   "note": "المسار الحقيقي: report.html + report.js بيرفعوا البلاغ/الاقتراح على Firestore (مجموعة reports) بحدود ٣ لكل نوع لكل متصفح و١٠ دقايق بين الرسائل، والزائر بيشوف ردود فريقه على بلاغاته. وفي ممر تاني على GitHub: نموذج اقتراح بوسم community واستقبال آلي بيرد بمعيار القبول. مفيش نشر آلي — كل حاجة بتدخل مراجعة بشرية."
   },
   {
    "code": "24",
