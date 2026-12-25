@@ -117,10 +117,23 @@ def main(argv):
     new = build()
     old = io.open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
     if check:
-        if new != old:
-            print('FAIL downloads page is out of date')
+        # بنقارن الكروت نفسها، مش الصفحة كلها: خطوات تانية في الـchain بتضيف
+        # بلوك «تابعنا» ووسوم PWA والعدّاد بعد المولّد، فالمقارنة الكاملة
+        # كانت هتفشل دايمًا حتى لو الكروت صح.
+        missing = []
+        data = json.load(io.open('data/downloads.json', encoding='utf-8'))
+        for item in data['files']:
+            path = os.path.join('downloads', item['file'])
+            size = human(os.path.getsize(path)) if os.path.exists(path) else ''
+            for needle in (item['name'], item['file'], size):
+                if needle and needle not in old:
+                    missing.append('%s: %s' % (item['file'], needle))
+        if 'qr-library.png' not in old:
+            missing.append('QR block')
+        if missing:
+            print('FAIL downloads page is out of date: %s' % '; '.join(missing[:5]))
             return 1
-        print('PASS downloads page matches data/downloads.json')
+        print('PASS downloads page carries every file in data/downloads.json')
         return 0
     io.open(OUT, 'w', encoding='utf-8').write(new)
     print('wrote %s' % OUT)
