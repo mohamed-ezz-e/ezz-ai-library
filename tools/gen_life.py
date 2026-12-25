@@ -333,10 +333,20 @@ def build_authorities():
                 body, path='life/authorities.html')
 
 os.makedirs(OUT, exist_ok=True)
-io.open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(build_index())
+from chain_post import post as _post, preserve_og as _keep_og
+
+
+def _w(name, html_text):
+    path = os.path.join(OUT, name)
+    old = io.open(path, encoding='utf-8').read() if os.path.exists(path) else None
+    out = _post(html_text, '%s/%s' % (OUT, name))
+    io.open(path, 'w', encoding='utf-8').write(_keep_og(out, old))
+
+
+_w('index.html', build_index())
 for s in SUBS:
-    io.open(os.path.join(OUT, '%s.html' % s['key']), 'w', encoding='utf-8').write(build_sub(s))
-io.open(os.path.join(OUT, 'search.html'), 'w', encoding='utf-8').write(build_search())
-io.open(os.path.join(OUT, 'guide.html'), 'w', encoding='utf-8').write(build_guide())
-io.open(os.path.join(OUT, 'authorities.html'), 'w', encoding='utf-8').write(build_authorities())
+    _w('%s.html' % s['key'], build_sub(s))
+_w('search.html', build_search())
+_w('guide.html', build_guide())
+_w('authorities.html', build_authorities())
 print('wrote %d files in %s/ (%d services, %d subsections)' % (len(SUBS) + 4, OUT, len(SVCS), len(SUBS)))

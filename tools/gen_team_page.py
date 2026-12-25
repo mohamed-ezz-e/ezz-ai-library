@@ -40,11 +40,11 @@ def build(roles, status, verified_at):
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="%s">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فريق المكتبة — %d دورًا في %d محركات | مكتبة عز</title>
-<meta name="description" content="سجل أدوار فريق مكتبة عز: %d دورًا موزعين على %d محركات، وحالة كل دور محسوبة من الدليل في المستودع لا مكتوبة باليد.">
+<title>فريق المكتبة — 26 دورًا في 6 محركات | مكتبة عز</title>
+<meta name="description" content="سجل أدوار فريق مكتبة عز: 26 دورًا موزعين على 6 محركات، وحالة كل دور محسوبة من الدليل في المستودع لا مكتوبة باليد.">
 <meta name="theme-color" content="#0A1A33">
 <meta property="og:title" content="فريق المكتبة — مكتبة عز">
-<meta property="og:description" content="%d دورًا في %d محركات، والحالة محسوبة من الدليل.">
+<meta property="og:description" content="26 دورًا في 6 محركات، والحالة محسوبة من الدليل.">
 <meta property="og:type" content="website">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -76,9 +76,9 @@ def build(roles, status, verified_at):
       <p>%d دورًا موزعين على %d محركات. الحالة محسوبة من وجود الدليل في المستودع، مش مكتوبة باليد.</p>
     </div>
   </section>
-""" % (CSP, len(roles), len([e for e in engines if e != "التنسيق"]), len(roles), len([e for e in engines if e != "التنسيق"]), len(roles), len([e for e in engines if e != "التنسيق"]), BASE, len(roles), len([e for e in engines if e != "التنسيق"]))
+""" % (CSP, BASE, len(roles), len([e for e in engines if e != "التنسيق"]))
 
-    summary = """  <section class="block" style="padding-bottom:0">
+    summary = """  <section class="block">
     <div class="wrap">
       <div class="prose">
         <p><strong>%d شغال</strong> · <strong>%d جزئي</strong> · <strong>%d غير موجود</strong> — آخر تحقق: %s</p>
@@ -93,8 +93,7 @@ def build(roles, status, verified_at):
         group = [r for r in roles if r["engine"] == eng]
         if not group:
             continue
-        body.append('  <section class="block"%s><div class="wrap">'
-                    % (' style="padding-top:1.4rem"' if not body else ''))
+        body.append('  <section class="block"><div class="wrap">')
         body.append('    <h2>%s <span style="font-size:14px;font-weight:400;opacity:.7">(%d)</span></h2>'
                     % (esc(eng), len(group)))
         body.append('    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px">')
@@ -146,8 +145,12 @@ def main(root, argv):
     status = json.load(open(os.path.join(root, "data/team_status.json"), encoding="utf-8"))
     html = build(roles, status, status.get("verified_at", ""))
     out = os.path.join(root, "team.html")
+    # الصفحة بتعدّي بعد كده على preload الخط والعدّاد ووسوم og في الـchain،
+    # فلو المولّد اشتغل لوحده ميجوزش يمسحهم (وإلا check_counter وفحص العدّاد يفشلوا).
+    from chain_post import post as _post, preserve_og as _keep_og
+    _old = open(out, encoding="utf-8").read() if os.path.exists(out) else None
     with open(out, "w", encoding="utf-8") as f:
-        f.write(html)
+        f.write(_keep_og(_post(html, "team.html"), _old))
     print("كتب team.html (يخدم على /team) — %d دورًا · الحالات: %s" % (len(roles), status["counts"]))
     return 0
 

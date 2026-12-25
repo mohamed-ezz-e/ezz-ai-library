@@ -734,15 +734,24 @@ def main(argv):
     pages['lit.css'] = CSS + ASSIST_CSS
     pages['lit.js'] = JS
     pages['lit-assistant.js'] = ASSIST_JS
+    # الصفحات اللي بتتولد هنا بتعدّي بعدها على preload_fonts وinject_counter في الـchain.
+    # فالمقارنة لازم تكون مع الشكل النهائي (post) مش مع المخرج الخام — وإلا الإنذار
+    # بيطلع كاذب بعد كل chain حقيقي، والناس بتتعلم تتجاهل الأحمر.
+    from chain_post import post, norm
     bad = []
     for rel, content in pages.items():
         p = os.path.join(OUT, rel)
         old = open(p, encoding='utf-8').read() if os.path.exists(p) else None
+        if rel.endswith('.html'):
+            content = post(content, '%s/%s' % (OUT, rel))
+            if old is not None and norm(old) == norm(content):
+                continue          # نفس المحتوى؛ الفرق بس إضافات الـchain
         if old != content:
             bad.append(rel)
             if not check:
+                from chain_post import preserve_og
                 os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
-                open(p, 'w', encoding='utf-8').write(content)
+                open(p, 'w', encoding='utf-8').write(preserve_og(content, old))
     if check and bad:
         print('OUT OF DATE: %s' % ', '.join(bad[:8]))
         return 1
