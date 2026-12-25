@@ -136,6 +136,15 @@ def build(root):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     per_page = data_lastmods(root)
+    # تاريخ آخر تعديل فعلي للصفحة (data/page_dates.json) بياخد الأولوية على
+    # تاريخ البيانات: ده اللي بيتغير لما الصفحة نفسها تتغير.
+    try:
+        _pd = json.load(open(os.path.join(root, 'data', 'page_dates.json'), encoding='utf-8'))
+        for _rel, _rec in (_pd.get('pages') or {}).items():
+            if _rec.get('date'):
+                per_page[_rel] = _rec['date']
+    except Exception:
+        pass
     for rel in collect(root):
         relposix = rel.replace(os.sep, '/')
         # a page with data behind it carries its data's date; a static page

@@ -77,7 +77,7 @@ def build(roles, status, verified_at):
       <p>%d دورًا موزعين على %d محركات. الحالة محسوبة من وجود الدليل في المستودع، مش مكتوبة باليد.</p>
     </div>
   </section>
-""" % (CSP, len(roles), len([e for e in engines if e != "التنسيق"]), len(roles), len([e for e in engines if e != "التنسيق"]), len(roles), len([e for e in engines if e != "التنسيق"]), BASE, len(roles), len([e for e in engines if e != "التنسيق"]))
+""" % (CSP, len(roles), len(engines), len(roles), len(engines), len(roles), len(engines), BASE, len(roles), len(engines))
 
     summary = """  <section class="block">
     <div class="wrap">
