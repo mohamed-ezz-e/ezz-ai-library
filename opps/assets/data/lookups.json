@@ -541,6 +541,11 @@
    "id": "paid",
    "ar": "مدفوع",
    "en": "Paid"
+  },
+  {
+   "id": "undisclosed",
+   "ar": "غير معلن على المصدر",
+   "en": "Not published"
   }
  ],
  "organizations": [
@@ -863,6 +868,22 @@
    "type": "intl",
    "country": "gb",
    "url": "https://learnenglish.britishcouncil.org/"
+  },
+  {
+   "id": "million-programmers",
+   "ar": "المبادرة الوطنية «مليون مبرمج» (وزارة الشباب والرياضة ومؤسسة مصر الخير)",
+   "en": "One Million Programmers — national initiative",
+   "type": "gov",
+   "country": "eg",
+   "url": "https://www.1million-programmers-eg.com/"
+  },
+  {
+   "id": "emys",
+   "ar": "وزارة الشباب والرياضة — بوابة التطبيقات",
+   "en": "Ministry of Youth and Sports — applications portal",
+   "type": "gov",
+   "country": "eg",
+   "url": "https://apps.emys.gov.eg/"
   }
  ],
  "sources": [
@@ -1169,6 +1190,38 @@
    "url": "https://learnenglish.britishcouncil.org/frequently-asked-questions",
    "publisher_ar": "المجلس الثقافي البريطاني",
    "checked": "2026-12-24"
+  },
+  {
+   "id": "src-million-programmers",
+   "class": "A",
+   "title_ar": "الموقع الرسمي للمبادرة الوطنية مليون مبرمج — برامج المبادرة",
+   "url": "https://www.1million-programmers-eg.com/programs",
+   "publisher_ar": "المبادرة الوطنية (مليون مبرمج)",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "src-nti-sha",
+   "class": "A",
+   "title_ar": "أكاديمية الأبطال الخارقين للأمن السيبراني — المعهد القومي للاتصالات",
+   "url": "https://www.nti.sci.eg/sha/",
+   "publisher_ar": "المعهد القومي للاتصالات (NTI)",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "src-emys-ai-brains",
+   "class": "A",
+   "title_ar": "صفحة برنامج الذكاء الاصطناعي Ai Brains — بوابة تطبيقات وزارة الشباب والرياضة",
+   "url": "https://apps.emys.gov.eg/applications/83",
+   "publisher_ar": "وزارة الشباب والرياضة",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "src-edf-tech-skills",
+   "class": "A",
+   "title_ar": "صفحة المهارات التكنولوجية ومبادرة مليون رخصة دولية — صندوق تطوير التعليم",
+   "url": "https://edf.edu.eg/ar/projects/technology-skills",
+   "publisher_ar": "صندوق تطوير التعليم",
+   "checked": "2026-12-25"
   }
  ]
 }
