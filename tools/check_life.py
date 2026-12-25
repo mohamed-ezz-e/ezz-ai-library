@@ -63,6 +63,30 @@ for r in REMOVED:
         if r['id'] in t or r['url'] in t:
             fails.append('%s.html: الخدمة المشالة %s لسه ظاهرة' % (page, r['id']))
 
+# --- بوابة الجهات: خدمة جهتها مش موجودة، أو جهة معروضة بلا بيانات تواصل متحققة ---
+AUT = {a['id']: a for a in json.load(io.open(os.path.join(ROOT, 'data/life_authorities.json'),
+                                             encoding='utf-8'))['authorities']}
+PLACEHOLDER = ('الجهة لا تنشر', 'لا تنشر', 'غير متاح')
+
+
+def real(v):
+    v = (v or '').strip()
+    return bool(v) and not any(v.startswith(x) for x in PLACEHOLDER)
+
+
+for s in SVCS:
+    a = s.get('authority')
+    if not a:
+        continue
+    if a not in AUT:
+        fails.append('%s: الجهة %s مش موجودة في ملف الجهات' % (s['id'], a))
+        continue
+    rec = AUT[a]
+    if not rec.get('verified'):
+        fails.append('%s: الجهة %s بلا تاريخ تحقق' % (s['id'], a))
+    if not any(real(rec.get(k)) for k in ('hotline', 'service_lines', 'email', 'address', 'complaints')):
+        fails.append('%s: الجهة %s معروضة على الكارت ومفيهاش أي بيانات تواصل متحققة' % (s['id'], a))
+
 if fails:
     print('FAIL قسم دليل الخدمات: %d مشكلة' % len(fails))
     for f in fails:
