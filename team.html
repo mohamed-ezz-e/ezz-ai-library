@@ -41,7 +41,7 @@
       <p>26 دورًا موزعين على 6 محركات. الحالة محسوبة من وجود الدليل في المستودع، مش مكتوبة باليد.</p>
     </div>
   </section>
-  <section class="block">
+  <section class="block" style="padding-bottom:0">
     <div class="wrap">
       <div class="prose">
         <p><strong>21 شغال</strong> · <strong>1 جزئي</strong> · <strong>4 غير موجود</strong> — آخر تحقق: 2026-12-25</p>
@@ -49,7 +49,7 @@
       </div>
     </div>
   </section>
-  <section class="block"><div class="wrap">
+  <section class="block" style="padding-top:1.4rem"><div class="wrap">
     <h2>التنسيق <span style="font-size:14px;font-weight:400;opacity:.7">(1)</span></h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px">
       <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
@@ -57,7 +57,7 @@
           <h3 style="margin:0;font-size:16px">المدير العام <span style="opacity:.6;font-size:13px">00</span></h3>
           <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">التنسيق بقى مفروض آليًا مش بالكلام: daily_cap.py بيمنع أي يوم يعدّي ٢٥ سجلًا وبيرفض أي سجل جديد بلا reviewed_by، وworkflow بيفشل الـPR لو اتعدّى. pending_review.py لسه على ٨ أقسام حساسة بس — المراجعة البشرية على الباقي بتيجي من reviewed_by.</p>
+        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">التنسيق بقى مفروض آليًا مش بالكلام: daily_cap.py بيمنع أي يوم يعدّي ٢٥ سجلًا، وبيرفض أي سجل جديد من ٢٥ ديسمبر بلا إثبات مراجعة رباعي (اسم المراجع، تاريخ المراجعة، المصدر اتفتح، الرقم اتطابق) — والختم مش بيحصل تلقائيًا أبدًا. pending_review.py لسه على ٨ أقسام حساسة بس.</p>
         <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: المشرف العام (main) + طبقة تنسيق فوق المحركات الستة<br>خطورة: متوسط<br>الدليل: tools/daily_cap.py, .github/workflows/daily-cap.yml, tools/pending_review.py, tools/chain.py</div>
       </article>
     </div>
@@ -307,6 +307,7 @@
     </div>
   </div>
 </footer>
+<script src="a11y.js" defer></script>
 <script src="count.js" defer></script>
 </body>
 </html>

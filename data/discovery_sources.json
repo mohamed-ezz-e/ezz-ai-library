@@ -49,40 +49,36 @@
    "enabled": true
   },
   {
-   "id": "daad",
-   "name": "DAAD",
-   "url": "https://www.daad.de/en/sitemap.xml",
-   "type": "sitemap",
-   "scope": "global",
-   "section_hint": "SCH",
-   "enabled": true
-  },
-  {
    "id": "rwaq",
    "name": "رواق — المنصة العربية للتعليم المفتوح",
-   "url": "https://www.rwaq.org/sitemap.xml",
+   "url": "https://rwaq.org/course-sitemap.xml",
    "type": "sitemap",
    "scope": "arabic",
    "section_hint": "CRS",
-   "enabled": true
-  },
-  {
-   "id": "maharatech",
-   "name": "مهارة تك — وزارة الاتصالات",
-   "url": "https://www.maharatech.gov.eg/sitemap.xml",
-   "type": "sitemap",
-   "scope": "arabic",
-   "section_hint": "CRS",
-   "enabled": true
+   "enabled": true,
+   "note": "sitemapindex اتفرّع لـcourse-sitemap (١٤٢ مسارًا) — ٢٥ ديسمبر ٢٠٢٦"
   },
   {
    "id": "almentor",
    "name": "المعرفة — almentor",
-   "url": "https://www.almentor.net/sitemap.xml",
+   "url": "https://www.almentor.net/sitemap-courses.xml",
    "type": "sitemap",
    "scope": "arabic",
    "section_hint": "CRS",
-   "enabled": true
+   "enabled": true,
+   "note": "الابن sitemap-courses من الـindex (١٤١٠ مسارًا) — ٢٥ ديسمبر ٢٠٢٦"
+  }
+ ],
+ "_removed": [
+  {
+   "id": "daad",
+   "why": "sitemap.xml بيرجع 302 على daad-interim.de/de (صفحة الرئيسية) — مفيش sitemap",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "maharatech",
+   "why": "sitemap.xml بيرجع 303 على الصفحة الرئيسية HTML (Moodle) — مفيش sitemap",
+   "checked": "2026-12-25"
   }
  ]
 }

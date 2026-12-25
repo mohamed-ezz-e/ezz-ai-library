@@ -102,6 +102,39 @@ def parse_sitemap(xml_text):
     return [(loc.strip(), "") for loc in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml_text)]
 
 
+def is_sitemap_index(xml_text):
+    return "<sitemapindex" in xml_text[:2000]
+
+
+def looks_like_html(body):
+    head = body[:400].lstrip().lower()
+    return head.startswith("<!doctype html") or head.startswith("<html")
+
+
+def expand_sitemap(url, fetcher, depth=1, limit=12):
+    """sitemapindex بيرجّع صفحات sitemap مش محتوى — بنفكّه مستوى واحد."""
+    try:
+        body = fetcher(url)
+    except Exception:
+        return []
+    if looks_like_html(body):
+        return []
+    if not is_sitemap_index(body):
+        return parse_sitemap(body)
+    if depth <= 0:
+        return []
+    out = []
+    for child, _ in parse_sitemap(body)[:limit]:
+        try:
+            cbody = fetcher(child)
+        except Exception:
+            continue
+        if looks_like_html(cbody) or is_sitemap_index(cbody):
+            continue
+        out.extend(parse_sitemap(cbody))
+    return out
+
+
 def parse_html(html_text, base):
     p = Links()
     try:
@@ -174,7 +207,7 @@ def check_sources(sources, fetcher):
         try:
             raw = fetcher(s["url"])
             kind = s.get("type", "rss")
-            items = parse_rss(raw) if kind == "rss" else parse_sitemap(raw) if kind == "sitemap" \
+            items = parse_rss(raw) if kind == "rss" else expand_sitemap(s["url"], fetcher) if kind == "sitemap" \
                 else parse_html(raw, s["url"])
             if not items:
                 bad.append((s["id"], "مصدر بيرجع صفر عناصر"))
