@@ -3,7 +3,7 @@
  "note": "حالة محسوبة من وجود الأدلة في المستودع. ممنوع تعديلها باليد.",
  "verified_at": "2026-12-25",
  "counts": {
-  "working": 23,
+  "working": 25,
   "partial": 1,
   "missing": 4
  },
@@ -333,6 +333,31 @@
    "evidence_found": [
     "data/media/media_plan.json",
     "data/media/daily_report_template.md",
+    "data/role_tools.json"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "28",
+   "name": "المسؤول التقني",
+   "engine": "النشر",
+   "risk": 2,
+   "status": "working",
+   "evidence_found": [
+    "data/ops/tech_plan.json",
+    "data/role_tools.json"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "29",
+   "name": "المسؤول السيبراني",
+   "engine": "التحقق",
+   "risk": 2,
+   "status": "working",
+   "evidence_found": [
+    "data/ops/security_plan.json",
+    "data/ops/security_checklist.md",
     "data/role_tools.json"
    ],
    "evidence_missing": []
