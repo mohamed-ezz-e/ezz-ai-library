@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss: https://abacus.jasoncameron.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>البحث في دليل الخدمات — مكتبة عز</title>
 <meta name="description" content="بحث وتصفية في خدمات دليل الخدمات اليومية.">
@@ -27,4 +27,5 @@ function render(){var t=(q.value||"").trim(),s=fs.value,a=fa.value;var r=S.filte
 q.addEventListener("input",render);fs.addEventListener("change",render);fa.addEventListener("change",render);render();
 </script>
 <script src="../a11y.js" defer></script>
+<script src="../count.js" defer></script>
 </body></html>
