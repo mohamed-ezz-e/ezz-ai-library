@@ -39,20 +39,26 @@ def today():
 
 
 def fetch_snapshot(url, timeout=25):
-    """يرجّع (evidence_url, date) أو (None, None). بيرمي استثناء لو الشبكة رفضت."""
+    """يرجّع (evidence_url, date, status).
+
+    status هو كود حالة النسخة المؤرشفة. **200 بس** بتتحسب دليل.
+    204 (صفحة فاضية/تحويل) و301/302 (تحويل) و404 مش دليل على محتوى —
+    بنسجّلها كـweak وما بتظهرش على البطاقة.
+    """
     q = API % urllib.parse.quote(url, safe='')
     req = urllib.request.Request(q, headers={'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         data = json.loads(r.read(200000).decode('utf-8', 'replace'))
     snap = ((data or {}).get('archived_snapshots') or {}).get('closest') or {}
     if not snap.get('available'):
-        return None, None
+        return None, None, None
     ts = str(snap.get('timestamp') or '')
     u = snap.get('url') or ''
+    status = str(snap.get('status') or '')
     if not u or len(ts) < 8:
-        return None, None
+        return None, None, status or None
     date = '%s-%s-%s' % (ts[0:4], ts[4:6], ts[6:8])
-    return u.replace('http://web.archive.org', 'https://web.archive.org'), date
+    return u.replace('http://web.archive.org', 'https://web.archive.org'), date, status
 
 
 def target(rec):
@@ -60,6 +66,7 @@ def target(rec):
 
 
 def candidates(canon, only_missing=True):
+    """only_missing=True: اللي لسه مالوش دليل. False: اللي عنده دليل بالفعل (لإعادة التحقق)."""
     out = []
     for e in canon.get('entries', []):
         rec = (e.get('views') or {}).get('catalog')
@@ -70,6 +77,8 @@ def candidates(canon, only_missing=True):
             continue
         if only_missing and rec.get('evidence_url'):
             continue
+        if not only_missing and not rec.get('evidence_url'):
+            continue
         out.append((e.get('eid'), rec, u))
     return out
 
@@ -78,30 +87,39 @@ def run(root, limit, delay, dry, only_missing=True, fetch=fetch_snapshot, sleep=
     path = os.path.join(root, 'data/canonical.json')
     canon = json.load(open(path, encoding='utf-8'))
     todo = candidates(canon, only_missing)[:limit]
-    got = none = failed = 0
+    got = weak = none = failed = 0
     day = today()
     for eid, rec, u in todo:
         try:
-            ev, date = fetch(u)
+            ev, date, status = fetch(u)
         except Exception as exc:  # شبكة/429 — بنوقف الدفعة بدل ما نلف على الأخطاء
             print('توقف عند %s: %s' % (eid, str(exc)[:100]))
             failed += 1
             break
-        if ev:
+        rec['evidence_checked'] = day
+        if ev and status == '200':
             rec['evidence_url'] = ev
             rec['evidence_date'] = date
+            rec['evidence_status'] = '200'
+            rec.pop('evidence_weak', None)
             got += 1
         else:
             rec.pop('evidence_url', None)
             rec.pop('evidence_date', None)
-            none += 1
-        rec['evidence_checked'] = day
+            if status:
+                rec['evidence_status'] = status
+                rec['evidence_weak'] = status      # نسخة موجودة بس مش محتوى
+                weak += 1
+            else:
+                rec.pop('evidence_status', None)
+                rec.pop('evidence_weak', None)
+                none += 1
         sleep(delay)
     if not dry:
         json.dump(canon, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('اتفحص %d · دليل مؤرشف %d · بلا نسخة %d · أخطاء %d%s'
-          % (len(todo) - failed, got, none, failed, ' (تجربة بلا كتابة)' if dry else ''))
-    return got, none, failed
+    print('اتفحص %d · دليل 200 %d · نسخة ضعيفة (204/301/302/404) %d · بلا نسخة %d · أخطاء %d%s'
+          % (len(todo) - failed, got, weak, none, failed, ' (تجربة بلا كتابة)' if dry else ''))
+    return got, weak, none, failed
 
 
 def report(root):
@@ -130,15 +148,15 @@ def selftest():
 
     def fake_fetch(u):
         if 'a.test' in u:
-            return 'https://web.archive.org/web/20260101000000/https://a.test/x', '2026-01-01'
-        return None, None
+            return 'https://web.archive.org/web/20260101000000/https://a.test/x', '2026-01-01', '200'
+        return None, None, None
 
     import tempfile
     root = tempfile.mkdtemp()
     os.makedirs(os.path.join(root, 'data'))
     json.dump(canon, open(os.path.join(root, 'data/canonical.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    got, none, failed = run(root, 10, 0, False, fetch=fake_fetch, sleep=lambda s: None)
-    assert (got, none, failed) == (1, 1, 0), (got, none, failed)
+    got, weak, none, failed = run(root, 10, 0, False, fetch=fake_fetch, sleep=lambda s: None)
+    assert (got, weak, none, failed) == (1, 0, 1, 0), (got, weak, none, failed)
     d = json.load(open(os.path.join(root, 'data/canonical.json'), encoding='utf-8'))
     by = {e['eid']: e['views']['catalog'] for e in d['entries']}
     assert by['A-1']['evidence_url'].endswith('/https://a.test/x')
@@ -151,8 +169,21 @@ def selftest():
     # خطأ شبكة بيوقف الدفعة بدل ما يلف
     def boom(u):
         raise urllib.error.HTTPError(u, 429, 'rate', None, None)
-    got2, none2, failed2 = run(root, 10, 0, True, fetch=boom, sleep=lambda s: None)
-    assert failed2 == 1 and got2 == 0, (got2, none2, failed2)
+    got2, weak2, none2, failed2 = run(root, 10, 0, True, fetch=boom, sleep=lambda s: None)
+    assert failed2 == 1 and got2 == 0, (got2, weak2, none2, failed2)
+
+    # نسخة 204 مش دليل — بتتسجل weak وتتشال من البطاقة
+    root2 = tempfile.mkdtemp()
+    os.makedirs(os.path.join(root2, 'data'))
+    json.dump({'entries': [{'eid': 'B-1', 'views': {'catalog': {'url': 'https://c.test/z',
+                                                                  'evidence_url': 'https://old', 'evidence_date': '2020-01-01'}}}]},
+              open(os.path.join(root2, 'data/canonical.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    got3, weak3, none3, _ = run(root2, 5, 0, False,
+                                fetch=lambda u: ('https://web.archive.org/web/2026/https://c.test/z', '2026-01-01', '204'),
+                                only_missing=False, sleep=lambda s: None)
+    rec3 = json.load(open(os.path.join(root2, 'data/canonical.json'), encoding='utf-8'))['entries'][0]['views']['catalog']
+    assert (got3, weak3) == (0, 1), (got3, weak3)
+    assert 'evidence_url' not in rec3 and rec3.get('evidence_weak') == '204', rec3
     print('selftest OK — بيسجّل الدليل والمحاولة، ومايكتبش دليل وهمي، وبيوقف عند 429')
     return 0
 
@@ -165,7 +196,10 @@ def main(root, argv):
         return 0
     limit = int(argv[argv.index('--limit') + 1]) if '--limit' in argv else DEFAULT_LIMIT
     delay = float(argv[argv.index('--delay') + 1]) if '--delay' in argv else DEFAULT_DELAY
-    run(root, limit, delay, '--dry-run' in argv, '--refresh' not in argv)
+    if '--recheck' in argv:
+        run(root, limit, delay, '--dry-run' in argv, only_missing=False)
+    else:
+        run(root, limit, delay, '--dry-run' in argv, only_missing=True)
     return 0
 
 
