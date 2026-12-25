@@ -1,0 +1,64 @@
+name: تحديث دليل التحقق والترخيص
+
+# الخدمات الخارجية (Wayback وGitHub API) مش مكانها في chain.py: أي 429 هناك هيوقّع النشر.
+# هنا: دفعات صغيرة (40 سجل) كل ساعة، بتكمّل من حيث وقفت، والنتيجة PR للمراجعة.
+# لو الخدمة رفضت أو الطابور خلص، التشغيل بينجح بهدوء — الموقع مايتأثرش بحال من الأحوال.
+
+on:
+  schedule:
+    - cron: "20 * * * *"   # كل ساعة: ٤٠ سجل/تشغيل. لو المنفّذ شاف رفض متكرر (429) نرجّعه كل ٣ ساعات.
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "عدد السجلات في التشغيل"
+        default: "40"
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: evidence-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: قبل — تغطية الدليل والترخيص
+        run: |
+          python3 tools/archive_evidence.py . --report
+          python3 tools/license_probe.py . --report
+
+      - name: دفعة دليل التحقق (Wayback)
+        continue-on-error: true
+        run: python3 tools/archive_evidence.py . --limit "${{ inputs.limit || '40' }}" --delay 1.2
+
+      - name: دفعة الترخيص (GitHub API)
+        continue-on-error: true
+        run: python3 tools/license_probe.py . --limit "${{ inputs.limit || '40' }}" --delay 0.6
+
+      - name: بعد — تغطية الدليل والترخيص
+        run: |
+          python3 tools/archive_evidence.py . --report
+          python3 tools/license_probe.py . --report
+
+      - name: PR بالتغيير
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "دفعة دليل التحقق والترخيص"
+          title: "دفعة آلية: دليل التحقق والترخيص"
+          body: |
+            تشغيل آلي لـ`archive_evidence.py` و`license_probe.py` (دفعة ٤٠ سجلًا).
+            التغيير إضافي بحت: `evidence_url`/`evidence_date`/`evidence_status` و`license`/`license_source`.
+            السجل اللي مالوش نسخة أرشيف بحالة 200 أو مالوش ملف رخصة **مايتغيّرش**.
+          branch: data/evidence-refresh
+          delete-branch: true
+          labels: data
