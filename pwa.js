@@ -1,0 +1,125 @@
+/* مكتبة عز — تثبيت التطبيق (PWA)
+   - بيسجّل الـservice worker عشان الموقع يفتح أوفلاين.
+   - بيوري زرار تثبيت لطيف على أندرويد/كروم لما المتصفح يسمح.
+   - على آيفون/آيباد (مفيش beforeinstallprompt) بيوري تعليمات قصيرة مرة واحدة.
+   - لو الموقع مفتوح أصلًا كتطبيق مثبّت، مفيش أي حاجة بتظهر.
+   ملف واحد لكل الصفحات، ومفيش أي طلب خارجي. */
+(function () {
+  'use strict';
+  if (!('serviceWorker' in navigator) && !window.matchMedia) return;
+
+  var STANDALONE = false;
+  try {
+    STANDALONE = window.matchMedia('(display-mode: standalone)').matches ||
+                 window.navigator.standalone === true;
+  } catch (e) { STANDALONE = false; }
+
+  // 1) service worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js', {scope: '/'}).catch(function () {});
+    });
+  }
+
+  if (STANDALONE) return;
+
+  var KEY_IOS = 'ezz-ios-hint-at';
+  var KEY_HIDE = 'ezz-install-hide-at';
+  var DAY = 86400000;
+
+  function daysAgo(key) {
+    try {
+      var v = parseInt(localStorage.getItem(key) || '0', 10);
+      if (!v) return Infinity;
+      return (Date.now() - v) / DAY;
+    } catch (e) { return Infinity; }
+  }
+  function remember(key) {
+    try { localStorage.setItem(key, String(Date.now())); } catch (e) {}
+  }
+
+  function css() {
+    if (document.getElementById('ezz-pwa-css')) return;
+    var s = document.createElement('style');
+    s.id = 'ezz-pwa-css';
+    s.textContent =
+      '.ezz-pwa{position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:520px;margin:auto;' +
+      'background:#0A1A33;color:#fff;border:1px solid rgba(200,164,92,.55);border-radius:14px;' +
+      'padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;' +
+      'font-family:inherit;font-size:14px;line-height:1.6;box-shadow:0 10px 30px rgba(10,26,51,.35)}' +
+      '.ezz-pwa b{font-size:15px}' +
+      '.ezz-pwa .ezz-pwa-txt{flex:1 1 200px;min-width:160px}' +
+      '.ezz-pwa button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 14px;cursor:pointer}' +
+      '.ezz-pwa .ezz-yes{background:#C8A45C;color:#0A1A33}' +
+      '.ezz-pwa .ezz-no{background:transparent;color:#C8A45C;border:1px solid rgba(200,164,92,.5)}' +
+      '.ezz-pwa small{display:block;opacity:.8;font-size:12.5px;margin-top:3px}';
+    document.head.appendChild(s);
+  }
+
+  function bar(html, onYes, yesLabel, onNo, noLabel) {
+    css();
+    var el = document.createElement('div');
+    el.className = 'ezz-pwa';
+    el.setAttribute('role', 'region');
+    el.setAttribute('aria-label', 'تثبيت تطبيق مكتبة عز');
+    el.innerHTML = html;
+    var yes = el.querySelector('.ezz-yes');
+    var no = el.querySelector('.ezz-no');
+    if (yes && onYes) yes.addEventListener('click', function () { onYes(el); });
+    if (no && onNo) { no.textContent = noLabel || 'مش دلوقتي'; no.addEventListener('click', function () { onNo(el); }); }
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function remove(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
+
+  // 2) أندرويد / كروم
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    if (daysAgo(KEY_HIDE) < 14) return;
+    e.preventDefault();
+    deferred = e;
+    if (document.querySelector('.ezz-pwa')) return;
+    bar(
+      '<div class="ezz-pwa-txt"><b>ثبّت المكتبة على موبايلك</b>' +
+      '<small>تفتح من الشاشة الرئيسية زي أي تطبيق، وتشتغل أوفلاين للصفحات اللي زرتها.</small></div>' +
+      '<button class="ezz-yes" type="button">ثبّت</button>' +
+      '<button class="ezz-no" type="button">مش دلوقتي</button>',
+      function (el) {
+        if (!deferred) { remove(el); return; }
+        deferred.prompt();
+        deferred.userChoice.then(function () { deferred = null; remove(el); });
+      },
+      'ثبّت',
+      function (el) { remember(KEY_HIDE); remove(el); }
+    );
+  });
+
+  window.addEventListener('appinstalled', function () {
+    var el = document.querySelector('.ezz-pwa');
+    remove(el);
+  });
+
+  // 3) آيفون / آيباد — تعليمات مرة كل ٣٠ يوم
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+
+  if (isIOS && isSafari && daysAgo(KEY_IOS) > 30) {
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        if (document.querySelector('.ezz-pwa')) return;
+        bar(
+          '<div class="ezz-pwa-txt"><b>ثبّت المكتبة على الآيفون</b>' +
+          '<small>اضغط زرار المشاركة (المربع اللي فيه سهم لفوق) ← «إضافة إلى الشاشة الرئيسية» ← «إضافة».</small></div>' +
+          '<button class="ezz-yes" type="button">تمام</button>' +
+          '<button class="ezz-no" type="button">مش دلوقتي</button>',
+          function (el) { remember(KEY_IOS); remove(el); },
+          'تمام',
+          function (el) { remember(KEY_IOS); remove(el); }
+        );
+      }, 2500);
+    });
+  }
+})();

@@ -119,6 +119,24 @@ def section_title(page):
     return clean(m.group(1)) if m else 'قائمة مصادر'
 
 
+def ld_block(page):
+    """The JSON-LD block only.
+
+    The check compares this, not the whole page: another step in the chain (the
+    PWA wiring, the «تابعنا» block, the font preload) may legitimately add a tag
+    after this generator ran, and a whole-page comparison called that "stale
+    JSON-LD" when the JSON-LD itself was correct.
+    """
+    i = page.find('data-ezz-jsonld')
+    if i == -1:
+        return ''
+    start = page.rfind('<script', 0, i)
+    end = page.find('</script>', i)
+    if start == -1 or end == -1:
+        return ''
+    return page[start:end]
+
+
 def main(argv):
     check = '--check' in argv
     stale, written = [], 0
@@ -142,7 +160,7 @@ def main(argv):
         if not res:
             continue
         path, new, old = res
-        if new != old:
+        if ld_block(new) != ld_block(old):
             if check:
                 stale.append(path)
             else:
