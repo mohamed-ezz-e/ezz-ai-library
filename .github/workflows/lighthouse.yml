@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: استنى النشر الفعلي (Cloudflare) يخلص
         run: sleep 120
       - name: تشغيل Lighthouse على 3 صفحات
