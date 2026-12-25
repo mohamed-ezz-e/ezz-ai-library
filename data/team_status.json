@@ -3,8 +3,8 @@
  "note": "حالة محسوبة من وجود الأدلة في المستودع. ممنوع تعديلها باليد.",
  "verified_at": "2026-12-25",
  "counts": {
-  "working": 16,
-  "partial": 6,
+  "working": 21,
+  "partial": 1,
   "missing": 4
  },
  "roles": [
@@ -13,10 +13,11 @@
    "name": "المدير العام",
    "engine": "التنسيق",
    "risk": 2,
-   "status": "partial",
+   "status": "working",
    "evidence_found": [
+    "tools/daily_cap.py",
+    ".github/workflows/daily-cap.yml",
     "tools/pending_review.py",
-    "CONTRIBUTING.md",
     "tools/chain.py"
    ],
    "evidence_missing": []
@@ -38,7 +39,7 @@
    "name": "الباحث العربي",
    "engine": "الاكتشاف",
    "risk": 1,
-   "status": "partial",
+   "status": "working",
    "evidence_found": [
     "tools/discover.py",
     "data/discovery_sources.json"
@@ -96,10 +97,11 @@
    "name": "بوت الفرص",
    "engine": "الاكتشاف",
    "risk": 2,
-   "status": "partial",
+   "status": "working",
    "evidence_found": [
-    ".github/workflows/opps-link-check.yml",
-    "opps"
+    "tools/archive_expired.py",
+    ".github/workflows/archive-expired.yml",
+    ".github/workflows/opps-link-check.yml"
    ],
    "evidence_missing": []
   },
@@ -108,10 +110,11 @@
    "name": "مدقق المصادر",
    "engine": "التحقق",
    "risk": 2,
-   "status": "partial",
+   "status": "working",
    "evidence_found": [
-    "tools/pending_review.py",
-    "data/canonical.json"
+    "tools/check_provenance.py",
+    ".github/workflows/publish-check.yml",
+    "tools/pending_review.py"
    ],
    "evidence_missing": []
   },
@@ -144,9 +147,10 @@
    "name": "حارس الملكية الفكرية",
    "engine": "التحقق",
    "risk": 2,
-   "status": "partial",
+   "status": "working",
    "evidence_found": [
-    "data/canonical.json"
+    "tools/check_provenance.py",
+    ".github/workflows/publish-check.yml"
    ],
    "evidence_missing": []
   },

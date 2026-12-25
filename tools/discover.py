@@ -162,6 +162,36 @@ def harvest(sources, fetcher, known_urls, known_hosts, known_names):
     return cands, errors
 
 
+
+def check_sources(sources, fetcher):
+    """يتحقق إن كل نطاق ليه مصدر مفعّل، وإن كل مصدر بيرجع محتوى."""
+    scopes = {"global": 0, "arabic": 0, "tools": 0}
+    bad = []
+    for s in sources:
+        if not s.get("enabled", True):
+            continue
+        scopes[s.get("scope", "global")] = scopes.get(s.get("scope", "global"), 0) + 1
+        try:
+            raw = fetcher(s["url"])
+            kind = s.get("type", "rss")
+            items = parse_rss(raw) if kind == "rss" else parse_sitemap(raw) if kind == "sitemap" \
+                else parse_html(raw, s["url"])
+            if not items:
+                bad.append((s["id"], "مصدر بيرجع صفر عناصر"))
+        except Exception as e:
+            bad.append((s["id"], str(e)[:80]))
+    print("تغطية النطاقات: " + " · ".join("%s=%d" % (k, v) for k, v in scopes.items()))
+    empty = [k for k, v in scopes.items() if v == 0]
+    for sid, why in bad:
+        print("  ✗", sid, "—", why)
+    if empty:
+        print("::error::نطاقات بلا مصادر: %s" % ", ".join(empty))
+        return 1
+    if bad:
+        print("::warning::%d مصدر فشل — شيله أو أصلحه" % len(bad))
+    print("فحص المصادر: %d مصدرًا، %d نطاقًا مغطى" % (sum(scopes.values()), len(scopes) - len(empty)))
+    return 0
+
 def gaps(canon, threshold=20):
     counts = {}
     for e in canon.get("entries", []):
@@ -179,6 +209,9 @@ def main(root, argv):
     os.chdir(root)
     canon = json.load(open("data/canonical.json", encoding="utf-8"))
     src = json.load(open("data/discovery_sources.json", encoding="utf-8"))
+
+    if "--check-sources" in argv:
+        return check_sources(src.get("sources", []), fetch)
 
     if "--gaps" in argv:
         counts, under = gaps(canon)

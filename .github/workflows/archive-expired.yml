@@ -1,0 +1,40 @@
+name: أرشفة الفرص المنتهية
+
+# دور 07: الفرص اللي فات موعدها بتتعلّم archived مع تاريخ، وما بتتحذفش.
+# أسبوعي، وبيفتح PR بالتغيير — مش دفع على main.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: فحص ذاتي
+        run: python3 tools/archive_expired.py --selftest
+      - name: تقرير قبل التعديل
+        run: python3 tools/archive_expired.py .
+      - name: الأرشفة
+        run: python3 tools/archive_expired.py . --apply
+      - name: PR بالتغيير
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "أرشفة الفرص المنتهية"
+          title: "أرشفة آلية: فرص انتهى موعدها"
+          body: |
+            تشغيل آلي لأرشفة الفرص المنتهية (`tools/archive_expired.py --apply`).
+            الفرص المتأثرة مذكورة في سجل التشغيل أعلاه. مفيش حذف — بس `status: archived` + `archived_at`.
+          branch: opps/archive-expired
+          delete-branch: true
+          labels: opps

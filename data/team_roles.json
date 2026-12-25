@@ -1,7 +1,7 @@
 {
  "_note": "سجل الأدوار الـ26. الحالة مش مكتوبة هنا: tools/team_status.py بيحسبها من وجود المسار في evidence ويكتبها في data/team_status.json.",
  "version": 1,
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "engines": [
   "الاكتشاف",
   "التحقق",
@@ -23,11 +23,15 @@
    "risk": 2,
    "evidence": [
     {
-     "path": "tools/pending_review.py",
-     "proves": "partial"
+     "path": "tools/daily_cap.py",
+     "proves": "working"
     },
     {
-     "path": "CONTRIBUTING.md",
+     "path": ".github/workflows/daily-cap.yml",
+     "proves": "working"
+    },
+    {
+     "path": "tools/pending_review.py",
      "proves": "partial"
     },
     {
@@ -35,7 +39,7 @@
      "proves": "partial"
     }
    ],
-   "note": "الإشراف العام شغال يوميًا: المشرف العام بيراجع كل اللي بيتضاف قبل النشر (صحة المصدر، حقوق النشر، الأمن، ملكية المكتبة)، والنشر مايعدّيش من غيره. الأتمتة المفروضة على البوابة لسه جزئية: pending_review.py بيوقف 8 أقسام حساسة بس، ومفيش فحص آلي بيفرض مراجعة بشرية على الباقي — عشان كده الدور «جزئي» بصدق."
+   "note": "التنسيق بقى مفروض آليًا مش بالكلام: daily_cap.py بيمنع أي يوم يعدّي ٢٥ سجلًا وبيرفض أي سجل جديد بلا reviewed_by، وworkflow بيفشل الـPR لو اتعدّى. pending_review.py لسه على ٨ أقسام حساسة بس — المراجعة البشرية على الباقي بتيجي من reviewed_by."
   },
   {
    "code": "01",
@@ -70,14 +74,14 @@
    "evidence": [
     {
      "path": "tools/discover.py",
-     "proves": "partial"
+     "proves": "working"
     },
     {
      "path": "data/discovery_sources.json",
-     "proves": "partial"
+     "proves": "working"
     }
    ],
-   "note": "نفس المحرك، بس قائمة المصادر العربية لسه محتاجة إضافة — الدور جزئي بصدق."
+   "note": "قائمة المصادر العربية اتضافت: رواق، مهارة تك، المعرفة (٣ sitemaps متحققين ٢٥ ديسمبر). discover.py --check-sources بيفشل لو نطاق بقى بلا مصدر أو مصدر بيرجع صفر عناصر."
   },
   {
    "code": "03",
@@ -169,15 +173,19 @@
    "risk": 2,
    "evidence": [
     {
-     "path": ".github/workflows/opps-link-check.yml",
-     "proves": "partial"
+     "path": "tools/archive_expired.py",
+     "proves": "working"
     },
     {
-     "path": "opps",
+     "path": ".github/workflows/archive-expired.yml",
+     "proves": "working"
+    },
+    {
+     "path": ".github/workflows/opps-link-check.yml",
      "proves": "partial"
     }
    ],
-   "note": "الفحص الأسبوعي موجود، لكن مفيش اكتشاف آلي ولا أرشفة آلية للفرص المنتهية."
+   "note": "الأرشفة الآلية اشتغلت: archive_expired.py بيقارن dates.deadline بتاريخ القاهرة ويعلّم المنتهي archived مع archived_at (بلا حذف)، وworkflow أسبوعي بيفتح PR بالتغيير. الاكتشاف الآلي للفرص لسه مش موجود — الفحص والأرشفة بس."
   },
   {
    "code": "08",
@@ -190,15 +198,19 @@
    "risk": 2,
    "evidence": [
     {
-     "path": "tools/pending_review.py",
-     "proves": "partial"
+     "path": "tools/check_provenance.py",
+     "proves": "working"
     },
     {
-     "path": "data/canonical.json",
-     "proves": "partial"
+     "path": ".github/workflows/publish-check.yml",
+     "proves": "working"
+    },
+    {
+     "path": "tools/pending_review.py",
+     "proves": "working"
     }
    ],
-   "note": "حقول التحقق موجودة وبوابة المراجعة البشرية موجودة، لكن مفيش حفظ «دليل تحقق» لكل مصدر."
+   "note": "بوابة المصدر/الترخيص بتفرض source_url إلزامي وlicense من قائمة مغلقة، وpublish-check بيفشل على أي سجل جديد ناقص — ده «دليل التحقق» المحفوظ مع كل بطاقة. pending_review بيوقف الأقسام الحساسة قبل النشر."
   },
   {
    "code": "09",
@@ -253,11 +265,15 @@
    "risk": 2,
    "evidence": [
     {
-     "path": "data/canonical.json",
-     "proves": "partial"
+     "path": "tools/check_provenance.py",
+     "proves": "working"
+    },
+    {
+     "path": ".github/workflows/publish-check.yml",
+     "proves": "working"
     }
    ],
-   "note": "حقول حقوق الاستخدام موجودة في البطاقات، لكن مفيش فحص آلي للتراخيص."
+   "note": "الترخيص بقى حقل إلزامي لكل إضافة من ٢٥ ديسمبر، وقيمة unrecorded بتظهر وسم على البطاقة. السجلات القديمة معلّمة legacy صريحة. مفيش فحص آلي لصحة الترخيص نفسه — ده بيبقى مراجعة بشرية."
   },
   {
    "code": "12",
