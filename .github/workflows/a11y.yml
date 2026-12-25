@@ -38,7 +38,7 @@ jobs:
           npx --yes @axe-core/cli@4 \
             --exit \
             --tags wcag2a,wcag2aa \
-            https://ezz-library.pages.dev/ \
-            https://ezz-library.pages.dev/catalog/ \
-            https://ezz-library.pages.dev/catalog/s/ai \
-            https://ezz-library.pages.dev/team
+            https://ezz-library.pages.dev/?nocount=1 \
+            https://ezz-library.pages.dev/catalog/?nocount=1 \
+            https://ezz-library.pages.dev/catalog/s/ai?nocount=1 \
+            https://ezz-library.pages.dev/team?nocount=1

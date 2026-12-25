@@ -31,9 +31,9 @@ jobs:
         uses: treosh/lighthouse-ci-action@v12
         with:
           urls: |
-            https://ezz-library.pages.dev/
-            https://ezz-library.pages.dev/catalog/
-            https://ezz-library.pages.dev/catalog/s/ai
+            https://ezz-library.pages.dev/?nocount=1
+            https://ezz-library.pages.dev/catalog/?nocount=1
+            https://ezz-library.pages.dev/catalog/s/ai?nocount=1
           uploadArtifacts: true
           temporaryPublicStorage: true
           runs: 3
