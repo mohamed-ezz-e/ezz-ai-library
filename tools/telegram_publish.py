@@ -189,6 +189,25 @@ def send_photo(token, chat_id, path, caption, dry):
                 {'photo': (os.path.basename(path), data, ctype)})
 
 
+def send_video(token, chat_id, path, caption, dry):
+    """الفيديو بالنص فوقه. supports_streaming عشان تيليجرام يشغّله وهو بينزل."""
+    if not os.path.exists(path):
+        raise SystemExit('video missing: %s' % path)
+    if dry:
+        print('[dry] sendVideo %s (%d bytes) caption %d chars'
+              % (path, os.path.getsize(path), len(caption)))
+        return {'message_id': 0}
+    if len(caption) > CAPTION_LIMIT:
+        raise SystemExit('caption %d chars > %d' % (len(caption), CAPTION_LIMIT))
+    with open(path, 'rb') as f:
+        data = f.read()
+    ext = path.lower().rsplit('.', 1)[-1]
+    ctype = {'mp4': 'video/mp4', 'mov': 'video/quicktime', 'm4v': 'video/x-m4v'}.get(ext, 'application/octet-stream')
+    return call(token, 'sendVideo',
+                {'chat_id': chat_id, 'caption': caption, 'supports_streaming': 'true'},
+                {'video': (os.path.basename(path), data, ctype)})
+
+
 def send_text(token, chat_id, text, dry):
     ids = []
     for part in chunks(text):
@@ -217,6 +236,28 @@ def main(argv):
         now = datetime.fromisoformat(argv[argv.index('--now') + 1])
         if now.tzinfo is None:
             raise SystemExit('--now needs an offset, e.g. 2026-12-21T19:55:00+02:00')
+
+    # وضع الفيديو: منشور واحد خارج الطابور (إعلان/فيديو بطلبه محمد).
+    if '--video' in argv:
+        path = argv[argv.index('--video') + 1].strip()
+        caption = ''
+        if '--text-file' in argv:
+            caption = open(argv[argv.index('--text-file') + 1], encoding='utf-8').read().strip()
+        elif '--text' in argv:
+            caption = argv[argv.index('--text') + 1].strip()
+        if not caption:
+            raise SystemExit('--video needs --text or --text-file')
+        if not token:
+            raise SystemExit('TELEGRAM_BOT_TOKEN is empty - set the repository secret first')
+        if not write or dry:
+            send_video(token, chat_id, path, caption, True)
+            print('[dry] not posted - add --write')
+            return 0
+        res = send_video(token, chat_id, path, caption, False)
+        mid = res.get('message_id')
+        handle = chat_id.lstrip('@')
+        print('POSTED message_id=%s url=https://t.me/%s/%s' % (mid, handle, mid))
+        return 0
 
     queue = load_queue()
     window = timedelta(minutes=int(queue.get('telegram_late_window_minutes', 180)))
