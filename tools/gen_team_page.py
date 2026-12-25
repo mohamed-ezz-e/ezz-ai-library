@@ -73,6 +73,7 @@ def build(roles, status, verified_at):
     <div class="wrap">
       <div class="crumb"><a href="index.html">الرئيسية</a> / فريق المكتبة</div>
       <h1>فريق المكتبة</h1>
+      <p style="margin:14px 0 0"><a href="/team-work.html">كيف يعمل الفريق — سلسلة العمل من الاكتشاف للنشر ←</a></p>
       <p>%d دورًا موزعين على %d محركات. الحالة محسوبة من وجود الدليل في المستودع، مش مكتوبة باليد.</p>
     </div>
   </section>
