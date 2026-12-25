@@ -869,14 +869,22 @@ def main(argv):
     for sub in d['subsections']:
         files['%s.html' % sub['key']] = build_sub(d, sub)
     check = '--check' in argv
+    # الـchain بيضيف preload الخط والعدّاد بعد التوليد، فلازم المقارنة والكتابة
+    # تكون على الشكل النهائي — وإلا الفحص بينذر كذب بعد كل chain حقيقي.
+    from chain_post import post, norm
     stale = []
     for name, content in files.items():
         path = os.path.join(OUT, name)
         old = open(path, encoding='utf-8').read() if os.path.exists(path) else None
+        if name.endswith('.html'):
+            content = post(content, '%s/%s' % (OUT, name))
+            if old is not None and norm(old) == norm(content):
+                continue
         if old != content:
             stale.append(name)
             if not check:
-                open(path, 'w', encoding='utf-8').write(content)
+                from chain_post import preserve_og
+                open(path, 'w', encoding='utf-8').write(preserve_og(content, old))
     if check:
         print('STALE: %s' % ', '.join(stale) if stale else 'PASS islamic pages are up to date')
         return 1 if stale else 0
