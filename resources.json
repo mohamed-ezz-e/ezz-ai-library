@@ -3,7 +3,7 @@
   "title": "مكتبة عز للذكاء الاصطناعي",
   "version": "1.0",
   "updated": "2026-12-20",
-  "count": 770
+  "count": 772
  },
  "sections": [
   {
@@ -360,7 +360,7 @@
      "title": "العلوم العامة"
     }
    ],
-   "count": 25
+   "count": 27
   },
   {
    "id": "languages",
@@ -10833,6 +10833,42 @@
    "id": "civilstrcalc-com",
    "terms": "مجاني · بدون تسجيل",
    "notes": "من صفحة About ٢٣ ديسمبر ٢٠٢٦: Free structural engineering calculators, no registration, ACI 318-25 / Eurocode / AISC, runs entirely in your browser, no paywalls."
+  },
+  {
+   "n": "أنويسيس",
+   "e": "aNOWysis",
+   "s": "engineering",
+   "c": "applied",
+   "d": "٥٨٥ حاسبة هندسية مجانية في ١٩ مجال (إنشاءات ومواد ومركبات واستاتيكا وإطارات وجمالونات وكمرات وأحمال وديناميكا ووصلات وإجهادات واستقرار وبلاطات وقشريات)، وكل أداة بتكتب المعادلة بالأرقام المعوّضة وبتذكر مصادرها. بدون تسجيل.",
+   "u": "https://anowysis.com/analysis-tools/",
+   "t": "أداة",
+   "l": "إنجليزي",
+   "f": "مجاني بالكامل",
+   "r": false,
+   "v": "2026-12-25",
+   "st": "تم التحقق",
+   "hot": true,
+   "id": "anowysis-com-analysis-tools",
+   "terms": "مجاني · بدون تسجيل",
+   "notes": "من الموقع ٢٥ ديسمبر ٢٠٢٦: 585 calculators in 19 areas… No sign-in is needed; a free account saves inputs."
+  },
+  {
+   "n": "إنجي ريف",
+   "e": "EngiRef",
+   "s": "engineering",
+   "c": "applied",
+   "d": "مرجع هندسي مجاني في المتصفح: ١١٩ معادلة بكل متغيراتها ووحداتها، و٥٦ ورقة خصائص مواد، و١٣٤ وحدة قابلة للتحويل، و١٠٨ صفوف بيانات مسامير ومواسير وأسلاك، و٢٨ ثابتًا في ٦ تخصصات. بيشتغل بدون حساب، وفيه إضافة مدفوعة اختيارية (أوراق مرجعية للطباعة، تصدير مقارنة المواد، معادلات خاصة، كويزات) والأساسي مجاني. البيانات مش موثقة المصدر لكل قيمة — الموقع نفسه بيقول إن قاعدة البيانات مش بتذكر مصدرًا لكل رقم.",
+   "u": "https://engiref.app/",
+   "t": "مرجع",
+   "l": "إنجليزي",
+   "f": "مجاني",
+   "r": false,
+   "v": "2026-12-25",
+   "st": "تم التحقق",
+   "hot": true,
+   "id": "engiref-app",
+   "terms": "مجاني · بدون حساب · فيه إضافة مدفوعة اختيارية",
+   "notes": "من الموقع ٢٥ ديسمبر ٢٠٢٦: free · no account · works offline · nothing leaves your browser. وصفحة About بتقول حرفيًا: «The dataset does not cite a source for each value» و«not affiliated with ASME, ASTM, ISO… and reproduces no standards text». وصفحة /premium/ بتقول إن Premium إضافة مدفوعة اختيارية والأساسي مجاني (الدفع عبر RevenueCat وStripe، ومفيش تسجيل دخول)."
   },
   {
    "id": "scribbr-research-methods",
