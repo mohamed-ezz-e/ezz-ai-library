@@ -22,6 +22,8 @@ PAGE = ('https://www.facebook.com/people/'
 CHANNEL = 'https://t.me/Ezz_library'
 GROUP = 'https://www.facebook.com/groups/2669027500204753/'
 INSTA = 'https://www.instagram.com/ezzailibrary'
+YOUTUBE = 'https://www.youtube.com/@ezzlibrary'
+TIKTOK = 'https://www.tiktok.com/@ezzlibrary'
 
 FOOTER = '''
 <div class="ezz-follow" data-ezz-follow style="margin:18px auto 6px;max-width:980px;padding:14px 16px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:rgba(255,255,255,.03)">
@@ -32,9 +34,11 @@ FOOTER = '''
     <a href="{channel}" target="_blank" rel="noopener noreferrer" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">قناة تليجرام</a>
     <a href="{group}" target="_blank" rel="noopener noreferrer" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">المجموعة</a>
     <a href="{insta}" target="_blank" rel="noopener noreferrer" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">إنستجرام</a>
+    <a href="{youtube}" target="_blank" rel="noopener noreferrer" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">يوتيوب</a>
+    <a href="{tiktok}" target="_blank" rel="noopener noreferrer" style="flex:1 1 160px;text-align:center;padding:9px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.45);text-decoration:none;font-size:14px">تيك توك</a>
   </div>
 </div>
-'''.format(site=SITE, page=PAGE, channel=CHANNEL, group=GROUP, insta=INSTA)
+'''.format(site=SITE, page=PAGE, channel=CHANNEL, group=GROUP, insta=INSTA, youtube=YOUTUBE, tiktok=TIKTOK)
 
 HOME = '''
 <section class="ezz-follow-home" data-ezz-follow style="max-width:1100px;margin:34px auto;padding:22px 18px;border:1px solid rgba(212,175,55,.4);border-radius:18px;background:linear-gradient(180deg,rgba(212,175,55,.10),rgba(255,255,255,.02))">
@@ -46,9 +50,11 @@ HOME = '''
     <a href="{channel}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">قناة تليجرام</strong><span style="font-size:13px;opacity:.8">t.me/Ezz_library</span></a>
     <a href="{group}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">المجموعة</strong><span style="font-size:13px;opacity:.8">جروب مكتبة عز</span></a>
     <a href="{insta}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">إنستجرام</strong><span style="font-size:13px;opacity:.8">ezzailibrary@</span></a>
+    <a href="{youtube}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">يوتيوب</strong><span style="font-size:13px;opacity:.8">youtube.com/@ezzlibrary</span></a>
+    <a href="{tiktok}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);text-decoration:none"><strong style="display:block;font-size:16px;margin-bottom:4px">تيك توك</strong><span style="font-size:13px;opacity:.8">tiktok.com/@ezzlibrary</span></a>
   </div>
 </section>
-'''.format(site=SITE, page=PAGE, channel=CHANNEL, group=GROUP, insta=INSTA)
+'''.format(site=SITE, page=PAGE, channel=CHANNEL, group=GROUP, insta=INSTA, youtube=YOUTUBE, tiktok=TIKTOK)
 
 
 def pages(root='.'):
@@ -115,7 +121,7 @@ def main(argv):
         if check:
             if '</body>' not in html and '</footer>' not in html:
                 continue
-            if 'data-ezz-follow' not in html or INSTA not in html:
+            if 'data-ezz-follow' not in html or INSTA not in html or YOUTUBE not in html or TIKTOK not in html:
                 missing.append(path)
             continue
         before = html
