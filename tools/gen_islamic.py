@@ -19,7 +19,7 @@ import sys
 
 DATA = 'data/islamic_sources.json'
 OUT = 'islamic'
-CSP_META = """<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+CSP_META = """<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://abacus.jasoncameron.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://abacus.jasoncameron.dev https://api.quran.com https://dspace.id.com.eg https://cdn.jsdelivr.net; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 """
 SITE = 'https://ezz-library.pages.dev'
 
@@ -147,6 +147,9 @@ def page(title, desc, body, script='', path=''):
     canon = ''
     if path:
         url = '%s/%s' % (SITE, path)
+        # عنوان الـcanonical هو اللي السيرفر بيرد عليه 200: من غير .html،
+        # وملف index بيبقى عنوان الدليل نفسه
+        url = url[:-len('index.html')] if url.endswith('/index.html') else url.replace('.html', '')
         canon = ('<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n'
                  % (url, url))
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">\n'
@@ -397,7 +400,7 @@ def build_index(d):
         '<p>%s</p>'
         '<div class="isl-stats">'
         '<div class="isl-stat"><b>%s</b><span>قسمًا</span></div>'
-        '<div class="isl-stat"><b>%s</b><span>مصدرًا متحققًا اليوم</span></div>'
+        '<div class="isl-stat"><b>%s</b><span>مصدرًا متحققًا</span></div>'
         '<div class="isl-stat"><b>%s</b><span>مرشحًا فُحص واستُبعد</span></div>'
         '<div class="isl-stat"><b>%s</b><span>تاريخ الفحص</span></div>'
         '</div></div></section>'
@@ -444,7 +447,7 @@ def build_sub(d, sub):
     body = ('<section class="isl-hero" style="padding:38px 0 30px"><div class="wrap">'
             '<a class="isl-back" href="index.html" style="color:#C8A45C">→ رجوع إلى القسم الإسلامي</a>'
             '<h1 style="font-size:30px">%s<span>%s</span></h1>'
-            '<p>%s مصدرًا متحققًا اليوم · آخر فحص %s</p></div></section>'
+            '<p>%s مصدرًا متحققًا · آخر فحص %s</p></div></section>'
             '<section class="isl-sec"><div class="wrap">%s%s'
             '<h2 style="margin-top:26px">المصادر الموثقة</h2>'
             '<p class="lead">كل مصدر فُتح فعليًا وظهر بمحتواه: آليًا، أو يدويًا في متصفح مع وسم «متحقق يدويًا». الروابط التي لم تُفتح لم تُدرَج هنا.</p>'
