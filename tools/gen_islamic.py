@@ -726,7 +726,7 @@ ASSISTANT_JS = """
     });
   }
 
-  var ENDPOINT = 'https://ezz-islamic-ai.dmohamedomar7.workers.dev/';
+  var ENDPOINT = '/api/ask';
   function askModel(question, ctx){
     var box = document.createElement('div');
     box.className = 'ai-box';

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "note_ar": "مصدر واحد لكل الأرقام المعروضة في الموقع. بيتولّد من data/canonical.json آليًا، وممنوع تعديله باليد.",
   "sources": {
     "canonical": "data/canonical.json",
@@ -22,18 +22,18 @@
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 1301,
+    "records": 1302,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 1176,
+    "verified": 1177,
     "checked": 125,
     "pending_links": 54,
-    "link_works": 1276,
+    "link_works": 1277,
     "link_review": 24,
     "link_down": 1,
-    "cost_free": 820,
+    "cost_free": 821,
     "cost_free_partial": 337,
     "cost_paid": 30,
     "cost_conditional": 12,
@@ -48,8 +48,8 @@
       "review": 3,
       "relinked": 0
     },
-    "last_check": "2026-12-24",
-    "last_check_ar": "٢٤ ديسمبر ٢٠٢٦"
+    "last_check": "2026-12-25",
+    "last_check_ar": "٢٥ ديسمبر ٢٠٢٦"
   },
   "lit": {
     "resources": 71,
@@ -70,8 +70,8 @@
   },
   "reconcile": {
     "library_resources": 770,
-    "catalog_records": 1301,
-    "catalog_distinct_links": 1281,
+    "catalog_records": 1302,
+    "catalog_distinct_links": 1282,
     "exact_link_matches": 766,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
@@ -81,16 +81,16 @@
       "قوالب تقييم الأداء"
     ],
     "library_only": 0,
-    "catalog_only": 516,
-    "catalog_only_entries": 531,
+    "catalog_only": 517,
+    "catalog_only_entries": 532,
     "shared_link_groups": 21,
     "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
   },
   "pulse": {
-    "window_start": "2026-12-18",
-    "window_end": "2026-12-24",
-    "added_7d": 498,
+    "window_start": "2026-12-19",
+    "window_end": "2026-12-25",
+    "added_7d": 494,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
