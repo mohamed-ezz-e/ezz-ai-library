@@ -3504,7 +3504,8 @@
      "evidence_status": "200",
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-25"
+     "recheck_by": "2027-03-25",
+     "link_note": "الفاحص الآلي بيفشل بـHTTP/2 protocol error، لكن الصفحة بتفتح عادي في المتصفح (2026-12-25). الرابط شغال."
     },
     "library": {
      "id": "gemini-google-com",
@@ -6364,7 +6365,7 @@
      "type": "أداة",
      "cost": "free_partial",
      "checked": "2026-12-25",
-     "link": "carried",
+     "link": "works",
      "tier": "verified",
      "en": "LTX Studio",
      "id": "AI-0048",
@@ -6385,7 +6386,8 @@
      "reviewed_by": "legacy-batch",
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-25"
+     "recheck_by": "2027-03-25",
+     "link_note": "الفاحص الآلي بيفشل بـHTTP/2 protocol error، والصفحة بتفتح عادي في المتصفح (2026-12-25)."
     },
     "library": {
      "id": "ltx-io-studio",
@@ -61365,14 +61367,14 @@
      "cost": "free_partial",
      "terms": "خطة مجانية: ١٠٠٠ حرف فقط",
      "checked": "2026-12-25",
-     "link": "works",
+     "link": "down",
      "tier": "verified",
      "notes": "من صفحة الأسعار: Free Plan $0 — 1000 characters.",
      "cost_ar": "مجاني جزئيًا",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
+     "status3": "down",
      "id": "AI-152",
      "secn": 1,
      "tags": [
@@ -61388,7 +61390,8 @@
      "reviewed_by": "legacy-batch",
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-25"
+     "recheck_by": "2027-03-25",
+     "link_note": "نطاق play.ht مبقاش ليه سجل DNS — الموقع اتشال. الفاحص الآلي فشل في الاتصال (2026-12-25) والمتصفح رجّع host_not_found. **الرابط متوقف.**"
     },
     "library": {
      "n": "بلاي إتش تي",
@@ -64046,14 +64049,14 @@
      "cost": "free",
      "terms": "مجاني · تسجيل مجاني",
      "checked": "2026-12-25",
-     "link": "works",
+     "link": "review",
      "tier": "verified",
      "notes": "من الصفحة: «Reddit search that actually works — Sign up for free»",
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
+     "status3": "review",
      "id": "AI-183",
      "secn": 1,
      "tags": [
@@ -64069,7 +64072,8 @@
      "reviewed_by": "legacy-batch",
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-25"
+     "recheck_by": "2027-03-25",
+     "link_note": "الفاحص الآلي: خطأ شهادة SSL. والمتصفح بيرجّع صفحة خطأ من Google IAP («Error code 52») مش الموقع (2026-12-25). محتاج فتح يدوي أو بديل."
     },
     "library": {
      "n": "جيجا برين",
