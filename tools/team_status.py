@@ -80,6 +80,16 @@ def main(root, argv):
         "counts": counts,
         "roles": rows,
     }
+    # _note في team_roles.json بيذكر العدد: نكتبه محسوبًا مش محفورًا
+    roles_doc = json.load(open(roles_path, encoding="utf-8"))
+    note = ("سجل الأدوار الـ%d. الحالة مش مكتوبة هنا: tools/team_status.py "
+            "بيحسبها من وجود المسار في evidence ويكتبها في data/team_status.json." % len(roles))
+    if roles_doc.get("_note") != note:
+        roles_doc["_note"] = note
+        with open(roles_path, "w", encoding="utf-8") as f:
+            json.dump(roles_doc, f, ensure_ascii=False, indent=4)
+            f.write("\n")
+
     out = os.path.join(root, "data/team_status.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)

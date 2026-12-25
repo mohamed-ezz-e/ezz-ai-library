@@ -103,7 +103,17 @@ def preserve_og(new_html, old_html):
     old_tags = _OG_LINE.findall(old_html)
     if not old_tags:
         return new_html
-    missing = [tag for tag in old_tags if tag.strip() not in new_html]
+    # المقارنة بمفتاح الوسم (property/name) مش بنص الوسم: وسم قديم بقيمة قديمة
+    # (مثلًا وصف فيه عدد أدوار قديم) كان بيتحفظ جنب الوسم الجديد، فيفضل العدد
+    # الغلط في الصفحة. المولّد الجديد بيفوز، والقديم بيرجع بس للوسوم الناقصة.
+    def _key(tag):
+        m = re.search(r'(?:property|name)="([^"]+)"', tag)
+        return m.group(1) if m else ''
+
+    have = set()
+    for m in re.finditer(r'(?:property|name)="([^"]+)"', new_html):
+        have.add(m.group(1))
+    missing = [tag for tag in old_tags if _key(tag) and _key(tag) not in have]
     if not missing:
         return new_html
     block = ''.join(missing)

@@ -40,11 +40,11 @@ def build(roles, status, verified_at):
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="%s">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فريق المكتبة — 26 دورًا في 6 محركات | مكتبة عز</title>
-<meta name="description" content="سجل أدوار فريق مكتبة عز: 26 دورًا موزعين على 6 محركات، وحالة كل دور محسوبة من الدليل في المستودع لا مكتوبة باليد.">
+<title>فريق المكتبة — %d دورًا في %d محركات | مكتبة عز</title>
+<meta name="description" content="سجل أدوار فريق مكتبة عز: %d دورًا موزعين على %d محركات، وحالة كل دور محسوبة من الدليل في المستودع لا مكتوبة باليد.">
 <meta name="theme-color" content="#0A1A33">
 <meta property="og:title" content="فريق المكتبة — مكتبة عز">
-<meta property="og:description" content="26 دورًا في 6 محركات، والحالة محسوبة من الدليل.">
+<meta property="og:description" content="%d دورًا في %d محركات، والحالة محسوبة من الدليل.">
 <meta property="og:type" content="website">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -76,7 +76,7 @@ def build(roles, status, verified_at):
       <p>%d دورًا موزعين على %d محركات. الحالة محسوبة من وجود الدليل في المستودع، مش مكتوبة باليد.</p>
     </div>
   </section>
-""" % (CSP, BASE, len(roles), len([e for e in engines if e != "التنسيق"]))
+""" % (CSP, len(roles), len([e for e in engines if e != "التنسيق"]), len(roles), len([e for e in engines if e != "التنسيق"]), len(roles), len([e for e in engines if e != "التنسيق"]), BASE, len(roles), len([e for e in engines if e != "التنسيق"]))
 
     summary = """  <section class="block">
     <div class="wrap">
@@ -119,7 +119,7 @@ def build(roles, status, verified_at):
     foot = """  <section class="block">
     <div class="wrap">
       <div class="prose">
-        <p>الأدوار الـ26 معرّفة في <code>data/team_roles.json</code>، وحالتها المحسوبة في <code>data/team_status.json</code>، والشرح الكامل في <code>docs/TEAM.md</code>.</p>
+        <p>الأدوار الـ""" + str(len(roles)) + """ معرّفة في <code>data/team_roles.json</code>، وحالتها المحسوبة في <code>data/team_status.json</code>، والشرح الكامل في <code>docs/TEAM.md</code>.</p>
       </div>
     </div>
   </section>

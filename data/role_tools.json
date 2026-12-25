@@ -1,0 +1,2729 @@
+{
+ "_note": "سجل الأدوار الـ28. كل دور وأدواته المجانية من canonical.json.",
+ "kind": "ezz-library-role-tools",
+ "version": 1,
+ "generated_at": "2026-12-25",
+ "purpose": "خريطة تربط كل دور من أدوار فريق المكتبة بالأدوات المجانية اللي بتخدم شغله فعلًا، بأرقام من canonical.json.",
+ "sources": {
+  "canonical": "https://ezz-library.pages.dev/data/canonical.json",
+  "canonical_entries": 1304,
+  "canonical_counts": {
+   "entries": 1304,
+   "library_records": 772,
+   "catalog_records": 1304,
+   "matched_exact": 768,
+   "matched_by_name": 4,
+   "library_only": 0,
+   "shared_link_groups": 21
+  },
+  "team_roles": "https://ezz-library.pages.dev/data/team_roles.json",
+  "team_roles_version": 1,
+  "team_roles_updated": "2026-12-25",
+  "roles_total": 28
+ },
+ "how_to_read": {
+  "eid": "رقم السجل في canonical.json — نفس الرقم في المكتبة",
+  "cost_ar": "تكلفة الأداة زي ما هي مسجلة في المكتبة",
+  "غير محدد": "التكلفة مش مسجلة في المكتبة لسه — محتاجة تحقق قبل الاعتماد عليها"
+ },
+ "caveats": [
+  "الملف بيربط أدوات موجودة في المكتبة بس؛ أي أداة مش في canonical مش مدرجة.",
+  "مفيش أي أداة مدفوعة في الملف: اتاستثنى كل سجل cost=paid.",
+  "الخطة المجانية مش معناها استخدام تجاري: فيه أدوات مجانية بتحط واترمارك أو بتمنع الاستخدام التجاري."
+ ],
+ "totals": {
+  "roles": 28,
+  "role_tool_links": 238,
+  "unique_tools": 132
+ },
+ "roles": [
+  {
+   "code": "00",
+   "name": "المدير العام",
+   "sector": "الإدارة العليا",
+   "engine": "التنسيق",
+   "outputs": "جدولة، منع تعارض، سقف يومي ٢٥، تقارير، إيقاف المخالف",
+   "work": "جدولة، منع تعارض، سقف ٢٥ سجل/يوم، تقارير، إيقاف المخالف",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "MKT-0028",
+     "name": "نوشن",
+     "en": "Notion",
+     "url": "https://www.notion.com",
+     "section": "MKT",
+     "sub": "إدارة المشروعات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0030",
+     "name": "تريلو",
+     "en": "Trello",
+     "url": "https://trello.com",
+     "section": "MKT",
+     "sub": "إدارة المشروعات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0031",
+     "name": "كليك أب",
+     "en": "ClickUp",
+     "url": "https://clickup.com",
+     "section": "MKT",
+     "sub": "إدارة المشروعات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "PROD-47",
+     "name": "تاسكيد",
+     "en": "Taskade",
+     "url": "https://taskade.com/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "PROD-0023",
+     "name": "Google Calendar",
+     "en": null,
+     "url": "https://calendar.google.com/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "PROD-0024",
+     "name": "Google Keep",
+     "en": null,
+     "url": "https://keep.google.com/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "en": "Gemini",
+     "url": "https://gemini.google.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "PROD-0025",
+     "name": "LibreOffice",
+     "en": null,
+     "url": "https://www.libreoffice.org/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  },
+  {
+   "code": "01",
+   "name": "الباحث العالمي",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "outputs": "دفعة `data/*_batch_*.json` جاهزة للمراجعة",
+   "work": "بحث وتجميع مصادر عالمية ومرشحين للكتالوج",
+   "tools_count": 12,
+   "tools": [
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "en": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "en": "Gemini",
+     "url": "https://gemini.google.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0009",
+     "name": "ديب سيك",
+     "en": "DeepSeek",
+     "url": "https://chat.deepseek.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0008",
+     "name": "جينسبارك",
+     "en": "Genspark",
+     "url": "https://www.genspark.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0004",
+     "name": "ChatGPT",
+     "en": "ChatGPT",
+     "url": "https://chatgpt.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0076",
+     "name": "كونسنسوس",
+     "en": "Consensus",
+     "url": "https://consensus.app/",
+     "section": "AI",
+     "sub": "البحث العلمي بالذكاء الاصطناعي",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0072",
+     "name": "إليست",
+     "en": "Elicit",
+     "url": "https://elicit.com/",
+     "section": "AI",
+     "sub": "البحث العلمي بالذكاء الاصطناعي",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "BOOK-0023",
+     "name": "سيمانتيك سكولار",
+     "en": "Semantic Scholar",
+     "url": "https://www.semanticscholar.org/",
+     "section": "BOOK",
+     "sub": "قواعد البيانات المفتوحة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "BOOK-0017",
+     "name": "أوبن أليكس",
+     "en": "OpenAlex",
+     "url": "https://openalex.org",
+     "section": "BOOK",
+     "sub": "قواعد البيانات المفتوحة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "BOOK-0013",
+     "name": "جوجل سكولار",
+     "en": "Google Scholar",
+     "url": "https://scholar.google.com/",
+     "section": "BOOK",
+     "sub": "قواعد البيانات المفتوحة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "PROD-0037",
+     "name": "Feedly",
+     "en": null,
+     "url": "https://feedly.com/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "PROD-0036",
+     "name": "Google Alerts",
+     "en": null,
+     "url": "https://www.google.com/alerts",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    }
+   ]
+  },
+  {
+   "code": "02",
+   "name": "الباحث العربي",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "outputs": "دفعة مرشحين عربية",
+   "work": "بحث في المصادر العربية والتحقق منها",
+   "tools_count": 10,
+   "tools": [
+    {
+     "eid": "AI-110",
+     "name": "فنار",
+     "en": "Fanar",
+     "url": "https://chat.fanar.qa/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-207",
+     "name": "فالكون",
+     "en": "Falcon Chat",
+     "url": "https://chat.falconllm.tii.ae/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-115",
+     "name": "فالكون للتعرف على النص العربي",
+     "en": "Falcon Arabic OCR",
+     "url": "https://ocr.arabic.aidrc.tii.ae/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-137",
+     "name": "عناوين AI — الدليل العربي لأدوات الذكاء الاصطناعي",
+     "en": "Anaween AI",
+     "url": "https://ai.anaweencenter.org/anaween",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-134",
+     "name": "حاور كتابك — نور بوت",
+     "en": "Noor Bot (Noor Book AI chat)",
+     "url": "https://www.noor-book.com/en/chat/",
+     "section": "AI",
+     "sub": "البحث العلمي بالذكاء الاصطناعي",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "en": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "en": "Gemini",
+     "url": "https://gemini.google.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "EDU-0033",
+     "name": "رواق",
+     "en": "Rwaq",
+     "url": "https://www.rwaq.org",
+     "section": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "EDU-0029",
+     "name": "إدراك",
+     "en": "Edraak",
+     "url": "https://www.edraak.org",
+     "section": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "EDU-0028",
+     "name": "مهارة تك",
+     "en": "MaharaTech",
+     "url": "https://maharatech.gov.eg",
+     "section": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  },
+  {
+   "code": "03",
+   "name": "كشاف الأدوات المجانية",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "outputs": "بطاقات مصنّفة بالتكلفة",
+   "work": "اكتشاف الأدوات المجانية وتصنيفها بالتكلفة",
+   "tools_count": 9,
+   "tools": [
+    {
+     "eid": "AI-119",
+     "name": "دليل There's An AI For That",
+     "en": "There's An AI For That (TAAFT)",
+     "url": "https://theresanaiforthat.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-128",
+     "name": "فيوتشر بيديا",
+     "en": "Futurepedia",
+     "url": "https://www.futurepedia.io/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-129",
+     "name": "أناليسيس أرتفشل",
+     "en": "Artificial Analysis",
+     "url": "https://artificialanalysis.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-182",
+     "name": "إل إم أرينا",
+     "en": "LMArena",
+     "url": "https://lmarena.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-0013",
+     "name": "هاجينج فيس",
+     "en": "Hugging Face",
+     "url": "https://huggingface.co/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "en": "GitHub",
+     "url": "https://github.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "PROD-0038",
+     "name": "changedetection.io",
+     "en": null,
+     "url": "https://www.changedetection.io/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "PROD-0037",
+     "name": "Feedly",
+     "en": null,
+     "url": "https://feedly.com/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "en": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    }
+   ]
+  },
+  {
+   "code": "04",
+   "name": "أمين المكتبة الذكي",
+   "sector": "البحث والمحتوى",
+   "engine": "الكتالوج",
+   "outputs": "canonical محدّث + views + إحصاءات + تقييم ١٠٠",
+   "work": "تحديث canonical والـviews والإحصاءات وتقييم ١٠٠",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "en": "GitHub",
+     "url": "https://github.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "en": "Gemini",
+     "url": "https://gemini.google.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0007",
+     "name": "جوجل إيه آي ستوديو",
+     "en": "Google AI Studio",
+     "url": "https://aistudio.google.com",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0090",
+     "name": "Google Colab",
+     "en": null,
+     "url": "https://colab.research.google.com/",
+     "section": "AI",
+     "sub": "أدوات مجانية أو بخطة مجانية",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "PROD-46",
+     "name": "جريست",
+     "en": "Grist",
+     "url": "https://www.getgrist.com/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "PROD-0025",
+     "name": "LibreOffice",
+     "en": null,
+     "url": "https://www.libreoffice.org/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "en": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-162",
+     "name": "بي دي إف جير",
+     "en": "PDFgear",
+     "url": "https://www.pdfgear.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  },
+  {
+   "code": "05",
+   "name": "مكتشف الأقسام الجديدة",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "outputs": "اقتراح قسم جديد + تقييم فائدة",
+   "work": "اقتراح أقسام جديدة وتقييم فائدتها",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "AI-119",
+     "name": "دليل There's An AI For That",
+     "en": "There's An AI For That (TAAFT)",
+     "url": "https://theresanaiforthat.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-128",
+     "name": "فيوتشر بيديا",
+     "en": "Futurepedia",
+     "url": "https://www.futurepedia.io/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MKT-0038",
+     "name": "Google Trends",
+     "en": null,
+     "url": "https://trends.google.com/",
+     "section": "MKT",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "MKT-46",
+     "name": "أنسر ذي بابليك",
+     "en": "AnswerThePublic",
+     "url": "https://answerthepublic.com/",
+     "section": "MKT",
+     "sub": "التسويق الإلكتروني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "PROD-0036",
+     "name": "Google Alerts",
+     "en": null,
+     "url": "https://www.google.com/alerts",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "PROD-0037",
+     "name": "Feedly",
+     "en": null,
+     "url": "https://feedly.com/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "en": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-129",
+     "name": "أناليسيس أرتفشل",
+     "en": "Artificial Analysis",
+     "url": "https://artificialanalysis.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  },
+  {
+   "code": "06",
+   "name": "التعليم والثقافة",
+   "sector": "البحث والمحتوى",
+   "engine": "الكتالوج",
+   "outputs": "صفحات تعليمية وبطاقات",
+   "work": "صفحات تعليمية وبطاقات تعليم وثقافة",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "AI-0003",
+     "name": "نوتبوك إل إم (جيميناي نوتبوك)",
+     "en": "NotebookLM (Gemini Notebook)",
+     "url": "https://notebooklm.google.com",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-0069",
+     "name": "جاما",
+     "en": "Gamma",
+     "url": "https://gamma.app/",
+     "section": "AI",
+     "sub": "العروض التقديمية",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-0006",
+     "name": "كانفا",
+     "en": "Canva",
+     "url": "https://www.canva.com/",
+     "section": "MEDIA",
+     "sub": "التصميم بالقوالب وبدائل كانفا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "EDU-0002",
+     "name": "جوجل كلاس روم",
+     "en": "Google Classroom",
+     "url": "https://classroom.google.com",
+     "section": "EDU",
+     "sub": "التعليم الإلكتروني",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "EDU-0015",
+     "name": "خان أكاديمي",
+     "en": "Khan Academy",
+     "url": "https://www.khanacademy.org",
+     "section": "EDU",
+     "sub": "التعلم الذاتي",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "EDU-0098",
+     "name": "أكاديمية خان بالعربية",
+     "en": "Khan Academy Arabic",
+     "url": "https://ar.khanacademy.org/",
+     "section": "EDU",
+     "sub": "ابتدائي · الرياضيات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "EDU-0029",
+     "name": "إدراك",
+     "en": "Edraak",
+     "url": "https://www.edraak.org",
+     "section": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-0071",
+     "name": "نابكين",
+     "en": "Napkin AI",
+     "url": "https://www.napkin.ai",
+     "section": "AI",
+     "sub": "العروض التقديمية",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    }
+   ]
+  },
+  {
+   "code": "07",
+   "name": "بوت الفرص",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "outputs": "بطاقات فرص + فحص روابط",
+   "work": "بطاقات فرص (منح، تدريب، وظائف) وفحص روابطها",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "PROD-0036",
+     "name": "Google Alerts",
+     "en": null,
+     "url": "https://www.google.com/alerts",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "PROD-0037",
+     "name": "Feedly",
+     "en": null,
+     "url": "https://feedly.com/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "en": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "en": "Gemini",
+     "url": "https://gemini.google.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0024",
+     "name": "ومضة",
+     "en": "Wamda",
+     "url": "https://www.wamda.com",
+     "section": "MKT",
+     "sub": "ريادة الأعمال",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "BOOK-0013",
+     "name": "جوجل سكولار",
+     "en": "Google Scholar",
+     "url": "https://scholar.google.com/",
+     "section": "BOOK",
+     "sub": "قواعد البيانات المفتوحة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "EDU-0029",
+     "name": "إدراك",
+     "en": "Edraak",
+     "url": "https://www.edraak.org",
+     "section": "EDU",
+     "sub": "الدورات المجانية والشهادات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-188",
+     "name": "فيلو",
+     "en": "Felo",
+     "url": "https://felo.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  },
+  {
+   "code": "08",
+   "name": "مدقق المصادر",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "outputs": "بطاقة بتاريخ تحقق وحالة رابط",
+   "work": "مراجعة كل مصدر بتاريخ تحقق وحالة رابط",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "LANG-0018",
+     "name": "أرشيف الإنترنت",
+     "en": "Internet Archive",
+     "url": "https://archive.org",
+     "section": "LANG",
+     "sub": "الكتب المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "BOOK-0013",
+     "name": "جوجل سكولار",
+     "en": "Google Scholar",
+     "url": "https://scholar.google.com/",
+     "section": "BOOK",
+     "sub": "قواعد البيانات المفتوحة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "en": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0076",
+     "name": "كونسنسوس",
+     "en": "Consensus",
+     "url": "https://consensus.app/",
+     "section": "AI",
+     "sub": "البحث العلمي بالذكاء الاصطناعي",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "BOOK-0017",
+     "name": "أوبن أليكس",
+     "en": "OpenAlex",
+     "url": "https://openalex.org",
+     "section": "BOOK",
+     "sub": "قواعد البيانات المفتوحة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "BOOK-0041",
+     "name": "أوركيد",
+     "en": "ORCID",
+     "url": "https://orcid.org",
+     "section": "BOOK",
+     "sub": "النشر العلمي",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-0073",
+     "name": "جي بي تي زيرو",
+     "en": "GPTZero",
+     "url": "https://gptzero.me/",
+     "section": "AI",
+     "sub": "البحث العلمي بالذكاء الاصطناعي",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "PROD-0038",
+     "name": "changedetection.io",
+     "en": null,
+     "url": "https://www.changedetection.io/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    }
+   ]
+  },
+  {
+   "code": "09",
+   "name": "مفتش الروابط",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "outputs": "بلاغ بالروابط المكسورة + حالة رابط محدثة",
+   "work": "فحص الروابط المكسورة وتحديث حالتها",
+   "tools_count": 7,
+   "tools": [
+    {
+     "eid": "PROD-0038",
+     "name": "changedetection.io",
+     "en": null,
+     "url": "https://www.changedetection.io/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "LANG-0018",
+     "name": "أرشيف الإنترنت",
+     "en": "Internet Archive",
+     "url": "https://archive.org",
+     "section": "LANG",
+     "sub": "الكتب المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0041",
+     "name": "فيروس توتال",
+     "en": "VirusTotal",
+     "url": "https://www.virustotal.com",
+     "section": "DEV",
+     "sub": "الأمن السيبراني والتوعية الرقمية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "en": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "en": "Gemini",
+     "url": "https://gemini.google.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "PROD-0039",
+     "name": "Google Search Console",
+     "en": null,
+     "url": "https://search.google.com/search-console/about",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "DEV-0037",
+     "name": "مركز تعلم كلاودفلير",
+     "en": "Cloudflare Learning",
+     "url": "https://www.cloudflare.com/learning/",
+     "section": "DEV",
+     "sub": "الشبكات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  },
+  {
+   "code": "10",
+   "name": "حارس الأمن السيبراني",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "outputs": "بلاغ أمني",
+   "work": "بلاغات أمنية وفحص الروابط والملفات المشبوهة",
+   "tools_count": 6,
+   "tools": [
+    {
+     "eid": "DEV-0041",
+     "name": "فيروس توتال",
+     "en": "VirusTotal",
+     "url": "https://www.virustotal.com",
+     "section": "DEV",
+     "sub": "الأمن السيبراني والتوعية الرقمية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0042",
+     "name": "هاف آي بين باون",
+     "en": "Have I Been Pwned",
+     "url": "https://haveibeenpwned.com",
+     "section": "DEV",
+     "sub": "الأمن السيبراني والتوعية الرقمية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0040",
+     "name": "أواسب",
+     "en": "OWASP",
+     "url": "https://owasp.org",
+     "section": "DEV",
+     "sub": "الأمن السيبراني والتوعية الرقمية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0037",
+     "name": "مركز تعلم كلاودفلير",
+     "en": "Cloudflare Learning",
+     "url": "https://www.cloudflare.com/learning/",
+     "section": "DEV",
+     "sub": "الشبكات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0038",
+     "name": "واير شارك",
+     "en": "Wireshark",
+     "url": "https://www.wireshark.org",
+     "section": "DEV",
+     "sub": "الشبكات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0039",
+     "name": "تراي هاك مي",
+     "en": "TryHackMe",
+     "url": "https://tryhackme.com",
+     "section": "DEV",
+     "sub": "الأمن السيبراني والتوعية الرقمية",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    }
+   ]
+  },
+  {
+   "code": "11",
+   "name": "حارس الملكية الفكرية",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "outputs": "تسجيل الترخيص/شروط الاستخدام",
+   "work": "تسجيل الترخيص وشروط الاستخدام لكل مصدر",
+   "tools_count": 7,
+   "tools": [
+    {
+     "eid": "AI-160",
+     "name": "تاين آي — بحث عكسي بالصور",
+     "en": "TinEye",
+     "url": "https://tineye.com/",
+     "section": "AI",
+     "sub": "إنشاء الصور",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "LANG-0018",
+     "name": "أرشيف الإنترنت",
+     "en": "Internet Archive",
+     "url": "https://archive.org",
+     "section": "LANG",
+     "sub": "الكتب المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MEDIA-0014",
+     "name": "أنسبلاش",
+     "en": "Unsplash",
+     "url": "https://unsplash.com",
+     "section": "MEDIA",
+     "sub": "التصوير والصور المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MEDIA-0015",
+     "name": "بيكسا باي",
+     "en": "Pixabay",
+     "url": "https://pixabay.com",
+     "section": "MEDIA",
+     "sub": "التصوير والصور المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MEDIA-0016",
+     "name": "بيكسلز",
+     "en": "Pexels",
+     "url": "https://www.pexels.com",
+     "section": "MEDIA",
+     "sub": "التصوير والصور المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "en": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "en": "GitHub",
+     "url": "https://github.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    }
+   ]
+  },
+  {
+   "code": "12",
+   "name": "مراقب الجودة",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "outputs": "منع نشر إصدار ناقص",
+   "work": "منع نشر إصدار ناقص أو مكسور",
+   "tools_count": 7,
+   "tools": [
+    {
+     "eid": "DIS-0011",
+     "name": "WAVE — أداة فحص إتاحة المواقع",
+     "en": null,
+     "url": "https://wave.webaim.org/",
+     "section": "DIS",
+     "sub": "مصادر القسم",
+     "cost": "free",
+     "cost_ar": null
+    },
+    {
+     "eid": "DIS-0006",
+     "name": "مبادرة إتاحة الويب — W3C WAI",
+     "en": null,
+     "url": "https://www.w3.org/WAI/",
+     "section": "DIS",
+     "sub": "مصادر القسم",
+     "cost": "free",
+     "cost_ar": null
+    },
+    {
+     "eid": "DEV-0020",
+     "name": "ويب ديف",
+     "en": "web.dev",
+     "url": "https://web.dev",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0001",
+     "name": "إم دي إن",
+     "en": "MDN Web Docs",
+     "url": "https://developer.mozilla.org",
+     "section": "DEV",
+     "sub": "تعلم البرمجة من الصفر",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0014",
+     "name": "ستاك أوفرفلو",
+     "en": "Stack Overflow",
+     "url": "https://stackoverflow.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "en": "GitHub",
+     "url": "https://github.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "en": "Gemini",
+     "url": "https://gemini.google.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    }
+   ]
+  },
+  {
+   "code": "13",
+   "name": "حارس الخصوصية",
+   "sector": "الجودة والأمان",
+   "engine": "التحقق",
+   "outputs": "سياسة خصوصية مطابقة للكود",
+   "work": "سياسة خصوصية مطابقة للكود وفحص ما يُرسل للخارج",
+   "tools_count": 5,
+   "tools": [
+    {
+     "eid": "DEV-0040",
+     "name": "أواسب",
+     "en": "OWASP",
+     "url": "https://owasp.org",
+     "section": "DEV",
+     "sub": "الأمن السيبراني والتوعية الرقمية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0037",
+     "name": "مركز تعلم كلاودفلير",
+     "en": "Cloudflare Learning",
+     "url": "https://www.cloudflare.com/learning/",
+     "section": "DEV",
+     "sub": "الشبكات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "en": "Gemini",
+     "url": "https://gemini.google.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "PROD-0038",
+     "name": "changedetection.io",
+     "en": null,
+     "url": "https://www.changedetection.io/",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "DIS-0006",
+     "name": "مبادرة إتاحة الويب — W3C WAI",
+     "en": null,
+     "url": "https://www.w3.org/WAI/",
+     "section": "DIS",
+     "sub": "مصادر القسم",
+     "cost": "free",
+     "cost_ar": null
+    }
+   ]
+  },
+  {
+   "code": "14",
+   "name": "المطور البرمجي",
+   "sector": "التطوير والتشغيل",
+   "engine": "النشر",
+   "outputs": "فرع + PR + اختبار",
+   "work": "فرع + PR + اختبار ونشر",
+   "tools_count": 10,
+   "tools": [
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "en": "GitHub",
+     "url": "https://github.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0017",
+     "name": "فيرسل",
+     "en": "Vercel",
+     "url": "https://vercel.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0019",
+     "name": "نتليفاي",
+     "en": "Netlify",
+     "url": "https://www.netlify.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0018",
+     "name": "كود بن",
+     "en": "CodePen",
+     "url": "https://codepen.io",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0014",
+     "name": "ستاك أوفرفلو",
+     "en": "Stack Overflow",
+     "url": "https://stackoverflow.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0001",
+     "name": "إم دي إن",
+     "en": "MDN Web Docs",
+     "url": "https://developer.mozilla.org",
+     "section": "DEV",
+     "sub": "تعلم البرمجة من الصفر",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0030",
+     "name": "سوبا بيس",
+     "en": "Supabase",
+     "url": "https://supabase.com",
+     "section": "DEV",
+     "sub": "قواعد البيانات وSQL",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0066",
+     "name": "Gemini CLI",
+     "en": "Gemini CLI",
+     "url": "https://github.com/google-gemini/gemini-cli",
+     "section": "DEV",
+     "sub": "أدوات مفتوحة المصدر",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0101",
+     "name": "جوجل أنتيجرافيتي",
+     "en": "Google Antigravity",
+     "url": "https://antigravity.google/",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-116",
+     "name": "في زيرو",
+     "en": "v0 by Vercel",
+     "url": "https://v0.dev/",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    }
+   ]
+  },
+  {
+   "code": "15",
+   "name": "مهندس UX/UI",
+   "sector": "التطوير والتشغيل",
+   "engine": "الواجهة",
+   "outputs": "تحسين واجهة",
+   "work": "تحسين واجهة المكتبة وتجربة الاستخدام",
+   "tools_count": 10,
+   "tools": [
+    {
+     "eid": "MEDIA-0009",
+     "name": "Figma",
+     "en": "Figma",
+     "url": "https://www.figma.com/",
+     "section": "MEDIA",
+     "sub": "التصميم بالقوالب وبدائل كانفا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-195",
+     "name": "يوزارد",
+     "en": "Uizard",
+     "url": "https://uizard.io/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-173",
+     "name": "ويمزيكال",
+     "en": "Whimsical",
+     "url": "https://whimsical.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-0035",
+     "name": "كولورز",
+     "en": "Coolors",
+     "url": "https://coolors.co",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-0034",
+     "name": "كولور هانت",
+     "en": "Color Hunt",
+     "url": "https://colorhunt.co",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MEDIA-0030",
+     "name": "جوجل فونتس",
+     "en": "Google Fonts",
+     "url": "https://fonts.google.com",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MEDIA-0028",
+     "name": "أن درو",
+     "en": "unDraw",
+     "url": "https://undraw.co",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MEDIA-0029",
+     "name": "أيكون دك",
+     "en": "Iconduck",
+     "url": "https://iconduck.com",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MEDIA-0031",
+     "name": "ستوري سيت",
+     "en": "Storyset",
+     "url": "https://storyset.com",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-107",
+     "name": "جوجل ستيتش",
+     "en": "Google Stitch",
+     "url": "https://stitch.withgoogle.com/",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  },
+  {
+   "code": "16",
+   "name": "خبير الأداء",
+   "sector": "التطوير والتشغيل",
+   "engine": "الواجهة",
+   "outputs": "تقرير Core Web Vitals",
+   "work": "تقرير Core Web Vitals وسرعة الموقع",
+   "tools_count": 7,
+   "tools": [
+    {
+     "eid": "DEV-0020",
+     "name": "ويب ديف",
+     "en": "web.dev",
+     "url": "https://web.dev",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0001",
+     "name": "إم دي إن",
+     "en": "MDN Web Docs",
+     "url": "https://developer.mozilla.org",
+     "section": "DEV",
+     "sub": "تعلم البرمجة من الصفر",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0015",
+     "name": "سي إس إس تريكس",
+     "en": "CSS-Tricks",
+     "url": "https://css-tricks.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0037",
+     "name": "مركز تعلم كلاودفلير",
+     "en": "Cloudflare Learning",
+     "url": "https://www.cloudflare.com/learning/",
+     "section": "DEV",
+     "sub": "الشبكات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MEDIA-0040",
+     "name": "أبسكايل",
+     "en": "Upscayl",
+     "url": "https://upscayl.org/",
+     "section": "MEDIA",
+     "sub": "تحرير الصور وبدائل فوتوشوب",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-158",
+     "name": "إمج أبسكيلر — تكبير الصور",
+     "en": "ImgUpscaler",
+     "url": "https://imgupscaler.com/",
+     "section": "AI",
+     "sub": "إنشاء الصور",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-47",
+     "name": "إف إف إمبيج",
+     "en": "FFmpeg",
+     "url": "https://github.com/FFmpeg/FFmpeg",
+     "section": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  },
+  {
+   "code": "17",
+   "name": "خبير الوصول الرقمي",
+   "sector": "التطوير والتشغيل",
+   "engine": "الواجهة",
+   "outputs": "بلاغ بنقص الإتاحة",
+   "work": "بلاغ نقص الإتاحة وإصلاحه",
+   "tools_count": 7,
+   "tools": [
+    {
+     "eid": "DIS-0011",
+     "name": "WAVE — أداة فحص إتاحة المواقع",
+     "en": null,
+     "url": "https://wave.webaim.org/",
+     "section": "DIS",
+     "sub": "مصادر القسم",
+     "cost": "free",
+     "cost_ar": null
+    },
+    {
+     "eid": "DIS-0006",
+     "name": "مبادرة إتاحة الويب — W3C WAI",
+     "en": null,
+     "url": "https://www.w3.org/WAI/",
+     "section": "DIS",
+     "sub": "مصادر القسم",
+     "cost": "free",
+     "cost_ar": null
+    },
+    {
+     "eid": "DIS-0004",
+     "name": "NVDA — قارئ الشاشة مفتوح المصدر",
+     "en": null,
+     "url": "https://www.nvaccess.org/",
+     "section": "DIS",
+     "sub": "مصادر القسم",
+     "cost": "free",
+     "cost_ar": null
+    },
+    {
+     "eid": "DIS-0005",
+     "name": "موقع NVDA العربي",
+     "en": null,
+     "url": "https://www.nvda-ar.org/",
+     "section": "DIS",
+     "sub": "مصادر القسم",
+     "cost": "free",
+     "cost_ar": null
+    },
+    {
+     "eid": "DIS-0007",
+     "name": "DAISY Consortium",
+     "en": null,
+     "url": "https://daisy.org/",
+     "section": "DIS",
+     "sub": "مصادر القسم",
+     "cost": "free",
+     "cost_ar": null
+    },
+    {
+     "eid": "DEV-0001",
+     "name": "إم دي إن",
+     "en": "MDN Web Docs",
+     "url": "https://developer.mozilla.org",
+     "section": "DEV",
+     "sub": "تعلم البرمجة من الصفر",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "DEV-0020",
+     "name": "ويب ديف",
+     "en": "web.dev",
+     "url": "https://web.dev",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  },
+  {
+   "code": "18",
+   "name": "النسخ الاحتياطي",
+   "sector": "التطوير والتشغيل",
+   "engine": "النشر",
+   "outputs": "أرشيف يومي + snapshot أسبوعي",
+   "work": "أرشيف يومي وsnapshot أسبوعي",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "en": "GitHub",
+     "url": "https://github.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0050",
+     "name": "Google Drive",
+     "en": "Google Drive",
+     "url": "https://drive.google.com",
+     "section": "DEV",
+     "sub": "التخزين السحابي المجاني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0051",
+     "name": "Koofr",
+     "en": "Koofr",
+     "url": "https://koofr.eu/",
+     "section": "DEV",
+     "sub": "التخزين السحابي المجاني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0052",
+     "name": "MEGA",
+     "en": "MEGA",
+     "url": "https://mega.nz/",
+     "section": "DEV",
+     "sub": "التخزين السحابي المجاني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0054",
+     "name": "pCloud",
+     "en": "pCloud",
+     "url": "https://www.pcloud.com/",
+     "section": "DEV",
+     "sub": "التخزين السحابي المجاني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0055",
+     "name": "Proton Drive",
+     "en": "Proton Drive",
+     "url": "https://proton.me/drive",
+     "section": "DEV",
+     "sub": "التخزين السحابي المجاني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0056",
+     "name": "TeraBox",
+     "en": "TeraBox",
+     "url": "https://www.terabox.com/",
+     "section": "DEV",
+     "sub": "التخزين السحابي المجاني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0049",
+     "name": "Dropbox",
+     "en": "Dropbox",
+     "url": "https://www.dropbox.com/",
+     "section": "DEV",
+     "sub": "التخزين السحابي المجاني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    }
+   ]
+  },
+  {
+   "code": "19",
+   "name": "الاختبار والنشر",
+   "sector": "التطوير والتشغيل",
+   "engine": "النشر",
+   "outputs": "نشر الموقع",
+   "work": "نشر الموقع والتحقق بعد النشر",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "DEV-0017",
+     "name": "فيرسل",
+     "en": "Vercel",
+     "url": "https://vercel.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0019",
+     "name": "نتليفاي",
+     "en": "Netlify",
+     "url": "https://www.netlify.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0012",
+     "name": "جيت هاب",
+     "en": "GitHub",
+     "url": "https://github.com",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0018",
+     "name": "كود بن",
+     "en": "CodePen",
+     "url": "https://codepen.io",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0102",
+     "name": "بولت",
+     "en": "Bolt",
+     "url": "https://bolt.new/",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-108",
+     "name": "فريمر",
+     "en": "Framer",
+     "url": "https://www.framer.com/",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-109",
+     "name": "مينتليفاي",
+     "en": "Mintlify",
+     "url": "https://mintlify.com/",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "DEV-0030",
+     "name": "سوبا بيس",
+     "en": "Supabase",
+     "url": "https://supabase.com",
+     "section": "DEV",
+     "sub": "قواعد البيانات وSQL",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    }
+   ]
+  },
+  {
+   "code": "20",
+   "name": "خبير SEO",
+   "sector": "النشر والانتشار",
+   "engine": "النشر",
+   "outputs": "sitemap + JSON-LD + بطاقات في HTML + canonical",
+   "work": "sitemap وJSON-LD وبطاقات HTML وcanonical",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "PROD-0039",
+     "name": "Google Search Console",
+     "en": null,
+     "url": "https://search.google.com/search-console/about",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "MKT-0039",
+     "name": "Semrush",
+     "en": null,
+     "url": "https://www.semrush.com/",
+     "section": "MKT",
+     "sub": "مصادر القسم",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0040",
+     "name": "Ahrefs",
+     "en": null,
+     "url": "https://ahrefs.com/",
+     "section": "MKT",
+     "sub": "مصادر القسم",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-46",
+     "name": "أنسر ذي بابليك",
+     "en": "AnswerThePublic",
+     "url": "https://answerthepublic.com/",
+     "section": "MKT",
+     "sub": "التسويق الإلكتروني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0038",
+     "name": "Google Trends",
+     "en": null,
+     "url": "https://trends.google.com/",
+     "section": "MKT",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "MKT-0037",
+     "name": "Google Analytics",
+     "en": null,
+     "url": "https://analytics.google.com/",
+     "section": "MKT",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "DEV-0020",
+     "name": "ويب ديف",
+     "en": "web.dev",
+     "url": "https://web.dev",
+     "section": "DEV",
+     "sub": "تطوير المواقع والتطبيقات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "en": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    }
+   ]
+  },
+  {
+   "code": "21",
+   "name": "المحتوى الإعلامي",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "outputs": "منشور فيسبوك + تليجرام",
+   "work": "منشورات فيسبوك وتيليجرام وصور وفيديوهات المكتبة",
+   "tools_count": 10,
+   "tools": [
+    {
+     "eid": "MEDIA-0006",
+     "name": "كانفا",
+     "en": "Canva",
+     "url": "https://www.canva.com/",
+     "section": "MEDIA",
+     "sub": "التصميم بالقوالب وبدائل كانفا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0032",
+     "name": "كاب كات",
+     "en": "CapCut",
+     "url": "https://www.capcut.com/",
+     "section": "AI",
+     "sub": "صناعة الفيديو",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0045",
+     "name": "Dreamina",
+     "en": "Dreamina",
+     "url": "https://dreamina.capcut.com/",
+     "section": "AI",
+     "sub": "صناعة الفيديو",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0024",
+     "name": "أيديوجرام",
+     "en": "Ideogram",
+     "url": "https://ideogram.ai/",
+     "section": "AI",
+     "sub": "إنشاء الصور",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0023",
+     "name": "أدوبي فايرفلاي",
+     "en": "Adobe Firefly",
+     "url": "https://firefly.adobe.com/",
+     "section": "AI",
+     "sub": "إنشاء الصور",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0062",
+     "name": "لهجاتي",
+     "en": "Lahajati",
+     "url": "https://lahajati.ai/",
+     "section": "AI",
+     "sub": "تحويل النص إلى صوت",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0054",
+     "name": "إيليفن لابز",
+     "en": "ElevenLabs",
+     "url": "https://elevenlabs.io/",
+     "section": "AI",
+     "sub": "تحويل النص إلى صوت",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0069",
+     "name": "جاما",
+     "en": "Gamma",
+     "url": "https://gamma.app/",
+     "section": "AI",
+     "sub": "العروض التقديمية",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0012",
+     "name": "ميتريكول",
+     "en": "Metricool",
+     "url": "https://metricool.com/",
+     "section": "MKT",
+     "sub": "السوشيال ميديا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0011",
+     "name": "ميتا بزنس سويت",
+     "en": "Meta Business Suite",
+     "url": "https://business.facebook.com",
+     "section": "MKT",
+     "sub": "السوشيال ميديا",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  },
+  {
+   "code": "22",
+   "name": "مصمم الحملات",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "outputs": "بوستر + كارت OG",
+   "work": "بوستر وكارت OG وحملات بصرية",
+   "tools_count": 10,
+   "tools": [
+    {
+     "eid": "MEDIA-0006",
+     "name": "كانفا",
+     "en": "Canva",
+     "url": "https://www.canva.com/",
+     "section": "MEDIA",
+     "sub": "التصميم بالقوالب وبدائل كانفا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-0007",
+     "name": "أدوبي إكسبريس",
+     "en": "Adobe Express",
+     "url": "https://www.adobe.com/express/",
+     "section": "MEDIA",
+     "sub": "التصميم بالقوالب وبدائل كانفا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-0009",
+     "name": "Figma",
+     "en": "Figma",
+     "url": "https://www.figma.com/",
+     "section": "MEDIA",
+     "sub": "التصميم بالقوالب وبدائل كانفا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-0008",
+     "name": "فيستا كريت",
+     "en": "VistaCreate",
+     "url": "https://create.vista.com",
+     "section": "MEDIA",
+     "sub": "التصميم بالقوالب وبدائل كانفا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-0041",
+     "name": "PosterMyWall",
+     "en": "PosterMyWall",
+     "url": "https://www.postermywall.com/",
+     "section": "MEDIA",
+     "sub": "التصميم الإعلاني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-0027",
+     "name": "فري بيك",
+     "en": "Freepik",
+     "url": "https://www.freepik.com/",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0024",
+     "name": "أيديوجرام",
+     "en": "Ideogram",
+     "url": "https://ideogram.ai/",
+     "section": "AI",
+     "sub": "إنشاء الصور",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0027",
+     "name": "ريكرافت",
+     "en": "Recraft",
+     "url": "https://www.recraft.ai/",
+     "section": "AI",
+     "sub": "إنشاء الصور",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-0010",
+     "name": "سموك أبس",
+     "en": "Smartmockups",
+     "url": "https://smartmockups.com",
+     "section": "MEDIA",
+     "sub": "التصميم الإعلاني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-0035",
+     "name": "كولورز",
+     "en": "Coolors",
+     "url": "https://coolors.co",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    }
+   ]
+  },
+  {
+   "code": "23",
+   "name": "مسؤول المجتمع",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "outputs": "بلاغات واقتراحات مصنّفة تدخل قائمة مراجعة بشرية — مفيش نشر آلي",
+   "work": "بلاغات واقتراحات المجتمع مصنّفة لقائمة مراجعة بشرية",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "MKT-0011",
+     "name": "ميتا بزنس سويت",
+     "en": "Meta Business Suite",
+     "url": "https://business.facebook.com",
+     "section": "MKT",
+     "sub": "السوشيال ميديا",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MKT-0012",
+     "name": "ميتريكول",
+     "en": "Metricool",
+     "url": "https://metricool.com/",
+     "section": "MKT",
+     "sub": "السوشيال ميديا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "BOOK-0039",
+     "name": "نماذج جوجل",
+     "en": "Google Forms",
+     "url": "https://docs.google.com/forms",
+     "section": "BOOK",
+     "sub": "الاستبيانات",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MKT-0028",
+     "name": "نوشن",
+     "en": "Notion",
+     "url": "https://www.notion.com",
+     "section": "MKT",
+     "sub": "إدارة المشروعات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0030",
+     "name": "تريلو",
+     "en": "Trello",
+     "url": "https://trello.com",
+     "section": "MKT",
+     "sub": "إدارة المشروعات",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "en": "Gemini",
+     "url": "https://gemini.google.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-0006",
+     "name": "كانفا",
+     "en": "Canva",
+     "url": "https://www.canva.com/",
+     "section": "MEDIA",
+     "sub": "التصميم بالقوالب وبدائل كانفا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0010",
+     "name": "بافر",
+     "en": "Buffer",
+     "url": "https://buffer.com",
+     "section": "MKT",
+     "sub": "السوشيال ميديا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    }
+   ]
+  },
+  {
+   "code": "24",
+   "name": "محلل النمو",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "outputs": "توصيات نمو",
+   "work": "أرقام كل منصة وتوصيات نمو",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "MKT-0012",
+     "name": "ميتريكول",
+     "en": "Metricool",
+     "url": "https://metricool.com/",
+     "section": "MKT",
+     "sub": "السوشيال ميديا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0037",
+     "name": "Google Analytics",
+     "en": null,
+     "url": "https://analytics.google.com/",
+     "section": "MKT",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "PROD-0039",
+     "name": "Google Search Console",
+     "en": null,
+     "url": "https://search.google.com/search-console/about",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "MKT-0038",
+     "name": "Google Trends",
+     "en": null,
+     "url": "https://trends.google.com/",
+     "section": "MKT",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "MKT-0039",
+     "name": "Semrush",
+     "en": null,
+     "url": "https://www.semrush.com/",
+     "section": "MKT",
+     "sub": "مصادر القسم",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0040",
+     "name": "Ahrefs",
+     "en": null,
+     "url": "https://ahrefs.com/",
+     "section": "MKT",
+     "sub": "مصادر القسم",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-43",
+     "name": "بريفو",
+     "en": "Brevo",
+     "url": "https://www.brevo.com/",
+     "section": "MKT",
+     "sub": "التسويق الإلكتروني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-44",
+     "name": "بيهايف",
+     "en": "beehiiv",
+     "url": "https://www.beehiiv.com/",
+     "section": "MKT",
+     "sub": "صناعة المحتوى",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    }
+   ]
+  },
+  {
+   "code": "25",
+   "name": "الشراكات المعرفية",
+   "sector": "النشر والانتشار",
+   "engine": "الاكتشاف",
+   "outputs": "فرص إدراج مشروع",
+   "work": "فرص إدراج المشروع وشراكات معرفية",
+   "tools_count": 8,
+   "tools": [
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "en": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "en": "Gemini",
+     "url": "https://gemini.google.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "PROD-0036",
+     "name": "Google Alerts",
+     "en": null,
+     "url": "https://www.google.com/alerts",
+     "section": "PROD",
+     "sub": "مصادر القسم",
+     "cost": "unknown",
+     "cost_ar": "غير محدد"
+    },
+    {
+     "eid": "MKT-0024",
+     "name": "ومضة",
+     "en": "Wamda",
+     "url": "https://www.wamda.com",
+     "section": "MKT",
+     "sub": "ريادة الأعمال",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "ART-0021",
+     "name": "لينكد إن",
+     "en": "LinkedIn",
+     "url": "https://www.linkedin.com",
+     "section": "ART",
+     "sub": "مهارات سوق العمل",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-43",
+     "name": "بريفو",
+     "en": "Brevo",
+     "url": "https://www.brevo.com/",
+     "section": "MKT",
+     "sub": "التسويق الإلكتروني",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0069",
+     "name": "جاما",
+     "en": "Gamma",
+     "url": "https://gamma.app/",
+     "section": "AI",
+     "sub": "العروض التقديمية",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0007",
+     "name": "جوجل بيزنس بروفايل",
+     "en": "Google Business Profile",
+     "url": "https://www.google.com/business/",
+     "section": "MKT",
+     "sub": "التجارة الإلكترونية",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  },
+  {
+   "code": "26",
+   "name": "الباحث المتعمق والناقد",
+   "sector": "البحث والمحتوى",
+   "engine": "الاكتشاف",
+   "outputs": "مقترح تطوير أسبوعي بأدوات مجانية، بعد دورة ٥ مراحل",
+   "work": "مقترح تطوير أسبوعي بأدوات مجانية بعد دورة ٥ مراحل",
+   "tools_count": 11,
+   "tools": [
+    {
+     "eid": "AI-0001",
+     "name": "بيربليكسيتي",
+     "en": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0002",
+     "name": "جوجل جيميناي",
+     "en": "Gemini",
+     "url": "https://gemini.google.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0003",
+     "name": "نوتبوك إل إم (جيميناي نوتبوك)",
+     "en": "NotebookLM (Gemini Notebook)",
+     "url": "https://notebooklm.google.com",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "AI-0009",
+     "name": "ديب سيك",
+     "en": "DeepSeek",
+     "url": "https://chat.deepseek.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0004",
+     "name": "ChatGPT",
+     "en": "ChatGPT",
+     "url": "https://chatgpt.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0010",
+     "name": "كلود",
+     "en": "Claude",
+     "url": "https://claude.ai",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0072",
+     "name": "إليست",
+     "en": "Elicit",
+     "url": "https://elicit.com/",
+     "section": "AI",
+     "sub": "البحث العلمي بالذكاء الاصطناعي",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0076",
+     "name": "كونسنسوس",
+     "en": "Consensus",
+     "url": "https://consensus.app/",
+     "section": "AI",
+     "sub": "البحث العلمي بالذكاء الاصطناعي",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0075",
+     "name": "ساي سبيس",
+     "en": "SciSpace",
+     "url": "https://typeset.io",
+     "section": "AI",
+     "sub": "البحث العلمي بالذكاء الاصطناعي",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0074",
+     "name": "ريسرش رابيت",
+     "en": "ResearchRabbit",
+     "url": "https://www.researchrabbit.ai/",
+     "section": "AI",
+     "sub": "البحث العلمي بالذكاء الاصطناعي",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-119",
+     "name": "دليل There's An AI For That",
+     "en": "There's An AI For That (TAAFT)",
+     "url": "https://theresanaiforthat.com/",
+     "section": "AI",
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  },
+  {
+   "code": "27",
+   "name": "مسؤول الميديا ووسائل التواصل",
+   "sector": "النشر والانتشار",
+   "engine": "التواصل",
+   "outputs": "مسودات كاملة (نص + صورة/فيديو + منصة + توقيت) + متابعة أرقام يومية",
+   "work": "صور وفيديوهات قصيرة للمكتبة بتعليقات مصرية، خطة نشر أسبوعية لكل منصة، تنفيذ بعد موافقة main، ومتابعة أرقام كل منصة يوميًا",
+   "tools_count": 14,
+   "tools": [
+    {
+     "eid": "MEDIA-0006",
+     "name": "كانفا",
+     "en": "Canva",
+     "url": "https://www.canva.com/",
+     "section": "MEDIA",
+     "sub": "التصميم بالقوالب وبدائل كانفا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0032",
+     "name": "كاب كات",
+     "en": "CapCut",
+     "url": "https://www.capcut.com/",
+     "section": "AI",
+     "sub": "صناعة الفيديو",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0045",
+     "name": "Dreamina",
+     "en": "Dreamina",
+     "url": "https://dreamina.capcut.com/",
+     "section": "AI",
+     "sub": "صناعة الفيديو",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0024",
+     "name": "أيديوجرام",
+     "en": "Ideogram",
+     "url": "https://ideogram.ai/",
+     "section": "AI",
+     "sub": "إنشاء الصور",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0023",
+     "name": "أدوبي فايرفلاي",
+     "en": "Adobe Firefly",
+     "url": "https://firefly.adobe.com/",
+     "section": "AI",
+     "sub": "إنشاء الصور",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0062",
+     "name": "لهجاتي",
+     "en": "Lahajati",
+     "url": "https://lahajati.ai/",
+     "section": "AI",
+     "sub": "تحويل النص إلى صوت",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0054",
+     "name": "إيليفن لابز",
+     "en": "ElevenLabs",
+     "url": "https://elevenlabs.io/",
+     "section": "AI",
+     "sub": "تحويل النص إلى صوت",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0069",
+     "name": "جاما",
+     "en": "Gamma",
+     "url": "https://gamma.app/",
+     "section": "AI",
+     "sub": "العروض التقديمية",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MEDIA-0037",
+     "name": "Audacity",
+     "en": null,
+     "url": "https://www.audacityteam.org/",
+     "section": "MEDIA",
+     "sub": "مصادر القسم",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MEDIA-45",
+     "name": "ريموشن",
+     "en": "Remotion",
+     "url": "https://github.com/remotion-dev/remotion",
+     "section": "MEDIA",
+     "sub": "إنتاج الفيديو والموشن مفتوح المصدر",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-0035",
+     "name": "بولو إيه آي",
+     "en": "Pollo AI",
+     "url": "https://pollo.ai/",
+     "section": "AI",
+     "sub": "صناعة الفيديو",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "AI-215",
+     "name": "زد سكاي",
+     "en": "ZSky AI",
+     "url": "https://zsky.ai/create",
+     "section": "AI",
+     "sub": "صناعة الفيديو",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    },
+    {
+     "eid": "MKT-0012",
+     "name": "ميتريكول",
+     "en": "Metricool",
+     "url": "https://metricool.com/",
+     "section": "MKT",
+     "sub": "السوشيال ميديا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا"
+    },
+    {
+     "eid": "MKT-0011",
+     "name": "ميتا بزنس سويت",
+     "en": "Meta Business Suite",
+     "url": "https://business.facebook.com",
+     "section": "MKT",
+     "sub": "السوشيال ميديا",
+     "cost": "free",
+     "cost_ar": "مجاني"
+    }
+   ]
+  }
+ ]
+}
