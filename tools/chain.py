@@ -19,6 +19,7 @@ STEPS = [
     ['python3', 'tools/sync_numbers.py', '.'],
     ['python3', 'tools/sync_notes.py'],
     ['python3', 'tools/add_batch.py', '--sync-expect'],
+    ['python3', 'tools/gen_islamic.py'],  # before gen_og: نفس السبب — gen_og بيرجّع وسوم og
     ['python3', 'tools/gen_life.py'],  # before gen_og: gen_og adds the og:* tags back
     ['python3', 'tools/gen_og.py'],
     ['python3', 'tools/gen_posters.py'],
