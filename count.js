@@ -6,7 +6,7 @@
   window.__ezzCount=1;
   if(!window.fetch)return;
   if(/(?:^|[?&])nocount=1(?:&|$)/.test(location.search))return;
-  var b="https://abacus.jasoncameron.dev/hit/ezz-ai-library/",d=new Date(),p=function(n){return(n<10?"0":"")+n},
+  var b="/api/hit?k=",d=new Date(),p=function(n){return(n<10?"0":"")+n},
       k="d"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()),
       hit=function(x){try{fetch(b+x,{cache:"no-store"});}catch(e){}};
   hit("total");hit(k);
