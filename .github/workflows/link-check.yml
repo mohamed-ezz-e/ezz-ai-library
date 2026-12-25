@@ -29,15 +29,39 @@ jobs:
       - name: سحب الكود
         uses: actions/checkout@v4
 
-      - name: فحص الروابط في صفحات الموقع
+      - name: تجهيز قائمة الفحص
+        run: |
+          python3 - <<'PY'
+          import json, re
+          pages = re.findall(r'<loc>([^<]+)</loc>', open('sitemap.xml', encoding='utf-8').read())
+          d = json.load(open('data/canonical.json', encoding='utf-8'))
+          seen = set()
+          out = []
+          for u in pages:
+              if u not in seen:
+                  seen.add(u); out.append(u)
+          external = 0
+          for e in d['entries']:
+              for v in e.get('views', {}).values():
+                  u = ((v or {}).get('url') or '').strip()
+                  if u.startswith('http') and u not in seen:
+                      seen.add(u); out.append(u); external += 1
+          open('lychee-urls.txt', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+          print('صفحات من الـsitemap: %d · روابط خارجية: %d · الإجمالي: %d' % (len(pages), external, len(out)))
+          PY
+
+      # بنفحص اللي الزائر بيشوفه: صفحات الموقع من الـsitemap اللايف،
+      # والروابط الخارجية من canonical.json. الفحص على الملفات المحلية كان
+      # بيطلع أخطاء كاذبة (مسارات مطلقة ونسبية مش بتتحل صح بره المتصفح).
+      - name: فحص الروابط في الموقع اللايف وخارجه
         id: lychee
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --no-progress --max-concurrency 8 --timeout 20 --retry-wait-time 2 --max-retries 2
             --accept 200,206,301,302,307,308,403,429
-            --base-url https://ezz-library.pages.dev
-            './**/*.html'
+            --max-redirects 5
+            lychee-urls.txt
           fail: false
           output: lychee-report.md
 
