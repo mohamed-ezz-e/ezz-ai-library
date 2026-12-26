@@ -80,3 +80,10 @@ article.art:target{border-color:var(--gold);box-shadow:0 0 0 3px var(--golddim)}
    الفجوة بين الزرارين ٤px (--sp-1) فالمساحتين بيتلاقوا بالظبط من غير تشابك. */
 .art-h .art-btn a::after,.art-h .art-btn button::after{content:"";position:absolute;inset:-4px}
 .art:target{outline:3px solid var(--c-gold-400);outline-offset:4px;border-radius:var(--r-sm)}
+
+/* بديل الأنماط السطرية اللي كانت في كل صفحة قانون:
+   breadcrumb ولينكاته. التوكنز دي بتتغيّر مع الوضع الليلي في a11y.js،
+   والقيم الاحتياطية بتشتغل في الوضع العادي لو الصفحة مش حاملة tokens.css. */
+.crumb{font-size:var(--fs-12);color:var(--text-muted);margin-bottom:var(--sp-2)}
+.crumb a{color:var(--text-link)}
+.infobox a{color:var(--text-link);font-weight:700}
