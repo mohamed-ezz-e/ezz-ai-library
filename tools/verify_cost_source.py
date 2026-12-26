@@ -99,8 +99,6 @@ def main(argv):
         if not ev or c.get('cost_source'):
             continue
         url = (c.get('url') or '').strip()
-        if not url.startswith('http'):
-            continue
         todo.append((e['eid'], c, url, ev))
 
     if '--report' in argv:
@@ -125,6 +123,8 @@ def main(argv):
     for eid, c, url, ev in todo:
         if confirmed + dropped + blocked >= limit:
             break
+        if not url.startswith('http'):
+            continue
         host = urllib.parse.urlparse(url).netloc
         if st['visits'].get(host) == today:
             skipped += 1
