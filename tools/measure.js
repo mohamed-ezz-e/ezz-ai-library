@@ -115,12 +115,22 @@ const MEASURE = `(() => {
   out.colors = colors; out.bgs = bgs; out.borders = borders;
   out.colorCount = Object.keys(colors).length + Object.keys(bgs).length + Object.keys(borders).length;
 
+  // منطقة اللمس الفعلية = مقاس العنصر + أي مستطيل مخفي بيكبّره (::after بـinset سالب).
+  // ده بيخلّي الزرار الصغير شكليًا بس كبير فعليًا مايتحسبش مخالفة.
+  const hitBox = e => { const r = e.getBoundingClientRect(); let w = r.width, h = r.height;
+    try { const af = getComputedStyle(e, '::after');
+      if (af && af.content && af.content !== 'none' && af.position === 'absolute') {
+        const t = parseFloat(af.top), b = parseFloat(af.bottom), l = parseFloat(af.left), rt = parseFloat(af.right);
+        if (!isNaN(t) && !isNaN(b)) h = Math.max(h, r.height - t - b);
+        if (!isNaN(l) && !isNaN(rt)) w = Math.max(w, r.width - l - rt);
+      } } catch (err) {}
+    return { w, h }; };
   const ctrl = [...document.querySelectorAll('button,input,select,textarea,[role="button"],.btn,.icon-btn,.chip,a.soc-b')].filter(vis);
-  const small = ctrl.filter(e => { const r = e.getBoundingClientRect(); return r.width < 44 || r.height < 44; });
+  const small = ctrl.filter(e => { const b = hitBox(e); return b.w < 44 || b.h < 44; });
   out.targets = {
     controls: ctrl.length, small: small.length,
-    samples: small.slice(0, 6).map(e => { const r = e.getBoundingClientRect();
-      return { t: (e.textContent || e.value || '').trim().slice(0, 18), w: Math.round(r.width), h: Math.round(r.height), cls: (e.className || '').toString().slice(0, 30) }; }),
+    samples: small.slice(0, 6).map(e => { const b = hitBox(e);
+      return { t: (e.textContent || e.value || '').trim().slice(0, 18), w: Math.round(b.w), h: Math.round(b.h), cls: (e.className || '').toString().slice(0, 30) }; }),
   };
 
   const bgOf = el => { let n = el;

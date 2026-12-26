@@ -75,5 +75,8 @@ article.art:target{border-color:var(--gold);box-shadow:0 0 0 3px var(--golddim)}
 
 /* زر النسخ والرابط الثابت لكل مادة (tools/gen_laws_index.py) */
 .art-h .art-btn{display:inline-flex;gap:var(--sp-1);margin-inline-start:var(--sp-2);vertical-align:middle}
-.art-h .art-btn a,.art-h .art-btn button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap-min);min-width:var(--tap-min);font:inherit;font-size:var(--fs-12);font-weight:700;line-height:1;padding:var(--sp-1) var(--sp-2);border-radius:var(--r-sm);border:var(--bw-1) solid rgba(200,164,92,.45);background:rgba(200,164,92,.12);color:var(--c-gold-300);cursor:pointer;text-decoration:none}
+.art-h .art-btn a,.art-h .art-btn button{position:relative;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:var(--fs-12);font-weight:700;line-height:1;padding:var(--sp-1) var(--sp-2);border-radius:var(--r-sm);border:var(--bw-1) solid rgba(200,164,92,.45);background:rgba(200,164,92,.12);color:var(--c-gold-300);cursor:pointer;text-decoration:none}
+/* منطقة لمس ٤٤px من غير ما نكبّر الشكل: الزرار ٤٤×٣٦ والمستطيل المخفي بيوصّله ٤٤×٤٤.
+   الفجوة بين الزرارين ٤px (--sp-1) فالمساحتين بيتلاقوا بالظبط من غير تشابك. */
+.art-h .art-btn a::after,.art-h .art-btn button::after{content:"";position:absolute;inset:-4px}
 .art:target{outline:3px solid var(--c-gold-400);outline-offset:4px;border-radius:var(--r-sm)}
