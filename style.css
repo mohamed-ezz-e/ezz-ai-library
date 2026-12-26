@@ -315,7 +315,7 @@ html[lang="en"] .grid-sections--home .scard .scnt em{display:block;font-size:var
 .scope{font-family:inherit;cursor:pointer;font-size:var(--fs-14);font-weight:800;color:var(--c-ink-800);background:var(--bg-surface);border:var(--bw-1) solid var(--c-ink-200);border-radius:var(--r-pill);padding:var(--sp-2) var(--sp-3)}
 .scope:hover{border-color:var(--gold)}
 .scope[aria-pressed="true"]{background:var(--navy);color:var(--text-on-dark);border-color:var(--text-strong)}
-.scope b{font-weight:800;color:var(--gold);margin-inline-start:var(--sp-1)}
+.scope b{font-weight:800;color:var(--text-gold);margin-inline-start:var(--sp-1)}
 .scope[aria-pressed="true"] b{color:var(--gold-2)}
 .filters-lib{display:contents}
 .filters-cat[hidden],.filters-opp[hidden],.filters-lib[hidden]{display:none}
