@@ -40,6 +40,9 @@ STEPS = [
     ['python3', 'tools/team_status.py', '.'],  # الحالة من الأدلة، قبل الصفحة اللي بتعرضها
     ['python3', 'tools/gen_team_page.py', '.'],
     ['python3', 'tools/gen_laws_index.py'],
+    # صفحات القوانين بتيجي من مولّد خارج الريبو: نطبّعها (skip + main#main + علامات
+    # laws-stat) قبل أي فحص، وإلا audit_a11y وlaws_stat بيوقفوا الـchain.
+    ['python3', 'tools/laws_normalize.py', '.'],
     ['python3', 'tools/laws_stat.py', '.'],
     ['python3', 'tools/gen_tasks.py'],
     ['python3', 'tools/gen_lit.py'],
