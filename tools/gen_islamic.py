@@ -42,7 +42,7 @@ CSS = """@import url("../tokens.css");
 .isl-hero{background:linear-gradient(160deg,var(--c-navy-800) 0%,var(--c-navy-700) 60%,var(--c-navy-800) 100%);color:var(--text-on-dark);padding:var(--sp-7) 0 var(--sp-7);position:relative;overflow:hidden}
 .isl-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 82% 18%,rgba(200,164,92,.20),transparent 55%);pointer-events:none}
 .isl-hero .wrap{position:relative}
-.isl-kicker{display:inline-block;font-size:var(--fs-14);font-weight:800;letter-spacing:.6px;color:var(--text-strong);background:var(--c-gold-400);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-pill);margin-bottom:var(--sp-4)}
+.isl-kicker{display:inline-block;font-size:var(--fs-14);font-weight:800;letter-spacing:.6px;color:var(--text-on-gold);background:var(--c-gold-400);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-pill);margin-bottom:var(--sp-4)}
 .isl-hero h1{font-size:var(--fs-40);line-height:1.25;margin:0 0 var(--sp-3);font-weight:900}
 .isl-hero h1 span{display:block;font-size:var(--fs-18);font-weight:700;color:var(--c-gold-400);margin-top:var(--sp-2);letter-spacing:.3px}
 .isl-hero p{color:var(--c-ink-200);max-width:820px;line-height:1.9;margin:0}

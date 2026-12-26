@@ -67,20 +67,20 @@
 
 <style>
 .tools{display:grid;gap:1.1rem;margin:1.2rem 0}
-.tool{var(--bg-surface);border:1px solid #E6EAF0;border-radius:16px;padding:1.1rem;box-shadow:0 6px 18px rgba(5,15,30,.06)}
+.tool{background:var(--bg-surface);border:1px solid #E6EAF0;border-radius:16px;padding:1.1rem;box-shadow:0 6px 18px rgba(5,15,30,.06)}
 .tool h2{margin:0 0 .35rem;font-size:1.05rem}
-.tool p.tip{margin:0 0 .8rem;color:#6E819A;font-size:.85rem}
+.tool p.tip{margin:0 0 .8rem;color:var(--text-muted);font-size:.85rem}
 .tool-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.5rem 0}
-.tool-row label{font-size:.85rem;font-weight:700;color:#22334A}
+.tool-row label{font-size:.85rem;font-weight:700;color:var(--text-strong)}
 .tool input[type=file]{font-family:inherit;font-size:.85rem}
-.tool input[type=text],.tool input[type=number],.tool select{border:1px solid #DDE4EE;border-radius:10px;padding:.5rem .6rem;font-family:inherit;font-size:.88rem;var(--bg-surface);color:#0F1C2E}
+.tool input[type=text],.tool input[type=number],.tool select{border:1px solid #DDE4EE;border-radius:10px;padding:.5rem .6rem;font-family:inherit;font-size:.88rem;background:var(--bg-surface);color:var(--text-strong)}
 .tool input[type=range]{width:150px}
-.tool-note{font-size:.85rem;font-weight:700;color:#1D4E89;margin:.5rem 0 0}
-.tool-note.bad{color:#B3261E}
-.tool .btn{background:linear-gradient(135deg,#C8A45C,#B8903F);color:#1A1206;border:0;border-radius:10px;padding:.55rem 1rem;font-weight:800;font-size:.88rem;cursor:pointer;font-family:inherit}
+.tool-note{font-size:.85rem;font-weight:700;color:var(--text-muted);margin:.5rem 0 0}
+.tool-note.bad{color:var(--text-muted)}
+.tool .btn{background:linear-gradient(135deg,#C8A45C,#B8903F);color:var(--text-gold);border:0;border-radius:10px;padding:.55rem 1rem;font-weight:800;font-size:.88rem;cursor:pointer;font-family:inherit}
 .tool .btn:hover{filter:brightness(1.05)}
-#qrOut svg,#qrOut img{max-width:100%;height:auto;var(--bg-surface)}
-.privacy{var(--bg-surface-2);border:1px solid #F0E2C2;border-radius:12px;padding:.8rem 1rem;font-size:.86rem;color:#5A4A22;margin:1rem 0}
+#qrOut svg,#qrOut img{max-width:100%;height:auto;background:var(--bg-surface)}
+.privacy{background:var(--bg-surface-2);border:1px solid #F0E2C2;border-radius:12px;padding:.8rem 1rem;font-size:.86rem;color:var(--text-gold);margin:1rem 0}
 </style>
 
 <main id="main">
