@@ -65,12 +65,13 @@
     "no_signup_yes": 0,
     "no_signup_measured": 0,
     "no_signup_unknown": 1308,
-    "license_present": 34,
+    "license_present": 1266,
     "license_present_unclassified": 0,
     "license_unrecorded": 7,
     "license_external_only": 1247,
-    "license_basis": "نسبة الترخيص بتتحسب على السجلات اللي ليها رابط خارجي (1273)، و34 منها الترخيص متسجل عليها.",
-    "license_ratio": 2
+    "license_missing": 7,
+    "license_basis": "نسبة الترخيص بتتحسب على السجلات اللي ليها رابط خارجي (1273): 1266 ترخيصها واضح (مكتوب على السجل أو منصوص عليه عند الجهة) و7 ناقص.",
+    "license_ratio": 99
   },
   "lit": {
     "resources": 71,

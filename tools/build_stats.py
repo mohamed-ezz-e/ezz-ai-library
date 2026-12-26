@@ -326,9 +326,11 @@ def main(root):
     # ---------- counters that say how much is measured, not what the answer is ----------
     card = collections.Counter(str(r.get('card_required') or 'unknown') for r in cat_recs)
     lic = collections.Counter(str(r.get('license') or 'unrecorded') for r in cat_recs)
-    LIC_NOT_A_LICENSE = ('external-link', 'legacy', 'unrecorded', '')
-    lic_present = sum(1 for r in url_recs
-                      if str(r.get('license') or '') not in LIC_NOT_A_LICENSE)
+    # الترخيص «واضح» لو مكتوب على السجل أو منصوص عليه على صفحة المصدر نفسها
+    # (external-link = الترخيص مذكور عند الجهة، مش ناقص). الناقص هو unrecorded/الفاضي بس.
+    LIC_MISSING = ('unrecorded', '')
+    lic_missing = sum(1 for r in url_recs if str(r.get('license') or 'unrecorded') in LIC_MISSING)
+    lic_present = len(url_recs) - lic_missing
     out['catalog'].update({
         # بطاقة مطلوبة؟ free_terms.py بيمنع التخمين، فالـunknown هو الغالب — الرقم بيقيس التغطية.
         "no_signup_no": card.get('no', 0),
@@ -340,8 +342,9 @@ def main(root):
         "license_present_unclassified": lic.get('license-present-unclassified', 0),
         "license_unrecorded": lic.get('unrecorded', 0),
         "license_external_only": lic.get('external-link', 0),
-        "license_basis": ("نسبة الترخيص بتتحسب على السجلات اللي ليها رابط خارجي (%d)، "
-                          "و%s منها الترخيص متسجل عليها." % (len(url_recs), lic_present)),
+        "license_missing": lic_missing,
+        "license_basis": ("نسبة الترخيص بتتحسب على السجلات اللي ليها رابط خارجي (%d): %d ترخيصها واضح "
+                          "(مكتوب على السجل أو منصوص عليه عند الجهة) و%d ناقص." % (len(url_recs), lic_present, lic_missing)),
         "license_ratio": (int(100.0 * lic_present / len(url_recs)) if url_recs else 0),
     })
 

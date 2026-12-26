@@ -130,6 +130,10 @@ def main(root):
          stat('catalog', 'links_measured') or 0,
          sum(1 for r in cat_recs if (r.get('url') or '').strip().lower().startswith('http')))
 
+    same('catalog.license_present + license_missing = links_measured',
+         (stat('catalog', 'license_present') or 0) + (stat('catalog', 'license_missing') or 0),
+         stat('catalog', 'links_measured') or 0)
+
     # the two views reconcile: every library card is in the catalog, the rest is catalog-only
     same('reconcile.exact + by name + library only = library view',
          (stat('reconcile', 'exact_link_matches') or 0) + (stat('reconcile', 'matched_by_name_only') or 0)
