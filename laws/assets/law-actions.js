@@ -1,6 +1,14 @@
 /* A copy button and a fixed link on every article of a law page.
    The ids (#m17) come from tools/gen_laws_index.py. */
 (function () {
+  // منطقة لمس ٤٤px للزراير دي: الشكل ٤٤×٣٦ والمستطيل المخفي بيوصّله ٤٤×٤٤.
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '.art-h .art-btn a,.art-h .art-btn button{position:relative}' +
+      '.art-h .art-btn a::after,.art-h .art-btn button::after{content:"";position:absolute;inset:-4px}';
+    document.head.appendChild(st);
+  })();
+
   var arts = document.querySelectorAll('.art[id]');
   if (!arts.length) return;
   function copy(text, btn) {

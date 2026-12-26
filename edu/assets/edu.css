@@ -29,7 +29,7 @@ button{font-family:inherit}
 .brand-t strong span{color:var(--gold2)}
 .brand-t small{color:var(--c-ink-300);font-weight:600}
 .hdr-in .lang-btn{margin-inline-start:auto}
-.icon-btn{background:rgba(255,255,255,.07);color:var(--c-white);border:var(--bw-1) solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);font-size:var(--fs-14);font-weight:700;cursor:pointer}
+.icon-btn{min-width:var(--tap-min);min-height:var(--tap-min);background:rgba(255,255,255,.07);color:var(--c-white);border:var(--bw-1) solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);font-size:var(--fs-14);font-weight:700;cursor:pointer}
 .icon-btn:hover{background:var(--golddim);border-color:var(--gold)}
 .menu-btn{display:none}
 .nav{display:flex;gap:var(--sp-1);flex-wrap:wrap;padding:var(--sp-1) 4vw var(--sp-2);justify-content:center}
@@ -107,7 +107,7 @@ button{font-family:inherit}
 .sel-grid label,.search-filters label,.af-grid label{display:flex;flex-direction:column;gap:var(--sp-1);font-size:var(--fs-12);font-weight:700;color:var(--c-ink-600)}
 select,input,textarea{font-family:inherit;font-size:var(--fs-14);padding:var(--sp-2) var(--sp-2);border:var(--bw-1) solid var(--c-ink-200);border-radius:var(--r-sm);background:var(--c-white);color:var(--ink);width:100%}
 textarea{resize:vertical}
-.btn-primary{background:linear-gradient(135deg,var(--gold),var(--c-gold-500));color:var(--c-ink-900);border:0;border-radius:var(--r-sm);padding:var(--sp-2) var(--sp-4);font-weight:800;font-size:var(--fs-14);cursor:pointer}
+.btn-primary{min-height:var(--tap-min);background:linear-gradient(135deg,var(--gold),var(--c-gold-500));color:var(--c-ink-900);border:0;border-radius:var(--r-sm);padding:var(--sp-2) var(--sp-4);font-weight:800;font-size:var(--fs-14);cursor:pointer}
 .btn-primary:hover{filter:brightness(1.05)}
 .btn-ghost{background:var(--c-white);border:var(--bw-1) solid var(--c-ink-200);border-radius:var(--r-sm);padding:var(--sp-2) var(--sp-4);font-weight:700;font-size:var(--fs-14);cursor:pointer}
 .btn-ghost:hover{border-color:var(--gold)}
