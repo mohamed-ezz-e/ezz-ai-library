@@ -22,6 +22,8 @@ button{margin-top:.7rem;background:linear-gradient(135deg,var(--gold),#B8903F);c
 #msg{font-size:.9rem;color:#1F7A50;font-weight:700;margin-top:.5rem;min-height:1.2em}
 footer{background:var(--navy);color:#A9BAD1;text-align:center;padding:1rem;font-size:.85rem}
 footer a{color:#E7CE94}
+.skip{position:absolute;inset-inline-start:-9999px;top:0;background:#0A1A33;color:#fff;padding:.6rem 1rem;border-radius:0 0 8px 0;z-index:99;text-decoration:none}
+.skip:focus{inset-inline-start:0}
 </style>
 <link rel="stylesheet" href="/soc.css"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -29,6 +31,7 @@ footer a{color:#E7CE94}
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://abacus.jasoncameron.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://abacus.jasoncameron.dev https://api.quran.com https://dspace.id.com.eg https://cdn.jsdelivr.net; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 </head>
 <body>
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
 <header><h1>رمز التفويض</h1></header><nav class="soc" data-ezz-follow aria-label="تابعنا على قنوات المكتبة">
   <div class="soc-in">
     <span class="soc-ttl">تابعنا</span>
@@ -41,7 +44,7 @@ footer a{color:#E7CE94}
   </div>
 </nav>
 
-<main>
+<main id="main">
   <div class="card">
     <div id="codeBox">
       <p>انسخ الرمز ده وحطه في التطبيق اللي طلبه:</p>
@@ -76,5 +79,6 @@ footer a{color:#E7CE94}
 </script>
 <script src="/pwa.js" defer></script>
 <script src="../count.js" defer></script>
+<script src="/a11y.js" defer></script>
 </body>
 </html>
