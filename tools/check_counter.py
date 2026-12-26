@@ -15,7 +15,10 @@ import sys
 
 HOST = "https://abacus.jasoncameron.dev"
 EXCLUDE_DIRS = ("tools/", "opps/tools/")
-EXCLUDE_FILES = ("admin.html", "edu/admin/index.html", "opps/admin.html")
+EXCLUDE_FILES = ("admin.html", "edu/admin/index.html", "opps/admin.html",
+                 # صفحة استقبال رمز التفويض: noindex، بتعرض الرمز من الرابط وبس،
+                 # وعدّها بيزوّد رقم «تحميل الصفحة» برمز تفويض — ممنوع تتعد.
+                 "oauth/index.html")
 # ملفات تحقق ملكية الموقع عند جوجل — مش صفحات
 EXCLUDE_PREFIX = ("google",)
 
