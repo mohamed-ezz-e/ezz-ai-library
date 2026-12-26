@@ -80,6 +80,20 @@ def robots_ok(url):
     return not any(path.startswith(d) for d in disallow)
 
 
+def source_only(can):
+    """سجلات عندها cost_source وجملة مفقودة — الحالة المعاكسة."""
+    out = []
+    for e in can['entries']:
+        c = (e.get('views') or {}).get('catalog')
+        if not c or not c.get('cost_source'):
+            continue
+        ev = c.get('cost_evidence') or c.get('cost_class_evidence')
+        if ev and len(str(ev)) >= 20 and ' ' in str(ev):
+            continue
+        out.append((e['eid'], c))
+    return out
+
+
 def main(argv):
     root = [a for a in argv[1:] if not a.startswith('--')]
     root = root[0] if root else '.'
@@ -100,6 +114,59 @@ def main(argv):
             continue
         url = (c.get('url') or '').strip()
         todo.append((e['eid'], c, url, ev))
+
+    if '--from-source' in argv:
+        from cost_probe import classify, visible as vis
+        todo_s = source_only(can)
+        lim = int(argv[argv.index('--limit') + 1]) if '--limit' in argv else 40
+        got = drop = blk = skip = 0
+        for eid, c in todo_s:
+            if got + drop + blk >= lim:
+                break
+            url = (c.get('cost_source') or '').strip()
+            host = urllib.parse.urlparse(url).netloc
+            if st['visits'].get(host) == today or (st['blocked'].get(host) or '') > today:
+                skip += 1
+                continue
+            st['visits'][host] = today
+            if robots_ok(url) is False:
+                c['cost_source'] = None
+                c['cost_reason'] = 'robots-disallowed'
+                st['done'][eid] = 'dropped'
+                drop += 1
+                continue
+            try:
+                final, html = fetch(url)
+            except urllib.error.HTTPError as e:
+                c['cost_reason'] = 'الصفحة ردت %d — غير متحقق' % e.code
+                st['blocked'][host] = time.strftime('%Y-%m-%d', time.localtime(time.time() + 3 * 86400))
+                blk += 1
+                time.sleep(DELAY)
+                continue
+            except Exception:
+                blk += 1
+                time.sleep(DELAY)
+                continue
+            label, quote = classify(vis(html))
+            if quote:
+                c['cost_evidence'] = quote[:140]
+                c['cost_class_evidence'] = None
+                c['cost_source'] = final
+                c['cost_checked'] = today
+                c.pop('cost_reason', None)
+                st['done'][eid] = 'confirmed'
+                got += 1
+            else:
+                c['cost_source'] = None
+                c['cost_reason'] = 'مفيش جملة تسعير في الصفحة — اتشال اللينك'
+                c['cost_checked'] = today
+                st['done'][eid] = 'dropped'
+                drop += 1
+            time.sleep(DELAY)
+        json.dump(can, open(can_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        json.dump(st, open(st_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print('مصدر فقط: جملة اتأكدت %d · اتشال اللينك %d · محجوب %d · اتخطى %d' % (got, drop, blk, skip))
+        return 0
 
     if '--report' in argv:
         print('سجلات بدليل بلا مصدر: %d · اتحقق: %d · اترجّع: %d'
