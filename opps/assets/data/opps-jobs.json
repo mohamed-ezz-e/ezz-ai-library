@@ -592,7 +592,7 @@
     "deadline": "2026-12-24",
     "next_round": null
    },
-   "status": "expired",
+   "status": "archived",
    "links": {
     "announcement": "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/job/38121",
     "apply": "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/job/38121",
@@ -637,7 +637,8 @@
    "sector": "intl",
    "region": "remote",
    "accepts_egyptians": "remote_open",
-   "visa_sponsorship": "na"
+   "visa_sponsorship": "na",
+   "archived_at": "2026-12-26"
   },
   {
    "id": "eg-cib-teller-new-cairo",
