@@ -203,7 +203,7 @@
       '<h3><a href="opportunity.html?id=' + encodeURIComponent(o.id) + '">' + esc(t(o.name)) + '</a></h3>' +
       '<div class="org">' + esc(org ? t(org) : '') + ' — ' + esc(o.city || countryNames(o)) + '</div>' +
       '<p class="sum">' + esc(t(o.summary)) + '</p>' +
-      (o.notes ? '<p class="sum" style="margin-top:.35rem;font-weight:600;color:#8A5B00"><span aria-hidden="true">⚠ </span>' + esc(t(o.notes)) + '</p>' : '') +
+      (o.notes ? '<p class="sum" style="margin-top:.35rem;font-weight:600;color:var(--warn)"><span aria-hidden="true">⚠ </span>' + esc(t(o.notes)) + '</p>' : '') +
       '<div class="foot">' +
         '<span class="deadline' + (soon ? ' soon' : '') + '">' + esc(deadlineText(o)) + '</span>' +
         '<span class="verified">' + (lang === 'ar' ? 'تحقق: ' : 'Checked: ') + esc(fmtDate(o.verified)) + '</span>' +
