@@ -18,7 +18,7 @@ import os
 import sys
 
 FIELDS = ('id', 'name', 'sec', 'sub', 'url', 'license', 'added', 'checked', 'link', 'cost_class',
-          'cost_source', 'cost_evidence', 'cost_reason', 'tier_kind', 'card_required')
+          'cost_source', 'cost_evidence', 'cost_checked', 'cost_reason', 'tier_kind', 'card_required')
 
 
 def build(root):

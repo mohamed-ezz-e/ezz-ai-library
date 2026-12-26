@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""قراءة دليل التكلفة من صفحة المصدر نفسها — سجل واحد لكل زيارة، مع احترام robots.
+
+قواعد صارمة:
+  · مورد واحد ما يتزارش مرتين في نفس اليوم (data/cost_probe_state.json).
+  · robots.txt بيتقرأ لكل هوست؛ Disallow = «ممنوع بالـrobots» ومفيش جلب.
+  · 403/429/5xx = «غير متحقق» مع الكود، ومفيش إعادة محاولة في نفس اليوم.
+  · مفيش تصنيف من غير جملة صريحة. الجملة نفسها هي cost_evidence (≤140 حرف).
+  · cost_source = اللينك اللي اتقرأ منه فعلًا.
+
+  python3 tools/cost_probe.py . --limit 25        # يزور ويكتب في canonical
+  python3 tools/cost_probe.py . --report          # ملخص الأرقام
+"""
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+STATE = 'data/cost_probe_state.json'
+UA = 'Mozilla/5.0 (compatible; ezz-library-cost-probe/1.0)'
+SEC_ORDER = ['AI', 'EDU', 'BOOK']
+DELAY = 1.0
+
+RULES = [
+    ('free_egypt',    [r'مجان\w*\s+في\s+مصر']),
+    ('free_students', [r'مجان\w*\s+(للطلاب|للمعلمين|للمدارس|للجامعات|for students)']),
+    ('trial',         [r'تجربة\s+مجانية', r'فترة\s+تجريبية', r'free trial', r'try\s+free']),
+    ('free_limits',   [r'خطة\s+مجانية[^.]{0,40}\d', r'free\s+plan[^.]{0,40}\d', r'\d+\s*(فيديو|دقيقة|دقايق|صفحة|ملف|طلب|عملية)\s*(شهريًا|يوميًا|في الشهر|في اليوم)']),
+    ('free',          [r'مجاني\s+بالكامل', r'مجان\w*\s+دائم', r'خطة\s+مجانية\s+دائمة', r'100%\s*free', r'completely\s+free', r'always\s+free']),
+    ('paid',          [r'\bمدفوع\b', r'paid\s+plan', r'سعر\s+الاشتراك']),
+]
+NO_PRICE = [r'اتصل\s+بنا', r'تواصل\s+معنا\s+لل', r'contact\s+(us|sales)', r'request\s+a\s+quote', r'حسب\s+الطلب']
+
+
+def load(p, d):
+    try:
+        return json.load(open(p, encoding='utf-8'))
+    except (OSError, ValueError):
+        return d
+
+
+def norm_url(u):
+    u = (u or '').strip()
+    if not u.startswith('http'):
+        return ''
+    return u
+
+
+def robots_ok(url):
+    """بيرجع True/False/None (None = مش قادر يقرأ robots، بنكمل بحذر)."""
+    p = urllib.parse.urlparse(url)
+    rp = '%s://%s/robots.txt' % (p.scheme, p.netloc)
+    try:
+        req = urllib.request.Request(rp, headers={'User-Agent': UA})
+        txt = urllib.request.urlopen(req, timeout=15).read().decode('utf-8', 'replace')
+    except Exception:
+        return None
+    active, disallow = False, []
+    for line in txt.splitlines():
+        line = line.split('#')[0].strip()
+        if not line or ':' not in line:
+            continue
+        k, v = line.split(':', 1)
+        k, v = k.strip().lower(), v.strip()
+        if k == 'user-agent':
+            active = (v == '*')
+        elif k == 'disallow' and active and v:
+            disallow.append(v)
+    path = p.path or '/'
+    return not any(path.startswith(d) for d in disallow)
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ar,en;q=0.8'})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        return r.geturl(), r.read().decode('utf-8', 'replace')
+
+
+def visible(html):
+    html = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', html, flags=re.S | re.I)
+    txt = re.sub(r'<[^>]+>', ' ', html)
+    txt = txt.replace('&nbsp;', ' ').replace('&amp;', '&').replace('&quot;', '"')
+    return re.sub(r'\s+', ' ', txt).strip()
+
+
+def classify(text):
+    for label, pats in RULES:
+        for p in pats:
+            m = re.search(p, text, re.I)
+            if m:
+                s = max(0, m.start() - 60)
+                return label, text[s:m.end() + 60][:140]
+    for p in NO_PRICE:
+        if re.search(p, text, re.I):
+            return None, 'الصفحة بتحوّل للتواصل بدل سعر معلن'
+    return None, None
+
+
+def main(argv):
+    root = [a for a in argv[1:] if not a.startswith('--')]
+    root = root[0] if root else '.'
+    st_path = os.path.join(root, STATE)
+    st = load(st_path, {'visits': {}, 'results': {}})
+    today = time.strftime('%Y-%m-%d')
+
+    if '--report' in argv:
+        res = st.get('results', {})
+        tally = {}
+        for v in res.values():
+            tally[v.get('status')] = tally.get(v.get('status'), 0) + 1
+        print('نتائج الفحص:', tally)
+        got = sum(1 for v in res.values() if v.get('status') == 'evidence')
+        print('نسبة الإصابة: %d/%d' % (got, len(res) or 1))
+        return 0
+
+    limit = 25
+    if '--limit' in argv:
+        limit = int(argv[argv.index('--limit') + 1])
+
+    can_path = os.path.join(root, 'data/canonical.json')
+    can = json.load(open(can_path, encoding='utf-8'))
+    targets = []
+    for e in can['entries']:
+        c = (e.get('views') or {}).get('catalog')
+        if not c:
+            continue
+        if c.get('cost_class') not in (None, '', 'unknown'):
+            continue
+        url = norm_url(c.get('url'))
+        if not url:
+            continue
+        host = urllib.parse.urlparse(url).netloc
+        if st['visits'].get(host) == today:
+            continue
+        if st['results'].get(e.get('eid'), {}).get('date') == today:
+            continue
+        sec = c.get('sec')
+        targets.append((0 if sec in SEC_ORDER else 1, SEC_ORDER.index(sec) if sec in SEC_ORDER else 9, e['eid'], c, url, host))
+    targets.sort()
+    done = 0
+    for _, __, eid, c, url, host in targets[:limit]:
+        st['visits'][host] = today
+        rec = {'date': today, 'url': url}
+        r = robots_ok(url)
+        if r is False:
+            rec.update(status='robots', reason='ممنوع بالـrobots')
+        else:
+            try:
+                final, html = fetch(url)
+                label, quote = classify(visible(html))
+                if label:
+                    c['cost_class'] = label
+                    c['cost_source'] = final
+                    c['cost_evidence'] = quote
+                    c['cost_checked'] = today
+                    c.pop('cost_reason', None)
+                    rec.update(status='evidence', cls=label, quote=quote, source=final)
+                elif quote:
+                    c['cost_reason'] = quote[:140]
+                    c['cost_source'] = final
+                    c['cost_checked'] = today
+                    rec.update(status='no_price', reason=quote[:140])
+                else:
+                    c['cost_reason'] = 'مفيش جملة تسعير في الصفحة'
+                    c['cost_source'] = final
+                    c['cost_checked'] = today
+                    rec.update(status='no_price', reason='مفيش جملة تسعير في الصفحة')
+            except urllib.error.HTTPError as e:
+                rec.update(status='blocked', code=e.code, reason='HTTP %d' % e.code)
+                c['cost_reason'] = 'الصفحة ردت %d — غير متحقق' % e.code
+                c['cost_checked'] = today
+            except Exception as e:
+                rec.update(status='error', reason=str(e)[:80])
+                c['cost_reason'] = 'تعذّر الجلب: %s' % str(e)[:80]
+                c['cost_checked'] = today
+        st['results'][eid] = rec
+        done += 1
+        time.sleep(DELAY)
+    json.dump(can, open(can_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(st, open(st_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('اتزار %d سجل · %s' % (done, {k: sum(1 for v in st['results'].values() if v.get('status') == k)
+                                       for k in set(v.get('status') for v in st['results'].values())}))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

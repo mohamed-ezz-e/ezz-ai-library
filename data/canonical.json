@@ -3439,7 +3439,9 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة ردت 403 — غير متحقق",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "perplexity-ai",
@@ -3510,7 +3512,10 @@
      "recheck_by": "2027-03-25",
      "link_note": "الفاحص الآلي بيفشل بـHTTP/2 protocol error، لكن الصفحة بتفتح عادي في المتصفح (2026-12-25). الرابط شغال.",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://gemini.google.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "gemini-google-com",
@@ -3577,7 +3582,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://notebook.google.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "notebooklm-google-com",
@@ -3717,7 +3725,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://otio.ai",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "otio-ai",
@@ -3854,7 +3865,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://aistudio.google.com/welcome",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "aistudio-google-com",
@@ -3924,7 +3938,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.genspark.ai/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "genspark-ai",
@@ -3994,7 +4011,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://chat.deepseek.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "chat-deepseek-com",
@@ -4063,7 +4083,9 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة ردت 403 — غير متحقق",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "claude-ai",
@@ -4133,7 +4155,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://manus.im",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "manus-im",
@@ -4203,7 +4228,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "cost_source": "https://copilot.com/",
+     "cost_evidence": "bilities subject to usage limits and more available through paid plans. You can also use Word, Excel, and PowerPoint free on the ",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "copilot-microsoft-com",
@@ -4274,7 +4302,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://huggingface.co/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "huggingface-co",
@@ -4344,7 +4375,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://gemini.google/about/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "assistant-google-com",
@@ -4414,7 +4448,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://notebook.google.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "notebook-google-com",
@@ -4484,7 +4521,10 @@
      "evidence_date": "2026-12-24",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://www.grammarly.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "grammarly-com",
@@ -4554,7 +4594,10 @@
      "evidence_date": "2024-06-10",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.deepl.com/ar/write",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "deepl-com-write",
@@ -4624,7 +4667,10 @@
      "evidence_date": "2026-12-17",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.chatpdf.com/ar",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "chatpdf-com",
@@ -4767,7 +4813,9 @@
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "evidence_status": "204",
      "evidence_weak": "204",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة ردت 403 — غير متحقق",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "quillbot-com",
@@ -4837,7 +4885,10 @@
      "evidence_date": "2026-12-17",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.wordtune.com",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "wordtune-com",
@@ -4907,7 +4958,9 @@
      "evidence_date": "2026-12-23",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة ردت 403 — غير متحقق",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "leonardo-ai",
@@ -5047,7 +5100,10 @@
      "evidence_date": "2026-12-22",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "cost_source": "https://ideogram.ai/",
+     "cost_evidence": "tput at the provider's list rate, and premium models need a paid plan or purchased credits. See current video rates . Does Ideogr",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "ideogram-ai",
@@ -5117,7 +5173,10 @@
      "evidence_date": "2026-07-06",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://playgroundai.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "playground-com",
@@ -5187,7 +5246,10 @@
      "evidence_date": "2026-12-10",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.bing.com/images/create/ai-image-generator",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "bing-com-images-create",
@@ -5257,7 +5319,10 @@
      "evidence_date": "2026-12-21",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://www.recraft.ai/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "recraft-ai",
@@ -5327,7 +5392,10 @@
      "evidence_date": "2026-12-20",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.krea.ai/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "krea-ai",
@@ -5397,7 +5465,9 @@
      "evidence_date": "2026-12-24",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "تعذّر الجلب: got more than 100 headers",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "higgsfield-ai",
@@ -5467,7 +5537,10 @@
      "evidence_date": "2026-04-24",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "cost_source": "https://www.magnific.com/",
+     "cost_evidence": "nts—is part of the same platform. I already have a Magnific paid plan. What happens to it? Nothing changes. Your plan, price, bil",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "magnific-ai",
@@ -5537,7 +5610,10 @@
      "evidence_date": "2026-12-20",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://playgroundai.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "playgroundai-com",
@@ -5757,7 +5833,10 @@
      "evidence_date": "2026-12-17",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "trial",
+     "cost_source": "https://www.opus.pro/",
+     "cost_evidence": "ip is free to use. ‍ If you are a new user, you get a 7-day free trial of our Pro plan, no credit card required. When the trial en",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "opusclip-com",
@@ -5827,7 +5906,10 @@
      "evidence_date": "2026-12-21",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "cost_source": "https://pollo.ai/",
+     "cost_evidence": "eate? Can I use it commercially? You do. Content created on paid plans is yours to use commercially—ads, client work, and monetiz",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "pollo-ai",
@@ -6043,7 +6125,10 @@
      "evidence_date": "2026-12-21",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "trial",
+     "cost_source": "https://www.descript.com/",
+     "cost_evidence": "Descript: AI Video & Audio Text-based Editor — Try Free Features Features Video editing Editing video in Descript i",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "descript-com",
@@ -6113,7 +6198,10 @@
      "evidence_date": "2026-12-22",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "free",
+     "cost_source": "https://www.vidnoz.com/",
+     "cost_evidence": "AI avatars, 2000+ realistic AI voices, and 2800+ templates. 100% free AI video generator at your fingertips! Create Free Video No",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "vidnoz-com",
@@ -6183,7 +6271,10 @@
      "evidence_date": "2026-12-22",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://www.vidu.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "vidu-com",
@@ -6253,7 +6344,10 @@
      "evidence_date": "2026-11-23",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://vidogrid.ai",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "vidogrid-ai",
@@ -6323,7 +6417,10 @@
      "evidence_date": "2026-12-19",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://magiclight.ai/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "magiclight-ai",
@@ -6539,7 +6636,10 @@
      "evidence_date": "2026-12-22",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://dreamina.capcut.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "dreamina-capcut-com",
@@ -6610,7 +6710,10 @@
      "evidence_date": "2026-12-23",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "cost_source": "https://ltx.io/studio",
+     "cost_evidence": "ailable. Is the LTX Platform free? LTX offers both free and paid plans that allow users to create videos. You can start using bas",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "ltx-io-studio",
@@ -6680,7 +6783,10 @@
      "evidence_date": "2026-12-08",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "cost_source": "https://www.noviai.ai/",
+     "cost_evidence": "ers receive credits after signing up to try key features. A paid plan is also available if you want more credits and additional b",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "noviai-ai",
@@ -6750,7 +6856,10 @@
      "evidence_date": "2026-12-21",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.topview.ai/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "topview-ai",
@@ -6821,7 +6930,10 @@
      "evidence_url": "https://web.archive.org/web/20261225125107/https://elevenlabs.io/",
      "evidence_date": "2026-12-25",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://elevenlabs.io/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "elevenlabs-io",
@@ -6891,7 +7003,10 @@
      "evidence_date": "2026-12-21",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.udio.com",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "udio-com",
@@ -6961,7 +7076,10 @@
      "evidence_url": "https://web.archive.org/web/20261216175246/https://ttsmaker.com/",
      "evidence_date": "2026-12-16",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "free",
+     "cost_source": "https://ttsmaker.com/",
+     "cost_evidence": "d, or download the audio files for commercial use (it&#39;s completely free). As an excellent free TTS tool, TTSMaker can easily conver",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "ttsmaker-com",
@@ -7031,7 +7149,10 @@
      "evidence_url": "https://web.archive.org/web/20261222043034/https://dictanote.co/",
      "evidence_date": "2026-12-22",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://dictanote.co/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "dictanote-co",
@@ -7101,7 +7222,10 @@
      "evidence_url": "https://web.archive.org/web/20261225083418/https://suno.com/",
      "evidence_date": "2026-12-25",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "cost_source": "https://suno.com/",
+     "cost_evidence": "بة والأسلوب. حقوق تجارية لأغانيك الأغاني التي تنشئها كمشترك مدفوع في Suno ملكك، تحتفظ بها وتفعل بها ما تشاء، من استخدامها موس",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "suno-com",
@@ -7171,7 +7295,10 @@
      "evidence_url": "https://web.archive.org/web/20261221091818/https://fadr.com/",
      "evidence_date": "2026-12-21",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://fadr.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "fadr-com",
@@ -7241,7 +7368,10 @@
      "evidence_url": "https://web.archive.org/web/20261223234943/https://fireflies.ai/",
      "evidence_date": "2026-12-23",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://fireflies.ai/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "fireflies-ai",
@@ -7311,7 +7441,10 @@
      "evidence_url": "https://web.archive.org/web/20261225011431/https://fish.audio/",
      "evidence_date": "2026-12-25",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "cost_source": "https://fish.audio/",
+     "cost_evidence": "h Audio starts free with monthly generations and affordable paid plans. Compared to other AI services like ElevenLabs, Fish Audio",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "fish-audio",
@@ -7378,7 +7511,10 @@
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "evidence_checked": "2026-12-26",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://lahajati.ai/ar",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "lahajati-ai",
@@ -7445,7 +7581,10 @@
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "evidence_checked": "2026-12-26",
-     "cost_class": "unknown"
+     "cost_class": "free_limits",
+     "cost_source": "https://luvvoice.com/",
+     "cost_evidence": ". How many characters can I convert with the free plan? The free plan allows you to convert up to 10,000 characters per month. What are the ",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "luvvoice-com",
@@ -7517,7 +7656,10 @@
      "evidence_url": "https://web.archive.org/web/20261221013505/https://www.notta.ai/",
      "evidence_date": "2026-12-21",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.notta.ai/ar",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "notta-ai",
@@ -7587,7 +7729,10 @@
      "evidence_url": "https://web.archive.org/web/20261222074608/https://www.notta.ai/en/",
      "evidence_date": "2026-12-22",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "free_limits",
+     "cost_source": "https://www.notta.ai/en",
+     "cost_evidence": "where each answer came from. Is Notta free to use? Yes. The free plan gives you 120 transcription minutes a month, with transcripts of up to",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "notta-ai-en",
@@ -7661,7 +7806,10 @@
      "evidence_url": "https://web.archive.org/web/20261225120328/https://ourworldindata.org/",
      "evidence_date": "2026-12-25",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://ourworldindata.org",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "ourworldindata-org",
@@ -7731,7 +7879,10 @@
      "evidence_url": "https://web.archive.org/web/20261224014454/https://www.kaggle.com/datasets",
      "evidence_date": "2026-12-24",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.kaggle.com/datasets",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "kaggle-com-datasets",
@@ -7801,7 +7952,10 @@
      "evidence_url": "https://web.archive.org/web/20261217004257/https://julius.ai/",
      "evidence_date": "2026-12-17",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://julius.ai/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "julius-ai",
