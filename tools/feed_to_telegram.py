@@ -98,9 +98,19 @@ def build(it, slugmap, day):
         return None
     link = BASE + '/catalog/s/%s' % slug
     link += '?utm_source=telegram&utm_medium=channel&utm_campaign=daily-%s&utm_content=caption' % day
-    lines = [title.strip()]
+    title = title.strip()
+    if not title:
+        # سجل من غير عنوان مايتنشرش
+        return None
+    desc = re.sub(r'\s+', ' ', (it.get('desc') or '')).strip()
+    if len(desc) > 140:
+        desc = desc[:139].rstrip() + '…'
+    lines = [title]
     if sec:
         lines.append(sec.strip())
+    if desc:
+        lines.append('')
+        lines.append(desc)
     lines.append('')
     lines.append('🔗 ' + link)
     if it['link'] and it['link'] not in link:
