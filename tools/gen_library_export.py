@@ -17,7 +17,8 @@ import json
 import os
 import sys
 
-FIELDS = ('id', 'name', 'sec', 'sub', 'url', 'license', 'added', 'checked', 'link', 'cost_class')
+FIELDS = ('id', 'name', 'sec', 'sub', 'url', 'license', 'added', 'checked', 'link', 'cost_class',
+          'cost_source', 'cost_evidence', 'cost_reason', 'tier_kind', 'card_required')
 
 
 def build(root):
@@ -28,6 +29,10 @@ def build(root):
         if not c:
             continue
         row = {}
+        # cost_evidence: الدليل اللي classify_cost.py بيكتبه باسم cost_class_evidence
+        if not c.get('cost_evidence') and c.get('cost_class_evidence'):
+            c = dict(c)
+            c['cost_evidence'] = c['cost_class_evidence']
         for f in FIELDS:
             v = c.get(f)
             if v in ('', 'unknown', 'unrecorded'):
