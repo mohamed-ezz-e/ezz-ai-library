@@ -1,5 +1,5 @@
 {
- "_note": "سجل الأدوار. الترقيم مطابق للموقع الحي: 28 المسؤول التقني و29 المسؤول السيبراني.",
+ "_note": "سجل الأدوار. الترقيم مطابق للموقع الحي: 28 المسؤول التقني، 29 المسؤول السيبراني، 30 خبير التصميم والمظهر العام.",
  "kind": "ezz-library-role-tools",
  "version": 1,
  "generated_at": "2026-12-25",
@@ -33,9 +33,9 @@
   "الخطة المجانية مش معناها استخدام تجاري: فيه أدوات مجانية بتحط واترمارك أو بتمنع الاستخدام التجاري."
  ],
  "totals": {
-  "roles": 30,
-  "role_tool_links": 298,
-  "unique_tools": 168
+  "roles": 31,
+  "role_tool_links": 321,
+  "unique_tools": 178
  },
  "roles": [
   {
@@ -4018,6 +4018,375 @@
    "reviewed_by": "المشرف العام",
    "hands_to": "المشرف العام",
    "artifact": "تقرير أمني + بلاغات مرتبة بالخطورة"
+  },
+  {
+   "code": "30",
+   "name": "خبير التصميم والمظهر العام",
+   "sector": "التطوير والتشغيل",
+   "engine": "الواجهة",
+   "outputs": "نظام بصري موحّد + قائمة مخالفات مرتبة بالأولوية + مقترح تصميم لكل قسم",
+   "work": "مسؤول المظهر العام للمكتبة وتناسق الأقسام الـ٢٦: الشبكة والمسافات وأحجام الخطوط والصور والأزرار ونظام الألوان، مع مراجعة بصرية دورية بلقطات على ديسكتوب وموبايل",
+   "tools": [
+    {
+     "eid": null,
+     "name": "تايب سكيل",
+     "en": "Typescale",
+     "url": "https://typescale.com/",
+     "section": "MEDIA",
+     "sub": "التصميم والهوية البصرية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-26T02:00+02:00",
+      "http": 200,
+      "free_note": "أداة ويب مجانية بدون حساب — الصفحة مفيش فيها أي تسعير أو تسجيل (اتفحصت ٢٦/١٢/٢٠٢٦)"
+     },
+     "why": "توليد سلّم أحجام الخطوط (type scale) بـCSS جاهز"
+    },
+    {
+     "eid": "MEDIA-0030",
+     "name": "جوجل فونتس",
+     "en": "Google Fonts",
+     "url": "https://fonts.google.com",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true,
+     "why": "الخطوط المجانية المرخّصة (OFL) اللي النظام البصري بيعتمد عليها"
+    },
+    {
+     "eid": null,
+     "name": "ريلتايم كولورز",
+     "en": "Realtime Colors",
+     "url": "https://realtimecolors.com/",
+     "section": "MEDIA",
+     "sub": "التصميم والهوية البصرية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-26T02:00+02:00",
+      "http": 200,
+      "free_note": "الصفحة بتقول حرفيًا «The tool is 100% free!» — خطة $0.00/شهر (اتقرأت ٢٦/١٢/٢٠٢٦)"
+     },
+     "why": "تجربة نظام الألوان على صفحة حقيقية قبل التطبيق"
+    },
+    {
+     "eid": "MEDIA-0035",
+     "name": "كولورز",
+     "en": "Coolors",
+     "url": "https://coolors.co",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا",
+     "cost_unknown": false,
+     "in_canonical": true,
+     "why": "بناء بالتة ألوان وتصديرها كـtokens"
+    },
+    {
+     "eid": "MEDIA-0034",
+     "name": "كولور هانت",
+     "en": "Color Hunt",
+     "url": "https://colorhunt.co",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true,
+     "why": "بالتات جاهزة للاستلهام ومقارنة الاختيارات"
+    },
+    {
+     "eid": null,
+     "name": "مدقق التباين WebAIM",
+     "en": "WebAIM Contrast Checker",
+     "url": "https://webaim.org/resources/contrastchecker/",
+     "section": "MEDIA",
+     "sub": "فحص بصري وجودة الواجهة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-26T02:00+02:00",
+      "http": 200,
+      "free_note": "أداة ويب مجانية بدون حساب — الصفحة مفيش فيها تسعير ولا تسجيل (اتفحصت ٢٦/١٢/٢٠٢٦)"
+     },
+     "why": "قياس نسبة التباين والتأكد من WCAG AA (٤.٥:١ للنص العادي)"
+    },
+    {
+     "eid": null,
+     "name": "ريسبونسيفلي",
+     "en": "Responsively App",
+     "url": "https://responsively.app/",
+     "section": "MEDIA",
+     "sub": "فحص بصري وجودة الواجهة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-26T02:00+02:00",
+      "http": 200,
+      "free_note": "مجاني ومفتوح المصدر (AGPL-3.0) — github.com/responsively-org/responsively-app، والصفحة بتقول «it's free and open source» (٢٦/١٢/٢٠٢٦)"
+     },
+     "why": "فتح نفس الصفحة على ديسكتوب وموبايل جنب بعض ومقارنة اللقطات"
+    },
+    {
+     "eid": null,
+     "name": "لايتهاوس",
+     "en": "Lighthouse",
+     "url": "https://developer.chrome.com/docs/lighthouse/overview",
+     "section": "MEDIA",
+     "sub": "فحص بصري وجودة الواجهة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-26T02:00+02:00",
+      "http": 200,
+      "free_note": "مفتوح المصدر مجانًا (Apache-2.0) — github.com/GoogleChrome/lighthouse (٢٦/١٢/٢٠٢٦)"
+     },
+     "why": "تقرير آلي لكل صفحة: إتاحة، أفضل الممارسات، وثبات التخطيط (CLS)"
+    },
+    {
+     "eid": null,
+     "name": "بلايرايت",
+     "en": "Playwright",
+     "url": "https://playwright.dev/",
+     "section": "MEDIA",
+     "sub": "فحص بصري وجودة الواجهة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-26T02:00+02:00",
+      "http": 200,
+      "free_note": "مفتوح المصدر مجانًا (Apache-2.0) — نص رخصة المستودع الرسمي (٢٦/١٢/٢٠٢٦)"
+     },
+     "why": "لقطات آلية متكررة بنفس المقاس لمقارنة قبل/بعد أي تعديل"
+    },
+    {
+     "eid": null,
+     "name": "أكس كور",
+     "en": "axe-core",
+     "url": "https://github.com/dequelabs/axe-core",
+     "section": "MEDIA",
+     "sub": "فحص بصري وجودة الواجهة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-26T02:00+02:00",
+      "http": 200,
+      "free_note": "مفتوح المصدر مجانًا (MPL-2.0) — github.com/dequelabs/axe-core (٢٦/١٢/٢٠٢٦)"
+     },
+     "why": "فحص آلي للتباين والتسميات وأحجام عناصر اللمس"
+    },
+    {
+     "eid": null,
+     "name": "بالي",
+     "en": "Pa11y",
+     "url": "https://pa11y.org/",
+     "section": "MEDIA",
+     "sub": "فحص بصري وجودة الواجهة",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-26T02:00+02:00",
+      "http": 200,
+      "free_note": "مجاني ومفتوح المصدر (LGPL-3.0) — الصفحة بتقول «free and open source tools» وgithub.com/pa11y/pa11y (٢٦/١٢/٢٠٢٦)"
+     },
+     "why": "فحص إتاحة من سطر أوامر على كل صفحات الموقع دفعة واحدة"
+    },
+    {
+     "eid": null,
+     "name": "سكوش",
+     "en": "Squoosh",
+     "url": "https://squoosh.app/",
+     "section": "MEDIA",
+     "sub": "التصميم والهوية البصرية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-26T02:00+02:00",
+      "http": 200,
+      "free_note": "مفتوح المصدر مجانًا (Apache-2.0) — github.com/GoogleChromeLabs/squoosh (٢٦/١٢/٢٠٢٦)"
+     },
+     "why": "ضغط الصور وتغيير المقاس قبل الرفع (بدون فقد ظاهر)"
+    },
+    {
+     "eid": null,
+     "name": "SVGOMG",
+     "en": "SVGOMG (SVGO)",
+     "url": "https://jakearchibald.github.io/svgomg/",
+     "section": "MEDIA",
+     "sub": "التصميم والهوية البصرية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-26T02:00+02:00",
+      "http": 200,
+      "free_note": "مجاني — واجهة مفتوحة المصدر لـSVGO (رخصة MIT) github.com/svg/svgo (٢٦/١٢/٢٠٢٦)"
+     },
+     "why": "تصغير ملفات SVG (الشعار والأيقونات) بدون تغيير الشكل"
+    },
+    {
+     "eid": "MEDIA-0001",
+     "name": "فوتوبيا",
+     "en": "Photopea",
+     "url": "https://www.photopea.com",
+     "section": "MEDIA",
+     "sub": "تحرير الصور وبدائل فوتوشوب",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true,
+     "why": "قص وتغيير مقاسات الصور ومواضعها قبل الاعتماد"
+    },
+    {
+     "eid": "MEDIA-0014",
+     "name": "أنسبلاش",
+     "en": "Unsplash",
+     "url": "https://unsplash.com",
+     "section": "MEDIA",
+     "sub": "التصوير والصور المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true,
+     "why": "صور فوتوغرافية مجانية الاستخدام للأقسام"
+    },
+    {
+     "eid": "MEDIA-0016",
+     "name": "بيكسلز",
+     "en": "Pexels",
+     "url": "https://www.pexels.com",
+     "section": "MEDIA",
+     "sub": "التصوير والصور المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true,
+     "why": "بديل تاني للصور المجانية عند نقص التغطية"
+    },
+    {
+     "eid": "MEDIA-0028",
+     "name": "أن درو",
+     "en": "unDraw",
+     "url": "https://undraw.co",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true,
+     "why": "رسومات SVG خفيفة تتظبط مقاساتها وألوانها"
+    },
+    {
+     "eid": "MEDIA-0029",
+     "name": "أيكون دك",
+     "en": "Iconduck",
+     "url": "https://iconduck.com",
+     "section": "MEDIA",
+     "sub": "قوالب التصميم المجانية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true,
+     "why": "أيقونات مجانية موحّدة الشكل"
+    },
+    {
+     "eid": "DIS-0011",
+     "name": "WAVE — أداة فحص إتاحة المواقع",
+     "en": "WAVE — أداة فحص إتاحة المواقع",
+     "url": "https://wave.webaim.org/",
+     "section": "DIS",
+     "sub": "مصادر القسم",
+     "cost": "free",
+     "cost_ar": null,
+     "cost_unknown": false,
+     "in_canonical": true,
+     "why": "فحص إتاحة الصفحة بعد أي تعديل بصري"
+    },
+    {
+     "eid": null,
+     "name": "بينبوت",
+     "en": "Penpot",
+     "url": "https://penpot.app/pricing",
+     "section": "MEDIA",
+     "sub": "التصميم والهوية البصرية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": false,
+     "verified": {
+      "at": "2026-12-26T02:00+02:00",
+      "http": 200,
+      "free_note": "خطة $0 «Free and fully featured. No limits» — اتقرأت من صفحة الأسعار ٢٦/١٢/٢٠٢٦"
+     },
+     "why": "تجهيز مقترح تصميم كامل (شاشات + tokens) مجانًا وبدون حد ملفات"
+    },
+    {
+     "eid": "MEDIA-0009",
+     "name": "Figma",
+     "en": "Figma",
+     "url": "https://www.figma.com/",
+     "section": "MEDIA",
+     "sub": "التصميم بالقوالب وبدائل كانفا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا",
+     "cost_unknown": false,
+     "in_canonical": true,
+     "why": "مقترح تصميم قابل للمشاركة والمراجعة (الخطة المجانية)"
+    },
+    {
+     "eid": "MEDIA-0006",
+     "name": "كانفا",
+     "en": "Canva",
+     "url": "https://www.canva.com/",
+     "section": "MEDIA",
+     "sub": "التصميم بالقوالب وبدائل كانفا",
+     "cost": "free_partial",
+     "cost_ar": "مجاني جزئيًا",
+     "cost_unknown": false,
+     "in_canonical": true,
+     "why": "مقترح سريع/موك أب للعرض على المشرف"
+    },
+    {
+     "eid": "ART-25",
+     "name": "إكسكاليدرو",
+     "en": "Excalidraw",
+     "url": "https://excalidraw.com/",
+     "section": "ART",
+     "sub": "الإنتاجية",
+     "cost": "free",
+     "cost_ar": "مجاني",
+     "cost_unknown": false,
+     "in_canonical": true,
+     "why": "رسم تخطيطي سريع (wireframe) قبل التصميم"
+    }
+   ],
+   "tools_count": 23,
+   "reviewed_by": "12 مراقب الجودة",
+   "hands_to": "14 المطور البرمجي",
+   "artifact": "قائمة مخالفات بصرية مرتبة بالأولوية + مقترح تصميم قابل للتنفيذ"
   }
- ]
+ ],
+ "updated": "2026-12-26"
 }

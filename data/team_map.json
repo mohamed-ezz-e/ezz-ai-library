@@ -40,6 +40,11 @@
    "artifact": "تقرير نشر + الرابط اللايف"
   },
   {
+   "from": "30 خبير التصميم",
+   "to": "14 المطور البرمجي",
+   "artifact": "قائمة مخالفات بصرية + مقترح تصميم"
+  },
+  {
    "from": "21,22,23,24",
    "to": "27 مسؤول الميديا",
    "artifact": "مسودات وأرقام وردود"
@@ -56,8 +61,8 @@
   }
  ],
  "totals": {
-  "roles": 30,
-  "links": 298
+  "roles": 31,
+  "links": 321
  },
  "roles": [
   {
@@ -2893,6 +2898,205 @@
    "reviewed_by": "المشرف العام",
    "hands_to": "المشرف العام",
    "artifact": "تقرير أمني + بلاغات مرتبة بالخطورة"
+  },
+  {
+   "code": "30",
+   "name": "خبير التصميم والمظهر العام",
+   "sector": "التطوير والتشغيل",
+   "engine": "الواجهة",
+   "work": "مسؤول المظهر العام للمكتبة وتناسق الأقسام الـ٢٦: الشبكة والمسافات وأحجام الخطوط والصور والأزرار ونظام الألوان، مع مراجعة بصرية دورية بلقطات على ديسكتوب وموبايل",
+   "outputs": "نظام بصري موحّد + قائمة مخالفات مرتبة بالأولوية + مقترح تصميم لكل قسم",
+   "tools_count": 23,
+   "tools": [
+    {
+     "eid": null,
+     "name": "تايب سكيل",
+     "url": "https://typescale.com/",
+     "cost": "free",
+     "why": "توليد سلّم أحجام الخطوط (type scale) بـCSS جاهز",
+     "in_canonical": false
+    },
+    {
+     "eid": "MEDIA-0030",
+     "name": "جوجل فونتس",
+     "url": "https://fonts.google.com",
+     "cost": "free",
+     "why": "الخطوط المجانية المرخّصة (OFL) اللي النظام البصري بيعتمد عليها",
+     "in_canonical": true
+    },
+    {
+     "eid": null,
+     "name": "ريلتايم كولورز",
+     "url": "https://realtimecolors.com/",
+     "cost": "free",
+     "why": "تجربة نظام الألوان على صفحة حقيقية قبل التطبيق",
+     "in_canonical": false
+    },
+    {
+     "eid": "MEDIA-0035",
+     "name": "كولورز",
+     "url": "https://coolors.co",
+     "cost": "free_partial",
+     "why": "بناء بالتة ألوان وتصديرها كـtokens",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0034",
+     "name": "كولور هانت",
+     "url": "https://colorhunt.co",
+     "cost": "free",
+     "why": "بالتات جاهزة للاستلهام ومقارنة الاختيارات",
+     "in_canonical": true
+    },
+    {
+     "eid": null,
+     "name": "مدقق التباين WebAIM",
+     "url": "https://webaim.org/resources/contrastchecker/",
+     "cost": "free",
+     "why": "قياس نسبة التباين والتأكد من WCAG AA (٤.٥:١ للنص العادي)",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "ريسبونسيفلي",
+     "url": "https://responsively.app/",
+     "cost": "free",
+     "why": "فتح نفس الصفحة على ديسكتوب وموبايل جنب بعض ومقارنة اللقطات",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "لايتهاوس",
+     "url": "https://developer.chrome.com/docs/lighthouse/overview",
+     "cost": "free",
+     "why": "تقرير آلي لكل صفحة: إتاحة، أفضل الممارسات، وثبات التخطيط (CLS)",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "بلايرايت",
+     "url": "https://playwright.dev/",
+     "cost": "free",
+     "why": "لقطات آلية متكررة بنفس المقاس لمقارنة قبل/بعد أي تعديل",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "أكس كور",
+     "url": "https://github.com/dequelabs/axe-core",
+     "cost": "free",
+     "why": "فحص آلي للتباين والتسميات وأحجام عناصر اللمس",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "بالي",
+     "url": "https://pa11y.org/",
+     "cost": "free",
+     "why": "فحص إتاحة من سطر أوامر على كل صفحات الموقع دفعة واحدة",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "سكوش",
+     "url": "https://squoosh.app/",
+     "cost": "free",
+     "why": "ضغط الصور وتغيير المقاس قبل الرفع (بدون فقد ظاهر)",
+     "in_canonical": false
+    },
+    {
+     "eid": null,
+     "name": "SVGOMG",
+     "url": "https://jakearchibald.github.io/svgomg/",
+     "cost": "free",
+     "why": "تصغير ملفات SVG (الشعار والأيقونات) بدون تغيير الشكل",
+     "in_canonical": false
+    },
+    {
+     "eid": "MEDIA-0001",
+     "name": "فوتوبيا",
+     "url": "https://www.photopea.com",
+     "cost": "free",
+     "why": "قص وتغيير مقاسات الصور ومواضعها قبل الاعتماد",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0014",
+     "name": "أنسبلاش",
+     "url": "https://unsplash.com",
+     "cost": "free",
+     "why": "صور فوتوغرافية مجانية الاستخدام للأقسام",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0016",
+     "name": "بيكسلز",
+     "url": "https://www.pexels.com",
+     "cost": "free",
+     "why": "بديل تاني للصور المجانية عند نقص التغطية",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0028",
+     "name": "أن درو",
+     "url": "https://undraw.co",
+     "cost": "free",
+     "why": "رسومات SVG خفيفة تتظبط مقاساتها وألوانها",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0029",
+     "name": "أيكون دك",
+     "url": "https://iconduck.com",
+     "cost": "free",
+     "why": "أيقونات مجانية موحّدة الشكل",
+     "in_canonical": true
+    },
+    {
+     "eid": "DIS-0011",
+     "name": "WAVE — أداة فحص إتاحة المواقع",
+     "url": "https://wave.webaim.org/",
+     "cost": "free",
+     "why": "فحص إتاحة الصفحة بعد أي تعديل بصري",
+     "in_canonical": true
+    },
+    {
+     "eid": null,
+     "name": "بينبوت",
+     "url": "https://penpot.app/pricing",
+     "cost": "free",
+     "why": "تجهيز مقترح تصميم كامل (شاشات + tokens) مجانًا وبدون حد ملفات",
+     "in_canonical": false
+    },
+    {
+     "eid": "MEDIA-0009",
+     "name": "Figma",
+     "url": "https://www.figma.com/",
+     "cost": "free_partial",
+     "why": "مقترح تصميم قابل للمشاركة والمراجعة (الخطة المجانية)",
+     "in_canonical": true
+    },
+    {
+     "eid": "MEDIA-0006",
+     "name": "كانفا",
+     "url": "https://www.canva.com/",
+     "cost": "free_partial",
+     "why": "مقترح سريع/موك أب للعرض على المشرف",
+     "in_canonical": true
+    },
+    {
+     "eid": "ART-25",
+     "name": "إكسكاليدرو",
+     "url": "https://excalidraw.com/",
+     "cost": "free",
+     "why": "رسم تخطيطي سريع (wireframe) قبل التصميم",
+     "in_canonical": true
+    }
+   ],
+   "never": "مفيش تعديل كود ولا رفع صور ولا نشر — التنفيذ عند ١٤ و١٩ بعد موافقة المشرف",
+   "reviewed_by": "12 مراقب الجودة",
+   "hands_to": "14 المطور البرمجي",
+   "artifact": "قائمة مخالفات بصرية مرتبة بالأولوية + مقترح تصميم قابل للتنفيذ"
   }
  ]
 }
