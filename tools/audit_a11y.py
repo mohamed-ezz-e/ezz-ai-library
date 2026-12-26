@@ -20,11 +20,10 @@ SKIP = {'googlea0a53bc22ed3a2c7.html'}
 
 # الدهبي بدرجاته الفاتحة: أي واحد فيهم على خلفية فاتحة بيدي أقل من ٢:١
 # (--text-gold مش هنا: ده دهبي غامق ومعدّي، اتقاس ٤٫٩٠:١)
-GOLD = re.compile(r'color\s*:\s*(?:#(?:C8A45C|c9a227|FFD400|B8903F|D4AF37)|var\(--(?:gold|gold-2|c-gold-400|c-gold-500)\))', re.I)
 LIGHT_BG = re.compile(r'background(?:-color)?\s*:\s*(?:#(?:fff(?:fff)?|f[0-9a-f]{2,5})|rgb\(\s*2[0-5]\d|var\(--(?:bg-surface|bg-surface-2|paper|c-gold-050|golddim))', re.I)
 
 # الدهبي بدرجاته: أي واحد فيهم على خلفية فاتحة بيدي أقل من ٢:١
-GOLD = re.compile(r'color\s*:\s*(?:#(?:C8A45C|c9a227|FFD400|B8903F|D4AF37)|var\(--(?:gold|gold-2|c-gold-400|c-gold-500)\))', re.I)
+GOLD = re.compile(r'(?<![\w-])color\s*:\s*(?:#(?:C8A45C|c9a227|FFD400|B8903F|D4AF37)|var\(--(?:gold|gold-2|c-gold-400|c-gold-500)\))', re.I)
 # خلفية فاتحة: أبيض أو أي درجة فاتحة صريحة أو توكن سطح فاتح
 LIGHT_BG = re.compile(r'background(?:-color)?\s*:\s*(?:#(?:fff(?:fff)?|f[0-9a-f]{2,5}|F[0-9A-F]{2,5})|rgb\(\s*2[0-5]\d|var\(--(?:bg-surface|bg-surface-2|paper|c-gold-050|golddim))', re.I)
 # مجلد مصادر متنزّلة من برّه (مش صفحات من صفحاتنا) — استثناء صريح

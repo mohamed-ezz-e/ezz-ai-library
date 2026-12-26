@@ -30,14 +30,15 @@ h2{font-size:20px;color:#C8A45C;margin:34px 0 14px}
 .related{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:0;list-style:none}
 .related li{background:#0E2444;border-radius:12px;padding:14px}.related a{text-decoration:none}
 .related .rid{display:block;color:#9FB0C7;font-size:12px;margin-top:6px}
-footer{border-top:1px solid rgba(200,164,92,.25);margin-top:40px;padding-top:16px;color:#9FB0C7;font-size:13px}</style>
+footer{border-top:1px solid rgba(200,164,92,.25);margin-top:40px;padding-top:16px;color:#9FB0C7;font-size:13px}.skip{position:absolute;inset-inline-start:-9999px;top:0;background:#0A1A33;color:#fff;padding:.6rem 1rem;border-radius:0 0 8px 0;z-index:99;text-decoration:none}.skip:focus{inset-inline-start:0}</style>
 <link rel="stylesheet" href="/soc.css"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0A1A33">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://abacus.jasoncameron.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://abacus.jasoncameron.dev https://api.quran.com https://dspace.id.com.eg https://cdn.jsdelivr.net; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
+<main id="main" class="wrap">
 <header class="top"><div class="brand">مكتبة عز <span class="sub">للذكاء الاصطناعي</span></div></header><nav class="soc" data-ezz-follow aria-label="تابعنا على قنوات المكتبة">
   <div class="soc-in">
     <span class="soc-ttl">تابعنا</span>
@@ -61,7 +62,7 @@ footer{border-top:1px solid rgba(200,164,92,.25);margin-top:40px;padding-top:16p
 <h2>موارد قريبة من نفس القسم</h2>
 <ul class="related"><li><a href="/r/EDU-0001">جوجل فور إديوكيشن</a><span class="rid">EDU-0001</span></li><li><a href="/r/EDU-0002">جوجل كلاس روم</a><span class="rid">EDU-0002</span></li><li><a href="/r/EDU-0004">مودل</a><span class="rid">EDU-0004</span></li><li><a href="/catalog/s/edu">كل التعليم والتدريب ←</a></li></ul>
 <footer>مكتبة عز للذكاء الاصطناعي — المعرفة متاحة للجميع · <a href="https://ezz-library.pages.dev">ezz-library.pages.dev</a><a href="/team-work.html">كيف يعمل الفريق</a></footer>
-</div>
+</main>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -127,6 +128,7 @@ footer{border-top:1px solid rgba(200,164,92,.25);margin-top:40px;padding-top:16p
 }
 </script>
 <script src="/pwa.js" defer></script>
+<script src="/a11y.js" defer></script>
 <script src="../count.js" defer></script>
 </body>
 </html>
