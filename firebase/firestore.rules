@@ -1,0 +1,82 @@
+rules_version = '2';
+
+// ============================================================================
+// قواعد Firestore — مكتبة عز. **حالة مستهدفة، مش منشورة.**
+//
+// تحذيرين قبل أي نشر:
+// 1) `report.js` الحالي بيبعت { type, url, note, createdAt, email? } — يعني مفيش
+//    `status` ولا `opened_at` ولا `browser_id`. لو الملف ده اتنشر قبل تعديل العميل،
+//    البلاغات كلها هتترفض. الترتيب الصح: العميل الأول (أو في نفس النشر)، بعدها القواعد.
+// 2) `users/{uid}` هنا مكتوب بالشكل اللي `auth.js` بيستخدمه (favs + updatedAt في
+//    مستند المستخدم نفسه). لو القواعد الحالية فيها شروط تانية للتقييم أو المفضلة،
+//    انقلها هنا قبل النشر — الملف ده بديل كامل، مش إضافة.
+//
+// الشكل المرجعي كامل في docs/REPORTS-SCHEMA.md.
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // وكيل البلاغات: حساب إداري معلَّم بكليم مخصص. لحد ما الحساب يتحدد،
+    // السطر ده بيرفض أي تعديل — أأمن من إنه يسمح.
+    function isAgent() {
+      return signedIn() && request.auth.token.get('reports_agent', false) == true;
+    }
+
+    function isOwnReportId(rid) {
+      return rid.matches(request.auth.uid + '_(broken|broken_link|suggestion)_[1-3]');
+    }
+
+    function allowedCreateFields() {
+      return ['type', 'url', 'note', 'email', 'browser_id', 'source_page',
+              'status', 'opened_at', 'closed_at', 'reopen_count',
+              'createdAt', 'triaged_at', 'resolution', 'resolution_ref', 'status_changed_by'];
+    }
+
+    function statusMoves(from, to) {
+      return (from == 'new' && (to == 'in_review' || to == 'resolved' || to == 'rejected'))
+          || (from == 'in_review' && (to == 'resolved' || to == 'rejected'))
+          || (from == 'resolved' && to == 'in_review');
+    }
+
+    // ---------- المستخدم: مستنده هو بس ----------
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // ---------- البلاغات ----------
+    // المعرّف ثابت: <uid>_<type>_<1..3> — هو اللي بيفرض حد ٣ بلاغات لكل نوع
+    // من غير أي استعلام أو مستند عدّاد.
+    match /reports/{rid} {
+      // الزائر بيقرا بلاغاته بس (صفحة الردود).
+      allow read: if signedIn() && isOwnReportId(rid)
+                  && resource.data.browser_id == request.auth.uid;
+
+      // الزائر بيضيف بس: حالة new، مقفول، ووقت الإرسال من السيرفر.
+      allow create: if signedIn()
+                    && isOwnReportId(rid)
+                    && request.resource.data.browser_id == request.auth.uid
+                    && request.resource.data.status == 'new'
+                    && request.resource.data.closed_at == null
+                    && request.resource.data.reopen_count == 0
+                    && request.resource.data.type in ['broken', 'broken_link', 'suggestion']
+                    && (request.resource.data.opened_at == request.time
+                        || request.resource.data.createdAt == request.time)
+                    && request.resource.data.keys().hasOnly(allowedCreateFields());
+
+      // ممنوع على الزائر يعدّل أو يمسح.
+      allow update, delete: if false;
+
+      // الوكيل بيعدّل حقول الحالة بس، وبانتقالات محددة.
+      allow update: if isAgent()
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                       .hasOnly(['status', 'triaged_at', 'closed_at', 'resolution',
+                                 'resolution_ref', 'status_changed_by', 'reopen_count'])
+                    && statusMoves(resource.data.status, request.resource.data.status);
+    }
+  }
+}
