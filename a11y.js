@@ -116,6 +116,7 @@
     + 'html[data-theme="dark"] .pill-warn,html[data-theme="dark"] .p-warn{color:#FFD400 !important;border-color:rgba(255,212,0,.45) !important}'
     + 'html[data-theme="dark"] .badge.pending,html[data-theme="dark"] .badge.pending *,html[data-theme="dark"] .notice.warn,html[data-theme="dark"] .notice.warn *,html[data-theme="dark"] .statusnote a,html[data-theme="dark"] .statusnote b,html[data-theme="dark"] .statusnote strong{color:#FFD400 !important}'
     + 'html[data-theme="dark"] [class*="warn"]:not(.btn):not(.badge.pending),html[data-theme="dark"] [class*="warn"] *{color:#FFD400 !important}'
+    + 'html[data-theme="dark"] .skip{background-color:#FFD400 !important;color:#0B1220 !important;border-color:#FFD400 !important}'
     + 'html[data-theme="dark"] .wa{background-color:#0B5F35 !important;color:#FFFFFF !important}'
     + 'html[data-theme="dark"] .tg{background-color:#12507A !important;color:#FFFFFF !important}'
     // التباين العالي: أسود/أبيض/أصفر فقط، بلا تدرجات ولا خلفيات صور.
