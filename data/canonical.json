@@ -3439,8 +3439,6 @@
      "license": "external-link",
      "reviewed_by": "legacy-batch",
      "evidence_checked": "2026-12-26",
-     "evidence_status": "204",
-     "evidence_weak": "204",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
@@ -7616,7 +7614,10 @@
      "cost_class": "free_limits",
      "cost_source": "https://luvvoice.com/",
      "cost_evidence": ". How many characters can I convert with the free plan? The free plan allows you to convert up to 10,000 characters per month. What are the ",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261217010117/https://luvvoice.com/",
+     "evidence_date": "2026-12-17",
+     "evidence_status": "200"
     },
     "library": {
      "id": "luvvoice-com",
@@ -8504,7 +8505,7 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "evidence_checked": "2026-12-25",
+     "evidence_checked": "2026-12-26",
      "evidence_status": "202",
      "evidence_weak": "202",
      "cost_class": "unknown",
@@ -8653,7 +8654,7 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "evidence_checked": "2026-12-25",
+     "evidence_checked": "2026-12-26",
      "evidence_status": "202",
      "evidence_weak": "202",
      "cost_class": "unknown",
@@ -8804,7 +8805,11 @@
      "card_required_checked": "2026-12-26",
      "cost_source": "https://base44.com",
      "cost_evidence": "n integrations Authentication system Database functionality Paid plans from $ 16 /mo *Billed annually See all plans Upgrade as yo",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261223205658/https://base44.com/",
+     "evidence_date": "2026-12-23",
+     "evidence_status": "200"
     },
     "library": {
      "id": "base44-com",
@@ -8877,7 +8882,11 @@
      "cost_class": "unknown",
      "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
      "cost_source": "https://zapier.com/",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261226070222/https://zapier.com/",
+     "evidence_date": "2026-12-26",
+     "evidence_status": "200"
     },
     "library": {
      "id": "zapier-com",
@@ -8943,7 +8952,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261221182332/https://www.perplexity.ai/comet",
+     "evidence_date": "2026-12-21",
+     "evidence_status": "200"
     },
     "library": {
      "id": "perplexity-ai-comet",
@@ -9011,7 +9024,11 @@
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "unknown",
      "cost_reason": "الصفحة ردت 403 — غير متحقق",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261223101123/https://lovable.dev/",
+     "evidence_date": "2026-12-23",
+     "evidence_status": "200"
     },
     "library": {
      "id": "lovable-dev",
@@ -9080,7 +9097,11 @@
      "cost_class": "unknown",
      "cost_reason": "مفيش جملة تسعير في الصفحة",
      "cost_source": "https://wabi.ai/",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261214080756/https://wabi.ai/",
+     "evidence_date": "2026-12-14",
+     "evidence_status": "200"
     },
     "library": {
      "id": "wabi-ai",
@@ -9149,7 +9170,11 @@
      "cost_class": "unknown",
      "cost_reason": "مفيش جملة تسعير في الصفحة",
      "cost_source": "https://www.promptingguide.ai/ar",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261202204854/https://www.promptingguide.ai/ar",
+     "evidence_date": "2026-12-02",
+     "evidence_status": "200"
     },
     "library": {
      "id": "promptingguide-ai-ar",
@@ -9219,7 +9244,11 @@
      "cost_class": "unknown",
      "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
      "cost_source": "https://learnprompting.org",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261204090335/https://learnprompting.org/",
+     "evidence_date": "2026-12-04",
+     "evidence_status": "200"
     },
     "library": {
      "id": "learnprompting-org",
@@ -9288,7 +9317,11 @@
      "cost_class": "unknown",
      "cost_reason": "مفيش جملة تسعير في الصفحة",
      "cost_source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20250515021210/https://docs.anthropic.com/en/prompt-library/library",
+     "evidence_date": "2025-05-15",
+     "evidence_status": "200"
     },
     "library": {
      "id": "docs-anthropic-com-en-prompt-library-library",
@@ -9359,7 +9392,11 @@
      "cost_class": "free_limits",
      "cost_class_evidence": null,
      "cost_evidence": null,
-     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال"
+     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261209072528/https://upsampler.com/free-video-generator-no-signup",
+     "evidence_date": "2026-12-09",
+     "evidence_status": "200"
     },
     "library": {
      "id": "upsampler",
@@ -9423,7 +9460,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261226131320/https://www.kaggle.com/",
+     "evidence_date": "2026-12-26",
+     "evidence_status": "200"
     }
    },
    "links": [
@@ -9475,7 +9516,11 @@
      "cost_class": "unknown",
      "cost_reason": "مفيش جملة تسعير في الصفحة",
      "cost_source": "https://colab.research.google.com/",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261225231448/https://colab.research.google.com/",
+     "evidence_date": "2026-12-25",
+     "evidence_status": "200"
     }
    },
    "links": [
@@ -9530,7 +9575,11 @@
      "signup_required_checked": "2026-12-26",
      "cost_reason": "مفيش جملة تسعير في الصفحة",
      "cost_source": "https://www.tensorflow.org/",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261223193812/https://www.tensorflow.org/",
+     "evidence_date": "2026-12-23",
+     "evidence_status": "200"
     }
    },
    "links": [
@@ -9581,7 +9630,11 @@
      "cost_class": "unknown",
      "cost_reason": "مفيش جملة تسعير في الصفحة",
      "cost_source": "https://pytorch.org/",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261223134111/https://pytorch.org/",
+     "evidence_date": "2026-12-23",
+     "evidence_status": "200"
     }
    },
    "links": [
@@ -9637,7 +9690,8 @@
      "card_required_checked": "2026-12-26",
      "cost_source": "https://www.make.com/",
      "cost_evidence": "n one visual environment. Choose how to get started Start a paid plan Choose a plan that scales with your ambitions. See our plan",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26"
     },
     "library": {
      "id": "make-com",
@@ -9705,7 +9759,11 @@
      "cost_class": "unknown",
      "cost_reason": "مفيش جملة تسعير في الصفحة",
      "cost_source": "https://ai.google/learn-ai-skills/",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261221141459/https://ai.google/learn-ai-skills/",
+     "evidence_date": "2026-12-21",
+     "evidence_status": "200"
     }
    },
    "links": [
@@ -9755,7 +9813,11 @@
      "cost_class": "unknown",
      "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
      "cost_source": "https://www.deeplearning.ai/",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261222200325/https://www.deeplearning.ai/",
+     "evidence_date": "2026-12-22",
+     "evidence_status": "200"
     }
    },
    "links": [
@@ -9805,7 +9867,11 @@
      "cost_class": "trial",
      "cost_source": "https://www.elementsofai.com/",
      "cost_evidence": "nutes. Mapped directly to the EU AI Act. Learn more → Get a Free Trial → — I am very impressed by the focus on AI in Finland and t",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261223103950/https://www.elementsofai.com/",
+     "evidence_date": "2026-12-23",
+     "evidence_status": "200"
     }
    },
    "links": [
@@ -9852,7 +9918,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261225184248/https://huggingface.co/learn",
+     "evidence_date": "2026-12-25",
+     "evidence_status": "200"
     }
    },
    "links": [
@@ -9908,7 +9978,8 @@
      "cost_class": "paid",
      "cost_class_evidence": null,
      "cost_evidence": null,
-     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال"
+     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
+     "evidence_checked": "2026-12-26"
     }
    },
    "links": [
@@ -9958,7 +10029,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20131116181622/http://developer.mozilla.org/",
+     "evidence_date": "2013-11-16",
+     "evidence_status": "200"
     },
     "library": {
      "id": "developer-mozilla-org",
@@ -10025,7 +10100,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261225125227/https://www.freecodecamp.org/",
+     "evidence_date": "2026-12-25",
+     "evidence_status": "200"
     },
     "library": {
      "id": "freecodecamp-org",
@@ -10092,7 +10171,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261224011203/https://exercism.org/",
+     "evidence_date": "2026-12-24",
+     "evidence_status": "200"
     },
     "library": {
      "id": "exercism-org",
@@ -10159,7 +10242,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261220152122/https://www.khanacademy.org/computing",
+     "evidence_date": "2026-12-20",
+     "evidence_status": "200"
     },
     "library": {
      "id": "khanacademy-org-computing",
@@ -10225,7 +10312,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261226153831/https://www.w3schools.com/",
+     "evidence_date": "2026-12-26",
+     "evidence_status": "200"
     },
     "library": {
      "id": "w3schools-com",
@@ -10291,7 +10382,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261226094806/https://www.theodinproject.com/",
+     "evidence_date": "2026-12-26",
+     "evidence_status": "200"
     },
     "library": {
      "id": "theodinproject-com",
@@ -10357,7 +10452,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20231129060543/https://www.sololearn.com/",
+     "evidence_date": "2023-11-29",
+     "evidence_status": "200"
     },
     "library": {
      "id": "sololearn-com",
@@ -10423,7 +10522,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261226170319/https://www.codecademy.com/",
+     "evidence_date": "2026-12-26",
+     "evidence_status": "200"
     },
     "library": {
      "id": "codecademy-com",
@@ -10489,7 +10592,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261218105349/https://www.codewars.com/",
+     "evidence_date": "2026-12-18",
+     "evidence_status": "200"
     },
     "library": {
      "id": "codewars-com",
@@ -10556,7 +10663,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261225125233/https://cs50.harvard.edu/x/",
+     "evidence_date": "2026-12-25",
+     "evidence_status": "200"
     },
     "library": {
      "id": "cs50-harvard-edu-x",
@@ -10622,7 +10733,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-26",
+     "evidence_status": "204",
+     "evidence_weak": "204"
     },
     "library": {
      "id": "leetcode-com",
