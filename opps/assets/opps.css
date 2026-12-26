@@ -249,3 +249,8 @@ footer li{margin:var(--sp-1) 0}
 /* English mode */
 html[dir=ltr] .hero h1,html[dir=ltr] .sec-head{letter-spacing:0}
 html[dir=ltr] .kv th{width:34%}
+
+/* على الأسطح الداكنة (الهيدر، الهيرو، الفوتر): الرمادي الثانوي يبقى ink-300.
+   --muted = ink-500 بيقعد على الأبيض (٥.١٥:١) لكن على الكحلي = ٣.٣٨:١. */
+.hdr .muted, .hdr small, .hero .muted, .hero small, .ftr .muted, .ftr small,
+footer .muted, footer small, .ftr-bottom, .ftr-bottom * { color: var(--c-ink-300); }
