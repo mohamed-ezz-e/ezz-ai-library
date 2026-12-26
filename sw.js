@@ -11,7 +11,7 @@
    - الصفحات الثقيلة (تقريبًا ٤٧٠ صفحة) مش في الـprecache: بس الهيكل وصفحات
      الأقسام الرئيسية، عشان أول زيارة على نت ضعيف متبقاش تحميل كبير. */
 
-var VERSION = 'v13';
+var VERSION = 'v14';
 var SHELL = 'ezz-shell-' + VERSION;
 var RUNTIME = 'ezz-runtime-' + VERSION;
 
