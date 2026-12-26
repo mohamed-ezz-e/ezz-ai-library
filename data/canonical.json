@@ -8650,7 +8650,10 @@
      "evidence_checked": "2026-12-25",
      "evidence_status": "202",
      "evidence_weak": "202",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://scispace.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "scispace-com",
@@ -8720,7 +8723,10 @@
      "evidence_url": "https://web.archive.org/web/20261223211258/https://n8n.io/",
      "evidence_date": "2026-12-23",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://n8n.io",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "n8n-io",
@@ -8786,7 +8792,13 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "card_required_evidence": ". How much does it cost? Base44 has a free plan — no credit card needed to start. The free plan includes monthly c",
+     "card_required_source": "https://base44.com",
+     "card_required_checked": "2026-12-26",
+     "cost_source": "https://base44.com",
+     "cost_evidence": "n integrations Authentication system Database functionality Paid plans from $ 16 /mo *Billed annually See all plans Upgrade as yo",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "base44-com",
@@ -8856,7 +8868,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://zapier.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "zapier-com",
@@ -8988,7 +9003,9 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة ردت 403 — غير متحقق",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "lovable-dev",
@@ -9054,7 +9071,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://wabi.ai/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "wabi-ai",
@@ -9120,7 +9140,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.promptingguide.ai/ar",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "promptingguide-ai-ar",
@@ -9187,7 +9210,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://learnprompting.org",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "learnprompting-org",
@@ -9253,7 +9279,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "docs-anthropic-com-en-prompt-library-library",
@@ -9437,7 +9466,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://colab.research.google.com/",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -9485,7 +9517,14 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "signup_required": true,
+     "signup_required_evidence": "ines Cite TensorFlow Terms Privacy Manage cookies Sign up for the TensorFlow newsletter Subscribe English E",
+     "signup_required_source": "https://www.tensorflow.org/",
+     "signup_required_checked": "2026-12-26",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.tensorflow.org/",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -9533,7 +9572,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://pytorch.org/",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -9583,7 +9625,13 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "card_required_evidence": "chat via MCP. Try it free Book an Enterprise demo No credit card required No time limit on free plan Trusted by te",
+     "card_required_source": "https://www.make.com/",
+     "card_required_checked": "2026-12-26",
+     "cost_source": "https://www.make.com/",
+     "cost_evidence": "n one visual environment. Choose how to get started Start a paid plan Choose a plan that scales with your ambitions. See our plan",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "make-com",
@@ -9648,7 +9696,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://ai.google/learn-ai-skills/",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -9695,7 +9746,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://www.deeplearning.ai/",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -9742,7 +9796,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "trial",
+     "cost_source": "https://www.elementsofai.com/",
+     "cost_evidence": "nutes. Mapped directly to the EU AI Act. Learn more → Get a Free Trial → — I am very impressed by the focus on AI in Finland and t",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -50434,7 +50491,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.jair.org/index.php/jair",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -50476,7 +50536,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://www.frontiersin.org/journals/artificial-intelligence",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -50518,7 +50581,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://artint.info",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -50560,7 +50626,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://www.mdpi.com/journal/automation",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -50602,7 +50671,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://www.mdpi.com/journal/robotics",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -51295,7 +51367,9 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة ردت 503 — غير متحقق",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -51921,7 +51995,14 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "signup_required": true,
+     "signup_required_evidence": "tion Pricing FAQ English English Português Log in Sign up free Language English Português Audio to text MP4",
+     "signup_required_source": "https://voxcribe.net/",
+     "signup_required_checked": "2026-12-26",
+     "cost_source": "https://voxcribe.net/",
+     "cost_evidence": " copy the text or download TXT. SRT, VTT and DOCX come with paid plans. Everything you need from a video to text converter Any co",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "voxcribe",
@@ -52238,7 +52319,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://copy.mom/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "copy-mom",
@@ -52304,7 +52388,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://vocalremover.org/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "vocalremover-org",
@@ -52489,7 +52576,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://chat.fanar.qa/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "fanar",
@@ -52884,7 +52974,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://play.google.com/store/apps/details?id=ai.wabi.android.app",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "wabi",
@@ -57318,7 +57411,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://articles87.com/ai-education/ai-exploratory-situation-builder/",
+     "cost_checked": "2026-12-26"
     }
    },
    "links": [
@@ -57433,7 +57529,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://ocr.arabic.aidrc.tii.ae/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "falcon-arabic-ocr",
@@ -58800,7 +58899,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://grok.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "جروك",
@@ -58866,7 +58968,9 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة ردت 403 — غير متحقق",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "ميسترال لو شات",
@@ -58932,7 +59036,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://monica.im/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "مونيكا",
@@ -58998,7 +59105,9 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة ردت 403 — غير متحقق",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "دليل There's An AI For That",
@@ -59064,7 +59173,9 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة ردت 403 — غير متحقق",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "توربو سكرايب",
@@ -59130,7 +59241,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://podcast.adobe.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "أدوبي بودكاست",
@@ -59859,7 +59973,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "trial",
+     "cost_source": "https://otter.ai/",
+     "cost_evidence": "k) Start for free Business From $19.99/month per user 7-day free trial included Ideal for teams that want to collaborate seamlessl",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "أوتر",
@@ -59925,7 +60042,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://rytr.me/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "ريتر",
@@ -60057,7 +60177,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://www.granola.ai/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "جرانولا",
@@ -60123,7 +60246,17 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "card_required_evidence": "t building for free. Full access in development — no credit card, no paid plan until you move to production. Start",
+     "card_required_source": "https://pipedream.com/",
+     "card_required_checked": "2026-12-26",
+     "signup_required": true,
+     "signup_required_evidence": " organization Apps Docs Pricing Contact us Log in Sign up Products Connect For developers adding connectors",
+     "signup_required_source": "https://pipedream.com/",
+     "signup_required_checked": "2026-12-26",
+     "cost_source": "https://pipedream.com/",
+     "cost_evidence": "g for free. Full access in development — no credit card, no paid plan until you move to production. Start building Read the docs ",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "بايب دريم",
@@ -60189,7 +60322,14 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "free",
+     "signup_required": true,
+     "signup_required_evidence": "no per-use fees for what you create. Private by design Uploads are used only to make your result and kept o",
+     "signup_required_source": "https://speechma.com/",
+     "signup_required_checked": "2026-12-26",
+     "cost_source": "https://speechma.com/",
+     "cost_evidence": "· send large files fast and free Open → SPEECHMA Main tools 100% free Text to Speech Voice Cloning Voice Design Voice Changer Spe",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "سبيتشما",
@@ -60255,7 +60395,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://otranscribe.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "أو ترانسكرايب",
@@ -60387,7 +60530,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.futurepedia.io/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "فيوتشر بيديا",
@@ -60453,7 +60599,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://artificialanalysis.ai/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "أناليسيس أرتفشل",
@@ -60519,7 +60668,14 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "signup_required": false,
+     "signup_required_evidence": ", video and image tools that run in your browser. No signup, no watermark. Open free tools Subscribers only G",
+     "signup_required_source": "https://handlytech.com/",
+     "signup_required_checked": "2026-12-26",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://handlytech.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "هاندلي تيك",
@@ -61913,7 +62069,17 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "card_required_evidence": " playable Spaces. Ready to create? Free to start. No credit card required. Get started Your new music studio. Crea",
+     "card_required_source": "https://www.flowmusic.app/",
+     "card_required_checked": "2026-12-26",
+     "signup_required": true,
+     "signup_required_evidence": "low Music: AI Music Generator & Song Maker Log in Sign up Your new music studio. Try Google&#x27;s newest m",
+     "signup_required_source": "https://www.flowmusic.app/",
+     "signup_required_checked": "2026-12-26",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.flowmusic.app/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "جوجل فلو ميوزك",
@@ -62705,7 +62871,14 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "signup_required": true,
+     "signup_required_evidence": " get Claude (and what it costs) Go to claude.ai . Sign up with your email. Three plans exist: Free. Works i",
+     "signup_required_source": "https://ruben.substack.com/p/claude-for-dummies",
+     "signup_required_checked": "2026-12-26",
+     "cost_source": "https://ruben.substack.com/p/claude-for-dummies",
+     "cost_evidence": "iles, writes outputs, and asks you questions along the way. Paid plans only and desktop only. Top left menu → Choose Cowork → Pic",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "Claude For Dummies — دليل المبتدئين لكلود",
@@ -62837,7 +63010,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://studio.vivix.ai/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "فيفيكس ستوديو",
@@ -62969,7 +63145,9 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة ردت 403 — غير متحقق",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "حاور كتابك — نور بوت",
@@ -63818,7 +63996,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.loom.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "لوم",
@@ -63887,7 +64068,20 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "free_limits",
+     "card_required_evidence": "ls can enjoy our amazing free Lite plan forever - no credit card required. We’re able to offer Reclaim features fo",
+     "card_required_source": "https://reclaim.ai/",
+     "card_required_checked": "2026-12-26",
+     "signup_required": true,
+     "signup_required_evidence": "through our Referral Program if your friends also sign up, even if they’re on free Lite plan. Trusted by +6",
+     "signup_required_source": "https://reclaim.ai/",
+     "signup_required_checked": "2026-12-26",
+     "free_limits": "and life – automatically. Get started free Book a demo 100% free plan We don&#x27;t train AI on your data 4.8 stars on G2 Grafana Settings T",
+     "free_limits_source": "https://reclaim.ai/",
+     "free_limits_checked": "2026-12-26",
+     "cost_source": "https://reclaim.ai/",
+     "cost_evidence": "and life – automatically. Get started free Book a demo 100% free plan We don&#x27;t train AI on your data 4.8 stars on G2 Grafana Settings T",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "ريكليم",
@@ -63956,7 +64150,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://sparkmailapp.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "سبارك ميل",
@@ -64169,7 +64366,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "cost_source": "https://notegpt.io/",
+     "cost_evidence": "me core features are free, while premium features require a paid plan. See Pricing for details. How do I cancel my subscription? ",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "نوت جي بي تي",
@@ -64238,7 +64438,14 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "signup_required": false,
+     "signup_required_evidence": "ing in seconds Paste text or upload a file. Free, no signup. Paste text or upload a file or upload a .txt, .m",
+     "signup_required_source": "https://freesummarizer.com/",
+     "signup_required_checked": "2026-12-26",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://freesummarizer.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "فري سمرايزر",
@@ -64307,7 +64514,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://ocr.space/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "OCR.space",
@@ -64448,7 +64658,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://dictation.io/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "ديكتيشن",
@@ -64517,7 +64730,14 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "signup_required": true,
+     "signup_required_evidence": "onverter Formats Pricing Download API Help Log In Sign Up Formats Pricing Download API Help Log In Sign Up ",
+     "signup_required_source": "https://file-converter.org/",
+     "signup_required_checked": "2026-12-26",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://file-converter.org/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "فايل كونفرتر",
@@ -64658,7 +64878,14 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "trial",
+     "signup_required": true,
+     "signup_required_evidence": "p. Render All Tools API Use Cases Blog Eng Log In Sign Up Home Create Generate Track AI Music Assistant Mus",
+     "signup_required_source": "https://mubert.com/",
+     "signup_required_checked": "2026-12-26",
+     "cost_source": "https://mubert.com/",
+     "cost_evidence": "io job, one tool away. Generate, clean up, split and edit — try free, no account needed. Create with AI Describe what you need a",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "موبرت",
@@ -64729,7 +64956,9 @@
      "recheck_by": "2027-03-25",
      "link_note": "نطاق play.ht مبقاش ليه سجل DNS — الموقع اتشال. الفاحص الآلي فشل في الاتصال (2026-12-25) والمتصفح رجّع host_not_found. **الرابط متوقف.**",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "تعذّر الجلب: <urlopen error [Errno -5] No address associated with hostname>",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "بلاي إتش تي",
@@ -65158,7 +65387,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://imgupscaler.com/ar",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "إمج أبسكيلر",
@@ -65227,7 +65459,17 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "free_limits",
+     "signup_required": true,
+     "signup_required_evidence": "ر عدة صور في نفس الوقت توسيع التاريخ شكرا لدعمكم! إنشاء حساب Bigjpg جديد تسجيل الدخول / سجل نسيت كلمة المرور؟ ",
+     "signup_required_source": "https://bigjpg.com/",
+     "signup_required_checked": "2026-12-26",
+     "free_limits": "التكبير القصوى تكبير دون اتصال التكبير الموازي وضع الدُفعات خطة مجانية المدة — الصور / الشهر 20 السرعة بطيئة الخادم مشترك أقصى حجم للتحميل 5",
+     "free_limits_source": "https://bigjpg.com/",
+     "free_limits_checked": "2026-12-26",
+     "cost_source": "https://bigjpg.com/",
+     "cost_evidence": "التكبير القصوى تكبير دون اتصال التكبير الموازي وضع الدُفعات خطة مجانية المدة — الصور / الشهر 20 السرعة بطيئة الخادم مشترك أقصى حجم للتحميل 5",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "n": "بيج جي بي جي",

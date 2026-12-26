@@ -60,6 +60,7 @@
       + '--white:#0B1220;--ink:#E9EEF7;--card:#121C2E;--muted:#C8D3E2;--muted-2:#C8D3E2;--navy:#0B1220;--navy-2:#101B33;--navy-3:#16233A;'
       + '--gold:#FFD400;--gold-2:#FFD400;--line:rgba(255,212,0,.35);--ok:#7EE2A8;}'
     + 'html[data-theme="dark"] body{background:#0B1220;color:#E9EEF7}'
+    + 'html[data-theme="dark"] .art-h{color:var(--text-strong)}'
     + 'html[data-theme="dark"] .hdr,html[data-theme="dark"] body[data-page="home"] .hdr{background:#08122A;border-bottom:1px solid rgba(255,255,255,.12)}'
     + 'html[data-theme="dark"] body[data-page="home"] .brand-t strong{color:#F3F6FB}'
     + 'html[data-theme="dark"] body[data-page="home"] .nav a{color:#DCE6F3}'

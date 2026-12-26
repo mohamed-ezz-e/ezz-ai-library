@@ -57,6 +57,7 @@ STEPS = [
     ['python3', 'tools/check_counter.py', '.'],
     ['python3', 'tools/check_numbers.py', '.'],
     ['python3', 'tools/check_css_hex.py'],  # أي زيادة هيكس خام في CSS = ملف رجع لنسخة قديمة  # أي رقم معلن لازم يطابق data/stats.json
+    ['python3', 'tools/check_css_decls.py'],  # كل تصريح CSS لازم يكون فيه اسم خاصية
     ['python3', 'tools/check_edu_subjects.py', '.'],  # صفحات التعليم مش مولّدة — الفحص ده هو خطوة الـchain بتاعتها  # آخر خطوة: أي صفحة اتولدت فوق تاخد preload الخط
     # آخر خطوتين: بعد كل مولّد/مُدخِل بيلمس صفحة، عشان تاريخ الصفحة والـsitemap
     # ما يتغيّروش بين تشغيلين (كان ده سبب فشل بوابة idempotency في CI).
