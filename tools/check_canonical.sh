@@ -71,11 +71,12 @@ echo "== حالة الروابط: كل سجل «مراجعة» أو «متوقف
 python3 - <<'CHK'
 import glob, io, json, sys
 st = json.load(io.open('data/stats.json', encoding='utf-8'))['catalog']
-rev = dn = 0
+rev = dn = rc = 0
 for f in glob.glob('catalog/s/*.html'):
     t = io.open(f, encoding='utf-8').read()
     rev += t.count('badge-review')
     dn += t.count('badge-down')
+    rc += t.count('badge-recheck')
 bad = []
 # الشارة «قيد المراجعة» بتتحسب على السجلات اللي ليها رابط خارجي + اللي نصّه جوّه المكتبة
 # بلا رابط (دول شارتهم عن حالة نشر النص، مش عن رابط). الأرقام في stats مقسومة للاتنين.
@@ -86,8 +87,10 @@ if rev != rev_expected:
     bad.append('badge-review=%d وstats.review_badges=%s' % (rev, rev_expected))
 if dn != st.get('link_down'):
     bad.append('badge-down=%d وstats.link_down=%s' % (dn, st.get('link_down')))
+if rc != st.get('recheck_badges'):
+    bad.append('badge-recheck=%d وstats.recheck_badges=%s' % (rc, st.get('recheck_badges')))
 if bad:
     print('FAIL شارات الحالة مش مطابقة للأرقام: %s' % ' · '.join(bad)); sys.exit(1)
-print('PASS الشارات مطابقة: %d قيد المراجعة · %d متوقف' % (rev, dn))
+print('PASS الشارات مطابقة: %d قيد المراجعة · %d إعادة فحص · %d متوقف' % (rev, rc, dn))
 CHK
 echo "OK: no drift"

@@ -28,7 +28,7 @@ AUTH_MID = ("جامعة", "مؤسسة", "منظمة", "مبادرة", "مرجع"
 AUTH_LOW = ("منصة", "أداة", "دليل", "مقرر", "مكتبة", "خدمة")
 
 COST = {"free": 15, "free_partial": 10, "conditional": 6, "usage": 4, "paid": 0, "unknown": 0}
-LINK = {"works": 10, "cert": 6, "review": 3, "down": 0}
+LINK = {"works": 10, "cert": 6, "recheck": 6, "review": 3, "down": 0}
 
 
 def _days_since(date_str):

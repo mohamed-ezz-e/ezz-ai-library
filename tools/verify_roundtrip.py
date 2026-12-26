@@ -120,7 +120,7 @@ def main(root):
     # link statuses are counted from the records that have a link, and the records
     # with no external link (text lives inside the library) are their own bucket;
     # the four together must add up to the catalog records.
-    link_keys = ('link_works', 'link_review', 'link_down', 'link_no_url')
+    link_keys = ('link_works', 'link_review', 'link_recheck', 'link_down', 'link_no_url')
     same('link statuses add up to the catalog records',
          sum(stat('catalog', k) or 0 for k in link_keys), len(cat_recs))
     same('catalog.link_no_url = records without an external (http) link',
