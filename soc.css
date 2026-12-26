@@ -76,3 +76,10 @@
 article.art .txt{overflow-wrap:anywhere}
 p.src{overflow-wrap:anywhere}
 .art{overflow-wrap:anywhere}
+
+/* أهداف اللمس في صفحات القوانين: الرابط الثابت «#» وزر النسخ ٤٤×٤٤ على الأقل */
+a[href^="#"][title]{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+button[title^="نسخ"]{min-height:44px}
+/* أزرار النسخ وأزرار «اسأل»: ارتفاع ٤٤px على الأقل */
+button.copy{min-height:44px}
+#ago,.ai-panel button{min-height:44px}
