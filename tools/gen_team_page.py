@@ -17,7 +17,7 @@ BASE = "https://ezz-library.pages.dev"
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: https:; connect-src 'self' https: wss:; font-src 'self' data:; "
        "object-src 'none'; base-uri 'self'; form-action 'self'")
-STATUS_LABEL = {"working": ("شغال", "#1f7a4d"), "partial": ("جزئي", "#8a6d1f"), "missing": ("غير موجود", "#8a2b2b")}
+STATUS_LABEL = {"working": ("شغال", "working"), "partial": ("جزئي", "partial"), "missing": ("غير موجود", "missing")}
 RISK_LABEL = {1: "منخفض", 2: "متوسط", 3: "مرتفع"}
 
 
@@ -51,6 +51,24 @@ def build(roles, status, verified_at):
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="%s/team">
+<style>
+/* بطاقات فريق المكتبة — كلاسات بدل الأنماط السطرية عشان الوضع الليلي
+   والتباين العالي يقدروا يغيّروها. الألوان من توكنز النظام. */
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
+.tm-card{border:var(--bw-1,1px) solid var(--border-gold-soft,rgba(212,175,55,.28));border-radius:14px;padding:14px;background:var(--bg-surface-2,rgba(255,255,255,.02))}
+.tm-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tm-h{margin:0;font-size:16px}
+.tm-code{font-size:13px;color:var(--text-muted,#5C6F87)}
+.tm-st{white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid currentColor}
+.tm-st--working{color:var(--tm-working,#1f7a4d)}
+.tm-st--partial{color:var(--tm-partial,#8a6d1f)}
+.tm-st--missing{color:var(--tm-missing,#8a2b2b)}
+.tm-note{margin:8px 0 6px;font-size:14px;opacity:.85}
+.tm-meta{font-size:12px;opacity:.7;line-height:1.9}
+.tm-count{font-size:14px;font-weight:400;opacity:.7}
+html[data-theme="dark"]{--tm-working:#7BE0A8;--tm-partial:#F0C868;--tm-missing:#FF9B95;--bg-surface-2:rgba(255,255,255,.04);--text-muted:#A9BAD1}
+html[data-hc="1"]{--tm-working:#8CFFBE;--tm-partial:#FFE08A;--tm-missing:#FFB3AD;--text-muted:#FFFFFF}
+</style>
 </head>
 <body data-page="team">
 <a class="skip" href="#main">تخطي إلى المحتوى</a>
@@ -73,7 +91,7 @@ def build(roles, status, verified_at):
     <div class="wrap">
       <div class="crumb"><a href="index.html">الرئيسية</a> / فريق المكتبة</div>
       <h1>فريق المكتبة</h1>
-      <p style="margin:14px 0 0"><a href="/team-work.html">كيف يعمل الفريق — سلسلة العمل من الاكتشاف للنشر ←</a></p>
+      <p class="tm-lead"><a href="/team-work.html">كيف يعمل الفريق — سلسلة العمل من الاكتشاف للنشر ←</a></p>
       <p>%d دورًا موزعين على %d محركات. الحالة محسوبة من وجود الدليل في المستودع، مش مكتوبة باليد.</p>
     </div>
   </section>
@@ -95,22 +113,22 @@ def build(roles, status, verified_at):
         if not group:
             continue
         body.append('  <section class="block"><div class="wrap">')
-        body.append('    <h2>%s <span style="font-size:14px;font-weight:400;opacity:.7">(%d)</span></h2>'
+        body.append('    <h2>%s <span class="tm-count">(%d)</span></h2>'
                     % (esc(eng), len(group)))
-        body.append('    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px">')
+        body.append('    <div class="tm-grid">')
         for r in group:
             s = st.get(r["code"], {})
             label, color = STATUS_LABEL.get(s.get("status", "missing"), ("—", "#666"))
             ev = ", ".join(s.get("evidence_found", [])) or "—"
-            body.append('      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">')
-            body.append('        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">')
-            body.append('          <h3 style="margin:0;font-size:16px">%s <span style="font-size:13px;color:#5C6F87">%s</span></h3>'
+            body.append('      <article class="tm-card">')
+            body.append('        <div class="tm-head">')
+            body.append('          <h3 class="tm-h">%s <span class="tm-code">%s</span></h3>'
                         % (esc(r["name"]), esc(r["code"])))
-            body.append('          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid %s;color:%s">%s</span>'
-                        % (color, color, esc(label)))
+            body.append('          <span class="tm-st tm-st--%s">%s</span>'
+                        % (color, esc(label)))
             body.append('        </div>')
-            body.append('        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">%s</p>' % esc(r.get("note") or ""))
-            body.append('        <div style="font-size:12px;opacity:.7;line-height:1.9">'
+            body.append('        <p class="tm-note">%s</p>' % esc(r.get("note") or ""))
+            body.append('        <div class="tm-meta">'
                         'المالك: %s<br>خطورة: %s<br>الدليل: %s</div>'
                         % (esc(r.get("owner", "—")), esc(RISK_LABEL.get(int(r.get("risk", 1)), "—")), esc(ev)))
             body.append('      </article>')

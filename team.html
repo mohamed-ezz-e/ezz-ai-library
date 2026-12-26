@@ -16,6 +16,24 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://ezz-library.pages.dev/team">
+<style>
+/* بطاقات فريق المكتبة — كلاسات بدل الأنماط السطرية عشان الوضع الليلي
+   والتباين العالي يقدروا يغيّروها. الألوان من توكنز النظام. */
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
+.tm-card{border:var(--bw-1,1px) solid var(--border-gold-soft,rgba(212,175,55,.28));border-radius:14px;padding:14px;background:var(--bg-surface-2,rgba(255,255,255,.02))}
+.tm-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tm-h{margin:0;font-size:16px}
+.tm-code{font-size:13px;color:var(--text-muted,#5C6F87)}
+.tm-st{white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid currentColor}
+.tm-st--working{color:var(--tm-working,#1f7a4d)}
+.tm-st--partial{color:var(--tm-partial,#8a6d1f)}
+.tm-st--missing{color:var(--tm-missing,#8a2b2b)}
+.tm-note{margin:8px 0 6px;font-size:14px;opacity:.85}
+.tm-meta{font-size:12px;opacity:.7;line-height:1.9}
+.tm-count{font-size:14px;font-weight:400;opacity:.7}
+html[data-theme="dark"]{--tm-working:#7BE0A8;--tm-partial:#F0C868;--tm-missing:#FF9B95;--bg-surface-2:rgba(255,255,255,.04);--text-muted:#A9BAD1}
+html[data-hc="1"]{--tm-working:#8CFFBE;--tm-partial:#FFE08A;--tm-missing:#FFB3AD;--text-muted:#FFFFFF}
+</style>
 <link rel="stylesheet" href="/soc.css"><link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body data-page="team">
@@ -50,7 +68,7 @@
     <div class="wrap">
       <div class="crumb"><a href="index.html">الرئيسية</a> / فريق المكتبة</div>
       <h1>فريق المكتبة</h1>
-      <p style="margin:14px 0 0"><a href="/team-work.html">كيف يعمل الفريق — سلسلة العمل من الاكتشاف للنشر ←</a></p>
+      <p class="tm-lead"><a href="/team-work.html">كيف يعمل الفريق — سلسلة العمل من الاكتشاف للنشر ←</a></p>
       <p>31 دورًا موزعين على 7 محركات. الحالة محسوبة من وجود الدليل في المستودع، مش مكتوبة باليد.</p>
     </div>
   </section>
@@ -63,285 +81,285 @@
     </div>
   </section>
   <section class="block"><div class="wrap">
-    <h2>التنسيق <span style="font-size:14px;font-weight:400;opacity:.7">(1)</span></h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px">
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">المدير العام <span style="font-size:13px;color:#5C6F87">00</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+    <h2>التنسيق <span class="tm-count">(1)</span></h2>
+    <div class="tm-grid">
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">المدير العام <span class="tm-code">00</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">التنسيق بقى مفروض آليًا مش بالكلام: daily_cap.py بيمنع أي يوم يعدّي ٢٥ سجلًا، وبيرفض أي سجل جديد من ٢٥ ديسمبر بلا إثبات مراجعة رباعي (اسم المراجع، تاريخ المراجعة، المصدر اتفتح، الرقم اتطابق) — والختم مش بيحصل تلقائيًا أبدًا. pending_review.py لسه على ٨ أقسام حساسة بس.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: المشرف العام (main) + طبقة تنسيق فوق المحركات الستة<br>خطورة: متوسط<br>الدليل: tools/daily_cap.py, .github/workflows/daily-cap.yml, tools/pending_review.py, tools/chain.py</div>
+        <p class="tm-note">التنسيق بقى مفروض آليًا مش بالكلام: daily_cap.py بيمنع أي يوم يعدّي ٢٥ سجلًا، وبيرفض أي سجل جديد من ٢٥ ديسمبر بلا إثبات مراجعة رباعي (اسم المراجع، تاريخ المراجعة، المصدر اتفتح، الرقم اتطابق) — والختم مش بيحصل تلقائيًا أبدًا. pending_review.py لسه على ٨ أقسام حساسة بس.</p>
+        <div class="tm-meta">المالك: المشرف العام (main) + طبقة تنسيق فوق المحركات الستة<br>خطورة: متوسط<br>الدليل: tools/daily_cap.py, .github/workflows/daily-cap.yml, tools/pending_review.py, tools/chain.py</div>
       </article>
     </div>
   </div></section>
   <section class="block"><div class="wrap">
-    <h2>الاكتشاف <span style="font-size:14px;font-weight:400;opacity:.7">(7)</span></h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px">
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">الباحث العالمي <span style="font-size:13px;color:#5C6F87">01</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+    <h2>الاكتشاف <span class="tm-count">(7)</span></h2>
+    <div class="tm-grid">
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">الباحث العالمي <span class="tm-code">01</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">محرك اكتشاف واحد (tools/discover.py) بيقرأ مصادر RSS وسايت ماب وصفحات، وبينتج مرشحين بس. مفيش نشر آلي.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان/وكيل + دفعات JSON<br>خطورة: منخفض<br>الدليل: tools/discover.py, .github/workflows/discover.yml</div>
+        <p class="tm-note">محرك اكتشاف واحد (tools/discover.py) بيقرأ مصادر RSS وسايت ماب وصفحات، وبينتج مرشحين بس. مفيش نشر آلي.</p>
+        <div class="tm-meta">المالك: إنسان/وكيل + دفعات JSON<br>خطورة: منخفض<br>الدليل: tools/discover.py, .github/workflows/discover.yml</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">الباحث العربي <span style="font-size:13px;color:#5C6F87">02</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">الباحث العربي <span class="tm-code">02</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">قائمة المصادر العربية اتضافت: رواق، مهارة تك، المعرفة (٣ sitemaps متحققين ٢٥ ديسمبر). discover.py --check-sources بيفشل لو نطاق بقى بلا مصدر أو مصدر بيرجع صفر عناصر.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان/وكيل + دفعات JSON<br>خطورة: منخفض<br>الدليل: tools/discover.py, data/discovery_sources.json</div>
+        <p class="tm-note">قائمة المصادر العربية اتضافت: رواق، مهارة تك، المعرفة (٣ sitemaps متحققين ٢٥ ديسمبر). discover.py --check-sources بيفشل لو نطاق بقى بلا مصدر أو مصدر بيرجع صفر عناصر.</p>
+        <div class="tm-meta">المالك: إنسان/وكيل + دفعات JSON<br>خطورة: منخفض<br>الدليل: tools/discover.py, data/discovery_sources.json</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">كشاف الأدوات المجانية <span style="font-size:13px;color:#5C6F87">03</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">كشاف الأدوات المجانية <span class="tm-code">03</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">نفس المحرك بنطاق tools: مصادر أدوات وبرمجة بتغذيه.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان/وكيل<br>خطورة: منخفض<br>الدليل: tools/discover.py, data/discovery_sources.json</div>
+        <p class="tm-note">نفس المحرك بنطاق tools: مصادر أدوات وبرمجة بتغذيه.</p>
+        <div class="tm-meta">المالك: إنسان/وكيل<br>خطورة: منخفض<br>الدليل: tools/discover.py, data/discovery_sources.json</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">مكتشف الأقسام الجديدة <span style="font-size:13px;color:#5C6F87">05</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">مكتشف الأقسام الجديدة <span class="tm-code">05</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">تقارير الأقسام الناقصة من نفس المحرك (--gaps) بدل بوت منفصل.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان<br>خطورة: منخفض<br>الدليل: tools/discover.py</div>
+        <p class="tm-note">تقارير الأقسام الناقصة من نفس المحرك (--gaps) بدل بوت منفصل.</p>
+        <div class="tm-meta">المالك: إنسان<br>خطورة: منخفض<br>الدليل: tools/discover.py</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">بوت الفرص <span style="font-size:13px;color:#5C6F87">07</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">بوت الفرص <span class="tm-code">07</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">الأرشفة الآلية اشتغلت: archive_expired.py بيقارن dates.deadline بتاريخ القاهرة ويعلّم المنتهي archived مع archived_at (بلا حذف)، وworkflow أسبوعي بيفتح PR بالتغيير. الاكتشاف الآلي للفرص لسه مش موجود — الفحص والأرشفة بس.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: بيانات الفرص + فحص أسبوعي<br>خطورة: متوسط<br>الدليل: tools/archive_expired.py, .github/workflows/archive-expired.yml, .github/workflows/opps-link-check.yml</div>
+        <p class="tm-note">الأرشفة الآلية اشتغلت: archive_expired.py بيقارن dates.deadline بتاريخ القاهرة ويعلّم المنتهي archived مع archived_at (بلا حذف)، وworkflow أسبوعي بيفتح PR بالتغيير. الاكتشاف الآلي للفرص لسه مش موجود — الفحص والأرشفة بس.</p>
+        <div class="tm-meta">المالك: بيانات الفرص + فحص أسبوعي<br>خطورة: متوسط<br>الدليل: tools/archive_expired.py, .github/workflows/archive-expired.yml, .github/workflows/opps-link-check.yml</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">الشراكات المعرفية <span style="font-size:13px;color:#5C6F87">25</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a2b2b;color:#8a2b2b">غير موجود</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">الشراكات المعرفية <span class="tm-code">25</span></h3>
+          <span class="tm-st tm-st--missing">غير موجود</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">مفيش متابعة آلية للشراكات.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان<br>خطورة: منخفض<br>الدليل: —</div>
+        <p class="tm-note">مفيش متابعة آلية للشراكات.</p>
+        <div class="tm-meta">المالك: إنسان<br>خطورة: منخفض<br>الدليل: —</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">الباحث المتعمق والناقد <span style="font-size:13px;color:#5C6F87">26</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">الباحث المتعمق والناقد <span class="tm-code">26</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">الدور بيقترح مش بينفّذ: الدورة الخمس مراحل (مقترح → جدوى مع ٠٤/٠٨/١١ → فايدة مع المشرف → موافقة المشرف العام → تنفيذ ومتابعة) ملزمة ومكتوبة في docs/WEEKLY-PROPOSAL-CYCLE.md، وكل بند لازم مصدر متحقق الأسبوع ده وترخيص معلن وتكلفة صفر. البند اللي مش قادر يدعمه بدليل بيترفض.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: وكيل بحث أسبوعي + مراجعة بشرية<br>خطورة: متوسط<br>الدليل: docs/WEEKLY-PROPOSAL-CYCLE.md, data/team_roles.json</div>
-      </article>
-    </div>
-  </div></section>
-  <section class="block"><div class="wrap">
-    <h2>الكتالوج <span style="font-size:14px;font-weight:400;opacity:.7">(2)</span></h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px">
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">أمين المكتبة الذكي <span style="font-size:13px;color:#5C6F87">04</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
-        </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">منع التكرار بالرابط وبالاسم شغال (صفر تكرار في 1,300 سجل)، والتوليد والإحصاءات آليين.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: سكربتات الكتالوج<br>خطورة: متوسط<br>الدليل: tools/add_batch.py, tools/check_dupes.py, tools/gen_views.py, tools/build_stats.py</div>
-      </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">التعليم والثقافة <span style="font-size:13px;color:#5C6F87">06</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a2b2b;color:#8a2b2b">غير موجود</span>
-        </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">محتوى يُبنى يدويًا؛ مفيش بوت.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان/وكيل + صفحات المحتوى<br>خطورة: منخفض<br>الدليل: —</div>
+        <p class="tm-note">الدور بيقترح مش بينفّذ: الدورة الخمس مراحل (مقترح → جدوى مع ٠٤/٠٨/١١ → فايدة مع المشرف → موافقة المشرف العام → تنفيذ ومتابعة) ملزمة ومكتوبة في docs/WEEKLY-PROPOSAL-CYCLE.md، وكل بند لازم مصدر متحقق الأسبوع ده وترخيص معلن وتكلفة صفر. البند اللي مش قادر يدعمه بدليل بيترفض.</p>
+        <div class="tm-meta">المالك: وكيل بحث أسبوعي + مراجعة بشرية<br>خطورة: متوسط<br>الدليل: docs/WEEKLY-PROPOSAL-CYCLE.md, data/team_roles.json</div>
       </article>
     </div>
   </div></section>
   <section class="block"><div class="wrap">
-    <h2>التحقق <span style="font-size:14px;font-weight:400;opacity:.7">(7)</span></h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px">
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">مدقق المصادر <span style="font-size:13px;color:#5C6F87">08</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+    <h2>الكتالوج <span class="tm-count">(2)</span></h2>
+    <div class="tm-grid">
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">أمين المكتبة الذكي <span class="tm-code">04</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">بوابة المصدر/الترخيص بتفرض source_url إلزامي وlicense من قائمة مغلقة، وpublish-check بيفشل على أي سجل جديد ناقص — ده «دليل التحقق» المحفوظ مع كل بطاقة. pending_review بيوقف الأقسام الحساسة قبل النشر.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: فحص الحقول + بوابة المراجعة<br>خطورة: متوسط<br>الدليل: tools/check_provenance.py, .github/workflows/publish-check.yml, tools/pending_review.py</div>
+        <p class="tm-note">منع التكرار بالرابط وبالاسم شغال (صفر تكرار في 1,300 سجل)، والتوليد والإحصاءات آليين.</p>
+        <div class="tm-meta">المالك: سكربتات الكتالوج<br>خطورة: متوسط<br>الدليل: tools/add_batch.py, tools/check_dupes.py, tools/gen_views.py, tools/build_stats.py</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">مفتش الروابط <span style="font-size:13px;color:#5C6F87">09</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">التعليم والثقافة <span class="tm-code">06</span></h3>
+          <span class="tm-st tm-st--missing">غير موجود</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">فحص يومي آلي؛ أمس: 1,064 رابطًا فُحصت، صفر معطّل.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: lychee + فحص داخلي<br>خطورة: متوسط<br>الدليل: .github/workflows/link-check.yml, .github/workflows/opps-link-check.yml</div>
-      </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">حارس الأمن السيبراني <span style="font-size:13px;color:#5C6F87">10</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
-        </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">gitleaks على التاريخ الكامل + pip-audit + CSP/noopener مفروضين.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: تدقيق أمني + فحص أسرار وتبعيات<br>خطورة: متوسط<br>الدليل: .github/workflows/security.yml, tools/audit_security.py</div>
-      </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">حارس الملكية الفكرية <span style="font-size:13px;color:#5C6F87">11</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
-        </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">الترخيص بقى حقل إلزامي لكل إضافة من ٢٥ ديسمبر، وقيمة unrecorded بتظهر وسم على البطاقة. السجلات القديمة معلّمة legacy صريحة. مفيش فحص آلي لصحة الترخيص نفسه — ده بيبقى مراجعة بشرية.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: حقول ترخيص في البطاقة<br>خطورة: متوسط<br>الدليل: tools/check_provenance.py, .github/workflows/publish-check.yml</div>
-      </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">مراقب الجودة <span style="font-size:13px;color:#5C6F87">12</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
-        </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">الفحص بقى بوابة تمنع النشر + اختبارات انحدار في CI.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: فحوص ما قبل النشر<br>خطورة: متوسط<br>الدليل: tools/check_publish.py, tests/test_pipeline.py</div>
-      </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">حارس الخصوصية <span style="font-size:13px;color:#5C6F87">13</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
-        </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">سياسة خصوصية مكتوبة مطابقة للكود (حساب مجهول، Firestore = مفضلة ونجوم).</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: سياسة + تصميم بلا تتبّع<br>خطورة: مرتفع<br>الدليل: PRIVACY.md</div>
-      </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">المسؤول السيبراني <span style="font-size:13px;color:#5C6F87">29</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
-        </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">الدور مسؤول عن أمن المكتبة رقميًا: الموقع الثابت على Cloudflare Pages، الإيميل، وحسابات التواصل. بيشتغل على ٦ محطات يومية: ٨:٠٠ فحص هيدرز وSSL وDNS، ١٠:٠٠ فحص الدومين في Safe Browsing وأي رابط جديد في VirusTotal/urlscan، ١٢:٠٠ مراجعة تحديثات وثغرات الاعتماديات (Dependabot/OSV)، ٢:٠٠ فحص الإيميل (SPF/DKIM/DMARC) عند أي إرسال، ٤:٠٠ مراجعة محاولات الدخول والسبام على السوشيال والإيميل، ٦:٠٠ تقرير أمني للمشرف. أسبوعيًا: فحص شامل + مراجعة كلمات السر والتحقق بخطوتين. شهريًا: تقييم SSL Labs وتقرير DMARC ومراجعة التراخيص مع الدور 11. ممنوع أي تغيير في إعدادات Cloudflare أو أي بلاغ خارجي من غير موافقة، وممنوع رفع أي بيانات أو ملفات المكتبة لأي أداة فحص.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: وكيل + بوابة موافقة بشرية (المشرف العام) — مفيش تغيير إعدادات أمنية أو بلاغات خارجية تلقائيًا<br>خطورة: متوسط<br>الدليل: data/ops/security_plan.json, data/ops/security_checklist.md, data/role_tools.json</div>
+        <p class="tm-note">محتوى يُبنى يدويًا؛ مفيش بوت.</p>
+        <div class="tm-meta">المالك: إنسان/وكيل + صفحات المحتوى<br>خطورة: منخفض<br>الدليل: —</div>
       </article>
     </div>
   </div></section>
   <section class="block"><div class="wrap">
-    <h2>النشر <span style="font-size:14px;font-weight:400;opacity:.7">(5)</span></h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px">
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">المطور البرمجي <span style="font-size:13px;color:#5C6F87">14</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a2b2b;color:#8a2b2b">غير موجود</span>
+    <h2>التحقق <span class="tm-count">(7)</span></h2>
+    <div class="tm-grid">
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">مدقق المصادر <span class="tm-code">08</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">مفيش بوت يكتب كود؛ التطوير بشري/وكيلي عبر PR.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان/وكيل + فروع وPR<br>خطورة: مرتفع<br>الدليل: —</div>
+        <p class="tm-note">بوابة المصدر/الترخيص بتفرض source_url إلزامي وlicense من قائمة مغلقة، وpublish-check بيفشل على أي سجل جديد ناقص — ده «دليل التحقق» المحفوظ مع كل بطاقة. pending_review بيوقف الأقسام الحساسة قبل النشر.</p>
+        <div class="tm-meta">المالك: فحص الحقول + بوابة المراجعة<br>خطورة: متوسط<br>الدليل: tools/check_provenance.py, .github/workflows/publish-check.yml, tools/pending_review.py</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">النسخ الاحتياطي <span style="font-size:13px;color:#5C6F87">18</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">مفتش الروابط <span class="tm-code">09</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">نسخة يومية لـdata/ وsnapshot أسبوعي على Releases.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: workflow مجدول<br>خطورة: متوسط<br>الدليل: .github/workflows/backup.yml</div>
+        <p class="tm-note">فحص يومي آلي؛ أمس: 1,064 رابطًا فُحصت، صفر معطّل.</p>
+        <div class="tm-meta">المالك: lychee + فحص داخلي<br>خطورة: متوسط<br>الدليل: .github/workflows/link-check.yml, .github/workflows/opps-link-check.yml</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">الاختبار والنشر <span style="font-size:13px;color:#5C6F87">19</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">حارس الأمن السيبراني <span class="tm-code">10</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">بوابة نشر فعلية (مش تحذير) + pytest على ثوابت البيانات.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: نشر آلي + فحص قبل النشر<br>خطورة: مرتفع<br>الدليل: .github/workflows/publish-check.yml, tests/test_pipeline.py</div>
+        <p class="tm-note">gitleaks على التاريخ الكامل + pip-audit + CSP/noopener مفروضين.</p>
+        <div class="tm-meta">المالك: تدقيق أمني + فحص أسرار وتبعيات<br>خطورة: متوسط<br>الدليل: .github/workflows/security.yml, tools/audit_security.py</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">خبير SEO <span style="font-size:13px;color:#5C6F87">20</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">حارس الملكية الفكرية <span class="tm-code">11</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">منفّذ ومتحقق لايف: 26 صفحة قسم فيها 3 بلوكات JSON-LD مطابقة لعدد البطاقات.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: مولّدات SEO<br>خطورة: منخفض<br>الدليل: tools/gen_sitemap.py, tools/gen_jsonld.py, tools/prerender_lists.py</div>
+        <p class="tm-note">الترخيص بقى حقل إلزامي لكل إضافة من ٢٥ ديسمبر، وقيمة unrecorded بتظهر وسم على البطاقة. السجلات القديمة معلّمة legacy صريحة. مفيش فحص آلي لصحة الترخيص نفسه — ده بيبقى مراجعة بشرية.</p>
+        <div class="tm-meta">المالك: حقول ترخيص في البطاقة<br>خطورة: متوسط<br>الدليل: tools/check_provenance.py, .github/workflows/publish-check.yml</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">المسؤول التقني <span style="font-size:13px;color:#5C6F87">28</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">مراقب الجودة <span class="tm-code">12</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">الدور مسؤول عن إن المكتبة تشتغل بأعلى كفاءة بأدوات مجانية: سرعة التحميل والأداء، صحة النشر، وتطبيق يتثبت على الموبايل والكمبيوتر ويشتغل أوفلاين وأونلاين. بيشتغل على ٦ محطات يومية: ٩:٠٠ فحص أداء ٣ صفحات بـPageSpeed/Lighthouse، ١١:٠٠ مراجعة أخطاء النشر، ١:٠٠ فحص وتصغير أي صور جديدة، ٣:٠٠ بحث يومي عن أدوات مجانية جديدة ورفع مرشحين لمحرك الاكتشاف، ٥:٠٠ اختبار PWA (تثبيت وأوفلاين)، ٧:٠٠ تقرير تقني للمشرف. خطة التطبيقات: PWA مجاني بالكامل أولًا (تثبيت من المتصفح + أوفلاين)، وبعدها جوجل بلاي (٢٥ دولار مرة واحدة + اختبار مقفول ١٢ مختبر لمدة ١٤ يوم للحسابات الشخصية الجديدة)، وأبل (٩٩ دولار/سنة) — التلاتة محتاجين موافقة صريحة، ومفيش دفع من غيرها. ممنوع أي أداة مدفوعة، وممنوع ربط حسابات أو نشر من غير موافقة، ومفيش بيانات شخصية في أي أداة خارجية.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: وكيل + بوابة موافقة بشرية (المشرف العام) — مفيش نشر أو شراء أو ربط حسابات تلقائي<br>خطورة: متوسط<br>الدليل: data/ops/tech_plan.json, data/role_tools.json</div>
+        <p class="tm-note">الفحص بقى بوابة تمنع النشر + اختبارات انحدار في CI.</p>
+        <div class="tm-meta">المالك: فحوص ما قبل النشر<br>خطورة: متوسط<br>الدليل: tools/check_publish.py, tests/test_pipeline.py</div>
       </article>
-    </div>
-  </div></section>
-  <section class="block"><div class="wrap">
-    <h2>الواجهة <span style="font-size:14px;font-weight:400;opacity:.7">(4)</span></h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px">
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">مهندس UX/UI <span style="font-size:13px;color:#5C6F87">15</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a2b2b;color:#8a2b2b">غير موجود</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">حارس الخصوصية <span class="tm-code">13</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">مفيش قياس UX آلي.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: إنسان/وكيل<br>خطورة: منخفض<br>الدليل: —</div>
+        <p class="tm-note">سياسة خصوصية مكتوبة مطابقة للكود (حساب مجهول، Firestore = مفضلة ونجوم).</p>
+        <div class="tm-meta">المالك: سياسة + تصميم بلا تتبّع<br>خطورة: مرتفع<br>الدليل: PRIVACY.md</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">خبير الأداء <span style="font-size:13px;color:#5C6F87">16</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">المسؤول السيبراني <span class="tm-code">29</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">Lighthouse أسبوعي على 3 صفحات بميزانيات LCP/CLS/TBT.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: غير موجود<br>خطورة: منخفض<br>الدليل: .github/workflows/lighthouse.yml</div>
-      </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">خبير الوصول الرقمي <span style="font-size:13px;color:#5C6F87">17</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
-        </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">فحص بنيوي يومي + axe-core على 4 صفحات.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: تدقيق إتاحة يومي<br>خطورة: منخفض<br>الدليل: .github/workflows/a11y.yml, tools/audit_a11y.py</div>
-      </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">خبير التصميم والمظهر العام <span style="font-size:13px;color:#5C6F87">30</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
-        </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">الدور مسؤول عن المظهر العام للمكتبة ككل وعن تناسق كل قسم من الأقسام الـ٢٦: الشبكة، المسافات، أحجام الخطوط، أحجام الصور ومواضعها، مواضع الأزرار وأحجامها وألوانها، ونظام ألوان موحّد مطبّق فعليًا مش موصوف. بيشتغل على ٦ محطات يومية: ٩:١٥ جولة بصرية بلقطات على ديسكتوب ١٢٠٠ وموبايل ٣٩٠ لثلاث صفحات، ١١:٠٠ قياس الشبكة والمسافات وسلّم الخطوط مقابل النظام المكتوب، ١:٠٠ فحص الصور (المقاس، الوزن، الموضع، نسبة الأبعاد)، ٣:٠٠ مراجعة الأزرار (الحجم، اللون، حالات hover/focus، التباين)، ٥:٠٠ قسم واحد من الـ٢٦ مراجعة كاملة بثلاث مقترحات، ٧:٠٠ ترتيب المخالفات بالأولوية وتقرير للمشرف. أسبوعيًا: تقرير حالة الهوية، مراجعة قسمين كاملين، تدقيق تباين شامل، تدقيق أوزان الصور مع الدور ١٦، يوم كامل لموبايل فقط، ومقترح تصميم جديد. الحدود مع الأدوار القريبة: (١) ضد ١٥ مهندس UX/UI — ١٥ بيحوّل المقترح لكود ويعمل تحسينات التفاعل، و٣٠ بيحدد النظام البصري ويقيسه ويفحص الصفحات بالصورة ويطلع المخالفات؛ ٣٠ مبيعدّلش كود، و١٥ مبيغيّرش هوية ولا ألوان من نفسه. (٢) ضد ٢٢ مصمم الحملات — ٢٢ بيعمل بوستر أو كارت OG لحملة بمقاس منصة معينة، و٣٠ هو اللي بيملك الهوية والمقاسات والقواعد اللي ٢٢ بيلتزم بيها. (٣) ضد ١٧ خبير الوصول الرقمي — ١٧ بيفحص الإتاحة ويطلع بلاغ نقص، و٣٠ بيضمن إن التباين والأحجام متحققة في النظام البصري، والاتنين بيراجعوا مع بعض بدل تكرار الشغل. ممنوع: أي تعديل مباشر على الموقع أو الـCSS، أو رفع صور، أو نشر، أو اعتماد مقاس أو لون من غير قياس مكتوب على الصفحة الفعلية، أو ادعاء رقم تناسق من غير لقطة بتاريخ.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: وكيل + بوابة موافقة بشرية (المشرف العام) — مفيش تعديل على الموقع ولا رفع صور ولا نشر من غير موافقة<br>خطورة: منخفض<br>الدليل: data/design/design_plan.json, data/design/design_checklist.md, data/role_tools.json</div>
+        <p class="tm-note">الدور مسؤول عن أمن المكتبة رقميًا: الموقع الثابت على Cloudflare Pages، الإيميل، وحسابات التواصل. بيشتغل على ٦ محطات يومية: ٨:٠٠ فحص هيدرز وSSL وDNS، ١٠:٠٠ فحص الدومين في Safe Browsing وأي رابط جديد في VirusTotal/urlscan، ١٢:٠٠ مراجعة تحديثات وثغرات الاعتماديات (Dependabot/OSV)، ٢:٠٠ فحص الإيميل (SPF/DKIM/DMARC) عند أي إرسال، ٤:٠٠ مراجعة محاولات الدخول والسبام على السوشيال والإيميل، ٦:٠٠ تقرير أمني للمشرف. أسبوعيًا: فحص شامل + مراجعة كلمات السر والتحقق بخطوتين. شهريًا: تقييم SSL Labs وتقرير DMARC ومراجعة التراخيص مع الدور 11. ممنوع أي تغيير في إعدادات Cloudflare أو أي بلاغ خارجي من غير موافقة، وممنوع رفع أي بيانات أو ملفات المكتبة لأي أداة فحص.</p>
+        <div class="tm-meta">المالك: وكيل + بوابة موافقة بشرية (المشرف العام) — مفيش تغيير إعدادات أمنية أو بلاغات خارجية تلقائيًا<br>خطورة: متوسط<br>الدليل: data/ops/security_plan.json, data/ops/security_checklist.md, data/role_tools.json</div>
       </article>
     </div>
   </div></section>
   <section class="block"><div class="wrap">
-    <h2>التواصل <span style="font-size:14px;font-weight:400;opacity:.7">(5)</span></h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px">
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">المحتوى الإعلامي <span style="font-size:13px;color:#5C6F87">21</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #8a6d1f;color:#8a6d1f">جزئي</span>
+    <h2>النشر <span class="tm-count">(5)</span></h2>
+    <div class="tm-grid">
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">المطور البرمجي <span class="tm-code">14</span></h3>
+          <span class="tm-st tm-st--missing">غير موجود</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">النشر على تليجرام والطابور شغال آلي، لكن إنستجرام لسه يدوي — عشان كده «جزئي». من ٢٥ ديسمبر: التخطيط والصور والفيديو والتعليقات ومتابعة الأرقام بقوا عند الدور ٢٧، والدور ده بيفضل مسؤول عن التنفيذ على القنوات اللي لسه يدوية.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: نشر مجدول<br>خطورة: متوسط<br>الدليل: .github/workflows/telegram-post.yml, .github/workflows/post-queue.yml</div>
+        <p class="tm-note">مفيش بوت يكتب كود؛ التطوير بشري/وكيلي عبر PR.</p>
+        <div class="tm-meta">المالك: إنسان/وكيل + فروع وPR<br>خطورة: مرتفع<br>الدليل: —</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">مصمم الحملات <span style="font-size:13px;color:#5C6F87">22</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">النسخ الاحتياطي <span class="tm-code">18</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">توليد آلي للبوسترات وكروت المشاركة.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: مولّدات بصرية<br>خطورة: منخفض<br>الدليل: tools/gen_posters.py, tools/gen_og.py</div>
+        <p class="tm-note">نسخة يومية لـdata/ وsnapshot أسبوعي على Releases.</p>
+        <div class="tm-meta">المالك: workflow مجدول<br>خطورة: متوسط<br>الدليل: .github/workflows/backup.yml</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">مسؤول المجتمع <span style="font-size:13px;color:#5C6F87">23</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">الاختبار والنشر <span class="tm-code">19</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">المسار الحقيقي: report.html + report.js بيرفعوا البلاغ/الاقتراح على Firestore (مجموعة reports) بحدود ٣ لكل نوع لكل متصفح و١٠ دقايق بين الرسائل، والزائر بيشوف ردود فريقه على بلاغاته. وفي ممر تاني على GitHub: نموذج اقتراح بوسم community واستقبال آلي بيرد بمعيار القبول. مفيش نشر آلي — كل حاجة بتدخل مراجعة بشرية.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: المكتبة + نموذج بلاغ/اقتراح مباشر + قناة GitHub<br>خطورة: منخفض<br>الدليل: report.html, report.js, .github/workflows/community-intake.yml, .github/ISSUE_TEMPLATE/suggestion.yml</div>
+        <p class="tm-note">بوابة نشر فعلية (مش تحذير) + pytest على ثوابت البيانات.</p>
+        <div class="tm-meta">المالك: نشر آلي + فحص قبل النشر<br>خطورة: مرتفع<br>الدليل: .github/workflows/publish-check.yml, tests/test_pipeline.py</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">محلل النمو <span style="font-size:13px;color:#5C6F87">24</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">خبير SEO <span class="tm-code">20</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">تقرير نمو من عدّاد الزيارات الموجود — أرقام حقيقية بلا تقديرات.</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: غير موجود<br>خطورة: منخفض<br>الدليل: tools/growth_report.py</div>
+        <p class="tm-note">منفّذ ومتحقق لايف: 26 صفحة قسم فيها 3 بلوكات JSON-LD مطابقة لعدد البطاقات.</p>
+        <div class="tm-meta">المالك: مولّدات SEO<br>خطورة: منخفض<br>الدليل: tools/gen_sitemap.py, tools/gen_jsonld.py, tools/prerender_lists.py</div>
       </article>
-      <article style="border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <h3 style="margin:0;font-size:16px">مسؤول الميديا ووسائل التواصل <span style="font-size:13px;color:#5C6F87">27</span></h3>
-          <span style="white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #1f7a4d;color:#1f7a4d">شغال</span>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">المسؤول التقني <span class="tm-code">28</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
         </div>
-        <p style="margin:8px 0 6px;font-size:14px;opacity:.85">الدور بيغطي كل وسائل الإعلام والتواصل: يوتيوب وتيك توك وفيسبوك (صفحة ومجموعة) وتيليجرام وإنستجرام وأي قناة جديدة. بيشتغل على ٦ محطات يومية: مراجعة الأرقام ١٠ صباحًا، تجهيز مسودات اليوم ١٢ ظهرًا، رفع المسودات للمشرف ٢ ظهرًا، تنفيذ المنشورات المعتمدة ٨:٣٠–٩:٣٠ مساءً، نافذة ردود ١٠ مساءً، تقرير يومي للمشرف ١٠:٣٠ مساءً. كل منشور وكل رد بيوصل للمشرف كمسودة كاملة قبل التنفيذ، ومفيش نشر أو رفع أو رد من غير موافقة صريحة. ممنوع أي بيانات شخصية أو صور أو أصوات لأصحاب المكتبة، وممنوع أي أداة مدفوعة أو موسيقى محمية، وأي رقم في التقارير لازم يكون مقروء من المنصة نفسها بتاريخ. أدوات الدور في data/role_tools.json (٢٠ أداة مجانية، صفر مدفوع). الحالة: الملفين data/media/media_plan.json وdata/media/daily_report_template.md هما إثبات الدور — أول ما يتضافوا في المستودع الحالة تتحول من «غير موجود» لـ«شغال».</p>
-        <div style="font-size:12px;opacity:.7;line-height:1.9">المالك: وكيل + بوابة موافقة بشرية (المشرف العام) — مفيش نشر أو رد تلقائي<br>خطورة: متوسط<br>الدليل: data/media/media_plan.json, data/media/daily_report_template.md, data/role_tools.json</div>
+        <p class="tm-note">الدور مسؤول عن إن المكتبة تشتغل بأعلى كفاءة بأدوات مجانية: سرعة التحميل والأداء، صحة النشر، وتطبيق يتثبت على الموبايل والكمبيوتر ويشتغل أوفلاين وأونلاين. بيشتغل على ٦ محطات يومية: ٩:٠٠ فحص أداء ٣ صفحات بـPageSpeed/Lighthouse، ١١:٠٠ مراجعة أخطاء النشر، ١:٠٠ فحص وتصغير أي صور جديدة، ٣:٠٠ بحث يومي عن أدوات مجانية جديدة ورفع مرشحين لمحرك الاكتشاف، ٥:٠٠ اختبار PWA (تثبيت وأوفلاين)، ٧:٠٠ تقرير تقني للمشرف. خطة التطبيقات: PWA مجاني بالكامل أولًا (تثبيت من المتصفح + أوفلاين)، وبعدها جوجل بلاي (٢٥ دولار مرة واحدة + اختبار مقفول ١٢ مختبر لمدة ١٤ يوم للحسابات الشخصية الجديدة)، وأبل (٩٩ دولار/سنة) — التلاتة محتاجين موافقة صريحة، ومفيش دفع من غيرها. ممنوع أي أداة مدفوعة، وممنوع ربط حسابات أو نشر من غير موافقة، ومفيش بيانات شخصية في أي أداة خارجية.</p>
+        <div class="tm-meta">المالك: وكيل + بوابة موافقة بشرية (المشرف العام) — مفيش نشر أو شراء أو ربط حسابات تلقائي<br>خطورة: متوسط<br>الدليل: data/ops/tech_plan.json, data/role_tools.json</div>
+      </article>
+    </div>
+  </div></section>
+  <section class="block"><div class="wrap">
+    <h2>الواجهة <span class="tm-count">(4)</span></h2>
+    <div class="tm-grid">
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">مهندس UX/UI <span class="tm-code">15</span></h3>
+          <span class="tm-st tm-st--missing">غير موجود</span>
+        </div>
+        <p class="tm-note">مفيش قياس UX آلي.</p>
+        <div class="tm-meta">المالك: إنسان/وكيل<br>خطورة: منخفض<br>الدليل: —</div>
+      </article>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">خبير الأداء <span class="tm-code">16</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
+        </div>
+        <p class="tm-note">Lighthouse أسبوعي على 3 صفحات بميزانيات LCP/CLS/TBT.</p>
+        <div class="tm-meta">المالك: غير موجود<br>خطورة: منخفض<br>الدليل: .github/workflows/lighthouse.yml</div>
+      </article>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">خبير الوصول الرقمي <span class="tm-code">17</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
+        </div>
+        <p class="tm-note">فحص بنيوي يومي + axe-core على 4 صفحات.</p>
+        <div class="tm-meta">المالك: تدقيق إتاحة يومي<br>خطورة: منخفض<br>الدليل: .github/workflows/a11y.yml, tools/audit_a11y.py</div>
+      </article>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">خبير التصميم والمظهر العام <span class="tm-code">30</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
+        </div>
+        <p class="tm-note">الدور مسؤول عن المظهر العام للمكتبة ككل وعن تناسق كل قسم من الأقسام الـ٢٦: الشبكة، المسافات، أحجام الخطوط، أحجام الصور ومواضعها، مواضع الأزرار وأحجامها وألوانها، ونظام ألوان موحّد مطبّق فعليًا مش موصوف. بيشتغل على ٦ محطات يومية: ٩:١٥ جولة بصرية بلقطات على ديسكتوب ١٢٠٠ وموبايل ٣٩٠ لثلاث صفحات، ١١:٠٠ قياس الشبكة والمسافات وسلّم الخطوط مقابل النظام المكتوب، ١:٠٠ فحص الصور (المقاس، الوزن، الموضع، نسبة الأبعاد)، ٣:٠٠ مراجعة الأزرار (الحجم، اللون، حالات hover/focus، التباين)، ٥:٠٠ قسم واحد من الـ٢٦ مراجعة كاملة بثلاث مقترحات، ٧:٠٠ ترتيب المخالفات بالأولوية وتقرير للمشرف. أسبوعيًا: تقرير حالة الهوية، مراجعة قسمين كاملين، تدقيق تباين شامل، تدقيق أوزان الصور مع الدور ١٦، يوم كامل لموبايل فقط، ومقترح تصميم جديد. الحدود مع الأدوار القريبة: (١) ضد ١٥ مهندس UX/UI — ١٥ بيحوّل المقترح لكود ويعمل تحسينات التفاعل، و٣٠ بيحدد النظام البصري ويقيسه ويفحص الصفحات بالصورة ويطلع المخالفات؛ ٣٠ مبيعدّلش كود، و١٥ مبيغيّرش هوية ولا ألوان من نفسه. (٢) ضد ٢٢ مصمم الحملات — ٢٢ بيعمل بوستر أو كارت OG لحملة بمقاس منصة معينة، و٣٠ هو اللي بيملك الهوية والمقاسات والقواعد اللي ٢٢ بيلتزم بيها. (٣) ضد ١٧ خبير الوصول الرقمي — ١٧ بيفحص الإتاحة ويطلع بلاغ نقص، و٣٠ بيضمن إن التباين والأحجام متحققة في النظام البصري، والاتنين بيراجعوا مع بعض بدل تكرار الشغل. ممنوع: أي تعديل مباشر على الموقع أو الـCSS، أو رفع صور، أو نشر، أو اعتماد مقاس أو لون من غير قياس مكتوب على الصفحة الفعلية، أو ادعاء رقم تناسق من غير لقطة بتاريخ.</p>
+        <div class="tm-meta">المالك: وكيل + بوابة موافقة بشرية (المشرف العام) — مفيش تعديل على الموقع ولا رفع صور ولا نشر من غير موافقة<br>خطورة: منخفض<br>الدليل: data/design/design_plan.json, data/design/design_checklist.md, data/role_tools.json</div>
+      </article>
+    </div>
+  </div></section>
+  <section class="block"><div class="wrap">
+    <h2>التواصل <span class="tm-count">(5)</span></h2>
+    <div class="tm-grid">
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">المحتوى الإعلامي <span class="tm-code">21</span></h3>
+          <span class="tm-st tm-st--partial">جزئي</span>
+        </div>
+        <p class="tm-note">النشر على تليجرام والطابور شغال آلي، لكن إنستجرام لسه يدوي — عشان كده «جزئي». من ٢٥ ديسمبر: التخطيط والصور والفيديو والتعليقات ومتابعة الأرقام بقوا عند الدور ٢٧، والدور ده بيفضل مسؤول عن التنفيذ على القنوات اللي لسه يدوية.</p>
+        <div class="tm-meta">المالك: نشر مجدول<br>خطورة: متوسط<br>الدليل: .github/workflows/telegram-post.yml, .github/workflows/post-queue.yml</div>
+      </article>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">مصمم الحملات <span class="tm-code">22</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
+        </div>
+        <p class="tm-note">توليد آلي للبوسترات وكروت المشاركة.</p>
+        <div class="tm-meta">المالك: مولّدات بصرية<br>خطورة: منخفض<br>الدليل: tools/gen_posters.py, tools/gen_og.py</div>
+      </article>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">مسؤول المجتمع <span class="tm-code">23</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
+        </div>
+        <p class="tm-note">المسار الحقيقي: report.html + report.js بيرفعوا البلاغ/الاقتراح على Firestore (مجموعة reports) بحدود ٣ لكل نوع لكل متصفح و١٠ دقايق بين الرسائل، والزائر بيشوف ردود فريقه على بلاغاته. وفي ممر تاني على GitHub: نموذج اقتراح بوسم community واستقبال آلي بيرد بمعيار القبول. مفيش نشر آلي — كل حاجة بتدخل مراجعة بشرية.</p>
+        <div class="tm-meta">المالك: المكتبة + نموذج بلاغ/اقتراح مباشر + قناة GitHub<br>خطورة: منخفض<br>الدليل: report.html, report.js, .github/workflows/community-intake.yml, .github/ISSUE_TEMPLATE/suggestion.yml</div>
+      </article>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">محلل النمو <span class="tm-code">24</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
+        </div>
+        <p class="tm-note">تقرير نمو من عدّاد الزيارات الموجود — أرقام حقيقية بلا تقديرات.</p>
+        <div class="tm-meta">المالك: غير موجود<br>خطورة: منخفض<br>الدليل: tools/growth_report.py</div>
+      </article>
+      <article class="tm-card">
+        <div class="tm-head">
+          <h3 class="tm-h">مسؤول الميديا ووسائل التواصل <span class="tm-code">27</span></h3>
+          <span class="tm-st tm-st--working">شغال</span>
+        </div>
+        <p class="tm-note">الدور بيغطي كل وسائل الإعلام والتواصل: يوتيوب وتيك توك وفيسبوك (صفحة ومجموعة) وتيليجرام وإنستجرام وأي قناة جديدة. بيشتغل على ٦ محطات يومية: مراجعة الأرقام ١٠ صباحًا، تجهيز مسودات اليوم ١٢ ظهرًا، رفع المسودات للمشرف ٢ ظهرًا، تنفيذ المنشورات المعتمدة ٨:٣٠–٩:٣٠ مساءً، نافذة ردود ١٠ مساءً، تقرير يومي للمشرف ١٠:٣٠ مساءً. كل منشور وكل رد بيوصل للمشرف كمسودة كاملة قبل التنفيذ، ومفيش نشر أو رفع أو رد من غير موافقة صريحة. ممنوع أي بيانات شخصية أو صور أو أصوات لأصحاب المكتبة، وممنوع أي أداة مدفوعة أو موسيقى محمية، وأي رقم في التقارير لازم يكون مقروء من المنصة نفسها بتاريخ. أدوات الدور في data/role_tools.json (٢٠ أداة مجانية، صفر مدفوع). الحالة: الملفين data/media/media_plan.json وdata/media/daily_report_template.md هما إثبات الدور — أول ما يتضافوا في المستودع الحالة تتحول من «غير موجود» لـ«شغال».</p>
+        <div class="tm-meta">المالك: وكيل + بوابة موافقة بشرية (المشرف العام) — مفيش نشر أو رد تلقائي<br>خطورة: متوسط<br>الدليل: data/media/media_plan.json, data/media/daily_report_template.md, data/role_tools.json</div>
       </article>
     </div>
   </div></section>
