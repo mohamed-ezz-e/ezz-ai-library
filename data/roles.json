@@ -3,10 +3,11 @@
  "_sources": {
   "roles": "data/team_roles.json",
   "status": "data/team_status.json",
-  "status_verified_at": "2026-12-26"
+  "status_verified_at": "2026-12-26",
+  "agent_map": "roles_map (من المشرف، 2026-12-26)"
  },
  "_open": {
-  "agent_id": "مستني خريطة الدور ← الوكيل من المشرف؛ اللي مش معروف يفضل null",
+  "agent_id": "اتحطّت من خريطة المشرف (٢٦ ديسمبر): ١٥ دور بوكيل، ١٦ null بدليل في agent_id_basis. 29 وكيل مؤقت. 25 مؤجلة بقرار محمد. أدوار السكربتات null ومكتوب في lane إن المشرف بيقرأها.",
   "last_output": "اتحطّ تاريخ آخر قياس (verified_at) لكل دور لحد ما يبدأ التحديث اليومي بمخرج منفصل لكل دور",
   "output_type": "مشتق بقاعدة نصية من عمود outputs في team_roles.json (لينك/رقم/ملف) — مش تصنيف يدوي"
  },
@@ -15,7 +16,7 @@
   {
    "id": "00",
    "name": "المدير العام",
-   "agent_id": null,
+   "agent_id": "agent-01M87N4DVRNKKXBK00FD61JQCB",
    "lane": "الإدارة العليا — محرك التنسيق",
    "plan_item": "جدولة، منع تعارض، سقف يومي ٢٥، تقارير، إيقاف المخالف",
    "output_type": "رقم",
@@ -28,13 +29,14 @@
     "tools/pending_review.py",
     "tools/chain.py"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "المشرف العام نفسه (main) — يدير الجدولة والتقارير"
   },
   {
    "id": "01",
    "name": "الباحث العالمي",
    "agent_id": null,
-   "lane": "البحث والمحتوى — محرك الاكتشاف",
+   "lane": "البحث والمحتوى — محرك الاكتشاف · سكربت — يقرأه المشرف",
    "plan_item": "دفعة `data/*_batch_*.json` جاهزة للمراجعة",
    "output_type": "ملف",
    "last_output": "2026-12-26",
@@ -44,7 +46,8 @@
     "tools/discover.py",
     ".github/workflows/discover.yml"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "محرك discover.py + workflow، مفيش وكيل مخصص"
   },
   {
    "id": "02",
@@ -60,12 +63,13 @@
     "tools/discover.py",
     "data/discovery_sources.json"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "نفس محرك الاكتشاف، قائمة المصادر العربية لسه ناقصة"
   },
   {
    "id": "03",
    "name": "كشاف الأدوات المجانية",
-   "agent_id": null,
+   "agent_id": "agent-01MAHXH8BE90Z9PATHRKVDJBQP",
    "lane": "البحث والمحتوى — محرك الاكتشاف",
    "plan_item": "بطاقات مصنّفة بالتكلفة",
    "output_type": "ملف",
@@ -76,7 +80,8 @@
     "tools/discover.py",
     "data/discovery_sources.json"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "وكيل الأدوات المجانية — فحص وإضافة (مستمر)"
   },
   {
    "id": "04",
@@ -94,12 +99,13 @@
     "tools/gen_views.py",
     "tools/build_stats.py"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "سكربتات الكتالوج (canonical + views)، مفيش وكيل"
   },
   {
    "id": "05",
    "name": "مكتشف الأقسام الجديدة",
-   "agent_id": null,
+   "agent_id": "agent-01MAHSWQMF66WXA6148NNKYFT7",
    "lane": "البحث والمحتوى — محرك الاكتشاف",
    "plan_item": "اقتراح قسم جديد + تقييم فائدة",
    "output_type": "ملف",
@@ -109,12 +115,13 @@
    "evidence_found": [
     "tools/discover.py"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "قرار المشرف ٢٦ ديسمبر (أسبوعي الاثنين)"
   },
   {
    "id": "06",
    "name": "التعليم والثقافة",
-   "agent_id": null,
+   "agent_id": "agent-01M9X33X6VK1N15EQ3SMZJ0B5A",
    "lane": "البحث والمحتوى — محرك الكتالوج",
    "plan_item": "صفحات تعليمية وبطاقات",
    "output_type": "ملف",
@@ -122,12 +129,13 @@
    "status": "متوقف",
    "status_raw": "missing",
    "evidence_found": [],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "وكيل المكتبة التعليمية"
   },
   {
    "id": "07",
    "name": "بوت الفرص",
-   "agent_id": null,
+   "agent_id": "agent-01M9XA5JAAC28JVNBW65PYSWHG",
    "lane": "البحث والمحتوى — محرك الاكتشاف",
    "plan_item": "بطاقات فرص + فحص روابط",
    "output_type": "لينك",
@@ -139,13 +147,14 @@
     ".github/workflows/archive-expired.yml",
     ".github/workflows/opps-link-check.yml"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "وكيل بوابة الفرص (بيانات الفرص + المراجعة الأسبوعية)"
   },
   {
    "id": "08",
    "name": "مدقق المصادر",
    "agent_id": null,
-   "lane": "الجودة والأمان — محرك التحقق",
+   "lane": "الجودة والأمان — محرك التحقق · سكربت — يقرأه المشرف",
    "plan_item": "بطاقة بتاريخ تحقق وحالة رابط",
    "output_type": "لينك",
    "last_output": "2026-12-26",
@@ -156,13 +165,14 @@
     ".github/workflows/publish-check.yml",
     "tools/pending_review.py"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "evidence-refresh workflow"
   },
   {
    "id": "09",
    "name": "مفتش الروابط",
    "agent_id": null,
-   "lane": "الجودة والأمان — محرك التحقق",
+   "lane": "الجودة والأمان — محرك التحقق · سكربت — يقرأه المشرف",
    "plan_item": "بلاغ بالروابط المكسورة + حالة رابط محدثة",
    "output_type": "لينك",
    "last_output": "2026-12-26",
@@ -172,13 +182,14 @@
     ".github/workflows/link-check.yml",
     ".github/workflows/opps-link-check.yml"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "link-check workflow"
   },
   {
    "id": "10",
    "name": "حارس الأمن السيبراني",
    "agent_id": null,
-   "lane": "الجودة والأمان — محرك التحقق",
+   "lane": "الجودة والأمان — محرك التحقق · سكربت — يقرأه المشرف",
    "plan_item": "بلاغ أمني",
    "output_type": "ملف",
    "last_output": "2026-12-26",
@@ -188,7 +199,8 @@
     ".github/workflows/security.yml",
     "tools/audit_security.py"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "security workflow"
   },
   {
    "id": "11",
@@ -204,13 +216,14 @@
     "tools/check_provenance.py",
     ".github/workflows/publish-check.yml"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "حقول الترخيص في السكربتات"
   },
   {
    "id": "12",
    "name": "مراقب الجودة",
    "agent_id": null,
-   "lane": "الجودة والأمان — محرك التحقق",
+   "lane": "الجودة والأمان — محرك التحقق · سكربت — يقرأه المشرف",
    "plan_item": "منع نشر إصدار ناقص",
    "output_type": "ملف",
    "last_output": "2026-12-26",
@@ -220,7 +233,8 @@
     "tools/check_publish.py",
     "tests/test_pipeline.py"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "site-audit workflow"
   },
   {
    "id": "13",
@@ -235,12 +249,13 @@
    "evidence_found": [
     "PRIVACY.md"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "سياسة + فحص آلي لسه بيتبني"
   },
   {
    "id": "14",
    "name": "المطور البرمجي",
-   "agent_id": null,
+   "agent_id": "agent-01M9WEQRKWSVWQRZZTAAKN9ZWZ",
    "lane": "التطوير والتشغيل — محرك النشر",
    "plan_item": "فرع + PR + اختبار",
    "output_type": "ملف",
@@ -248,12 +263,13 @@
    "status": "متوقف",
    "status_raw": "missing",
    "evidence_found": [],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "قرار المشرف: الـdeployer"
   },
   {
    "id": "15",
    "name": "مهندس UX/UI",
-   "agent_id": null,
+   "agent_id": "agent-01MARGCHQCWPK96QSQZ6WX3FKF",
    "lane": "التطوير والتشغيل — محرك الواجهة",
    "plan_item": "تحسين واجهة",
    "output_type": "ملف",
@@ -261,13 +277,14 @@
    "status": "متوقف",
    "status_raw": "missing",
    "evidence_found": [],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "قرار المشرف: مهندس الديكور"
   },
   {
    "id": "16",
    "name": "خبير الأداء",
    "agent_id": null,
-   "lane": "التطوير والتشغيل — محرك الواجهة",
+   "lane": "التطوير والتشغيل — محرك الواجهة · سكربت — يقرأه المشرف",
    "plan_item": "تقرير Core Web Vitals",
    "output_type": "ملف",
    "last_output": "2026-12-26",
@@ -276,13 +293,14 @@
    "evidence_found": [
     ".github/workflows/lighthouse.yml"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "lighthouse workflow"
   },
   {
    "id": "17",
    "name": "خبير الوصول الرقمي",
    "agent_id": null,
-   "lane": "التطوير والتشغيل — محرك الواجهة",
+   "lane": "التطوير والتشغيل — محرك الواجهة · سكربت — يقرأه المشرف",
    "plan_item": "بلاغ بنقص الإتاحة",
    "output_type": "ملف",
    "last_output": "2026-12-26",
@@ -292,13 +310,14 @@
     ".github/workflows/a11y.yml",
     "tools/audit_a11y.py"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "a11y workflow"
   },
   {
    "id": "18",
    "name": "النسخ الاحتياطي",
    "agent_id": null,
-   "lane": "التطوير والتشغيل — محرك النشر",
+   "lane": "التطوير والتشغيل — محرك النشر · سكربت — يقرأه المشرف",
    "plan_item": "أرشيف يومي + snapshot أسبوعي",
    "output_type": "ملف",
    "last_output": "2026-12-26",
@@ -307,12 +326,13 @@
    "evidence_found": [
     ".github/workflows/backup.yml"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "backup workflow"
   },
   {
    "id": "19",
    "name": "الاختبار والنشر",
-   "agent_id": null,
+   "agent_id": "agent-01M9WEQRKWSVWQRZZTAAKN9ZWZ",
    "lane": "التطوير والتشغيل — محرك النشر",
    "plan_item": "نشر الموقع",
    "output_type": "ملف",
@@ -323,13 +343,14 @@
     ".github/workflows/publish-check.yml",
     "tests/test_pipeline.py"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "نفس الـdeployer — هو اللي بينفذ النشر فعليًا"
   },
   {
    "id": "20",
    "name": "خبير SEO",
    "agent_id": null,
-   "lane": "النشر والانتشار — محرك النشر",
+   "lane": "النشر والانتشار — محرك النشر · سكربت — يقرأه المشرف",
    "plan_item": "sitemap + JSON-LD + بطاقات في HTML + canonical",
    "output_type": "ملف",
    "last_output": "2026-12-26",
@@ -340,7 +361,8 @@
     "tools/gen_jsonld.py",
     "tools/prerender_lists.py"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "مولّدات SEO + canonical-drift workflow"
   },
   {
    "id": "21",
@@ -356,12 +378,13 @@
     ".github/workflows/telegram-post.yml",
     ".github/workflows/post-queue.yml"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "التنفيذ آلي عبر post-queue/telegram؛ مفيش وكيل مخصص للدور ده"
   },
   {
    "id": "22",
    "name": "مصمم الحملات",
-   "agent_id": null,
+   "agent_id": "agent-01MAACMTYE93WDBK9YEWPM9XX9",
    "lane": "النشر والانتشار — محرك التواصل",
    "plan_item": "بوستر + كارت OG",
    "output_type": "ملف",
@@ -372,12 +395,13 @@
     "tools/gen_posters.py",
     "tools/gen_og.py"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "وكيل التسويق والنشر الآلي"
   },
   {
    "id": "23",
    "name": "مسؤول المجتمع",
-   "agent_id": null,
+   "agent_id": "agent-01MA1G27Y4BJW4YJ9JRJ2B7QVN",
    "lane": "النشر والانتشار — محرك التواصل",
    "plan_item": "بلاغات واقتراحات مصنّفة تدخل قائمة مراجعة بشرية — مفيش نشر آلي",
    "output_type": "ملف",
@@ -390,12 +414,13 @@
     ".github/workflows/community-intake.yml",
     ".github/ISSUE_TEMPLATE/suggestion.yml"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "وكيل مراجعة بلاغات المكتبة يوميًا"
   },
   {
    "id": "24",
    "name": "محلل النمو",
-   "agent_id": null,
+   "agent_id": "agent-01MAACMTYE93WDBK9YEWPM9XX9",
    "lane": "النشر والانتشار — محرك التواصل",
    "plan_item": "توصيات نمو",
    "output_type": "ملف",
@@ -405,7 +430,8 @@
    "evidence_found": [
     "tools/growth_report.py"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "قرار المشرف: التسويق"
   },
   {
    "id": "25",
@@ -418,12 +444,13 @@
    "status": "متوقف",
    "status_raw": "missing",
    "evidence_found": [],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "مؤجلة بقرار محمد — مش محسوبة على حد"
   },
   {
    "id": "26",
    "name": "الباحث المتعمق والناقد",
-   "agent_id": null,
+   "agent_id": "agent-01MAPHPKVKYKR8NMG1BGEYXHMH",
    "lane": "البحث والمحتوى — محرك الاكتشاف",
    "plan_item": "مقترح تطوير أسبوعي بأدوات مجانية، بعد دورة ٥ مراحل",
    "output_type": "ملف",
@@ -434,12 +461,13 @@
     "docs/WEEKLY-PROPOSAL-CYCLE.md",
     "data/team_roles.json"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "وكيل الباحث المتعمق — مقترح التطوير الأسبوعي"
   },
   {
    "id": "27",
    "name": "مسؤول الميديا ووسائل التواصل",
-   "agent_id": null,
+   "agent_id": "agent-01MAPR3D367KC35GMKF6CTCDMP",
    "lane": "النشر والانتشار — محرك التواصل",
    "plan_item": "جدول نشر ومتابعة لكل منصة + مسودات كاملة (نص + صورة/فيديو + منصة + توقيت) + ردود مقترحة على التعليقات والرسائل + تقرير يومي للمشرف + تقرير أسبوعي",
    "output_type": "ملف",
@@ -451,12 +479,13 @@
     "data/media/daily_report_template.md",
     "data/role_tools.json"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "وكيل الميديا ووسائل التواصل"
   },
   {
    "id": "28",
    "name": "المسؤول التقني",
-   "agent_id": null,
+   "agent_id": "agent-01MAHSWQMF66WXA6148NNKYFT7",
    "lane": "التطوير والتشغيل — محرك النشر",
    "plan_item": "خطة تقنية يومية + تقرير أداء الموقع (سرعة وأخطاء) + قائمة أدوات مجانية جديدة متحققة + حالة تطبيق PWA (تثبيت وأوفلاين) + خطة التطبيقات على المتاجر + تقرير للمشرف",
    "output_type": "ملف",
@@ -467,12 +496,13 @@
     "data/ops/tech_plan.json",
     "data/role_tools.json"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "قرار المشرف: نطاق أداء ومراقبة وتقارير بس"
   },
   {
    "id": "29",
    "name": "المسؤول السيبراني",
-   "agent_id": null,
+   "agent_id": "agent-01MAHSWQMF66WXA6148NNKYFT7",
    "lane": "الجودة والأمان — محرك التحقق",
    "plan_item": "تقرير أمني يومي + قائمة ثغرات مرتبة بالخطورة + بلاغات روابط وأدوات خبيثة + حالة تأمين الإيميل والسوشيال + توصيات إصلاح للمشرف",
    "output_type": "لينك",
@@ -484,12 +514,13 @@
     "data/ops/security_checklist.md",
     "data/role_tools.json"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "مفيش وكيل معروف — محتاج قرار · مؤقت بقرار المشرف لحد ما نشوف محتاج وكيل لوحده"
   },
   {
    "id": "30",
    "name": "خبير التصميم والمظهر العام",
-   "agent_id": null,
+   "agent_id": "agent-01MARGCHQCWPK96QSQZ6WX3FKF",
    "lane": "التطوير والتشغيل — محرك الواجهة",
    "plan_item": "نظام بصري موحّد مكتوب (شبكة، مسافات، سلّم خطوط، بالتة ألوان، أحجام أزرار وصور) + قائمة مخالفات مرتبة بالأولوية (P0/P1/P2) بلقطات + مقترح تصميم لأي قسم أو صفحة + تقرير بصري يومي وأسبوعي للمشرف",
    "output_type": "ملف",
@@ -501,7 +532,8 @@
     "data/design/design_checklist.md",
     "data/role_tools.json"
    ],
-   "evidence_missing": []
+   "evidence_missing": [],
+   "agent_id_basis": "مهندس ديكور المكتبة"
   }
  ]
 }
