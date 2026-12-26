@@ -42,6 +42,10 @@ jobs:
         run: python3 tools/check_endpoints.py
       - name: الفحص على المستودع
         run: python3 tools/check_publish.py
+      - name: بوابة الهيكس الخام في CSS
+        run: python3 tools/check_css_hex.py
+      - name: بوابة idempotency — تشغيلين من chain.py لازم يطلعوا نفس الشجر
+        run: python3 tools/check_chain_idempotent.py
 
   tests:
     name: اختبارات الانحدار
