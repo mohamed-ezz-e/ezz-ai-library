@@ -83,3 +83,9 @@ button[title^="نسخ"]{min-height:44px}
 /* أزرار النسخ وأزرار «اسأل»: ارتفاع ٤٤px على الأقل */
 button.copy{min-height:44px}
 #ago,.ai-panel button{min-height:44px}
+/* أهداف لمس متبقية: أزرار النطاق والملفات */
+button.scope,button.btn,button.go{min-height:44px}
+input[type=file],input[type=range]{min-height:44px}
+input[type=search],input[type=text],input[type=email],input[type=url]{min-height:44px}
+.rep-type{display:inline-flex;align-items:center;min-height:44px}
+.btn,.btn-gold,a.btn,button[type="submit"]{min-height:44px}
