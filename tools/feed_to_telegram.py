@@ -39,6 +39,11 @@ def norm(u):
     return u.rstrip('/')
 
 
+def host_of(u):
+    n = norm(u)
+    return n.split('/')[0] if n else ''
+
+
 def sections():
     """خريطة اسم (قسم أو قسم فرعي) -> slug صفحة القسم."""
     try:
@@ -55,6 +60,10 @@ def sections():
             m.setdefault(sub, slug_of[sec])
         if r.get('url'):
             m['url:' + norm(r['url'])] = slug_of[sec]
+            h = 'host:' + host_of(r['url'])
+            prev = m.get(h)
+            # الهوست بيتربط بقسم واحد بس؛ لو بيرجع لأكتر من قسم يبقى مش دقيق
+            m[h] = slug_of[sec] if prev in (None, slug_of[sec]) else '__ambiguous__'
     return m
 
 
@@ -81,7 +90,13 @@ def build(it, slugmap, day):
         title, sec = title.rsplit(' — ', 1)
     # الأولوية للرابط: السجل نفسه أدق مصدر لقسمه
     slug = slugmap.get('url:' + norm(it.get('link', '')), '') or slugmap.get(sec, '')
-    link = BASE + ('/catalog/s/%s' % slug if slug else '/catalog/')
+    if not slug and host_of(it.get('link', '')):
+        h = slugmap.get('host:' + host_of(it['link']), '')
+        slug = '' if h == '__ambiguous__' else h
+    if not slug:
+        # مفيش قسم دقيق: المنشور ما يتنشرش، وبيتسجل في اللوج
+        return None
+    link = BASE + '/catalog/s/%s' % slug
     link += '?utm_source=telegram&utm_medium=channel&utm_campaign=daily-%s&utm_content=caption' % day
     lines = [title.strip()]
     if sec:
@@ -121,9 +136,20 @@ def main(argv):
         print('عناصر في الـfeed: %d · مسجّل: %d · جديد: %d' % (len(its), len(seen.get('guids', [])), len(new)))
         print('الحد اليومي: %d منشورات في المواعيد %s (القاهرة) · النشر الفعلي: %s'
               % (len(SLOTS), ' · '.join(SLOTS), 'مفعّل' if cfg.get('enabled') else 'مقفول'))
-        for it in new[:n]:
-            print('\n--- منشور ---')
-            print(build(it, slugmap, day))
+        shown, skipped = 0, []
+        for it in new:
+            msg = build(it, slugmap, day)
+            if msg is None:
+                skipped.append(it)
+                continue
+            if shown < n:
+                print('\n--- منشور ---')
+                print(msg)
+                shown += 1
+        if skipped:
+            print('\n--- سجل بلا رابط قسم دقيق (مايتنشرش) — %d ---' % len(skipped))
+            for it in skipped[:5]:
+                print('  %s · %s' % (it['title'][:60], it['link'][:60]))
         return 0
 
     if '--apply' in argv:
@@ -134,7 +160,14 @@ def main(argv):
         if not due or not new:
             print('مفيش موعد مستحق أو مفيش سجل جديد')
             return 0
-        print('هينشر: %s' % new[0]['title'])
+        for it in new:
+            msg = build(it, slugmap, day)
+            if msg is None:
+                print('سجل بلا رابط قسم دقيق — اتجاهل: %s · %s' % (it['title'][:60], it['link'][:60]))
+                continue
+            print('هينشر: %s' % it['title'])
+            return 0
+        print('مفيش سجل جديد له رابط قسم دقيق')
         return 0
 
     print('استخدم --dry-run أو --seed أو --apply')
