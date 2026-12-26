@@ -125,6 +125,9 @@
     + 'html[data-theme="dark"] .pillars a,html[data-theme="dark"] .pillars-in a{color:#E9EEF7}'
     + 'html[data-theme="dark"] .ld-file a,html[data-theme="dark"] .ld-file a *{color:#0B1220 !important;background-color:#FFD400 !important}'
     + 'html[data-theme="dark"] .stat b,html[data-theme="dark"] .stat strong,html[data-theme="dark"] .num{color:#F5F8FC !important}'
+    + 'html[data-theme="dark"] .gloss dt,html[data-theme="dark"] .gloss dt *{color:#E9EEF7 !important}'
+    + 'html[data-theme="dark"] .foot a,html[data-theme="dark"] .foot a *{color:#E9EEF7 !important}'
+    + 'html[data-theme="dark"] .more,html[data-theme="dark"] .more *{color:#E9EEF7 !important}'
     + 'html[data-theme="dark"] .wa{background-color:#0B5F35 !important;color:#FFFFFF !important}'
     + 'html[data-theme="dark"] .tg{background-color:#12507A !important;color:#FFFFFF !important}'
     // التباين العالي: أسود/أبيض/أصفر فقط، بلا تدرجات ولا خلفيات صور.
