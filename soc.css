@@ -1,0 +1,72 @@
+@import url("tokens.css");
+
+/* ============================================================================
+   شريط القنوات «تابعنا» — ملف مشترك بدل <style> جوه كل صفحة.
+   المولّد: tools/add_follow_block.py (بيحط <link href="/soc.css"> في الهيد).
+   كل القيم من tokens.css: مفيش لون ولا حجم خط مكتوب باليد.
+   ========================================================================== */
+
+.soc {
+  background: var(--bg-inverse);
+  border-bottom: 1px solid var(--border-brand);
+  font-family: inherit;
+}
+
+.soc .soc-in {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.soc .soc-ttl {
+  color: var(--text-gold-on-dark);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-14);
+  margin-inline-end: var(--sp-1);
+}
+
+.soc .soc-b {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-md);
+  color: var(--text-on-dark);
+  text-decoration: none;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid var(--border-on-dark);
+}
+
+.soc .soc-b:hover,
+.soc .soc-b:focus-visible {
+  filter: brightness(1.14);
+  color: var(--text-on-dark);
+}
+
+.soc .soc-b svg {
+  flex: 0 0 auto;
+}
+
+/* ألوان العلامات من التوكنز — كلها متحققة مع النص الأبيض فوق الـ٤.٥:١ */
+.soc .soc-b--tg { background: var(--c-brand-telegram); }
+.soc .soc-b--fb { background: var(--c-brand-facebook); }
+.soc .soc-b--grp { background: var(--c-info-700, var(--c-brand-facebook)); }
+.soc .soc-b--yt { background: var(--c-brand-youtube); }
+.soc .soc-b--tt { background: var(--c-brand-tiktok); }
+.soc .soc-b--ig { background: var(--c-brand-instagram); }
+
+@media (max-width: 520px) {
+  .soc .soc-in { gap: var(--sp-1); padding: var(--sp-2) var(--sp-3); }
+  .soc .soc-ttl { flex: 1 0 100%; margin: 0 0 2px; font-size: var(--fs-12); }
+  .soc .soc-b { font-size: var(--fs-12); padding: 0 var(--sp-2); gap: var(--sp-1); }
+  .soc .soc-b svg { width: 16px; height: 16px; }
+}
