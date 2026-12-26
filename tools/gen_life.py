@@ -139,6 +139,8 @@ STATUS_AR = {'ok': 'متحقق', 'works': 'متحقق · بيانات مختصر
 def status_ar(s):
     return STATUS_AR.get(s['status'], s['status'])
 
+PLACEHOLDER = 'غير متاح على مصدر متحقق'
+
 def status_live(s):
     return 'يعمل ومتحقق منه' if s['status'] in ('ok', 'works') else s['status']
 
@@ -152,9 +154,17 @@ def svc_block(s):
     rows = [('الجهة المقدمة', s['entity']), ('الدولة', 'مصر'), ('التصنيف الرئيسي', s['cat']),
             ('التصنيف الفرعي', s['subcat'] or 'غير متاح'), ('المستفيدون', '، '.join(s['audience'])),
             ('شروط الاستفادة', s['conditions']), ('المستندات المطلوبة', s['docs']),
-            ('الرسوم المعلنة', s['fees']), ('المدة الزمنية', s['duration']),
-            ('وسيلة تواصل رسمية', s['phone']), ('صفحة رسمية', s['social']),
-            ('نوع الخدمة', s['cost']), ('آخر تحقق', ar_date(s['verified'])),
+            ('الرسوم المعلنة', s['fees']), ('المدة الزمنية', s['duration'])]
+    # A contact row that only says "not available yet" reads as a hole, and the
+    # honest thing is to show no unverified number at all: one line points to the
+    # entity's own page instead of three cells saying we could not find it.
+    if PLACEHOLDER in (s.get('phone') or '') or PLACEHOLDER in (s.get('social') or ''):
+        link = s.get('entity_url') or s.get('url')
+        rows.append(('التواصل', '<a href="%s" target="_blank" rel="noopener nofollow">من موقع الجهة الرسمية</a>'
+                     % esc(link)))
+    else:
+        rows += [('وسيلة تواصل رسمية', s['phone']), ('صفحة رسمية', s['social'])]
+    rows += [('نوع الخدمة', s['cost']), ('آخر تحقق', ar_date(s['verified'])),
             ('حالة الرابط', status_live(s))]
     a = AUTS.get(s.get('authority') or '')
     if a:
@@ -166,7 +176,8 @@ def svc_block(s):
         rows += [('التقديم الإلكتروني', s['apply_url'])]
     elif s.get('apply_note'):
         rows += [('التقديم الإلكتروني', 'لا يوجد رابط مباشر — ' + s['apply_note'])]
-    trs = ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(k), esc(v)) for k, v in rows)
+    trs = ''.join('<tr><th>%s</th><td>%s</td></tr>'
+                  % (esc(k), v if str(v).startswith('<a ') else esc(v)) for k, v in rows)
     steps = ('<tr><th>خطوات الخدمة</th><td>%s</td></tr>' % esc(' ← '.join(s['steps']))) if s['steps'] else \
             '<tr><th>خطوات الخدمة</th><td>%s</td></tr>' % esc('غير متاح على مصدر متحقق بعد — تُقرأ من صفحة الجهة.')
     note = ('<div class="note">%s</div>' % esc(s['notes'])) if s.get('notes') else ''
