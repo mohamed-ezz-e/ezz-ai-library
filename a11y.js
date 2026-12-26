@@ -211,3 +211,57 @@
     build();
   }
 })();
+
+/* نص داكن على أي زر خلفيته تدرّج ذهبي في الوضع الليلي.
+   قاعدة عامة: بنقيس لون الخلفية الفعلي (background-image أو background-color) على البكسل
+   ولو الخلفية فاتحة بنحط النص #0B1220، ولو الخلفية غامقة بنشيل اللون عشان قواعد الليلي تشتغل. */
+(function () {
+  var DARK = '#0B1220';
+  function lum(rgb) {
+    var a = rgb.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+  }
+  function stops(bgImage) {
+    var m = bgImage.match(/rgba?\([^)]+\)/g) || [], out = [];
+    m.forEach(function (s) {
+      var n = s.replace(/[^0-9.,]/g, '').split(',').map(parseFloat);
+      if (n.length < 3) return;
+      var alpha = n.length > 3 ? n[3] : 1;
+      if (alpha < 0.3) return;
+      out.push([n[0], n[1], n[2]]);
+    });
+    return out;
+  }
+  function isLightBg(el) {
+    var s = getComputedStyle(el), bi = s.backgroundImage || '', bc = s.backgroundColor || '';
+    var pts = [];
+    if (bi && bi.indexOf('gradient') > -1) pts = stops(bi);
+    var m = bc.match(/rgba?\([^)]+\)/);
+    if (m) {
+      var n = m[0].replace(/[^0-9.,]/g, '').split(',').map(parseFloat);
+      if (n.length > 3 && n[3] < 0.3) { /* شفاف: نتجاهله */ } else if (n.length >= 3) pts.push([n[0], n[1], n[2]]);
+    }
+    if (!pts.length) return null;
+    var sum = 0;
+    pts.forEach(function (p) { sum += lum(p); });
+    return (sum / pts.length) > 0.45;
+  }
+  function run() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+      document.documentElement.getAttribute('data-hc') === '1';
+    var els = document.querySelectorAll('.btn, .btn-primary, .btn-gold, button, a.btn, .copy, .pf-box button');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!dark) { el.style.removeProperty('color'); continue; }
+      var light = isLightBg(el);
+      if (light === true) { el.style.setProperty('color', DARK, 'important'); }
+      else if (light === false) { el.style.removeProperty('color'); }
+    }
+  }
+  function schedule() { if (window.requestAnimationFrame) requestAnimationFrame(run); else setTimeout(run, 16); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+  else schedule();
+  new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-hc'] });
+  window.addEventListener('load', schedule);
+  document.addEventListener('click', function () { setTimeout(run, 120); }, true);
+})();
