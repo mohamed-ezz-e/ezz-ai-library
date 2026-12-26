@@ -2,11 +2,11 @@
 /* مكتبة الدراسات والبحوث العلمية — studies.css (يكمّل catalog.css) */
 
 /* شريط أقسام المكتبة */
-.snav{background:var(--c-white);border-bottom:var(--bw-1) solid var(--line);position:sticky;top:56px;z-index:50}
+.snav{background:var(--bg-surface);border-bottom:var(--bw-1) solid var(--line);position:sticky;top:56px;z-index:50}
 .snav-in{display:flex;gap:var(--sp-1);overflow-x:auto;padding:var(--sp-2) 0;scrollbar-width:thin}
 .snav a{font-size:var(--fs-12);font-weight:700;padding:var(--sp-1) var(--sp-3);border-radius:var(--r-pill);border:var(--bw-1) solid var(--line);background:var(--c-ink-050);white-space:nowrap;color:var(--c-ink-700)}
-.snav a:hover{border-color:var(--gold);color:var(--navy)}
-.snav a[aria-current="page"]{background:var(--navy);color:var(--c-white);border-color:var(--navy)}
+.snav a:hover{border-color:var(--gold);color:var(--text-strong)}
+.snav a[aria-current="page"]{background:var(--navy);color:var(--text-on-dark);border-color:var(--text-strong)}
 @media(max-width:820px){.snav{position:static}}
 
 /* هيرو الصفحات الداخلية */
@@ -30,7 +30,7 @@
 .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--sp-3);margin-top:var(--sp-2)}
 
 /* البرومبتات */
-.prompt{background:var(--c-white);border:var(--bw-1) solid var(--line);border-radius:var(--r);padding:var(--sp-3) var(--sp-4);box-shadow:var(--shadow);margin:var(--sp-3) 0}
+.prompt{background:var(--bg-surface);border:var(--bw-1) solid var(--line);border-radius:var(--r);padding:var(--sp-3) var(--sp-4);box-shadow:var(--shadow);margin:var(--sp-3) 0}
 .prompt-h{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .prompt-h h3{margin:0;font-size:var(--fs-16);font-weight:800;line-height:1.6}
 .prompt-h .copy{margin-inline-start:auto}
@@ -38,12 +38,12 @@
 .ptext{white-space:pre-wrap;background:var(--c-ink-050);border:var(--bw-1) solid var(--line);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-3);font-size:var(--fs-14);line-height:1.95;margin:var(--sp-2) 0 0;color:var(--c-ink-800);word-break:break-word}
 .copy{background:linear-gradient(135deg,var(--gold),var(--c-gold-500));color:var(--c-ink-900);border:0;border-radius:var(--r-sm);padding:var(--sp-1) var(--sp-3);font-weight:800;font-size:var(--fs-12);cursor:pointer;white-space:nowrap;font-family:inherit}
 .copy:hover{filter:brightness(1.06)}
-.copy.done{background:linear-gradient(135deg,var(--c-green-700),var(--c-green-700));color:var(--c-white)}
+.copy.done{background:linear-gradient(135deg,var(--c-green-700),var(--c-green-700));color:var(--text-on-dark)}
 
 /* تنقل بين الصفحات */
 .fieldnav{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-4)}
-.fieldnav a{background:var(--c-white);border:var(--bw-1) solid var(--line);border-radius:var(--r-pill);padding:var(--sp-2) var(--sp-4);font-size:var(--fs-14);font-weight:700;color:var(--info);box-shadow:var(--shadow)}
-.fieldnav a:hover{border-color:var(--gold);color:var(--navy)}
+.fieldnav a{background:var(--bg-surface);border:var(--bw-1) solid var(--line);border-radius:var(--r-pill);padding:var(--sp-2) var(--sp-4);font-size:var(--fs-14);font-weight:700;color:var(--info);box-shadow:var(--shadow)}
+.fieldnav a:hover{border-color:var(--gold);color:var(--text-strong)}
 
 /* تنويعات الملاحظات */
 .note.warn{background:var(--c-gold-050);border-color:rgba(155,44,44,.28);color:var(--c-red-700)}
@@ -61,7 +61,7 @@
 
 /* قائمة القواعد */
 .rules{list-style:none;counter-reset:r;display:grid;gap:var(--sp-2);margin:var(--sp-2) 0 0;padding:0}
-.rules li{counter-increment:r;background:var(--c-white);border:var(--bw-1) solid var(--line);border-radius:var(--r);padding:var(--sp-3) var(--sp-4);box-shadow:var(--shadow);display:flex;gap:var(--sp-3);align-items:flex-start;line-height:1.85;color:var(--c-ink-800)}
+.rules li{counter-increment:r;background:var(--bg-surface);border:var(--bw-1) solid var(--line);border-radius:var(--r);padding:var(--sp-3) var(--sp-4);box-shadow:var(--shadow);display:flex;gap:var(--sp-3);align-items:flex-start;line-height:1.85;color:var(--c-ink-800)}
 .rules li:before{content:counter(r,arabic-indic);flex:0 0 auto;background:var(--golddim);color:var(--c-gold-700);border:var(--bw-1) solid rgba(200,164,92,.45);border-radius:var(--r-pill);width:1.9rem;height:1.9rem;display:grid;place-items:center;font-weight:800;font-size:var(--fs-14);margin-top:var(--sp-1)}
 
 /* قوائم نقطية بعلامة ذهبية على اليمين */
