@@ -117,7 +117,16 @@ def main(root):
         pass
 
     # ---------- catalog view ----------
-    link = collections.Counter(r.get('status3') for r in cat_recs)
+    # حالة الرابط بتتحسب على السجلات اللي ليها رابط خارجي بس (url يبدأ بـhttp).
+    # سجل رابطه داخلي (‎/law/...) أو بلا رابط مالوش رابط خارجي يتفحص، فمش داخل في
+    # مقام «الروابط السليمة» ولا في «يحتاج مراجعة».
+    def is_external(r):
+        return (r.get('url') or '').strip().lower().startswith('http')
+    url_recs = [r for r in cat_recs if is_external(r)]
+    link = collections.Counter(r.get('status3') for r in url_recs)
+    # الشارات على صفحات الأقسام بتتحسب على كل السجلات (سجل بلا رابط خارجي ممكن يكون
+    # نصّه لسه مش منشور، فبياخد شارة «قيد المراجعة» برضه).
+    link_all = collections.Counter(r.get('status3') for r in cat_recs)
     cost = collections.Counter(r.get('cost') for r in cat_recs)
     # التصنيف المشتق من الدليل (cost_class) منفصل عن الحقل الخام (cost).
     cost_class = collections.Counter(str(r.get('cost_class') or 'unknown') for r in cat_recs)
@@ -136,6 +145,16 @@ def main(root):
         "link_works": link.get('works', 0),
         "link_review": link.get('review', 0),
         "link_down": link.get('down', 0),
+        "links_measured": len(url_recs),
+        "links_ok": link.get('works', 0),
+        "links_cert": link.get('cert', 0),
+        "links_down": link.get('down', 0),
+        "link_ok_ratio": (int(100.0 * link.get('works', 0) / len(url_recs)) if url_recs else 0),
+        "link_no_url": len(cat_recs) - len(url_recs),
+        "review_badges": link_all.get('review', 0),
+        "down_badges": link_all.get('down', 0),
+        "link_basis": ("الروابط الخارجية بس: %d سجل من %d رابطهم يبدأ بـhttp؛ و%d سجل رابطه داخلي أو بلا رابط، "
+                       "فمش داخلين في أي نسبة روابط." % (len(url_recs), len(cat_recs), len(cat_recs) - len(url_recs))),
         "cost_free": cost.get('free', 0),
         "cost_free_partial": cost.get('free_partial', 0),
         "cost_paid": cost.get('paid', 0),
@@ -298,6 +317,34 @@ def main(root):
                    "تصنيفات فرعية في بياناتها."),
     }
 
+    # ---------- education paths (/catalog/paths/): the pages that actually exist ----------
+    paths_dir = 'catalog/paths'
+    paths_pages = sorted(p[:-5] for p in (os.listdir(paths_dir) if os.path.isdir(paths_dir) else [])
+                         if p.endswith('.html') and p != 'index.html')
+    out['edu'] = {"paths": len(paths_pages), "list": paths_pages, "source": "catalog/paths/*"}
+
+    # ---------- counters that say how much is measured, not what the answer is ----------
+    card = collections.Counter(str(r.get('card_required') or 'unknown') for r in cat_recs)
+    lic = collections.Counter(str(r.get('license') or 'unrecorded') for r in cat_recs)
+    LIC_NOT_A_LICENSE = ('external-link', 'legacy', 'unrecorded', '')
+    lic_present = sum(1 for r in url_recs
+                      if str(r.get('license') or '') not in LIC_NOT_A_LICENSE)
+    out['catalog'].update({
+        # بطاقة مطلوبة؟ free_terms.py بيمنع التخمين، فالـunknown هو الغالب — الرقم بيقيس التغطية.
+        "no_signup_no": card.get('no', 0),
+        "no_signup_yes": card.get('yes', 0),
+        "no_signup_measured": card.get('no', 0) + card.get('yes', 0),
+        "no_signup_unknown": card.get('unknown', 0),
+        # الترخيص: المسجّل فعليًا بس، والمقام هو السجلات اللي ليها رابط خارجي.
+        "license_present": lic_present,
+        "license_present_unclassified": lic.get('license-present-unclassified', 0),
+        "license_unrecorded": lic.get('unrecorded', 0),
+        "license_external_only": lic.get('external-link', 0),
+        "license_basis": ("نسبة الترخيص بتتحسب على السجلات اللي ليها رابط خارجي (%d)، "
+                          "و%s منها الترخيص متسجل عليها." % (len(url_recs), lic_present)),
+        "license_ratio": (int(100.0 * lic_present / len(url_recs)) if url_recs else 0),
+    })
+
     # as_of is the date the site actually shows the reader: the newest verification
     # date in the catalog (same rule as the life guide's checked date), not the day
     # the data file happened to be built.
@@ -308,7 +355,7 @@ def main(root):
 
     with open('data/stats.json', 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
-    print(json.dumps({k: out[k] for k in ('library', 'catalog', 'reconcile', 'pulse')},
+    print(json.dumps({k: out[k] for k in ('library', 'catalog', 'reconcile', 'pulse', 'edu')},
                      ensure_ascii=False)[:600])
 
 

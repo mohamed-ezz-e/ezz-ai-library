@@ -30,9 +30,18 @@
     "verified": 1183,
     "checked": 125,
     "pending_links": 54,
-    "link_works": 1279,
-    "link_review": 28,
+    "link_works": 1259,
+    "link_review": 13,
     "link_down": 1,
+    "links_measured": 1273,
+    "links_ok": 1259,
+    "links_cert": 0,
+    "links_down": 1,
+    "link_ok_ratio": 98,
+    "link_no_url": 35,
+    "review_badges": 28,
+    "down_badges": 1,
+    "link_basis": "الروابط الخارجية بس: 1273 سجل من 1308 رابطهم يبدأ بـhttp؛ و35 سجل رابطه داخلي أو بلا رابط، فمش داخلين في أي نسبة روابط.",
     "cost_free": 825,
     "cost_free_partial": 339,
     "cost_paid": 30,
@@ -51,7 +60,17 @@
       "relinked": 0
     },
     "last_check": "2026-12-26",
-    "last_check_ar": "٢٦ ديسمبر ٢٠٢٦"
+    "last_check_ar": "٢٦ ديسمبر ٢٠٢٦",
+    "no_signup_no": 0,
+    "no_signup_yes": 0,
+    "no_signup_measured": 0,
+    "no_signup_unknown": 1308,
+    "license_present": 34,
+    "license_present_unclassified": 0,
+    "license_unrecorded": 7,
+    "license_external_only": 1247,
+    "license_basis": "نسبة الترخيص بتتحسب على السجلات اللي ليها رابط خارجي (1273)، و34 منها الترخيص متسجل عليها.",
+    "license_ratio": 2
   },
   "lit": {
     "resources": 71,
@@ -166,5 +185,14 @@
       }
     ],
     "method": "كل رقم بيتحسب من ملف بيانات المكتبة نفسها: المكتبات الأساسية من data/canonical.json، الإسلامية من data/islamic_sources.json، الخدمات من data/life_services.json، القانونية من عدّ نصوص laws/index.html، والفرص من opps/assets/data/opps-*.json. التصنيفات الفرعية بتُعدّ للمكتبات اللي بتعرّف تصنيفات فرعية في بياناتها."
+  },
+  "edu": {
+    "paths": 3,
+    "list": [
+      "ai",
+      "masters",
+      "scholarship"
+    ],
+    "source": "catalog/paths/*"
   }
 }

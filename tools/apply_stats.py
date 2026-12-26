@@ -168,6 +168,8 @@ def main(root):
         note = ('    <p class="statusnote" style="margin-top:.9rem">نافذة السبعة أيام من %s إلى %s. '
                 '«يعمل» رابط اتفتح واتأكد إنه شغال، «يحتاج مراجعة» رابط محتاج فحص بشري قبل الحكم عليه، '
                 'و«متوقف» رابط اتأكد إنه مش شغال — والتلاتة مكتوبين على البطاقة نفسها بسبب واضح. '
+                'و<b data-stat="catalog.link_no_url" data-stat-fmt="ar">15</b> سجل نصّه جوّه المكتبة بلا رابط خارجي، '
+                'فمش داخل في حساب التلاتة دول (حساب الروابط على ' + ar((C.get('records') or 0) - (C.get('link_no_url') or 0)) + ' سجل بس). ' +
                 '«بطاقة دخلت في آخر ٧ أيام» معناها إن تاريخ الإضافة المسجل على البطاقة جوه النافذة. '
                 'الأرقام دي محسوبة من سجلات الفهرس نفسها، ومفيش رقم منها مكتوب باليد. '
                 '<a href="about.html" style="color:#1D4E89;font-weight:700">طريقة الفحص</a></p>') % (ar_date(P['window_start']), ar_date(P['window_end']))
@@ -219,6 +221,19 @@ def main(root):
             ('<code>data/stats.json</code>', '<code dir="ltr">data/stats.json</code>'),
             ('<code>stats.json</code>', '<code dir="ltr">stats.json</code>'),
         ], must=False)
+
+    # سجلات نصّها جوّه المكتبة بلا رابط خارجي: تتقال صريحة عشان الأرقام تتقفل مع الإجمالي
+    noun = ar(C.get('link_no_url', 0))
+    edit('why.html', [
+        ('متوقف. البطاقة اللي',
+         'متوقف. و<strong data-stat="catalog.link_no_url" data-stat-fmt="ar">%s</strong> سجل نصّه جوّه المكتبة '
+         'بلا رابط خارجي، فمش داخل في حساب التلاتة دول. البطاقة اللي' % noun),
+    ], must=False)
+    edit('compare.html', [
+        ('متوقف، وكل حالة بسببها.',
+         'متوقف، وكل حالة بسببها. و<strong data-stat="catalog.link_no_url" data-stat-fmt="ar">%s</strong> '
+         'سجل نصّه جوّه المكتبة بلا رابط خارجي، فمش داخل في حساب نسبة الروابط.' % noun),
+    ], must=False)
 
     for page in ('index.html', 'about.html', 'catalog/index.html',
                  'studies/index.html', 'studies/tools.html',

@@ -117,10 +117,18 @@ def main(root):
         want = sum(1 for r in cat_recs if r.get('cost') == k[5:])
         same('stats catalog.%s = records with cost %s' % (k, k[5:]), stat('catalog', k), want)
 
-    # link statuses are counted from the records and must add up too
-    link_keys = ('link_works', 'link_review', 'link_down')
+    # link statuses are counted from the records that have a link, and the records
+    # with no external link (text lives inside the library) are their own bucket;
+    # the four together must add up to the catalog records.
+    link_keys = ('link_works', 'link_review', 'link_down', 'link_no_url')
     same('link statuses add up to the catalog records',
          sum(stat('catalog', k) or 0 for k in link_keys), len(cat_recs))
+    same('catalog.link_no_url = records without an external (http) link',
+         stat('catalog', 'link_no_url') or 0,
+         sum(1 for r in cat_recs if not (r.get('url') or '').strip().lower().startswith('http')))
+    same('catalog.links_measured = records with an external link',
+         stat('catalog', 'links_measured') or 0,
+         sum(1 for r in cat_recs if (r.get('url') or '').strip().lower().startswith('http')))
 
     # the two views reconcile: every library card is in the catalog, the rest is catalog-only
     same('reconcile.exact + by name + library only = library view',
