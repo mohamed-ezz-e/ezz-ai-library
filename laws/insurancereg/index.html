@@ -209,7 +209,10 @@ html,body{overflow-x:hidden}
 .lib ul.idx a{color:var(--info);text-decoration:none;font-weight:600}
 .lib .cnt{color:var(--muted);font-size:.85rem}
 .lib .badge{background:var(--golddim);color:var(--warn);border-radius:20px;padding:1px 9px;font-size:.76rem}
-.lib .stat{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 4px}
+.lib .stat{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.lib .stat>div{flex:1 1 100%;min-width:0}
+@media(min-width:640px){.lib .stat>div{flex:1 1 0}}
+.lib .stat span{display:block;white-space:normal;overflow-wrap:anywhere}
 .lib .stat div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;box-shadow:var(--shadow)}
 .lib .stat b{display:block;font-size:1.3rem;color:var(--navy)}
 .lib .stat span{font-size:.82rem;color:var(--muted)}
