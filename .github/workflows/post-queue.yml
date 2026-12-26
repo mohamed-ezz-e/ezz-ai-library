@@ -91,3 +91,11 @@ jobs:
           done
           echo "::error::the slot was promoted but could not be pushed after 5 attempts - it is still pending, check the next run"
           exit 1
+
+      # On 2026-12-26 the queue ran out at 08:00 and nothing followed it: the page
+      # went quiet and every run stayed green. This step fails the run when the
+      # queue covers less than 48 hours ahead, so a short queue is visible instead
+      # of silent. It runs last on purpose - a short queue must never stop the due
+      # slot from publishing.
+      - name: Fail loudly when the queue is short
+        run: python3 tools/check_queue_depth.py --hours 48
