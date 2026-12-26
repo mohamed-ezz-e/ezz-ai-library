@@ -9,6 +9,8 @@ import re
 import sys
 
 SKIP = {'googlea0a53bc22ed3a2c7.html'}
+# مجلد مصادر متنزّلة من برّه (مش صفحات من صفحاتنا) — استثناء صريح
+SKIP_PREFIX = ('data/downloads/src/',)
 
 
 def is_redirect(t):
@@ -23,6 +25,9 @@ def main():
             continue
         for f in files:
             if not f.endswith('.html') or f in SKIP:
+                continue
+            rel = os.path.relpath(os.path.join(base, f), '.').replace(os.sep, '/')
+            if rel.startswith(SKIP_PREFIX):
                 continue
             p = os.path.join(base, f)
             t = open(p, encoding='utf-8').read()

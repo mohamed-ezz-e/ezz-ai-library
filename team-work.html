@@ -47,11 +47,13 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .note{background:#FBF6E9;border:1px solid var(--gold2);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:14.5px}
 @media(max-width:640px){.hero h1{font-size:26px}table{font-size:13.5px}th,td{padding:7px 8px}}
+.skip{position:absolute;inset-inline-start:1rem;top:-60px;background:#C8A45C;color:#0A1A33;padding:10px 16px;z-index:99;border-radius:0 0 8px 8px}.skip:focus{top:0}
 </style><link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0A1A33">
 <link rel="stylesheet" href="/soc.css"></head>
 <body>
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
 <a class="skip sr-only" href="#main">تجاوز إلى المحتوى</a>
 <header class="top"><div class="wrap">
   <span class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0A1A33"/><path d="M48.2 44 C41 38 33 35 18 35 L18 68 C33 68 41 71 48.2 77 Z" fill="#F0DCA8"/><path d="M51.8 44 C59 38 67 35 82 35 L82 68 C67 68 59 71 51.8 77 Z" fill="#C8A45C"/><path d="M50 44 L50 77" stroke="#0A1A33" stroke-width="2.8" stroke-linecap="round"/></svg> مكتبة عز للذكاء الاصطناعي</span>
@@ -116,4 +118,5 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
 </footer>
 <script src="/pwa.js" defer></script>
 <script src="count.js" defer></script>
+<script src="/a11y.js" defer></script>
 </body></html>
