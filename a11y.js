@@ -16,11 +16,11 @@
 
   var CSS = ''
     + '.a11y{position:fixed;inset-inline-start:1rem;bottom:1rem;z-index:80;font-family:inherit;direction:rtl}'
-    + '.a11y-toggle{background:#0A1A33;color:#fff;border:1px solid #C8A45C;border-radius:999px;padding:.55rem .95rem;font-size:.85rem;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(5,15,30,.25)}'
+    + '.a11y-toggle{min-height:48px;min-width:48px;display:inline-flex;align-items:center;justify-content:center;background:#0A1A33;color:#fff;border:1px solid #C8A45C;border-radius:999px;padding:.55rem .95rem;font-size:.85rem;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(5,15,30,.25)}'
     + '.a11y-toggle:hover{background:#132F55}'
     + '.a11y-panel{position:absolute;bottom:3rem;inset-inline-start:0;background:#fff;color:#0F1C2E;border:1px solid #E6EAF0;border-radius:14px;padding:.5rem;display:flex;flex-direction:column;gap:.35rem;min-width:12rem;box-shadow:0 18px 40px rgba(5,15,30,.22)}'
     + '.a11y-panel[hidden]{display:none}'
-    + '.a11y-panel button{background:#F3F5F9;border:1px solid #E1E6EE;border-radius:9px;padding:.5rem .7rem;font-size:.85rem;font-weight:700;color:#0F1C2E;cursor:pointer;text-align:start}'
+    + '.a11y-panel button{min-height:44px;display:flex;align-items:center;background:#F3F5F9;border:1px solid #E1E6EE;border-radius:9px;padding:.5rem .7rem;font-size:.85rem;font-weight:700;color:#0F1C2E;cursor:pointer;text-align:start}'
     + '.a11y-panel button:hover{background:#E9EEF6}'
     // على الشاشات الصغيرة الزر العايم كان بيغطي سطر من النص. بقى شريط رفيع
     // بعرض الشاشة في آخرها، والصفحة بتحجز مساحته فمفيش نص بيتخبى تحته.
