@@ -11,7 +11,7 @@
    - الصفحات الثقيلة (تقريبًا ٤٧٠ صفحة) مش في الـprecache: بس الهيكل وصفحات
      الأقسام الرئيسية، عشان أول زيارة على نت ضعيف متبقاش تحميل كبير. */
 
-var VERSION = 'v33';
+var VERSION = 'v34';
 var SHELL = 'ezz-shell-' + VERSION;
 var RUNTIME = 'ezz-runtime-' + VERSION;
 
@@ -125,7 +125,11 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   if (STATIC_RE.test(url.pathname)) {
-    e.respondWith(cacheFirst(req, RUNTIME));
+    // الأصول الثابتة: زي الصفحات بالظبط — الكاش فورًا والتحديث في الخلفية.
+    // كانت cache-first، فأي تعديل CSS/JS كان بيوصل للزائر اللي زار قبل النشر
+    // بعد زيارة تانية أو تالتة (أو مبيوصلش) — وده اللي خلّى إصلاحات التباين
+    // ومقاسات اللمس تبان متأخرة على اللايف.
+    e.respondWith(staleWhileRevalidate(req, RUNTIME, '/offline.html'));
     return;
   }
   e.respondWith(staleWhileRevalidate(req, RUNTIME, '/offline.html'));
