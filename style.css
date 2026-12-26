@@ -20,7 +20,8 @@ button{font-family:inherit}
 
 /* ---------- header ---------- */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(10,26,51,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
-.hdr-in{display:flex;align-items:center;gap:1rem;padding:.65rem 0}
+/* الهيدر يلتف بدل ما يطلع بره الشاشة (كان بيعمل تمرير أفقي) */
+.hdr-in{display:flex;align-items:center;gap:1rem;padding:.65rem 0;flex-wrap:wrap;row-gap:.4rem}
 .brand{display:flex;align-items:center;gap:.6rem;color:#fff;flex:0 0 auto}
 .brand img{width:42px;height:42px}
 .brand-t{display:flex;flex-direction:column;line-height:1.25}
@@ -190,7 +191,7 @@ body[data-page="home"] .hdr{background:#fff;border-bottom:1px solid #E6EAF0;back
 body[data-page="home"] .brand-t strong{color:#0A1A33;font-size:1.06rem;font-weight:900;line-height:1.2}
 body[data-page="home"] .brand-t strong .gold{color:#8A6D1F}
 body[data-page="home"] .brand-t small{color:#8A6D1F;font-size:.66rem;font-weight:700;direction:ltr;text-align:right;letter-spacing:.02em}
-body[data-page="home"] .nav{flex-wrap:nowrap;gap:.1rem}
+body[data-page="home"] .nav{flex-wrap:wrap;gap:.1rem;justify-content:center}
 body[data-page="home"] .nav a{color:#22334A;font-weight:700;font-size:.82rem;padding:.4rem .5rem;white-space:nowrap}
 body[data-page="home"] .nav a:hover,body[data-page="home"] .nav a[aria-current="page"]{background:#F2F5F9;color:#0A1A33}
 body[data-page="home"] .nav .badge-count{background:var(--gold);color:#1A1206}
