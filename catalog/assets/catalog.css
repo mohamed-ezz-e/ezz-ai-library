@@ -78,6 +78,8 @@ button,input,select{font-family:inherit;font-size:var(--fs-16)}
 .pill{display:inline-block;padding:var(--sp-1) var(--sp-2);border-radius:var(--r-pill);font-size:var(--fs-12);font-weight:800;border:var(--bw-1) solid transparent}
 .pill-live{background:rgba(31,122,85,.1);color:var(--ok);border-color:rgba(31,122,85,.25)}
 .pill-partial{background:rgba(138,93,10,.1);color:var(--warn);border-color:rgba(138,93,10,.25)}
+html:not([data-theme="dark"]) .pill-live{background:var(--success-bg)}
+html:not([data-theme="dark"]) .pill-partial{background:var(--warning-bg)}
 .pill-empty{background:rgba(155,44,44,.08);color:var(--bad);border-color:rgba(155,44,44,.22)}
 .pill-info{background:rgba(29,78,137,.08);color:var(--info);border-color:rgba(29,78,137,.22)}
 .pill-gold{background:var(--golddim);color:var(--text-on-gold);border-color:rgba(200,164,92,.4)}
