@@ -265,12 +265,16 @@ html[lang="en"] .pband-a p,html[lang="en"] .pband-m{direction:ltr;text-align:sta
 .rate-copy h2{margin:0;font-size:clamp(var(--fs-18),2.2vw,var(--fs-24));font-weight:900}
 .rate-copy h2 span{display:block;font-size:var(--fs-12);font-weight:700;color:var(--c-gold-400);letter-spacing:.1em;direction:ltr;margin-top:var(--sp-1)}
 .rate-copy p{margin:var(--sp-3) 0 0;line-height:1.85;color:var(--c-ink-300);max-width:520px}
-.rate-copy p em{display:block;font-style:normal;font-size:var(--fs-12);color:var(--c-ink-500);direction:ltr;text-align:right;margin-top:var(--sp-1)}
+.rate-copy p em{display:block;font-style:normal;font-size:var(--fs-12);color:var(--text-on-dark-muted);direction:ltr;text-align:right;margin-top:var(--sp-1)}
 .rate-side{flex:0 1 420px;min-width:280px}
 .rate-card .panel.sync{background:transparent;border:0;box-shadow:none;padding:0;margin:0;color:var(--text-on-dark);justify-content:center;text-align:center}
 .rate-card .panel.sync strong{color:var(--text-on-dark);font-size:var(--fs-14)}
 .rate-card .panel.sync .muted{color:var(--c-ink-300)}
 .rate-card #rateStars{display:flex;gap:var(--sp-2);direction:ltr;justify-content:center}
+/* نصوص جوه سطح داكن (هيرو الرئيسية + كارت التقييم) تاخد توكن «نص على داكن»،
+   مش التوكن العام المعمول للأبيض — ده كان بيخلّي النص الفاتح يقع على الكحلي. */
+.rate-card p,.rate-card em,.rate-card small,.rate-card .rate-cap{color:var(--text-on-dark-muted)}
+
 /* P1-10: خلفية مصمتة بدل الشفافة + ذهبي أفتح، فالتباين مقاس ومش معتمد على تدرّج */
 .rate-card #rateStars .btn{width:46px;height:46px;border-radius:var(--r-lg);background:var(--c-navy-700);border:var(--bw-1) solid rgba(200,164,92,.55);color:var(--c-gold-200);font-size:var(--fs-20);padding:0;line-height:1}
 .rate-card #rateStars .btn:hover{background:rgba(200,164,92,.2);border-color:var(--gold)}
