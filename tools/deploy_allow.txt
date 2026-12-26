@@ -19,3 +19,7 @@ data/team_roles.json
 data/team_status.json
 data/team_map.json
 data/discovery_sources.json
+
+# فيديوهات تليجرام: مسار ثابت video/YYYY-MM-DD-<am|pm>.mp4 + ملف الكابشن
+video/*.mp4
+video/*.txt
