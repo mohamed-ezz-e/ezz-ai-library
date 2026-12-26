@@ -141,7 +141,27 @@
   "uizard.io": "2026-12-26",
   "www.raycast.com": "2026-12-26",
   "invideo.io": "2026-12-26",
-  "plask.ai": "2026-12-26"
+  "plask.ai": "2026-12-26",
+  "raphael.app": "2026-12-26",
+  "chat.qwen.ai": "2026-12-26",
+  "edu.google.com": "2026-12-26",
+  "classroom.google.com": "2026-12-26",
+  "www.microsoft.com": "2026-12-26",
+  "moodle.org": "2026-12-26",
+  "padlet.com": "2026-12-26",
+  "www.slido.com": "2026-12-26",
+  "www.sessionlab.com": "2026-12-26",
+  "kahoot.com": "2026-12-26",
+  "www.mentimeter.com": "2026-12-26",
+  "agora.unicef.org": "2026-12-26",
+  "www.itcilo.org": "2026-12-26",
+  "edpuzzle.com": "2026-12-26",
+  "www.classdojo.com": "2026-12-26",
+  "quizizz.com": "2026-12-26",
+  "www.khanacademy.org": "2026-12-26",
+  "www.openculture.com": "2026-12-26",
+  "ed.ted.com": "2026-12-26",
+  "www.wikiversity.org": "2026-12-26"
  },
  "results": {
   "AI-0001": {
@@ -1099,6 +1119,134 @@
    "code": 308,
    "reason": "HTTP 308",
    "retry_after": "2026-12-29"
+  },
+  "AI-211": {
+   "date": "2026-12-26",
+   "url": "https://raphael.app/",
+   "status": "evidence",
+   "cls": "free",
+   "quote": "pgrade -50% Raphael AI Free AI Image Generator - Raphael AI 100% Free · No Login Required · Free Every Day Create stunning images",
+   "source": "https://raphael.app/"
+  },
+  "AI-212": {
+   "date": "2026-12-26",
+   "url": "https://chat.qwen.ai/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0001": {
+   "date": "2026-12-26",
+   "url": "https://edu.google.com",
+   "status": "evidence",
+   "cls": "trial",
+   "quote": "on Plus Compare editions Sign up for Education Fundamentals free trial Add-ons Google AI Pro for Education Teaching and Learning C",
+   "source": "https://edu.google.com"
+  },
+  "EDU-0002": {
+   "date": "2026-12-26",
+   "url": "https://classroom.google.com",
+   "status": "robots",
+   "reason": "robots-disallowed"
+  },
+  "EDU-0003": {
+   "date": "2026-12-26",
+   "url": "https://www.microsoft.com/en-us/education/products/teams",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "EDU-0004": {
+   "date": "2026-12-26",
+   "url": "https://moodle.org",
+   "status": "blocked",
+   "code": 403,
+   "reason": "HTTP 403",
+   "retry_after": "2026-12-29"
+  },
+  "EDU-0005": {
+   "date": "2026-12-26",
+   "url": "https://padlet.com",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0006": {
+   "date": "2026-12-26",
+   "url": "https://www.slido.com",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "EDU-0007": {
+   "date": "2026-12-26",
+   "url": "https://www.sessionlab.com",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "EDU-0008": {
+   "date": "2026-12-26",
+   "url": "https://kahoot.com",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "EDU-0009": {
+   "date": "2026-12-26",
+   "url": "https://www.mentimeter.com",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "EDU-0010": {
+   "date": "2026-12-26",
+   "url": "https://agora.unicef.org",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0011": {
+   "date": "2026-12-26",
+   "url": "https://www.itcilo.org",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "EDU-0012": {
+   "date": "2026-12-26",
+   "url": "https://edpuzzle.com",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0013": {
+   "date": "2026-12-26",
+   "url": "https://www.classdojo.com",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0014": {
+   "date": "2026-12-26",
+   "url": "https://quizizz.com",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0015": {
+   "date": "2026-12-26",
+   "url": "https://www.khanacademy.org",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0016": {
+   "date": "2026-12-26",
+   "url": "https://www.openculture.com",
+   "status": "evidence",
+   "cls": "trial",
+   "quote": " Audio Books Free Audio Books: Fiction Free Audio Books: Poetry Free Audio Books: Non-Fiction Free Textbooks 200 Free Textbooks ",
+   "source": "https://www.openculture.com"
+  },
+  "EDU-0017": {
+   "date": "2026-12-26",
+   "url": "https://ed.ted.com",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0018": {
+   "date": "2026-12-26",
+   "url": "https://www.wikiversity.org",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
   }
  },
  "cycles": [
@@ -1118,6 +1266,15 @@
    "blocked": 2,
    "robots": 0,
    "no_price": 13,
+   "error": 0
+  },
+  {
+   "ts": "2026-12-26T20:46",
+   "probed": 20,
+   "evidence": 3,
+   "blocked": 1,
+   "robots": 1,
+   "no_price": 15,
    "error": 0
   }
  ]
