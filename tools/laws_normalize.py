@@ -6,9 +6,9 @@
 skip link · main#main · سكريبتات الإتاحة · سطر الحقوق وروابط القنوات في الفوتر).
 السكربت ده بيفحصهم ويفشل بصوت عالي لو أي واحد رجع ناقص في دفعة جديدة.
 
-الحاجة الوحيدة اللي بيكمّلها بنفسه: علامات `laws_stat` في `laws/index.html`
-(`laws_stat.py` بيكتب أرقام المكتبة القانونية بينهم). العلامات تعليقات HTML —
-مش باينة في المتصفح، عشان كده البحث في الصفحة مش بيلاقيها.
+بقى **حارس بس** — ما بيكتبش حاجة في الصفحات. المولّد بقى بيطلّع العلامات كمان:
+`<!--laws-stat:start-->` و`<!--laws-stat:end-->` في `laws/index.html`، و`laws_stat.py`
+بيكتب أرقام المكتبة القانونية بينهم. العلامات تعليقات HTML — مش باينة في المتصفح.
 
     python3 tools/laws_normalize.py .
 """
@@ -30,6 +30,8 @@ MUST = {
     'a11y-js': 'a11y.js',
     'footer': 'جميع الحقوق محفوظة',
 }
+# العلامات في الفهرس بس، مش في صفحات المواد
+MUST_INDEX = {'laws-stat': START}
 
 
 def main(root='.'):
@@ -40,15 +42,14 @@ def main(root='.'):
         if not os.path.exists(path):
             continue
         html = io.open(path, encoding='utf-8').read()
-        for name, needle in MUST.items():
+        need = dict(MUST)
+        if path == 'laws/index.html':
+            need.update(MUST_INDEX)
+        for name, needle in need.items():
             if needle not in html:
                 missing.append((path, name))
         if path == 'laws/index.html' and (START not in html or END not in html):
-            m = re.search(r'</main>', html)
-            if m:
-                html = html[:m.start()] + START + END + html[m.start():]
-                io.open(path, 'w', encoding='utf-8').write(html)
-                print('laws normalize: laws-stat markers added to laws/index.html')
+            missing.append((path, 'laws-stat markers'))
     if missing:
         print('FAIL: المولّد رجّع %d صفحة ناقصة حاجة من ستة:' % len({p for p, _ in missing}))
         for path, name in missing[:10]:
