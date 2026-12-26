@@ -94,6 +94,49 @@ jobs:
           ls -l /tmp/ad.mp4
           python3 tools/telegram_publish.py --video /tmp/ad.mp4 --text-file "$CAPTION_FILE" --write
 
+      # النشر المجدول: البوابة tools/video_queue.py هي اللي بتقرر — posted.json مصدر الحقيقة.
+      - name: النشر المجدول للفيديوهات (video/schedule.json)
+        if: github.event_name == 'schedule'
+        id: sched
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
+        run: |
+          set -euo pipefail
+          python3 tools/video_queue.py --selftest
+          OUT="$(python3 tools/video_queue.py --due)"
+          echo "queue: $OUT"
+          ERR="$(python3 -c "import json,sys; d=json.loads(sys.argv[1]); print(d.get('error',''))" "$OUT")"
+          if [ -n "$ERR" ]; then
+            echo "::error::$ERR"
+            exit 1
+          fi
+          DUE="$(python3 -c "import json,sys; d=json.loads(sys.argv[1]); print(json.dumps(d.get('due') or {}, ensure_ascii=False))" "$OUT")"
+          if [ "$DUE" = "{}" ]; then
+            echo "مفيش مدخل مستحق دلوقتي"
+            exit 0
+          fi
+          DATE="$(python3 -c "import json,sys; print(json.loads(sys.argv[1])['date'])" "$DUE")"
+          SLOT="$(python3 -c "import json,sys; print(json.loads(sys.argv[1])['slot'])" "$DUE")"
+          FILE="$(python3 -c "import json,sys; print(json.loads(sys.argv[1])['file'])" "$DUE")"
+          CAP="$(python3 -c "import json,sys; print(json.loads(sys.argv[1])['caption'])" "$DUE")"
+          URL="https://ezz-library.pages.dev/${FILE}"
+          curl -fsSL --max-time 180 "$URL" -o /tmp/sched.mp4
+          ls -l /tmp/sched.mp4
+          LOG=/tmp/sched-post.log
+          python3 tools/telegram_publish.py --video /tmp/sched.mp4 --text-file "$CAP" --write | tee "$LOG"
+          MID="$(grep -oE 'message_id=[0-9]+' "$LOG" | head -1 | cut -d= -f2)"
+          if [ -z "${MID:-}" ]; then
+            echo "::error::الإرسال رجع من غير message_id — مش هسجل نشر"
+            exit 1
+          fi
+          python3 tools/video_queue.py --mark "$DATE" "$SLOT" "$MID"
+          git config user.name "ezz-bot"
+          git config user.email "bot@ezz.local"
+          git add video/posted.json
+          git commit -q -m "video: نشر $DATE/$SLOT (message_id=$MID)"
+          git push -q origin HEAD:main
+
       - name: Post the due slot
         if: inputs.video_url == ''
         env:

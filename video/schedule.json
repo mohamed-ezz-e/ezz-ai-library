@@ -1,0 +1,10 @@
+{
+  "note": "جدول فيديوهات تليجرام. كل مدخل: التاريخ، الفتحة (am/pm)، وقت النشر بتوقيت القاهرة، ملف الفيديو، ملف الكابشن. البوابة tools/video_queue.py بتقرأ الملف ده، وبصت video/posted.json عشان ما تنشرش حاجة مرتين.",
+  "timezone": "Africa/Cairo",
+  "items": [
+    {"date": "2026-12-27", "slot": "am", "at": "08:30", "file": "video/2026-12-27-am.mp4", "caption": "video/2026-12-27-am.txt"},
+    {"date": "2026-12-27", "slot": "pm", "at": "20:30", "file": "video/2026-12-27-pm.mp4", "caption": "video/2026-12-27-pm.txt"},
+    {"date": "2026-12-28", "slot": "am", "at": "08:30", "file": "video/2026-12-28-am.mp4", "caption": "video/2026-12-28-am.txt"},
+    {"date": "2026-12-28", "slot": "pm", "at": "20:30", "file": "video/2026-12-28-pm.mp4", "caption": "video/2026-12-28-pm.txt"}
+  ]
+}
