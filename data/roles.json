@@ -1,0 +1,507 @@
+{
+ "_note": "مرجع واحد لكل دور من الـ٣١: المجال، بند الخطة، نوع المخرج، الحالة. الحالة محسوبة من data/team_status.json (من الأدلة الفعلية في المستودع) مش مكتوبة بالإيد.",
+ "_sources": {
+  "roles": "data/team_roles.json",
+  "status": "data/team_status.json",
+  "status_verified_at": "2026-12-26"
+ },
+ "_open": {
+  "agent_id": "مفيش معرّفات وكلاء في المستودع — كلها null لحد ما تُسجل",
+  "last_output": "مش مقيس لكل دور لسه؛ تاريخ آخر قياس للحالة موجود في _sources.status_verified_at",
+  "output_type": "مشتق بقاعدة نصية من عمود outputs في team_roles.json (لينك/رقم/ملف) — مش تصنيف يدوي"
+ },
+ "count": 31,
+ "roles": [
+  {
+   "id": "00",
+   "name": "المدير العام",
+   "agent_id": null,
+   "lane": "الإدارة العليا — محرك التنسيق",
+   "plan_item": "جدولة، منع تعارض، سقف يومي ٢٥، تقارير، إيقاف المخالف",
+   "output_type": "رقم",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/daily_cap.py",
+    ".github/workflows/daily-cap.yml",
+    "tools/pending_review.py",
+    "tools/chain.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "01",
+   "name": "الباحث العالمي",
+   "agent_id": null,
+   "lane": "البحث والمحتوى — محرك الاكتشاف",
+   "plan_item": "دفعة `data/*_batch_*.json` جاهزة للمراجعة",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/discover.py",
+    ".github/workflows/discover.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "02",
+   "name": "الباحث العربي",
+   "agent_id": null,
+   "lane": "البحث والمحتوى — محرك الاكتشاف",
+   "plan_item": "دفعة مرشحين عربية",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/discover.py",
+    "data/discovery_sources.json"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "03",
+   "name": "كشاف الأدوات المجانية",
+   "agent_id": null,
+   "lane": "البحث والمحتوى — محرك الاكتشاف",
+   "plan_item": "بطاقات مصنّفة بالتكلفة",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/discover.py",
+    "data/discovery_sources.json"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "04",
+   "name": "أمين المكتبة الذكي",
+   "agent_id": null,
+   "lane": "البحث والمحتوى — محرك الكتالوج",
+   "plan_item": "canonical محدّث + views + إحصاءات + تقييم ١٠٠",
+   "output_type": "رقم",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/add_batch.py",
+    "tools/check_dupes.py",
+    "tools/gen_views.py",
+    "tools/build_stats.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "05",
+   "name": "مكتشف الأقسام الجديدة",
+   "agent_id": null,
+   "lane": "البحث والمحتوى — محرك الاكتشاف",
+   "plan_item": "اقتراح قسم جديد + تقييم فائدة",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/discover.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "06",
+   "name": "التعليم والثقافة",
+   "agent_id": null,
+   "lane": "البحث والمحتوى — محرك الكتالوج",
+   "plan_item": "صفحات تعليمية وبطاقات",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "متوقف",
+   "status_raw": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "id": "07",
+   "name": "بوت الفرص",
+   "agent_id": null,
+   "lane": "البحث والمحتوى — محرك الاكتشاف",
+   "plan_item": "بطاقات فرص + فحص روابط",
+   "output_type": "لينك",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/archive_expired.py",
+    ".github/workflows/archive-expired.yml",
+    ".github/workflows/opps-link-check.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "08",
+   "name": "مدقق المصادر",
+   "agent_id": null,
+   "lane": "الجودة والأمان — محرك التحقق",
+   "plan_item": "بطاقة بتاريخ تحقق وحالة رابط",
+   "output_type": "لينك",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/check_provenance.py",
+    ".github/workflows/publish-check.yml",
+    "tools/pending_review.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "09",
+   "name": "مفتش الروابط",
+   "agent_id": null,
+   "lane": "الجودة والأمان — محرك التحقق",
+   "plan_item": "بلاغ بالروابط المكسورة + حالة رابط محدثة",
+   "output_type": "لينك",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    ".github/workflows/link-check.yml",
+    ".github/workflows/opps-link-check.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "10",
+   "name": "حارس الأمن السيبراني",
+   "agent_id": null,
+   "lane": "الجودة والأمان — محرك التحقق",
+   "plan_item": "بلاغ أمني",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    ".github/workflows/security.yml",
+    "tools/audit_security.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "11",
+   "name": "حارس الملكية الفكرية",
+   "agent_id": null,
+   "lane": "الجودة والأمان — محرك التحقق",
+   "plan_item": "تسجيل الترخيص/شروط الاستخدام",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/check_provenance.py",
+    ".github/workflows/publish-check.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "12",
+   "name": "مراقب الجودة",
+   "agent_id": null,
+   "lane": "الجودة والأمان — محرك التحقق",
+   "plan_item": "منع نشر إصدار ناقص",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/check_publish.py",
+    "tests/test_pipeline.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "13",
+   "name": "حارس الخصوصية",
+   "agent_id": null,
+   "lane": "الجودة والأمان — محرك التحقق",
+   "plan_item": "سياسة خصوصية مطابقة للكود",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "PRIVACY.md"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "14",
+   "name": "المطور البرمجي",
+   "agent_id": null,
+   "lane": "التطوير والتشغيل — محرك النشر",
+   "plan_item": "فرع + PR + اختبار",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "متوقف",
+   "status_raw": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "id": "15",
+   "name": "مهندس UX/UI",
+   "agent_id": null,
+   "lane": "التطوير والتشغيل — محرك الواجهة",
+   "plan_item": "تحسين واجهة",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "متوقف",
+   "status_raw": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "id": "16",
+   "name": "خبير الأداء",
+   "agent_id": null,
+   "lane": "التطوير والتشغيل — محرك الواجهة",
+   "plan_item": "تقرير Core Web Vitals",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    ".github/workflows/lighthouse.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "17",
+   "name": "خبير الوصول الرقمي",
+   "agent_id": null,
+   "lane": "التطوير والتشغيل — محرك الواجهة",
+   "plan_item": "بلاغ بنقص الإتاحة",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    ".github/workflows/a11y.yml",
+    "tools/audit_a11y.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "18",
+   "name": "النسخ الاحتياطي",
+   "agent_id": null,
+   "lane": "التطوير والتشغيل — محرك النشر",
+   "plan_item": "أرشيف يومي + snapshot أسبوعي",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    ".github/workflows/backup.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "19",
+   "name": "الاختبار والنشر",
+   "agent_id": null,
+   "lane": "التطوير والتشغيل — محرك النشر",
+   "plan_item": "نشر الموقع",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    ".github/workflows/publish-check.yml",
+    "tests/test_pipeline.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "20",
+   "name": "خبير SEO",
+   "agent_id": null,
+   "lane": "النشر والانتشار — محرك النشر",
+   "plan_item": "sitemap + JSON-LD + بطاقات في HTML + canonical",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/gen_sitemap.py",
+    "tools/gen_jsonld.py",
+    "tools/prerender_lists.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "21",
+   "name": "المحتوى الإعلامي",
+   "agent_id": null,
+   "lane": "النشر والانتشار — محرك التواصل",
+   "plan_item": "منشور فيسبوك + تليجرام",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "partial",
+   "evidence_found": [
+    ".github/workflows/telegram-post.yml",
+    ".github/workflows/post-queue.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "22",
+   "name": "مصمم الحملات",
+   "agent_id": null,
+   "lane": "النشر والانتشار — محرك التواصل",
+   "plan_item": "بوستر + كارت OG",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/gen_posters.py",
+    "tools/gen_og.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "23",
+   "name": "مسؤول المجتمع",
+   "agent_id": null,
+   "lane": "النشر والانتشار — محرك التواصل",
+   "plan_item": "بلاغات واقتراحات مصنّفة تدخل قائمة مراجعة بشرية — مفيش نشر آلي",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "report.html",
+    "report.js",
+    ".github/workflows/community-intake.yml",
+    ".github/ISSUE_TEMPLATE/suggestion.yml"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "24",
+   "name": "محلل النمو",
+   "agent_id": null,
+   "lane": "النشر والانتشار — محرك التواصل",
+   "plan_item": "توصيات نمو",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "tools/growth_report.py"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "25",
+   "name": "الشراكات المعرفية",
+   "agent_id": null,
+   "lane": "النشر والانتشار — محرك الاكتشاف",
+   "plan_item": "فرص إدراج مشروع",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "متوقف",
+   "status_raw": "missing",
+   "evidence_found": [],
+   "evidence_missing": []
+  },
+  {
+   "id": "26",
+   "name": "الباحث المتعمق والناقد",
+   "agent_id": null,
+   "lane": "البحث والمحتوى — محرك الاكتشاف",
+   "plan_item": "مقترح تطوير أسبوعي بأدوات مجانية، بعد دورة ٥ مراحل",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "docs/WEEKLY-PROPOSAL-CYCLE.md",
+    "data/team_roles.json"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "27",
+   "name": "مسؤول الميديا ووسائل التواصل",
+   "agent_id": null,
+   "lane": "النشر والانتشار — محرك التواصل",
+   "plan_item": "جدول نشر ومتابعة لكل منصة + مسودات كاملة (نص + صورة/فيديو + منصة + توقيت) + ردود مقترحة على التعليقات والرسائل + تقرير يومي للمشرف + تقرير أسبوعي",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "data/media/media_plan.json",
+    "data/media/daily_report_template.md",
+    "data/role_tools.json"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "28",
+   "name": "المسؤول التقني",
+   "agent_id": null,
+   "lane": "التطوير والتشغيل — محرك النشر",
+   "plan_item": "خطة تقنية يومية + تقرير أداء الموقع (سرعة وأخطاء) + قائمة أدوات مجانية جديدة متحققة + حالة تطبيق PWA (تثبيت وأوفلاين) + خطة التطبيقات على المتاجر + تقرير للمشرف",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "data/ops/tech_plan.json",
+    "data/role_tools.json"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "29",
+   "name": "المسؤول السيبراني",
+   "agent_id": null,
+   "lane": "الجودة والأمان — محرك التحقق",
+   "plan_item": "تقرير أمني يومي + قائمة ثغرات مرتبة بالخطورة + بلاغات روابط وأدوات خبيثة + حالة تأمين الإيميل والسوشيال + توصيات إصلاح للمشرف",
+   "output_type": "لينك",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "data/ops/security_plan.json",
+    "data/ops/security_checklist.md",
+    "data/role_tools.json"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "id": "30",
+   "name": "خبير التصميم والمظهر العام",
+   "agent_id": null,
+   "lane": "التطوير والتشغيل — محرك الواجهة",
+   "plan_item": "نظام بصري موحّد مكتوب (شبكة، مسافات، سلّم خطوط، بالتة ألوان، أحجام أزرار وصور) + قائمة مخالفات مرتبة بالأولوية (P0/P1/P2) بلقطات + مقترح تصميم لأي قسم أو صفحة + تقرير بصري يومي وأسبوعي للمشرف",
+   "output_type": "ملف",
+   "last_output": null,
+   "status": "شغال",
+   "status_raw": "working",
+   "evidence_found": [
+    "data/design/design_plan.json",
+    "data/design/design_checklist.md",
+    "data/role_tools.json"
+   ],
+   "evidence_missing": []
+  }
+ ]
+}
