@@ -9,7 +9,7 @@
 | المضيف | العنوان | إزاي بيتبني |
 |---|---|---|
 | **الأساسي** | `https://ezz-library.pages.dev` | Cloudflare Pages من فرع `main` — ترويسات الأمان من `_headers`، والـfunctions من `functions/api` |
-| **مرآة** | `https://mohamed-ezz-e.github.io/ezz-ai-library` | workflow `pages.yml`: بيبني فهرس بحث Pagefind وينشر على GitHub Pages |
+| ~~مرآة~~ | ~~GitHub Pages~~ | **اتشالت ٢٥ ديسمبر ٢٠٢٦** (كوميت `cbf30253`): الـworkflow اتحذف والموقع اتشال من الإعدادات. العنوان القديم بيرجّع 404 «Site not found» — وده المقصود. **مفيش مرآة تانية.** |
 
 الاتنين بيخدموا نفس المحتوى، و**الـcanonical في كل صفحة بيشاور على `pages.dev`** — فالتكرار مش مشكلة SEO. أي تعديل بيوصل للمضيفين بعد الدفع على `main`.
 
