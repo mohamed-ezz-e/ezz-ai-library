@@ -44,6 +44,11 @@ jobs:
         run: python3 tools/check_publish.py
       - name: بوابة الهيكس الخام في CSS
         run: python3 tools/check_css_hex.py
+      # chain.py بيشغّل مولّدات محتاجة Pillow (og/poster) وnumpy وpypdf.
+      # من غيرهم الخطوة بتفشل بـ ModuleNotFoundError — وده اللي كان بيخلي البوابة
+      # حمرا على main (١٧٠) من غير ما حد يعرف السبب. النسخ مثبّتة زي المحلي.
+      - name: تثبيت اعتماديات المولّدات
+        run: python3 -m pip install --quiet "pillow==12.3.0" "numpy==2.2.6" "pypdf==7.3.1"
       - name: بوابة idempotency — تشغيلين من chain.py لازم يطلعوا نفس الشجر
         run: python3 tools/check_chain_idempotent.py
 
