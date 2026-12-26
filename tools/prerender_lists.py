@@ -93,7 +93,7 @@ def cat_card(r):
         '%s'
         '%s'
         '%s'
-        '<div class="rec-foot">%s<span class="sep">·</span><span>آخر تحقق: %s</span>%s</div>'
+        '<div class="rec-foot">%s<span class="sep">·</span><span>آخر تحقق: %s</span>%s%s</div>'
         '</article>'
     ) % (
         esc(r.get('id')), esc(r.get('sec')), esc(r.get('id')), esc(r.get('name')),
@@ -104,6 +104,9 @@ def cat_card(r):
             esc(link), esc(re.sub(r'^https?://', '', link).rstrip('/')))) if link else '<span>بلا رابط خارجي</span>',
         esc(r.get('checked') or ''),
         badge,
+        # صفحة السجل الثابتة /r/<ID> — موجودة بس للسجلات اللي اتنشرت لها صفحة
+        ('<a class="rec-page" href="/r/%s">صفحة السجل</a>' % esc(r.get('id')))
+        if os.path.exists(os.path.join('r', '%s.html' % (r.get('id') or ''))) else '',
     )
 
 
