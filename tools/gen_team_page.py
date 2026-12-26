@@ -61,7 +61,7 @@ def build(roles, status, verified_at):
 .tm-code{font-size:13px;color:var(--text-muted,#5C6F87)}
 .tm-st{white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid currentColor}
 .tm-st--working{color:var(--tm-working,#1f7a4d)}
-.tm-st--partial{color:var(--tm-partial,#8a6d1f)}
+.tm-st--partial{color:var(--tm-partial,var(--c-gold-700))}
 .tm-st--missing{color:var(--tm-missing,#8a2b2b)}
 .tm-note{margin:8px 0 6px;font-size:14px;opacity:.85}
 .tm-meta{font-size:12px;opacity:.7;line-height:1.9}
