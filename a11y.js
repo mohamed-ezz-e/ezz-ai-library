@@ -135,6 +135,9 @@
     + 'html[data-hc="1"] a,html[data-hc="1"] a *{color:#FFD400 !important}'
     + 'html[data-hc="1"] button,html[data-hc="1"] .btn,html[data-hc="1"] .chip,html[data-hc="1"] .wa,html[data-hc="1"] .tg,html[data-hc="1"] .fav,html[data-hc="1"] .icon-btn,html[data-hc="1"] .a11y-toggle,html[data-hc="1"] .a11y-panel button{background-color:#FFD400 !important;color:#000 !important;border-color:#FFD400 !important}'
     + 'html[data-hc="1"] button *,html[data-hc="1"] .btn *,html[data-hc="1"] .chip *,html[data-hc="1"] .wa *,html[data-hc="1"] .tg *,html[data-hc="1"] .fav *{color:#000 !important}'
+    // الابنه جوه زر ذهبي لازم تفضل شفافة: القاعدة العامة (html[data-hc="1"] *) بتدّيها خلفية سودا،
+    // فكان النص الأسود بيقع على أسود في نفس الزر (١:١). الخلفية بترجع لخلفية الزر الذهبي.
+    + 'html[data-hc="1"] button *,html[data-hc="1"] .btn *,html[data-hc="1"] .chip *,html[data-hc="1"] .wa *,html[data-hc="1"] .tg *,html[data-hc="1"] .fav *,html[data-hc="1"] .icon-btn *,html[data-hc="1"] .a11y-toggle *{background-color:transparent !important;background-image:none !important}'
     + 'html[data-hc="1"] input,html[data-hc="1"] select,html[data-hc="1"] textarea{background-color:#000 !important;color:#FFF !important;border-color:#FFF !important}'
     + 'html[data-hc="1"] input::placeholder,html[data-hc="1"] textarea::placeholder{color:#F2F2F2 !important;opacity:1 !important}'
     + 'html[data-hc="1"] .skip{background-color:#000 !important;color:#FFD400 !important;border:1px solid #FFD400 !important}'
