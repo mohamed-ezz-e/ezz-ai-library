@@ -1,9 +1,9 @@
 {
  "generated_by": "tools/team_status.py",
  "note": "حالة محسوبة من وجود الأدلة في المستودع. ممنوع تعديلها باليد.",
- "verified_at": "2026-12-25",
+ "verified_at": "2026-12-26",
  "counts": {
-  "working": 25,
+  "working": 26,
   "partial": 1,
   "missing": 4
  },
@@ -358,6 +358,19 @@
    "evidence_found": [
     "data/ops/security_plan.json",
     "data/ops/security_checklist.md",
+    "data/role_tools.json"
+   ],
+   "evidence_missing": []
+  },
+  {
+   "code": "30",
+   "name": "خبير التصميم والمظهر العام",
+   "engine": "الواجهة",
+   "risk": 1,
+   "status": "working",
+   "evidence_found": [
+    "data/design/design_plan.json",
+    "data/design/design_checklist.md",
     "data/role_tools.json"
    ],
    "evidence_missing": []
