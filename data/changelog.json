@@ -3,6 +3,24 @@
  "note": "كل يوم وعدد اللي اتضاف فيه؛ المصدر: data/canonical.json (حقل added).",
  "days": [
   {
+   "date": "2026-12-26",
+   "count": 1,
+   "in_library": 0,
+   "items": [
+    {
+     "id": "HLTH-21",
+     "name": "منصة بيانات منظمة الصحة العالمية",
+     "en": "WHO Data",
+     "url": "https://data.who.int/",
+     "sec": "HLTH",
+     "secn": 18,
+     "sub": "مصادر صحية موثوقة",
+     "cost": "مجاني",
+     "lib": false
+    }
+   ]
+  },
+  {
    "date": "2026-12-25",
    "count": 3,
    "in_library": 2,

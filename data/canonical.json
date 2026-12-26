@@ -3067,6 +3067,7 @@
     "HLTH-18",
     "HLTH-19",
     "HLTH-20",
+    "HLTH-21",
     "STAT-0008",
     "STAT-0009",
     "TRAV-0008",
@@ -66196,7 +66197,7 @@
    "match": "exact",
    "views": {
     "catalog": {
-     "sec": "DIS",
+     "sec": "MEDIA",
      "sub": "تحرير الصور وبدائل فوتوشوب",
      "name": "إيريز",
      "en": "Erase.bg",
@@ -66216,7 +66217,7 @@
      "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "id": "DIS-13",
-     "secn": 25,
+     "secn": 19,
      "tags": [
       "تحرير الصور وبدائل فوتوشوب",
       "أداة",
@@ -66264,7 +66265,7 @@
    "match": "exact",
    "views": {
     "catalog": {
-     "sec": "DIS",
+     "sec": "MEDIA",
      "sub": "تحرير الصور وبدائل فوتوشوب",
      "name": "أبسكيل",
      "en": "Upscale.media",
@@ -66284,7 +66285,7 @@
      "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "id": "DIS-14",
-     "secn": 25,
+     "secn": 19,
      "tags": [
       "تحرير الصور وبدائل فوتوشوب",
       "أداة",
@@ -66332,7 +66333,7 @@
    "match": "exact",
    "views": {
     "catalog": {
-     "sec": "DIS",
+     "sec": "MEDIA",
      "sub": "المونتاج",
      "name": "وايز كت",
      "en": "Wisecut",
@@ -66352,7 +66353,7 @@
      "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "id": "DIS-15",
-     "secn": 25,
+     "secn": 19,
      "tags": [
       "المونتاج",
       "أداة",
@@ -66876,7 +66877,7 @@
    "match": "exact",
    "views": {
     "catalog": {
-     "sec": "DIS",
+     "sec": "MEDIA",
      "sub": "المونتاج",
      "name": "فليكس كليب",
      "en": "FlexClip",
@@ -66896,7 +66897,7 @@
      "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "id": "DIS-16",
-     "secn": 25,
+     "secn": 19,
      "tags": [
       "المونتاج",
       "أداة",
@@ -67081,7 +67082,7 @@
    "match": "exact",
    "views": {
     "catalog": {
-     "sec": "DIS",
+     "sec": "MEDIA",
      "sub": "المونتاج",
      "name": "لالال",
      "en": "LALAL.AI",
@@ -67101,7 +67102,7 @@
      "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "id": "DIS-17",
-     "secn": 25,
+     "secn": 19,
      "tags": [
       "المونتاج",
       "أداة",
@@ -67489,7 +67490,7 @@
    "match": "exact",
    "views": {
     "catalog": {
-     "sec": "DIS",
+     "sec": "MEDIA",
      "sub": "تحرير الصور وبدائل فوتوشوب",
      "name": "أونلاين بي إن جي",
      "en": "Online PNG Tools",
@@ -67509,7 +67510,7 @@
      "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "id": "DIS-18",
-     "secn": 25,
+     "secn": 19,
      "tags": [
       "تحرير الصور وبدائل فوتوشوب",
       "أداة",
@@ -67693,7 +67694,7 @@
    "match": "exact",
    "views": {
     "catalog": {
-     "sec": "DIS",
+     "sec": "MEDIA",
      "sub": "المونتاج",
      "name": "أونلاين فيديو كاتر",
      "en": "Online Video Cutter",
@@ -67713,7 +67714,7 @@
      "tier_ar": "متحقق في المكتبة",
      "status3": "works",
      "id": "DIS-19",
-     "secn": 25,
+     "secn": 19,
      "tags": [
       "المونتاج",
       "أداة",
@@ -82137,12 +82138,60 @@
     "catalog": 1175,
     "library": 620
    }
+  },
+  {
+   "eid": "HLTH-21",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "HLTH",
+     "sub": "مصادر صحية موثوقة",
+     "name": "منصة بيانات منظمة الصحة العالمية",
+     "url": "https://data.who.int/",
+     "desc": "بيانات وإحصاءات الصحة العالمية الرسمية من منظمة الصحة العالمية، قابلة للتنزيل والاستخدام مجانًا في البحوث والتقارير.",
+     "country": "global",
+     "lang": "en",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-26",
+     "link": "works",
+     "tier": "verified",
+     "en": "WHO Data",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-26",
+     "id": "HLTH-21",
+     "secn": 18,
+     "tags": [
+      "مصادر صحية موثوقة",
+      "جهة دولية",
+      "مجاني"
+     ],
+     "source_url": "https://data.who.int/",
+     "license": "external-link",
+     "reviewed_by": "instinct-agent",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-26",
+     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-26"
+    }
+   },
+   "links": [
+    "data.who.int"
+   ],
+   "order": {
+    "catalog": 1304
+   }
   }
  ],
  "counts": {
-  "entries": 1304,
+  "entries": 1305,
   "library_records": 772,
-  "catalog_records": 1304,
+  "catalog_records": 1305,
   "matched_exact": 768,
   "matched_by_name": 4,
   "library_only": 0,
