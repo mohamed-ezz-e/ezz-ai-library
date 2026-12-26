@@ -1,0 +1,51 @@
+// يقيس التباين في وضع التباين العالي/الليلي. usage: node mode-audit.js --base URL --mode hc|dark --pages f --widths 390,1200 --min 7
+const fs=require('fs');const {spawn}=require('child_process');
+const argv=process.argv.slice(2);const arg=(n,d)=>{const i=argv.indexOf('--'+n);return i>-1?argv[i+1]:d};
+const PORT=Number(process.env.CDP_PORT||9391);
+const BASE=(arg('base','https://ezz-library.pages.dev')).replace(/\/$/,'');
+const MODE=arg('mode','hc'), MIN=Number(arg('min',7));
+const WIDTHS=(arg('widths','390,1200')).split(',').map(Number);
+const PAGES=fs.readFileSync(arg('pages','/workspace/monitor-pages.txt'),'utf8').split('\n').map(s=>s.trim()).filter(Boolean);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const slug=u=>u.replace(/^https?:\/\//,'').replace(/[^a-z0-9]+/gi,'_');
+const JS=`(()=>{const rgb=s=>{const m=(s||'').match(/rgba?\\(([^)]+)\\)/);if(!m)return null;const p=m[1].split(',').map(Number);return{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}};
+ const lum=c=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b)};
+ const cr=(a,b)=>{const L1=lum(a),L2=lum(b),hi=Math.max(L1,L2),lo=Math.min(L1,L2);return +((hi+0.05)/(lo+0.05)).toFixed(2)};
+ const vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'};
+ const bgOf=el=>{let n=el;while(n&&n!==document.documentElement){const st=getComputedStyle(n);if(st.backgroundImage&&st.backgroundImage!=='none')return null;const c=rgb(st.backgroundColor);if(c&&c.a>0.5)return c;n=n.parentElement}const b=rgb(getComputedStyle(document.body).backgroundColor);return b&&b.a>0.5?b:{r:255,g:255,b:255}};
+ const out=[];document.querySelectorAll('body *').forEach(e=>{if(e.children.length)return;const t=(e.textContent||'').trim();if(!t)return;if(!vis(e))return;const s=getComputedStyle(e);const fg=rgb(s.color);const bg=bgOf(e);if(!fg||!bg)return;const v=cr(fg,bg);if(v<${MIN})out.push({t:t.slice(0,24),cls:(e.className||'').toString().slice(0,24),fs:s.fontSize,fg:s.color,bg:'rgb('+bg.r+','+bg.g+','+bg.b+')',r:v})});
+ const ph=[];document.querySelectorAll('input,textarea').forEach(e=>{if(!vis(e))return;const st=getComputedStyle(e,'::placeholder');const fg=rgb(st.color);const bg=bgOf(e);if(!fg||!bg)return;const v=cr(fg,bg);if(v<${MIN})ph.push({ph:true,t:(e.placeholder||'').slice(0,20),fg:st.color,bg:'rgb('+bg.r+','+bg.g+','+bg.b+')',r:v})});
+ return JSON.stringify({fails:out.length+ph.length,items:out.slice(0,6),placeholders:ph.slice(0,3),bodyBg:getComputedStyle(document.body).backgroundColor})})()`;
+(async()=>{
+ const ch=spawn('/usr/bin/google-chrome',['--headless=new',`--remote-debugging-port=${PORT}`,'--disable-gpu','--no-sandbox','--hide-scrollbars',`--user-data-dir=/tmp/m${PORT}-${Date.now()}`,'about:blank'],{stdio:'ignore'});
+ let v=null;for(let i=0;i<60;i++){try{v=await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json();break}catch(e){await sleep(250)}}
+ if(!v){console.error('chrome fail');process.exit(2)}
+ const ws=new WebSocket(v.webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r));
+ let id=0;const p=new Map();const ls=[];
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&p.has(m.id)){p.get(m.id)(m.result);p.delete(m.id)}else if(m.method)ls.forEach(f=>f(m))});
+ const send=(method,params={},sessionId)=>new Promise(r=>{const i=++id;p.set(i,r);ws.send(JSON.stringify({id:i,method,params,sessionId}))});
+ const {targetId}=await send('Target.createTarget',{url:'about:blank'});
+ const {sessionId}=await send('Target.attachToTarget',{targetId,flatten:true});
+ const S=(m,pp)=>send(m,pp,sessionId);await S('Page.enable');await S('Runtime.enable');
+ fs.mkdirSync('/tmp/modeshots',{recursive:true});
+ for(const pg of PAGES){const url=/^https?:/.test(pg)?pg:BASE+pg;
+  for(const w of WIDTHS){
+   await S('Emulation.setDeviceMetricsOverride',{width:w,height:900,deviceScaleFactor:1,mobile:w<=600});
+   const loaded=new Promise(r=>{const f=m=>{if(m.method==='Page.loadEventFired'){ls.splice(ls.indexOf(f),1);r()}};ls.push(f)});
+   // نضبط الوضع زي المستخدم بالظبط: localStorage + إعادة تحميل، فيمر على paint() بتاعة a11y.js
+   await S('Page.navigate',{url:url+(url.includes('?')?'&':'?')+'nocount=1'});
+   await Promise.race([loaded,sleep(15000)]);await sleep(600);
+   const key=MODE==='hc'?'hc':'theme', val=MODE==='hc'?'1':'dark';
+   await S('Runtime.evaluate',{expression:`localStorage.setItem('ezz.a11y',JSON.stringify({${'fs:""'},theme:'${MODE==='hc'?'':'dark'}',hc:'${MODE==='hc'?'1':''}'}))`});
+   const loaded2=new Promise(r=>{const f=m=>{if(m.method==='Page.loadEventFired'){ls.splice(ls.indexOf(f),1);r()}};ls.push(f)});
+   await S('Page.reload',{});await Promise.race([loaded2,sleep(15000)]);await sleep(900);
+   const st=await S('Runtime.evaluate',{expression:`document.documentElement.getAttribute('data-${key}')||'none'`,returnByValue:true});
+   if(st.result.value!==val)console.log('   ⚠ الوضع ما اتفعّلش: '+st.result.value);
+   const r=await S('Runtime.evaluate',{expression:JS,returnByValue:true});
+   let d={};try{d=JSON.parse(r.result.value)}catch(e){d={error:r.result.value}}
+   console.log(`${pg} @${w} [${MODE}] fails=${d.fails} bg=${d.bodyBg}`+(d.items&&d.items.length?'\n   '+d.items.map(i=>`${i.cls||i.t} ${i.fs} ${i.fg}→${i.bg} ${i.r}:1`).join('\n   '):''));
+   if(d.placeholders&&d.placeholders.length)console.log('   placeholder: '+d.placeholders.map(x=>`${x.t} ${x.fg}→${x.bg} ${x.r}:1`).join(' | '));
+   if(w===390){const shot=await S('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`/tmp/modeshots/${slug(url)}__${MODE}__${w}.png`,Buffer.from(shot.data,'base64'))}
+  }}
+ ws.close();ch.kill('SIGKILL');process.exit(0);
+})();
