@@ -34,6 +34,28 @@ RULES = [
     ('free',          [r'مجاني\s+بالكامل', r'مجان\w*\s+دائم', r'خطة\s+مجانية\s+دائمة', r'100%\s*free', r'completely\s+free', r'always\s+free']),
     ('paid',          [r'\bمدفوع\b', r'paid\s+plan', r'سعر\s+الاشتراك']),
 ]
+# حقول بطاقة المورد اللي بتتقرا من نفس الصفحة. كل قيمة لازم جملة صريحة من
+# الصفحة نفسها (≤١٤٠ حرف) + اللينك اللي اتقرأت منه + التاريخ. مفيش جملة = الحقل
+# بيفضل null مع سبب «غير متاح للتحقق»، ومفيش تخمين ولا قيمة افتراضية.
+ATTR_RULES = [
+    ('card_required', True,  [r'بطاقة\s+(ائتمان|بنكية|فيزا|ماستر)', r'credit\s+card', r'payment\s+card']),
+    ('card_required', False, [r'بدون\s+(بطاقة|كارت)', r'no\s+credit\s+card', r'without\s+a\s+card',
+                              r'no\s+card\s+required']),
+    ('signup_required', True,  [r'إنشاء\s+حساب', r'تسجيل\s+حساب', r'sign\s?up', r'create\s+an\s+account',
+                                r'register\s+(for|an)\s']),
+    ('signup_required', False, [r'بدون\s+تسجيل', r'بدون\s+إنشاء\s+حساب', r'no\s+sign[\s-]?up',
+                                r'without\s+(an\s+)?account', r'no\s+account\s+(needed|required)']),
+    ('works_in_egypt', True,  [r'متاح\w*\s+في\s+مصر', r'يعمل\s+في\s+مصر', r'available\s+in\s+egypt']),
+    ('works_in_egypt', False, [r'غير\s+متاح\w*\s+في\s+مصر', r'not\s+available\s+in\s+egypt',
+                               r'محجوب\s+في\s+مصر']),
+    ('commercial_use', True,  [r'الاستخدام\s+التجاري\s+(مسموح|متاح)', r'مسموح\s+لل?استخدام\s+التجاري',
+                               r'free\s+for\s+commercial\s+use', r'commercial\s+use\s+(is\s+)?(allowed|permitted)']),
+    ('commercial_use', False, [r'غير\s+مسموح\s+لل?استخدام\s+التجاري', r'ممنوع\s+الاستخدام\s+التجاري',
+                               r'not\s+(allowed|permitted)\s+for\s+commercial',
+                               r'commercial\s+use\s+(is\s+)?not\s+(allowed|permitted)']),
+    ('needs_vpn', True, [r'يحتاج\s+(إلى\s+)?VPN', r'requires?\s+(a\s+)?VPN', r'VPN\s+(مطلوب|لازم)']),
+]
+
 NO_PRICE = [r'اتصل\s+بنا', r'تواصل\s+معنا\s+لل', r'contact\s+(us|sales)', r'request\s+a\s+quote', r'حسب\s+الطلب']
 
 
@@ -101,6 +123,32 @@ def classify(text):
     return None, None
 
 
+NEGATION = re.compile(r'(لا\s|ليس|بدون|غير\s|مش\s|no\s|not\s|without\s|never\s)', re.I)
+
+
+def attrs(text):
+    """بترجع {اسم الحقل: (القيمة, الجملة)} للحقول اللي ليها جملة صريحة بس.
+
+    قاعدة النفي: «لا تحتاج بطاقة ائتمان» مش إثبات إن فيه بطاقة. أي مطابقة
+    للقيمة True وقبلها نفي في نفس الجملة بتترمي، والنفي الصريح بيتقرا من
+    قواعده لوحده (بدون بطاقة = False).
+    """
+    out = {}
+    for field, value, pats in ATTR_RULES:
+        if field in out:
+            continue
+        for p in pats:
+            m = re.search(p, text, re.I)
+            if not m:
+                continue
+            if value is True and NEGATION.search(text[max(0, m.start() - 30):m.start()]):
+                continue
+            a = max(0, m.start() - 50)
+            out[field] = (value, text[a:m.end() + 50][:140])
+            break
+    return out
+
+
 def main(argv):
     root = [a for a in argv[1:] if not a.startswith('--')]
     root = root[0] if root else '.'
@@ -163,7 +211,18 @@ def main(argv):
         else:
             try:
                 final, html = fetch(url)
-                label, quote = classify(visible(html))
+                txt = visible(html)
+                label, quote = classify(txt)
+                found = attrs(txt)
+                for f, (val, ev) in found.items():
+                    c[f] = val
+                    c[f + '_evidence'] = ev
+                    c[f + '_source'] = final
+                    c[f + '_checked'] = today
+                if label == 'free_limits' and quote:
+                    c['free_limits'] = quote
+                    c['free_limits_source'] = final
+                    c['free_limits_checked'] = today
                 if label:
                     c['cost_class'] = label
                     c['cost_source'] = final

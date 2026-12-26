@@ -22,6 +22,9 @@ import sys
 # (٤ سجلات فقط اليوم، والباقي null — الرقم الحقيقي، مش مكمّل بشكل مصطنع).
 # tier_kind اتشال من التصدير بقرار ٢٦ ديسمبر؛ الحقل في البيانات ما اتلمسش.
 # الوصف العربي مش في التصدير (٢٢ حقل بالظبط): بيظهر على بطاقة الموقع نفسها.
+# قاعدة دائمة (٢٦ ديسمبر): أي حقل دليل مايتكتبش غير ومعاه اللينك اللي اتقرا منه.
+# evidence بلا source = غير متحقق، وممنوع يتصدّر كأنه دليل. و`checked` (آلي) و
+# `human_reviewed_at` (بني آدم) رقمين منفصلين، وممنوع يتجمعوا في رقم واحد.
 FIELDS = ('id', 'name', 'sec', 'sub', 'url', 'license', 'added', 'checked', 'link',
           'cost_class', 'cost_source', 'cost_evidence', 'cost_checked', 'cost_reason',
           'card_required', 'signup_required', 'works_in_egypt', 'commercial_use', 'needs_vpn',
