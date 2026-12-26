@@ -19,13 +19,26 @@ START = "<!--laws-stat:start-->"
 END = "<!--laws-stat:end-->"
 
 
+ART_RE = re.compile(r'class="art"')
+OFFICIAL_RE = re.compile(r'<a[^>]+href="https?://[^"]*gov\.eg')
+
+
 def counts(root="."):
+    """نصوص/كامل/قيد الاستخراج + عدد المواد + عدد النصوص اللي ليها رابط رسمي.
+
+    المواد بتتحسب من العناصر نفسها (`class="art"`) — مش من رقم مكتوب. الرابط
+    الرسمي = صفحة فيها <a href> على دومين حكومي (gov.eg).
+    """
     pages = sorted(glob.glob(os.path.join(root, "laws", "*", "index.html")))
-    pending = 0
+    pending = articles = official = 0
     for p in pages:
-        if PENDING_MARK in io.open(p, encoding="utf-8").read():
+        s = io.open(p, encoding="utf-8").read()
+        if PENDING_MARK in s:
             pending += 1
-    return len(pages), len(pages) - pending, pending
+        articles += len(ART_RE.findall(s))
+        if OFFICIAL_RE.search(s):
+            official += 1
+    return len(pages), len(pages) - pending, pending, articles, official
 
 
 def block(total, full, pending, articles, official):
@@ -41,17 +54,16 @@ def block(total, full, pending, articles, official):
 
 def main(root="."):
     page = os.path.join(root, "laws", "index.html")
-    total, full, pending = counts(root)
+    total, full, pending, articles, official = counts(root)
     s = io.open(page, encoding="utf-8").read()
     if START not in s:
         print("laws_stat: markers missing in laws/index.html")
         return 1
-    # المادّة وعدد الروابط الرسمية أرقام موجودة في الصفحة أصلًا وبيقراها build_stats
-    # بالترتيب؛ بنحافظ عليها زي ما هي وبنعيد حساب نص النصوص بس.
-    old_block = re.search(re.escape(START) + r".*?" + re.escape(END), s, re.S).group(0)
-    nums = re.findall(r"<b>(\d+)</b>", old_block)
-    articles = int(nums[1]) if len(nums) > 1 else 0
-    official = int(nums[2]) if len(nums) > 2 else 0
+    # التلات أرقام بتتحسب من الصفحات نفسها كل مرة. كان بيفضل رقمين من البلوك
+    # القديم، فلما البلوك اتولد فاضي (علامات لسه من غير محتوى) كتب أصفار وثبّتها.
+    if total and articles == 0:
+        print("laws_stat: عدد المواد طلع صفر مع %d صفحة — وقفت بدل ما أكتب صفر" % total)
+        return 1
     s = re.sub(re.escape(START) + r".*?" + re.escape(END),
                block(total, full, pending, articles, official), s, count=1,
                flags=re.S)
