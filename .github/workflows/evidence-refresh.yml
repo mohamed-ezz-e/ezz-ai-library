@@ -1,22 +1,27 @@
 name: تحديث دليل التحقق والترخيص
 
 # الخدمات الخارجية (Wayback وGitHub API) مش مكانها في chain.py: أي 429 هناك هيوقّع النشر.
-# هنا: دفعات صغيرة (40 سجل) كل ساعة، بتكمّل من حيث وقفت، والنتيجة PR للمراجعة.
+# هنا: ٣ دفعات في اليوم (200 سجل للدفعة)، بتكمّل من حيث وقفت.
+#
+# المخرج **مش PR**: الـaction اللي بيفتح PR محتاج إعداد في حساب المستودع
+# ("Allow GitHub Actions to create and approve pull requests")، وده تغيير في إعدادات
+# صاحب الحساب — مش حاجة نعملها من غير موافقته. البديل النضيف: الملف المعدّل
+# بيتحفظ كـartifact في التشغيل، والملخص في اللوج، والدمج يدوي.
+#
 # لو الخدمة رفضت أو الطابور خلص، التشغيل بينجح بهدوء — الموقع مايتأثرش بحال من الأحوال.
 
 on:
   schedule:
-    - cron: "20 * * * *"   # كل ساعة: ٤٠ سجل/تشغيل. لو المنفّذ شاف رفض متكرر (429) نرجّعه كل ٣ ساعات.
+    - cron: "20 3,11,19 * * *"   # ٣ مرات في اليوم. الدمج يدوي، فتشغيل كل ساعة = ٢٤ دمج يدوي في اليوم — مش عملي.
   workflow_dispatch:
     inputs:
       limit:
         description: "عدد السجلات في التشغيل"
-        default: "40"
+        default: "200"
         type: string
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: evidence-refresh
@@ -39,26 +44,34 @@ jobs:
 
       - name: دفعة دليل التحقق (Wayback)
         continue-on-error: true
-        run: python3 tools/archive_evidence.py . --limit "${{ inputs.limit || '40' }}" --delay 1.2
+        run: python3 tools/archive_evidence.py . --limit "${{ inputs.limit || '200' }}" --delay 1.2
 
       - name: دفعة الترخيص (GitHub API)
         continue-on-error: true
-        run: python3 tools/license_probe.py . --limit "${{ inputs.limit || '40' }}" --delay 0.6
+        run: python3 tools/license_probe.py . --limit "${{ inputs.limit || '200' }}" --delay 0.6
 
       - name: بعد — تغطية الدليل والترخيص
         run: |
           python3 tools/archive_evidence.py . --report
           python3 tools/license_probe.py . --report
 
-      - name: PR بالتغيير
-        uses: peter-evans/create-pull-request@v6
+      - name: حفظ الناتج كـartifact (الدمج يدوي)
+        uses: actions/upload-artifact@v4
         with:
-          commit-message: "دفعة دليل التحقق والترخيص"
-          title: "دفعة آلية: دليل التحقق والترخيص"
-          body: |
-            تشغيل آلي لـ`archive_evidence.py` و`license_probe.py` (دفعة ٤٠ سجلًا).
-            التغيير إضافي بحت: `evidence_url`/`evidence_date`/`evidence_status` و`license`/`license_source`.
-            السجل اللي مالوش نسخة أرشيف بحالة 200 أو مالوش ملف رخصة **مايتغيّرش**.
-          branch: data/evidence-refresh
-          delete-branch: true
-          labels: data
+          name: canonical-${{ github.run_number }}
+          path: |
+            data/canonical.json
+            data/studies_verify.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: ملخص في اللوج
+        run: |
+          echo "### دفعة دليل التحقق والترخيص" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "الناتج في الـartifact \`canonical-${{ github.run_number }}\` — الدمج يدوي." >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/archive_evidence.py . --report >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/license_probe.py . --report >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

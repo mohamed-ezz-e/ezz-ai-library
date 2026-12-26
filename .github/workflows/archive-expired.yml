@@ -1,7 +1,8 @@
 name: أرشفة الفرص المنتهية
 
 # دور 07: الفرص اللي فات موعدها بتتعلّم archived مع تاريخ، وما بتتحذفش.
-# أسبوعي، وبيفتح PR بالتغيير — مش دفع على main.
+# أسبوعي. المخرج artifact + ملخص، مش PR: فتح PR آليًا محتاج إعداد في حساب المستودع
+# ("Allow GitHub Actions to create and approve pull requests") وده قرار صاحب الحساب.
 
 on:
   schedule:
@@ -9,8 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   archive:
@@ -27,14 +27,16 @@ jobs:
         run: python3 tools/archive_expired.py .
       - name: الأرشفة
         run: python3 tools/archive_expired.py . --apply
-      - name: PR بالتغيير
-        uses: peter-evans/create-pull-request@v6
+      - name: حفظ الناتج كـartifact (الدمج يدوي)
+        uses: actions/upload-artifact@v4
         with:
-          commit-message: "أرشفة الفرص المنتهية"
-          title: "أرشفة آلية: فرص انتهى موعدها"
-          body: |
-            تشغيل آلي لأرشفة الفرص المنتهية (`tools/archive_expired.py --apply`).
-            الفرص المتأثرة مذكورة في سجل التشغيل أعلاه. مفيش حذف — بس `status: archived` + `archived_at`.
-          branch: opps/archive-expired
-          delete-branch: true
-          labels: opps
+          name: opps-archived-${{ github.run_number }}
+          path: opps/assets/data/opps-*.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: ملخص في اللوج
+        run: |
+          echo "### أرشفة الفرص المنتهية" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "الفرص المنتهية اتعلّمت \`archived\` + \`archived_at\`. مفيش حذف." >> "$GITHUB_STEP_SUMMARY"
+          echo "الناتج في الـartifact \`opps-archived-${{ github.run_number }}\` — الدمج يدوي." >> "$GITHUB_STEP_SUMMARY"
