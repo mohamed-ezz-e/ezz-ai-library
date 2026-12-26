@@ -55,6 +55,7 @@ STEPS = [
     ['python3', 'tools/inject_counter.py', '.'],  # العدّاد على كل صفحة منشورة
     ['python3', 'tools/check_fonts.py', '.'],  # وسم preload واحد وصح في كل صفحة
     ['python3', 'tools/check_counter.py', '.'],
+    ['python3', 'tools/check_numbers.py', '.'],  # أي رقم معلن لازم يطابق data/stats.json
     ['python3', 'tools/check_edu_subjects.py', '.'],  # صفحات التعليم مش مولّدة — الفحص ده هو خطوة الـchain بتاعتها  # آخر خطوة: أي صفحة اتولدت فوق تاخد preload الخط
 ]
 
