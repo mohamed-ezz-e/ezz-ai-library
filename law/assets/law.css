@@ -60,7 +60,7 @@ article.art h3{margin:0 0 var(--sp-1);font-size:var(--fs-14);font-weight:900;col
 article.art h3 .num{color:var(--text-gold);font-weight:900}
 article.art h3 .lnk{font-size:var(--fs-12);color:var(--muted);font-weight:700;margin-inline-start:auto}
 article.art h3 .lnk a{color:var(--info)}
-article.art .txt{margin:0;font-size:var(--fs-16);line-height:2;color:var(--c-ink-800);white-space:pre-line}
+article.art .txt{margin:0;font-size:var(--fs-16);line-height:2;color:var(--c-ink-800);white-space:pre-line;overflow-wrap:anywhere}
 article.art:target{border-color:var(--gold);box-shadow:0 0 0 3px var(--golddim)}
 .subh{font-size:var(--fs-14);font-weight:800;color:var(--muted);margin:var(--sp-3) 0 var(--sp-1)}
 .tbl{width:100%;border-collapse:collapse;background:var(--bg-surface);border:var(--bw-1) solid var(--line);border-radius:var(--r);overflow:hidden;font-size:var(--fs-14);box-shadow:var(--shadow)}
@@ -87,3 +87,8 @@ article.art:target{border-color:var(--gold);box-shadow:0 0 0 3px var(--golddim)}
 .crumb{font-size:var(--fs-12);color:var(--text-muted);margin-bottom:var(--sp-2)}
 .crumb a{color:var(--text-link)}
 .infobox a{color:var(--text-link);font-weight:700}
+
+/* شريط الأعمدة: تمرير داخل الشريط نفسه، مش على الصفحة (منع overflow أفقي) */
+.pillars-in{display:flex;gap:var(--sp-2);overflow-x:auto;overflow-y:hidden;padding:var(--sp-2) 0;scrollbar-width:thin;-webkit-overflow-scrolling:touch;max-width:100%}
+.pillars-in > *{flex:0 0 auto}
+p.src{overflow-wrap:anywhere}

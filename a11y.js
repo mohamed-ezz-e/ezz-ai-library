@@ -18,16 +18,16 @@
     + '.a11y{position:fixed;inset-inline-start:1rem;bottom:1rem;z-index:80;font-family:inherit;direction:rtl}'
     + '.a11y-toggle{min-height:48px;min-width:48px;display:inline-flex;align-items:center;justify-content:center;background:#0A1A33;color:#fff;border:1px solid #C8A45C;border-radius:999px;padding:.55rem .95rem;font-size:.85rem;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(5,15,30,.25)}'
     + '.a11y-toggle:hover{background:#132F55}'
-    + '.a11y-panel{position:absolute;bottom:3rem;inset-inline-start:0;background:#fff;color:#0F1C2E;border:1px solid #E6EAF0;border-radius:14px;padding:.5rem;display:flex;flex-direction:column;gap:.35rem;min-width:12rem;box-shadow:0 18px 40px rgba(5,15,30,.22)}'
+    + '.a11y-panel{position:absolute;bottom:3rem;inset-inline-start:0;max-width:calc(100vw - 2rem);box-sizing:border-box;background:#fff;color:#0F1C2E;border:1px solid #E6EAF0;border-radius:14px;padding:.5rem;display:flex;flex-direction:column;gap:.35rem;min-width:12rem;box-shadow:0 18px 40px rgba(5,15,30,.22)}'
     + '.a11y-panel[hidden]{display:none}'
     + '.a11y-panel button{min-height:44px;display:flex;align-items:center;background:#F3F5F9;border:1px solid #E1E6EE;border-radius:9px;padding:.5rem .7rem;font-size:.85rem;font-weight:700;color:#0F1C2E;cursor:pointer;text-align:start}'
     + '.a11y-panel button:hover{background:#E9EEF6}'
     // على الشاشات الصغيرة الزر العايم كان بيغطي سطر من النص. بقى شريط رفيع
     // بعرض الشاشة في آخرها، والصفحة بتحجز مساحته فمفيش نص بيتخبى تحته.
     + '@media (max-width:480px){'
-    + '.a11y{inset-inline:0;bottom:0;padding:.3rem .5rem;background:rgba(255,255,255,.97);border-top:1px solid #E6EAF0}'
-    + '.a11y-toggle{width:100%;border-radius:10px;padding:.45rem .7rem;font-size:.8rem;box-shadow:none}'
-    + '.a11y-panel{bottom:3.1rem;inset-inline:.4rem;min-width:0}'
+    + '.a11y{inset-inline:0;bottom:0;padding:.3rem .5rem;background:rgba(255,255,255,.97);border-top:1px solid #E6EAF0;max-width:100vw;box-sizing:border-box}'
+    + '.a11y-toggle{width:100%;max-width:100%;border-radius:10px;padding:.45rem .7rem;font-size:.8rem;box-shadow:none}'
+    + '.a11y-panel{position:fixed;left:.4rem;right:.4rem;bottom:3.1rem;min-width:0;max-width:calc(100vw - .8rem);max-height:60vh;overflow:auto;box-sizing:border-box}'
     + 'body{padding-bottom:3.4rem}'
     + '}'
     + '.a11y-panel button[aria-pressed="true"]{background:#0A1A33;color:#fff;border-color:#0A1A33}'
@@ -118,6 +118,11 @@
     + 'html[data-theme="dark"] .badge.pending,html[data-theme="dark"] .badge.pending *,html[data-theme="dark"] .notice.warn,html[data-theme="dark"] .notice.warn *,html[data-theme="dark"] .statusnote a,html[data-theme="dark"] .statusnote b,html[data-theme="dark"] .statusnote strong{color:#FFD400 !important}'
     + 'html[data-theme="dark"] [class*="warn"]:not(.btn):not(.badge.pending),html[data-theme="dark"] [class*="warn"] *{color:#FFD400 !important}'
     + 'html[data-theme="dark"] .skip{background-color:#FFD400 !important;color:#0B1220 !important;border-color:#FFD400 !important}'
+    // --navy2/--navy3 مستخدمين كخلفية في ٧٢ مكان (شريط الأعمدة والهيرو)، فمش بنقلب
+    // التوكن نفسه — بنلوّن العناصر اللي بتستخدمه كنص بس، ونسيب الخلفيات زي ما هي.
+    + 'html[data-theme="dark"] .lib h2,html[data-theme="dark"] .lib .art-h,html[data-theme="dark"] .art-h{color:#F5F8FC}'
+    + 'html[data-theme="dark"] .pillars,html[data-theme="dark"] .pillars-in{background-color:#101B33}'
+    + 'html[data-theme="dark"] .pillars a,html[data-theme="dark"] .pillars-in a{color:#E9EEF7}'
     + 'html[data-theme="dark"] .wa{background-color:#0B5F35 !important;color:#FFFFFF !important}'
     + 'html[data-theme="dark"] .tg{background-color:#12507A !important;color:#FFFFFF !important}'
     // التباين العالي: أسود/أبيض/أصفر فقط، بلا تدرجات ولا خلفيات صور.
