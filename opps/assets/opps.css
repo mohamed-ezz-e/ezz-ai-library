@@ -130,7 +130,7 @@ hr{border:0;border-top:var(--bw-1) solid var(--c-ink-150);margin:var(--sp-4) 0}
 .badge.expired{background:var(--bad-bg);color:var(--bad);border-color:rgba(176,58,58,.25)}
 .badge.pending{background:var(--warn-bg);color:var(--warn);border-color:rgba(180,121,26,.3)}
 .badge.soft{background:var(--c-ink-100);color:var(--text-strong);border-color:var(--c-ink-150)}
-.badge.gold{background:var(--gold-dim);color:var(--c-gold-700);border-color:var(--line)}
+.badge.gold{background:var(--gold-dim);color:var(--text-on-gold);border-color:var(--line)}
 .badge.src{background:var(--bg-surface);border-color:var(--c-ink-200);color:var(--text-strong)}
 
 /* ---------- opportunity card ---------- */

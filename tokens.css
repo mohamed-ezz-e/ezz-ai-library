@@ -105,6 +105,9 @@
   --text-gold: var(--c-gold-600);       /* ذهبي مقروء على الفاتح */
   --text-gold-on-dark: var(--c-gold-300);
   --text-link: var(--c-navy-700);
+  /* نص على خلفية ملوّنة — ممنوع يورّث color من الأب */
+  --text-on-gold: #1A1206;   /* على الذهبي #C8A45C = 7.6:1 */
+  --text-on-brand: #FFFFFF;  /* على ألوان القنوات (تليجرام 4.71:1 · فيسبوك 5.89:1 · يوتيوب 5.18:1) */
 
   --border: var(--c-ink-200);
   --border-subtle: var(--c-ink-150);
