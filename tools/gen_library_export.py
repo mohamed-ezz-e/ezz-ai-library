@@ -17,8 +17,15 @@ import json
 import os
 import sys
 
-FIELDS = ('id', 'name', 'sec', 'sub', 'url', 'license', 'added', 'checked', 'link', 'cost_class',
-          'cost_source', 'cost_evidence', 'cost_checked', 'cost_reason', 'tier_kind', 'card_required')
+# بطاقة المورد — ٢٢ حقلًا بترتيب المواصفة.
+# checked = فحص آلي للرابط (كل السجلات). human_reviewed_at = مراجعة بشرية فعلية
+# (٤ سجلات فقط اليوم، والباقي null — الرقم الحقيقي، مش مكمّل بشكل مصطنع).
+# tier_kind اتشال من التصدير بقرار ٢٦ ديسمبر؛ الحقل في البيانات ما اتلمسش.
+# الوصف العربي مش في التصدير (٢٢ حقل بالظبط): بيظهر على بطاقة الموقع نفسها.
+FIELDS = ('id', 'name', 'sec', 'sub', 'url', 'license', 'added', 'checked', 'link',
+          'cost_class', 'cost_source', 'cost_evidence', 'cost_checked', 'cost_reason',
+          'card_required', 'signup_required', 'works_in_egypt', 'commercial_use', 'needs_vpn',
+          'free_limits', 'arabic_support', 'human_reviewed_at')
 
 
 def build(root):
@@ -33,6 +40,10 @@ def build(root):
         if not c.get('cost_evidence') and c.get('cost_class_evidence'):
             c = dict(c)
             c['cost_evidence'] = c['cost_class_evidence']
+        c.setdefault('human_reviewed_at', c.get('reviewed_at'))
+        if 'arabic_support' not in c:
+            la = c.get('lang_ar')
+            c['arabic_support'] = None if not la else ('العربية' in la)
         for f in FIELDS:
             v = c.get(f)
             if v in ('', 'unknown', 'unrecorded'):
