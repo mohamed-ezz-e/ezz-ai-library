@@ -135,6 +135,7 @@ def build(root):
         pass
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    entries = []
     per_page = data_lastmods(root)
     # تاريخ آخر تعديل فعلي للصفحة (data/page_dates.json) بياخد الأولوية على
     # تاريخ البيانات: ده اللي بيتغير لما الصفحة نفسها تتغير.
@@ -157,15 +158,79 @@ def build(root):
         if lastmod:
             out.append('    <lastmod>%s</lastmod>' % lastmod)
         out.append('  </url>')
+        entries.append((page_url(rel), lastmod))
     out.append('</urlset>')
-    return '\n'.join(out) + '\n'
+    return '\n'.join(out) + '\n', entries
+
+
+# --- تقسيم الـsitemap -------------------------------------------------------
+# Google رجّع «تعذّر جلب الملف» على sitemap.xml (٤٦٥ رابط / ٥٤ ك.ب) رغم إنه
+# سليم حسب المواصفات. التقسيم بيدي ملفات أصغر (تحت ١٥٠ رابط) وبيوضّح أي جزء
+# بيرفضه الزاحف، وده اللي موصى بيه في sitemaps.org فوق ٥٠ ألف رابط/٥٠ ميجا.
+GROUPS = ('main', 'catalog', 'laws', 'edu-1', 'edu-2')
+
+
+def group_of(url):
+    path = url[len(BASE):] if url.startswith(BASE) else url
+    head = path.strip('/').split('/')[0]
+    if head == 'law':
+        return 'laws'
+    if head in ('catalog', 'lit', 'islamic'):
+        return 'catalog'
+    if head in ('life', 'assistants', 'opps', 'studies'):
+        return 'laws'
+    if head == 'edu':
+        return 'edu'      # بيتقسم بعد كده على ملفين
+    return 'main'
+
+
+def write_parts(root, entries):
+    """يكتب sitemap-index.xml + الملفات الجزئية، ويرجّع عدد الروابط في كل ملف."""
+    buckets = {g: [] for g in GROUPS}
+    edu = []
+    for url, lastmod in entries:
+        g = group_of(url)
+        if g == 'edu':
+            edu.append((url, lastmod))
+        else:
+            buckets[g].append((url, lastmod))
+    # التعليم أكبر من ١٥٠، فبيتقسم على ملفين
+    half = (len(edu) + 1) // 2
+    buckets['edu-1'] = edu[:half]
+    buckets['edu-2'] = edu[half:]
+    written = {}
+    for g in GROUPS:
+        items = buckets[g]
+        if not items:
+            continue
+        out = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        for url, lastmod in items:
+            out.append('  <url>')
+            out.append('    <loc>%s</loc>' % url)
+            if lastmod:
+                out.append('    <lastmod>%s</lastmod>' % lastmod)
+            out.append('  </url>')
+        out.append('</urlset>')
+        name = 'sitemap-%s.xml' % g
+        open(os.path.join(root, name), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+        written[name] = len(items)
+    idx = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for name in written:
+        idx.append('  <sitemap>')
+        idx.append('    <loc>%s/%s</loc>' % (BASE, name))
+        idx.append('  </sitemap>')
+    idx.append('</sitemapindex>')
+    open(os.path.join(root, 'sitemap-index.xml'), 'w', encoding='utf-8').write('\n'.join(idx) + '\n')
+    return written
 
 
 def main(argv):
     check = '--check' in argv
     root = [a for a in argv[1:] if not a.startswith('--')]
     root = root[0] if root else '.'
-    xml = build(root)
+    xml, entries = build(root)
     path = os.path.join(root, 'sitemap.xml')
     if check:
         try:
@@ -178,7 +243,10 @@ def main(argv):
         print('PASS  sitemap.xml is up to date')
         return 0
     open(path, 'w', encoding='utf-8').write(xml)
-    print('wrote %s (%d urls)' % (path, xml.count('<loc>')))
+    parts = write_parts(root, entries)
+    print('wrote %s (%d urls) + sitemap-index.xml' % (path, xml.count('<loc>')))
+    for name, n in parts.items():
+        print('  %-22s %d urls' % (name, n))
     return 0
 
 
