@@ -42,12 +42,48 @@ def snapshot(root='.'):
     return out
 
 
+STEP_RE = re.compile(r'\brc=-?\d+\b')
+FAIL_RE = re.compile(r'\brc=[1-9]\d*\b')
+
+
+def failing_blocks(stdout, keep=8):
+    """يرجّع بلوك قصير لكل خطوة فشلت: سطرها + اللي طبعته بعده.
+
+    chain.py بيطبع سطر لكل خطوة (rc=…) وبعد سطر الفشل بيطبع آخر ٤٠٠ حرف من
+    stderr، فالقص من سطر الفشل لحد أول سطر rc=… اللي بعده بيجيب السبب كامل
+    من غير ما اللوج كله يتقص في واجهة CI.
+    """
+    lines = (stdout or '').splitlines()
+    out, i = [], 0
+    while i < len(lines):
+        if FAIL_RE.search(lines[i]):
+            block = [lines[i]]
+            j = i + 1
+            while j < len(lines) and not STEP_RE.search(lines[j]) and len(block) < keep:
+                block.append(lines[j])
+                j += 1
+            out.append('\n'.join(block))
+            i = j
+        else:
+            i += 1
+    return out
+
+
 def run_chain():
     r = subprocess.run([sys.executable, 'tools/chain.py'], capture_output=True, text=True)
     if r.returncode != 0:
-        print('FAIL: chain.py نفسه فشل')
-        print((r.stdout or '')[-1500:])
-        print((r.stderr or '')[-1500:])
+        blocks = failing_blocks(r.stdout)
+        print('FAIL: chain.py خرج بكود %d' % r.returncode)
+        print((r.stdout or '')[-800:])
+        print('===== الخطوات اللي فشلت =====')
+        if blocks:
+            for b in blocks:
+                print(b)
+        else:
+            print('مفيش سطر rc≠0 — الأداة وقعت باستثناء قبل ما تطبع سطر الخطوة.')
+            print((r.stderr or '')[-1200:])
+        print('===== آخر stderr =====')
+        print((r.stderr or '')[-600:])
         sys.exit(1)
 
 
