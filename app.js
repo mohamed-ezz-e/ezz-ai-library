@@ -130,6 +130,7 @@
       '<div class="rcard-foot"><a class="btn btn-primary js-open" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">فتح المصدر ↗</a>' +
       (r.arch ? '<a class="btn btn-arch" href="' + esc(r.arch) + '" target="_blank" rel="noopener noreferrer" title="نسخة محفوظة على أرشيف الإنترنت">نسخة مؤرشفة</a>' : '') +
       '<button class="wa" type="button" data-wa-name="' + esc(r.n) + '" data-wa-url="' + esc(r.u) + '" aria-label="مشاركة على واتساب">واتساب</button>' +
+      '<button class="tg" type="button" data-tg-name="' + esc(r.n) + '" data-tg-url="' + esc(r.u) + '" aria-label="مشاركة على تليجرام">تليجرام</button>' +
       '<button class="fav" type="button" aria-pressed="' + (isFav(r.id) ? 'true' : 'false') + '" aria-label="إضافة للمفضلة" data-fav="' + esc(r.id) + '">★</button></div></article>';
   }
   document.addEventListener('click', function (e) {
@@ -137,6 +138,14 @@
     if (!b) return;
     var msg = b.getAttribute('data-wa-name') + '\n' + b.getAttribute('data-wa-url') + '\nمن مكتبة عز: https://ezz-library.pages.dev';
     window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.tg');
+    if (!t) return;
+    var name = t.getAttribute('data-tg-name') || document.title;
+    var url = t.getAttribute('data-tg-url') || location.href;
+    var text = name + '\nمن مكتبة عز للذكاء الاصطناعي — ' + location.origin;
+    window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank', 'noopener');
   });
 
   function renderCards(el, list) {
