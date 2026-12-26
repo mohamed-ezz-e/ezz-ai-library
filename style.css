@@ -209,7 +209,7 @@ body[data-page="home"] .hero{background:linear-gradient(160deg,var(--c-navy-800)
 body[data-page="home"] .hero h1{font-size:clamp(var(--fs-32),4.4vw,var(--fs-40));margin:var(--sp-3) 0 var(--sp-1)}
 .h1en{margin:0 0 var(--sp-4);font-size:clamp(var(--fs-16),2vw,var(--fs-24));font-weight:800;color:var(--text-gold);letter-spacing:.05em;direction:ltr}
 body[data-page="home"] .tagline{margin:0 0 var(--sp-1);font-size:clamp(var(--fs-16),1.9vw,var(--fs-20));color:var(--c-ink-200)}
-.tagline .en-sub{display:block;font-size:var(--fs-12);font-weight:600;color:var(--c-ink-500);letter-spacing:.05em;direction:ltr;margin-top:var(--sp-1)}
+.tagline .en-sub{display:block;font-size:var(--fs-12);font-weight:600;color:var(--c-ink-300);letter-spacing:.05em;direction:ltr;margin-top:var(--sp-1)}
 body[data-page="home"] .sub{max-width:660px;margin:.6rem auto 1.6rem;font-size:var(--fs-14);line-height:1.9;color:var(--c-ink-300)}
 body[data-page="home"] .stats{margin-top:var(--sp-6);gap:0}
 body[data-page="home"] .stat{padding:0 var(--sp-6);border-inline-end:var(--bw-1) solid rgba(255,255,255,.10);min-width:0}
@@ -217,7 +217,7 @@ body[data-page="home"] .stat:last-child{border-inline-end:0}
 body[data-page="home"] .stat b{font-size:var(--fs-32);color:var(--c-white)}
 body[data-page="home"] .stat b i{font-style:normal;color:var(--gold-2)}
 body[data-page="home"] .stat span{font-size:var(--fs-12);font-weight:700;color:var(--c-ink-300)}
-body[data-page="home"] .stat span em{display:block;font-style:normal;font-size:var(--fs-12);font-weight:600;color:var(--c-ink-500);direction:ltr;letter-spacing:.03em;margin-top:var(--sp-1)}
+body[data-page="home"] .stat span em{display:block;font-style:normal;font-size:var(--fs-12);font-weight:600;color:var(--c-ink-300);direction:ltr;letter-spacing:.03em;margin-top:var(--sp-1)}
 @media (max-width:560px){
   body[data-page="home"] .hero{padding:var(--sp-6) 0 var(--sp-6)}
   body[data-page="home"] .stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4) var(--sp-2);margin-top:var(--sp-5)}
