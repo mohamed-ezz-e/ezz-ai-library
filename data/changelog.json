@@ -4,9 +4,20 @@
  "days": [
   {
    "date": "2026-12-26",
-   "count": 1,
-   "in_library": 0,
+   "count": 4,
+   "in_library": 3,
    "items": [
+    {
+     "id": "DEV-119",
+     "name": "أوبن سيز",
+     "en": "OpenSees",
+     "url": "https://opensees.berkeley.edu/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "هندسة وعلوم تطبيقية",
+     "cost": "مجاني",
+     "lib": true
+    },
     {
      "id": "HLTH-21",
      "name": "منصة بيانات منظمة الصحة العالمية",
@@ -17,6 +28,28 @@
      "sub": "مصادر صحية موثوقة",
      "cost": "مجاني",
      "lib": false
+    },
+    {
+     "id": "PROD-51",
+     "name": "قوالب نوشن",
+     "en": "Notion Templates",
+     "url": "https://www.notion.com/templates",
+     "sec": "PROD",
+     "secn": 20,
+     "sub": "قوالب المشروعات",
+     "cost": "مجاني جزئيًا",
+     "lib": true
+    },
+    {
+     "id": "PROD-52",
+     "name": "فوكس ميت",
+     "en": "Focusmate",
+     "url": "https://www.focusmate.com/",
+     "sec": "PROD",
+     "secn": 20,
+     "sub": "مصادر القسم",
+     "cost": "مجاني جزئيًا",
+     "lib": true
     }
    ]
   },

@@ -8,37 +8,37 @@
     "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
   "library": {
-    "resources": 772,
+    "resources": 775,
     "sections": 13,
     "subcategories": 122,
-    "free_count": 770,
+    "free_count": 773,
     "paid_count": 2,
     "unknown_cost_count": 0,
     "free_share": 99,
-    "free_basis_ar": "٧٧٠ من ٧٧٢ موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ و٢ مدفوع و٠ غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها.",
+    "free_basis_ar": "٧٧٣ من ٧٧٥ موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ و٢ مدفوع و٠ غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها.",
     "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٣ مكتبة متخصصة",
     "updated": "2026-12-20",
     "ui_sections": 17,
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 1305,
+    "records": 1308,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 1180,
+    "verified": 1183,
     "checked": 125,
     "pending_links": 54,
-    "link_works": 1276,
+    "link_works": 1279,
     "link_review": 28,
     "link_down": 1,
-    "cost_free": 824,
-    "cost_free_partial": 337,
+    "cost_free": 825,
+    "cost_free_partial": 339,
     "cost_paid": 30,
     "cost_conditional": 12,
     "cost_unknown": 102,
-    "cost_class_unknown": 840,
+    "cost_class_unknown": 843,
     "cost_raw_unknown": 102,
     "scope_ar": "الفهرس الشامل: تعليم وتدريب ومنح ووظائف وقانون واستثمار في ٢٦ قسمًا",
     "built": "2026-12-15",
@@ -71,10 +71,10 @@
     "scope_ar": "مكتبة الأدب والفكر والثقافة والإبداع: أعمال ومصادر أدبية وثقافية بلغات العالم"
   },
   "reconcile": {
-    "library_resources": 772,
-    "catalog_records": 1305,
-    "catalog_distinct_links": 1285,
-    "exact_link_matches": 768,
+    "library_resources": 775,
+    "catalog_records": 1308,
+    "catalog_distinct_links": 1288,
+    "exact_link_matches": 771,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
       "سمارت شيت للتقارير",
@@ -85,14 +85,14 @@
     "library_only": 0,
     "catalog_only": 518,
     "catalog_only_entries": 533,
-    "shared_link_groups": 21,
+    "shared_link_groups": 22,
     "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
   },
   "pulse": {
     "window_start": "2026-12-20",
     "window_end": "2026-12-26",
-    "added_7d": 494,
+    "added_7d": 497,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
@@ -113,7 +113,7 @@
   },
   "libraries": {
     "count": 17,
-    "resources": 1081,
+    "resources": 1084,
     "subcategories": 154,
     "note_ar": "١٧ مكتبة: ١٣ مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
     "breakdown": [
@@ -121,7 +121,7 @@
         "id": "core",
         "name_ar": "المكتبات الأساسية",
         "libraries": 13,
-        "resources": 772,
+        "resources": 775,
         "subcategories": 122,
         "source": "data/canonical.json"
       },
