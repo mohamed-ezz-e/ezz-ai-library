@@ -96,7 +96,7 @@
       ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener nofollow">'+esc(r.url_label||r.url.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a>'
       : '<span>النص الكامل داخل المكتبة القانونية، بلا رابط خارجي</span>';
     var more=[];
-    more.push('<div><dt>الجهة المقدمة</dt><dd>'+(r.provider?esc(r.provider):'<span style="color:#8A5D0A">لم تُسجَّل بعد</span>')+'</dd></div>');
+    more.push('<div><dt>الجهة المقدمة</dt><dd>'+(r.provider?esc(r.provider):'<span style="color:var(--text-gold)">لم تُسجَّل بعد</span>')+'</dd></div>');
     if(r.accr) more.push('<div><dt>الجهة والاعتماد</dt><dd>'+esc(r.accr)+'</dd></div>');
     more.push('<div><dt>الوسوم</dt><dd>'+((r.tags&&r.tags.length)?r.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join(' '):'—')+'</dd></div>');
     if(r.terms) more.push('<div><dt>التقديم والشروط</dt><dd>'+esc(r.terms)+'</dd></div>');
