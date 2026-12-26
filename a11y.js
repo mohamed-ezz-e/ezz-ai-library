@@ -252,13 +252,21 @@
     var els = document.querySelectorAll('.btn, .btn-primary, .btn-gold, button, a.btn, .copy, .pf-box button');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
-      if (!dark) { el.style.removeProperty('color'); continue; }
-      var light = isLightBg(el);
+      var light = dark ? isLightBg(el) : null;
+      // أي حالة غير مؤكدة (شفاف، لسه الستايلات ماستقرّتش، ثيم فاتح) بنشيل اللون المضمّن
+      // عشان قواعد الصفحة والثيم تشتغل، ومايفضلش لون داكن عالق على خلفية غامقة.
       if (light === true) { el.style.setProperty('color', DARK, 'important'); }
-      else if (light === false) { el.style.removeProperty('color'); }
+      else { el.style.removeProperty('color'); }
     }
   }
-  function schedule() { if (window.requestAnimationFrame) requestAnimationFrame(run); else setTimeout(run, 16); }
+  function schedule() {
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(function () { requestAnimationFrame(run); });
+    } else { setTimeout(run, 16); }
+    // الستايلات (وأي حقن من a11y نفسها) بتستقر بعد أول فريم، فبنعيد التقييم كام مرة
+    // بدل ما نسيب لون مضمّن اتحسب على خلفية قديمة.
+    setTimeout(run, 60); setTimeout(run, 250); setTimeout(run, 800);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
   else schedule();
   new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-hc'] });
