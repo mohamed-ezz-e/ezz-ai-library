@@ -77,8 +77,13 @@ for f in glob.glob('catalog/s/*.html'):
     rev += t.count('badge-review')
     dn += t.count('badge-down')
 bad = []
-if rev != st.get('link_review'):
-    bad.append('badge-review=%d وstats.link_review=%s' % (rev, st.get('link_review')))
+# الشارة «قيد المراجعة» بتتحسب على السجلات اللي ليها رابط خارجي + اللي نصّه جوّه المكتبة
+# بلا رابط (دول شارتهم عن حالة نشر النص، مش عن رابط). الأرقام في stats مقسومة للاتنين.
+# الشارة بتتحسب على كل السجلات (سجل رابطه داخلي ونصّه لسه مش منشور بياخد «قيد المراجعة»
+# برضه)، فالمقارنة بـreview_badges مش بـlink_review اللي محسوب على الروابط الخارجية بس.
+rev_expected = st.get('review_badges')
+if rev != rev_expected:
+    bad.append('badge-review=%d وstats.review_badges=%s' % (rev, rev_expected))
 if dn != st.get('link_down'):
     bad.append('badge-down=%d وstats.link_down=%s' % (dn, st.get('link_down')))
 if bad:
