@@ -164,8 +164,11 @@ def main(argv):
 
     if '--apply' in argv:
         if not cfg.get('enabled'):
-            print('::error::النشر الفعلي مقفول — data/telegram_feed.json فيها enabled=false')
-            return 1
+            # النشر مقفول بمفتاح في data/telegram_feed.json. ده تخطي مقصود، مش فشل:
+            # لو خرجنا بكود خطأ، الوركفلو كله بيموت قبل خطوة «Post the due slot»
+            # وسلوتات تيليجرام ماتنزلش — وده اللي حصل يوم ٢٦ ديسمبر.
+            print('النشر الفعلي مقفول — data/telegram_feed.json فيها enabled=false · تخطي')
+            return 0
         due = [s for s in SLOTS if now.strftime('%H:%M') >= s]
         if not due or not new:
             print('مفيش موعد مستحق أو مفيش سجل جديد')
