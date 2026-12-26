@@ -260,7 +260,7 @@ html[lang="en"] .pband-a p,html[lang="en"] .pband-m{direction:ltr;text-align:sta
 /* rating */
 .rate-card{background:linear-gradient(135deg,#0E2444,#0A1A33);color:#fff;border-radius:20px;padding:2.1rem 2.4rem;display:flex;align-items:center;justify-content:space-between;gap:2.5rem;flex-wrap:wrap}
 .rate-copy h2{margin:0;font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:900}
-.rate-copy h2 span{display:block;font-size:.7rem;font-weight:700;color:#8A6D1F;letter-spacing:.1em;direction:ltr;margin-top:.35rem}
+.rate-copy h2 span{display:block;font-size:.7rem;font-weight:700;color:#C8A45C;letter-spacing:.1em;direction:ltr;margin-top:.35rem}
 .rate-copy p{margin:.7rem 0 0;font-size:.82rem;line-height:1.85;color:#A9BBD2;max-width:520px}
 .rate-copy p em{display:block;font-style:normal;font-size:.7rem;color:#7E94AE;direction:ltr;text-align:right;margin-top:.35rem}
 .rate-side{flex:0 1 420px;min-width:280px}
@@ -268,7 +268,8 @@ html[lang="en"] .pband-a p,html[lang="en"] .pband-m{direction:ltr;text-align:sta
 .rate-card .panel.sync strong{color:#fff;font-size:.9rem}
 .rate-card .panel.sync .muted{color:#A9BAD1}
 .rate-card #rateStars{display:flex;gap:.5rem;direction:ltr;justify-content:center}
-.rate-card #rateStars .btn{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(200,164,92,.35);color:var(--gold-2);font-size:1.25rem;padding:0;line-height:1}
+/* P1-10: خلفية مصمتة بدل الشفافة + ذهبي أفتح، فالتباين مقاس ومش معتمد على تدرّج */
+.rate-card #rateStars .btn{width:46px;height:46px;border-radius:12px;background:#0E2444;border:1px solid rgba(200,164,92,.55);color:#F2DCA8;font-size:1.25rem;padding:0;line-height:1}
 .rate-card #rateStars .btn:hover{background:rgba(200,164,92,.2);border-color:var(--gold)}
 .rate-cap{margin:.55rem 0 0;font-size:.66rem;color:#8FA4BE;font-weight:700;text-align:center}
 @media (max-width:820px){.rate-card{padding:1.4rem;gap:1.4rem}.rate-side{flex:1 1 100%}}
@@ -381,7 +382,8 @@ body[data-page="report"] .panel.sync{display:block;max-width:720px;margin-inline
   margin: 6px 0 14px;
   font-weight: 700;
 }
-.today-new a { color: #d4af37; }
+/* P1-10: كان #d4af37 على أبيض = ٢.١:١ — بقى ٤.٩:١ */
+.today-new a { color: #8A6D1F; }
 
 /* أهداف اللمس (P0): ٣ مقاسات بس — ٤٨ أساسي · ٤٤ صغير · ٣٨ نصي.
    حشو أفقي ١٥px ونصف قطر ١٠px في التلاتة. */
