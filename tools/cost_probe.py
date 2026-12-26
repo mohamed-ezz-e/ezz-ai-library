@@ -118,7 +118,7 @@ def main(argv):
         print('نسبة الإصابة: %d/%d' % (got, len(res) or 1))
         return 0
 
-    limit = 25
+    limit = 60
     if '--limit' in argv:
         limit = int(argv[argv.index('--limit') + 1])
 
@@ -148,7 +148,11 @@ def main(argv):
         rec = {'date': today, 'url': url}
         r = robots_ok(url)
         if r is False:
-            rec.update(status='robots', reason='ممنوع بالـrobots')
+            rec.update(status='robots', reason='robots-disallowed')
+            c['cost_reason'] = 'robots-disallowed'
+            st['results'][eid] = rec
+            done += 1
+            continue
         else:
             try:
                 final, html = fetch(url)
@@ -171,7 +175,8 @@ def main(argv):
                     c['cost_checked'] = today
                     rec.update(status='no_price', reason='مفيش جملة تسعير في الصفحة')
             except urllib.error.HTTPError as e:
-                rec.update(status='blocked', code=e.code, reason='HTTP %d' % e.code)
+                rec.update(status='blocked', code=e.code, reason='HTTP %d' % e.code,
+                           retry_after=time.strftime('%Y-%m-%d', time.localtime(time.time() + 3 * 86400)))
                 c['cost_reason'] = 'الصفحة ردت %d — غير متحقق' % e.code
                 c['cost_checked'] = today
             except Exception as e:

@@ -54,7 +54,15 @@
   "www.notta.ai": "2026-12-26",
   "ourworldindata.org": "2026-12-26",
   "www.kaggle.com": "2026-12-26",
-  "julius.ai": "2026-12-26"
+  "julius.ai": "2026-12-26",
+  "gamma.app": "2026-12-26",
+  "tome.app": "2026-12-26",
+  "www.napkin.ai": "2026-12-26",
+  "elicit.com": "2026-12-26",
+  "gptzero.me": "2026-12-26",
+  "www.researchrabbit.ai": "2026-12-26",
+  "typeset.io": "2026-12-26",
+  "consensus.app": "2026-12-26"
  },
  "results": {
   "AI-0001": {
@@ -62,7 +70,8 @@
    "url": "https://www.perplexity.ai/",
    "status": "blocked",
    "code": 403,
-   "reason": "HTTP 403"
+   "reason": "HTTP 403",
+   "retry_after": "2026-12-29"
   },
   "AI-0002": {
    "date": "2026-12-26",
@@ -80,7 +89,7 @@
    "date": "2026-12-26",
    "url": "https://chatgpt.com/",
    "status": "robots",
-   "reason": "ممنوع بالـrobots"
+   "reason": "robots-disallowed"
   },
   "AI-0005": {
    "date": "2026-12-26",
@@ -92,7 +101,7 @@
    "date": "2026-12-26",
    "url": "https://poe.com",
    "status": "robots",
-   "reason": "ممنوع بالـrobots"
+   "reason": "robots-disallowed"
   },
   "AI-0007": {
    "date": "2026-12-26",
@@ -117,7 +126,8 @@
    "url": "https://claude.ai",
    "status": "blocked",
    "code": 403,
-   "reason": "HTTP 403"
+   "reason": "HTTP 403",
+   "retry_after": "2026-12-29"
   },
   "AI-0011": {
    "date": "2026-12-26",
@@ -174,7 +184,8 @@
    "url": "https://quillbot.com",
    "status": "blocked",
    "code": 403,
-   "reason": "HTTP 403"
+   "reason": "HTTP 403",
+   "retry_after": "2026-12-29"
   },
   "AI-0021": {
    "date": "2026-12-26",
@@ -187,13 +198,14 @@
    "url": "https://leonardo.ai/",
    "status": "blocked",
    "code": 403,
-   "reason": "HTTP 403"
+   "reason": "HTTP 403",
+   "retry_after": "2026-12-29"
   },
   "AI-0023": {
    "date": "2026-12-26",
    "url": "https://firefly.adobe.com/",
    "status": "robots",
-   "reason": "ممنوع بالـrobots"
+   "reason": "robots-disallowed"
   },
   "AI-0024": {
    "date": "2026-12-26",
@@ -422,6 +434,60 @@
   "AI-0068": {
    "date": "2026-12-26",
    "url": "https://julius.ai/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-0069": {
+   "date": "2026-12-26",
+   "url": "https://gamma.app/",
+   "status": "blocked",
+   "code": 403,
+   "reason": "HTTP 403",
+   "retry_after": "2026-12-29"
+  },
+  "AI-0070": {
+   "date": "2026-12-26",
+   "url": "https://tome.app",
+   "status": "blocked",
+   "code": 404,
+   "reason": "HTTP 404",
+   "retry_after": "2026-12-29"
+  },
+  "AI-0071": {
+   "date": "2026-12-26",
+   "url": "https://www.napkin.ai",
+   "status": "evidence",
+   "cls": "paid",
+   "quote": "DOC, PDF, HTML, and MD - and unlimited PNG and PDF exports. Paid plans (Plus and Pro) unlock more AI credits and features like PP",
+   "source": "https://www.napkin.ai"
+  },
+  "AI-0072": {
+   "date": "2026-12-26",
+   "url": "https://elicit.com/",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "AI-0073": {
+   "date": "2026-12-26",
+   "url": "https://gptzero.me/",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "AI-0074": {
+   "date": "2026-12-26",
+   "url": "https://www.researchrabbit.ai/",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "AI-0075": {
+   "date": "2026-12-26",
+   "url": "https://typeset.io",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-0076": {
+   "date": "2026-12-26",
+   "url": "https://consensus.app/",
    "status": "no_price",
    "reason": "مفيش جملة تسعير في الصفحة"
   }

@@ -3655,7 +3655,8 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "robots-disallowed"
     },
     "library": {
      "id": "chatgpt-com",
@@ -3798,7 +3799,8 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-25",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "robots-disallowed"
     },
     "library": {
      "id": "poe-com",
@@ -5030,7 +5032,8 @@
      "evidence_date": "2026-12-24",
      "evidence_status": "200",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "robots-disallowed"
     },
     "library": {
      "id": "firefly-adobe-com",
@@ -8025,7 +8028,9 @@
      "evidence_url": "https://web.archive.org/web/20261222193153/https://gamma.app/",
      "evidence_date": "2026-12-22",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة ردت 403 — غير متحقق",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "gamma-app",
@@ -8099,7 +8104,9 @@
      "evidence_url": "https://web.archive.org/web/20250607075715/https://tome.app/",
      "evidence_date": "2025-06-07",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة ردت 404 — غير متحقق",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "tome-app",
@@ -8171,7 +8178,10 @@
      "evidence_url": "https://web.archive.org/web/20261222055448/https://www.napkin.ai/",
      "evidence_date": "2026-12-22",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "paid",
+     "cost_source": "https://www.napkin.ai",
+     "cost_evidence": "DOC, PDF, HTML, and MD - and unlimited PNG and PDF exports. Paid plans (Plus and Pro) unlock more AI credits and features like PP",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "napkin-ai",
@@ -8243,7 +8253,10 @@
      "evidence_url": "https://web.archive.org/web/20261225101208/https://elicit.com/",
      "evidence_date": "2026-12-25",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://elicit.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "elicit-com",
@@ -8315,7 +8328,10 @@
      "evidence_url": "https://web.archive.org/web/20261225140745/https://gptzero.me/",
      "evidence_date": "2026-12-25",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://gptzero.me/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "gptzero-me",
@@ -8387,7 +8403,10 @@
      "evidence_url": "https://web.archive.org/web/20261219071955/https://www.researchrabbit.ai/",
      "evidence_date": "2026-12-19",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://www.researchrabbit.ai/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "researchrabbit-ai",
@@ -8456,7 +8475,10 @@
      "evidence_checked": "2026-12-25",
      "evidence_status": "202",
      "evidence_weak": "202",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://scispace.com/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "typeset-io",
@@ -8528,7 +8550,10 @@
      "evidence_url": "https://web.archive.org/web/20261223021033/https://consensus.app/",
      "evidence_date": "2026-12-23",
      "evidence_status": "200",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://consensus.app/",
+     "cost_checked": "2026-12-26"
     },
     "library": {
      "id": "consensus-app",
