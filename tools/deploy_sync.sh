@@ -6,9 +6,10 @@ SRC="${1:-.}"
 DST="${2:-/workspace/deploy}"
 rsync -a -c --delete --exclude='.git' "$SRC"/ "$DST"/
 # ١) مجلدات مش محتوى
-for d in tools opps/tools .github docs tests; do rm -rf "$DST/$d"; done
+for d in tools opps/tools .github docs tests firebase; do rm -rf "$DST/$d"; done
 # ٢) ملفات مرجعية في الجذر
-find "$DST" -maxdepth 1 -type f \( -name '*.md' -o -name '*.yml' -o -name '*.yaml' -o -name '*.py' \) -delete
+find "$DST" -maxdepth 1 -type f \( -name '*.md' -o -name '*.yml' -o -name '*.yaml' -o -name '*.py' \
+     -o -name 'firebase.json' -o -name '*.rules' -o -name '.firebaserc' \) -delete
 # ٣) بيانات: امسح كل data/*.json و*.csv اللي مش في القائمة
 python3 - "$DST" "$SRC/tools/deploy_allow.txt" <<'PY'
 import os, sys, fnmatch
