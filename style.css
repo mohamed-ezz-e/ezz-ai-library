@@ -269,7 +269,7 @@ html[lang="en"] .pband-a p,html[lang="en"] .pband-m{direction:ltr;text-align:sta
 .rate-side{flex:0 1 420px;min-width:280px}
 .rate-card .panel.sync{background:transparent;border:0;box-shadow:none;padding:0;margin:0;color:var(--text-on-dark);justify-content:center;text-align:center}
 .rate-card .panel.sync strong{color:var(--text-on-dark);font-size:var(--fs-14)}
-html[data-theme="dark"] .rate-card .panel.sync .muted{color:var(--c-ink-300)}
+.rate-card .panel.sync .muted{color:var(--c-ink-300)}
 .rate-card #rateStars{display:flex;gap:var(--sp-2);direction:ltr;justify-content:center}
 /* P1-10: خلفية مصمتة بدل الشفافة + ذهبي أفتح، فالتباين مقاس ومش معتمد على تدرّج */
 .rate-card #rateStars .btn{width:46px;height:46px;border-radius:var(--r-lg);background:var(--c-navy-700);border:var(--bw-1) solid rgba(200,164,92,.55);color:var(--c-gold-200);font-size:var(--fs-20);padding:0;line-height:1}
