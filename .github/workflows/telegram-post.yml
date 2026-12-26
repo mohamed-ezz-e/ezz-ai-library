@@ -137,6 +137,17 @@ jobs:
           git commit -q -m "video: نشر $DATE/$SLOT (message_id=$MID)"
           git push -q origin HEAD:main
 
+      # منشورات الـfeed المجدولة (٤ في اليوم). النشر مقفول لحد data/telegram_feed.json enabled=true.
+      - name: منشورات الـfeed المجدولة
+        if: github.event_name == 'schedule'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
+        run: |
+          set -euo pipefail
+          python3 tools/feed_to_telegram.py --dry-run --sample 3
+          python3 tools/feed_to_telegram.py --apply
+
       - name: Post the due slot
         if: inputs.video_url == ''
         env:
