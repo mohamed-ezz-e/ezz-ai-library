@@ -516,10 +516,17 @@
   var b="https://abacus.jasoncameron.dev/hit/ezz-ai-library/",d=new Date(),p=function(n){return(n<10?"0":"")+n},
       k="d"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()),
       hit=function(x){try{fetch(b+x,{cache:"no-store"});}catch(e){}};
-  hit("total");hit(k);
-  var slug=location.pathname.replace(/^.*\/ezz-ai-library\//,"").replace(/index\.html$/,"")
-             .replace(/\.html$/,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase()||"home";
-  hit("p-"+slug);
+  /* إعداد الفلتر: التحميل مايتحسبش غير لو الصفحة ظاهرة والزائر قعد DWELL_MS على الأقل.
+     السبب: الفحوصات بمتصفح حقيقي وإعادة التحميل السريعة كانت بتتحسب «تحميل صفحة» وهي مش زيارة. */
+  var DWELL_MS=3000;
+  var countNow=function(){
+    if(document.visibilityState!=="visible")return;
+    hit("total");hit(k);
+    var slug=location.pathname.replace(/^.*\/ezz-ai-library\//,"").replace(/index\.html$/,"")
+               .replace(/\.html$/,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase()||"home";
+    hit("p-"+slug);
+  };
+  setTimeout(countNow,DWELL_MS);
   document.addEventListener("click",function(ev){
     var t=ev.target;
     while(t&&t!==document){
