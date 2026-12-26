@@ -6,8 +6,8 @@
   "status_verified_at": "2026-12-26"
  },
  "_open": {
-  "agent_id": "مفيش معرّفات وكلاء في المستودع — كلها null لحد ما تُسجل",
-  "last_output": "مش مقيس لكل دور لسه؛ تاريخ آخر قياس للحالة موجود في _sources.status_verified_at",
+  "agent_id": "مستني خريطة الدور ← الوكيل من المشرف؛ اللي مش معروف يفضل null",
+  "last_output": "اتحطّ تاريخ آخر قياس (verified_at) لكل دور لحد ما يبدأ التحديث اليومي بمخرج منفصل لكل دور",
   "output_type": "مشتق بقاعدة نصية من عمود outputs في team_roles.json (لينك/رقم/ملف) — مش تصنيف يدوي"
  },
  "count": 31,
@@ -19,7 +19,7 @@
    "lane": "الإدارة العليا — محرك التنسيق",
    "plan_item": "جدولة، منع تعارض، سقف يومي ٢٥، تقارير، إيقاف المخالف",
    "output_type": "رقم",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -37,7 +37,7 @@
    "lane": "البحث والمحتوى — محرك الاكتشاف",
    "plan_item": "دفعة `data/*_batch_*.json` جاهزة للمراجعة",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -53,7 +53,7 @@
    "lane": "البحث والمحتوى — محرك الاكتشاف",
    "plan_item": "دفعة مرشحين عربية",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -69,7 +69,7 @@
    "lane": "البحث والمحتوى — محرك الاكتشاف",
    "plan_item": "بطاقات مصنّفة بالتكلفة",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -85,7 +85,7 @@
    "lane": "البحث والمحتوى — محرك الكتالوج",
    "plan_item": "canonical محدّث + views + إحصاءات + تقييم ١٠٠",
    "output_type": "رقم",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -103,7 +103,7 @@
    "lane": "البحث والمحتوى — محرك الاكتشاف",
    "plan_item": "اقتراح قسم جديد + تقييم فائدة",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -118,7 +118,7 @@
    "lane": "البحث والمحتوى — محرك الكتالوج",
    "plan_item": "صفحات تعليمية وبطاقات",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "متوقف",
    "status_raw": "missing",
    "evidence_found": [],
@@ -131,7 +131,7 @@
    "lane": "البحث والمحتوى — محرك الاكتشاف",
    "plan_item": "بطاقات فرص + فحص روابط",
    "output_type": "لينك",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -148,7 +148,7 @@
    "lane": "الجودة والأمان — محرك التحقق",
    "plan_item": "بطاقة بتاريخ تحقق وحالة رابط",
    "output_type": "لينك",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -165,7 +165,7 @@
    "lane": "الجودة والأمان — محرك التحقق",
    "plan_item": "بلاغ بالروابط المكسورة + حالة رابط محدثة",
    "output_type": "لينك",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -181,7 +181,7 @@
    "lane": "الجودة والأمان — محرك التحقق",
    "plan_item": "بلاغ أمني",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -197,7 +197,7 @@
    "lane": "الجودة والأمان — محرك التحقق",
    "plan_item": "تسجيل الترخيص/شروط الاستخدام",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -213,7 +213,7 @@
    "lane": "الجودة والأمان — محرك التحقق",
    "plan_item": "منع نشر إصدار ناقص",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -229,7 +229,7 @@
    "lane": "الجودة والأمان — محرك التحقق",
    "plan_item": "سياسة خصوصية مطابقة للكود",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -244,7 +244,7 @@
    "lane": "التطوير والتشغيل — محرك النشر",
    "plan_item": "فرع + PR + اختبار",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "متوقف",
    "status_raw": "missing",
    "evidence_found": [],
@@ -257,7 +257,7 @@
    "lane": "التطوير والتشغيل — محرك الواجهة",
    "plan_item": "تحسين واجهة",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "متوقف",
    "status_raw": "missing",
    "evidence_found": [],
@@ -270,7 +270,7 @@
    "lane": "التطوير والتشغيل — محرك الواجهة",
    "plan_item": "تقرير Core Web Vitals",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -285,7 +285,7 @@
    "lane": "التطوير والتشغيل — محرك الواجهة",
    "plan_item": "بلاغ بنقص الإتاحة",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -301,7 +301,7 @@
    "lane": "التطوير والتشغيل — محرك النشر",
    "plan_item": "أرشيف يومي + snapshot أسبوعي",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -316,7 +316,7 @@
    "lane": "التطوير والتشغيل — محرك النشر",
    "plan_item": "نشر الموقع",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -332,7 +332,7 @@
    "lane": "النشر والانتشار — محرك النشر",
    "plan_item": "sitemap + JSON-LD + بطاقات في HTML + canonical",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -349,7 +349,7 @@
    "lane": "النشر والانتشار — محرك التواصل",
    "plan_item": "منشور فيسبوك + تليجرام",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "partial",
    "evidence_found": [
@@ -365,7 +365,7 @@
    "lane": "النشر والانتشار — محرك التواصل",
    "plan_item": "بوستر + كارت OG",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -381,7 +381,7 @@
    "lane": "النشر والانتشار — محرك التواصل",
    "plan_item": "بلاغات واقتراحات مصنّفة تدخل قائمة مراجعة بشرية — مفيش نشر آلي",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -399,7 +399,7 @@
    "lane": "النشر والانتشار — محرك التواصل",
    "plan_item": "توصيات نمو",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -414,7 +414,7 @@
    "lane": "النشر والانتشار — محرك الاكتشاف",
    "plan_item": "فرص إدراج مشروع",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "متوقف",
    "status_raw": "missing",
    "evidence_found": [],
@@ -427,7 +427,7 @@
    "lane": "البحث والمحتوى — محرك الاكتشاف",
    "plan_item": "مقترح تطوير أسبوعي بأدوات مجانية، بعد دورة ٥ مراحل",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -443,7 +443,7 @@
    "lane": "النشر والانتشار — محرك التواصل",
    "plan_item": "جدول نشر ومتابعة لكل منصة + مسودات كاملة (نص + صورة/فيديو + منصة + توقيت) + ردود مقترحة على التعليقات والرسائل + تقرير يومي للمشرف + تقرير أسبوعي",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -460,7 +460,7 @@
    "lane": "التطوير والتشغيل — محرك النشر",
    "plan_item": "خطة تقنية يومية + تقرير أداء الموقع (سرعة وأخطاء) + قائمة أدوات مجانية جديدة متحققة + حالة تطبيق PWA (تثبيت وأوفلاين) + خطة التطبيقات على المتاجر + تقرير للمشرف",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -476,7 +476,7 @@
    "lane": "الجودة والأمان — محرك التحقق",
    "plan_item": "تقرير أمني يومي + قائمة ثغرات مرتبة بالخطورة + بلاغات روابط وأدوات خبيثة + حالة تأمين الإيميل والسوشيال + توصيات إصلاح للمشرف",
    "output_type": "لينك",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
@@ -493,7 +493,7 @@
    "lane": "التطوير والتشغيل — محرك الواجهة",
    "plan_item": "نظام بصري موحّد مكتوب (شبكة، مسافات، سلّم خطوط، بالتة ألوان، أحجام أزرار وصور) + قائمة مخالفات مرتبة بالأولوية (P0/P1/P2) بلقطات + مقترح تصميم لأي قسم أو صفحة + تقرير بصري يومي وأسبوعي للمشرف",
    "output_type": "ملف",
-   "last_output": null,
+   "last_output": "2026-12-26",
    "status": "شغال",
    "status_raw": "working",
    "evidence_found": [
