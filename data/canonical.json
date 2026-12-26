@@ -83925,7 +83925,12 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-26",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "reviewed_at": "2026-12-26",
+     "review_checks": {
+      "source_opened": true,
+      "number_matched": true
+     }
     }
    },
    "links": [
