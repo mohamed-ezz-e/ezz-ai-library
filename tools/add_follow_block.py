@@ -84,6 +84,11 @@ def strip_blocks(html):
             pos = m.end()
             if depth == 0:
                 end = html.find('>', pos) + 1
+                # البلوك بينتهي بـnewline، فلازم يتشال معاه. من غير كده كل
+                # تشغيل بيسيب سطر فاضي زيادة والملفات بتكبر (الـchain مكانش
+                # idempotent: ١٧١٤ سطر في التشغيل الأول و٢١٠٥ في التاني).
+                if html[end:end + 1] == '\n':
+                    end += 1
                 html = html[:start] + html[end:]
                 break
 
