@@ -8,6 +8,7 @@
   var STATUS3 = {
     works:  {t:'يعمل', c:'pill-live'},
     review: {t:'يحتاج مراجعة', c:'pill-partial'},
+    recheck:{t:'إعادة فحص', c:'pill-partial'},
     down:   {t:'متوقف', c:'pill-empty'}
   };
   var TIER = {verified:'متحقق', 'legal-library':'نص كامل', checked:'رابط مفحوص'};
@@ -122,7 +123,7 @@
       +(r.alt_free?'<div class="rec-alt">'+(r.alt_free.kind==='cert'?'البديل المجاني للتعلم والتحضير: ':'البديل المجاني: ')+'<a href="'+esc(r.alt_free.u)+'" target="_blank" rel="noopener nofollow">'+esc(r.alt_free.n)+'</a>'+(r.alt_free.kind==='cert'?' — الشهادة نفسها برسوم':'')+'</div>':(r.alt_none?'<div class="rec-alt none">مفيش بديل مجاني مباشر</div>':''))
       +(r.evidence_url?'<div class="rec-arch ev"><a href="'+esc(r.evidence_url)+'" target="_blank" rel="noopener nofollow">دليل التحقق: نسخة مؤرشفة'+(r.evidence_date?' ('+esc(r.evidence_date)+')':'')+'</a> <small>بتاريخ النسخة — الأرشيف مش دليل إن الرابط شغال دلوقتي</small></div>':'')
       +(r.arch?'<div class="rec-arch"><a href="'+esc(r.arch)+'" target="_blank" rel="noopener nofollow">نسخة مؤرشفة'+(r.arch_at?' ('+esc(r.arch_at)+')':'')+'</a></div>':'')
-      +'<div class="rec-foot">'+linkHtml+'<span class="sep">·</span><span>آخر تحقق: '+esc(ad(r.checked||''))+'</span>'+((r.status3&&r.status3!=='works')?'<span class="pill '+(r.status3==='down'?'badge-down':'badge-review')+'" title="'+esc(String(r.notes||r.link_detail||'').slice(0,160))+'" aria-label="'+(r.status3==='down'?'متوقف':'قيد المراجعة')+': '+esc(String(r.notes||r.link_detail||'').slice(0,160))+'">'+(r.status3==='down'?'متوقف':'قيد المراجعة')+'</span>':'')+(r.card_required==='yes'?'<span class="pill badge-card" title="بيطلب كارت بنكي عند التسجيل">بيطلب كارت</span>':'')+(r.card_required==='no'?'<span class="pill badge-nocard" title="مش بيطلب كارت">بلا كارت</span>':'')+(r.tier_kind==='trial'?'<span class="pill badge-trial" title="تجربة مش خطة مجانية دائمة">تجربة</span>':'')+(r.link_detail?'<span class="ldet">'+esc(r.link_detail)+'</span>':'')+'</div>'
+      +'<div class="rec-foot">'+linkHtml+'<span class="sep">·</span><span>آخر تحقق: '+esc(ad(r.checked||''))+'</span>'+((r.status3&&r.status3!=='works')?'<span class="pill '+(r.status3==='down'?'badge-down':(r.status3==='recheck'?'badge-recheck':'badge-review'))+'" title="'+esc(String(r.notes||r.link_detail||'').slice(0,160))+'" aria-label="'+(r.status3==='down'?'متوقف':(r.status3==='recheck'?'إعادة فحص':'قيد المراجعة'))+': '+esc(String(r.notes||r.link_detail||'').slice(0,160))+'">'+(r.status3==='down'?'متوقف':(r.status3==='recheck'?'إعادة فحص':'قيد المراجعة'))+'</span>':'')+(r.card_required==='yes'?'<span class="pill badge-card" title="بيطلب كارت بنكي عند التسجيل">بيطلب كارت</span>':'')+(r.card_required==='no'?'<span class="pill badge-nocard" title="مش بيطلب كارت">بلا كارت</span>':'')+(r.tier_kind==='trial'?'<span class="pill badge-trial" title="تجربة مش خطة مجانية دائمة">تجربة</span>':'')+(r.link_detail?'<span class="ldet">'+esc(r.link_detail)+'</span>':'')+'</div>'
       +'<details><summary>تفاصيل البطاقة</summary><dl class="more">'+more.join('')+'</dl></details>'
       +'</article>';
   }

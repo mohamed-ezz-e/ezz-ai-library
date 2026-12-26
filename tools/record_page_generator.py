@@ -25,7 +25,8 @@ def ardate(iso):
     return f"{ar(int(dd))} {MONTHS.get(m,m)} {ar(y)}"
 TYPE_MAP={'أداة':'SoftwareApplication','منصة':'SoftwareApplication','دورة':'Course','نص قانوني':'Legislation',
           'كتاب مدرسي رسمي':'Book','عمل أدبي':'Book','مرجع':'CreativeWork','مكتبة':'CreativeWork'}
-STATUS={'works':('الرابط يعمل',''),'review':('يحتاج مراجعة','warn'),'down':('الرابط متوقف','bad')}
+STATUS={'works':('الرابط يعمل',''),'review':('يحتاج مراجعة','warn'),'down':('الرابط متوقف','bad'),
+        'recheck':('إعادة فحص','warn')}
 SEC_SLUG={'AI':'ai','EDU':'edu','LAW':'law','MEDIA':'media','DEV':'dev','BOOK':'books','LANG':'languages','ISLAMIC':'islamic','LIT':'lit','LIFE':'life'}
 def esc(s): return html.escape(str(s or ''), quote=True)
 

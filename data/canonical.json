@@ -13925,13 +13925,13 @@
      ],
      "added": "2026-12-15",
      "source_url": "https://github.com/Rikorose/DeepFilterNet",
-     "license": "unrecorded",
+     "license": "license-present-unclassified",
      "reviewed_by": "legacy-batch",
      "license_checked": "2026-12-25",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
-     "license_note": "مستودع GitHub من غير ملف رخصة معلن — اتفحص من المصدر بتاريخ 2026-12-25",
+     "license_note": "ترخيص مذكور على المستودع لكن مش مصنّف (فحص ٢٦ ديسمبر ٢٠٢٦).",
      "cost_class": "unknown"
     },
     "library": {
@@ -13948,7 +13948,9 @@
      "r": false,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "license": "license-present-unclassified",
+     "license_note": "ترخيص مذكور على المستودع لكن مش مصنّف (فحص ٢٦ ديسمبر ٢٠٢٦)."
     }
    },
    "links": [
@@ -14134,13 +14136,13 @@
      ],
      "added": "2026-12-15",
      "source_url": "https://github.com/rany2/edge-tts",
-     "license": "unrecorded",
+     "license": "license-present-unclassified",
      "reviewed_by": "legacy-batch",
      "license_checked": "2026-12-25",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
-     "license_note": "مستودع GitHub من غير ملف رخصة معلن — اتفحص من المصدر بتاريخ 2026-12-25",
+     "license_note": "ترخيص مذكور على المستودع لكن مش مصنّف (فحص ٢٦ ديسمبر ٢٠٢٦).",
      "cost_class": "unknown"
     },
     "library": {
@@ -14157,7 +14159,9 @@
      "r": false,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "license": "license-present-unclassified",
+     "license_note": "ترخيص مذكور على المستودع لكن مش مصنّف (فحص ٢٦ ديسمبر ٢٠٢٦)."
     }
    },
    "links": [
@@ -34403,7 +34407,7 @@
      "lang": "multi",
      "type": "دورة",
      "cost": "free",
-     "checked": "2026-12-16",
+     "checked": "2026-12-26",
      "link": "blocked",
      "title": "Error",
      "tier": "verified",
@@ -34414,8 +34418,8 @@
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "متعدد اللغات",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "review",
-     "link_detail": "الفحص الآلي ممنوع؛ يحتاج فتحًا يدويًا",
+     "status3": "works",
+     "link_detail": "فتح في المتصفح ٢٦ ديسمبر ٢٠٢٦: الصفحة ترد 200.",
      "tags": [
       "التسويق الإلكتروني",
       "دورة",
@@ -34429,7 +34433,7 @@
      "reviewed_by": "legacy-batch",
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-16",
+     "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "unknown"
     },
@@ -34449,7 +34453,10 @@
      "st": "تم التحقق",
      "hot": false,
      "arch": "https://web.archive.org/web/20261219043016/https://www.facebook.com/business/learn",
-     "arch_at": "2026-12-19"
+     "arch_at": "2026-12-19",
+     "status3": "works",
+     "link_detail": "فتح في المتصفح ٢٦ ديسمبر ٢٠٢٦: الصفحة ترد 200.",
+     "checked": "2026-12-26"
     }
    },
    "links": [
@@ -41627,13 +41634,13 @@
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "غير محدد",
      "tier_ar": "رابط مفحوص اليوم",
-     "status3": "review",
+     "status3": "recheck",
      "tags": [
       "مصادر القسم",
       "مكتبة / بحث"
      ],
      "added": "2026-12-15",
-     "link_detail": "الموقع مش متاح دلوقتي: خادم Springer بيرد خطأ من عندهم (502 في ٢٤ ديسمبر، و503 في ٢٥ و٢٦ ديسمبر ٢٠٢٦). بيتفحص كل مرور وبيرجع «يعمل» أول ما يرد.",
+     "link_detail": "خادم Springer بيرد 503 من عندهم (فحص ٢٦ ديسمبر ٢٠٢٦ ٩:٣٠م) — إعادة فحص، مش متوقف.",
      "notes": "الموقع مش متاح دلوقتي: خادم Springer بيرد خطأ من عندهم (502 في ٢٤ ديسمبر، و503 في ٢٥ و٢٦ ديسمبر ٢٠٢٦). بيتفحص كل مرور وبيرجع «يعمل» أول ما يرد.",
      "source_url": "https://link.springer.com/",
      "license": "external-link",
@@ -51483,12 +51490,12 @@
      "checked": "2026-12-26",
      "link": "works",
      "tier": "verified",
-     "status3": "review",
+     "status3": "recheck",
      "added": "2026-12-16",
      "studies_page": "security",
      "studies_title": "مكتبة الدراسات — الأمن السيبراني",
      "tier_ar": "متحقق في المكتبة",
-     "link_detail": "الموقع مش متاح دلوقتي: خادم Springer بيرد خطأ من عندهم (502 في ٢٤ ديسمبر، و503 في ٢٥ و٢٦ ديسمبر ٢٠٢٦). بيتفحص كل مرور وبيرجع «يعمل» أول ما يرد.",
+     "link_detail": "خادم Springer بيرد 503 من عندهم (فحص ٢٦ ديسمبر ٢٠٢٦ ٩:٣٠م) — إعادة فحص، مش متوقف.",
      "lang_ar": "الإنجليزية",
      "notes": "الموقع مش متاح دلوقتي: خادم Springer بيرد خطأ من عندهم (502 في ٢٤ ديسمبر، و503 في ٢٥ و٢٦ ديسمبر ٢٠٢٦). بيتفحص كل مرور وبيرجع «يعمل» أول ما يرد.",
      "source_url": "https://link.springer.com/journal/42400",
@@ -51574,10 +51581,10 @@
      "checked": "2026-12-26",
      "link": "ok",
      "tier": "checked",
-     "status3": "review",
+     "status3": "recheck",
      "notes": "جزء من المقالات مفتوح والباقي باشتراك. والموقع مش متاح دلوقتي: خادم Springer بيرد 502/503 من عندهم (٢٤ إلى ٢٦ ديسمبر ٢٠٢٦).",
      "added": "2026-12-16",
-     "link_detail": "الموقع مش متاح دلوقتي: خادم Springer بيرد خطأ من عندهم (502 في ٢٤ ديسمبر، و503 في ٢٥ و٢٦ ديسمبر ٢٠٢٦). بيتفحص كل مرور وبيرجع «يعمل» أول ما يرد.",
+     "link_detail": "خادم Springer بيرد 503 من عندهم (فحص ٢٦ ديسمبر ٢٠٢٦ ٩:٣٠م) — إعادة فحص، مش متوقف.",
      "source_url": "https://link.springer.com/journal/43681/",
      "license": "external-link",
      "reviewed_by": "legacy-batch",
@@ -61025,13 +61032,13 @@
       "مجاني جزئيًا"
      ],
      "source_url": "https://github.com/remotion-dev/remotion",
-     "license": "unrecorded",
+     "license": "license-present-unclassified",
      "reviewed_by": "legacy-batch",
      "license_checked": "2026-12-25",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
-     "license_note": "مستودع GitHub من غير ملف رخصة معلن — اتفحص من المصدر بتاريخ 2026-12-25",
+     "license_note": "ترخيص مذكور على المستودع لكن مش مصنّف (فحص ٢٦ ديسمبر ٢٠٢٦).",
      "cost_class": "unknown"
     },
     "library": {
@@ -61048,7 +61055,9 @@
      "v": "2026-12-22",
      "st": "تم التحقق",
      "hot": false,
-     "id": "github-com-remotion-dev-remotion"
+     "id": "github-com-remotion-dev-remotion",
+     "license": "license-present-unclassified",
+     "license_note": "ترخيص مذكور على المستودع لكن مش مصنّف (فحص ٢٦ ديسمبر ٢٠٢٦)."
     }
    },
    "links": [
@@ -61159,13 +61168,13 @@
       "مجاني"
      ],
      "source_url": "https://github.com/FFmpeg/FFmpeg",
-     "license": "unrecorded",
+     "license": "license-present-unclassified",
      "reviewed_by": "legacy-batch",
      "license_checked": "2026-12-25",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
-     "license_note": "مستودع GitHub من غير ملف رخصة معلن — اتفحص من المصدر بتاريخ 2026-12-25",
+     "license_note": "ترخيص مذكور على المستودع لكن مش مصنّف (فحص ٢٦ ديسمبر ٢٠٢٦).",
      "cost_class": "unknown"
     },
     "library": {
@@ -61182,7 +61191,9 @@
      "v": "2026-12-22",
      "st": "تم التحقق",
      "hot": false,
-     "id": "github-com-ffmpeg-ffmpeg"
+     "id": "github-com-ffmpeg-ffmpeg",
+     "license": "license-present-unclassified",
+     "license_note": "ترخيص مذكور على المستودع لكن مش مصنّف (فحص ٢٦ ديسمبر ٢٠٢٦)."
     }
    },
    "links": [
@@ -65151,12 +65162,12 @@
      "checked": "2026-12-26",
      "link": "down",
      "tier": "verified",
-     "notes": "متصفح حقيقي ٢٦ ديسمبر ٢٠٢٦: تعذّر الوصول للموقع من شبكتنا (DNS/اتصال) مرتين — مش 404 ومش دليل توقف. الحالة «مراجعة» بسببها، مش «متوقف».",
+     "notes": "الدومين مش بيتحل، فالموقع مش متاح. اتأكد بالـDNS والـcurl في ٢٦ ديسمبر ٢٠٢٦.",
      "cost_ar": "مجاني جزئيًا",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "review",
+     "status3": "down",
      "id": "AI-152",
      "secn": 1,
      "tags": [
@@ -65166,7 +65177,7 @@
      ],
      "added": "2026-12-23",
      "url": "https://play.ht/",
-     "link_detail": "مش متحقق آليًا من بيئتنا (٢٦ ديسمبر ٢٠٢٦): الموقع مش بيرد من شبكتنا في آخر ٤ مرور، ومقدرناش نأكد إنه اتقفل. محتاج فتح يدوي قبل أي حكم.",
+     "link_detail": "الدومين play.ht مش بيتحل خالص (DNS: no address) — فحص ٢٦ ديسمبر ٢٠٢٦ ٩:٣٢م.",
      "source_url": "https://play.ht/",
      "license": "external-link",
      "reviewed_by": "legacy-batch",
@@ -65194,7 +65205,11 @@
      "st": "تم التحقق",
      "hot": false,
      "id": "play-ht",
-     "added": "2026-12-23"
+     "added": "2026-12-23",
+     "status3": "down",
+     "link_detail": "الدومين play.ht مش بيتحل خالص (DNS: no address) — فحص ٢٦ ديسمبر ٢٠٢٦ ٩:٣٢م.",
+     "notes": "الدومين مش بيتحل، فالموقع مش متاح. اتأكد بالـDNS والـcurl في ٢٦ ديسمبر ٢٠٢٦.",
+     "checked": "2026-12-26"
     }
    },
    "links": [
@@ -68049,7 +68064,7 @@
      "type": "أداة",
      "cost": "free",
      "terms": "مجاني · تسجيل مجاني",
-     "checked": "2026-12-25",
+     "checked": "2026-12-26",
      "link": "review",
      "tier": "verified",
      "notes": "متصفح حقيقي ٢٦ ديسمبر ٢٠٢٦: الموقع بيرد صفحة خطأ من بوابته (Google IAP) — «There was a problem with your request. Error code 52». مش 404 ومش صفحة محتوى، فالحالة «مراجعة» بسببها لحد ما يتأكد.",
@@ -68067,13 +68082,13 @@
      ],
      "added": "2026-12-23",
      "url": "https://thegigabrain.com/",
-     "link_detail": "مش متحقق آليًا من بيئتنا (٢٣ ديسمبر ٢٠٢٦)؛ الرابط مسجّل من مصدره، والفحص بيتكرر كل مرور.",
+     "link_detail": "شهادة TLS باسم api.usersync.prd.internal.amperebezorgt.nl مش thegigabrain.com (فحص ٢٦ ديسمبر ٢٠٢٦ ٩:٣٢م) — الموقع مش هو اللي على البطاقة.",
      "source_url": "https://thegigabrain.com/",
      "license": "external-link",
      "reviewed_by": "legacy-batch",
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-25",
+     "recheck_by": "2027-03-26",
      "link_note": "الفاحص الآلي: خطأ شهادة SSL. والمتصفح بيرجّع صفحة خطأ من Google IAP («Error code 52») مش الموقع (2026-12-25). محتاج فتح يدوي أو بديل.",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "free_signup",
@@ -68096,7 +68111,10 @@
      "st": "تم التحقق",
      "hot": false,
      "id": "thegigabrain-com",
-     "added": "2026-12-23"
+     "added": "2026-12-23",
+     "status3": "review",
+     "link_detail": "شهادة TLS باسم api.usersync.prd.internal.amperebezorgt.nl مش thegigabrain.com (فحص ٢٦ ديسمبر ٢٠٢٦ ٩:٣٢م) — الموقع مش هو اللي على البطاقة.",
+     "checked": "2026-12-26"
     }
    },
    "links": [

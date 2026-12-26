@@ -57,9 +57,9 @@ def cat_card(r):
     reason = (r.get('notes') or r.get('link_detail') or '').strip()
     short = re.sub(r'\s+', ' ', reason)[:160]
     badge = ''
-    if state in ('review', 'down'):
-        label = 'متوقف' if state == 'down' else 'قيد المراجعة'
-        cls = 'badge-down' if state == 'down' else 'badge-review'
+    if state in ('review', 'down', 'recheck'):
+        label = {'down': 'متوقف', 'recheck': 'إعادة فحص'}.get(state, 'قيد المراجعة')
+        cls = {'down': 'badge-down', 'recheck': 'badge-recheck'}.get(state, 'badge-review')
         badge = '<span class="pill %s" title="%s" aria-label="%s: %s">%s</span>' % (
             cls, esc(short), label, esc(short), label)
     # الترخيص غير المسجّل بيبان على البطاقة، مش في البيانات بس (قاعدة بوابة المصدر)
