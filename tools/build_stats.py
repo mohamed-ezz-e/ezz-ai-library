@@ -119,6 +119,8 @@ def main(root):
     # ---------- catalog view ----------
     link = collections.Counter(r.get('status3') for r in cat_recs)
     cost = collections.Counter(r.get('cost') for r in cat_recs)
+    # التصنيف المشتق من الدليل (cost_class) منفصل عن الحقل الخام (cost).
+    cost_class = collections.Counter(str(r.get('cost_class') or 'unknown') for r in cat_recs)
     tiers = collections.Counter(r.get('tier') for r in cat_recs)
     st = collections.Counter(s.get('status') for s in cat_v['sections'])
     m = cat_v['meta']
@@ -139,6 +141,8 @@ def main(root):
         "cost_paid": cost.get('paid', 0),
         "cost_conditional": cost.get('conditional', 0),
         "cost_unknown": cost.get('unknown', 0),
+        "cost_class_unknown": cost_class.get('unknown', 0),
+        "cost_raw_unknown": cost.get('unknown', 0),
         "scope_ar": "الفهرس الشامل: تعليم وتدريب ومنح ووظائف وقانون واستثمار في ٢٦ قسمًا",
         "built": m.get('built'),
         "daily": m.get('daily'),
