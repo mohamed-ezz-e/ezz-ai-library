@@ -41,7 +41,7 @@ body[data-page="lit"]{background:var(--lit-paper)}
 .lbar input[type=search]{flex:1 1 240px;min-width:180px;padding:var(--sp-3) var(--sp-3);border:var(--bw-1) solid var(--lit-line);border-radius:var(--r-md);font-family:inherit}
 .lbar select{padding:var(--sp-2) var(--sp-3);border:var(--bw-1) solid var(--lit-line);border-radius:var(--r-md);background:var(--bg-surface);font-family:inherit;font-size:var(--fs-14)}
 .lcount{font-size:var(--fs-12);color:var(--c-ink-500);font-weight:700}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--c-gold-400),var(--c-gold-500));color:var(--c-ink-900);border:0;border-radius:var(--r-md);padding:var(--sp-2) var(--sp-4);font-weight:800;font-size:var(--fs-14);text-decoration:none;cursor:pointer;font-family:inherit}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--c-gold-400),var(--c-gold-500));color:var(--text-on-gold);border:0;border-radius:var(--r-md);padding:var(--sp-2) var(--sp-4);font-weight:800;font-size:var(--fs-14);text-decoration:none;cursor:pointer;font-family:inherit}
 .btn.ghost{background:transparent;border:var(--bw-1) solid var(--c-gold-400);color:var(--c-gold-600)}
 .btn.off{background:var(--c-ink-100);color:var(--c-ink-500);border:var(--bw-1) solid var(--lit-line);cursor:not-allowed}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-4)}
@@ -80,10 +80,10 @@ body[data-page="lit"]{background:var(--lit-paper)}
 .rules{font-size:var(--fs-14);line-height:2;color:var(--c-ink-700);padding-inline-start:var(--sp-4)}
 .empty{text-align:center;color:var(--c-ink-500);padding:var(--sp-5);font-size:var(--fs-14)}
 html[data-theme="dark"] body[data-page="lit"]{background:var(--c-navy-900);color:var(--c-ink-200)}
-html[data-theme="dark"] .sec.alt,html[data-theme="dark"] .lcard,html[data-theme="dark"] .sec-card,html[data-theme="dark"] .clist li,html[data-theme="dark"] .lbar select,html[data-theme="dark"] .note{background:var(--c-ink-900);border-color:rgba(255,255,255,.12);color:var(--c-ink-200)}
+html[data-theme="dark"] .sec.alt,html[data-theme="dark"] .lcard,html[data-theme="dark"] .sec-card,html[data-theme="dark"] .clist li,html[data-theme="dark"] .lbar select,html[data-theme="dark"] .note{background:var(--bg-surface);border-color:rgba(255,255,255,.12);color:var(--c-ink-200)}
 html[data-theme="dark"] .sec h2,html[data-theme="dark"] .lcard h3,html[data-theme="dark"] .sec-card h3{color:var(--text-on-dark)}
 html[data-theme="dark"] .lc-desc,html[data-theme="dark"] .lc-author,html[data-theme="dark"] .lc-more dd,html[data-theme="dark"] .rules,html[data-theme="dark"] .note ul{color:var(--c-ink-200)}
-html[data-theme="dark"] .gate,html[data-theme="dark"] .lbar input{background:var(--c-ink-900);border-color:rgba(255,255,255,.12);color:var(--c-ink-200)}
+html[data-theme="dark"] .gate,html[data-theme="dark"] .lbar input{background:var(--bg-surface);border-color:rgba(255,255,255,.12);color:var(--c-ink-200)}
 @media(max-width:900px){.secgrid{grid-template-columns:repeat(2,1fr)}.gates{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.clist,.clist.wide{grid-template-columns:1fr 1fr}.lc-more dl{grid-template-columns:1fr}}
 @media(max-width:560px){.secgrid{grid-template-columns:1fr}.clist,.clist.wide{grid-template-columns:1fr}.hero{padding:var(--sp-6) 0 var(--sp-6)}.lbar select{flex:1 1 45%}}
 
@@ -102,8 +102,8 @@ html[data-theme="dark"] .gate,html[data-theme="dark"] .lbar input{background:var
 .gloss dd{margin:var(--sp-1) 0 0;line-height:1.85;color:var(--c-ink-600)}
 .ai-rules{margin:var(--sp-3) 0 0;padding-inline-start:var(--sp-4);font-size:var(--fs-12);line-height:1.9;color:var(--c-ink-500)}
 @media(max-width:900px){.ai-wrap{grid-template-columns:1fr}}
-html[data-theme="dark"] .ai-panel,html[data-theme="dark"] .ai-answer{background:var(--c-ink-900);border-color:rgba(255,255,255,.12);color:var(--c-ink-200)}
-html[data-theme="dark"] .ai-mode{background:var(--c-ink-900);color:var(--c-ink-200);border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .ai-panel,html[data-theme="dark"] .ai-answer{background:var(--bg-surface);border-color:rgba(255,255,255,.12);color:var(--c-ink-200)}
+html[data-theme="dark"] .ai-mode{background:var(--bg-surface);color:var(--c-ink-200);border-color:rgba(255,255,255,.12)}
 html[data-theme="dark"] .gloss dd,html[data-theme="dark"] .ai-rules{color:var(--c-ink-200)}
 
 body[data-page="lit"] .copy,body[data-page="lit"] .copy span{color:var(--c-ink-300)}
