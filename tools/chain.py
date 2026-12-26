@@ -32,6 +32,7 @@ STEPS = [
     ['python3', 'tools/gen_feed_xml.py'],
     ['python3', 'tools/gen_feed.py'],
     ['python3', 'tools/gen_changelog.py'],
+    ['python3', 'tools/gen_library_export.py', '.'],  # بطاقة المورد لكل سجل (JSON/CSV)
     ['python3', 'tools/prerender_lists.py'],
     ['python3', 'tools/gen_jsonld.py'],
     ['python3', 'tools/page_dates.py'],  # تاريخ آخر تعديل فعلي لكل صفحة قبل الـsitemap

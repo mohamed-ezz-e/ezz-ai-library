@@ -1,0 +1,6076 @@
+{
+ "generated": "2026-12-26",
+ "note": "سجلات نوع مجانيتها مش متحدد من دليل موجود — محتاجة فحص يدوي.",
+ "count": 867,
+ "items": [
+  {
+   "id": "AI-0001",
+   "name": "بيربليكسيتي",
+   "url": "https://www.perplexity.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0002",
+   "name": "جوجل جيميناي",
+   "url": "https://gemini.google.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0003",
+   "name": "نوتبوك إل إم (جيميناي نوتبوك)",
+   "url": "https://notebooklm.google.com",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0004",
+   "name": "ChatGPT",
+   "url": "https://chatgpt.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0005",
+   "name": "أوشيو",
+   "url": "https://otio.ai",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0006",
+   "name": "بو",
+   "url": "https://poe.com",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0007",
+   "name": "جوجل إيه آي ستوديو",
+   "url": "https://aistudio.google.com",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0008",
+   "name": "جينسبارك",
+   "url": "https://www.genspark.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0009",
+   "name": "ديب سيك",
+   "url": "https://chat.deepseek.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0010",
+   "name": "كلود",
+   "url": "https://claude.ai",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0011",
+   "name": "مانوس",
+   "url": "https://manus.im",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0012",
+   "name": "مايكروسوفت كوبايلوت",
+   "url": "https://copilot.microsoft.com",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0013",
+   "name": "هاجينج فيس",
+   "url": "https://huggingface.co/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0014",
+   "name": "Google Assistant",
+   "url": "https://assistant.google.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0015",
+   "name": "جيميناي نوتبوك",
+   "url": "https://notebook.google.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0016",
+   "name": "جرامرلي",
+   "url": "https://www.grammarly.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0017",
+   "name": "ديب إل رايت",
+   "url": "https://www.deepl.com/write",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0018",
+   "name": "شات بي دي إف",
+   "url": "https://www.chatpdf.com",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0020",
+   "name": "كويل بوت",
+   "url": "https://quillbot.com",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0021",
+   "name": "ووردتيون",
+   "url": "https://www.wordtune.com",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0022",
+   "name": "ليوناردو",
+   "url": "https://leonardo.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0023",
+   "name": "أدوبي فايرفلاي",
+   "url": "https://firefly.adobe.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0024",
+   "name": "أيديوجرام",
+   "url": "https://ideogram.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0025",
+   "name": "بلاي جراوند",
+   "url": "https://playground.com",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0026",
+   "name": "بينج إيميج كريتور",
+   "url": "https://www.bing.com/images/create",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0027",
+   "name": "ريكرافت",
+   "url": "https://www.recraft.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0028",
+   "name": "كريا",
+   "url": "https://www.krea.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0029",
+   "name": "Higgsfield",
+   "url": "https://higgsfield.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0030",
+   "name": "Magnific",
+   "url": "https://magnific.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0031",
+   "name": "Playground AI",
+   "url": "https://playgroundai.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0034",
+   "name": "أوبس كليب",
+   "url": "https://www.opus.pro/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0035",
+   "name": "بولو إيه آي",
+   "url": "https://pollo.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0038",
+   "name": "ديسكريبت",
+   "url": "https://www.descript.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0039",
+   "name": "فيدنوز",
+   "url": "https://www.vidnoz.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0040",
+   "name": "فيدو",
+   "url": "https://www.vidu.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0041",
+   "name": "فيدو جريد",
+   "url": "https://vidogrid.ai",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0042",
+   "name": "ماجيك لايت",
+   "url": "https://magiclight.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0045",
+   "name": "Dreamina",
+   "url": "https://dreamina.capcut.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0048",
+   "name": "LTX Studio",
+   "url": "https://ltx.io/studio",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0049",
+   "name": "Novi AI",
+   "url": "https://www.noviai.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0052",
+   "name": "Topview",
+   "url": "https://www.topview.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0054",
+   "name": "إيليفن لابز",
+   "url": "https://elevenlabs.io/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0055",
+   "name": "أوديو",
+   "url": "https://www.udio.com",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0056",
+   "name": "تي تي إس ميكر",
+   "url": "https://ttsmaker.com/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0057",
+   "name": "ديكتا نوت",
+   "url": "https://dictanote.co/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0058",
+   "name": "سونو",
+   "url": "https://suno.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0059",
+   "name": "فادر",
+   "url": "https://fadr.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0060",
+   "name": "فاير فلايز",
+   "url": "https://fireflies.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0061",
+   "name": "فيش أوديو",
+   "url": "https://fish.audio/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0062",
+   "name": "لهجاتي",
+   "url": "https://lahajati.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0063",
+   "name": "لوف فويس",
+   "url": "https://luvvoice.com/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0064",
+   "name": "نوتا",
+   "url": "https://www.notta.ai",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0065",
+   "name": "Notta",
+   "url": "https://www.notta.ai/en/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0066",
+   "name": "عالمنا في بيانات",
+   "url": "https://ourworldindata.org",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0067",
+   "name": "كاجل للبيانات",
+   "url": "https://www.kaggle.com/datasets",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0068",
+   "name": "يوليوس",
+   "url": "https://julius.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0069",
+   "name": "جاما",
+   "url": "https://gamma.app/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0070",
+   "name": "توم",
+   "url": "https://tome.app",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0071",
+   "name": "نابكين",
+   "url": "https://www.napkin.ai",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0072",
+   "name": "إليست",
+   "url": "https://elicit.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0073",
+   "name": "جي بي تي زيرو",
+   "url": "https://gptzero.me/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0074",
+   "name": "ريسرش رابيت",
+   "url": "https://www.researchrabbit.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0075",
+   "name": "ساي سبيس",
+   "url": "https://typeset.io",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0076",
+   "name": "كونسنسوس",
+   "url": "https://consensus.app/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0077",
+   "name": "SciSpace",
+   "url": "https://scispace.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0078",
+   "name": "إن 8 إن",
+   "url": "https://n8n.io",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0079",
+   "name": "بيس 44",
+   "url": "https://base44.com",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0080",
+   "name": "زابير",
+   "url": "https://zapier.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0081",
+   "name": "كوميت",
+   "url": "https://www.perplexity.ai/comet",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0082",
+   "name": "لوفابل",
+   "url": "https://lovable.dev/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0083",
+   "name": "Wabi",
+   "url": "https://wabi.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0084",
+   "name": "دليل هندسة الأوامر",
+   "url": "https://www.promptingguide.ai/ar",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0085",
+   "name": "ليرن برومبتنج",
+   "url": "https://learnprompting.org",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0086",
+   "name": "مكتبة أوامر Anthropic",
+   "url": "https://docs.anthropic.com/en/prompt-library/library",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0089",
+   "name": "Kaggle",
+   "url": "https://www.kaggle.com/",
+   "sec": "AI",
+   "cost": "unknown"
+  },
+  {
+   "id": "AI-0090",
+   "name": "Google Colab",
+   "url": "https://colab.research.google.com/",
+   "sec": "AI",
+   "cost": "unknown"
+  },
+  {
+   "id": "AI-0091",
+   "name": "TensorFlow",
+   "url": "https://www.tensorflow.org/",
+   "sec": "AI",
+   "cost": "unknown"
+  },
+  {
+   "id": "AI-0092",
+   "name": "PyTorch",
+   "url": "https://pytorch.org/",
+   "sec": "AI",
+   "cost": "unknown"
+  },
+  {
+   "id": "AI-0093",
+   "name": "Make",
+   "url": "https://www.make.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0094",
+   "name": "Google AI Learning",
+   "url": "https://ai.google/learn-ai-skills/",
+   "sec": "AI",
+   "cost": "unknown"
+  },
+  {
+   "id": "AI-0095",
+   "name": "DeepLearning.AI",
+   "url": "https://www.deeplearning.ai/",
+   "sec": "AI",
+   "cost": "unknown"
+  },
+  {
+   "id": "AI-0096",
+   "name": "Elements of AI",
+   "url": "https://www.elementsofai.com/",
+   "sec": "AI",
+   "cost": "unknown"
+  },
+  {
+   "id": "AI-0097",
+   "name": "Hugging Face Learn",
+   "url": "https://huggingface.co/learn",
+   "sec": "AI",
+   "cost": "unknown"
+  },
+  {
+   "id": "DEV-0001",
+   "name": "إم دي إن",
+   "url": "https://developer.mozilla.org",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0002",
+   "name": "فري كود كامب",
+   "url": "https://www.freecodecamp.org",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0003",
+   "name": "إكسيرسزم",
+   "url": "https://exercism.org",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0004",
+   "name": "خان أكاديمي للحوسبة",
+   "url": "https://www.khanacademy.org/computing",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0005",
+   "name": "دبليو ثري سكولز",
+   "url": "https://www.w3schools.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0006",
+   "name": "ذا أودن بروجكت",
+   "url": "https://www.theodinproject.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0007",
+   "name": "سولو ليرن",
+   "url": "https://www.sololearn.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0008",
+   "name": "كود أكاديمي",
+   "url": "https://www.codecademy.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0009",
+   "name": "كود وارز",
+   "url": "https://www.codewars.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0010",
+   "name": "كورس CS50",
+   "url": "https://cs50.harvard.edu/x/",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0011",
+   "name": "ليت كود",
+   "url": "https://leetcode.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0012",
+   "name": "جيت هاب",
+   "url": "https://github.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0013",
+   "name": "ريلبت",
+   "url": "https://replit.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0014",
+   "name": "ستاك أوفرفلو",
+   "url": "https://stackoverflow.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0015",
+   "name": "سي إس إس تريكس",
+   "url": "https://css-tricks.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0016",
+   "name": "فرونت إند مينتور",
+   "url": "https://www.frontendmentor.io",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0017",
+   "name": "فيرسل",
+   "url": "https://vercel.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0018",
+   "name": "كود بن",
+   "url": "https://codepen.io",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0019",
+   "name": "نتليفاي",
+   "url": "https://www.netlify.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0020",
+   "name": "ويب ديف",
+   "url": "https://web.dev",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0021",
+   "name": "إتش تي إم إل دوج",
+   "url": "https://htmldog.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0022",
+   "name": "جريد جاردن",
+   "url": "https://cssgridgarden.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0023",
+   "name": "فلكس بوكس فروجي",
+   "url": "https://flexboxfroggy.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0024",
+   "name": "أتمتة المهام المملة",
+   "url": "https://automatetheboringstuff.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0025",
+   "name": "بايثون تيوتور",
+   "url": "https://pythontutor.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0026",
+   "name": "ريال بايثون",
+   "url": "https://realpython.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0027",
+   "name": "كاجل ليرن",
+   "url": "https://www.kaggle.com/learn",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0028",
+   "name": "وثائق بايثون",
+   "url": "https://docs.python.org/3/",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0029",
+   "name": "دي بي فيدل",
+   "url": "https://www.db-fiddle.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0030",
+   "name": "سوبا بيس",
+   "url": "https://supabase.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0031",
+   "name": "سيكوال بولت",
+   "url": "https://sqlbolt.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0032",
+   "name": "سيكوال زو",
+   "url": "https://sqlzoo.net",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0033",
+   "name": "شرح SQL من Mode",
+   "url": "https://mode.com/sql-tutorial",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0034",
+   "name": "PostgreSQL Tutorial",
+   "url": "https://www.postgresqltutorial.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0035",
+   "name": "بروفيسور ميسر",
+   "url": "https://www.professormesser.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0036",
+   "name": "سيسكو نيت أكاد",
+   "url": "https://www.netacad.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0037",
+   "name": "مركز تعلم كلاودفلير",
+   "url": "https://www.cloudflare.com/learning/",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0038",
+   "name": "واير شارك",
+   "url": "https://www.wireshark.org",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0039",
+   "name": "تراي هاك مي",
+   "url": "https://tryhackme.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0040",
+   "name": "أواسب",
+   "url": "https://owasp.org",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0041",
+   "name": "فيروس توتال",
+   "url": "https://www.virustotal.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0042",
+   "name": "هاف آي بين باون",
+   "url": "https://haveibeenpwned.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0043",
+   "name": "هاك ذا بوكس",
+   "url": "https://www.hackthebox.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0044",
+   "name": "آي فكسيت",
+   "url": "https://www.ifixit.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0045",
+   "name": "بليبينج كمبيوتر",
+   "url": "https://www.bleepingcomputer.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0046",
+   "name": "دعم مايكروسوفت",
+   "url": "https://support.microsoft.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0047",
+   "name": "هاو تو جيك",
+   "url": "https://www.howtogeek.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0048",
+   "name": "Microsoft SwiftKey",
+   "url": "https://www.microsoft.com/en-us/swiftkey",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0049",
+   "name": "Dropbox",
+   "url": "https://www.dropbox.com/",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0050",
+   "name": "Google Drive",
+   "url": "https://drive.google.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0051",
+   "name": "Koofr",
+   "url": "https://koofr.eu/",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0052",
+   "name": "MEGA",
+   "url": "https://mega.nz/",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0053",
+   "name": "OneDrive",
+   "url": "https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0054",
+   "name": "pCloud",
+   "url": "https://www.pcloud.com/",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0055",
+   "name": "Proton Drive",
+   "url": "https://proton.me/drive",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0056",
+   "name": "TeraBox",
+   "url": "https://www.terabox.com/",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0057",
+   "name": "auto-editor",
+   "url": "https://auto-editor.com/",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0059",
+   "name": "DeepFilterNet",
+   "url": "https://github.com/Rikorose/DeepFilterNet",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0062",
+   "name": "edge-tts",
+   "url": "https://github.com/rany2/edge-tts",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0065",
+   "name": "FFmpeg",
+   "url": "https://ffmpeg.org/",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0076",
+   "name": "صندوق أدوات الهندسة",
+   "url": "https://www.engineeringtoolbox.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0077",
+   "name": "إن بي تي إل",
+   "url": "https://nptel.ac.in",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0078",
+   "name": "سكاي سيف",
+   "url": "https://skyciv.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0079",
+   "name": "أدوات أوتوديسك للطلاب",
+   "url": "https://www.autodesk.com/education/edu-software",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0080",
+   "name": "أرك ديلي",
+   "url": "https://www.archdaily.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0081",
+   "name": "سكيتش أب مجاني",
+   "url": "https://www.sketchup.com/plans-and-pricing/sketchup-free",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0082",
+   "name": "فري كاد",
+   "url": "https://www.freecad.org",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0083",
+   "name": "التقنية الكهربائية",
+   "url": "https://www.electricaltechnology.org",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0084",
+   "name": "تينكر كاد",
+   "url": "https://www.tinkercad.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0085",
+   "name": "كل شيء عن الدوائر",
+   "url": "https://www.allaboutcircuits.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0086",
+   "name": "محاكي الدوائر",
+   "url": "https://www.falstad.com/circuit/",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0087",
+   "name": "وولفرام ألفا",
+   "url": "https://www.wolframalpha.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0088",
+   "name": "فيت",
+   "url": "https://phet.colorado.edu",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0089",
+   "name": "جيو جيبرا",
+   "url": "https://www.geogebra.org",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0090",
+   "name": "ديزموس",
+   "url": "https://www.desmos.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0091",
+   "name": "سيمبولاب",
+   "url": "https://www.symbolab.com",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0092",
+   "name": "ماث وورلد",
+   "url": "https://mathworld.wolfram.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0093",
+   "name": "ملاحظات بول في الرياضيات",
+   "url": "https://tutorial.math.lamar.edu",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0094",
+   "name": "ساينس ديلي",
+   "url": "https://www.sciencedaily.com",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0095",
+   "name": "ناسا",
+   "url": "https://www.nasa.gov",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0096",
+   "name": "Harvard CS50",
+   "url": "https://cs50.harvard.edu/",
+   "sec": "DEV",
+   "cost": "unknown"
+  },
+  {
+   "id": "DEV-0097",
+   "name": "Roadmap.sh",
+   "url": "https://roadmap.sh/",
+   "sec": "DEV",
+   "cost": "unknown"
+  },
+  {
+   "id": "EDU-0001",
+   "name": "جوجل فور إديوكيشن",
+   "url": "https://edu.google.com",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0002",
+   "name": "جوجل كلاس روم",
+   "url": "https://classroom.google.com",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0003",
+   "name": "سيرفر تعليمي: تيمز",
+   "url": "https://www.microsoft.com/en-us/education/products/teams",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0004",
+   "name": "مودل",
+   "url": "https://moodle.org",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0005",
+   "name": "بادلت",
+   "url": "https://padlet.com",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0006",
+   "name": "سلايدو",
+   "url": "https://www.slido.com",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0007",
+   "name": "سيشن لاب",
+   "url": "https://www.sessionlab.com",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0008",
+   "name": "كاهوت",
+   "url": "https://kahoot.com",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0009",
+   "name": "منتي ميتر",
+   "url": "https://www.mentimeter.com",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0010",
+   "name": "أجورا يونيسف",
+   "url": "https://agora.unicef.org",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0011",
+   "name": "مركز التدريب الدولي للعمل",
+   "url": "https://www.itcilo.org",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0012",
+   "name": "إد بازل",
+   "url": "https://edpuzzle.com",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0013",
+   "name": "كلاس دوجو",
+   "url": "https://www.classdojo.com",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0014",
+   "name": "كويزز",
+   "url": "https://quizizz.com",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0015",
+   "name": "خان أكاديمي",
+   "url": "https://www.khanacademy.org",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0016",
+   "name": "أوبن كالتشر",
+   "url": "https://www.openculture.com",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0017",
+   "name": "تيد إد",
+   "url": "https://ed.ted.com",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0018",
+   "name": "ويكي فيرسيتي",
+   "url": "https://www.wikiversity.org",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0019",
+   "name": "دولينجو",
+   "url": "https://www.duolingo.com",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0020",
+   "name": "أنكي",
+   "url": "https://apps.ankiweb.net",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0021",
+   "name": "بريتيش كاونسل",
+   "url": "https://learnenglish.britishcouncil.org",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0022",
+   "name": "بي بي سي ليرنينج إنجلش",
+   "url": "https://www.bbc.co.uk/learningenglish",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0023",
+   "name": "فورفو",
+   "url": "https://forvo.com",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0024",
+   "name": "سكراتش",
+   "url": "https://scratch.mit.edu",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0025",
+   "name": "خان أكاديمي كيدز",
+   "url": "https://learn.khanacademy.org/khan-academy-kids/",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0026",
+   "name": "ستوري ويفر",
+   "url": "https://storyweaver.org.in",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0028",
+   "name": "مهارة تك",
+   "url": "https://maharatech.gov.eg",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0029",
+   "name": "إدراك",
+   "url": "https://www.edraak.org",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0030",
+   "name": "أكاديمية حسوب",
+   "url": "https://academy.hsoub.com",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0031",
+   "name": "أليسون",
+   "url": "https://alison.com",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0032",
+   "name": "جرو ويث جوجل",
+   "url": "https://grow.google",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0033",
+   "name": "رواق",
+   "url": "https://www.rwaq.org",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0034",
+   "name": "مايكروسوفت ليرن",
+   "url": "https://learn.microsoft.com",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0035",
+   "name": "نفهم",
+   "url": "https://www.nafham.com",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0036",
+   "name": "HP LIFE",
+   "url": "https://www.life-global.org",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0037",
+   "name": "IBM SkillsBuild",
+   "url": "https://skillsbuild.org",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0111",
+   "name": "Starfall",
+   "url": "https://www.starfall.com/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0121",
+   "name": "K5 Learning",
+   "url": "https://www.k5learning.com/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0126",
+   "name": "National Geographic Kids",
+   "url": "https://www.natgeokids.com/",
+   "sec": "EDU",
+   "cost": "unknown"
+  },
+  {
+   "id": "EDU-0127",
+   "name": "Noon Academy",
+   "url": "https://www.noonacademy.com/",
+   "sec": "EDU",
+   "cost": "unknown"
+  },
+  {
+   "id": "UNI-0003",
+   "name": "المجلس الأعلى للجامعات",
+   "url": "https://scu.eg/",
+   "sec": "UNI",
+   "cost": "unknown"
+  },
+  {
+   "id": "UNI-0005",
+   "name": "Harvard",
+   "url": "https://www.harvard.edu/",
+   "sec": "UNI",
+   "cost": "unknown"
+  },
+  {
+   "id": "UNI-0006",
+   "name": "Stanford",
+   "url": "https://www.stanford.edu/",
+   "sec": "UNI",
+   "cost": "conditional"
+  },
+  {
+   "id": "UNI-0007",
+   "name": "Cambridge",
+   "url": "https://www.cam.ac.uk/",
+   "sec": "UNI",
+   "cost": "unknown"
+  },
+  {
+   "id": "UNI-0009",
+   "name": "AAST",
+   "url": "https://www.aast.edu/",
+   "sec": "UNI",
+   "cost": "unknown"
+  },
+  {
+   "id": "UNI-0010",
+   "name": "جامعة المنصورة",
+   "url": "https://www.mans.edu.eg/",
+   "sec": "UNI",
+   "cost": "unknown"
+  },
+  {
+   "id": "UNI-0011",
+   "name": "جامعة القاهرة",
+   "url": "https://cu.edu.eg/",
+   "sec": "UNI",
+   "cost": "unknown"
+  },
+  {
+   "id": "GRAD-0003",
+   "name": "MBA.com",
+   "url": "https://www.mba.com/",
+   "sec": "GRAD",
+   "cost": "unknown"
+  },
+  {
+   "id": "CRS-0007",
+   "name": "ACCA",
+   "url": "https://www.accaglobal.com/",
+   "sec": "CRS",
+   "cost": "unknown"
+  },
+  {
+   "id": "CRS-0008",
+   "name": "CIMA",
+   "url": "https://www.cimaglobal.com/",
+   "sec": "CRS",
+   "cost": "unknown"
+  },
+  {
+   "id": "CRS-0009",
+   "name": "FranklinCovey",
+   "url": "https://www.franklincovey.com/",
+   "sec": "CRS",
+   "cost": "unknown"
+  },
+  {
+   "id": "SCH-0001",
+   "name": "المنح التنافسية الصينية للبكالوريوس 2027/2028 — عبر وزارة التعليم العالي المصرية",
+   "url": "https://www.campuschina.org/",
+   "sec": "SCH",
+   "cost": "conditional"
+  },
+  {
+   "id": "SCH-0007",
+   "name": "Fulbright",
+   "url": "https://fulbright.org/",
+   "sec": "SCH",
+   "cost": "unknown"
+  },
+  {
+   "id": "SCH-0008",
+   "name": "Erasmus+",
+   "url": "https://erasmus-plus.ec.europa.eu/",
+   "sec": "SCH",
+   "cost": "unknown"
+  },
+  {
+   "id": "SCH-0009",
+   "name": "Study in Europe",
+   "url": "https://education.ec.europa.eu/study-in-europe",
+   "sec": "SCH",
+   "cost": "unknown"
+  },
+  {
+   "id": "SCH-0010",
+   "name": "Campus France",
+   "url": "https://www.campusfrance.org/en",
+   "sec": "SCH",
+   "cost": "unknown"
+  },
+  {
+   "id": "SCH-0011",
+   "name": "Study in Japan",
+   "url": "https://www.studyinjapan.go.jp/en/",
+   "sec": "SCH",
+   "cost": "unknown"
+  },
+  {
+   "id": "SCH-0012",
+   "name": "Study in Korea",
+   "url": "https://www.studyinkorea.go.kr/",
+   "sec": "SCH",
+   "cost": "unknown"
+  },
+  {
+   "id": "SCH-0013",
+   "name": "Commonwealth Scholarships",
+   "url": "https://cscuk.fcdo.gov.uk/",
+   "sec": "SCH",
+   "cost": "unknown"
+  },
+  {
+   "id": "SCH-0014",
+   "name": "EducationUSA",
+   "url": "https://educationusa.state.gov/",
+   "sec": "SCH",
+   "cost": "unknown"
+  },
+  {
+   "id": "JOB-0002",
+   "name": "شباب مصر الرقمية — الجاهز للتوظيف (DEY HireReady) — المعهد القومي للاتصالات",
+   "url": "https://www.nti.sci.eg/",
+   "sec": "JOB",
+   "cost": "unknown"
+  },
+  {
+   "id": "JOB-0005",
+   "name": "Remote OK",
+   "url": "https://remoteok.com/",
+   "sec": "JOB",
+   "cost": "free"
+  },
+  {
+   "id": "JOB-0006",
+   "name": "Remotive",
+   "url": "https://www.remotive.com/",
+   "sec": "JOB",
+   "cost": "free"
+  },
+  {
+   "id": "JOB-0007",
+   "name": "منصة العمل المصرية",
+   "url": "https://egywork.labour.gov.eg/",
+   "sec": "JOB",
+   "cost": "unknown"
+  },
+  {
+   "id": "JOB-0008",
+   "name": "EURES",
+   "url": "https://eures.europa.eu/",
+   "sec": "JOB",
+   "cost": "unknown"
+  },
+  {
+   "id": "JOB-0009",
+   "name": "UN Careers",
+   "url": "https://careers.un.org/",
+   "sec": "JOB",
+   "cost": "unknown"
+  },
+  {
+   "id": "JOB-0010",
+   "name": "ReliefWeb",
+   "url": "https://reliefweb.int/jobs",
+   "sec": "JOB",
+   "cost": "unknown"
+  },
+  {
+   "id": "JOB-0011",
+   "name": "GulfTalent",
+   "url": "https://www.gulftalent.com/",
+   "sec": "JOB",
+   "cost": "unknown"
+  },
+  {
+   "id": "JOB-0012",
+   "name": "PeoplePerHour",
+   "url": "https://www.peopleperhour.com/",
+   "sec": "JOB",
+   "cost": "free"
+  },
+  {
+   "id": "SME-0002",
+   "name": "ITIDA",
+   "url": "https://itida.gov.eg/",
+   "sec": "SME",
+   "cost": "unknown"
+  },
+  {
+   "id": "SME-0004",
+   "name": "SBA",
+   "url": "https://www.sba.gov/",
+   "sec": "SME",
+   "cost": "conditional"
+  },
+  {
+   "id": "SME-0006",
+   "name": "Crunchbase",
+   "url": "https://www.crunchbase.com/",
+   "sec": "SME",
+   "cost": "unknown"
+  },
+  {
+   "id": "SME-0007",
+   "name": "AngelList",
+   "url": "https://www.angellist.com/",
+   "sec": "SME",
+   "cost": "unknown"
+  },
+  {
+   "id": "SME-0008",
+   "name": "Y Combinator",
+   "url": "https://www.ycombinator.com/",
+   "sec": "SME",
+   "cost": "conditional"
+  },
+  {
+   "id": "SME-0009",
+   "name": "Techstars",
+   "url": "https://www.techstars.com/",
+   "sec": "SME",
+   "cost": "conditional"
+  },
+  {
+   "id": "LAW-0035",
+   "name": "البوابة القانونية للتشريعات المصرية – IDSC",
+   "url": "https://elpai.idsc.gov.eg/",
+   "sec": "LAW",
+   "cost": "unknown"
+  },
+  {
+   "id": "LAW-0036",
+   "name": "قواعد البيانات القانونية المصرية",
+   "url": "https://elpai.idsc.gov.eg/GeneralSearch/LegalDatabases?tab=legislation",
+   "sec": "LAW",
+   "cost": "unknown"
+  },
+  {
+   "id": "LAW-0038",
+   "name": "وزارة المالية – التشريعات",
+   "url": "https://mof.gov.eg/ar/legislation/legislation",
+   "sec": "LAW",
+   "cost": "unknown"
+  },
+  {
+   "id": "LAW-0040",
+   "name": "مجلس النواب",
+   "url": "https://www.parliament.gov.eg/",
+   "sec": "LAW",
+   "cost": "unknown"
+  },
+  {
+   "id": "LAW-0041",
+   "name": "مجلس الدولة المصري",
+   "url": "https://esc.gov.eg/",
+   "sec": "LAW",
+   "cost": "unknown"
+  },
+  {
+   "id": "LAW-0042",
+   "name": "دار الإفتاء المصرية",
+   "url": "https://www.dar-alifta.org/ar",
+   "sec": "LAW",
+   "cost": "unknown"
+  },
+  {
+   "id": "LAW-0043",
+   "name": "المحكمة الدستورية العليا",
+   "url": "https://www.cc.gov.eg/",
+   "sec": "LAW",
+   "cost": "unknown"
+  },
+  {
+   "id": "LAW-0044",
+   "name": "خدمات البوابة القانونية",
+   "url": "https://elpai.idsc.gov.eg/Services",
+   "sec": "LAW",
+   "cost": "unknown"
+  },
+  {
+   "id": "GOV-0003",
+   "name": "الدفاع والإنتاج الحربي",
+   "url": "https://www.momp.gov.eg/",
+   "sec": "GOV",
+   "cost": "unknown"
+  },
+  {
+   "id": "GOV-0004",
+   "name": "العدل",
+   "url": "https://moj.gov.eg/",
+   "sec": "GOV",
+   "cost": "unknown"
+  },
+  {
+   "id": "GOV-0008",
+   "name": "الإسكان والمرافق",
+   "url": "https://mhuc.gov.eg/",
+   "sec": "GOV",
+   "cost": "unknown"
+  },
+  {
+   "id": "GOV-0012",
+   "name": "الثقافة",
+   "url": "https://www.moc.gov.eg/",
+   "sec": "GOV",
+   "cost": "unknown"
+  },
+  {
+   "id": "MGT-0001",
+   "name": "كورسيرا",
+   "url": "https://www.coursera.org",
+   "sec": "MGT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MGT-0002",
+   "name": "MIT أوبن كورس وير",
+   "url": "https://ocw.mit.edu",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0003",
+   "name": "إد إكس",
+   "url": "https://www.edx.org",
+   "sec": "MGT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MGT-0004",
+   "name": "أوبن ليرن",
+   "url": "https://www.open.edu/openlearn/",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0005",
+   "name": "سيلور أكاديمي",
+   "url": "https://www.saylor.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0006",
+   "name": "مركز التعلم المفتوح للبنك الدولي",
+   "url": "https://olc.worldbank.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0007",
+   "name": "يونيتار",
+   "url": "https://unitar.org",
+   "sec": "MGT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MGT-0011",
+   "name": "وزارة التخطيط والتنمية الاقتصادية",
+   "url": "https://mped.gov.eg",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0012",
+   "name": "مركز القيادة الإبداعية",
+   "url": "https://www.ccl.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0013",
+   "name": "جمعية إدارة الموارد البشرية",
+   "url": "https://www.shrm.org",
+   "sec": "MGT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MGT-0014",
+   "name": "منظمة العمل الدولية",
+   "url": "https://www.ilo.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0015",
+   "name": "الجمعية الأمريكية للجودة",
+   "url": "https://asq.org",
+   "sec": "MGT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MGT-0016",
+   "name": "المنظمة الدولية للمعايير",
+   "url": "https://www.iso.org",
+   "sec": "MGT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MGT-0017",
+   "name": "جائزة بالدريج",
+   "url": "https://www.nist.gov/baldrige",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0018",
+   "name": "مؤسسة EFQM",
+   "url": "https://efqm.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0019",
+   "name": "معهد بطاقة الأداء المتوازن",
+   "url": "https://balancedscorecard.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0020",
+   "name": "كوزو",
+   "url": "https://www.coso.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0021",
+   "name": "ISO 31000 لإدارة المخاطر",
+   "url": "https://www.iso.org/iso-31000-risk-management.html",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0022",
+   "name": "وزارة المالية المصرية",
+   "url": "https://www.mof.gov.eg",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0023",
+   "name": "برنارد مار",
+   "url": "https://www.bernardmarr.com",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0024",
+   "name": "بيانات OECD",
+   "url": "https://data.oecd.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0025",
+   "name": "KPI.org",
+   "url": "https://kpi.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0026",
+   "name": "الشفافية الدولية",
+   "url": "https://www.transparency.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0027",
+   "name": "مسح الحكومة الإلكترونية للأمم المتحدة",
+   "url": "https://publicadministration.un.org/egovkb/",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0028",
+   "name": "معهد المراجعين الداخليين",
+   "url": "https://www.theiia.org",
+   "sec": "MGT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MGT-0029",
+   "name": "منظمة التعاون الاقتصادي",
+   "url": "https://www.oecd.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0030",
+   "name": "Harvard Business Review",
+   "url": "https://hbr.org/",
+   "sec": "MGT",
+   "cost": "unknown"
+  },
+  {
+   "id": "MGT-0031",
+   "name": "Atlassian Team Playbook",
+   "url": "https://www.atlassian.com/team-playbook",
+   "sec": "MGT",
+   "cost": "unknown"
+  },
+  {
+   "id": "FIN-0002",
+   "name": "البورصة المصرية",
+   "url": "https://www.egx.com.eg/",
+   "sec": "FIN",
+   "cost": "unknown"
+  },
+  {
+   "id": "FIN-0006",
+   "name": "TradingView",
+   "url": "https://www.tradingview.com/",
+   "sec": "FIN",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-0001",
+   "name": "جوجل سكيل شوب",
+   "url": "https://skillshop.withgoogle.com",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0002",
+   "name": "أكاديمية جوجل أناليتكس",
+   "url": "https://analytics.google.com/analytics/academy/",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0003",
+   "name": "أكاديمية سيم راش",
+   "url": "https://www.semrush.com/academy/",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0004",
+   "name": "مدونة أهرفس",
+   "url": "https://ahrefs.com/blog",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0005",
+   "name": "ميتا بلو برنت",
+   "url": "https://www.facebook.com/business/learn",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0006",
+   "name": "هاب سبوت أكاديمي",
+   "url": "https://academy.hubspot.com",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0007",
+   "name": "جوجل بيزنس بروفايل",
+   "url": "https://www.google.com/business/",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0008",
+   "name": "ووكومرس",
+   "url": "https://woocommerce.com",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0009",
+   "name": "ويكس",
+   "url": "https://www.wix.com",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-0010",
+   "name": "بافر",
+   "url": "https://buffer.com",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-0011",
+   "name": "ميتا بزنس سويت",
+   "url": "https://business.facebook.com",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0012",
+   "name": "ميتريكول",
+   "url": "https://metricool.com/",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-0013",
+   "name": "كوبي بلوجر",
+   "url": "https://copyblogger.com",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0014",
+   "name": "مدونة هاب سبوت",
+   "url": "https://blog.hubspot.com",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0015",
+   "name": "نيل باتل",
+   "url": "https://neilpatel.com",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0018",
+   "name": "بايونير",
+   "url": "https://www.payoneer.com",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-0023",
+   "name": "مدرسة ستارتب",
+   "url": "https://www.startupschool.org",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0024",
+   "name": "ومضة",
+   "url": "https://www.wamda.com",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0025",
+   "name": "استثمر في مصر",
+   "url": "https://www.investinegypt.gov.eg",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0026",
+   "name": "الهيئة العامة للاستثمار",
+   "url": "https://www.gafi.gov.eg",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0027",
+   "name": "جهاز تنمية المشروعات",
+   "url": "https://www.msmeda.org.eg",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0028",
+   "name": "نوشن",
+   "url": "https://www.notion.com",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-0029",
+   "name": "أسانا",
+   "url": "https://asana.com",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-0030",
+   "name": "تريلو",
+   "url": "https://trello.com",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-0031",
+   "name": "كليك أب",
+   "url": "https://clickup.com",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-0032",
+   "name": "مايند تولز",
+   "url": "https://www.mindtools.com",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-0033",
+   "name": "بي سي جي",
+   "url": "https://www.bcg.com/publications",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0034",
+   "name": "ديلويت إنسايتس",
+   "url": "https://www2.deloitte.com/insights",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0035",
+   "name": "ماكنزي إنسايتس",
+   "url": "https://www.mckinsey.com/featured-insights",
+   "sec": "MKT",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-0036",
+   "name": "TikTok Academy",
+   "url": "https://ads.tiktok.com/business/learn",
+   "sec": "MKT",
+   "cost": "unknown"
+  },
+  {
+   "id": "MKT-0037",
+   "name": "Google Analytics",
+   "url": "https://analytics.google.com/",
+   "sec": "MKT",
+   "cost": "unknown"
+  },
+  {
+   "id": "MKT-0038",
+   "name": "Google Trends",
+   "url": "https://trends.google.com/",
+   "sec": "MKT",
+   "cost": "unknown"
+  },
+  {
+   "id": "MKT-0039",
+   "name": "Semrush",
+   "url": "https://www.semrush.com/",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-0040",
+   "name": "Ahrefs",
+   "url": "https://ahrefs.com/",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-0042",
+   "name": "Hootsuite",
+   "url": "https://www.hootsuite.com/",
+   "sec": "MKT",
+   "cost": "unknown"
+  },
+  {
+   "id": "LANG-0001",
+   "name": "إنجليزي فيد",
+   "url": "https://www.engvid.com",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0002",
+   "name": "بيرفكت إنجلش جرامر",
+   "url": "https://www.perfect-english-grammar.com",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0003",
+   "name": "كامبريدج ديكشنري",
+   "url": "https://dictionary.cambridge.org",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0004",
+   "name": "يو جليش",
+   "url": "https://youglish.com",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0005",
+   "name": "TalkPal",
+   "url": "https://talkpal.ai/",
+   "sec": "LANG",
+   "cost": "free_partial"
+  },
+  {
+   "id": "LANG-0006",
+   "name": "بوسو",
+   "url": "https://www.busuu.com",
+   "sec": "LANG",
+   "cost": "free_partial"
+  },
+  {
+   "id": "LANG-0007",
+   "name": "دويتشه فيله لتعلم الألمانية",
+   "url": "https://learngerman.dw.com",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0008",
+   "name": "لوكسن",
+   "url": "https://www.loecsen.com",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0009",
+   "name": "ميمرايز",
+   "url": "https://www.memrise.com",
+   "sec": "LANG",
+   "cost": "free_partial"
+  },
+  {
+   "id": "LANG-0010",
+   "name": "ديب إل",
+   "url": "https://www.deepl.com/translator",
+   "sec": "LANG",
+   "cost": "free_partial"
+  },
+  {
+   "id": "LANG-0011",
+   "name": "المعاني",
+   "url": "https://www.almaany.com",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0012",
+   "name": "ترجمة جوجل",
+   "url": "https://translate.google.com",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0013",
+   "name": "ريفيرسو كونtekست",
+   "url": "https://context.reverso.net",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0014",
+   "name": "لينجوي",
+   "url": "https://www.linguee.com",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0015",
+   "name": "DeepL",
+   "url": "https://www.deepl.com/en",
+   "sec": "LANG",
+   "cost": "free_partial"
+  },
+  {
+   "id": "LANG-0017",
+   "name": "مكتبة هنداوي",
+   "url": "https://www.hindawi.org",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0018",
+   "name": "أرشيف الإنترنت",
+   "url": "https://archive.org",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0019",
+   "name": "أوبن ليبراري",
+   "url": "https://openlibrary.org/",
+   "sec": "LANG",
+   "cost": "free_partial"
+  },
+  {
+   "id": "LANG-0020",
+   "name": "ستاندرد إي بوكس",
+   "url": "https://standardebooks.org",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0021",
+   "name": "ويكي مصدر",
+   "url": "https://ar.wikisource.org",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0022",
+   "name": "المتحف البريطاني",
+   "url": "https://www.britishmuseum.org/collection",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0023",
+   "name": "جوجل آرتس أند كالتشر",
+   "url": "https://artsandculture.google.com",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0024",
+   "name": "متحف سميثسونيان",
+   "url": "https://www.si.edu",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0025",
+   "name": "مكتبة الإسكندرية",
+   "url": "https://www.bibalex.org",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0026",
+   "name": "تيد",
+   "url": "https://www.ted.com",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0027",
+   "name": "بي بي سي عربي",
+   "url": "https://www.bbc.com/arabic",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0028",
+   "name": "ويكيبيديا العربية",
+   "url": "https://ar.wikipedia.org",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0029",
+   "name": "VOA Learning English",
+   "url": "https://learningenglish.voanews.com/",
+   "sec": "LANG",
+   "cost": "unknown"
+  },
+  {
+   "id": "LANG-0031",
+   "name": "HelloTalk",
+   "url": "https://www.hellotalk.com/",
+   "sec": "LANG",
+   "cost": "unknown"
+  },
+  {
+   "id": "LANG-0032",
+   "name": "Tandem",
+   "url": "https://www.tandem.net/",
+   "sec": "LANG",
+   "cost": "unknown"
+  },
+  {
+   "id": "BOOK-0001",
+   "name": "قاعدة مناهج البحث",
+   "url": "https://conjointly.com/kb/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0002",
+   "name": "يونسكو الوصول المفتوح",
+   "url": "https://www.unesco.org/en/open-access",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0003",
+   "name": "أوفر ليف",
+   "url": "https://www.overleaf.com",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0004",
+   "name": "هامسر ذي ثيسيس",
+   "url": "https://thesiswhisperer.com",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0005",
+   "name": "زوتيرو",
+   "url": "https://www.zotero.org/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0006",
+   "name": "إكسبلين بيبر",
+   "url": "https://www.explainpaper.com/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0007",
+   "name": "بيبر بال",
+   "url": "https://paperpal.com/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0008",
+   "name": "ريان",
+   "url": "https://www.rayyan.ai/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0009",
+   "name": "كونكتد بيبرز",
+   "url": "https://www.connectedpapers.com/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0010",
+   "name": "ليت مابس",
+   "url": "https://www.litmaps.com/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0011",
+   "name": "مندلي",
+   "url": "https://www.mendeley.com/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0013",
+   "name": "جوجل سكولار",
+   "url": "https://scholar.google.com/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0014",
+   "name": "أركايف",
+   "url": "https://arxiv.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0015",
+   "name": "إريك",
+   "url": "https://eric.ed.gov",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0016",
+   "name": "أكاديميا",
+   "url": "https://www.academia.edu/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0017",
+   "name": "أوبن أليكس",
+   "url": "https://openalex.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0018",
+   "name": "بب ميد",
+   "url": "https://pubmed.ncbi.nlm.nih.gov",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0019",
+   "name": "بيس",
+   "url": "https://www.base-search.net",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0020",
+   "name": "دليل الدوريات المفتوحة",
+   "url": "https://doaj.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0021",
+   "name": "دليل الكتب المفتوحة",
+   "url": "https://www.doabooks.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0022",
+   "name": "ريسرش جيت",
+   "url": "https://www.researchgate.net",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0023",
+   "name": "سيمانتيك سكولار",
+   "url": "https://www.semanticscholar.org/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0024",
+   "name": "كور",
+   "url": "https://core.ac.uk",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0025",
+   "name": "SSRN",
+   "url": "https://www.ssrn.com/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0026",
+   "name": "بوردو OWL",
+   "url": "https://owl.purdue.edu",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0027",
+   "name": "دليل APA",
+   "url": "https://apastyle.apa.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0028",
+   "name": "ماي بيب",
+   "url": "https://www.mybib.com",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0029",
+   "name": "Citation Machine",
+   "url": "https://www.citationmachine.net",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0030",
+   "name": "ZoteroBib",
+   "url": "https://zbib.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0031",
+   "name": "جاموفي",
+   "url": "https://www.jamovi.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0032",
+   "name": "خان أكاديمي إحصاء",
+   "url": "https://www.khanacademy.org/math/statistics-probability",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0033",
+   "name": "ستاتولوجي",
+   "url": "https://www.statology.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0034",
+   "name": "لغة R",
+   "url": "https://www.r-project.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0035",
+   "name": "JASP",
+   "url": "https://jasp-stats.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0036",
+   "name": "تايب فورم",
+   "url": "https://www.typeform.com",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0037",
+   "name": "كوبو تول بوكس",
+   "url": "https://www.kobotoolbox.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0038",
+   "name": "لايم سيرفي",
+   "url": "https://www.limesurvey.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0039",
+   "name": "نماذج جوجل",
+   "url": "https://docs.google.com/forms",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0040",
+   "name": "سكاميجو",
+   "url": "https://www.scimagojr.com",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0041",
+   "name": "أوركيد",
+   "url": "https://orcid.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0042",
+   "name": "ثينك تشيك سابميت",
+   "url": "https://thinkchecksubmit.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0043",
+   "name": "ريتراكشن ووتش",
+   "url": "https://retractionwatch.com",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0044",
+   "name": "شيربا روميو",
+   "url": "https://v2.sherpa.ac.uk/romeo/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0045",
+   "name": "Zenodo",
+   "url": "https://zenodo.org/",
+   "sec": "BOOK",
+   "cost": "unknown"
+  },
+  {
+   "id": "BOOK-0046",
+   "name": "SpringerLink",
+   "url": "https://link.springer.com/",
+   "sec": "BOOK",
+   "cost": "unknown"
+  },
+  {
+   "id": "BOOK-0047",
+   "name": "JSTOR",
+   "url": "https://www.jstor.org/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0048",
+   "name": "Taylor & Francis",
+   "url": "https://www.taylorfrancis.com/",
+   "sec": "BOOK",
+   "cost": "unknown"
+  },
+  {
+   "id": "HLTH-0004",
+   "name": "Harvard Health",
+   "url": "https://www.health.harvard.edu/",
+   "sec": "HLTH",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0001",
+   "name": "فوتوبيا",
+   "url": "https://www.photopea.com",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0003",
+   "name": "بيكسلر",
+   "url": "https://pixlr.com",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0004",
+   "name": "جيمب",
+   "url": "https://www.gimp.org",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0005",
+   "name": "كلين أب بيكتشرز",
+   "url": "https://cleanup.pictures",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0006",
+   "name": "كانفا",
+   "url": "https://www.canva.com/",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0007",
+   "name": "أدوبي إكسبريس",
+   "url": "https://www.adobe.com/express/",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0008",
+   "name": "فيستا كريت",
+   "url": "https://create.vista.com",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0009",
+   "name": "Figma",
+   "url": "https://www.figma.com/",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0010",
+   "name": "سموك أبس",
+   "url": "https://smartmockups.com",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0011",
+   "name": "فري لوجو ديزاين",
+   "url": "https://www.freelogodesign.org",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0012",
+   "name": "لوكا",
+   "url": "https://looka.com",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0013",
+   "name": "هاتشفول",
+   "url": "https://www.shopify.com/tools/logo-maker",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0014",
+   "name": "أنسبلاش",
+   "url": "https://unsplash.com",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0015",
+   "name": "بيكسا باي",
+   "url": "https://pixabay.com",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0016",
+   "name": "بيكسلز",
+   "url": "https://www.pexels.com",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0017",
+   "name": "كابوم بيكس",
+   "url": "https://kaboompics.com",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0018",
+   "name": "دافنشي ريزولف",
+   "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0019",
+   "name": "أوبن شوت",
+   "url": "https://www.openshot.org",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0020",
+   "name": "شوت كات",
+   "url": "https://shotcut.org",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0021",
+   "name": "كليب شامب",
+   "url": "https://clipchamp.com",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0022",
+   "name": "كيدن لايف",
+   "url": "https://kdenlive.org",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0023",
+   "name": "بليندر",
+   "url": "https://www.blender.org",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0024",
+   "name": "أني ميكر",
+   "url": "https://www.animaker.com",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0025",
+   "name": "رايف",
+   "url": "https://rive.app",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0026",
+   "name": "لوتي فايلز",
+   "url": "https://lottiefiles.com",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0027",
+   "name": "فري بيك",
+   "url": "https://www.freepik.com/",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0028",
+   "name": "أن درو",
+   "url": "https://undraw.co",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0029",
+   "name": "أيكون دك",
+   "url": "https://iconduck.com",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0030",
+   "name": "جوجل فونتس",
+   "url": "https://fonts.google.com",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0031",
+   "name": "ستوري سيت",
+   "url": "https://storyset.com",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0032",
+   "name": "فلات أيقون",
+   "url": "https://www.flaticon.com",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0033",
+   "name": "كوفير",
+   "url": "https://coverr.co",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0034",
+   "name": "كولور هانت",
+   "url": "https://colorhunt.co",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0035",
+   "name": "كولورز",
+   "url": "https://coolors.co",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0036",
+   "name": "ميكس كيت",
+   "url": "https://mixkit.co",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0037",
+   "name": "Audacity",
+   "url": "https://www.audacityteam.org/",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-0038",
+   "name": "OBS Studio",
+   "url": "https://obsproject.com/",
+   "sec": "MEDIA",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0001",
+   "name": "مايكروسوفت كريت",
+   "url": "https://create.microsoft.com",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0002",
+   "name": "تمبليت دوت نت",
+   "url": "https://www.template.net",
+   "sec": "PROD",
+   "cost": "free_partial"
+  },
+  {
+   "id": "PROD-0003",
+   "name": "فيرتكس 42",
+   "url": "https://www.vertex42.com",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0004",
+   "name": "إكسل إيزي",
+   "url": "https://www.excel-easy.com",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0005",
+   "name": "تشاندو",
+   "url": "https://chandoo.org",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0006",
+   "name": "بيتش",
+   "url": "https://pitch.com",
+   "sec": "PROD",
+   "cost": "free_partial"
+  },
+  {
+   "id": "PROD-0007",
+   "name": "سلايدز جو",
+   "url": "https://slidesgo.com",
+   "sec": "PROD",
+   "cost": "free_partial"
+  },
+  {
+   "id": "PROD-0008",
+   "name": "سلايدز كارنيفال",
+   "url": "https://www.slidescarnival.com",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0009",
+   "name": "سمارت شيت للتقارير",
+   "url": "https://www.smartsheet.com/content/project-report-templates",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0010",
+   "name": "بي بلانز",
+   "url": "https://www.bplans.com",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0011",
+   "name": "سكور",
+   "url": "https://www.score.org/resource/business-plan-template-startup-business",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0012",
+   "name": "سمارت شيت للتخطيط",
+   "url": "https://www.smartsheet.com/template-gallery/strategic-plan",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0013",
+   "name": "بروجكت مانجر قوالب",
+   "url": "https://www.projectmanager.com/templates",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0014",
+   "name": "سمارت شيت لإدارة المشروعات",
+   "url": "https://www.smartsheet.com/content-center/best-practices/project-management-guide/templates-project-management",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0015",
+   "name": "قوالب تريلو",
+   "url": "https://trello.com/templates",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0016",
+   "name": "قوالب سيرة كانفا",
+   "url": "https://www.canva.com/resumes/templates/",
+   "sec": "PROD",
+   "cost": "free_partial"
+  },
+  {
+   "id": "PROD-0017",
+   "name": "قوالب CV على أوفرليف",
+   "url": "https://www.overleaf.com/latex/templates/tagged/cv",
+   "sec": "PROD",
+   "cost": "free_partial"
+  },
+  {
+   "id": "PROD-0018",
+   "name": "نوفو ريزومي",
+   "url": "https://novoresume.com",
+   "sec": "PROD",
+   "cost": "free_partial"
+  },
+  {
+   "id": "PROD-0019",
+   "name": "يوروباس",
+   "url": "https://europass.europa.eu",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0020",
+   "name": "قوالب تقييم الأداء",
+   "url": "https://www.smartsheet.com/free-employee-performance-review-templates",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0021",
+   "name": "مكتبة سيشن لاب",
+   "url": "https://www.sessionlab.com/library",
+   "sec": "PROD",
+   "cost": "free_partial"
+  },
+  {
+   "id": "PROD-0023",
+   "name": "Google Calendar",
+   "url": "https://calendar.google.com/",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0024",
+   "name": "Google Keep",
+   "url": "https://keep.google.com/",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0025",
+   "name": "LibreOffice",
+   "url": "https://www.libreoffice.org/",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0026",
+   "name": "Google Workspace",
+   "url": "https://workspace.google.com/",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0027",
+   "name": "Microsoft 365",
+   "url": "https://www.microsoft.com/microsoft-365",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0028",
+   "name": "Monday.com",
+   "url": "https://monday.com/",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0029",
+   "name": "Smartsheet",
+   "url": "https://www.smartsheet.com/",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0030",
+   "name": "WordPress.org",
+   "url": "https://wordpress.org/",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0032",
+   "name": "Airtable",
+   "url": "https://airtable.com/",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0033",
+   "name": "Glide",
+   "url": "https://www.glideapps.com/",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0034",
+   "name": "Softr",
+   "url": "https://www.softr.io/",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0035",
+   "name": "Webflow",
+   "url": "https://webflow.com/",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0036",
+   "name": "Google Alerts",
+   "url": "https://www.google.com/alerts",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0037",
+   "name": "Feedly",
+   "url": "https://feedly.com/",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0038",
+   "name": "changedetection.io",
+   "url": "https://www.changedetection.io/",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "PROD-0039",
+   "name": "Google Search Console",
+   "url": "https://search.google.com/search-console/about",
+   "sec": "PROD",
+   "cost": "unknown"
+  },
+  {
+   "id": "STAT-0003",
+   "name": "Tableau Public",
+   "url": "https://public.tableau.com/",
+   "sec": "STAT",
+   "cost": "unknown"
+  },
+  {
+   "id": "STAT-0006",
+   "name": "NVivo",
+   "url": "https://lumivero.com/products/nvivo/",
+   "sec": "STAT",
+   "cost": "unknown"
+  },
+  {
+   "id": "STAT-0007",
+   "name": "Qualtrics",
+   "url": "https://www.qualtrics.com/",
+   "sec": "STAT",
+   "cost": "unknown"
+  },
+  {
+   "id": "ENV-0001",
+   "name": "هيئة الطاقة الجديدة والمتجددة — مصر",
+   "url": "https://nrea.gov.eg/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-0002",
+   "name": "الوكالة الأوروبية للبيئة (EEA)",
+   "url": "https://www.eea.europa.eu/en",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-0003",
+   "name": "اتفاقية التنوع البيولوجي (CBD)",
+   "url": "https://www.cbd.int/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-0004",
+   "name": "اتفاقية الأمم المتحدة الإطارية لتغير المناخ (UNFCCC)",
+   "url": "https://unfccc.int/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-0005",
+   "name": "منظمة الأغذية والزراعة (FAO)",
+   "url": "https://www.fao.org/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-0006",
+   "name": "الفاو في مصر",
+   "url": "https://www.fao.org/egypt/en",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-0007",
+   "name": "صندوق المناخ الأخضر (GCF)",
+   "url": "https://www.greenclimate.fund/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-0008",
+   "name": "مجموعة البنك الدولي — تغير المناخ",
+   "url": "https://www.worldbank.org/en/topic/climatechange",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-0009",
+   "name": "أهداف التنمية المستدامة — الأمم المتحدة",
+   "url": "https://sdgs.un.org/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-0001",
+   "name": "تأشيرات وهجرة المملكة المتحدة",
+   "url": "https://www.gov.uk/browse/visas-immigration",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-0002",
+   "name": "هل تحتاج تأشيرة إلى بريطانيا",
+   "url": "https://www.gov.uk/check-uk-visa",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-0003",
+   "name": "الهجرة والمواطنة — أستراليا",
+   "url": "https://immi.homeaffairs.gov.au/",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-0004",
+   "name": "الهجرة والشؤون الداخلية — المفوضية الأوروبية",
+   "url": "https://home-affairs.ec.europa.eu/index_en",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-0005",
+   "name": "ENIC-NARIC — الاعتراف بالمؤهلات",
+   "url": "https://www.enic-naric.net/",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-0007",
+   "name": "UNHCR مصر",
+   "url": "https://www.unhcr.org/eg/",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0001",
+   "name": "ديل كارنيجي",
+   "url": "https://www.dalecarnegie.com",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0002",
+   "name": "ذا بيرسونال إم بي إيه",
+   "url": "https://personalmba.com",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0003",
+   "name": "فرانكلين كوفي",
+   "url": "https://www.franklincovey.com/blog/",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0004",
+   "name": "توست ماسترز",
+   "url": "https://www.toastmasters.org",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0005",
+   "name": "سيكس مينتس",
+   "url": "https://sixminutes.dlugan.com",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0006",
+   "name": "كيالو",
+   "url": "https://www.kialo.com",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0007",
+   "name": "مؤسسة التفكير الناقد",
+   "url": "https://www.criticalthinking.org",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0008",
+   "name": "بومو فوكس",
+   "url": "https://pomofocus.io",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0009",
+   "name": "تودويست",
+   "url": "https://todoist.com",
+   "sec": "ART",
+   "cost": "free_partial"
+  },
+  {
+   "id": "ART-0010",
+   "name": "كلوكيفاي",
+   "url": "https://clockify.me",
+   "sec": "ART",
+   "cost": "free_partial"
+  },
+  {
+   "id": "ART-0011",
+   "name": "أوبسيديان",
+   "url": "https://obsidian.md",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0012",
+   "name": "ري سكيوتايم",
+   "url": "https://www.rescuetime.com",
+   "sec": "ART",
+   "cost": "free_partial"
+  },
+  {
+   "id": "ART-0013",
+   "name": "هيبتيكا",
+   "url": "https://habitica.com",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0014",
+   "name": "برنامج التفاوض بهارفارد",
+   "url": "https://www.pon.harvard.edu",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0015",
+   "name": "بيوند إنتراكتابيليتي",
+   "url": "https://www.beyondintractability.org",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0016",
+   "name": "لوسيد تشارت",
+   "url": "https://www.lucidchart.com",
+   "sec": "ART",
+   "cost": "free_partial"
+  },
+  {
+   "id": "ART-0017",
+   "name": "ميرو",
+   "url": "https://miro.com",
+   "sec": "ART",
+   "cost": "free_partial"
+  },
+  {
+   "id": "ART-0018",
+   "name": "وظف",
+   "url": "https://wuzzuf.net",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0020",
+   "name": "دليل وظائف إنديد",
+   "url": "https://www.indeed.com/career-advice",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0021",
+   "name": "لينكد إن",
+   "url": "https://www.linkedin.com",
+   "sec": "ART",
+   "cost": "free_partial"
+  },
+  {
+   "id": "GOV-0026",
+   "name": "خدمات الحماية الاجتماعية — مصر الرقمية",
+   "url": "https://digital.gov.eg/gov-services/%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/04",
+   "sec": "GOV",
+   "cost": "unknown"
+  },
+  {
+   "id": "GOV-0027",
+   "name": "خدمات التضامن الاجتماعي — مصر الرقمية",
+   "url": "https://digital.gov.eg/gov-services/%D8%A7%D9%84%D8%AA%D8%B6%D8%A7%D9%85%D9%86-%D8%A7%D9%84%D8%A3%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%89/10",
+   "sec": "GOV",
+   "cost": "unknown"
+  },
+  {
+   "id": "GOV-0028",
+   "name": "الخدمات المدنية — مصر الرقمية",
+   "url": "https://digital.gov.eg/gov-services/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/06",
+   "sec": "GOV",
+   "cost": "unknown"
+  },
+  {
+   "id": "GOV-0029",
+   "name": "دليل الجهات الحكومية — مصر الرقمية",
+   "url": "https://digital.gov.eg/government-reference",
+   "sec": "GOV",
+   "cost": "free"
+  },
+  {
+   "id": "GOV-0030",
+   "name": "تصفح كل خدمات مصر الرقمية",
+   "url": "https://digital.gov.eg/categories",
+   "sec": "GOV",
+   "cost": "free"
+  },
+  {
+   "id": "DIS-0004",
+   "name": "NVDA — قارئ الشاشة مفتوح المصدر",
+   "url": "https://www.nvaccess.org/",
+   "sec": "DIS",
+   "cost": "free"
+  },
+  {
+   "id": "DIS-0005",
+   "name": "موقع NVDA العربي",
+   "url": "https://www.nvda-ar.org/",
+   "sec": "DIS",
+   "cost": "free"
+  },
+  {
+   "id": "DIS-0006",
+   "name": "مبادرة إتاحة الويب — W3C WAI",
+   "url": "https://www.w3.org/WAI/",
+   "sec": "DIS",
+   "cost": "free"
+  },
+  {
+   "id": "DIS-0007",
+   "name": "DAISY Consortium",
+   "url": "https://daisy.org/",
+   "sec": "DIS",
+   "cost": "free"
+  },
+  {
+   "id": "DIS-0008",
+   "name": "Bookshare — مكتبة كتب قابلة للوصول",
+   "url": "https://www.bookshare.org/",
+   "sec": "DIS",
+   "cost": "unknown"
+  },
+  {
+   "id": "DIS-0009",
+   "name": "عرب كاست بوكس — جمعية المنارة",
+   "url": "https://almanarah.org/%d8%b9%d8%b1%d8%a8-%d9%83%d8%a7%d8%b3%d8%aa-%d8%a8%d9%88%d9%83%d8%b3/?lang=ar",
+   "sec": "DIS",
+   "cost": "unknown"
+  },
+  {
+   "id": "DIS-0010",
+   "name": "اقرأ بعيوني — مكتبة صوتية عربية",
+   "url": "https://readwm.com/",
+   "sec": "DIS",
+   "cost": "unknown"
+  },
+  {
+   "id": "DIS-0011",
+   "name": "WAVE — أداة فحص إتاحة المواقع",
+   "url": "https://wave.webaim.org/",
+   "sec": "DIS",
+   "cost": "free"
+  },
+  {
+   "id": "DIS-0012",
+   "name": "تعلم لغة الإشارة المصرية — المستوى الأول",
+   "url": "https://academy.mathla.org/courses/egyptian-sign-language-level-1",
+   "sec": "DIS",
+   "cost": "unknown"
+  },
+  {
+   "id": "GRAD-0007",
+   "name": "جامعة الشعب — ماجستير أونلاين (University of the People)",
+   "url": "https://www.uopeople.edu/programs/online-masters/",
+   "sec": "GRAD",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0061",
+   "name": "OAPEN — كتب أكاديمية مفتوحة",
+   "url": "https://www.oapen.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0062",
+   "name": "OATD — رسائل وأطروحات مفتوحة",
+   "url": "https://oatd.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0063",
+   "name": "Unpaywall — الوصول المفتوح للأبحاث",
+   "url": "https://unpaywall.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0064",
+   "name": "Free APC Journals — دوريات بلا رسوم نشر",
+   "url": "https://freeapcjournals.com",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0065",
+   "name": "Open Textbook Library — كتب دراسية مفتوحة",
+   "url": "https://open.umn.edu/opentextbooks",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0066",
+   "name": "WorldCat — فهرس المكتبات العالمي",
+   "url": "https://search.worldcat.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0067",
+   "name": "Zendy — مكتبة بحثية",
+   "url": "https://zendy.io",
+   "sec": "BOOK",
+   "cost": "unknown"
+  },
+  {
+   "id": "BOOK-0068",
+   "name": "Administrative Sciences — مجلة محكّمة (MDPI)",
+   "url": "https://www.mdpi.com/journal/admsci",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0069",
+   "name": "المجلة العربية للإدارة",
+   "url": "https://ajajournal.org",
+   "sec": "BOOK",
+   "cost": "unknown"
+  },
+  {
+   "id": "BOOK-0070",
+   "name": "JEMI — مجلة ريادة الأعمال والإدارة والابتكار",
+   "url": "https://www.jemi.edu.pl/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0100",
+   "name": "JAIR — مجلة أبحاث الذكاء الاصطناعي",
+   "url": "https://www.jair.org",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0101",
+   "name": "Frontiers in Artificial Intelligence",
+   "url": "https://www.frontiersin.org/journals/artificial-intelligence",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0102",
+   "name": "Artificial Intelligence: Foundations of Computational Agents",
+   "url": "https://artint.info",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0103",
+   "name": "Automation — مجلة محكّمة (MDPI)",
+   "url": "https://www.mdpi.com/journal/automation",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0104",
+   "name": "Robotics — مجلة محكّمة (MDPI)",
+   "url": "https://www.mdpi.com/journal/robotics",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0099",
+   "name": "Node-RED — برمجة بصرية للأتمتة",
+   "url": "https://nodered.org",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "SEC-0011",
+   "name": "IACR ePrint — أرشيف أبحاث التشفير",
+   "url": "https://eprint.iacr.org",
+   "sec": "SEC",
+   "cost": "free"
+  },
+  {
+   "id": "SEC-0012",
+   "name": "Journal of Cybersecurity — Oxford Academic",
+   "url": "https://academic.oup.com/cybersecurity",
+   "sec": "SEC",
+   "cost": "unknown"
+  },
+  {
+   "id": "MGT-0032",
+   "name": "GEM — مرصد ريادة الأعمال العالمي",
+   "url": "https://www.gemconsortium.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-0038",
+   "name": "LanguageTool — تصحيح لغوي",
+   "url": "https://languagetool.org",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0129",
+   "name": "Turnitin — فحص الاقتباس",
+   "url": "https://www.turnitin.com",
+   "sec": "EDU",
+   "cost": "unknown"
+  },
+  {
+   "id": "BOOK-0072",
+   "name": "الرسائل العلمية والأطروحات — مكتبة الإسكندرية",
+   "url": "https://www.bibalex.org/ar/center/details/thesesanddissertations",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0073",
+   "name": "رسائل وأبحاث الجامعة الأمريكية بالقاهرة",
+   "url": "https://fount.aucegypt.edu/etds/index.html",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0074",
+   "name": "Open Knowledge Repository — البنك الدولي",
+   "url": "https://openknowledge.worldbank.org",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0075",
+   "name": "OpenStax — كتب إدارة الأعمال",
+   "url": "https://openstax.org/subjects/business",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0076",
+   "name": "OpenStax — كتاب ريادة الأعمال",
+   "url": "https://openstax.org/details/books/entrepreneurship",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0105",
+   "name": "Hugging Face Papers — أوراق يومية",
+   "url": "https://huggingface.co/papers",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0106",
+   "name": "AI and Ethics — مجلة Springer",
+   "url": "https://link.springer.com/journal/43681/",
+   "sec": "AI",
+   "cost": "unknown"
+  },
+  {
+   "id": "BOOK-0078",
+   "name": "نيوزيلندا للأعمال التطبيقية",
+   "url": "https://nzjabr.ac.nz/index.php/nzjabr",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0079",
+   "name": "مجلة ريادة الأعمال والإدارة والابتكار",
+   "url": "https://freeapcjournals.com/journals/journal-of-entrepreneurship-management-and-innovation",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0080",
+   "name": "منصة دوريات بنك المعرفة",
+   "url": "https://journals.ekb.eg",
+   "sec": "BOOK",
+   "cost": "conditional"
+  },
+  {
+   "id": "BOOK-0081",
+   "name": "منصة المجلات العربية",
+   "url": "https://digitalcommons.aaru.edu.jo",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0100",
+   "name": "وثائق نظام تشغيل الروبوتات",
+   "url": "https://docs.ros.org/en/rolling/",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "SEC-0014",
+   "name": "وكالة الأمن السيبراني الأوروبية",
+   "url": "https://www.enisa.europa.eu",
+   "sec": "SEC",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0101",
+   "name": "جوجل أنتيجرافيتي",
+   "url": "https://antigravity.google/",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-0102",
+   "name": "بولت",
+   "url": "https://bolt.new/",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0039",
+   "name": "كليب دروب",
+   "url": "https://clipdrop.co/",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0040",
+   "name": "أبسكايل",
+   "url": "https://upscayl.org/",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0107",
+   "name": "فوكسكرايب",
+   "url": "https://voxcribe.net/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0083",
+   "name": "أوبن إير",
+   "url": "https://explore.openaire.eu/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0084",
+   "name": "مستودع الرسائل الهندية",
+   "url": "https://shodhganga.inflibnet.ac.in",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0103",
+   "name": "كاد كرافت",
+   "url": "https://cadcraft.org/",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "JOB-0013",
+   "name": "لوب سي في",
+   "url": "https://www.loopcv.pro/",
+   "sec": "JOB",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0108",
+   "name": "كوبي موم",
+   "url": "https://copy.mom/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-0109",
+   "name": "فوكال ريموفر",
+   "url": "https://vocalremover.org/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "SEC-0015",
+   "name": "الأمن السيبراني والخصوصية — مجلة محكّمة (MDPI)",
+   "url": "https://www.mdpi.com/journal/jcp",
+   "sec": "SEC",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-039",
+   "name": "بالمصري",
+   "url": "https://belmasry.aic.gov.eg/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "AI-110",
+   "name": "فنار",
+   "url": "https://chat.fanar.qa/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-040",
+   "name": "ترانسليت إكس",
+   "url": "https://translatex.lisan.com/",
+   "sec": "LANG",
+   "cost": "free_partial"
+  },
+  {
+   "id": "LANG-041",
+   "name": "معجم الدوحة التاريخي",
+   "url": "https://www.dohadictionary.org/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-085",
+   "name": "مكتبة قطر الرقمية",
+   "url": "https://www.qdl.qa/en",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0112",
+   "name": "ووبي",
+   "url": "https://play.google.com/store/apps/details?id=ai.wabi.android.app",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0201",
+   "name": "الجهاز المركزي للتنظيم والإدارة",
+   "url": "https://www.caoa.gov.eg",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0202",
+   "name": "المنظمة العربية للتنمية الإدارية",
+   "url": "https://www.arado.org",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "EARN-0013",
+   "name": "Etsy — البيع",
+   "url": "https://www.etsy.com/sell",
+   "sec": "EARN",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EARN-0021",
+   "name": "Teachable",
+   "url": "https://teachable.com/",
+   "sec": "EARN",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0132",
+   "name": "كلمني إشارة",
+   "url": "https://isharty.com/",
+   "sec": "EDU",
+   "cost": "unknown"
+  },
+  {
+   "id": "EDU-0133",
+   "name": "كلمني إشارة (الموقع الثاني)",
+   "url": "https://kalmnyishara.com/",
+   "sec": "EDU",
+   "cost": "unknown"
+  },
+  {
+   "id": "EDU-0135",
+   "name": "المؤسسة المصرية لكرامة الصم",
+   "url": "https://efd-deaf.org/",
+   "sec": "EDU",
+   "cost": "unknown"
+  },
+  {
+   "id": "EDU-0137",
+   "name": "HandSpeak — لغة الإشارة الأمريكية",
+   "url": "https://www.handspeak.com/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-0143",
+   "name": "دورات لغة الإشارة على edX",
+   "url": "https://www.edx.org/learn/sign-language",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "STAT-0010",
+   "name": "ILOSTAT — بيانات العمل الدولية",
+   "url": "https://ilostat.ilo.org/data/",
+   "sec": "STAT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0204",
+   "name": "Business Ready (B-READY) — البنك الدولي",
+   "url": "https://www.worldbank.org/en/businessready",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "AI-0114",
+   "name": "AI Exploratory Situation Builder",
+   "url": "https://articles87.com/ai-education/ai-exploratory-situation-builder/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-042",
+   "name": "سِوَار للمعاجم",
+   "url": "https://siwar.ksaa.gov.sa/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "AI-115",
+   "name": "فالكون للتعرف على النص العربي",
+   "url": "https://ocr.arabic.aidrc.tii.ae/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-043",
+   "name": "مجمع اللغة العربية بالقاهرة",
+   "url": "https://www.arabicacademy.gov.eg/ar/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0022",
+   "name": "فارنام ستريت",
+   "url": "https://fs.blog/",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0205",
+   "name": "مكتبة CIPD المعرفية",
+   "url": "https://www.cipd.org/en/knowledge/",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0206",
+   "name": "بيتر إيفاليويشن",
+   "url": "https://www.betterevaluation.org/",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0207",
+   "name": "مكتب الأمم المتحدة للحد من الكوارث",
+   "url": "https://www.undrr.org/",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0208",
+   "name": "صندوق النقد الدولي: السياسات المالية",
+   "url": "https://www.imf.org/en/Topics/fiscal-policies",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "MGT-0209",
+   "name": "كلية موظفي الأمم المتحدة",
+   "url": "https://www.unssc.org/",
+   "sec": "MGT",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-0105",
+   "name": "المعهد الأمريكي للمعايير والتقنية",
+   "url": "https://www.nist.gov/",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0086",
+   "name": "Scribbr: مناهج البحث",
+   "url": "https://www.scribbr.com/category/methodology/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0087",
+   "name": "Scribbr: دليل الرسائل العلمية",
+   "url": "https://www.scribbr.com/category/dissertation/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "EARN-0045",
+   "name": "Maze",
+   "url": "https://maze.co/",
+   "sec": "EARN",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-0041",
+   "name": "PosterMyWall",
+   "url": "https://www.postermywall.com/",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "PROD-0040",
+   "name": "Tools4Dev",
+   "url": "https://www.tools4dev.org/resources/",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-0144",
+   "name": "Training for Change",
+   "url": "https://www.trainingforchange.org/tools/",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0023",
+   "name": "دليل دراسة الإدارة",
+   "url": "https://www.managementstudyguide.com/",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0041",
+   "name": "SCORE: نماذج وموارد",
+   "url": "https://www.score.org/templates-resources",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "EARN-0046",
+   "name": "impact.com",
+   "url": "https://www.impact.com/",
+   "sec": "EARN",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0042",
+   "name": "Exceljet",
+   "url": "https://exceljet.net/",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-0043",
+   "name": "نماذج الموارد البشرية من SHRM",
+   "url": "https://www.shrm.org/topics-tools/tools/forms",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "ART-0024",
+   "name": "تقارير التفاوض المجانية",
+   "url": "https://www.pon.harvard.edu/free-reports/",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "AI-116",
+   "name": "جروك",
+   "url": "https://grok.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-117",
+   "name": "ميسترال لو شات",
+   "url": "https://chat.mistral.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-118",
+   "name": "مونيكا",
+   "url": "https://monica.im/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-119",
+   "name": "دليل There's An AI For That",
+   "url": "https://theresanaiforthat.com/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-120",
+   "name": "توربو سكرايب",
+   "url": "https://turboscribe.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-121",
+   "name": "أدوبي بودكاست",
+   "url": "https://podcast.adobe.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-43",
+   "name": "كابوينج",
+   "url": "https://www.kapwing.com/",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-43",
+   "name": "بريفو",
+   "url": "https://www.brevo.com/",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-44",
+   "name": "بيهايف",
+   "url": "https://www.beehiiv.com/",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MKT-45",
+   "name": "بابلر",
+   "url": "https://publer.com/",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-88",
+   "name": "سكولارسي",
+   "url": "https://www.scholarcy.com/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-89",
+   "name": "إنسايتفول",
+   "url": "https://inciteful.xyz/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-44",
+   "name": "آي لوف بي دي إف",
+   "url": "https://www.ilovepdf.com/",
+   "sec": "PROD",
+   "cost": "free_partial"
+  },
+  {
+   "id": "PROD-45",
+   "name": "ستيرلينج بي دي إف",
+   "url": "https://stirlingpdf.com/",
+   "sec": "PROD",
+   "cost": "free"
+  },
+  {
+   "id": "PROD-46",
+   "name": "جريست",
+   "url": "https://www.getgrist.com/",
+   "sec": "PROD",
+   "cost": "free_partial"
+  },
+  {
+   "id": "ART-25",
+   "name": "إكسكاليدرو",
+   "url": "https://excalidraw.com/",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "AI-122",
+   "name": "أوتر",
+   "url": "https://otter.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-123",
+   "name": "ريتر",
+   "url": "https://rytr.me/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-90",
+   "name": "جيني إيه آي",
+   "url": "https://jenni.ai/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-124",
+   "name": "جرانولا",
+   "url": "https://www.granola.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-125",
+   "name": "بايب دريم",
+   "url": "https://pipedream.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-126",
+   "name": "سبيتشما",
+   "url": "https://speechma.com/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-127",
+   "name": "أو ترانسكرايب",
+   "url": "https://otranscribe.com/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "DEV-106",
+   "name": "لانج فلو",
+   "url": "https://www.langflow.org/",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "AI-128",
+   "name": "فيوتشر بيديا",
+   "url": "https://www.futurepedia.io/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-129",
+   "name": "أناليسيس أرتفشل",
+   "url": "https://artificialanalysis.ai/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "AI-130",
+   "name": "هاندلي تيك",
+   "url": "https://handlytech.com/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-45",
+   "name": "ريموشن",
+   "url": "https://github.com/remotion-dev/remotion",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-46",
+   "name": "جي إس إيه بي",
+   "url": "https://github.com/greensock/GSAP",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-47",
+   "name": "إف إف إمبيج",
+   "url": "https://github.com/FFmpeg/FFmpeg",
+   "sec": "MEDIA",
+   "cost": "free"
+  },
+  {
+   "id": "MEDIA-61",
+   "name": "ريموشن سكيلز",
+   "url": "https://github.com/remotion-dev/skills",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-107",
+   "name": "جوجل ستيتش",
+   "url": "https://stitch.withgoogle.com/",
+   "sec": "DEV",
+   "cost": "free"
+  },
+  {
+   "id": "AI-131",
+   "name": "جوجل فلو ميوزك",
+   "url": "https://www.flowmusic.app/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "LANG-44",
+   "name": "كورسات الإنجليزي المجانية — الجامعة الأمريكية بالقاهرة",
+   "url": "https://www.aucegypt.edu/academics/free-english-courses",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-145",
+   "name": "جوجل سكيلز",
+   "url": "https://www.skills.google/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-146",
+   "name": "مقدمة في الذكاء الاصطناعي التوليدي — جوجل",
+   "url": "https://www.skills.google/course_templates/536",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-147",
+   "name": "سترينج للمعلمين",
+   "url": "https://string.education/ar",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-148",
+   "name": "مسار شهادة مهندس تعلّم الآلة الاحترافي — جوجل",
+   "url": "https://www.skills.google/paths/17",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-149",
+   "name": "مسار شهادة مهندس السحابة المساعد — جوجل",
+   "url": "https://www.skills.google/paths/11",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-150",
+   "name": "مسار متقدم: الذكاء الاصطناعي التوليدي للمطوّرين — جوجل",
+   "url": "https://www.skills.google/paths/183",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-151",
+   "name": "مقدمة في الأمن السيبراني: خليك آمن أونلاين — OpenLearn",
+   "url": "https://www.open.edu/openlearn/digital-computing/introduction-cyber-security-stay-safe-online/",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-152",
+   "name": "ريادة الأعمال: من الفكرة للواقع — OpenLearn",
+   "url": "https://www.open.edu/openlearn/money-business/entrepreneurship-ideas-reality",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-153",
+   "name": "مقدمة في الذكاء الاصطناعي (AI Matters) — OpenLearn",
+   "url": "https://www.open.edu/openlearn/education-development/ai-matters",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-154",
+   "name": "العمل في فرق — OpenLearn",
+   "url": "https://www.open.edu/openlearn/money-business/working-teams",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "AI-132",
+   "name": "Claude For Dummies — دليل المبتدئين لكلود",
+   "url": "https://ruben.substack.com/p/claude-for-dummies",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-155",
+   "name": "إزاي تاخد شهادات Claude المجانية — Ruben Hassid",
+   "url": "https://ruben.substack.com/p/im-claude-certified",
+   "sec": "EDU",
+   "cost": "free"
+  },
+  {
+   "id": "AI-133",
+   "name": "فيفيكس ستوديو",
+   "url": "https://studio.vivix.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-91",
+   "name": "مكتبة نور",
+   "url": "https://www.noor-book.com/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "AI-134",
+   "name": "حاور كتابك — نور بوت",
+   "url": "https://www.noor-book.com/en/chat/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-92",
+   "name": "مكتبة منيسوتا الرقمية — الجامعة الإسلامية بمنيسوتا",
+   "url": "https://library.ium.edu.so/",
+   "sec": "BOOK",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-139",
+   "name": "لوم — تسجيل الشاشة",
+   "url": "https://www.loom.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-140",
+   "name": "ريكليم — جدولة ذكية",
+   "url": "https://reclaim.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-141",
+   "name": "سبارك ميل — إيميل متعدد الحسابات",
+   "url": "https://sparkmailapp.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-144",
+   "name": "نوت جي بي تي — تلخيص فيديوهات ومحاضرات",
+   "url": "https://notegpt.io/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-145",
+   "name": "فري سمرايزر — تلخيص نصوص",
+   "url": "https://freesummarizer.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-146",
+   "name": "OCR.space — استخراج نص من صور وPDF",
+   "url": "https://ocr.space/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-148",
+   "name": "ديكتيشن — إملاء صوتي",
+   "url": "https://dictation.io/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-149",
+   "name": "فايل كونفرتر — تحويل صيغ الملفات",
+   "url": "https://file-converter.org/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-151",
+   "name": "موبرت — موسيقى بالذكاء الاصطناعي",
+   "url": "https://mubert.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-152",
+   "name": "بلاي إتش تي — تحويل نص لصوت",
+   "url": "https://play.ht/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-158",
+   "name": "إمج أبسكيلر — تكبير الصور",
+   "url": "https://imgupscaler.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-159",
+   "name": "بيج جي بي جي — تكبير صور فنية",
+   "url": "https://bigjpg.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-160",
+   "name": "تاين آي — بحث عكسي بالصور",
+   "url": "https://tineye.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-156",
+   "name": "سوكراتيف",
+   "url": "https://www.socrative.com/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-168",
+   "name": "هوماتا",
+   "url": "https://www.humata.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-172",
+   "name": "سنِبد",
+   "url": "https://snipd.app/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-173",
+   "name": "ويمزيكال",
+   "url": "https://whimsical.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-157",
+   "name": "دِفِت",
+   "url": "https://web.diffit.me/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-158",
+   "name": "كونكر",
+   "url": "https://www.conker.ai/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-174",
+   "name": "أنسر ذيس",
+   "url": "https://answerthis.io/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-175",
+   "name": "ويسبر فلو",
+   "url": "https://wisprflow.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-176",
+   "name": "ماي لينز",
+   "url": "https://mylens.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "MEDIA-62",
+   "name": "أوفونيك",
+   "url": "https://auphonic.com/",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-178",
+   "name": "شات دوك",
+   "url": "https://chatdoc.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-179",
+   "name": "أنارا",
+   "url": "https://www.unriddle.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-180",
+   "name": "إيز ميت",
+   "url": "https://www.easemate.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "PROD-47",
+   "name": "تاسكيد",
+   "url": "https://taskade.com/",
+   "sec": "PROD",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-181",
+   "name": "ساينابس",
+   "url": "https://www.scinapse.io/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-184",
+   "name": "سبيتشيفاي",
+   "url": "https://speechify.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-185",
+   "name": "فويس مود",
+   "url": "https://www.voicemod.net/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-187",
+   "name": "مابيفاي",
+   "url": "https://mapify.so/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "LANG-50",
+   "name": "جليجليش",
+   "url": "https://gliglish.com/",
+   "sec": "LANG",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-191",
+   "name": "تكتيك",
+   "url": "https://tactiq.io/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-192",
+   "name": "يوتيوب ترانسكريبت",
+   "url": "https://www.youtube-transcript.io/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DIS-15",
+   "name": "وايز كت",
+   "url": "https://www.wisecut.video/",
+   "sec": "MEDIA",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-159",
+   "name": "يو ليرن",
+   "url": "https://app.youlearn.ai/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-160",
+   "name": "خانميجو",
+   "url": "https://www.khanmigo.ai/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-195",
+   "name": "يوزارد",
+   "url": "https://uizard.io/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-197",
+   "name": "رِيكاست",
+   "url": "https://www.raycast.com/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-199",
+   "name": "إن فيديو",
+   "url": "https://invideo.io/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-108",
+   "name": "فريمر",
+   "url": "https://www.framer.com/",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-109",
+   "name": "مينتليفاي",
+   "url": "https://mintlify.com/",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-204",
+   "name": "بلاسك",
+   "url": "https://plask.ai/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-162",
+   "name": "زيرو جي بي تي",
+   "url": "https://www.zerogpt.com/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0093",
+   "name": "دليل كوشران للمراجعات المنهجية",
+   "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0094",
+   "name": "دليل جامعة القاهرة لاستخدام الذكاء الاصطناعي في البحث العلمي",
+   "url": "https://online.fliphtml5.com/rtffq/AL_BOOK_2/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0095",
+   "name": "سياسة الاستخدام المسئول للذكاء الاصطناعي بجامعة القاهرة",
+   "url": "https://cu.edu.eg/cu.ai/CU-AI-Policy-Arabic.pdf",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0096",
+   "name": "الميثاق المصري للذكاء الاصطناعي المسؤول",
+   "url": "https://ai.gov.eg/ar/charter",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "EDU-164",
+   "name": "مقدمة في MCP (بروتوكول سياق النماذج)",
+   "url": "https://www.udemy.com/course/ai-foundation-introduction-to-mcp/?couponCode=FREENOV142026",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-165",
+   "name": "مقدمة في RAG (التوليد المعزز بالاسترجاع)",
+   "url": "https://www.udemy.com/course/introduction-to-rag/?couponCode=FREENOV142026",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-166",
+   "name": "أساسيات C# من الصفر لأول تطبيق",
+   "url": "https://www.udemy.com/course/c-basics-from-zero-to-first-applications/?couponCode=7A505D8518624DD8150F",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-167",
+   "name": "أسئلة مقابلات العمل بالإنجليزي — تدريب عملي",
+   "url": "https://www.udemy.com/course/english-job-interview-questions-business-english-practice/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-169",
+   "name": "أكاديمية Claude من Anthropic",
+   "url": "https://www.anthropic.com/learn",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-170",
+   "name": "كلاس سنترال — فهرس الدورات المجانية والشهادات",
+   "url": "https://www.classcentral.com/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "GRAD-9",
+   "name": "الهيئة الألمانية للتبادل العلمي",
+   "url": "https://www.daad.de/en/",
+   "sec": "GRAD",
+   "cost": "free"
+  },
+  {
+   "id": "GRAD-10",
+   "name": "بروفيلو",
+   "url": "https://www.profellow.com/",
+   "sec": "GRAD",
+   "cost": "free"
+  },
+  {
+   "id": "SEC-18",
+   "name": "ماتريكس MITRE ATT&CK",
+   "url": "https://attack.mitre.org/",
+   "sec": "SEC",
+   "cost": "free"
+  },
+  {
+   "id": "CRS-15",
+   "name": "المعرفة — almentor",
+   "url": "https://www.almentor.net/",
+   "sec": "CRS",
+   "cost": "free_partial"
+  },
+  {
+   "id": "SEC-19",
+   "name": "وكالة الأمن السيبراني والبنية التحتية",
+   "url": "https://www.cisa.gov/",
+   "sec": "SEC",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-10",
+   "name": "برنامج الأمم المتحدة للبيئة",
+   "url": "https://www.unep.org/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-11",
+   "name": "الوكالة الدولية للطاقة المتجددة",
+   "url": "https://www.irena.org/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-12",
+   "name": "الهيئة الحكومية الدولية المعنية بتغير المناخ",
+   "url": "https://www.ipcc.ch/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-13",
+   "name": "منظمة الأغذية والزراعة",
+   "url": "https://www.fao.org/home/en",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "GRAD-11",
+   "name": "ماسترز بورتال",
+   "url": "https://www.mastersportal.com/",
+   "sec": "GRAD",
+   "cost": "free"
+  },
+  {
+   "id": "GRAD-12",
+   "name": "بي إتش دي بورتال",
+   "url": "https://www.phdportal.com/",
+   "sec": "GRAD",
+   "cost": "free"
+  },
+  {
+   "id": "GRAD-13",
+   "name": "فايند إيه ماسترز",
+   "url": "https://www.findamasters.com/",
+   "sec": "GRAD",
+   "cost": "free"
+  },
+  {
+   "id": "GRAD-14",
+   "name": "دااد — المكتب الإقليمي القاهرة",
+   "url": "https://www.daad.eg/",
+   "sec": "GRAD",
+   "cost": "free"
+  },
+  {
+   "id": "SCH-15",
+   "name": "تشيفنينج",
+   "url": "https://www.chevening.org/",
+   "sec": "SCH",
+   "cost": "free"
+  },
+  {
+   "id": "SCH-16",
+   "name": "برنامج باحثي مؤسسة ماستركارد",
+   "url": "https://mastercardfdn.org/all/scholars/",
+   "sec": "SCH",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-11",
+   "name": "مركز التراث العالمي — اليونسكو",
+   "url": "https://whc.unesco.org/en/",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-12",
+   "name": "وزارة الخارجية المصرية",
+   "url": "https://www.mfa.gov.eg/",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "SCH-17",
+   "name": "إيجيبت سكولارز",
+   "url": "https://egyptscholars.org/",
+   "sec": "SCH",
+   "cost": "free"
+  },
+  {
+   "id": "SCH-18",
+   "name": "هيئة فولبرايت في مصر",
+   "url": "https://www.fulbright-egypt.org/",
+   "sec": "SCH",
+   "cost": "free"
+  },
+  {
+   "id": "SCH-20",
+   "name": "بوابة المنح",
+   "url": "https://www.mastersportal.com/scholarships/",
+   "sec": "SCH",
+   "cost": "free"
+  },
+  {
+   "id": "SCH-21",
+   "name": "سكولارز فور ديف",
+   "url": "https://www.scholars4dev.com/",
+   "sec": "SCH",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-102",
+   "name": "البيان والتبيين",
+   "url": "https://www.safahat.org/books/71716470/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-110",
+   "name": "مؤسسة هنداوي — منصة صفحات",
+   "url": "https://www.safahat.org/books/categories/literature/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "ART-28",
+   "name": "مستودع الأصول الرقمية — مكتبة الإسكندرية",
+   "url": "https://www.bibalex.org/ar/project/details?documentid=233",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-29",
+   "name": "جائزة نوبل في الأدب",
+   "url": "https://www.nobelprize.org/prizes/literature/",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-112",
+   "name": "ركهتا — الشعر الأردي",
+   "url": "https://www.rekhta.org/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-57",
+   "name": "فولني ليكتوري — كلاسيكيات بولندية",
+   "url": "https://wolnelektury.pl/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-59",
+   "name": "پروكت جوتنبرج الألماني",
+   "url": "https://www.projekt-gutenberg.org/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "ART-30",
+   "name": "جاليكا — المكتبة الوطنية الفرنسية",
+   "url": "https://gallica.bnf.fr/",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "ART-31",
+   "name": "يوروبيانا — التراث الثقافي الأوروبي",
+   "url": "https://www.europeana.eu/",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-113",
+   "name": "الصَّهبة",
+   "url": "https://www.safahat.org/books/61715937/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-117",
+   "name": "زمن بين الولادة والحلم",
+   "url": "https://www.safahat.org/books/27935858/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-66",
+   "name": "كتاب الأوهام",
+   "url": "https://www.safahat.org/books/49140393/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-67",
+   "name": "سجين حجر الأوبال",
+   "url": "https://www.safahat.org/books/20504275/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-68",
+   "name": "لويزيتو: قصة حب",
+   "url": "https://www.safahat.org/books/52627375/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-123",
+   "name": "وردة للوقت المغربي",
+   "url": "https://www.safahat.org/books/63631953/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-124",
+   "name": "أهل الفن",
+   "url": "https://www.safahat.org/books/82720681/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-125",
+   "name": "غلطة قلم",
+   "url": "https://www.safahat.org/books/86137495/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-126",
+   "name": "أصداء الصمت",
+   "url": "https://www.safahat.org/books/14092683/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-127",
+   "name": "الياقوتات",
+   "url": "https://www.safahat.org/books/42082869/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-128",
+   "name": "تحولات إيروس",
+   "url": "https://www.safahat.org/books/17140505/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-69",
+   "name": "الإلياذة",
+   "url": "https://www.safahat.org/books/14284864/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-70",
+   "name": "الحُلم والأوباش",
+   "url": "https://www.safahat.org/books/62718583/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-71",
+   "name": "فارس بلا وجود",
+   "url": "https://www.safahat.org/books/70959593/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-72",
+   "name": "القصر الزجاجي",
+   "url": "https://www.safahat.org/books/73186306/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-73",
+   "name": "آكية: سنوات الطفولة",
+   "url": "https://www.safahat.org/books/85837484/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-74",
+   "name": "الرجل المعلَّب",
+   "url": "https://www.safahat.org/books/94739526/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-75",
+   "name": "بيت السهم",
+   "url": "https://www.safahat.org/books/52508494/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "LANG-76",
+   "name": "نظرية الببغاء",
+   "url": "https://www.safahat.org/books/96841847/",
+   "sec": "LANG",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-129",
+   "name": "حيَّة ودرج",
+   "url": "https://www.safahat.org/books/25058516/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-130",
+   "name": "عكازة رامبو",
+   "url": "https://www.safahat.org/books/48630363/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "ART-36",
+   "name": "الجائزة العالمية للرواية العربية",
+   "url": "https://www.arabicfiction.org/ar",
+   "sec": "ART",
+   "cost": "free"
+  },
+  {
+   "id": "AI-211",
+   "name": "رافاييل إيه آي",
+   "url": "https://raphael.app/",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-212",
+   "name": "كوين",
+   "url": "https://chat.qwen.ai/",
+   "sec": "AI",
+   "cost": "free"
+  },
+  {
+   "id": "MKT-46",
+   "name": "أنسر ذي بابليك",
+   "url": "https://answerthepublic.com/",
+   "sec": "MKT",
+   "cost": "free_partial"
+  },
+  {
+   "id": "EDU-172",
+   "name": "كويزليت",
+   "url": "https://quizlet.com/",
+   "sec": "EDU",
+   "cost": "free_partial"
+  },
+  {
+   "id": "DEV-116",
+   "name": "في زيرو",
+   "url": "https://v0.dev/",
+   "sec": "DEV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "LANG-77",
+   "name": "تعلم الإنجليزية من الصفر — زي أمريكان إنجلش",
+   "url": "https://play.google.com/store/apps/details?id=com.zamericanenglish",
+   "sec": "LANG",
+   "cost": "free_partial"
+  },
+  {
+   "id": "LANG-78",
+   "name": "تعلم الإنجليزية بسهولة — آي ستوريا",
+   "url": "https://play.google.com/store/apps/details?id=sa.app.iStoria",
+   "sec": "LANG",
+   "cost": "free_partial"
+  },
+  {
+   "id": "AI-213",
+   "name": "لارك",
+   "url": "https://play.google.com/store/apps/details?id=com.larksuite.suite",
+   "sec": "AI",
+   "cost": "free_partial"
+  },
+  {
+   "id": "BOOK-0133",
+   "name": "الرفاق للمعرفة",
+   "url": "https://journal.alrefak.edu.ly/",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "BOOK-0134",
+   "name": "توظيف الذكاء الاصطناعي في البحث العلمي",
+   "url": "https://www.hiast-cie.sy/using_ai_in_research",
+   "sec": "BOOK",
+   "cost": "free"
+  },
+  {
+   "id": "UNI-12",
+   "name": "يوني رانك",
+   "url": "https://www.4icu.org/",
+   "sec": "UNI",
+   "cost": "free"
+  },
+  {
+   "id": "UNI-13",
+   "name": "تصنيف QS",
+   "url": "https://www.topuniversities.com/",
+   "sec": "UNI",
+   "cost": "free"
+  },
+  {
+   "id": "UNI-14",
+   "name": "التصنيف الأكاديمي لجامعات العالم",
+   "url": "https://www.shanghairanking.com/",
+   "sec": "UNI",
+   "cost": "free"
+  },
+  {
+   "id": "UNI-15",
+   "name": "يونيفرسيتي وورلد نيوز",
+   "url": "https://www.universityworldnews.com/",
+   "sec": "UNI",
+   "cost": "free"
+  },
+  {
+   "id": "SME-10",
+   "name": "البنك الدولي — المشروعات الصغيرة",
+   "url": "https://www.worldbank.org/en/topic/smallandmediumenterprises",
+   "sec": "SME",
+   "cost": "free"
+  },
+  {
+   "id": "SME-11",
+   "name": "برنامج الأمم المتحدة الإنمائي — مصر",
+   "url": "https://www.undp.org/ar/egypt",
+   "sec": "SME",
+   "cost": "free"
+  },
+  {
+   "id": "STAT-11",
+   "name": "بيانات صندوق النقد الدولي",
+   "url": "https://www.imf.org/en/Data",
+   "sec": "STAT",
+   "cost": "free"
+  },
+  {
+   "id": "STAT-12",
+   "name": "وكالة الطاقة الدولية",
+   "url": "https://www.iea.org/",
+   "sec": "STAT",
+   "cost": "free"
+  },
+  {
+   "id": "FIN-8",
+   "name": "مباشر",
+   "url": "https://www.mubasher.info/",
+   "sec": "FIN",
+   "cost": "free_partial"
+  },
+  {
+   "id": "FIN-9",
+   "name": "إنفستنج دوت كوم",
+   "url": "https://www.investing.com/",
+   "sec": "FIN",
+   "cost": "free_partial"
+  },
+  {
+   "id": "FIN-10",
+   "name": "إنفستوبيديا",
+   "url": "https://www.investopedia.com/",
+   "sec": "FIN",
+   "cost": "free"
+  },
+  {
+   "id": "HLTH-9",
+   "name": "مراكز السيطرة على الأمراض",
+   "url": "https://www.cdc.gov/",
+   "sec": "HLTH",
+   "cost": "free"
+  },
+  {
+   "id": "HLTH-10",
+   "name": "مايو كلينك",
+   "url": "https://www.mayoclinic.org/",
+   "sec": "HLTH",
+   "cost": "free"
+  },
+  {
+   "id": "SCH-22",
+   "name": "منح روتاري",
+   "url": "https://www.rotary.org/en/our-programs/scholarships",
+   "sec": "SCH",
+   "cost": "free_partial"
+  },
+  {
+   "id": "JOB-14",
+   "name": "تنقيب",
+   "url": "https://www.tanqeeb.com/",
+   "sec": "JOB",
+   "cost": "free"
+  },
+  {
+   "id": "JOB-15",
+   "name": "عرب جوبس",
+   "url": "https://www.arabjobs.com/",
+   "sec": "JOB",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-13",
+   "name": "مركز معلومات السفر — إياتا",
+   "url": "https://www.iatatravelcentre.com/",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "SME-12",
+   "name": "مؤسسة التمويل الدولية",
+   "url": "https://www.ifc.org/",
+   "sec": "SME",
+   "cost": "free"
+  },
+  {
+   "id": "SME-13",
+   "name": "مسوح المشروعات",
+   "url": "https://www.enterprisesurveys.org/",
+   "sec": "SME",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-14",
+   "name": "المنظمة العالمية للأرصاد الجوية",
+   "url": "https://wmo.int/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-15",
+   "name": "الاتحاد الدولي لحفظ الطبيعة",
+   "url": "https://www.iucn.org/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "STAT-13",
+   "name": "يوروستات",
+   "url": "https://ec.europa.eu/eurostat",
+   "sec": "STAT",
+   "cost": "free"
+  },
+  {
+   "id": "STAT-14",
+   "name": "جاب مايندر",
+   "url": "https://www.gapminder.org/",
+   "sec": "STAT",
+   "cost": "free"
+  },
+  {
+   "id": "UNI-16",
+   "name": "تصنيف تايمز للتعليم العالي",
+   "url": "https://www.timeshighereducation.com/world-university-rankings",
+   "sec": "UNI",
+   "cost": "free"
+  },
+  {
+   "id": "GRAD-15",
+   "name": "فايند إيه بي إتش دي",
+   "url": "https://www.findaphd.com/",
+   "sec": "GRAD",
+   "cost": "free"
+  },
+  {
+   "id": "GRAD-16",
+   "name": "بوستجراد",
+   "url": "https://www.postgrad.com/",
+   "sec": "GRAD",
+   "cost": "free"
+  },
+  {
+   "id": "SME-14",
+   "name": "منتدى تمويل المشروعات الصغيرة",
+   "url": "https://www.smefinanceforum.org/",
+   "sec": "SME",
+   "cost": "free"
+  },
+  {
+   "id": "SME-15",
+   "name": "بنك الأعمال البريطاني",
+   "url": "https://www.british-business-bank.co.uk/",
+   "sec": "SME",
+   "cost": "free"
+  },
+  {
+   "id": "STAT-15",
+   "name": "مكتب الإحصاء الأمريكي",
+   "url": "https://www.census.gov/",
+   "sec": "STAT",
+   "cost": "free"
+  },
+  {
+   "id": "STAT-16",
+   "name": "مكتب إحصاءات العمل الأمريكي",
+   "url": "https://www.bls.gov/",
+   "sec": "STAT",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-16",
+   "name": "منصة الأمم المتحدة لتعلم المناخ",
+   "url": "https://www.uncclearn.org/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-17",
+   "name": "معهد الموارد العالمية",
+   "url": "https://www.wri.org/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "GRAD-17",
+   "name": "بروسبكتس",
+   "url": "https://www.prospects.ac.uk/",
+   "sec": "GRAD",
+   "cost": "free"
+  },
+  {
+   "id": "GRAD-18",
+   "name": "جوبس إيه سي",
+   "url": "https://www.jobs.ac.uk/",
+   "sec": "GRAD",
+   "cost": "free"
+  },
+  {
+   "id": "GRAD-19",
+   "name": "أكاديميك بوزيشنز",
+   "url": "https://academicpositions.com/",
+   "sec": "GRAD",
+   "cost": "free"
+  },
+  {
+   "id": "GRAD-20",
+   "name": "نيتشر كيريرز",
+   "url": "https://www.nature.com/naturecareers/",
+   "sec": "GRAD",
+   "cost": "free"
+  },
+  {
+   "id": "UNI-17",
+   "name": "ستدي يو",
+   "url": "https://www.study.eu/",
+   "sec": "UNI",
+   "cost": "free"
+  },
+  {
+   "id": "UNI-18",
+   "name": "بكالوريوس بورتال",
+   "url": "https://www.bachelorsportal.com/",
+   "sec": "UNI",
+   "cost": "free"
+  },
+  {
+   "id": "UNI-19",
+   "name": "إديوكيشنز",
+   "url": "https://www.educations.com/",
+   "sec": "UNI",
+   "cost": "free"
+  },
+  {
+   "id": "DIS-20",
+   "name": "المعهد الملكي الوطني للمكفوفين",
+   "url": "https://www.rnib.org.uk/",
+   "sec": "DIS",
+   "cost": "free"
+  },
+  {
+   "id": "SEC-20",
+   "name": "المركز الوطني للأمن السيبراني",
+   "url": "https://www.ncsc.gov.uk/",
+   "sec": "SEC",
+   "cost": "free"
+  },
+  {
+   "id": "FIN-11",
+   "name": "مجموعة استشارات مساعدة الفقراء",
+   "url": "https://www.cgap.org/",
+   "sec": "FIN",
+   "cost": "free"
+  },
+  {
+   "id": "FIN-12",
+   "name": "بنك التسويات الدولية",
+   "url": "https://www.bis.org/",
+   "sec": "FIN",
+   "cost": "free"
+  },
+  {
+   "id": "HLTH-11",
+   "name": "هيلث لاين",
+   "url": "https://www.healthline.com/",
+   "sec": "HLTH",
+   "cost": "free_partial"
+  },
+  {
+   "id": "HLTH-12",
+   "name": "بوابة التغذية الأمريكية",
+   "url": "https://www.nutrition.gov/",
+   "sec": "HLTH",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-14",
+   "name": "المنظمة الدولية للهجرة",
+   "url": "https://www.iom.int/",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "SCH-23",
+   "name": "برامج منح البنك الإسلامي للتنمية",
+   "url": "https://www.isdb.org/scholarships",
+   "sec": "SCH",
+   "cost": "free"
+  },
+  {
+   "id": "SCH-24",
+   "name": "ستدي بورتالز",
+   "url": "https://studyportals.com/",
+   "sec": "SCH",
+   "cost": "free"
+  },
+  {
+   "id": "HLTH-13",
+   "name": "ويب إم دي",
+   "url": "https://www.webmd.com/",
+   "sec": "HLTH",
+   "cost": "free"
+  },
+  {
+   "id": "HLTH-14",
+   "name": "ميديكال نيوز توداي",
+   "url": "https://www.medicalnewstoday.com/",
+   "sec": "HLTH",
+   "cost": "free"
+  },
+  {
+   "id": "HLTH-15",
+   "name": "المعهد الوطني للصحة والرعاية",
+   "url": "https://www.nice.org.uk/",
+   "sec": "HLTH",
+   "cost": "free"
+  },
+  {
+   "id": "HLTH-16",
+   "name": "المعهد الوطني للسرطان",
+   "url": "https://www.cancer.gov/",
+   "sec": "HLTH",
+   "cost": "free"
+  },
+  {
+   "id": "HLTH-17",
+   "name": "هيلث دايركت",
+   "url": "https://www.healthdirect.gov.au/",
+   "sec": "HLTH",
+   "cost": "free"
+  },
+  {
+   "id": "FIN-13",
+   "name": "مورنينج ستار",
+   "url": "https://www.morningstar.com/",
+   "sec": "FIN",
+   "cost": "free_partial"
+  },
+  {
+   "id": "FIN-14",
+   "name": "هيئة الأوراق المالية الأمريكية",
+   "url": "https://www.sec.gov/",
+   "sec": "FIN",
+   "cost": "free"
+  },
+  {
+   "id": "FIN-15",
+   "name": "مؤسسة المعايير الدولية للتقرير المالي",
+   "url": "https://www.ifrs.org/",
+   "sec": "FIN",
+   "cost": "free"
+  },
+  {
+   "id": "FIN-16",
+   "name": "بوابة التمويل الأصغر",
+   "url": "https://www.findevgateway.org/",
+   "sec": "FIN",
+   "cost": "free"
+  },
+  {
+   "id": "FIN-17",
+   "name": "الاحتياطي الفيدرالي",
+   "url": "https://www.federalreserve.gov/",
+   "sec": "FIN",
+   "cost": "free"
+  },
+  {
+   "id": "FIN-18",
+   "name": "البنك المركزي الأوروبي",
+   "url": "https://www.ecb.europa.eu/",
+   "sec": "FIN",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-15",
+   "name": "نومبيو",
+   "url": "https://www.numbeo.com/",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-16",
+   "name": "روم تو ريو",
+   "url": "https://www.rome2rio.com/",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-17",
+   "name": "منظمة الطيران المدني الدولية",
+   "url": "https://www.icao.int/",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-18",
+   "name": "إمباسي بيجز",
+   "url": "https://www.embassypages.com/",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "TRAV-19",
+   "name": "مؤشر جوازات السفر",
+   "url": "https://www.passportindex.org/",
+   "sec": "TRAV",
+   "cost": "free"
+  },
+  {
+   "id": "JOB-18",
+   "name": "فرصنا",
+   "url": "https://forasna.com/",
+   "sec": "JOB",
+   "cost": "free"
+  },
+  {
+   "id": "JOB-19",
+   "name": "تالنت دوت كوم",
+   "url": "https://eg.talent.com/",
+   "sec": "JOB",
+   "cost": "free"
+  },
+  {
+   "id": "CRS-16",
+   "name": "داتاكامب",
+   "url": "https://www.datacamp.com/",
+   "sec": "CRS",
+   "cost": "free_partial"
+  },
+  {
+   "id": "CRS-17",
+   "name": "سيمبلي ليرن",
+   "url": "https://www.simplilearn.com/",
+   "sec": "CRS",
+   "cost": "free_partial"
+  },
+  {
+   "id": "CRS-18",
+   "name": "كورسيسيتي",
+   "url": "https://coursesity.com/",
+   "sec": "CRS",
+   "cost": "free"
+  },
+  {
+   "id": "CRS-19",
+   "name": "مايند لاستر",
+   "url": "https://www.mindluster.com/",
+   "sec": "CRS",
+   "cost": "free"
+  },
+  {
+   "id": "CRS-20",
+   "name": "كادينزي",
+   "url": "https://www.kadenze.com/",
+   "sec": "CRS",
+   "cost": "free_partial"
+  },
+  {
+   "id": "CRS-21",
+   "name": "فون موك",
+   "url": "https://www.fun-mooc.fr/en/",
+   "sec": "CRS",
+   "cost": "free"
+  },
+  {
+   "id": "SME-16",
+   "name": "بنك التنمية الأوروبي لإعادة الإعمار",
+   "url": "https://www.ebrd.com/",
+   "sec": "SME",
+   "cost": "free"
+  },
+  {
+   "id": "SME-17",
+   "name": "بنك التنمية الأفريقي",
+   "url": "https://www.afdb.org/en",
+   "sec": "SME",
+   "cost": "free"
+  },
+  {
+   "id": "SME-18",
+   "name": "ريادة الأعمال — مجلة",
+   "url": "https://www.entrepreneur.com/",
+   "sec": "SME",
+   "cost": "free"
+  },
+  {
+   "id": "SME-19",
+   "name": "الهيئة العامة للتنمية الصناعية",
+   "url": "https://www.ida.gov.eg/ar",
+   "sec": "SME",
+   "cost": "free"
+  },
+  {
+   "id": "SME-20",
+   "name": "اتحاد GSMA",
+   "url": "https://www.gsma.com/",
+   "sec": "SME",
+   "cost": "free"
+  },
+  {
+   "id": "STAT-17",
+   "name": "بوابة البيانات المفتوحة الأمريكية",
+   "url": "https://data.gov/",
+   "sec": "STAT",
+   "cost": "free"
+  },
+  {
+   "id": "STAT-18",
+   "name": "آيبومس",
+   "url": "https://www.ipums.org/",
+   "sec": "STAT",
+   "cost": "free"
+  },
+  {
+   "id": "STAT-19",
+   "name": "خدمة البيانات البريطانية",
+   "url": "https://ukdataservice.ac.uk/",
+   "sec": "STAT",
+   "cost": "free"
+  },
+  {
+   "id": "STAT-20",
+   "name": "الإحصاء الكندي",
+   "url": "https://www.statcan.gc.ca/",
+   "sec": "STAT",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-18",
+   "name": "المعهد الدولي للتنمية المستدامة",
+   "url": "https://www.iisd.org/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-19",
+   "name": "معهد ستوكهولم للبيئة",
+   "url": "https://www.sei.org/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "ENV-20",
+   "name": "صندوق التكيف",
+   "url": "https://www.adaptation-fund.org/",
+   "sec": "ENV",
+   "cost": "free"
+  },
+  {
+   "id": "UNI-20",
+   "name": "اتحاد الجامعات الأوروبية",
+   "url": "https://www.eua.eu/",
+   "sec": "UNI",
+   "cost": "free"
+  },
+  {
+   "id": "HLTH-18",
+   "name": "جمعية القلب الأمريكية",
+   "url": "https://www.heart.org/en/",
+   "sec": "HLTH",
+   "cost": "free"
+  },
+  {
+   "id": "HLTH-19",
+   "name": "جمعية السكري الأمريكية",
+   "url": "https://diabetes.org/",
+   "sec": "HLTH",
+   "cost": "free"
+  },
+  {
+   "id": "HLTH-20",
+   "name": "مؤسسة النوم",
+   "url": "https://www.sleepfoundation.org/",
+   "sec": "HLTH",
+   "cost": "free"
+  },
+  {
+   "id": "FIN-19",
+   "name": "معهد المحللين الماليين",
+   "url": "https://www.cfainstitute.org/",
+   "sec": "FIN",
+   "cost": "free"
+  },
+  {
+   "id": "FIN-20",
+   "name": "رويترز — الأسواق",
+   "url": "https://www.reuters.com/markets/",
+   "sec": "FIN",
+   "cost": "free_partial"
+  },
+  {
+   "id": "TRAV-20",
+   "name": "لونلي بلانيت",
+   "url": "https://www.lonelyplanet.com/",
+   "sec": "TRAV",
+   "cost": "free_partial"
+  },
+  {
+   "id": "JOB-20",
+   "name": "مونستر",
+   "url": "https://www.monster.com/",
+   "sec": "JOB",
+   "cost": "free"
+  },
+  {
+   "id": "HLTH-21",
+   "name": "منصة بيانات منظمة الصحة العالمية",
+   "url": "https://data.who.int/",
+   "sec": "HLTH",
+   "cost": "free"
+  }
+ ]
+}
