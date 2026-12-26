@@ -121,7 +121,27 @@
   "mubert.com": "2026-12-26",
   "play.ht": "2026-12-26",
   "imgupscaler.com": "2026-12-26",
-  "bigjpg.com": "2026-12-26"
+  "bigjpg.com": "2026-12-26",
+  "tineye.com": "2026-12-26",
+  "www.humata.ai": "2026-12-26",
+  "snipd.app": "2026-12-26",
+  "whimsical.com": "2026-12-26",
+  "answerthis.io": "2026-12-26",
+  "wisprflow.ai": "2026-12-26",
+  "mylens.ai": "2026-12-26",
+  "chatdoc.com": "2026-12-26",
+  "www.unriddle.ai": "2026-12-26",
+  "www.easemate.ai": "2026-12-26",
+  "www.scinapse.io": "2026-12-26",
+  "speechify.com": "2026-12-26",
+  "www.voicemod.net": "2026-12-26",
+  "mapify.so": "2026-12-26",
+  "tactiq.io": "2026-12-26",
+  "www.youtube-transcript.io": "2026-12-26",
+  "uizard.io": "2026-12-26",
+  "www.raycast.com": "2026-12-26",
+  "invideo.io": "2026-12-26",
+  "plask.ai": "2026-12-26"
  },
  "results": {
   "AI-0001": {
@@ -945,6 +965,140 @@
    "cls": "free_limits",
    "quote": "التكبير القصوى تكبير دون اتصال التكبير الموازي وضع الدُفعات خطة مجانية المدة — الصور / الشهر 20 السرعة بطيئة الخادم مشترك أقصى حجم للتحميل 5",
    "source": "https://bigjpg.com/"
+  },
+  "AI-160": {
+   "date": "2026-12-26",
+   "url": "https://tineye.com/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-168": {
+   "date": "2026-12-26",
+   "url": "https://www.humata.ai/",
+   "status": "evidence",
+   "cls": "trial",
+   "quote": " models on your documents or questions. Does Humata Offer A Free Trial? Absolutely! Humata is pleased to offer a complimentary ver",
+   "source": "https://www.humata.ai/"
+  },
+  "AI-172": {
+   "date": "2026-12-26",
+   "url": "https://snipd.app/",
+   "status": "blocked",
+   "code": 308,
+   "reason": "HTTP 308",
+   "retry_after": "2026-12-29"
+  },
+  "AI-173": {
+   "date": "2026-12-26",
+   "url": "https://whimsical.com/",
+   "status": "evidence",
+   "cls": "free_limits",
+   "quote": "imited boards, unlimited docs, and unlimited guests. On the Free plan you can add up to 50 new board objects and 50 new doc blocks per month",
+   "source": "https://whimsical.com/"
+  },
+  "AI-174": {
+   "date": "2026-12-26",
+   "url": "https://answerthis.io/",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "AI-175": {
+   "date": "2026-12-26",
+   "url": "https://wisprflow.ai/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-176": {
+   "date": "2026-12-26",
+   "url": "https://mylens.ai/",
+   "status": "evidence",
+   "cls": "paid",
+   "quote": " . How much does it cost? You can start with the Free plan. Paid plans offer more AI credits, larger source limits, and additiona",
+   "source": "https://mylens.ai/"
+  },
+  "AI-178": {
+   "date": "2026-12-26",
+   "url": "https://chatdoc.com/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-179": {
+   "date": "2026-12-26",
+   "url": "https://www.unriddle.ai/",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "AI-180": {
+   "date": "2026-12-26",
+   "url": "https://www.easemate.ai/",
+   "status": "evidence",
+   "cls": "free",
+   "quote": "et real-time, detailed solutions and explanations, 24/7 and completely free. Video Summarizer Analyze video content with concise summar",
+   "source": "https://www.easemate.ai/"
+  },
+  "AI-181": {
+   "date": "2026-12-26",
+   "url": "https://www.scinapse.io/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-184": {
+   "date": "2026-12-26",
+   "url": "https://speechify.com/",
+   "status": "evidence",
+   "cls": "trial",
+   "quote": "summaries, quizzes and podcasts. You can try Premium with a free trial. How does the free trial work? Try Speechify Premium free f",
+   "source": "https://speechify.com/"
+  },
+  "AI-185": {
+   "date": "2026-12-26",
+   "url": "https://www.voicemod.net/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-187": {
+   "date": "2026-12-26",
+   "url": "https://mapify.so/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-191": {
+   "date": "2026-12-26",
+   "url": "https://tactiq.io/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-192": {
+   "date": "2026-12-26",
+   "url": "https://www.youtube-transcript.io/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-195": {
+   "date": "2026-12-26",
+   "url": "https://uizard.io/",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "AI-197": {
+   "date": "2026-12-26",
+   "url": "https://www.raycast.com/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-199": {
+   "date": "2026-12-26",
+   "url": "https://invideo.io/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-204": {
+   "date": "2026-12-26",
+   "url": "https://plask.ai/",
+   "status": "blocked",
+   "code": 308,
+   "reason": "HTTP 308",
+   "retry_after": "2026-12-29"
   }
  },
  "cycles": [
@@ -956,6 +1110,15 @@
    "robots": 0,
    "no_price": 41,
    "error": 1
+  },
+  {
+   "ts": "2026-12-26T17:20",
+   "probed": 20,
+   "evidence": 5,
+   "blocked": 2,
+   "robots": 0,
+   "no_price": 13,
+   "error": 0
   }
  ]
 }
