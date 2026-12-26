@@ -1,0 +1,194 @@
+# -*- coding: utf-8 -*-
+import json, os, re, html
+
+# المسارات: افتراضيًا من المستودع نفسه، وتقدر تتغيّر من argv أو متغيّرات البيئة.
+#   python3 tools/record_page_generator.py [--canon data/canonical.json] [--pri <قائمة الأولويات>] [--out r] [--limit N]
+import sys
+CANON=os.environ.get('RP_CANON','data/canonical.json')
+PRI=os.environ.get('RP_PRI','data/record_pages_priority.json')
+OUT=os.environ.get('RP_OUT','r')
+_argv=sys.argv[1:]
+def _arg(flag, default):
+    return _argv[_argv.index(flag)+1] if flag in _argv and _argv.index(flag)+1<len(_argv) else default
+CANON=_arg('--canon',CANON); PRI=_arg('--pri',PRI); OUT=_arg('--out',OUT)
+LIMIT=int(_arg('--limit','0') or 0)
+d=json.load(open(CANON))
+E={e['eid']:e['views']['catalog'] for e in d['entries'] if e.get('views',{}).get('catalog')}
+pri=json.load(open(PRI))['records']
+if LIMIT: pri=pri[:LIMIT]
+AR='٠١٢٣٤٥٦٧٨٩'
+def ar(s): return ''.join(AR[int(c)] if c.isdigit() else c for c in str(s))
+MONTHS={'01':'يناير','02':'فبراير','03':'مارس','04':'أبريل','05':'مايو','06':'يونيو','07':'يوليو','08':'أغسطس','09':'سبتمبر','10':'أكتوبر','11':'نوفمبر','12':'ديسمبر'}
+def ardate(iso):
+    if not iso or len(iso)<10: return ''
+    y,m,dd=iso[:4],iso[5:7],iso[8:10]
+    return f"{ar(int(dd))} {MONTHS.get(m,m)} {ar(y)}"
+TYPE_MAP={'أداة':'SoftwareApplication','منصة':'SoftwareApplication','دورة':'Course','نص قانوني':'Legislation',
+          'كتاب مدرسي رسمي':'Book','عمل أدبي':'Book','مرجع':'CreativeWork','مكتبة':'CreativeWork'}
+STATUS={'works':('الرابط يعمل',''),'review':('يحتاج مراجعة','warn'),'down':('الرابط متوقف','bad')}
+SEC_SLUG={'AI':'ai','EDU':'edu','LAW':'law','MEDIA':'media','DEV':'dev','BOOK':'books','LANG':'languages','ISLAMIC':'islamic','LIT':'lit','LIFE':'life'}
+def esc(s): return html.escape(str(s or ''), quote=True)
+
+CSS = """.skip{position:absolute;inset-inline-start:-9999px;top:0;background:#0A1A33;color:#fff;padding:.6rem 1rem;border-radius:0 0 8px 0;z-index:99;text-decoration:none}
+.skip:focus{inset-inline-start:0}
+*{box-sizing:border-box}body{margin:0;background:#0A1A33;color:#E8EDF5;font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif;line-height:1.9}
+a{color:inherit}.wrap{max-width:820px;margin:0 auto;padding:24px 20px 56px}
+header.top{border-bottom:1px solid rgba(200,164,92,.25);padding:16px 0;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#C8A45C}
+.brand span.sub{color:#9FB0C7;font-weight:400;font-size:14px}
+nav.crumb{font-size:14px;color:#9FB0C7;margin-bottom:18px}nav.crumb a{color:#9FB0C7;text-decoration:none}nav.crumb a:hover{color:#C8A45C}
+h1{font-size:30px;line-height:1.5;margin:6px 0 10px}.en{color:#9FB0C7;font-size:15px;margin-bottom:18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.badge{background:#0E2444;border:1px solid rgba(200,164,92,.35);border-radius:999px;padding:6px 14px;font-size:14px}
+.badge.free{border-color:#C8A45C;color:#C8A45C}.badge.warn{border-color:#E0B33A;color:#E0B33A}.badge.bad{border-color:#D9534F;color:#D9534F}
+.desc{background:#0E2444;border-radius:14px;padding:20px;margin-bottom:22px;font-size:18px}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0 0 26px;font-size:15px}
+dl.facts dt{color:#9FB0C7}dl.facts dd{margin:0}
+.cta{display:inline-block;background:#C8A45C;color:#0A1A33;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:12px;margin-bottom:8px}
+.hint{font-size:13px;color:#9FB0C7;margin-bottom:34px}
+h2{font-size:20px;color:#C8A45C;margin:34px 0 14px}
+.related{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:0;list-style:none}
+.related li{background:#0E2444;border-radius:12px;padding:14px}.related a{text-decoration:none}
+.related .rid{display:block;color:#9FB0C7;font-size:12px;margin-top:6px}
+footer{border-top:1px solid rgba(200,164,92,.25);margin-top:40px;padding-top:16px;color:#9FB0C7;font-size:13px}"""
+
+NAV = r"""<nav class="soc" data-ezz-follow aria-label="تابعنا على قنوات المكتبة">
+  <div class="soc-in">
+    <span class="soc-ttl">تابعنا</span>
+    <a class="soc-b soc-b--tg" href="https://t.me/Ezz_library" target="_blank" rel="noopener noreferrer" aria-label="قناة مكتبة عز على تليجرام"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>تليجرام</span></a>
+    <a class="soc-b soc-b--fb" href="https://www.facebook.com/people/%D9%85%D9%83%D8%AA%D8%A8%D8%A9-%D8%B9%D8%B2-%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%89/61597504927658/" target="_blank" rel="noopener noreferrer" aria-label="صفحة مكتبة عز على فيسبوك"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>صفحة فيسبوك</span></a>
+    <a class="soc-b soc-b--grp" href="https://www.facebook.com/groups/2669027500204753/" target="_blank" rel="noopener noreferrer" aria-label="مجموعة مكتبة عز على فيسبوك"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>المجموعة</span></a>
+    <a class="soc-b soc-b--yt" href="https://www.youtube.com/@ezzlibrary" target="_blank" rel="noopener noreferrer" aria-label="قناة مكتبة عز على يوتيوب"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>يوتيوب</span></a>
+    <a class="soc-b soc-b--tt" href="https://www.tiktok.com/@ezzlibrary" target="_blank" rel="noopener noreferrer" aria-label="حساب مكتبة عز على تيك توك"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>تيك توك</span></a>
+    <a class="soc-b soc-b--ig" href="https://www.instagram.com/ezzailibrary" target="_blank" rel="noopener noreferrer" aria-label="حساب مكتبة عز على إنستجرام"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>إنستجرام</span></a>
+  </div>
+</nav>"""
+
+def page(rid, v, sec_ar, sec_slug, related):
+    name=v.get('name') or ''
+    en=v.get('en') or ''
+    desc=v.get('desc') or ''
+    cost_ar=v.get('cost_ar') or ''
+    cost=v.get('cost') or ''
+    checked=v.get('checked') or ''
+    url=v.get('url') or v.get('source_url') or ''
+    country=v.get('country_ar') or ''
+    lang=v.get('lang_ar') or ''
+    sub=v.get('sub') or ''
+    typ=v.get('type') or ''
+    st=v.get('status3') or ''
+    st_txt,st_cls=STATUS.get(st,('',''))
+    dom=re.sub(r'^https?://','',url).split('/')[0] if url else ''
+    title_bits=[name]
+    if cost_ar: title_bits.append(cost_ar)
+    title=f"{name} — {cost_ar} | مكتبة عز" if cost_ar else f"{name} | مكتبة عز"
+    descr=' '.join(x for x in [desc, (cost_ar+'،') if cost_ar else '', (f"آخر تحقق {ardate(checked)}." if checked else '')] if x)[:155]
+    canonical=f"https://ezz-library.pages.dev/r/{rid}"
+    badges=[]
+    if cost_ar: badges.append(f'<span class="badge free">{esc(cost_ar)}</span>')
+    if checked: badges.append(f'<span class="badge">آخر تحقق: {ardate(checked)}</span>')
+    if st_txt: badges.append(f'<span class="badge {st_cls}">{st_txt}</span>')
+    if country or lang:
+        badges.append(f'<span class="badge">{esc(" · ".join(x for x in [country,lang] if x))}</span>')
+    rows=[('المعرّف',rid),('القسم',f'<a href="/catalog/s/{sec_slug}">{esc(sec_ar)}</a>')]
+    if sub: rows.append(('التصنيف',esc(sub)))
+    if typ: rows.append(('النوع',esc(typ)))
+    if cost_ar: rows.append(('التكلفة',esc(cost_ar)))
+    if country: rows.append(('الدولة',esc(country)))
+    if lang: rows.append(('اللغة',esc(lang)))
+    if dom: rows.append(('الرابط الرسمي',esc(dom)))
+    if checked: rows.append(('تاريخ آخر تحقق',ardate(checked)))
+    facts=''.join(f'<dt>{k}</dt><dd>{v2}</dd>' for k,v2 in rows)
+    cta = f'<a class="cta" href="{esc(url)}" target="_blank" rel="nofollow noopener">افتح الموقع الرسمي</a>\n<div class="hint">الرابط بيوديك للموقع الرسمي مباشرة. المكتبة مش بتستضيف أي ملف من الموقع.</div>' if url else ''
+    rel=''.join(f'<li><a href="/r/{r["id"]}">{esc(r["name"])}</a><span class="rid">{r["id"]}</span></li>' for r in related)
+    # JSON-LD
+    entity={'@type':TYPE_MAP.get(typ,'CreativeWork'),'@id':f'{canonical}#item','name':name,
+            'description':desc or None,'url':url or None,'inLanguage':'ar'}
+    if en: entity['alternateName']=en
+    if url: entity['sameAs']=url
+    if cost=='free': entity['isAccessibleForFree']=True; entity['offers']={'@type':'Offer','price':'0','priceCurrency':'USD'}
+    if typ in ('أداة','منصة'): entity['applicationCategory']='UtilitiesApplication'; entity['operatingSystem']='Web'
+    entity={k:v2 for k,v2 in entity.items() if v2 not in (None,'')}
+    ld={'@context':'https://schema.org','@graph':[
+        entity,
+        {'@type':'WebPage','@id':f'{canonical}#page','url':canonical,'name':title,'inLanguage':'ar',
+         'dateModified':checked or None,'mainEntity':{'@id':f'{canonical}#item'},
+         'isPartOf':{'@type':'WebSite','name':'مكتبة عز للذكاء الاصطناعي','url':'https://ezz-library.pages.dev/'}},
+        {'@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':1,'name':'الرئيسية','item':'https://ezz-library.pages.dev/'},
+            {'@type':'ListItem','position':2,'name':'الفهرس الشامل','item':'https://ezz-library.pages.dev/catalog/'},
+            {'@type':'ListItem','position':3,'name':sec_ar,'item':f'https://ezz-library.pages.dev/catalog/s/{sec_slug}'},
+            {'@type':'ListItem','position':4,'name':name,'item':canonical}]}]}
+    ld={k:v2 for k,v2 in ld.items()}
+    ld['@graph'][1]={k:v2 for k,v2 in ld['@graph'][1].items() if v2 is not None}
+    html_doc=f"""<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(descr)}">
+<link rel="canonical" href="{canonical}">
+<link rel="stylesheet" href="/soc.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{esc(name)}">
+<meta property="og:description" content="{esc(descr)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:locale" content="ar_EG">
+<style>{CSS}</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
+<main id="main" class="wrap">
+<header class="top"><div class="brand">مكتبة عز <span class="sub">للذكاء الاصطناعي</span></div></header>
+{NAV}
+<nav class="crumb"><a href="/">الرئيسية</a> › <a href="/catalog/">الفهرس الشامل</a> › <a href="/catalog/s/{sec_slug}">{esc(sec_ar)}</a> › {esc(name)}</nav>
+<h1>{esc(name)}</h1>
+{f'<div class="en">{esc(en)}</div>' if en else ''}
+<div class="badges">{''.join(badges)}</div>
+{f'<div class="desc">{esc(desc)}</div>' if desc else ''}
+<dl class="facts">{facts}</dl>
+{cta}
+<h2>موارد قريبة من نفس القسم</h2>
+<ul class="related">{rel}<li><a href="/catalog/s/{sec_slug}">كل {esc(sec_ar)} ←</a></li></ul>
+<footer>مكتبة عز للذكاء الاصطناعي — المعرفة متاحة للجميع · <a href="https://ezz-library.pages.dev">ezz-library.pages.dev</a></footer>
+</main>
+<script src="/pwa.js" defer></script>
+<script src="/a11y.js" defer></script>
+<script src="../count.js" defer></script>
+<script type="application/ld+json">
+{json.dumps(ld,ensure_ascii=False,indent=1)}
+</script>
+</body>
+</html>
+"""
+    return html_doc, dict(title=title, descr=descr, ld_type=entity['@type'], has_price=('offers' in entity),
+                          has_url=bool(url), has_en=bool(en), has_desc=bool(desc), checked=checked)
+
+os.makedirs(OUT,exist_ok=True)
+manifest=[]; sm=[]
+by_sec={}
+for r in pri: by_sec.setdefault(r['section'],[]).append(r['id'])
+for r in pri:
+    rid=r['id']; v=E[rid]
+    sec_ar=r['section_ar']; sec_slug=r['section']
+    peers=[x for x in by_sec[r['section']] if x!=rid][:3]
+    related=[{'id':p,'name':E[p].get('name','')} for p in peers]
+    doc,meta=page(rid,v,sec_ar,sec_slug,related)
+    open(f"{OUT}/{rid}.html",'w',encoding='utf-8').write(doc)
+    manifest.append(dict(id=rid, file=f"{rid}.html", url=f"https://ezz-library.pages.dev/r/{rid}",
+                         section=sec_slug, section_ar=sec_ar, **meta))
+    sm.append(f"  <url>\n    <loc>https://ezz-library.pages.dev/r/{rid}</loc>\n    <lastmod>{meta['checked'] or '2026-12-26'}</lastmod>\n  </url>")
+open(f"{OUT}/sitemap-records.xml",'w',encoding='utf-8').write(
+ '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(sm)+"\n</urlset>\n")
+json.dump(dict(generated_at="2026-12-26T21:18:00+02:00", source="data/canonical.json (live, 1308 entries)",
+               count=len(manifest), records=manifest), open(f"{OUT}/manifest.json",'w'),ensure_ascii=False,indent=1)
+from collections import Counter
+print("built:",len(manifest))
+print("no url:",sum(1 for m in manifest if not m['has_url']))
+print("no en:",sum(1 for m in manifest if not m['has_en']))
+print("with price:",sum(1 for m in manifest if m['has_price']))
+print("ld types:",Counter(m['ld_type'] for m in manifest))
+print("sizes avg KB:", round(sum(os.path.getsize(f"{OUT}/{m['file']}") for m in manifest)/len(manifest)/1024,1))
