@@ -137,13 +137,20 @@ def main(argv):
         host = urllib.parse.urlparse(url).netloc
         if st['visits'].get(host) == today:
             continue
-        if st['results'].get(e.get('eid'), {}).get('date') == today:
+        prev = st['results'].get(e.get('eid'), {})
+        if prev.get('date') == today:
             continue
+        if prev.get('status') == 'robots':
+            continue                      # ممنوع بالـrobots = ممنوع للأبد، مش بيتزار تاني
+        if prev.get('status') == 'blocked' and (prev.get('retry_after') or '') > today:
+            continue                      # محجوب: مش بنعاود قبل ميعاد إعادة المحاولة
         sec = c.get('sec')
         targets.append((0 if sec in SEC_ORDER else 1, SEC_ORDER.index(sec) if sec in SEC_ORDER else 9, e['eid'], c, url, host))
     targets.sort()
     done = 0
+    touched = []
     for _, __, eid, c, url, host in targets[:limit]:
+        touched.append(eid)
         st['visits'][host] = today
         rec = {'date': today, 'url': url}
         r = robots_ok(url)
@@ -190,6 +197,21 @@ def main(argv):
     json.dump(st, open(st_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('اتزار %d سجل · %s' % (done, {k: sum(1 for v in st['results'].values() if v.get('status') == k)
                                        for k in set(v.get('status') for v in st['results'].values())}))
+    cyc = {'ts': time.strftime('%Y-%m-%dT%H:%M'), 'probed': done}
+    for k in ('evidence', 'blocked', 'robots', 'no_price', 'error'):
+        cyc[k] = sum(1 for e in touched if st['results'].get(e, {}).get('status') == k)
+    st.setdefault('cycles', []).append(cyc)
+    st['cycles'] = st['cycles'][-40:]
+    json.dump(st, open(st_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('الدورة: %s · إصابة الدورة %.0f%%' % (cyc, 100.0 * cyc['evidence'] / max(1, done)))
+    remaining = sum(1 for e in can['entries']
+                    if (e.get('views') or {}).get('catalog', {}).get('cost_class') in (None, '', 'unknown'))
+    print('متبقي unknown: %d' % remaining)
+    last3 = st['cycles'][-3:]
+    if len(last3) == 3:
+        rate = sum(c['evidence'] for c in last3) / max(1, sum(c['probed'] for c in last3))
+        print('متوسط آخر ٣ دورات: %.0f%%%s' % (100 * rate,
+              ' ← تحت ١٥٪: وقّف وبلّغ main' if rate < 0.15 else ''))
     return 0
 
 
