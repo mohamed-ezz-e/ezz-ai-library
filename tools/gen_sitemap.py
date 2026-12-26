@@ -167,7 +167,7 @@ def build(root):
 # Google رجّع «تعذّر جلب الملف» على sitemap.xml (٤٦٥ رابط / ٥٤ ك.ب) رغم إنه
 # سليم حسب المواصفات. التقسيم بيدي ملفات أصغر (تحت ١٥٠ رابط) وبيوضّح أي جزء
 # بيرفضه الزاحف، وده اللي موصى بيه في sitemaps.org فوق ٥٠ ألف رابط/٥٠ ميجا.
-GROUPS = ('main', 'catalog', 'laws', 'edu-1', 'edu-2')
+GROUPS = ('main', 'catalog', 'laws', 'records', 'edu-1', 'edu-2')
 
 
 def group_of(url):
@@ -179,6 +179,8 @@ def group_of(url):
         return 'catalog'
     if head in ('life', 'assistants', 'opps', 'studies'):
         return 'laws'
+    if head == 'r':
+        return 'records'  # صفحات السجل /r/<ID> — ملف sitemap خاص بيها
     if head == 'edu':
         return 'edu'      # بيتقسم بعد كده على ملفين
     return 'main'
