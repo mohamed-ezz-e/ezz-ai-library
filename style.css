@@ -97,8 +97,8 @@ section.block{padding:2.6rem 0}
 .btn-gold{background:linear-gradient(135deg,var(--gold),#B8903F);color:#1A1206}
 .btn-ghost{background:#fff;border-color:#DDE4EE;color:var(--navy)}
 .btn-ghost:hover{border-color:var(--gold);background:#FFFBF2}
-.fav{margin-inline-start:auto;background:transparent;border:1px solid #E1E7EF;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;color:#94A3B8;font-size:1.05rem;line-height:1}
-.fav[aria-pressed="true"]{background:#FFF6DF;border-color:var(--gold);color:#B8903F}
+.fav{margin-inline-start:auto;background:transparent;border:1px solid #E1E7EF;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;color:#5C6F87;font-size:1.05rem;line-height:1}
+.fav[aria-pressed="true"]{background:#FFF6DF;border-color:var(--gold);color:#7A5C22}
 
 /* filters */
 .filters{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid #E6EAF0;border-radius:14px;padding:.7rem;margin-bottom:1.1rem;box-shadow:0 6px 18px rgba(5,15,30,.05)}
@@ -392,3 +392,4 @@ body[data-page="report"] .panel.sync{display:block;max-width:720px;margin-inline
 .btn--text{min-height:38px;padding-inline:15px;border-radius:10px;background:transparent;border-color:transparent}
 .a11y-toggle{min-height:48px;min-width:48px}
 .ezz-pwa button{min-height:48px;padding-inline:15px;border-radius:10px}
+
