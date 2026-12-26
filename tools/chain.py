@@ -51,6 +51,7 @@ STEPS = [
     ['python3', 'tools/add_pwa.py'],  # manifest + apple-touch + /pwa.js على كل صفحة (بعد المولّدات)
     ['python3', 'tools/check_endpoints.py', '.'],  # المساعد لازم يمر على /api/ask — يفشل بدل ما يرجع للرابط القديم
     ['python3', 'tools/preload_fonts.py', '.'],
+    ['python3', 'tools/add_csp.py', '.'],  # CSP لأي صفحة ناقصاها (opps/، team-work، صفحات المصادر)
     ['python3', 'tools/inject_counter.py', '.'],  # العدّاد على كل صفحة منشورة
     ['python3', 'tools/check_fonts.py', '.'],  # وسم preload واحد وصح في كل صفحة
     ['python3', 'tools/check_counter.py', '.'],
