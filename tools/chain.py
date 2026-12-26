@@ -35,8 +35,6 @@ STEPS = [
     ['python3', 'tools/gen_library_export.py', '.'],  # بطاقة المورد لكل سجل (JSON/CSV)
     ['python3', 'tools/prerender_lists.py'],
     ['python3', 'tools/gen_jsonld.py'],
-    ['python3', 'tools/page_dates.py'],  # تاريخ آخر تعديل فعلي لكل صفحة قبل الـsitemap
-    ['python3', 'tools/gen_sitemap.py'],
     ['python3', 'tools/gen_about_state.py'],
     ['python3', 'tools/gen_sec_stats.py'],
     ['python3', 'tools/team_status.py', '.'],  # الحالة من الأدلة، قبل الصفحة اللي بتعرضها
@@ -59,6 +57,10 @@ STEPS = [
     ['python3', 'tools/check_numbers.py', '.'],
     ['python3', 'tools/check_css_hex.py'],  # أي زيادة هيكس خام في CSS = ملف رجع لنسخة قديمة  # أي رقم معلن لازم يطابق data/stats.json
     ['python3', 'tools/check_edu_subjects.py', '.'],  # صفحات التعليم مش مولّدة — الفحص ده هو خطوة الـchain بتاعتها  # آخر خطوة: أي صفحة اتولدت فوق تاخد preload الخط
+    # آخر خطوتين: بعد كل مولّد/مُدخِل بيلمس صفحة، عشان تاريخ الصفحة والـsitemap
+    # ما يتغيّروش بين تشغيلين (كان ده سبب فشل بوابة idempotency في CI).
+    ['python3', 'tools/page_dates.py'],
+    ['python3', 'tools/gen_sitemap.py'],
 ]
 
 
