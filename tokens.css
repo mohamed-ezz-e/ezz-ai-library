@@ -1,0 +1,331 @@
+/* ============================================================================
+   مكتبة عز — نظام التصميم الموحّد (Design Tokens)
+   Ezz Library — single source of truth for colour, type, space, shape, motion.
+
+   القاعدة: ممنوع أي لون أو حجم خط أو مسافة أو ظل مكتوب باليد في أي ملف CSS.
+   كل قيمة بتيجي من هنا. لو احتجت قيمة مش موجودة، ضيفها هنا الأول.
+
+   كيف يُستخدم: أول سطر في كل ملف CSS في المشروع:
+       @import url("<المسار>/tokens.css");
+   ملفات الأقسام بتستورد "../tokens.css" أو "../../tokens.css" حسب العمق.
+
+   التباين (WCAG 2.1 AA):
+     نص عادي ٤.٥:١ — أيقونة/عنصر تحكم ٣:١ — نص كبير (≥٢٤px أو ≥١٨.٦٦px عريض) ٣:١
+     كل أزواج النص/الخلفية المستخدمة موثّقة بنسبتها في تعليق جانبها.
+   ========================================================================== */
+
+:root {
+  /* ======================================================================
+     ١) لوحة الألوان الأساسية — سلالم (Ramps)
+     ====================================================================== */
+
+  /* Navy — هوية المكتبة. خلفيات داكنة ونص أساسي على الفاتح. */
+  --c-navy-900: #071427;
+  --c-navy-850: #08152A;
+  --c-navy-800: #0A1A33;   /* العلامة الأساسية */
+  --c-navy-700: #0E2444;
+  --c-navy-600: #132F55;
+  --c-navy-500: #173A63;
+
+  /* Gold — اللون المميز. gold-400 زينة فقط (٢.٣٥:١ على الأبيض، لا يصلح للنص)،
+     gold-600 هو الذهبي المسموح للنص على الفاتح (٤.٩:١). */
+  --c-gold-700: #7A5A16;   /* ٦.٣٦:١ على الأبيض */
+  --c-gold-600: #8A6D1F;   /* ٤.٩٠:١ على الأبيض — نص ذهبي على فاتح */
+  --c-gold-500: #B8903F;   /* زينة/حدود */
+  --c-gold-400: #C8A45C;   /* العلامة الذهبية — زينة أو نص على الداكن (٧.٣٨:١) */
+  --c-gold-300: #E7CE94;   /* نص ذهبي على الداكن (١١.٣:١) */
+  --c-gold-200: #F2DCA8;
+  --c-gold-100: #F3E2BC;   /* خلفية تنبيه */
+  --c-gold-050: #FFFBF2;   /* خلفية ذهبية باهتة */
+
+  /* Ink — رمادي مزرق محايد. النصوص والحدود والأسطح. */
+  --c-ink-900: #0F1C2E;    /* ١٧.١:١ على الأبيض — نص المتن */
+  --c-ink-800: #22334A;    /* ١٢.٨:١ */
+  --c-ink-700: #33475E;    /* ٩.٥:١ */
+  --c-ink-600: #4B5C72;    /* ٦.٨:١ */
+  --c-ink-500: #5C6F87;    /* ٥.١٥:١ — أدنى درجة مسموحة لنص ثانوي */
+  --c-ink-400: #8FA4BE;    /* زينة/أيقونات غير نصية فقط */
+  --c-ink-300: #A9BAD1;    /* نص على الداكن (٨.٨:١) */
+  --c-ink-250: #C9D5E5;    /* حد قوي */
+  --c-ink-200: #DDE4EE;    /* حد افتراضي */
+  --c-ink-150: #E6EAF0;    /* حد خفيف */
+  --c-ink-100: #EEF2F7;    /* سطح ثانوي */
+  --c-ink-050: #F6F7F9;    /* خلفية الصفحة */
+  --c-white: #FFFFFF;
+
+  /* Success — أخضر */
+  --c-green-700: #1F7A50;  /* ٥.٣١:١ على الأبيض · ٤.٧٧:١ على green-100 */
+  --c-green-600: #0B7A43;  /* خلفية زر (أبيض عليه ٥.٤١:١) */
+  --c-green-200: #CBEBD9;
+  --c-green-100: #E8F6EF;
+
+  /* Warning — عنبري */
+  --c-amber-700: #8A6412;  /* ٥.٣٧:١ على الأبيض · ٤.٩١:١ على amber-100 */
+  --c-amber-200: #F3E2BC;
+  --c-amber-100: #FDF4E1;
+
+  /* Danger — أحمر */
+  --c-red-700: #9B2C2C;    /* ٧.٥٣:١ على الأبيض */
+  --c-red-200: #F0D2D2;
+  --c-red-100: #FBEEEE;
+
+  /* Info — أزرق */
+  --c-info-700: #1B5FB0;   /* ٦.٣٤:١ على الأبيض · ٥.٥٩:١ على info-100 */
+  --c-info-200: #DDE1F7;
+  --c-info-100: #EEF0FB;
+
+  /* ألوان العلامات — للاستخدام في أزرار المشاركة فقط، لا تُستخدم كنص */
+  --c-brand-telegram: #1C7AB0;  /* أبيض عليه ٤.٧١:١ */
+  --c-brand-facebook: #1461C7;
+  --c-brand-whatsapp: #0B7A43;  /* = green-600، أبيض عليه ٥.٤١:١ */
+  --c-brand-youtube: #C4302B;
+  --c-brand-tiktok: #010101;
+  --c-brand-instagram: #C13584;
+
+  /* Accent — بنفسجي (شارات تصنيف) */
+  --c-accent-700: #4B3A86;
+  --c-accent-200: #E0D7F6;
+  --c-accent-100: #F1ECFB;
+
+  /* ======================================================================
+     ٢) الأدوار الدلالية (Semantic aliases) — استخدم دي في القواعد
+     ====================================================================== */
+
+  --bg-page: var(--c-ink-050);
+  --bg-surface: var(--c-white);
+  --bg-surface-2: var(--c-ink-100);
+  --bg-inverse: var(--c-navy-800);
+  --bg-inverse-2: var(--c-navy-700);
+
+  --text-strong: var(--c-ink-900);      /* عناوين ونص المتن */
+  --text-body: var(--c-ink-800);
+  --text-muted: var(--c-ink-500);       /* وصف ثانوي — لا تفتح منه */
+  --text-on-dark: var(--c-white);
+  --text-on-dark-muted: var(--c-ink-300);
+  --text-gold: var(--c-gold-600);       /* ذهبي مقروء على الفاتح */
+  --text-gold-on-dark: var(--c-gold-300);
+  --text-link: var(--c-navy-700);
+
+  --border: var(--c-ink-200);
+  --border-subtle: var(--c-ink-150);
+  --border-strong: var(--c-ink-250);
+  --border-brand: var(--c-gold-400);
+  --border-on-dark: rgba(255, 255, 255, .10);
+
+  --brand: var(--c-navy-800);
+  --brand-2: var(--c-navy-500);
+  --accent: var(--c-gold-400);
+  --accent-text: var(--c-gold-600);
+
+  /* حالات */
+  --success: var(--c-green-700);
+  --success-bg: var(--c-green-100);
+  --success-border: var(--c-green-200);
+  --warning: var(--c-amber-700);
+  --warning-bg: var(--c-amber-100);
+  --warning-border: var(--c-amber-200);
+  --danger: var(--c-red-700);
+  --danger-bg: var(--c-red-100);
+  --danger-border: var(--c-red-200);
+  --info: var(--c-info-700);
+  --info-bg: var(--c-info-100);
+  --info-border: var(--c-info-200);
+  --accent2: var(--c-accent-700);
+  --accent2-bg: var(--c-accent-100);
+  --accent2-border: var(--c-accent-200);
+
+  /* ======================================================================
+     ٣) الخط — عائلة واحدة + سلّم أحجام من ٨ درجات لا غير
+     ١٢ · ١٤ · ١٦ · ١٨ · ٢٠ · ٢٤ · ٣٢ · ٤٠
+     نص المتن ١٦px على كل المقاسات بما فيها الموبايل — بلا استثناء.
+     ====================================================================== */
+
+  --font: 'Cairo', 'CairoFallback', 'Tajawal', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --fs-12: 0.75rem;   /* 12px — شارات، تسميات دقيقة */
+  --fs-14: 0.875rem;  /* 14px — نص ثانوي، أزرار صغيرة */
+  --fs-16: 1rem;      /* 16px — المتن */
+  --fs-18: 1.125rem;  /* 18px — عنوان فرعي صغير */
+  --fs-20: 1.25rem;   /* 20px — h3 */
+  --fs-24: 1.5rem;    /* 24px — h2 */
+  --fs-32: 2rem;      /* 32px — h1 في الصفحة */
+  --fs-40: 2.5rem;    /* 40px — عنوان الغلاف */
+
+  --lh-tight: 1.25;
+  --lh-snug: 1.45;
+  --lh-body: 1.75;
+  --lh-loose: 1.9;
+
+  --fw-regular: 400;
+  --fw-medium: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+  --fw-heavy: 900;
+
+  --ls-tight: -0.02em;
+  --ls-normal: 0;
+  --ls-wide: 0.02em;
+
+  /* ======================================================================
+     ٤) المسافات — ٤ · ٨ · ١٢ · ١٦ · ٢٤ · ٣٢ · ٤٨
+     ====================================================================== */
+  --sp-0: 0;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* ======================================================================
+     ٥) الشكل: أنصاف الأقطار والظلال والحدود
+     ====================================================================== */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 12px;
+  --r-xl: 14px;
+  --r-2xl: 16px;
+  --r-pill: 999px;
+
+  --sh-1: 0 1px 2px rgba(10, 26, 51, .05);
+  --sh-2: 0 6px 18px rgba(5, 15, 30, .06);
+  --sh-3: 0 10px 30px rgba(5, 15, 30, .10);
+  --sh-4: 0 16px 34px rgba(5, 15, 30, .14);
+  --sh-hero: 0 18px 40px rgba(3, 10, 22, .35);
+
+  --bw-1: 1px;
+  --bw-2: 2px;
+  --bw-3: 3px;
+
+  /* ======================================================================
+     ٦) عناصر التحكم واللمس — لا شيء تفاعلي أقل من ٤٤×٤٤
+     ====================================================================== */
+  --tap-min: 44px;
+  --ctl-h: 44px;
+  --ctl-h-lg: 48px;
+  --ctl-px: var(--sp-3);
+  --ctl-px-lg: var(--sp-4);
+  --ctl-gap: var(--sp-2);
+
+  /* ======================================================================
+     ٧) التخطيط
+     ====================================================================== */
+  --wrap: 1180px;
+  --wrap-pad: 92vw;
+  --section-py: var(--sp-6);
+
+  /* ======================================================================
+     ٨) الحركة والتركيز والطبقات
+     ====================================================================== */
+  --tr-fast: .15s;
+  --tr: .18s;
+  --tr-slow: .25s;
+  --ease: cubic-bezier(.2, .6, .3, 1);
+
+  --focus-ring: var(--bw-3) solid var(--c-gold-400);
+  --focus-offset: 2px;
+
+  --z-base: 1;
+  --z-hdr: 50;
+  --z-skip: 99;
+  --z-toast: 100;
+
+  /* ======================================================================
+     ٩) التدرجات
+     ====================================================================== */
+  --grad-navy: linear-gradient(135deg, var(--c-navy-800), var(--c-navy-500));
+  --grad-navy-deep: linear-gradient(160deg, var(--c-navy-850), var(--c-navy-700));
+  --grad-gold: linear-gradient(135deg, var(--c-gold-400), var(--c-gold-500));
+  --grad-hero:
+    radial-gradient(900px 380px at 85% -10%, rgba(200, 164, 92, .22), transparent 60%),
+    radial-gradient(700px 320px at 10% 110%, rgba(19, 47, 85, .9), transparent 60%),
+    linear-gradient(160deg, var(--c-navy-850) 0%, var(--c-navy-800) 45%, var(--c-navy-700) 100%);
+  --dot-grid: radial-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px);
+
+  /* ======================================================================
+     ١٠) توافق خلفي — الأسماء القديمة بتشاور على النظام الجديد
+     (تُحذف بعد ما كل الملفات تتحوّل، وهي هنا عشان ما يتكسرش شيء)
+     ====================================================================== */
+  --navy: var(--c-navy-800);
+  --navy-2: var(--c-navy-700);
+  --navy-3: var(--c-navy-600);
+  --gold: var(--c-gold-400);
+  --gold-2: var(--c-gold-300);
+  --gold-dim: rgba(200, 164, 92, .16);
+  --white: var(--c-ink-050);
+  --ink: var(--text-strong);
+  --muted: var(--c-ink-500);
+  --muted-2: var(--text-muted);
+  --card: var(--bg-surface);
+  --line: rgba(200, 164, 92, .22);
+  --line-2: var(--border-on-dark);
+  --ok: var(--success);
+  --radius: var(--r-2xl);
+  --shadow: var(--sh-3);
+}
+
+/* ============================================================================
+   الطبقة الأساسية (Base layer) — تُطبَّق على كل الصفحات لأن كل ملف تصميم
+   بيستورد هذا الملف أولًا. القواعد هنا أدنى في الأولوية من قواعد الملفات،
+   فهي بتحدد الافتراضي فقط، وأي قاعدة خاصة بتغلبها.
+   ========================================================================== */
+
+body {
+  font-size: var(--fs-16);
+  line-height: var(--lh-body);
+  color: var(--text-strong);
+  background: var(--bg-page);
+}
+
+/* نص المتن ١٦px على كل المقاسات — بلا استثناء */
+p, li, td, dd, blockquote { font-size: var(--fs-16); }
+
+small { font-size: var(--fs-14); }
+
+h1 { font-size: var(--fs-32); line-height: var(--lh-tight); }
+h2 { font-size: var(--fs-24); line-height: var(--lh-snug); }
+h3 { font-size: var(--fs-20); line-height: var(--lh-snug); }
+h4, h5, h6 { font-size: var(--fs-18); line-height: var(--lh-snug); }
+
+/* حقول الإدخال ١٦px — أقل من كده الموبايل بيعمل زوم تلقائي */
+button, input, select, textarea { font-size: var(--fs-16); font-family: inherit; }
+
+/* لا عنصر تحكم تفاعلي أقل من ٤٤px */
+.btn, .chip, .icon-btn, .filters select, .filters input, .field input, .field select, .field textarea {
+  min-height: var(--ctl-h);
+}
+.chip { min-width: var(--tap-min); }
+
+/* حلقة التركيز الموحّدة */
+:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+
+/* ============================================================================
+   طبقة الهيكل المشترك (Shell) — الهيدر والناڤبار. موجودة هنا لأن كل الأقسام
+   بتستورد هذا الملف، وبعضها مش بيستورد style.css أصلًا، فكان كل قسم بيرسم
+   الهيدر بطريقته (ارتفاع الهيدر اختلف من ٦٧ لـ٢٦٢px بين الصفحات).
+   ========================================================================== */
+@media (min-width: 901px) and (max-width: 1400px) {
+  .hdr-in { row-gap: var(--sp-1); }
+  .hdr-actions { margin-inline-start: auto; }
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+    margin-inline-start: 0;
+    gap: var(--sp-1);
+  }
+  .nav a { padding: var(--sp-1) var(--sp-2); }
+}
+
+/* احترام تقليل الحركة — إلزامي لكل انتقال أو حركة في المكتبة */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
