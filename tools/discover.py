@@ -276,6 +276,11 @@ def main(root, argv):
         known_urls.add(norm_url(c.get("url")))
 
     cands, errors = harvest(src.get("sources", []), fetch, known_urls, known_hosts, known_names)
+    # الحكم على المرشحين يفضل في الملف: اللي اتقيّم (مش CANDIDATE) بيتنقل زي ما هو،
+    # عشان الوكيل اللي بعدنا يشوف الشغل اللي قبله بدل ما يبدأ من الصفر.
+    judged = [c for c in prev if (c.get("status") or "CANDIDATE") != "CANDIDATE"]
+    if judged:
+        cands = cands + judged
     doc = {
         "generated_by": "tools/discover.py",
         "cap": CAP,
@@ -285,7 +290,8 @@ def main(root, argv):
         "errors": errors,
         "candidates": cands,
     }
-    print("مرشحون جدد: %d (السقف %d) · مصادر فشلت: %d" % (len(cands), CAP, len(errors)))
+    print("مرشحون جدد: %d (السقف %d) · مصادر فشلت: %d · محكوم عليهم محفوظين: %d"
+          % (len(cands) - len(judged), CAP, len(errors), len(judged)))
     for c in cands[:10]:
         print("  +", c["section_hint"] or "-", "|", c["title"][:60], "|", c["url"][:60])
     if "--dry-run" not in argv:
