@@ -103,6 +103,10 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
         run: |
           set -euo pipefail
+          # posted.json مصدر الحقيقة — نقراه من main الحالي، مش من نسخة الـcheckout.
+          # من غير كده تشغيل بدأ قبل نشر تاني بيعيد نفس السلوت (حصل ٢٧/١٢).
+          git fetch -q origin main
+          git checkout -q origin/main -- video/posted.json
           python3 tools/video_queue.py --selftest
           OUT="$(python3 tools/video_queue.py --due)"
           echo "queue: $OUT"
@@ -135,7 +139,16 @@ jobs:
           git config user.email "bot@ezz.local"
           git add video/posted.json
           git commit -q -m "video: نشر $DATE/$SLOT (message_id=$MID)"
-          git push -q origin HEAD:main
+          # main بيتحرك مع كل دمج — push من غير pull بيرفض والنشر يبقى مسجلش.
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q && git push -q origin HEAD:main; then
+              echo "سجل النشر اتدفع"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::الفيديو اتنشر (message_id=$MID) بس سجله مااتدفعش — راجع القناة قبل التشغيل الجاي"
+          exit 1
 
       # منشورات الـfeed المجدولة (٤ في اليوم). النشر مقفول لحد data/telegram_feed.json enabled=true.
       - name: منشورات الـfeed المجدولة
@@ -178,7 +191,7 @@ jobs:
           fi
           git config user.name "ezz-telegram-post"
           git config user.email "telegram-post@users.noreply.github.com"
-          git add data/post_queue.json data/post_images.json facebook-feed.xml fb/
+          git add data/post_queue.json data/post_images.json facebook-feed.xml fb/ video/posted.json
           git commit -m "chore(telegram): record the posted slot and redraw any poster whose numbers changed"
           for i in 1 2 3; do
             if git pull --rebase --autostash && git push; then
