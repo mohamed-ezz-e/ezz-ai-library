@@ -108,3 +108,61 @@ input[type=search],input[type=text],input[type=email],input[type=url]{min-height
 
 /* زر «أدوات العرض» العائم في الركن — البريد يبعد عنه على الشاشات الكبيرة */
 @media (min-width:720px){.ct-mail{padding-inline-start:9.5rem}}
+
+/* ======================================================================
+   طبقة الاتساق البصري — ٢٧ ديسمبر ٢٠٢٦
+   دور واحد = حجم واحد. لا تغيير في الهوية: نفس الخط والألوان.
+   كل قيمة من التوكنز مع بديل ثابت، لأن صفحات القوانين والسجلات
+   بتحمّل soc.css لوحدها من غير tokens.css. البادئة body عشان
+   القواعد دي تكسب نسخة الـ<style> الجوّه الصفحة حتى لو جاية بعدنا.
+   ====================================================================== */
+
+/* ١) العناوين — عنوان الصفحة ٢٤ (٣٢ كبير)، القسم ٢٠، الفرعي ١٦ */
+body h1{font-size:var(--fs-24,1.5rem);line-height:var(--lh-tight,1.25);letter-spacing:var(--ls-tight,-.02em)}
+@media (min-width:900px){body h1{font-size:var(--fs-32,2rem)}}
+body h2{font-size:var(--fs-20,1.25rem);line-height:var(--lh-snug,1.45)}
+body h3{font-size:var(--fs-16,1rem);line-height:var(--lh-snug,1.45)}
+
+/* ٢) صفحات القوانين والسجلات — المتن من ١٣٫٤ / ١٥ إلى ١٦ */
+body .lib .src,body .lib .note,body .lib .off,body .lib p,body .lib li,
+body .art p,body .art .txt,body .art li,
+body dl.facts,body dl.facts dd{font-size:var(--fs-16,1rem);line-height:var(--lh-body,1.75)}
+body .lib h1{font-size:var(--fs-24,1.5rem)}
+@media (min-width:900px){body .lib h1{font-size:var(--fs-32,2rem)}}
+body .lib h2{font-size:var(--fs-20,1.25rem);line-height:var(--lh-snug,1.45)}
+body .lib .sub{font-size:var(--fs-16,1rem)}
+body .lib .cnt,body .lib .badge,body .lib .stat span{font-size:var(--fs-12,.75rem)}
+body .lib .stat b{font-size:var(--fs-24,1.5rem);line-height:var(--lh-tight,1.25)}
+body .lib .tbl,body .tbl th,body .tbl td{font-size:var(--fs-14,.875rem);line-height:1.6}
+body .hint,body .en,body .ftr,body .ftr a,body .ftr-in,body .ftr-in a,body footer,body footer a{font-size:var(--fs-12,.75rem)}
+body .hint{line-height:1.6}
+body .nav a{font-size:var(--fs-14,.875rem)}
+
+/* ٣) البطاقات — نصف قطر واحد */
+body .card,body .scard,body .rcard,body .lcard,body .dcard,body .tile,body .box,body .tool{border-radius:var(--r-xl,14px)}
+body .tool h2{font-size:var(--fs-18,1.125rem);line-height:var(--lh-snug,1.45)}
+
+/* ٤) الوضع الليلي — صفحات القوانين والسجلات جسمها فاتح والنص بيقلب فاتح،
+   فالعنوان كان بيختفي (١٫٠٧:١). نخلي الجسم غامق زي باقي الموقع. */
+html[data-theme="dark"] body{background:var(--bg,#0B1220);color:var(--text-strong,#E9EEF7)}
+html[data-theme="dark"] .off{background:rgba(255,255,255,.06);color:var(--text-strong,#E9EEF7)}
+
+/* ٥) سطر التواصل في الفوتر — كان ٣٫٥٨ و٣٫٧٧:١ على خلفية غامقة */
+body footer .ct-mail,body footer .ct-mail span,body .ftr .ct-mail,body .ftr .ct-mail span{color:var(--text-on-dark-muted,#A9BAD1)}
+body footer .ct-mail a,body .ftr .ct-mail a{color:var(--text-gold-on-dark,#E7CE94)}
+.hero .h1en,.hero-in .h1en{color:var(--text-gold-on-dark,#E7CE94)}
+body .brand-t small{font-size:var(--fs-12,.75rem)}
+body .ct-mail{font-size:var(--fs-14,.875rem)}
+body .tip,body .tool-row label,body .tool-row select,body .tool-row button,body .tool-row option{font-size:var(--fs-14,.875rem)}
+
+/* شريط المتابعة: ٥ أزرار على شبكة ٣+٢ من غير زر شارد على أضيق عرض */
+@media (max-width:400px){
+  body .soc .soc-in{flex-wrap:wrap;justify-content:center;gap:var(--sp-1,4px);padding-inline:var(--sp-2,8px)}
+  body .soc .soc-ttl{flex:1 1 100%;text-align:center}
+  body .soc .soc-b{font-size:var(--fs-12,.75rem);padding:0 6px;min-width:0;gap:4px}
+  body .soc .soc-b svg{width:16px;height:16px}
+}
+@media (max-width:375px){
+  body .soc .soc-in{gap:3px;padding-inline:4px}
+  body .soc .soc-b{font-size:11px;padding:0 5px}
+}
