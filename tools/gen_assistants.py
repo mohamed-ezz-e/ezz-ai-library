@@ -5,7 +5,7 @@
 Each page embeds that section's own verified index, greets in the owner's format,
 and posts {question, context, section} to the grounded Cloudflare Worker.
 """
-import io, json, os, html
+import io, json, os, html, sys, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assistants')
@@ -156,19 +156,34 @@ PAGE_JS = r"""
       '<div class="src-foot"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(String(x.url).replace(/^https?:\/\//,'').replace(/^\.\.\//,''))+'</a>'+
       '<span class="chk">'+esc(x.meta)+'</span></div></article>';
   }
+  function loose(tokens){
+    var scored = IDX.map(function(x){
+      var hay = norm(x.name + ' ' + x.desc + ' ' + x.tag), s = 0;
+      tokens.forEach(function(t){
+        if (t.length < 3) return;
+        var stem = t.slice(0, Math.max(3, Math.ceil(t.length * 0.6)));
+        if (hay.indexOf(stem) >= 0) s++;
+      });
+      return {x: x, s: s};
+    }).filter(function(o){ return o.s > 0; });
+    scored.sort(function(a, b){ return b.s - a.s; });
+    return scored.slice(0, 3).map(function(o){ return o.x; });
+  }
   function run(){
     var raw = q.value.trim();
     if (raw.length < 3) { out.innerHTML = note('اكتب سؤالك أو موضوعك أولًا (٣ أحرف على الأقل).'); return; }
     var tokens = norm(raw).split(' ').filter(function(t){ return t.length > 1 && !STOP[t]; });
     if (!tokens.length) tokens = norm(raw).split(' ').filter(function(t){ return t.length > 1; });
     var srcs = search(tokens);
+    var looseMode = false;
+    if (!srcs.length) { srcs = loose(tokens); looseMode = !!srcs.length; }
     var parts = [], CTX = [];
     if (srcs.length) {
       srcs.forEach(function(x){ CTX.push('مصدر: ' + x.name + ' — ' + x.desc + ' (الرابط: ' + x.url + '، ' + x.meta + ')'); });
-      parts.push(block('مصادر من القسم', srcs.map(card).join('')));
+      parts.push(block(looseMode ? 'أقرب مصادر في القسم' : 'مصادر من القسم', srcs.map(card).join('')));
     } else {
-      parts.push(block('مش موجود في مصادر القسم',
-        note('مش موجود في مصادر هذا القسم ما يجيب عن السؤال كما هو مكتوب. جرّب كلمة مفتاحية أقصر، أو اسأل المساعد المتخصص في القسم المناسب من صفحة المساعدين.')));
+      parts.push(block('مفيش تطابق مباشر — دي مصادر القسم',
+        note('مفيش مصدر في القسم بيطابق سؤالك زي ما هو مكتوب. دي أول مصادر القسم، أو جرّب كلمة مفتاحية أقصر.') + IDX.slice(0,5).map(card).join('')));
     }
     out.innerHTML = parts.join('');
     if (!CTX.length) return;
@@ -319,6 +334,11 @@ def main():
     for name, content in files.items():
         io.open(os.path.join(OUT, name), 'w', encoding='utf-8').write(content)
     print(json.dumps(counts, ensure_ascii=False))
+    # الصفحات المولّدة بتحتاج خطوات chain (CSP · manifest · soc.css · og) —
+    # من غيرها أول بناء بيمسح وسوم الرأس. فبنشغّل chain تلقائيًا بعد التوليد.
+    if '--no-chain' not in sys.argv:
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'chain.py')],
+                       cwd=ROOT, check=True)
 
 
 if __name__ == '__main__':
