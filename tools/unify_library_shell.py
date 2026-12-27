@@ -75,11 +75,20 @@ def hero(lib, p):
 
 def ensure_css(h, p):
     if re.search(r'href="%sstyle\.css"' % re.escape(p), h):
-        return h
-    m = re.search(r'<link rel="stylesheet" href="%sfonts\.css">' % re.escape(p), h)
-    if not m:
-        raise SystemExit("fonts.css link not found")
-    return h[:m.end()] + '\n<link rel="stylesheet" href="%sstyle.css">' % p + h[m.end():]
+        h = h
+    else:
+        m = re.search(r'<link rel="stylesheet" href="%sfonts\.css">' % re.escape(p), h)
+        if not m:
+            raise SystemExit("fonts.css link not found")
+        h = h[:m.end()] + '\n<link rel="stylesheet" href="%sstyle.css">' % p + h[m.end():]
+    # ستايل وبحث/بوت المكتبة
+    if not re.search(r'href="%slib-shell\.css"' % re.escape(p), h):
+        m = re.search(r'<link rel="stylesheet" href="%sstyle\.css">' % re.escape(p), h)
+        h = h[:m.end()] + '\n<link rel="stylesheet" href="%slib-shell.css">' % p + h[m.end():]
+    if not re.search(r'src="%slib-shell\.js"' % re.escape(p), h):
+        m = re.search(r'</body>', h)
+        h = h[:m.start()] + '<script src="%slib-shell.js" defer></script>\n' % p + h[m.start():]
+    return h
 
 
 def strip_old_head(h, path):
