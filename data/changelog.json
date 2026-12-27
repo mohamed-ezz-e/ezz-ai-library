@@ -3,6 +3,112 @@
  "note": "كل يوم وعدد اللي اتضاف فيه؛ المصدر: data/canonical.json (حقل added).",
  "days": [
   {
+   "date": "2026-12-27",
+   "count": 9,
+   "in_library": 0,
+   "items": [
+    {
+     "id": "DIS-21",
+     "name": "الصحة العالمية — الإعاقة",
+     "en": "WHO — Disability",
+     "url": "https://www.who.int/health-topics/disability",
+     "sec": "DIS",
+     "secn": 25,
+     "sub": "مصادر القسم",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DIS-22",
+     "name": "الصحة العالمية — صحيفة حقائق الإعاقة والصحة",
+     "en": "WHO — Disability and health fact sheet",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
+     "sec": "DIS",
+     "secn": 25,
+     "sub": "مصادر القسم",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DIS-23",
+     "name": "الأمم المتحدة — الإعاقة (إدارة الشؤون الاقتصادية والاجتماعية)",
+     "en": "UN DESA — Disability",
+     "url": "https://social.desa.un.org/issues/disability",
+     "sec": "DIS",
+     "secn": 25,
+     "sub": "مصادر القسم",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DIS-24",
+     "name": "الاتفاقية الدولية لحقوق الأشخاص ذوي الإعاقة (CRPD) — النص",
+     "en": "UN CRPD — Convention text",
+     "url": "https://social.desa.un.org/issues/disability/crpd/convention-on-the-rights-of-persons-with-disabilities-crpd",
+     "sec": "DIS",
+     "secn": 25,
+     "sub": "مصادر القسم",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DIS-25",
+     "name": "axe-core — محرك فحص إتاحة المواقع",
+     "en": "axe-core",
+     "url": "https://github.com/dequelabs/axe-core",
+     "sec": "DIS",
+     "secn": 25,
+     "sub": "مصادر القسم",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DIS-26",
+     "name": "pa11y — فحص إتاحة المواقع من الطرفية",
+     "en": "pa11y",
+     "url": "https://github.com/pa11y/pa11y",
+     "sec": "DIS",
+     "secn": 25,
+     "sub": "مصادر القسم",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "SEC-21",
+     "name": "قاعدة الثغرات الوطنية NVD — NIST",
+     "en": "NIST NVD",
+     "url": "https://nvd.nist.gov/",
+     "sec": "SEC",
+     "secn": 3,
+     "sub": "مصادر القسم",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "SEC-22",
+     "name": "NIST CSRC — معايير وموارد الأمن السيبراني",
+     "en": "NIST CSRC",
+     "url": "https://csrc.nist.gov/",
+     "sec": "SEC",
+     "secn": 3,
+     "sub": "مصادر القسم",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "SEC-23",
+     "name": "OWASP Cheat Sheet Series — ملخصات عملية للتأمين",
+     "en": "OWASP Cheat Sheet Series",
+     "url": "https://github.com/OWASP/CheatSheetSeries",
+     "sec": "SEC",
+     "secn": 3,
+     "sub": "مصادر القسم",
+     "cost": "مجاني",
+     "lib": false
+    }
+   ]
+  },
+  {
    "date": "2026-12-26",
    "count": 4,
    "in_library": 3,
