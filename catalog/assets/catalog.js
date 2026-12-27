@@ -1,6 +1,7 @@
 /* الفهرس الشامل — catalog.js */
 (function(){
-  var ROOT = document.body.getAttribute('data-root') || '.';
+  var HOST_LABELS={'ar.wikisource.org':'ويكي مصدر','sis.gov.eg':'بوابة هيئة الاستعلامات','moss.gov.eg':'وزارة التضامن الاجتماعي','digital.gov.eg':'بوابة مصر الرقمية','archive.org':'أرشيف الإنترنت','github.com':'GitHub','www.gutenberg.org':'مشروع جوتنبرج'};
+var ROOT = document.body.getAttribute('data-root') || '.';
   var PAGE = document.body.getAttribute('data-page') || 'home';
   var SECKEY = document.body.getAttribute('data-section') || '';
   var DATA = null, RECS = [];
@@ -95,7 +96,7 @@
     if(r.lang) meta.push(esc(r.lang_ar));
     if(sec) meta.push('<a href="'+ROOT+'/s/'+sec.slug+'.html">'+esc(sec.title)+'</a>');
     var linkHtml = r.url
-      ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener nofollow">'+esc(r.url_label||r.url.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a>'
+      ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener nofollow" title="'+esc(r.url)+'">'+esc(r.url_label||HOST_LABELS[(r.url.replace(/^https?:\/\//,'').split('/')[0]).replace(/^www\./,'')]||r.name||r.title||(r.url.replace(/^https?:\/\//,'').split('/')[0]))+'</a>'
       : '<span>النص الكامل داخل المكتبة القانونية، بلا رابط خارجي</span>';
     var more=[];
     more.push('<div><dt>الجهة المقدمة</dt><dd>'+(r.provider?esc(r.provider):'<span style="color:var(--text-gold)">لم تُسجَّل بعد</span>')+'</dd></div>');
