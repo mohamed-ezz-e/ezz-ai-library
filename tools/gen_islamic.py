@@ -228,7 +228,7 @@ TAFSIR_JS = """
   });
   function load(){
     var sv=s.value, av=a.value||1; out.innerHTML='جارٍ التحميل…';
-    fetch('https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/ar-tafsir-muyassar/'+sv+'/'+av+'.json')
+    fetch('https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@311a038bf532/tafsir/ar-tafsir-muyassar/'+sv+'/'+av+'.json')
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
       .then(function(d){
         out.innerHTML='<div class="tafsir-text">'+String(d.text).replace(/</g,'&lt;')+'</div>'+
