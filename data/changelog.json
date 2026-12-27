@@ -4,7 +4,7 @@
  "days": [
   {
    "date": "2026-12-27",
-   "count": 14,
+   "count": 18,
    "in_library": 0,
    "items": [
     {
@@ -107,35 +107,35 @@
      "lib": false
     },
     {
-     "id": "JOB-21",
-     "name": "وظائف منظمة الصحة العالمية",
-     "en": "WHO careers",
-     "url": "https://www.who.int/careers",
-     "sec": "JOB",
-     "secn": 9,
-     "sub": "دوليًا",
+     "id": "EDU-173",
+     "name": "نذاكر",
+     "en": "Nezakr",
+     "url": "https://www.nezakr.net/edu/",
+     "sec": "EDU",
+     "secn": 4,
+     "sub": "التعليم الإلكتروني",
+     "cost": "مجاني جزئيًا",
+     "lib": false
+    },
+    {
+     "id": "EDU-174",
+     "name": "ملخص كورس «تعلم كيف تتعلم» — الجزء الأول",
+     "en": "Learning How to Learn — summary (Fedniy)",
+     "url": "https://fedniy.com/1873/",
+     "sec": "EDU",
+     "secn": 4,
+     "sub": "التعلم الذاتي",
      "cost": "مجاني",
      "lib": false
     },
     {
-     "id": "JOB-22",
-     "name": "وظائف يونسكو",
-     "en": "UNESCO careers",
-     "url": "https://www.unesco.org/en/careers",
-     "sec": "JOB",
-     "secn": 9,
-     "sub": "دوليًا",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "SEC-21",
-     "name": "قاعدة الثغرات الوطنية NVD — NIST",
-     "en": "NIST NVD",
-     "url": "https://nvd.nist.gov/",
-     "sec": "SEC",
-     "secn": 3,
-     "sub": "مصادر القسم",
+     "id": "EDU-175",
+     "name": "أهم ٦ قوانين لزيادة الإنتاجية",
+     "en": "6 Laws of Productivity (Manjmy)",
+     "url": "https://www.manjmy.com/2268/",
+     "sec": "EDU",
+     "secn": 4,
+     "sub": "التعلم الذاتي",
      "cost": "مجاني",
      "lib": false
     }
