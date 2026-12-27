@@ -39,7 +39,7 @@ jobs:
           if [ -z "$token" ]; then echo "::error::TELEGRAM_BOT_TOKEN فاضي"; exit 1; fi
           api="https://api.telegram.org/bot${token}"
           http=$(curl -sS --retry 2 --connect-timeout 20 --max-time 90 -o /tmp/set.json -w '%{http_code}' \
-            -F "chat_id=${chat}" \
+            --form-string "chat_id=${chat}" \
             -F "photo=@${photo}" \
             "${api}/setChatPhoto" 2>/tmp/curl.err); rc=$?
           if [ ! -s /tmp/set.json ]; then
