@@ -48,9 +48,7 @@ STEPS = [
     ['python3', 'tools/gen_lit.py'],
     # «تابعنا» لازم بعد كل مولّد صفحات: gen_islamic/gen_tasks بيعيدوا بناء الصفحة
     # من غير البلوك، فمن غيره أي run للchain بيمسحه من ٤٨٠ صفحة.
-    ['python3', 'tools/add_footer_link.py'],
-    # بريد التواصل المعلن في فوتر كل صفحة (قرار ٢٧ ديسمبر ٢٠٢٦)
-    ['python3', 'tools/add_contact.py', '.'],  # لينك «كيف يعمل الفريق» في فوتر كل صفحة
+    ['python3', 'tools/add_footer_link.py'],  # لينك «كيف يعمل الفريق» في فوتر كل صفحة
     ['python3', 'tools/gen_downloads.py'],  # صفحة التحميلات من data/downloads.json
     ['python3', 'tools/add_follow_block.py'],
     ['python3', 'tools/add_pwa.py'],  # manifest + apple-touch + /pwa.js على كل صفحة (بعد المولّدات)
@@ -68,6 +66,8 @@ STEPS = [
     # ما يتغيّروش بين تشغيلين (كان ده سبب فشل بوابة idempotency في CI).
     ['python3', 'tools/page_dates.py'],
     ['python3', 'tools/gen_sitemap.py'],
+    # بريد التواصل في الفوتر — آخر خطوة، بعد كل المولّدات اللي بتعيد كتابة الصفحات
+    ['python3', 'tools/add_contact.py', '.'],
 ]
 
 
