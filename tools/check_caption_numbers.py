@@ -69,7 +69,9 @@ def main():
         if not text:
             continue
         title = slot.get('title', slot.get('guid', '?'))
-        slug = (slot.get('link') or '').rstrip('/').split('/')[-1]
+        # the link ends in `<section>.html`; without stripping it the slug never
+        # matched a section id and both tools silently judged nothing.
+        slug = (slot.get('link') or '').rstrip('/').split('/')[-1].replace('.html', '')
 
         for m in re.finditer(NUM + r'\s*مورد(?:ًا)?(?: موثقًا)? في مكتبة عز كلها', text):
             if ar2int(m.group(1)) != lib['resources']:

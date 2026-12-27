@@ -134,7 +134,9 @@ def main():
         # the per-section line ("N موردًا موثقًا في مكتبة X") was never synced:
         # rewrite_section existed but nothing called it, so the queue kept the
         # count it was written with while the feed published a fresher one.
-        slug = (slot.get('link') or '').rstrip('/').split('/')[-1]
+        # the link ends in `<section>.html`; without stripping it the slug never
+        # matched a section id and both tools silently judged nothing.
+        slug = (slot.get('link') or '').rstrip('/').split('/')[-1].replace('.html', '')
         text = rewrite_section(slot['description'], slug, counts)
         new = with_date_line(rewrite(text, n), slot.get('slot', '')[:10])
         if new != slot['description']:
