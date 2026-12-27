@@ -226,3 +226,8 @@ body a.src-url{
   overflow:hidden;max-width:100%;word-break:break-all;overflow-wrap:anywhere;
   vertical-align:bottom;text-decoration:underline
 }
+
+/* مساحة أمان تحت المحتوى: شريط «أدوات العرض» ثابت أسفل الشاشة (٥٩px)،
+   فآخر عنصر في أي صفحة لازم يقف فوقه مش تحته. */
+html body{padding-bottom:calc(59px + var(--sp-5, 24px))}
+@media (max-width:400px){html body{padding-bottom:calc(59px + var(--sp-4, 16px))}}
