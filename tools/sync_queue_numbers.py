@@ -142,8 +142,12 @@ def main():
         if new != slot['description']:
             changed += 1
             slot['description'] = new
+    judged = sum(1 for slot in data['slots'] if slot.get('description'))
+    if judged == 0:
+        print('FAIL: مفيش كابشنات في الكيو — الفحص على صفر مدخلات مش نجاح', file=sys.stderr)
+        return 1
     if check:
-        print('FAIL' if changed else 'OK', f'{changed} caption(s) out of sync with the data')
+        print('FAIL' if changed else 'OK', f'{changed} caption(s) out of sync with the data ({judged} judged)')
         return 1 if changed else 0
     if changed:
         with open(path, 'w', encoding='utf-8') as f:
