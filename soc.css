@@ -102,3 +102,6 @@ input[type=search],input[type=text],input[type=email],input[type=url]{min-height
 /* بريد التواصل المعلن في الفوتر (صفحات القوانين وغيرها اللي بتحمّل soc.css) */
 .ct-mail{margin:10px 0 0;font-size:.85rem;direction:rtl}
 .ct-mail a{font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+
+/* زر «أدوات العرض» العائم في الركن — البريد يبعد عنه على الشاشات الكبيرة */
+@media (min-width:720px){.ct-mail{padding-inline-start:9.5rem}}
