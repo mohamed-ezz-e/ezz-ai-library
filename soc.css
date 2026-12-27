@@ -211,3 +211,11 @@ html[data-theme="dark"] body .soc .soc-b--tt{color:#FFFFFF}
 html[data-theme="dark"] body .soc .soc-b--mail{color:#FFFFFF}
 html[data-theme="hc"] body .soc .soc-b{background:#000000;border-color:#FFFFFF}
 html[data-theme="hc"] body .soc .soc-b span,html[data-theme="hc"] body .soc .soc-b{color:#FFFFFF}
+
+/* أي رابط طويل في بلوكات المصدر والأدلة يلتف جوّه الكارت بدل ما يخرج بره الهامش */
+body .off,body .note,body .src,body .rec-arch,body .rec-foot,body .rec-meta,
+body .lib,body .art,body .guide,body .hint,body .hint a,body .off a,body .note a,
+body .src a,body .rec-arch a,body .rec-foot a,body .lib a,body .art a{
+  overflow-wrap:anywhere;word-break:break-word
+}
+body .off a,body .note a,body .src a,body .rec-arch a,body .rec-foot a{max-width:100%}
