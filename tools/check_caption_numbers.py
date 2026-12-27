@@ -13,6 +13,7 @@ import glob
 import json
 import re
 import sys
+from datetime import datetime, timezone
 
 ROOT = __file__.rsplit('/tools/', 1)[0]
 AR = '٠١٢٣٤٥٦٧٨٩'
@@ -34,6 +35,29 @@ def section_counts():
         sid = r.get('s')
         if sid:
             out[sid] = out.get(sid, 0) + 1
+    return out
+
+
+def section_subs():
+    """How many sub-sections each library page shows."""
+    out = {}
+    for sec in load(ROOT + '/resources.json')['sections']:
+        sid, sub = sec.get('id'), sec.get('subs')
+        if not sid:
+            continue
+        if isinstance(sub, int):
+            out[sid] = sub
+        elif isinstance(sub, list):
+            out[sid] = len(sub)
+    # two libraries keep their own data file instead of resources.json
+    for path, sid in (('/data/life_services.json', 'life'),
+                      ('/data/islamic_sources.json', 'islamic')):
+        try:
+            d = load(ROOT + path)
+        except OSError:
+            continue
+        if sid not in out and isinstance(d.get('subsections'), list):
+            out[sid] = len(d['subsections'])
     return out
 
 
@@ -60,11 +84,18 @@ def main():
     stats = load(ROOT + '/data/stats.json')
     lib = stats['libraries']
     counts = section_counts()
+    subs = section_subs()
+    # the islamic library counts its sources in its own file, not in resources.json
+    try:
+        counts.setdefault('islamic', load(ROOT + '/data/islamic_sources.json')['totals']['verified'])
+    except (OSError, KeyError, TypeError):
+        pass
     opps_total, opps_kinds = opps_numbers()
     queue = load(ROOT + '/data/post_queue.json')
-    problems, unchecked = [], []
+    problems, unchecked, historical = [], [], []
 
     for slot in queue['slots']:
+        sp = []
         text = slot.get('description') or ''
         if not text:
             continue
@@ -81,22 +112,50 @@ def main():
             tail = text[m.end():m.end() + 60]
             if re.match(r'\s*في مكتبة عز كلها', tail):
                 if ar2int(num) != lib['resources']:
-                    problems.append((title, 'مورد في المكتبة كلها', num, lib['resources']))
+                    sp.append((title, 'مورد في المكتبة كلها', num, lib['resources']))
             elif re.match(r'\s*في مكتبة', tail):
                 want = counts.get(slug)
                 if want is None:
-                    problems.append((title, 'قسم غير معروف للكابشن (%s)' % (slug or '؟'), num, '-'))
+                    sp.append((title, 'قسم غير معروف للكابشن (%s)' % (slug or '؟'), num, '-'))
                 elif ar2int(num) != want:
-                    problems.append((title, 'مكتبة %s' % section_name(slug), num, want))
+                    sp.append((title, 'مكتبة %s' % section_name(slug), num, want))
             else:
                 if ar2int(num) != lib['resources']:
-                    problems.append((title, 'مورد (بلا قسم)', num, lib['resources']))
+                    sp.append((title, 'مورد (بلا قسم)', num, lib['resources']))
         for m in re.finditer(NUM + r'\s*أنواع من الفرص', text):
             if ar2int(m.group(1)) != opps_kinds:
-                problems.append((title, 'أنواع الفرص', m.group(1), opps_kinds))
+                sp.append((title, 'أنواع الفرص', m.group(1), opps_kinds))
+        # «N قسمًا» — the library page's own sub-sections. Judged against the
+        # section the slot links to; a section we cannot resolve is a failure.
+        for m in re.finditer(NUM + r'\s*قسم(?:ًا|ا)?\b', text):
+            want = subs.get(slug)
+            if want is None:
+                sp.append((title, 'قسمًا (قسم غير معروف %s)' % (slug or '؟'), m.group(1), '-'))
+            elif ar2int(m.group(1)) != want:
+                sp.append((title, 'قسمًا في %s' % section_name(slug), m.group(1), want))
+        # «N مصدرًا» — same idea, against that section's own resource count.
+        for m in re.finditer(NUM + r'\s*مصدر(?:ًا|ا)?\b', text):
+            want = counts.get(slug)
+            if want is None:
+                sp.append((title, 'مصدرًا (قسم غير معروف %s)' % (slug or '؟'), m.group(1), '-'))
+            elif ar2int(m.group(1)) != want:
+                sp.append((title, 'مصدرًا في %s' % section_name(slug), m.group(1), want))
         for m in re.finditer(NUM + r'\s*فرصة موثقة', text):
             if ar2int(m.group(1)) != opps_total:
-                problems.append((title, 'فرصة موثقة', m.group(1), opps_total))
+                sp.append((title, 'فرصة موثقة', m.group(1), opps_total))
+
+        # a published caption was right on its day: the data grows afterwards.
+        # A mismatch on a published slot is history (reported), not a failure,
+        # as long as the caption carries the date its figures belong to.
+        try:
+            slot_dt = datetime.fromisoformat(slot.get('slot', ''))
+        except (TypeError, ValueError):
+            slot_dt = None
+        is_past = bool(slot_dt and slot_dt < datetime.now(timezone.utc))
+        if is_past and "أرقام المكتبة بتاريخ" in text:
+            historical.extend(sp)
+        else:
+            problems.extend(sp)
 
     # the site shows one "verified" number: the sum of the section numbers, which
     # counts the legal-library full texts. canonical.json's tier tally is a subset
@@ -114,6 +173,14 @@ def main():
         print('numbers not judged (no data behind them):')
         for t, frag in unchecked[:10]:
             print('  %s → %s' % (t, frag))
+    # a number without its date lies on its own after a week: every caption
+    # that states a figure must say which day the figures belong to.
+    CLAIM = re.compile(r'[٠-٩0-9]+\s*(?:مورد|مصدر|تصنيف|قسم|مكتبة|فرصة|خدمة)')
+    for slot in queue['slots']:
+        text = slot.get('description') or ''
+        if CLAIM.search(text) and 'أرقام المكتبة بتاريخ' not in text:
+            problems.append((slot.get('title', '?'), 'كابشن فيه رقم بلا تاريخ', '-', 'أرقام المكتبة بتاريخ …'))
+
     captions = [s for s in queue['slots'] if s.get('description')]
     if not captions:
         print('FAIL: مفيش كابشنات في الكيو — الفحص ماقاسش ولا رقم.', file=sys.stderr)
@@ -123,6 +190,11 @@ def main():
         for t, what, got, want in problems[:15]:
             print('  %s · %s: الكابشن %s والبيانات %s' % (t, what, got, want), file=sys.stderr)
         return 1
+    if historical:
+        print('تاريخ: %d رقم في كابشنات منشورة مش مطابق لبيانات النهاردة (صح وقتها — الكابشن بيحمل تاريخه):'
+              % len(historical))
+        for t, what, got, want in historical[:5]:
+            print('  %s · %s: كان %s والنهاردة %s' % (t, what, got, want))
     print('OK كل أرقام الكابشنات مطابقة للبيانات (%d كابشن)' %
           len([s for s in queue['slots'] if s.get('description')]))
     return 0
