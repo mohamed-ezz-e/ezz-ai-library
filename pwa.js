@@ -70,6 +70,20 @@
     var no = el.querySelector('.ezz-no');
     if (yes && onYes) yes.addEventListener('click', function () { onYes(el); });
     if (no && onNo) { no.textContent = noLabel || 'مش دلوقتي'; no.addEventListener('click', function () { onNo(el); }); }
+    // مايظهرش فوق أول الشاشة (كان بيغطي أرقام هيرو المكتبات على الديسكتوب):
+    // بيظهر بعد ما المستخدم ينزل شوية.
+    el.style.display = 'none';
+    (function reveal() {
+      function check() {
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (y > 300) {
+          el.style.display = 'flex';
+          window.removeEventListener('scroll', check);
+        }
+      }
+      window.addEventListener('scroll', check, { passive: true });
+      check();
+    })();
     document.body.appendChild(el);
     return el;
   }

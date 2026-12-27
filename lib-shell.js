@@ -1,0 +1,276 @@
+/* lib-shell.js — بحث المكتبة الداخلية + بوت المساعد (محرك محلي، صفر استدعاء خارجي).
+   كل حاجة بتتبني من كروت الصفحة نفسها: البحث بيفلتر كروت مكتبته بس، والبوت بيجاوب
+   من نفس الكروت — مستحيل يخترع معلومة مش في المكتبة. */
+(function () {
+  'use strict';
+  var page = document.body;
+  if (!page.hasAttribute('data-lib-shell')) return;
+
+  var grid = document.querySelector('.grid-cards');
+  var hero = document.querySelector('.hero .hero-in');
+  var h1 = document.querySelector('.hero h1');
+  if (!grid || !hero || !h1) return;
+  var LIB = (h1.textContent || '').trim();
+
+  /* ---------- تطبيع عربي ---------- */
+  var DIAC = /[\u064B-\u0652\u0670\u0640]/g;
+  function norm(s) {
+    return (s || '')
+      .replace(DIAC, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+      .replace(/[^\u0600-\u06FF0-9a-zA-Z ]+/g, ' ')
+      .replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  var STOP = ('من في على عن الى إلى ما ماذا هل هو هي هم مع او أو ثم كل بعض اي أي كيف اين أين ' +
+              'لي ليه لماذا فيه فيها اللي الذي التي ده دي هذا هذه عند عندي عايز عاوز ابحث ابحث عن').split(/\s+/);
+  function tokens(s) {
+    return norm(s).split(' ').filter(function (t) { return t && t.length > 1 && STOP.indexOf(t) < 0; });
+  }
+
+  /* ---------- فهرس من الكروت ---------- */
+  var items = null;
+  function index() {
+    if (items) return items;
+    items = [];
+    var cards = grid.querySelectorAll('.rcard');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var h3 = c.querySelector('h3');
+      var en = h3 ? (h3.querySelector('small') || {}).textContent || '' : '';
+      var name = h3 ? (h3.textContent || '').replace(en, '').trim() : '';
+      var p = c.querySelector('p');
+      var tags = [];
+      var tEls = c.querySelectorAll('.tags .tag');
+      for (var j = 0; j < tEls.length; j++) tags.push((tEls[j].textContent || '').trim());
+      var a = c.querySelector('a[href]');
+      items.push({
+        el: c, name: name, en: en, desc: p ? (p.textContent || '').trim() : '',
+        tags: tags, url: a ? a.getAttribute('href') : '',
+        nName: norm(name), nEn: norm(en), nDesc: norm(p ? p.textContent : ''),
+        nTags: norm(tags.join(' '))
+      });
+    }
+    return items;
+  }
+
+  function score(it, ts) {
+    var s = 0;
+    for (var i = 0; i < ts.length; i++) {
+      var t = ts[i];
+      if (it.nName.indexOf(t) === 0) s += 6;
+      else if (it.nName.indexOf(t) >= 0) s += 4;
+      if (it.nEn.indexOf(t) >= 0) s += 3;
+      if (it.nTags.indexOf(t) >= 0) s += 2;
+      if (it.nDesc.indexOf(t) >= 0) s += 1;
+    }
+    return s;
+  }
+  function search(q) {
+    var ts = tokens(q);
+    if (!ts.length) return null;
+    return index().map(function (it) { return { it: it, s: score(it, ts) }; })
+      .filter(function (x) { return x.s > 0; })
+      .sort(function (a, b) { return b.s - a.s; });
+  }
+
+  /* ---------- خانه البحث ---------- */
+  var box = document.createElement('div');
+  box.className = 'libsearch';
+  box.innerHTML = '<form class="searchbox" role="search">' +
+    '<input type="search" autocomplete="off" aria-label="ابحث داخل ' + LIB + '" ' +
+    'placeholder="ابحث داخل ' + LIB + '…">' +
+    '<button type="submit">ابحث</button></form>' +
+    '<p class="libsearch-status" hidden></p>';
+  var suggest = hero.querySelector('.hero-suggest');
+  if (suggest) hero.insertBefore(box, suggest); else hero.appendChild(box);
+
+  var input = box.querySelector('input');
+  var status = box.querySelector('.libsearch-status');
+  var cardsAll = null;
+  function allCards() {
+    if (!cardsAll) cardsAll = Array.prototype.slice.call(grid.querySelectorAll('.rcard'));
+    return cardsAll;
+  }
+  function apply(q) {
+    var res = search(q);
+    var all = allCards();
+    if (res === null) {
+      all.forEach(function (c) { c.hidden = false; });
+      status.hidden = true; status.textContent = '';
+      return;
+    }
+    var keep = {};
+    res.forEach(function (r) { keep[r.it.el.dataset.id || r.it.name] = 1; });
+    var shown = 0;
+    all.forEach(function (c) {
+      var k = c.dataset.id || '';
+      var ok = res.some(function (r) { return r.it.el === c; });
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    status.hidden = false;
+    status.textContent = shown ? ('نتائج البحث داخل ' + LIB + ': ' + shown) : ('مفيش نتائج داخل ' + LIB + ' عن «' + q + '»');
+    if (keep) { /* لا شيء */ }
+  }
+  var tmr = null;
+  input.addEventListener('input', function () {
+    clearTimeout(tmr);
+    var v = input.value;
+    tmr = setTimeout(function () { apply(v); }, 120);
+  });
+  box.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault(); clearTimeout(tmr); apply(input.value);
+    var first = grid.querySelector('.rcard:not([hidden])');
+    if (first && input.value.trim()) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+
+  /* ---------- البوت ---------- */
+  var CHIPS = ['إيه أرخص بديل؟', 'حاجة مجانية بالكامل', 'أبدأ منين؟'];
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'ezzbot-btn';
+  btn.setAttribute('aria-label', 'بوت ' + LIB);
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><circle cx="9" cy="14" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1.4" fill="currentColor" stroke="none"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1.6"/></svg>';
+  btn.hidden = true;
+
+  var panel = document.createElement('section');
+  panel.className = 'ezzbot';
+  panel.hidden = true;
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'بوت ' + LIB);
+  panel.innerHTML = '<div class="ezzbot-hd"><b>بوت ' + LIB + '</b>' +
+    '<button class="ezzbot-x" type="button" aria-label="إغلاق">×</button></div>' +
+    '<div class="ezzbot-body" aria-live="polite"></div>' +
+    '<div class="ezzbot-chips"></div>' +
+    '<form class="ezzbot-form"><input type="text" autocomplete="off" aria-label="سؤالك" placeholder="اسأل عن حاجة في المكتبة دي…">' +
+    '<button type="submit">إرسال</button></form>';
+  document.body.appendChild(btn);
+  document.body.appendChild(panel);
+
+  var body = panel.querySelector('.ezzbot-body');
+  var chips = panel.querySelector('.ezzbot-chips');
+  var form = panel.querySelector('.ezzbot-form');
+  var q = form.querySelector('input');
+
+  function say(text, who) {
+    var d = document.createElement('div');
+    d.className = 'ezzbot-msg ' + (who || 'bot');
+    d.textContent = text;
+    body.appendChild(d);
+    body.scrollTop = body.scrollHeight;
+    return d;
+  }
+  function sayResults(list, question) {
+    if (!list.length) {
+      say('مالقيتش حاجة في ' + LIB + ' عن «' + question + '». جرّب كلمة تانية، أو استخدم خانه البحث فوق.');
+      return;
+    }
+    var d = say('لقيت ' + list.length + ' نتيجة في ' + LIB + ':', 'bot');
+    list.slice(0, 3).forEach(function (r) {
+      var it = r.it;
+      var wrap = document.createElement('span');
+      wrap.className = 'ezzbot-hit';
+      var b = document.createElement('b'); b.textContent = it.name || it.en;
+      var sm = document.createElement('small'); sm.textContent = it.tags.join(' · ');
+      wrap.appendChild(b); wrap.appendChild(sm);
+      if (it.url) {
+        var a = document.createElement('a');
+        a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = 'فتح المصدر ↗';
+        wrap.appendChild(a);
+      }
+      d.appendChild(wrap);
+    });
+    body.scrollTop = body.scrollHeight;
+  }
+
+  var greeted = false;
+  function greet() {
+    if (greeted) return;
+    greeted = true;
+    say('أهلًا بيك في ' + LIB + '. أنا بوت المكتبة دي — بسأل في مصادرها هي بس، ' +
+        'وكل إجابة معاها لينك المصدر. اسألني عن أي حاجة محتاجها.');
+    CHIPS.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ezzbot-chip'; b.textContent = c;
+      b.addEventListener('click', function () { ask(c); });
+      chips.appendChild(b);
+    });
+  }
+  function ask(text) {
+    var v = (text || '').trim();
+    if (!v) return;
+    say(v, 'me');
+    q.value = '';
+    var res = search(v);
+    setTimeout(function () { sayResults(res || [], v); }, 120);
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); ask(q.value); });
+
+  var lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    panel.hidden = false; btn.hidden = true;
+    greet(); q.focus();
+  }
+  function close() {
+    panel.hidden = true; btn.hidden = false;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  btn.addEventListener('click', open);
+  panel.querySelector('.ezzbot-x').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) close();
+  });
+
+  /* ---------- السحب ---------- */
+  (function drag() {
+    var KEY = 'ezz-bot-pos:' + LIB;
+    var dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (saved && typeof saved.x === 'number') {
+        btn.style.insetInlineEnd = 'auto'; btn.style.left = saved.x + 'px'; btn.style.top = saved.y + 'px';
+        btn.style.bottom = 'auto';
+      }
+    } catch (e) {}
+    btn.addEventListener('pointerdown', function (e) {
+      dragging = true; moved = false;
+      sx = e.clientX; sy = e.clientY;
+      var r = btn.getBoundingClientRect(); ox = r.left; oy = r.top;
+      btn.setPointerCapture(e.pointerId);
+    });
+    btn.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      var x = Math.min(Math.max(8, ox + dx), window.innerWidth - btn.offsetWidth - 8);
+      var y = Math.min(Math.max(8, oy + dy), window.innerHeight - btn.offsetHeight - 8);
+      btn.style.insetInlineEnd = 'auto'; btn.style.bottom = 'auto';
+      btn.style.left = x + 'px'; btn.style.top = y + 'px';
+    });
+    btn.addEventListener('pointerup', function (e) {
+      if (!dragging) return;
+      dragging = false;
+      try {
+        var r = btn.getBoundingClientRect();
+        localStorage.setItem(KEY, JSON.stringify({ x: Math.round(r.left), y: Math.round(r.top) }));
+      } catch (err) {}
+      if (!moved) return;   /* الضغط العادي بيفتح اللوحة */
+    });
+    btn.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); moved = false; } }, true);
+  })();
+
+  /* ---------- الزر يظهر لما الهيرو يخرج من الشاشة ---------- */
+  if ('IntersectionObserver' in window && hero) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (panel.hidden) btn.hidden = en.isIntersecting;
+      });
+    }, { threshold: 0 });
+    io.observe(hero);
+  } else {
+    btn.hidden = false;
+  }
+})();
