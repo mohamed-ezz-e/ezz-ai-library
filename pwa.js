@@ -17,7 +17,10 @@
   // 1) service worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js', {scope: '/'}).catch(function () {});
+      navigator.serviceWorker.register('/sw.js', {scope: '/'}).then(function (reg) {
+        // كل تحميل بيسأل: فيه نسخة أحدث من sw.js؟ (صامت — مفيش إعادة تحميل تلقائية)
+        if (reg && reg.update) reg.update().catch(function () {});
+      }).catch(function () {});
     });
   }
 
