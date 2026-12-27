@@ -24,7 +24,7 @@ def load(root, state_path):
     return cat, state
 
 
-def apply(cat, state):
+def apply(cat, state, max_change_pct=10.0):
     checked = state.get('checked') or ''
     urls = state.get('urls') or {}
     changed = 0
@@ -41,12 +41,13 @@ def apply(cat, state):
             detail = ''
         if new not in STATES:
             new = 'recheck'
-        if cur != new or (detail and rec.get('link_detail') != detail):
+        moved = cur != new or (detail or '') != (rec.get('link_detail') or '')
+        if moved:
             changed += 1
-        rec['status3'] = new
-        rec['link_detail'] = detail
-        if checked:
-            rec['checked'] = checked
+            rec['status3'] = new
+            rec['link_detail'] = detail
+            if checked:
+                rec['checked'] = checked
         counts[new] += 1
     return changed, counts
 
@@ -57,9 +58,24 @@ def main(argv):
     if '--state' in argv:
         state_path = argv[argv.index('--state') + 1]
     cat, state = load(root, state_path)
+    total = len(cat.get('records', []))
+    if not (state.get('urls') or {}):
+        print('link-state.json فاضي — مفيش كتابة. الحالة القديمة أأمن.')
+        return 0
     changed, counts = apply(cat, state)
-    print('سجلات: %d · اتغيرت: %d' % (len(cat.get('records', [])), changed))
+    print('سجلات: %d · اتغيرت: %d' % (total, changed))
     print(' · '.join('%s=%d' % (k, counts[k]) for k in STATES))
+    pct = (100.0 * changed / total) if total else 0.0
+    limit = 10.0
+    if '--max-change-pct' in argv:
+        limit = float(argv[argv.index('--max-change-pct') + 1])
+    if pct > limit:
+        print('تحذير: التغيير %.1f%% من الفهرس (الحد %.1f%%) — مش هيكتب. '
+              'الكوميت اليومي مش مكان يقلب الفهرس بسبب عطل في الفحص.' % (pct, limit))
+        return 0
+    if changed == 0:
+        print('مفيش تغيير حقيقي — مفيش كتابة.')
+        return 0
     if '--apply' in argv:
         with open('%s/%s' % (root, CAT), 'w', encoding='utf-8') as fh:
             json.dump(cat, fh, ensure_ascii=False, separators=(',', ':'))
