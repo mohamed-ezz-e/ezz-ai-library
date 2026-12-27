@@ -194,3 +194,20 @@ body .tip,body .tool-row label,body .tool-row select,body .tool-row button,body 
   body .soc .soc-in{gap:3px;padding-inline:4px}
   body .soc .soc-b{font-size:11px;padding:0 5px}
 }
+
+/* أزرار الشريط: العلامة بلونها الرسمي على بلاطة محايدة، والتسمية نص عادي عالي التباين.
+   الألوان الرسمية ما اتلمستش: تلجرام #229ED9 · فيسبوك #1877F2 · يوتيوب #FF0000 · تيك توك #000 · إنستجرام #833AB4 */
+body .soc .soc-b{background:var(--bg-surface,#FFFFFF);border-color:rgba(10,26,51,.12)}
+body .soc .soc-b span{color:var(--text-strong,#0A1A33);font-weight:700}
+body .soc .soc-b--tg{color:#229ED9}
+body .soc .soc-b--fb,body .soc .soc-b--grp{color:#1877F2}
+body .soc .soc-b--yt{color:#FF0000}
+body .soc .soc-b--tt{color:#000000}
+body .soc .soc-b--ig{color:#833AB4}
+body .soc .soc-b--mail{color:#0A1A33}
+html[data-theme="dark"] body .soc .soc-b{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+html[data-theme="dark"] body .soc .soc-b span{color:#F2F6FB}
+html[data-theme="dark"] body .soc .soc-b--tt{color:#FFFFFF}
+html[data-theme="dark"] body .soc .soc-b--mail{color:#FFFFFF}
+html[data-theme="hc"] body .soc .soc-b{background:#000000;border-color:#FFFFFF}
+html[data-theme="hc"] body .soc .soc-b span,html[data-theme="hc"] body .soc .soc-b{color:#FFFFFF}
