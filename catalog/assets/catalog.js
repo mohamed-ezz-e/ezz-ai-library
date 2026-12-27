@@ -328,10 +328,12 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     }
     if(PAGE==='search'||PAGE==='section'){renderList();wire();}
   });
+
+  /* صفحات /r/ الموجودة: نقرا المانيفست جوّه الـIIFE عشان HAS_PAGE وrenderList في النطاق */
+  try{
+    fetch('/r/manifest.json').then(function(r){return r.json();}).then(function(d){
+      (d.records||[]).forEach(function(x){ HAS_PAGE[x.id]=true; });
+      if(typeof renderList==='function') renderList();
+    }).catch(function(){});
+  }catch(e){}
 })();
-try{
-  fetch('/r/manifest.json').then(function(r){return r.json();}).then(function(d){
-    (d.records||[]).forEach(function(x){ HAS_PAGE[x.id]=true; });
-    if(typeof renderList==='function') renderList();
-  }).catch(function(){});
-}catch(e){}
