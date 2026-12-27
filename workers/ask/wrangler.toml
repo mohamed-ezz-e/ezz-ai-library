@@ -1,0 +1,9 @@
+# ⚠️ غير مختبر وغير منشور — متوصلش بأي pipeline أو workflow.
+# الاختبار والنشر محتاجين صلاحية Workers على حساب Cloudflare.
+# الاسم مقصود إنه staging ومختلف عن الاسم الشغال (ezz-islamic-ask).
+name = "ezz-ask-staging"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+[ai]
+binding = "AI"
