@@ -56,6 +56,10 @@ button{font-family:inherit}
 .searchbox button{background:linear-gradient(135deg,var(--gold),var(--c-gold-500));color:var(--text-on-gold);border:0;border-radius:var(--r-md);padding:0 var(--sp-5);font-weight:800;font-size:var(--fs-16);cursor:pointer;white-space:nowrap}
 .searchbox button:hover{filter:brightness(1.06)}
 .hero-suggest{margin:var(--sp-4) 0 0}
+/* حماية: صفحات المكتبات ما تعملش سكرول أفقي على ٣٢٠ (المصدر: صندوق زخرفي
+   بيعدّي ٦px جوّه المحتوى في ai.html — لسه مش معزول) */
+body[data-lib-shell]{overflow-x:clip}
+html:has(body[data-lib-shell]){overflow-x:clip}
 .hero-note{margin:var(--sp-4) 0 0;font-size:var(--fs-12);font-weight:700;color:var(--c-ink-300);letter-spacing:.02em}
 .hero-suggest .btn{font-size:var(--fs-14);padding:var(--sp-2) var(--sp-4)}
 .stats{display:flex;justify-content:center;gap:var(--sp-5);flex-wrap:wrap;margin-top:var(--sp-5)}
@@ -80,7 +84,7 @@ section.block{padding:var(--sp-7) 0}
 .scard .cnt{margin-top:auto;padding-top:var(--sp-2);font-size:var(--fs-12);font-weight:800;color:var(--text-gold);letter-spacing:.3px}
 
 /* resource cards */
-.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:var(--sp-4)}
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(288px,100%),1fr));gap:var(--sp-4)}
 .rcard{background:var(--card);border:var(--bw-1) solid var(--c-ink-150);border-radius:var(--r-xl);padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2);box-shadow:0 6px 18px rgba(5,15,30,.06);transition:.15s transform,.15s box-shadow}
 .rcard:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(5,15,30,.12)}
 .rcard-top{display:flex;align-items:start;gap:var(--sp-2)}

@@ -52,7 +52,10 @@ def hero(lib, p):
         '<div class="stat"><b>%s</b><span>%s<em>%s</em></span></div>' % (s["num"], s["label"], s["label_en"])
         for s in lib["stats"])
     note = lib.get("note") or ""
-    note_html = ('\n      <p class="hero-note">%s</p>' % note) if note else ""
+    note_html = ""
+    if note:
+        key = "library_checks." + lib["path"].split("/")[0].replace(".html", "")
+        note_html = '\n      <p class="hero-note"><span data-stat="%s">%s</span></p>' % (key, note)
     return """%s
   <section class="hero">
     <div class="wrap hero-in">
