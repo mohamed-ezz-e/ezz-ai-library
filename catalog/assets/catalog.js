@@ -1,6 +1,14 @@
 /* الفهرس الشامل — catalog.js */
 (function(){
-  var HOST_LABELS={'ar.wikisource.org':'ويكي مصدر','sis.gov.eg':'بوابة هيئة الاستعلامات','moss.gov.eg':'وزارة التضامن الاجتماعي','digital.gov.eg':'بوابة مصر الرقمية','archive.org':'أرشيف الإنترنت','github.com':'GitHub','www.gutenberg.org':'مشروع جوتنبرج'};
+  
+function srcLabel(r){
+  if(r.url_label) return r.url_label;
+  var host=String(r.url||'').replace(/^https?:\/\//,'').split('/')[0].replace(/^www\./,'');
+  if(HOST_LABELS[host]) return HOST_LABELS[host];
+  if(/\.gov\.eg$/.test(host)) return r.provider || 'موقع حكومي مصري';
+  return host;
+}
+var HOST_LABELS={'digital.gov.eg':'بوابة مصر الرقمية','moss.gov.eg':'وزارة التضامن الاجتماعي','moe.gov.eg':'وزارة التربية والتعليم','moj.gov.eg':'وزارة العدل','mfa.gov.eg':'وزارة الخارجية','moi.gov.eg':'وزارة الداخلية','labour.gov.eg':'وزارة العمل','egywork.labour.gov.eg':'وزارة العمل','media.mof.gov.eg':'وزارة المالية','maharatech.gov.eg':'منصة مهارات مصر','investinegypt.gov.eg':'الهيئة العامة للاستثمار والمناطق الحرة','gafi.gov.eg':'الهيئة العامة للاستثمار والمناطق الحرة','ncpd.gov.eg':'المجلس القومي للسكان','sis.gov.eg':'بوابة هيئة الاستعلامات','ar.wikisource.org':'ويكي مصدر','archive.org':'أرشيف الإنترنت','github.com':'GitHub','www.gutenberg.org':'مشروع جوتنبرج'};
 var ROOT = document.body.getAttribute('data-root') || '.';
   var PAGE = document.body.getAttribute('data-page') || 'home';
   var SECKEY = document.body.getAttribute('data-section') || '';
@@ -96,7 +104,7 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     if(r.lang) meta.push(esc(r.lang_ar));
     if(sec) meta.push('<a href="'+ROOT+'/s/'+sec.slug+'.html">'+esc(sec.title)+'</a>');
     var linkHtml = r.url
-      ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener nofollow" title="'+esc(r.url)+'">'+esc(r.url_label||HOST_LABELS[(r.url.replace(/^https?:\/\//,'').split('/')[0]).replace(/^www\./,'')]||r.name||r.title||(r.url.replace(/^https?:\/\//,'').split('/')[0]))+'</a>'
+      ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener nofollow" title="'+esc(r.url)+'">'+esc(srcLabel(r))+'</a>'
       : '<span>النص الكامل داخل المكتبة القانونية، بلا رابط خارجي</span>';
     var more=[];
     more.push('<div><dt>الجهة المقدمة</dt><dd>'+(r.provider?esc(r.provider):'<span style="color:var(--text-gold)">لم تُسجَّل بعد</span>')+'</dd></div>');

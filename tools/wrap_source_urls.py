@@ -21,6 +21,18 @@ import re
 import sys
 
 LABELS = {
+    'digital.gov.eg': 'بوابة مصر الرقمية',
+    'moe.gov.eg': 'وزارة التربية والتعليم',
+    'moj.gov.eg': 'وزارة العدل',
+    'mfa.gov.eg': 'وزارة الخارجية',
+    'moi.gov.eg': 'وزارة الداخلية',
+    'labour.gov.eg': 'وزارة العمل',
+    'egywork.labour.gov.eg': 'وزارة العمل',
+    'media.mof.gov.eg': 'وزارة المالية',
+    'maharatech.gov.eg': 'منصة مهارات مصر',
+    'investinegypt.gov.eg': 'الهيئة العامة للاستثمار والمناطق الحرة',
+    'gafi.gov.eg': 'الهيئة العامة للاستثمار والمناطق الحرة',
+    'ncpd.gov.eg': 'المجلس القومي للسكان',
     'sis.gov.eg': 'بوابة هيئة الاستعلامات',
     'moss.gov.eg': 'موقع وزارة التضامن الاجتماعي',
     'digital.gov.eg': 'بوابة مصر الرقمية',
@@ -57,7 +69,11 @@ def domain_of(url):
 
 def label_for(url):
     d = domain_of(url)
-    return LABELS.get(d, d)
+    if d in LABELS:
+        return LABELS[d]
+    if d.endswith('.gov.eg'):
+        return 'موقع حكومي مصري'
+    return d
 
 
 def label_near(html, pos, href):
@@ -74,7 +90,11 @@ def fix_anchor_labels(html):
         text = re.sub(r'<[^>]+>', '', inner).strip()
         if not text:
             return m.group(0)
-        if not (PCT.search(text) or re.match(r'^(https?://|www\.)', text)):
+        hm0 = re.search(r'href="([^"]+)"', open_tag)
+        host0 = re.sub(r'^https?://', '', hm0.group(1)).split('/')[0].replace('www.', '') if hm0 else ''
+        # نص الـ<a> اللي هو الدومين نفسه (مش رابط كامل) بيتعامل كرابط عاري كمان
+        domain_text = bool(host0) and text.strip().rstrip('/').replace('www.', '').split('/')[0] == host0
+        if not (PCT.search(text) or re.match(r'^(https?://|www\.)', text) or domain_text):
             return m.group(0)
         hm = re.search(r'href="([^"]+)"', open_tag)
         href = hm.group(1) if hm else ''
