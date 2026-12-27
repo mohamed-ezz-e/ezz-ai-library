@@ -30,8 +30,13 @@ if [ -f "$SHA_FILE" ] && command -v git >/dev/null 2>&1 && git -C "$SRC" rev-par
   fi
 fi
 
-rsync -a --size-only --delete --exclude='.git' "$SRC"/ "$DST"/
-[ "$FAST" = "1" ] && echo "fast path: نسخت المتغيّر بس من آخر نشرة"
+# المزامنة الكاملة بتاخد ~100 ثانية على القرص ده حتى لو مفيش تغيير، فبنستخدمها
+# بس لما مفيش مسار سريع (أول نشرة أو .deploy-sha مش معروف).
+if [ "$FAST" = "1" ]; then
+  echo "fast path: نسخت المتغيّر بس من آخر نشرة (من غير مسح كامل)"
+else
+  rsync -a --size-only --delete --exclude='.git' "$SRC"/ "$DST"/
+fi
 
 for d in tools opps/tools .github docs tests firebase; do rm -rf "$DST/$d"; done
 find "$DST" -maxdepth 1 -type f \( -name '*.md' -o -name '*.yml' -o -name '*.yaml' -o -name '*.py' \
