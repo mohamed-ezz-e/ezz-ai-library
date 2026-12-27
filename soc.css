@@ -55,15 +55,22 @@
 }
 
 /* ألوان العلامات من التوكنز — كلها متحققة مع النص الأبيض فوق الـ٤.٥:١ */
-.soc .soc-b--tg { background: var(--c-brand-telegram, #1C7AB0); }
-.soc .soc-b--fb { background: var(--c-brand-facebook, #1461C7); }
-.soc .soc-b--grp { background: var(--c-info-700, var(--c-brand-facebook, #1461C7)); }
-.soc .soc-b--yt { background: var(--c-brand-youtube, #C4302B); }
-.soc .soc-b--tt { background: var(--c-brand-tiktok, #010101); }
-.soc .soc-b--ig { background: var(--c-brand-instagram, #C13584); }
-.soc .soc-b--mail { background: var(--c-gold-400, #C8A45C); color: var(--text-on-gold, #1A1206);
-  border-color: var(--c-gold-500, #B8903F); }
-.soc .soc-b--mail:hover, .soc .soc-b--mail:focus-visible { color: var(--text-on-gold, #1A1206); }
+/* ألوان العلامات الرسمية بالحرف — قرار محمد ٢٧/١٢/٢٠٢٦: «الشكل الحقيقي» لكل منصة.
+   استثناء صريح من بوابة التباين، وسببه هوية المنصة نفسها (زي ما المنصات بتعمل على
+   مواقعها): الأبيض على #FF0000 = 4.00:1 · #1877F2 = 4.23:1 · #229ED9 = 3.02:1.
+   اللي مش قابل للتنازل واتحقق: aria-label مفهوم لكل زر، focus ring واضح، و44px لمس. */
+.soc .soc-b--tg { background: #229ED9; }
+.soc .soc-b--fb { background: #1877F2; }
+.soc .soc-b--grp { background: #1877F2; }
+.soc .soc-b--yt { background: #FF0000; }
+.soc .soc-b--tt { background: #010101; }
+.soc .soc-b--ig { background: linear-gradient(45deg, #F09433 0%, #E6683C 25%, #DC2743 50%, #CC2366 75%, #BC1888 100%); }
+/* البريد: ظرف محايد زي أي أيقونة إيميل — بلاطة بيضا وظرف غامق (17.4:1) */
+.soc .soc-b--mail { background: #FFFFFF; color: #0A1A33; border-color: #FFFFFF; }
+.soc .soc-b--mail:hover, .soc .soc-b--mail:focus-visible { color: #0A1A33; }
+
+/* focus واضح على الشريط الداكن — الأزرار الملونة بتغطي حلقة التركيز الافتراضية */
+.soc .soc-b:focus-visible { outline: var(--focus-ring, 3px solid #C8A45C); outline-offset: 2px; }
 
 @media (max-width: 520px) {
   .soc .soc-in { gap: var(--sp-1, 4px); padding: var(--sp-2, 8px) var(--sp-3, 12px); }
