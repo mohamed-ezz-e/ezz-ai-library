@@ -97,3 +97,6 @@ echo "OK: no drift"
 
 # 19) المشاركة: «شارك عبر» بواتساب وتليجرام وإيميل على كل بطاقة
 python3 tools/check_share_buttons.py .
+
+# 20) «عدد الموارد» في صفحات المكتبات لازم يساوي عدد الكروت (مش رقم مكتوب بإيد)
+python3 tools/sync_count_lines.py --check

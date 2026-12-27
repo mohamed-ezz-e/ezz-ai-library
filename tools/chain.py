@@ -76,6 +76,9 @@ STEPS = [
     ['python3', 'tools/wrap_source_urls.py'],
     # بوابة: أي رابط مصدر خام (percent-encoded طويل) في صفحة = فشل، بدل ما الزائر يشوف %D8%A7
     ['python3', 'tools/wrap_source_urls.py', '--check'],
+    # «عدد الموارد» الثابت في صفحات المكتبات يتولد من الكروت نفسها (مش مكتوب بإيد)
+    ['python3', 'tools/sync_count_lines.py'],
+    ['python3', 'tools/sync_count_lines.py', '--check'],
 ]
 
 
