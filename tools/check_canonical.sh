@@ -94,3 +94,6 @@ if bad:
 print('PASS الشارات مطابقة: %d قيد المراجعة · %d إعادة فحص · %d متوقف' % (rev, rc, dn))
 CHK
 echo "OK: no drift"
+
+# 19) المشاركة: «شارك عبر» بواتساب وتليجرام وإيميل على كل بطاقة
+python3 tools/check_share_buttons.py .

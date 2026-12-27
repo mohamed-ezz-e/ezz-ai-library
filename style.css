@@ -415,3 +415,17 @@ footer .btn-gold,footer a.btn-gold{color:var(--text-on-gold)}
 
 /* زر «أدوات العرض» العائم في الركن — البريد يبعد عنه على الشاشات الكبيرة */
 @media (min-width:720px){.ct-mail{padding-inline-start:9.5rem}}
+
+/* المشاركة — أزرار العلامات الرسمية */
+.share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.share-h{font-size:14px;font-weight:600;color:var(--muted);margin-inline-end:4px}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--white);border:1px solid var(--line);text-decoration:none;transition:transform .12s ease,box-shadow .12s ease;flex:0 0 auto}
+.share-btn svg{width:22px;height:22px;display:block}
+.share-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.share-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:480px){
+  .share{gap:6px}
+  .share-btn{width:44px;height:44px}
+  .share-btn svg{width:24px;height:24px}
+  .share-h{font-size:13px;width:100%;margin-bottom:2px}
+}
