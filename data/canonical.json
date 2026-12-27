@@ -3407,7 +3407,12 @@
     "BOOK-131",
     "BOOK-132",
     "BOOK-0133",
-    "BOOK-0134"
+    "BOOK-0134",
+    "DIS-27",
+    "DIS-28",
+    "DIS-29",
+    "JOB-21",
+    "JOB-22"
    ]
   }
  },
@@ -3447,14 +3452,17 @@
      "source_url": "https://www.perplexity.ai/",
      "license": "external-link",
      "reviewed_by": "legacy-batch",
-     "evidence_checked": "2026-12-26",
+     "evidence_checked": "2026-12-27",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "unknown",
      "cost_reason": "الصفحة ردت 403 — غير متحقق",
-     "cost_checked": "2026-12-26"
+     "cost_checked": "2026-12-26",
+     "evidence_url": "https://web.archive.org/web/20261227045954/https://www.perplexity.ai/",
+     "evidence_date": "2026-12-27",
+     "evidence_status": "200"
     },
     "library": {
      "id": "perplexity-ai",
@@ -3590,7 +3598,7 @@
      "source_url": "https://notebooklm.google.com",
      "license": "external-link",
      "reviewed_by": "legacy-batch",
-     "evidence_checked": "2026-12-26",
+     "evidence_checked": "2026-12-27",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
@@ -3661,15 +3669,16 @@
      "source_url": "https://chatgpt.com/",
      "license": "external-link",
      "reviewed_by": "legacy-batch",
-     "evidence_checked": "2026-12-26",
-     "evidence_status": "204",
-     "evidence_weak": "204",
+     "evidence_checked": "2026-12-27",
+     "evidence_status": "200",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "unknown",
-     "cost_reason": "robots-disallowed"
+     "cost_reason": "robots-disallowed",
+     "evidence_url": "https://web.archive.org/web/20261227055113/https://chatgpt.com/",
+     "evidence_date": "2026-12-27"
     },
     "library": {
      "id": "chatgpt-com",
@@ -3875,7 +3884,7 @@
      "source_url": "https://aistudio.google.com",
      "license": "external-link",
      "reviewed_by": "legacy-batch",
-     "evidence_checked": "2026-12-26",
+     "evidence_checked": "2026-12-27",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
@@ -4091,7 +4100,7 @@
      "source_url": "https://claude.ai",
      "license": "external-link",
      "reviewed_by": "legacy-batch",
-     "evidence_checked": "2026-12-26",
+     "evidence_checked": "2026-12-27",
      "evidence_status": "204",
      "evidence_weak": "204",
      "card_required": "unknown",
@@ -4828,7 +4837,7 @@
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
-     "evidence_checked": "2026-12-26",
+     "evidence_checked": "2026-12-27",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "evidence_status": "204",
      "evidence_weak": "204",
@@ -7548,7 +7557,7 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "evidence_checked": "2026-12-26",
+     "evidence_checked": "2026-12-27",
      "cost_class": "unknown",
      "cost_source": "https://lahajati.ai/ar",
      "cost_checked": "2026-12-26",
@@ -8514,7 +8523,7 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "evidence_checked": "2026-12-26",
+     "evidence_checked": "2026-12-27",
      "evidence_status": "202",
      "evidence_weak": "202",
      "cost_class": "unknown",
@@ -8663,7 +8672,7 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "evidence_checked": "2026-12-26",
+     "evidence_checked": "2026-12-27",
      "evidence_status": "202",
      "evidence_weak": "202",
      "cost_class": "unknown",
@@ -9700,7 +9709,10 @@
      "cost_source": "https://www.make.com/",
      "cost_evidence": "n one visual environment. Choose how to get started Start a paid plan Choose a plan that scales with your ambitions. See our plan",
      "cost_checked": "2026-12-26",
-     "evidence_checked": "2026-12-26"
+     "evidence_checked": "2026-12-27",
+     "evidence_url": "https://web.archive.org/web/20261223160618/https://www.make.com/",
+     "evidence_date": "2026-12-23",
+     "evidence_status": "200"
     },
     "library": {
      "id": "make-com",
@@ -9988,7 +10000,10 @@
      "cost_class_evidence": null,
      "cost_evidence": null,
      "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-     "evidence_checked": "2026-12-26"
+     "evidence_checked": "2026-12-27",
+     "evidence_url": "https://web.archive.org/web/20261223072439/https://www.udacity.com/",
+     "evidence_date": "2026-12-23",
+     "evidence_status": "200"
     }
    },
    "links": [
@@ -10743,7 +10758,7 @@
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "unknown",
-     "evidence_checked": "2026-12-26",
+     "evidence_checked": "2026-12-27",
      "evidence_status": "204",
      "evidence_weak": "204"
     },
@@ -10811,7 +10826,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-27",
+     "evidence_url": "https://web.archive.org/web/20261226200531/https://github.com/",
+     "evidence_date": "2026-12-26",
+     "evidence_status": "200"
     },
     "library": {
      "id": "github-com",
@@ -10877,7 +10896,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-27",
+     "evidence_url": "https://web.archive.org/web/20261224200635/https://replit.com/",
+     "evidence_date": "2026-12-24",
+     "evidence_status": "200"
     },
     "library": {
      "id": "replit-com",
@@ -10943,7 +10966,10 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-27",
+     "evidence_status": "204",
+     "evidence_weak": "204"
     },
     "library": {
      "id": "stackoverflow-com",
@@ -11009,7 +11035,8 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-27"
     },
     "library": {
      "id": "css-tricks-com",
@@ -11075,7 +11102,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-27",
+     "evidence_url": "https://web.archive.org/web/20261216095949/https://www.frontendmentor.io/",
+     "evidence_date": "2026-12-16",
+     "evidence_status": "200"
     },
     "library": {
      "id": "frontendmentor-io",
@@ -11141,7 +11172,11 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-27",
+     "evidence_url": "https://web.archive.org/web/20261226153407/https://vercel.com/",
+     "evidence_date": "2026-12-26",
+     "evidence_status": "200"
     },
     "library": {
      "id": "vercel-com",
@@ -11207,7 +11242,8 @@
      "tier_kind": "unknown",
      "recheck_by": "2027-03-26",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "unknown"
+     "cost_class": "unknown",
+     "evidence_checked": "2026-12-27"
     },
     "library": {
      "id": "codepen-io",
@@ -86251,15 +86287,245 @@
    "order": {
     "catalog": 923
    }
+  },
+  {
+   "eid": "DIS-27",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "DIS",
+     "sub": "مصادر القسم",
+     "name": "يونسكو — التعليم الشامل",
+     "en": "UNESCO inclusive education",
+     "url": "https://www.unesco.org/en/inclusion-education",
+     "desc": "صفحة يونسكو عن التعليم الشامل: سياسات وأدلة وممارسات لدعم الطلاب ذوي الإعاقة داخل المدارس العادية، مفيدة للمعلمين وأولياء الأمور.",
+     "notes": "اتفتح وتحققت ٢٧ ديسمبر ٢٠٢٦: 200 على HTTPS من بيئة العمل.",
+     "country": "global",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-27",
+     "link": "works",
+     "tier": "verified",
+     "title": "UNESCO inclusive education",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "id": "DIS-27",
+     "secn": 25,
+     "tags": [
+      "مصادر القسم",
+      "مرجع",
+      "مجاني"
+     ],
+     "added": "2026-12-27",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-27",
+     "status3": "works"
+    }
+   },
+   "links": [
+    "unesco.org"
+   ],
+   "order": {
+    "catalog": 1317
+   }
+  },
+  {
+   "eid": "DIS-28",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "DIS",
+     "sub": "مصادر القسم",
+     "name": "البنك الدولي — الإدماج والإعاقة",
+     "en": "World Bank disability inclusion",
+     "url": "https://www.worldbank.org/en/topic/disability",
+     "desc": "صفحة البنك الدولي عن الإعاقة والإدماج: بيانات وتقارير عن العمل والخدمات والوصول، مرجع للباحثين وصنّاع السياسات.",
+     "notes": "اتفتح وتحققت ٢٧ ديسمبر ٢٠٢٦: 200 على HTTPS من بيئة العمل.",
+     "country": "global",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-27",
+     "link": "works",
+     "tier": "verified",
+     "title": "World Bank disability inclusion",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "id": "DIS-28",
+     "secn": 25,
+     "tags": [
+      "مصادر القسم",
+      "مرجع",
+      "مجاني"
+     ],
+     "added": "2026-12-27",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-27",
+     "status3": "works"
+    }
+   },
+   "links": [
+    "worldbank.org"
+   ],
+   "order": {
+    "catalog": 1318
+   }
+  },
+  {
+   "eid": "DIS-29",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "DIS",
+     "sub": "مصادر القسم",
+     "name": "الصحة العالمية — التكنولوجيا المساعدة",
+     "en": "WHO assistive technology",
+     "url": "https://www.who.int/health-topics/assistive-technology",
+     "desc": "صفحة منظمة الصحة العالمية عن التكنولوجيا المساعدة: أنواعها وتوفرها وسياساتها، مرجع لفهم الأجهزة والبرمجيات المساعدة قبل الشراء.",
+     "notes": "اتفتح وتحققت ٢٧ ديسمبر ٢٠٢٦: 200 على HTTPS من بيئة العمل.",
+     "country": "global",
+     "lang": "en",
+     "type": "مرجع",
+     "cost": "free",
+     "checked": "2026-12-27",
+     "link": "works",
+     "tier": "verified",
+     "title": "WHO assistive technology",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "id": "DIS-29",
+     "secn": 25,
+     "tags": [
+      "مصادر القسم",
+      "مرجع",
+      "مجاني"
+     ],
+     "added": "2026-12-27",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-27",
+     "status3": "works"
+    }
+   },
+   "links": [
+    "who.int"
+   ],
+   "order": {
+    "catalog": 1319
+   }
+  },
+  {
+   "eid": "JOB-21",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "JOB",
+     "sub": "دوليًا",
+     "name": "وظائف منظمة الصحة العالمية",
+     "en": "WHO careers",
+     "url": "https://www.who.int/careers",
+     "desc": "بوابة التوظيف الرسمية لمنظمة الصحة العالمية: وظائف ومهام استشارية وتدريب في مصر والمكتب الإقليمي، بشروط ومواعيد معلنة.",
+     "notes": "اتفتح وتحققت ٢٧ ديسمبر ٢٠٢٦: 200 على HTTPS من بيئة العمل.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة",
+     "cost": "free",
+     "checked": "2026-12-27",
+     "link": "works",
+     "tier": "verified",
+     "title": "WHO careers",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "id": "JOB-21",
+     "secn": 9,
+     "tags": [
+      "دوليًا",
+      "منصة",
+      "مجاني"
+     ],
+     "added": "2026-12-27",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-27",
+     "status3": "works"
+    }
+   },
+   "links": [
+    "who.int"
+   ],
+   "order": {
+    "catalog": 1320
+   }
+  },
+  {
+   "eid": "JOB-22",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "JOB",
+     "sub": "دوليًا",
+     "name": "وظائف يونسكو",
+     "en": "UNESCO careers",
+     "url": "https://www.unesco.org/en/careers",
+     "desc": "بوابة التوظيف الرسمية ليونسكو: وظائف وبرامج تدريب وشراكات في مجالات التعليم والثقافة، مع إعلانات مفصلة بالشروط.",
+     "notes": "اتفتح وتحققت ٢٧ ديسمبر ٢٠٢٦: 200 على HTTPS من بيئة العمل.",
+     "country": "global",
+     "lang": "en",
+     "type": "منصة",
+     "cost": "free",
+     "checked": "2026-12-27",
+     "link": "works",
+     "tier": "verified",
+     "title": "UNESCO careers",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "id": "JOB-22",
+     "secn": 9,
+     "tags": [
+      "دوليًا",
+      "منصة",
+      "مجاني"
+     ],
+     "added": "2026-12-27",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-27",
+     "status3": "works"
+    }
+   },
+   "links": [
+    "unesco.org"
+   ],
+   "order": {
+    "catalog": 1321
+   }
   }
  ],
  "counts": {
-  "entries": 1317,
+  "entries": 1322,
   "library_records": 775,
-  "catalog_records": 1317,
+  "catalog_records": 1322,
   "matched_exact": 771,
   "matched_by_name": 4,
   "library_only": 0,
-  "shared_link_groups": 24
+  "shared_link_groups": 25
  }
 }
