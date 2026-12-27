@@ -10,6 +10,9 @@
 | `catalog/data/catalog.json` | `catalog/assets/catalog.js` (الفهرس) | `tools/gen_views.py` |
 | `data/stats.json` | `stats.js` (كل رقم معروض في أي صفحة) | `tools/build_stats.py` |
 
+## حالة الكشف (محفوظة، مش مولّدة)
+`data/candidates.json` بيكتبه `tools/discover.py` وهو **محفوظ في الريبو عن قصد**: أي وكيل جديد لازم يلاقي شغل اللي قبله. اللي اتقيّم بيفضل جواه بـ`status` و`reason` و`judged_by`/`judged_at`، و`discover.py` بينقلهم مع كل تشغيل. الملف مش منشور على الموقع (مش في `tools/deploy_allow.txt`).
+
 ## شكل الـcanonical
 - `views.library` و`views.catalog`: بيانات كل عرض كما هي (meta + sections + ترتيب المعرفات). العرضين ليهم نطاقين مختلفين عن قصد: المكتبة الرئيسية ١١ قسمًا، والفهرس ٢٥ قسمًا.
 - `entries[]`: كل بطاقة مرة واحدة، فيها `views` (نفس السجل بكامل حقوله لكل عرض)، و`links` (روابط مطبَّعة للتجميع بس)، و`order` (مكانها في كل عرض)، و`match`:
