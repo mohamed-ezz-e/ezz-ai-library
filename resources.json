@@ -4268,7 +4268,7 @@
    "e": "MIT OpenCourseWare",
    "s": "management",
    "c": "business",
-   "d": "مواد إدارة وهندسة من MIT مجانًا للتحميل.",
+   "d": "مواد مقررات MIT كاملة مجانًا وبدون تسجيل — من غير شهادة أو درجة.",
    "u": "https://ocw.mit.edu",
    "t": "دورة",
    "l": "إنجليزي",
@@ -4276,7 +4276,8 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": true
+   "hot": true,
+   "notes": "من صفحة الدعم الرسمية (تحديث ١١ مارس ٢٠٢٦): \"MIT OpenCourseWare (OCW) does not offer certificates, academic credit, or formal recognition for completing its materials.\" و\"All course materials are available to learn independently, without registration or assessments.\" — اللي عايز شهادة يتجه لـMITx. اتفحص بتاريخ 2026-12-27."
   },
   {
    "id": "edx-org",
@@ -6005,7 +6006,7 @@
    "e": "IBM SkillsBuild",
    "s": "education",
    "c": "courses",
-   "d": "دورات مجانية في التقنية والمهارات المهنية مع شهادات.",
+   "d": "أكثر من ١٠٠٠ كورس IBM مجاني بـ٢٢ لغة، مع شهادات رقمية.",
    "u": "https://skillsbuild.org",
    "t": "دورة",
    "l": "متعدد",
@@ -6013,7 +6014,9 @@
    "r": true,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "terms": "إنشاء حساب مجاني على المنصة",
+   "notes": "من صفحة About (اتقرأت 2026-12-27): \"There are over 1,000 courses on IBM SkillsBuild\" · \"Online courses are available in 22 languages\" · \"learners can earn IBM-branded digital credentials recognized by the market\". الصفحة مش بتسمّي Credly بالاسم، فالسجل مايقولش Credly."
   },
   {
    "id": "engineeringtoolbox-com",
