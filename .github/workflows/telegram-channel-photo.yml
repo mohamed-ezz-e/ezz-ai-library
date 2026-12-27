@@ -1,0 +1,86 @@
+name: Telegram channel photo
+
+# مرة واحدة، يدوي بالكامل: بيحط اللوجو الرسمي صورةً لقناة المكتبة @Ezz_library
+# عن طريق setChatPhoto، وبعدها getChat يتأكد إن الصورة اتغيّرت فعلًا.
+# مفيش schedule ومفيش أي trigger تاني — الـworkflow ده dispatch-only بالتصميم.
+# التوكن بييجي من secrets.TELEGRAM_BOT_TOKEN ومش بيتطبع في أي log.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: post-queue
+  cancel-in-progress: false
+
+jobs:
+  set-photo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ارفع صورة القناة (setChatPhoto)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
+        run: |
+          set -uo pipefail
+          photo=brand/telegram-channel-photo.png
+          if [ ! -f "$photo" ]; then echo "missing $photo"; exit 1; fi
+          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then echo "no token in secrets"; exit 1; fi
+          api="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}"
+          http=$(curl -sS -o /tmp/set.json -w '%{http_code}' \
+            -F "chat_id=${TELEGRAM_CHAT_ID}" \
+            -F "photo=@${photo}" \
+            "${api}/setChatPhoto" 2>/tmp/curl.err) || true
+          if [ ! -s /tmp/set.json ]; then
+            echo "no response from setChatPhoto (http=${http:-none})"
+            sed -E 's#bot[0-9A-Za-z:_-]+#bot<redacted>#g' /tmp/curl.err | head -3
+            exit 1
+          fi
+          python3 -c "
+          import json,sys
+          d=json.load(open('/tmp/set.json'))
+          ok=d.get('ok')
+          desc=d.get('description','')
+          print('setChatPhoto ok=',ok,'error_code=',d.get('error_code'),'description=',desc)
+          open('/tmp/set.result','w').write(('%s|%s'%(ok,d.get('error_code') or '')))
+          with open(__import__('os').environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('### setChatPhoto\n\n')
+              f.write('- ok: %s\n' % ok)
+              f.write('- error_code: %s\n' % d.get('error_code'))
+              f.write('- description: %s\n' % (desc or '(none)'))
+          sys.exit(0 if ok else 1)
+          "
+
+      - name: تحقق (getChat)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
+        run: |
+          set -uo pipefail
+          api="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}"
+          http=$(curl -sS -o /tmp/get.json -w '%{http_code}' \
+            "${api}/getChat?chat_id=${TELEGRAM_CHAT_ID}" 2>/tmp/curl.err) || true
+          if [ ! -s /tmp/get.json ]; then
+            echo "no response from getChat (http=${http:-none})"
+            sed -E 's#bot[0-9A-Za-z:_-]+#bot<redacted>#g' /tmp/curl.err | head -3
+            exit 1
+          fi
+          python3 -c "
+          import json,sys,os
+          d=json.load(open('/tmp/get.json'))
+          r=d.get('result') or {}
+          p=r.get('photo') or {}
+          fid=p.get('big_file_id') or p.get('small_file_id') or ''
+          print('getChat ok=',d.get('ok'),'title=',r.get('title'),'type=',r.get('type'),'has_photo=',bool(fid),'file_id_len=',len(fid))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('### getChat\n\n')
+              f.write('- ok: %s\n' % d.get('ok'))
+              f.write('- title: %s\n' % r.get('title'))
+              f.write('- type: %s\n' % r.get('type'))
+              f.write('- has_photo: %s\n' % bool(fid))
+          sys.exit(0 if (d.get('ok') and fid) else 1)
+          "
