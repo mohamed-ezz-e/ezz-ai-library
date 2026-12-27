@@ -152,6 +152,17 @@ def parse_html(html_text, base):
     return out
 
 
+def parse_markdown(text, base):
+    """قوائم awesome: بناخد اللينكات اللي شكلها `- [اسم](https://...)` — كل واحد موقع أداة."""
+    out = []
+    for m in re.finditer(r"^\s*[-*+]\s+\[([^\]]{2,120})\]\((https?://[^)\s]+)\)", text, re.M):
+        name, url = m.group(1).strip(), m.group(2).strip()
+        if "awesome.re" in url or "badge" in url.lower():
+            continue
+        out.append((url, name))
+    return out
+
+
 def harvest(sources, fetcher, known_urls, known_hosts, known_names):
     cands, seen = [], set()
     errors = []
@@ -165,6 +176,7 @@ def harvest(sources, fetcher, known_urls, known_hosts, known_names):
             continue
         kind = s.get("type", "rss")
         items = parse_rss(raw) if kind == "rss" else parse_sitemap(raw) if kind == "sitemap" \
+            else parse_markdown(raw, s["url"]) if kind == "markdown" \
             else parse_html(raw, s["url"])
         for url, title in items:
             if len(cands) >= CAP:
