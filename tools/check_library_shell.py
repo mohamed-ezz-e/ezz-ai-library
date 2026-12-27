@@ -1,0 +1,78 @@
+# -*- coding: utf-8 -*-
+"""بوابة هوية المكتبات الداخلية: تتأكد إن الـ١٧ مكتبة على هوية الرئيسية فعلاً.
+
+بتفشل لو:
+  - صفحة ناقصة من القائمة أو مش موجودة
+  - أكتر من h1 أو مفيش h1
+  - مفيش بلوك الهيرو الموحّد (shell:hero)
+  - style.css مش محمّل
+  - data-lib-shell مش على <body> (بيتحكم في ستايل الأرقام)
+  - عدد الأرقام مش ٢، أو فيها أرقام عربية-هندية (المطلوب لاتيني زي الرئيسية)
+  - رقم المصادر في الهيرو ≠ عدد الكروت في الصفحة (رقم مكتوب بإيد)
+  - هيدر الصفحة مش هو هيدر الرئيسية (نفس البراند والشعار)
+
+    python3 tools/check_library_shell.py
+"""
+import json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AR = re.compile(r"[٠-٩]")
+problems = []
+
+
+def read(p):
+    with open(os.path.join(ROOT, p), encoding="utf-8") as f:
+        return f.read()
+
+
+def main():
+    data = json.load(open(os.path.join(ROOT, "data/library_shell.json"), encoding="utf-8"))
+    home = read("index.html")
+    hm = re.search(r'<header class="hdr">.*?</header>', home, re.S)
+    home_brand = re.search(r'class="brand-mark"', hm.group(0)) is not None
+    if not home_brand:
+        problems.append("الرئيسية: الهيدر مافيهوش brand-mark (الشعار)")
+    for lib in data["libraries"]:
+        p = lib["path"]
+        if not os.path.exists(os.path.join(ROOT, p)):
+            problems.append("%s: الصفحة مش موجودة" % p)
+            continue
+        h = read(p)
+        h1s = re.findall(r"<h1[^>]*>", h)
+        if len(h1s) != 1:
+            problems.append("%s: عدد h1 = %d (لازم ١)" % (p, len(h1s)))
+        if "<!-- shell:hero -->" not in h:
+            problems.append("%s: مفيش بلوك الهيرو الموحّد" % p)
+        if 'href="%sstyle.css"' % ("../" if "/" in p else "") not in h:
+            problems.append("%s: style.css مش محمّل" % p)
+        if "data-lib-shell" not in re.search(r"<body[^>]*>", h).group(0):
+            problems.append("%s: data-lib-shell مش على body" % p)
+        # الهيدر زي الرئيسية
+        hh = re.search(r"<header[^>]*>.*?</header>", h, re.S)
+        if not hh or 'class="brand-mark"' not in hh.group(0):
+            problems.append("%s: الهيدر مش بهيدر الرئيسية (ناقص brand-mark)" % p)
+        # الأرقام
+        hero = re.search(r"<!-- shell:hero -->.*?<!-- /shell:hero -->", h, re.S)
+        if hero:
+            seg = hero.group(0)
+            nums = re.findall(r'<div class="stat"><b>([^<]*)</b>', seg)
+            if len(nums) != 2:
+                problems.append("%s: عدد الأرقام = %d (لازم ٢)" % (p, len(nums)))
+            for n in nums:
+                if AR.search(n):
+                    problems.append("%s: رقم بأرقام عربية-هندية (%s) — المطلوب لاتيني" % (p, n))
+            cards = len(re.findall(r'class="rcard"', h))
+            if cards and nums and nums[0].replace(",", "") != str(cards):
+                problems.append("%s: رقم المصادر %s ≠ عدد الكروت %d" % (p, nums[0], cards))
+            if lib.get("note") and lib["note"] not in seg:
+                problems.append("%s: سطر الملاحظة (%s) مش في الهيرو" % (p, lib["note"]))
+    if problems:
+        print("FAIL: %d مشكلة في هوية المكتبات" % len(problems))
+        for x in problems:
+            print("  -", x)
+        sys.exit(1)
+    print("OK: %d مكتبة على هوية الرئيسية (هيرو + هيدر + رقمان لاتينيان)" % len(data["libraries"]))
+
+
+if __name__ == "__main__":
+    main()

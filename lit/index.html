@@ -23,12 +23,28 @@
 <link rel="stylesheet" href="lit.css">
 <link rel="stylesheet" href="/soc.css"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</head><body data-page="lit"><a class="skip" href="#main">تخطي إلى المحتوى</a>
-<header class="hdr"><div class="wrap hdr-in">
-  <a class="brand" href="../index.html" aria-label="مكتبة عز"><img src="../logo.svg" alt="" width="40" height="40">
-    <span class="brand-t"><strong>مكتبة عز <span>الشاملة</span></strong><small>مكتبة الأدب والفكر والثقافة والإبداع</small></span></a>
-  <nav class="nav" aria-label="التنقل"><a href="../index.html">الرئيسية</a><a href="index.html" aria-current="page">مكتبة الأدب</a><a href="countries.html">الدول</a><a href="languages.html">اللغات</a><a href="rights.html">الحقوق</a><a href="assistant.html">المساعد الأدبي</a><a href="../catalog/index.html">الفهرس الشامل</a><a href="../search.html">بحث المكتبة</a></nav>
-</div></header><nav class="soc" data-ezz-follow aria-label="تابعنا على قنوات المكتبة">
+</head><body data-page="lit" data-lib-shell="1"><a class="skip" href="#main">تخطي إلى المحتوى</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html" aria-current="page" aria-label="مكتبة عز للذكاء الاصطناعي">
+      <img class="brand-mark" src="../logo.svg" alt="" width="40" height="40">
+      <span class="brand-t"><strong>مكتبة <span class="gold">عز</span> للذكاء الاصطناعي</strong><small>Ezz Digital Library with AI</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" data-i18n="nav0" aria-current="page">الرئيسية</a>
+      <a href="../index.html#sections" data-i18n="nav1" >المكتبات</a>
+      <a href="../latest.html" data-i18n="nav2" >أحدث الإضافات</a>
+      <a href="../new/index.html" data-i18n="navNew">الجديد</a><a href="../islamic/index.html" data-i18n="navIsl">المكتبة الإسلامية</a>
+      <a href="../about.html" data-i18n="nav4" >عن المكتبة</a><a href="../why.html" data-i18n="navWhy">ليه مكتبة عز</a><a href="../compare.html" data-i18n="navCompare">مقارنة بالمشابه</a><a href="../edu/index.html" data-i18n="navEdu">المكتبة التعليمية</a><a href="../opps/index.html" data-i18n="navOpps">بوابة الفرص</a><a href="../catalog/index.html" data-i18n="navCatalog">الفهرس الشامل</a><a href="../laws/index.html" data-i18n="navLaws">القوانين</a>
+      <a href="../favorites.html" class="nav-fav" data-i18n="navFav">المفضلة <span class="badge-count" id="favCount">0</span></a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="icon-btn" id="authChip" type="button" hidden>دخول</button>
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header><nav class="soc" data-ezz-follow aria-label="تابعنا على قنوات المكتبة">
   <div class="soc-in">
     <span class="soc-ttl">تابعنا</span>
     <a class="soc-b soc-b--tg" href="https://t.me/Ezz_library" target="_blank" rel="noopener noreferrer" aria-label="قناة مكتبة عز على تليجرام"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>تليجرام</span></a>
@@ -40,6 +56,24 @@
     <a class="soc-b soc-b--mail" href="mailto:&#101;zz&#46;ailibrary&#64;gmail&#46;com" aria-label="راسل المكتبة"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><span>البريد</span></a>
   </div>
 </nav>
+
+<!-- shell:hero -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <span class="kicker">مكتبة متخصصة داخل مكتبة عز</span>
+      
+      <p class="h1en">Literature &amp; Thought</p>
+      <p class="sub">أعمال ومصادر أدبية وثقافية بلغات العالم: روايات وقصص وشعر ومسرح وتراث شعبي وفكر، بحقوق موثقة ورابط متحقق لكل عمل.</p>
+      <p class="hero-suggest"><a class="btn btn-gold" href="../report.html">اقترح موردًا أو أبلغ عن رابط</a></p>
+      <div class="stats">
+        <div class="stat"><b>71</b><span>مصدرًا متحققًا<em>verified sources</em></span></div>
+        <div class="stat"><b>20</b><span>قسمًا أدبيًا<em>literary sections</em></span></div>
+      </div>
+      <p class="hero-note"><span data-stat="library_checks.lit">آخر تحقق: 23 ديسمبر 2026</span></p>
+    </div>
+  </section>
+  <!-- /shell:hero -->
+
 
 <main id="main">
 <section class="hero"><div class="wrap">
