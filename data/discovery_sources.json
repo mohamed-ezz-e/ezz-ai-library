@@ -1,17 +1,8 @@
 {
  "_note": "مصادر محرك الاكتشاف. كل مصدر له نوع (rss | sitemap | html) ونطاق (global | arabic | tools) وقسم مقترح. أضف/شيل بحرية: أول تشغيل بيقول أي مصدر بيرجع محتوى وأي مصدر فشل في data/candidates.json → errors. مفيش نشر من هنا.",
  "version": 1,
- "updated": "2026-12-25",
+ "updated": "2026-12-27",
  "sources": [
-  {
-   "id": "gh-blog",
-   "name": "GitHub Blog",
-   "url": "https://github.blog/feed/",
-   "type": "rss",
-   "scope": "tools",
-   "section_hint": "DEV",
-   "enabled": true
-  },
   {
    "id": "fcc-news",
    "name": "freeCodeCamp News",
@@ -19,15 +10,6 @@
    "type": "rss",
    "scope": "tools",
    "section_hint": "CRS",
-   "enabled": true
-  },
-  {
-   "id": "google-oss",
-   "name": "Google Open Source Blog",
-   "url": "https://opensource.googleblog.com/feeds/posts/default",
-   "type": "rss",
-   "scope": "tools",
-   "section_hint": "DEV",
    "enabled": true
   },
   {
@@ -67,6 +49,33 @@
    "section_hint": "CRS",
    "enabled": true,
    "note": "الابن sitemap-courses من الـindex (١٤١٠ مسارًا) — ٢٥ ديسمبر ٢٠٢٦"
+  },
+  {
+   "id": "awesome-selfhosted",
+   "name": "Awesome Selfhosted",
+   "url": "https://raw.githubusercontent.com/awesome-selfhosted/awesome-selfhosted/master/README.md",
+   "type": "markdown",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "enabled": true
+  },
+  {
+   "id": "awesome-ai-tools",
+   "name": "Awesome AI Tools",
+   "url": "https://raw.githubusercontent.com/mahseema/awesome-ai-tools/main/README.md",
+   "type": "markdown",
+   "scope": "tools",
+   "section_hint": "AI",
+   "enabled": true
+  },
+  {
+   "id": "producthunt",
+   "name": "Product Hunt",
+   "url": "https://www.producthunt.com/feed",
+   "type": "rss",
+   "scope": "tools",
+   "section_hint": "",
+   "enabled": true
   }
  ],
  "_removed": [
@@ -79,6 +88,21 @@
    "id": "maharatech",
    "why": "sitemap.xml بيرجع 303 على الصفحة الرئيسية HTML (Moodle) — مفيش sitemap",
    "checked": "2026-12-25"
+  },
+  {
+   "id": "gh-blog",
+   "why": "RSS لمدونة مقالات تقنية — كل مخرجاته مقالات مش أدوات",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "google-oss",
+   "why": "بيرجّع روابط at:// (AT Protocol) مش HTTP — مش قابلة للربط ولا الفحص",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "alternativeto",
+   "why": "/feed/ و/rss/ بيرجعوا 403 Cloudflare — مفيش RSS متاح",
+   "checked": "2026-12-27"
   }
  ]
 }
