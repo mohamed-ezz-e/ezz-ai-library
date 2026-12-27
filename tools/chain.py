@@ -67,6 +67,7 @@ STEPS = [
     ['python3', 'tools/page_dates.py'],
     ['python3', 'tools/gen_sitemap.py'],
     # بريد التواصل في الفوتر — آخر خطوة، بعد كل المولّدات اللي بتعيد كتابة الصفحات
+    ['python3', 'tools/brand_meta.py'],
     ['python3', 'tools/add_contact.py', '.'],
 ]
 
