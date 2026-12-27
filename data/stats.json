@@ -22,20 +22,20 @@
     "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
   },
   "catalog": {
-    "records": 1322,
+    "records": 1326,
     "sections": 26,
     "sections_live": 26,
     "sections_partial": 0,
     "sections_with_records": 26,
-    "verified": 1197,
+    "verified": 1201,
     "checked": 125,
     "pending_links": 54,
-    "link_works": 1273,
+    "link_works": 1277,
     "link_review": 9,
     "link_recheck": 3,
     "link_down": 2,
-    "links_measured": 1287,
-    "links_ok": 1273,
+    "links_measured": 1291,
+    "links_ok": 1277,
     "links_cert": 0,
     "links_recheck": 3,
     "links_down": 2,
@@ -44,9 +44,9 @@
     "review_badges": 24,
     "recheck_badges": 3,
     "down_badges": 2,
-    "link_basis": "الروابط الخارجية بس: 1287 سجل من 1322 رابطهم يبدأ بـhttp؛ و35 سجل رابطه داخلي أو بلا رابط، فمش داخلين في أي نسبة روابط.",
-    "cost_free": 839,
-    "cost_free_partial": 339,
+    "link_basis": "الروابط الخارجية بس: 1291 سجل من 1326 رابطهم يبدأ بـhttp؛ و35 سجل رابطه داخلي أو بلا رابط، فمش داخلين في أي نسبة روابط.",
+    "cost_free": 842,
+    "cost_free_partial": 340,
     "cost_paid": 30,
     "cost_conditional": 12,
     "cost_unknown": 102,
@@ -67,13 +67,13 @@
     "no_signup_no": 0,
     "no_signup_yes": 0,
     "no_signup_measured": 0,
-    "no_signup_unknown": 1322,
-    "license_present": 1279,
+    "no_signup_unknown": 1326,
+    "license_present": 1283,
     "license_present_unclassified": 4,
     "license_unrecorded": 8,
-    "license_external_only": 1253,
+    "license_external_only": 1257,
     "license_missing": 8,
-    "license_basis": "نسبة الترخيص بتتحسب على السجلات اللي ليها رابط خارجي (1287): 1279 ترخيصها واضح (مكتوب على السجل أو منصوص عليه عند الجهة) و8 ناقص.",
+    "license_basis": "نسبة الترخيص بتتحسب على السجلات اللي ليها رابط خارجي (1291): 1283 ترخيصها واضح (مكتوب على السجل أو منصوص عليه عند الجهة) و8 ناقص.",
     "license_ratio": 99
   },
   "lit": {
@@ -95,8 +95,8 @@
   },
   "reconcile": {
     "library_resources": 775,
-    "catalog_records": 1322,
-    "catalog_distinct_links": 1302,
+    "catalog_records": 1326,
+    "catalog_distinct_links": 1306,
     "exact_link_matches": 771,
     "matched_by_name_only": 4,
     "matched_by_name_names": [
@@ -106,8 +106,8 @@
       "قوالب تقييم الأداء"
     ],
     "library_only": 0,
-    "catalog_only": 532,
-    "catalog_only_entries": 547,
+    "catalog_only": 536,
+    "catalog_only_entries": 551,
     "shared_link_groups": 25,
     "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
     "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
@@ -115,7 +115,7 @@
   "pulse": {
     "window_start": "2026-12-21",
     "window_end": "2026-12-27",
-    "added_7d": 502,
+    "added_7d": 506,
     "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
   },
   "studies": {
