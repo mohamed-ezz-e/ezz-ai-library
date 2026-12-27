@@ -30,13 +30,18 @@ jobs:
           photo=brand/telegram-channel-photo.png
           if [ ! -f "$photo" ]; then echo "missing $photo"; exit 1; fi
           if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then echo "no token in secrets"; exit 1; fi
-          api="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}"
-          http=$(curl -sS -o /tmp/set.json -w '%{http_code}' \
-            -F "chat_id=${TELEGRAM_CHAT_ID}" \
+          # السر ممكن يكون فيه مسافة أو سطر جديد — Python في telegram_publish.py بيعمل
+          # .strip() فبيشتغل، لكن curl بياخد القيمة خام والرابط يتكسر ويرجع http=000.
+          token="$(printf '%s' "${TELEGRAM_BOT_TOKEN:-}" | tr -d '[:space:]')"
+          chat="$(printf '%s' "${TELEGRAM_CHAT_ID:-@Ezz_library}" | tr -d '[:space:]')"
+          if [ -z "$token" ]; then echo "::error::TELEGRAM_BOT_TOKEN فاضي"; exit 1; fi
+          api="https://api.telegram.org/bot${token}"
+          http=$(curl -sS --retry 2 --connect-timeout 20 --max-time 90 -o /tmp/set.json -w '%{http_code}' \
+            -F "chat_id=${chat}" \
             -F "photo=@${photo}" \
-            "${api}/setChatPhoto" 2>/tmp/curl.err) || true
+            "${api}/setChatPhoto" 2>/tmp/curl.err); rc=$?
           if [ ! -s /tmp/set.json ]; then
-            echo "no response from setChatPhoto (http=${http:-none})"
+            echo "::error::setChatPhoto http=${http:-none} rc=${rc:-?} err=$(sed -E 's#bot[0-9A-Za-z:_-]+#bot #g' /tmp/curl.err | head -1)"
             sed -E 's#bot[0-9A-Za-z:_-]+#bot<redacted>#g' /tmp/curl.err | head -3
             exit 1
           fi
@@ -61,11 +66,16 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
         run: |
           set -uo pipefail
-          api="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}"
-          http=$(curl -sS -o /tmp/get.json -w '%{http_code}' \
-            "${api}/getChat?chat_id=${TELEGRAM_CHAT_ID}" 2>/tmp/curl.err) || true
+          # السر ممكن يكون فيه مسافة أو سطر جديد — Python في telegram_publish.py بيعمل
+          # .strip() فبيشتغل، لكن curl بياخد القيمة خام والرابط يتكسر ويرجع http=000.
+          token="$(printf '%s' "${TELEGRAM_BOT_TOKEN:-}" | tr -d '[:space:]')"
+          chat="$(printf '%s' "${TELEGRAM_CHAT_ID:-@Ezz_library}" | tr -d '[:space:]')"
+          if [ -z "$token" ]; then echo "::error::TELEGRAM_BOT_TOKEN فاضي"; exit 1; fi
+          api="https://api.telegram.org/bot${token}"
+          http=$(curl -sS --retry 2 --connect-timeout 20 --max-time 90 -o /tmp/get.json -w '%{http_code}' \
+            "${api}/getChat?chat_id=${chat}" 2>/tmp/curl.err); rc=$?
           if [ ! -s /tmp/get.json ]; then
-            echo "no response from getChat (http=${http:-none})"
+            echo "::error::getChat http=${http:-none} rc=${rc:-?} err=$(sed -E 's#bot[0-9A-Za-z:_-]+#bot #g' /tmp/curl.err | head -1)"
             sed -E 's#bot[0-9A-Za-z:_-]+#bot<redacted>#g' /tmp/curl.err | head -3
             exit 1
           fi
