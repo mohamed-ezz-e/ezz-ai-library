@@ -69,6 +69,8 @@ STEPS = [
     # بريد التواصل في الفوتر — آخر خطوة، بعد كل المولّدات اللي بتعيد كتابة الصفحات
     ['python3', 'tools/brand_meta.py'],
     ['python3', 'tools/add_contact.py', '.'],
+    # بوابة: أي رابط مصدر خام (percent-encoded طويل) في صفحة = فشل، بدل ما الزائر يشوف %D8%A7
+    ['python3', 'tools/wrap_source_urls.py', '--check'],
 ]
 
 

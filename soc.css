@@ -219,3 +219,10 @@ body .src a,body .rec-arch a,body .rec-foot a,body .lib a,body .art a{
   overflow-wrap:anywhere;word-break:break-word
 }
 body .off a,body .note a,body .src a,body .rec-arch a,body .rec-foot a{max-width:100%}
+
+/* رابط المصدر: سطر أو سطرين بالكتير، والرابط الكامل في href وtitle */
+body a.src-url{
+  display:-webkit-inline-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  overflow:hidden;max-width:100%;word-break:break-all;overflow-wrap:anywhere;
+  vertical-align:bottom;text-decoration:underline
+}
