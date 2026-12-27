@@ -54,13 +54,21 @@ def main(root, argv):
         for k in ('free', 'quality'):
             if ff.get(k) and NUM.search(str(ff[k])) and not ff.get('src'):
                 bad.append('%s: %s has a number with no source' % (e['eid'], k))
+    # a gate that scans nothing and says OK is worse than no gate: if the
+    # library has paid or partial-free cards and not one carries free_facts,
+    # the check measured an empty set and must fail.
+    if (paid or partial) and not with_facts:
+        bad.append('صفر سجل فيه free_facts مع وجود %d مدفوع و%d جزئي — الفحص ماقاسش حاجة'
+                   % (len(paid), len(partial)))
+    if not canon.get('entries'):
+        bad.append('canonical.json فاضي — الفحص ماقاسش حاجة')
     print('free_facts: %d record(s) carry the real free tier (paid %d · partial %d)'
           % (len(with_facts), len(paid), len(partial)))
     if bad:
         print('PROBLEMS: %d' % len(bad))
         for b in bad[:20]:
             print('  -', b)
-        return 1 if '--check' in argv else 0
+        return 1  # a gate fails on problems, with or without --check
     print('OK: every free_facts block has a source, a date and no unsourced number')
     return 0
 
