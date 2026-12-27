@@ -407,3 +407,8 @@ footer .btn-gold,footer a.btn-gold{color:var(--text-on-gold)}
 
 /* على الموبايل: بطاقة تثبيت التطبيق كانت بتغطي شريط الوصولية (z-index أعلى) */
 @media (max-width:480px){.ezz-pwa{bottom:calc(12px + 3.6rem) !important}}
+
+/* بريد التواصل المعلن في الفوتر — نص عادي + mailto، بدون جافاسكريبت */
+.ct-mail{margin:var(--sp-2) 0 0;font-size:var(--fs-13);color:var(--text-muted);direction:rtl}
+.ct-mail a{color:var(--text-gold);font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+.ct-mail a:hover{color:var(--text-strong)}
