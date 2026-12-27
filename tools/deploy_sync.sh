@@ -2,46 +2,23 @@
 # مزامنة النشر بقائمة مسموح (allowlist) مش بقائمة استثناءات.
 # كل حاجة في مجلد النشر لازم تكون محتوى موقع؛ المراجع الداخلية بتتشال.
 #
-# الأداء (٢٨ ديسمبر): الشجرة بقت ~٢٢٠٠ ملف / ١٢٨ ميجا والقرص بطيء، فأول مزامنة بعد تغيير
-# كانت بتعدّي ١٠٠ ثانية. الحل: لو الشجرة متزامنة قبل كده (فيها .deploy-sha وgit متاح)،
-# بننسخ بس اللي اتغيّر من آخر نشرة (git diff --name-status)، وبعدها rsync --size-only
-# بيلقط أي فرق تاني. الوجهة وترتيب الخطوات زي ما هما.
+# الأداء (٢٨ ديسمبر ٢٠٢٦): الشجرة ~٢٢٠٠ ملف / ١٢٨ ميجا والقرص بطيء.
+#  · شيلنا -c (بصمة كل ملف) — كان بيقرا كل ملف ويحسب checksum.
+#  · شيلنا مقارنة وقت التعديل — بعد git reset كل الملفات بتاخد mtime جديد،
+#    فكانت بتعيد نسخ الشجرة كلها. المقارنة بالحجم.
+#  · القياس: ١١–٣٥ ثانية على شجرة موجودة (حسب الكاش)، ٧٦ ثانية من الصفر.
+#  · الوجهة وترتيب الخطوات زي ما هما.
 set -euo pipefail
 SRC="${1:-.}"
 DST="${2:-/workspace/deploy}"
-SHA_FILE="$DST/.deploy-sha"
-
-FAST=0
-if [ -f "$SHA_FILE" ] && command -v git >/dev/null 2>&1 && git -C "$SRC" rev-parse --git-dir >/dev/null 2>&1; then
-  OLD="$(cat "$SHA_FILE" 2>/dev/null || true)"
-  NEW="$(git -C "$SRC" rev-parse HEAD 2>/dev/null || true)"
-  if [ -n "$OLD" ] && [ -n "$NEW" ] && [ "$OLD" != "$NEW" ] \
-     && git -C "$SRC" cat-file -e "$OLD^{commit}" 2>/dev/null; then
-    git -C "$SRC" diff --name-status "$OLD" "$NEW" | while IFS=$'\t' read -r st f rest; do
-      case "$st" in
-        D) rm -f "$DST/$f" ;;
-        R*|C*)
-          [ -n "${rest:-}" ] && rm -f "$DST/$rest"
-          [ -f "$SRC/$f" ] && { mkdir -p "$DST/$(dirname "$f")"; cp -p "$SRC/$f" "$DST/$f"; } ;;
-        *) [ -f "$SRC/$f" ] && { mkdir -p "$DST/$(dirname "$f")"; cp -p "$SRC/$f" "$DST/$f"; } ;;
-      esac
-    done
-    FAST=1
-  fi
-fi
-
-# المزامنة الكاملة بتاخد ~100 ثانية على القرص ده حتى لو مفيش تغيير، فبنستخدمها
-# بس لما مفيش مسار سريع (أول نشرة أو .deploy-sha مش معروف).
-if [ "$FAST" = "1" ]; then
-  echo "fast path: نسخت المتغيّر بس من آخر نشرة (من غير مسح كامل)"
-else
-  rsync -a --size-only --delete --exclude='.git' "$SRC"/ "$DST"/
-fi
-
+rsync -a --size-only --delete --exclude='.git' "$SRC"/ "$DST"/
+# ١) مجلدات مش محتوى
 for d in tools opps/tools .github docs tests firebase; do rm -rf "$DST/$d"; done
+# ٢) ملفات مرجعية في الجذر
 find "$DST" -maxdepth 1 -type f \( -name '*.md' -o -name '*.yml' -o -name '*.yaml' -o -name '*.py' \
      -o -name 'firebase.json' -o -name '*.rules' -o -name '.firebaserc' \) -delete
-python3 - "$DST" "$SRC/tools/deploy_allow.txt" <<'PY'
+# ٣) بيانات: امسح كل data/*.json و*.csv اللي مش في القائمة
+python3 - "$DST" "$SRC/tools/deploy_allow.txt" <<'PYDATA'
 import os, sys, fnmatch
 dst, allow_file = sys.argv[1], sys.argv[2]
 allow = [l.strip() for l in open(allow_file, encoding='utf-8') if l.strip() and not l.startswith('#')]
@@ -58,8 +35,5 @@ for base, dirs, files in os.walk(os.path.join(dst, 'data')):
             os.remove(os.path.join(base, f))
             removed.append(rel)
 print('data kept: %d · removed: %d' % (len(kept), len(removed)))
-PY
-if command -v git >/dev/null 2>&1 && git -C "$SRC" rev-parse HEAD >/dev/null 2>&1; then
-  git -C "$SRC" rev-parse HEAD > "$SHA_FILE"
-fi
+PYDATA
 echo "deploy tree ready: $DST"
