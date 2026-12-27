@@ -29,7 +29,6 @@ jobs:
           set -uo pipefail
           photo="${GITHUB_WORKSPACE}/brand/telegram-channel-photo.png"
           set +e
-          echo "::warning::diag pwd=$(pwd) photo=${photo} stat=$(stat -c%s "${photo}" 2>&1) type=$(file -b "${photo}" 2>&1 | head -c 40)"
           if [ ! -f "$photo" ]; then echo "missing $photo"; exit 1; fi
           if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then echo "no token in secrets"; exit 1; fi
           # السر ممكن يكون فيه مسافة أو سطر جديد — Python في telegram_publish.py بيعمل
