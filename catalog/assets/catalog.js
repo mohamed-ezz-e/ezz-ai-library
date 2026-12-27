@@ -330,7 +330,7 @@ var ROOT = document.body.getAttribute('data-root') || '.';
   });
 })();
 try{
-  fetch(ROOT + '/r/manifest.json').then(function(r){return r.json();}).then(function(d){
+  fetch('/r/manifest.json').then(function(r){return r.json();}).then(function(d){
     (d.records||[]).forEach(function(x){ HAS_PAGE[x.id]=true; });
     if(typeof renderList==='function') renderList();
   }).catch(function(){});
