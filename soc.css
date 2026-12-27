@@ -5,8 +5,8 @@
    ========================================================================== */
 
 .soc {
-  background: var(--bg-inverse, #0A1A33);
-  border-bottom: 1px solid var(--border-brand, #C8A45C);
+  background: var(--bg-inverse, var(--c-navy-800));
+  border-bottom: 1px solid var(--border-brand, var(--c-gold-400));
   font-family: inherit;
 }
 
@@ -21,7 +21,7 @@
 }
 
 .soc .soc-ttl {
-  color: var(--text-gold-on-dark, #E7CE94);
+  color: var(--text-gold-on-dark, var(--c-gold-300));
   font-weight: var(--fw-bold, 700);
   font-size: var(--fs-14, 0.875rem);
   margin-inline-end: var(--sp-1, 4px);
@@ -35,7 +35,7 @@
   min-width: var(--tap-min, 44px);
   padding: 0 var(--sp-4, 16px);
   border-radius: var(--r-md, 10px);
-  color: var(--text-on-dark, #FFFFFF);
+  color: var(--text-on-dark, var(--c-white));
   text-decoration: none;
   font-size: var(--fs-14, 0.875rem);
   font-weight: var(--fw-bold, 700);
@@ -47,7 +47,7 @@
 .soc .soc-b:hover,
 .soc .soc-b:focus-visible {
   filter: brightness(1.14);
-  color: var(--text-on-dark, #FFFFFF);
+  color: var(--text-on-dark, var(--c-white));
 }
 
 .soc .soc-b svg {
@@ -57,20 +57,20 @@
 /* ألوان العلامات من التوكنز — كلها متحققة مع النص الأبيض فوق الـ٤.٥:١ */
 /* ألوان العلامات الرسمية بالحرف — قرار محمد ٢٧/١٢/٢٠٢٦: «الشكل الحقيقي» لكل منصة.
    استثناء صريح من بوابة التباين، وسببه هوية المنصة نفسها (زي ما المنصات بتعمل على
-   مواقعها): الأبيض على #FF0000 = 4.00:1 · #1877F2 = 4.23:1 · #229ED9 = 3.02:1.
+   مواقعها): الأبيض على var(--c-social-youtube) = 4.00:1 · var(--c-social-facebook) = 4.23:1 · var(--c-social-telegram) = 3.02:1.
    اللي مش قابل للتنازل واتحقق: aria-label مفهوم لكل زر، focus ring واضح، و44px لمس. */
-.soc .soc-b--tg { background: #229ED9; }
-.soc .soc-b--fb { background: #1877F2; }
-.soc .soc-b--grp { background: #1877F2; }
-.soc .soc-b--yt { background: #FF0000; }
-.soc .soc-b--tt { background: #010101; }
-.soc .soc-b--ig { background: linear-gradient(45deg, #F09433 0%, #E6683C 25%, #DC2743 50%, #CC2366 75%, #BC1888 100%); }
+.soc .soc-b--tg { background: var(--c-social-telegram); }
+.soc .soc-b--fb { background: var(--c-social-facebook); }
+.soc .soc-b--grp { background: var(--c-social-facebook); }
+.soc .soc-b--yt { background: var(--c-social-youtube); }
+.soc .soc-b--tt { background: var(--c-brand-tiktok); }
+.soc .soc-b--ig { background: linear-gradient(45deg, var(--c-ig-1) 0%, var(--c-ig-2) 25%, var(--c-ig-3) 50%, var(--c-ig-4) 75%, var(--c-ig-5) 100%); }
 /* البريد: ظرف محايد زي أي أيقونة إيميل — بلاطة بيضا وظرف غامق (17.4:1) */
-.soc .soc-b--mail { background: #FFFFFF; color: #0A1A33; border-color: #FFFFFF; }
-.soc .soc-b--mail:hover, .soc .soc-b--mail:focus-visible { color: #0A1A33; }
+.soc .soc-b--mail { background: var(--c-white); color: var(--c-navy-800); border-color: var(--c-white); }
+.soc .soc-b--mail:hover, .soc .soc-b--mail:focus-visible { color: var(--c-navy-800); }
 
 /* focus واضح على الشريط الداكن — الأزرار الملونة بتغطي حلقة التركيز الافتراضية */
-.soc .soc-b:focus-visible { outline: var(--focus-ring, 3px solid #C8A45C); outline-offset: 2px; }
+.soc .soc-b:focus-visible { outline: var(--focus-ring, 3px solid var(--c-gold-400)); outline-offset: 2px; }
 
 @media (max-width: 520px) {
   .soc .soc-in { gap: var(--sp-1, 4px); padding: var(--sp-2, 8px) var(--sp-3, 12px); }
@@ -151,13 +151,13 @@ body .tool h2{font-size:var(--fs-18,1.125rem);line-height:var(--lh-snug,1.45)}
 
 /* ٤) الوضع الليلي — صفحات القوانين والسجلات جسمها فاتح والنص بيقلب فاتح،
    فالعنوان كان بيختفي (١٫٠٧:١). نخلي الجسم غامق زي باقي الموقع. */
-html[data-theme="dark"] body{background:var(--bg,#0B1220);color:var(--text-strong,#E9EEF7)}
-html[data-theme="dark"] .off{background:rgba(255,255,255,.06);color:var(--text-strong,#E9EEF7)}
+html[data-theme="dark"] body{background:var(--bg,var(--c-surface-950));color:var(--text-strong,var(--c-text-050))}
+html[data-theme="dark"] .off{background:rgba(255,255,255,.06);color:var(--text-strong,var(--c-text-050))}
 
 /* ٥) سطر التواصل في الفوتر — كان ٣٫٥٨ و٣٫٧٧:١ على خلفية غامقة */
-body footer .ct-mail,body footer .ct-mail span,body .ftr .ct-mail,body .ftr .ct-mail span{color:var(--text-on-dark-muted,#A9BAD1)}
-body footer .ct-mail a,body .ftr .ct-mail a{color:var(--text-gold-on-dark,#E7CE94)}
-.hero .h1en,.hero-in .h1en{color:var(--text-gold-on-dark,#E7CE94)}
+body footer .ct-mail,body footer .ct-mail span,body .ftr .ct-mail,body .ftr .ct-mail span{color:var(--text-on-dark-muted,var(--c-ink-300))}
+body footer .ct-mail a,body .ftr .ct-mail a{color:var(--text-gold-on-dark,var(--c-gold-300))}
+.hero .h1en,.hero-in .h1en{color:var(--text-gold-on-dark,var(--c-gold-300))}
 body .brand-t small{font-size:var(--fs-12,.75rem)}
 body .ct-mail{font-size:var(--fs-14,.875rem)}
 body .tip,body .tool-row label,body .tool-row select,body .tool-row button,body .tool-row option{font-size:var(--fs-14,.875rem)}
