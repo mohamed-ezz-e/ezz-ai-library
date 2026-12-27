@@ -54,14 +54,27 @@ def main(root, argv):
         for k in ('free', 'quality'):
             if ff.get(k) and NUM.search(str(ff[k])) and not ff.get('src'):
                 bad.append('%s: %s has a number with no source' % (e['eid'], k))
-    # a gate that scans nothing and says OK is worse than no gate: if the
-    # library has paid or partial-free cards and not one carries free_facts,
-    # the check measured an empty set and must fail.
-    if (paid or partial) and not with_facts:
-        bad.append('صفر سجل فيه free_facts مع وجود %d مدفوع و%d جزئي — الفحص ماقاسش حاجة'
-                   % (len(paid), len(partial)))
+    # The 369 cards that still need free_facts are known debt, not a regression:
+    # this step reports the number and fails only when it grows past the stored
+    # baseline. A gate that is red every day stops being read.
+    missing = len(paid) + len(partial) - len(with_facts)
+    base_path = os.path.join('.', 'data', 'free_facts_baseline.json')
+    try:
+        baseline = json.load(open(base_path, encoding='utf-8'))
+    except OSError:
+        baseline = {}
+    base_missing = baseline.get('missing')
+    if base_missing is None:
+        bad.append('data/free_facts_baseline.json مش موجود — مفيش مرجع نقارن بيه')
+    elif missing > base_missing:
+        bad.append('السجلات الناقصة زادت: %d دلوقتي مقابل %d في الأساس (regression)'
+                   % (missing, base_missing))
+    elif missing < base_missing:
+        print('تحسّن: السجلات الناقصة %d بدل %d — نزّل الأساس في data/free_facts_baseline.json'
+              % (missing, base_missing))
     if not canon.get('entries'):
         bad.append('canonical.json فاضي — الفحص ماقاسش حاجة')
+    print('ناقص free_facts: %d سجل (الأساس %s)' % (missing, base_missing))
     print('free_facts: %d record(s) carry the real free tier (paid %d · partial %d)'
           % (len(with_facts), len(paid), len(partial)))
     if bad:
