@@ -4,7 +4,7 @@
  "days": [
   {
    "date": "2026-12-27",
-   "count": 9,
+   "count": 14,
    "in_library": 0,
    "items": [
     {
@@ -74,32 +74,65 @@
      "lib": false
     },
     {
+     "id": "DIS-27",
+     "name": "يونسكو — التعليم الشامل",
+     "en": "UNESCO inclusive education",
+     "url": "https://www.unesco.org/en/inclusion-education",
+     "sec": "DIS",
+     "secn": 25,
+     "sub": "مصادر القسم",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DIS-28",
+     "name": "البنك الدولي — الإدماج والإعاقة",
+     "en": "World Bank disability inclusion",
+     "url": "https://www.worldbank.org/en/topic/disability",
+     "sec": "DIS",
+     "secn": 25,
+     "sub": "مصادر القسم",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DIS-29",
+     "name": "الصحة العالمية — التكنولوجيا المساعدة",
+     "en": "WHO assistive technology",
+     "url": "https://www.who.int/health-topics/assistive-technology",
+     "sec": "DIS",
+     "secn": 25,
+     "sub": "مصادر القسم",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "JOB-21",
+     "name": "وظائف منظمة الصحة العالمية",
+     "en": "WHO careers",
+     "url": "https://www.who.int/careers",
+     "sec": "JOB",
+     "secn": 9,
+     "sub": "دوليًا",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "JOB-22",
+     "name": "وظائف يونسكو",
+     "en": "UNESCO careers",
+     "url": "https://www.unesco.org/en/careers",
+     "sec": "JOB",
+     "secn": 9,
+     "sub": "دوليًا",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
      "id": "SEC-21",
      "name": "قاعدة الثغرات الوطنية NVD — NIST",
      "en": "NIST NVD",
      "url": "https://nvd.nist.gov/",
-     "sec": "SEC",
-     "secn": 3,
-     "sub": "مصادر القسم",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "SEC-22",
-     "name": "NIST CSRC — معايير وموارد الأمن السيبراني",
-     "en": "NIST CSRC",
-     "url": "https://csrc.nist.gov/",
-     "sec": "SEC",
-     "secn": 3,
-     "sub": "مصادر القسم",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "SEC-23",
-     "name": "OWASP Cheat Sheet Series — ملخصات عملية للتأمين",
-     "en": "OWASP Cheat Sheet Series",
-     "url": "https://github.com/OWASP/CheatSheetSeries",
      "sec": "SEC",
      "secn": 3,
      "sub": "مصادر القسم",
