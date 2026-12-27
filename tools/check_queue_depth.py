@@ -27,18 +27,26 @@ def main(argv):
         queue = json.load(f)
 
     now = datetime.now(timezone.utc)
-    upcoming = []
+    upcoming, broken = [], []
     for s in queue.get('slots', []):
         if s.get('state') != 'pending':
             continue
         try:
             dt = datetime.fromisoformat(s['slot'])
         except (KeyError, ValueError):
+            broken.append((s.get('guid', '?'), s.get('slot', '?')))
             continue
         if dt.tzinfo is None:
+            broken.append((s.get('guid', '?'), '%s (بلا منطقة زمنية)' % s.get('slot')))
             continue
         if dt >= now:
             upcoming.append((dt, s.get('guid', '')))
+
+    if broken:
+        print('FAIL: %d سلوت pending وقته غلط — مش هيتنشر ومش هيتحسب.' % len(broken))
+        for guid, slot in broken[:10]:
+            print('  %s → %s' % (guid, slot))
+        return 1
 
     upcoming.sort()
     last = upcoming[-1][0] if upcoming else None

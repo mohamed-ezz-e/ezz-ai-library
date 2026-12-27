@@ -73,21 +73,24 @@ def main():
         # matched a section id and both tools silently judged nothing.
         slug = (slot.get('link') or '').rstrip('/').split('/')[-1].replace('.html', '')
 
-        for m in re.finditer(NUM + r'\s*مورد(?:ًا)?(?: موثقًا)? في مكتبة عز كلها', text):
-            if ar2int(m.group(1)) != lib['resources']:
-                problems.append((title, 'مورد في المكتبة كلها', m.group(1), lib['resources']))
-        for m in re.finditer(NUM + r'\s*مكتبة متخصصة', text):
-            if ar2int(m.group(1)) != lib['count']:
-                problems.append((title, 'مكتبة متخصصة', m.group(1), lib['count']))
-        for m in re.finditer(NUM + r'\s*تصنيفًا فرعيًا', text):
-            if ar2int(m.group(1)) != lib['subcategories']:
-                problems.append((title, 'تصنيفًا فرعيًا', m.group(1), lib['subcategories']))
-        for m in re.finditer(NUM + r'\s*مورد(?:ًا)? موثقًا في مكتبة ([^.\n]+)', text):
-            want = counts.get(slug)
-            if want is None:
-                unchecked.append((title, m.group(0)[:60]))
-            elif ar2int(m.group(1)) != want:
-                problems.append((title, 'مكتبة %s' % section_name(slug), m.group(1), want))
+        # one pass over every «N مورد» claim: the library total, a section, or a
+        # bare «✅ N مورد.» line. A claim the tool cannot judge is a failure, not a
+        # silent pass - a number that reaches a public post must be measured.
+        for m in re.finditer(NUM + r'\s*مورد(?:ًا)?(?: موثقًا)?', text):
+            num = m.group(1)
+            tail = text[m.end():m.end() + 60]
+            if re.match(r'\s*في مكتبة عز كلها', tail):
+                if ar2int(num) != lib['resources']:
+                    problems.append((title, 'مورد في المكتبة كلها', num, lib['resources']))
+            elif re.match(r'\s*في مكتبة', tail):
+                want = counts.get(slug)
+                if want is None:
+                    problems.append((title, 'قسم غير معروف للكابشن (%s)' % (slug or '؟'), num, '-'))
+                elif ar2int(num) != want:
+                    problems.append((title, 'مكتبة %s' % section_name(slug), num, want))
+            else:
+                if ar2int(num) != lib['resources']:
+                    problems.append((title, 'مورد (بلا قسم)', num, lib['resources']))
         for m in re.finditer(NUM + r'\s*أنواع من الفرص', text):
             if ar2int(m.group(1)) != opps_kinds:
                 problems.append((title, 'أنواع الفرص', m.group(1), opps_kinds))
@@ -111,6 +114,10 @@ def main():
         print('numbers not judged (no data behind them):')
         for t, frag in unchecked[:10]:
             print('  %s → %s' % (t, frag))
+    captions = [s for s in queue['slots'] if s.get('description')]
+    if not captions:
+        print('FAIL: مفيش كابشنات في الكيو — الفحص ماقاسش ولا رقم.', file=sys.stderr)
+        return 1
     if problems:
         print('FAIL %d caption number(s) disagree with the data:' % len(problems), file=sys.stderr)
         for t, what, got, want in problems[:15]:
