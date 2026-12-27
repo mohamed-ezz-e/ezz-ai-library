@@ -4,7 +4,10 @@
 الأرقام كلها مأخوذة من مصدر: كروت الصفحة نفسها، أو إحصاء الصفحة القديم،
 أو data/canonical.json، أو opps/assets/data/opps-*.json.
 """
-import json, re, html, os, glob
+import json, re, html, os, glob, subprocess, sys
+
+FROM_GIT = "--from-git" in sys.argv
+REF = "HEAD~1"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEC = {"ai.html": "ai", "design.html": "design", "dev.html": "dev", "marketing.html": "marketing",
@@ -56,11 +59,17 @@ for path in ["ai.html", "design.html", "dev.html", "marketing.html", "management
              "earn.html", "lit.html", "islamic/index.html", "life/index.html", "laws/index.html",
              "opps/index.html"]:
     h = open(os.path.join(ROOT, path), encoding="utf-8").read()
-    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)
+    if FROM_GIT:
+        # النسخة الأصلية من git (قبل الهيرو الموحّد) — عشان الوصف والعنوان يفضلوا حقيقيين
+        h = subprocess.run(["git", "-C", ROOT, "show", "%s:%s" % (REF, path)],
+                           capture_output=True, text=True, check=True).stdout
+    # الوصف يتاخد من برّه بلوك الهيرو (عشان السكربت يبقى idempotent)
+    h_clean = re.sub(r"<!-- shell:hero -->.*?<!-- /shell:hero -->", "", h, flags=re.S)
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", h_clean, re.S)
     name = NAME.get(path) or (txt(h1.group(1)) if h1 else "")
     desc = ""
     if h1:
-        tail = h[h1.end():h1.end() + 1500]
+        tail = h_clean[h1.end():h1.end() + 1500]
         pm = re.search(r"<p[^>]*>(.*?)</p>", tail, re.S)
         if pm:
             desc = txt(pm.group(1))
