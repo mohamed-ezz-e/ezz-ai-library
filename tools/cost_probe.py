@@ -169,6 +169,9 @@ def main(argv):
     limit = 60
     if '--limit' in argv:
         limit = int(argv[argv.index('--limit') + 1])
+    only_secs = None
+    if '--sec' in argv:
+        only_secs = {x.strip().upper() for x in argv[argv.index('--sec') + 1].split(',') if x.strip()}
 
     can_path = os.path.join(root, 'data/canonical.json')
     can = json.load(open(can_path, encoding='utf-8'))
@@ -193,6 +196,8 @@ def main(argv):
         if prev.get('status') == 'blocked' and (prev.get('retry_after') or '') > today:
             continue                      # محجوب: مش بنعاود قبل ميعاد إعادة المحاولة
         sec = c.get('sec')
+        if only_secs and (sec or '').upper() not in only_secs:
+            continue
         targets.append((0 if sec in SEC_ORDER else 1, SEC_ORDER.index(sec) if sec in SEC_ORDER else 9, e['eid'], c, url, host))
     targets.sort()
     done = 0
