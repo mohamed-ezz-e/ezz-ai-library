@@ -12,6 +12,7 @@
   gov-list REPORT          يطبع روابط الـtimeout الحكومية (لإعادة المحاولة)
   build REPORT [--retry R] يكتب rolling-body.md و link-real-count.txt
 """
+import json
 import re
 import sys
 
@@ -158,7 +159,29 @@ def build(primary, retry=None):
     body = '\n'.join(out) + '\n'
     open('rolling-body.md', 'w', encoding='utf-8').write(body)
     open('link-real-count.txt', 'w', encoding='utf-8').write('%d\n' % counts['real'])
+    write_state(rows)
     return counts
+
+
+def write_state(rows, path='link-state.json'):
+    """المصدر الوحيد لحالة الرابط: ملف واحد بيقرأ منه الموقع والبلاغ.
+
+    down = مكسور فعلاً · blocked = محجوب عن الفحص الآلي (بيفتح في المتصفح)
+    review = بطيء/مش رد في الوقت · أي رابط مش في الملف حالته works
+    """
+    import datetime
+    urls = {}
+    for url, why in rows.get('real', []):
+        urls[url] = {'state': 'down', 'why': why}
+    for url, why in rows.get('blocked', []):
+        urls[url] = {'state': 'blocked', 'why': why}
+    for url, why in rows.get('slow', []):
+        urls[url] = {'state': 'recheck', 'why': why}
+    data = {'checked': datetime.date.today().isoformat(), 'urls': urls}
+    with open(path, 'w', encoding='utf-8') as fh:
+        json.dump(data, fh, ensure_ascii=False, sort_keys=True)
+        fh.write('\n')
+    return len(urls)
 
 
 def main(argv):
