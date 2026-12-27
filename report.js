@@ -149,7 +149,17 @@
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
-    if (!enabled) { say('الإرسال مش متاح دلوقتي. جرّب تاني بعد شوية.'); return; }
+    if (!enabled) {
+      // Firebase اتشال بقرار ٢٧ ديسمبر — البلاغ بيروح بالبريد بدل قاعدة البيانات.
+      var t = (form.querySelector('input[name="type"]:checked') || {}).value || 'broken';
+      var u = normalizeUrl(urlEl ? urlEl.value : '') || '';
+      var n = String((noteEl && noteEl.value) || '').trim().slice(0, 500);
+      var subj = encodeURIComponent(t === 'suggestion' ? 'اقتراح مورد — مكتبة عز' : 'بلاغ رابط متوقف — مكتبة عز');
+      var body = encodeURIComponent((u ? 'الرابط: ' + u + '\n' : '') + (n ? 'ملاحظات: ' + n : ''));
+      window.location.href = 'mailto:ezz.ailibrary@gmail.com?subject=' + subj + '&body=' + body;
+      say('فتحنا بريدك لإرسال البلاغ — ابعت الرسالة وهنراجعها.');
+      return;
+    }
 
     var type = (form.querySelector('input[name="type"]:checked') || {}).value || 'broken';
     if (type !== 'broken' && type !== 'suggestion') type = 'broken';
