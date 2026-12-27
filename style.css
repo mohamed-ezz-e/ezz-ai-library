@@ -412,3 +412,6 @@ footer .btn-gold,footer a.btn-gold{color:var(--text-on-gold)}
 .ct-mail{margin:var(--sp-2) 0 0;font-size:var(--fs-13);color:var(--text-muted);direction:rtl}
 .ct-mail a{color:var(--text-gold);font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
 .ct-mail a:hover{color:var(--text-strong)}
+
+/* زر «أدوات العرض» العائم في الركن — البريد يبعد عنه على الشاشات الكبيرة */
+@media (min-width:720px){.ct-mail{padding-inline-start:9.5rem}}
