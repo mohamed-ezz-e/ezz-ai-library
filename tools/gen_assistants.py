@@ -7,7 +7,7 @@ and posts {question, context, section} to the grounded Cloudflare Worker.
 """
 import io, json, os, html
 
-ROOT = '/tmp/ezz-site/site'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assistants')
 SITE = 'https://ezz-library.pages.dev'
 
@@ -175,16 +175,40 @@ PAGE_JS = r"""
     var box = document.createElement('div');
     box.className = 'ai-box';
     out.insertBefore(box, out.firstChild);
-    fetch(ENDPOINT, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: raw, context: CTX.join(' | '), section: SECTION })
-    }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
-      .then(function(d){
-        if (!d || !d.answer) { box.remove(); return; }
-        box.innerHTML = block('إجابة ' + BOT,
-          '<p class="ai-answer">' + esc(d.answer) + '</p>' +
-          note('إجابة مبنية على مصادر القسم المعروضة أدناه فقط. راجعها في المصدر نفسه؛ المعتمد نص المصدر لا الصياغة.'));
-      }).catch(function(){ box.remove(); });
+    var FALLBACK = 'مش لاقي إجابة واضحة في مصادر القسم، جرّب تسأل بطريقة تانية.';
+    function foreign(t){
+      t = String(t||'');
+      for (var i=0;i<t.length;i++){
+        var c = t.charCodeAt(i);
+        if (c < 128) continue;
+        if (c >= 0x0600 && c <= 0x06FF) continue;
+        if (c >= 0x0750 && c <= 0x077F) continue;
+        if (c >= 0xFB50 && c <= 0xFDFF) continue;
+        if (c >= 0xFE70 && c <= 0xFEFF) continue;
+        return true;
+      }
+      return false;
+    }
+    function render(txt){
+      box.innerHTML = block('إجابة ' + BOT,
+        '<p class="ai-answer">' + esc(txt) + '</p>' +
+        note('إجابة مبنية على مصادر القسم المعروضة أدناه فقط. راجعها في المصدر نفسه؛ المعتمد نص المصدر لا الصياغة.'));
+    }
+    function ask(cb){
+      fetch(ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: raw, context: CTX.join(' | '), section: SECTION })
+      }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
+        .then(function(d){ cb(d && d.answer ? String(d.answer) : null); })
+        .catch(function(){ cb(null); });
+    }
+    ask(function(a1){
+      if (a1 && !foreign(a1)) { render(a1); return; }
+      ask(function(a2){
+        if (a2 && !foreign(a2)) { render(a2); return; }
+        render(FALLBACK);
+      });
+    });
   }
   btn.addEventListener('click', run);
   document.getElementById('aform').addEventListener('submit', function(e){ e.preventDefault(); run(); });
