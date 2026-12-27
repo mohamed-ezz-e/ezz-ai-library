@@ -204,16 +204,12 @@ ul.plain li{margin:var(--sp-1) 0}
 /* الترخيص غير المسجّل: وسم صريح، مش لون لوحده */
 .badge-license{border-color:var(--c-gold-600);color:var(--c-gold-600);margin-inline-start:var(--sp-2)}
 
-/* المشاركة — أزرار العلامات الرسمية */
+/* المشاركة — أزرار العلامات الرسمية (44px) */
 .share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .share-h{font-size:14px;font-weight:600;color:var(--muted);margin-inline-end:4px}
-.share-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--paper);border:1px solid var(--line);text-decoration:none;transition:transform .12s ease,box-shadow .12s ease;flex:0 0 auto}
-.share-btn svg{width:22px;height:22px;display:block}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--paper);border:1px solid var(--line);text-decoration:none;transition:transform .12s ease,box-shadow .12s ease;flex:0 0 auto}
+.share-btn svg{width:20px;height:20px;display:block}
+.share-btn.wa{color:var(--wa)}.share-btn.tg{color:var(--tg)}.share-btn.em{color:var(--muted)}
 .share-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .share-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media(max-width:480px){
-  .share{gap:6px}
-  .share-btn{width:44px;height:44px}
-  .share-btn svg{width:24px;height:24px}
-  .share-h{font-size:13px;width:100%;margin-bottom:2px}
-}
+@media(max-width:520px){.share{gap:6px}.share-btn{width:44px;height:44px}.share-btn svg{width:18px;height:18px}.share-h{font-size:13px;width:100%;margin-bottom:2px}}

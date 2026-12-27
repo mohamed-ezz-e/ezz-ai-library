@@ -3,6 +3,7 @@
 /* --- المشاركة: أزرار العلامات الرسمية (واتساب · تليجرام · إيميل) ---
    النسخة دي مكررة في app.js وcatalog/assets/catalog.js عن قصد: كل رينديرر بيشيل نسخته،
    زي باقي القوالب في المشروع، عشان أي أداة جديدة تاخد الأزرار أوتوماتيك من غير تعديل صفحات. */
+var HAS_PAGE={};
 var SHARE_BRAND = 'مكتبة عز للذكاء الاصطناعي';
 function shareBlock(name, url) {
   var page; try { page = new URL(url || location.pathname, location.origin).href; } catch (e) { page = location.href; }
@@ -13,12 +14,12 @@ function shareBlock(name, url) {
   var em = 'mailto:?subject=' + encodeURIComponent(text) + '&body=' + encodeURIComponent(msg);
   return '<div class="share">'
     + '<span class="share-h">شارك عبر</span>'
-    + '<a class="share-btn wa" href="' + wa + '" target="_blank" rel="noopener" aria-label="مشاركة على واتساب" title="واتساب">'
-    + '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>'
-    + '<a class="share-btn tg" href="' + tg + '" target="_blank" rel="noopener" aria-label="مشاركة على تليجرام" title="تليجرام">'
-    + '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>'
+    + '<a class="share-btn wa" href="' + wa + '" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على واتساب" title="واتساب">'
+    + '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>'
+    + '<a class="share-btn tg" href="' + tg + '" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على تليجرام" title="تليجرام">'
+    + '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>'
     + '<a class="share-btn em" href="' + em + '" aria-label="مشاركة عبر الإيميل" title="إيميل">'
-    + '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="#475569" stroke-width="1.8"/><path d="M3.2 6.4 12 13l8.8-6.6" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+    + '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.2 6.4 12 13l8.8-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
     + '</div>';
 }
 
@@ -158,7 +159,7 @@ var ROOT = document.body.getAttribute('data-root') || '.';
       +(r.arch?'<div class="rec-arch"><a href="'+esc(r.arch)+'" target="_blank" rel="noopener nofollow">نسخة مؤرشفة'+(r.arch_at?' ('+esc(r.arch_at)+')':'')+'</a></div>':'')
       +'<div class="rec-foot">'+linkHtml+'<span class="sep">·</span><span>آخر تحقق: '+esc(ad(r.checked||''))+'</span>'+((r.status3&&r.status3!=='works')?'<span class="pill '+(r.status3==='down'?'badge-down':(r.status3==='blocked'?'badge-review':(r.status3==='recheck'?'badge-recheck':'badge-review')))+'" title="'+esc(String(r.notes||r.link_detail||'').slice(0,160))+'" aria-label="'+(r.status3==='down'?'متوقف':(r.status3==='blocked'?'محجوب آليًا':(r.status3==='recheck'?'إعادة فحص':'قيد المراجعة')))+': '+esc(String(r.notes||r.link_detail||'').slice(0,160))+'">'+(r.status3==='down'?'متوقف':(r.status3==='blocked'?'محجوب آليًا':(r.status3==='recheck'?'إعادة فحص':'قيد المراجعة')))+'</span>':'')+(r.card_required==='yes'?'<span class="pill badge-card" title="بيطلب كارت بنكي عند التسجيل">بيطلب كارت</span>':'')+(r.card_required==='no'?'<span class="pill badge-nocard" title="مش بيطلب كارت">بلا كارت</span>':'')+(r.tier_kind==='trial'?'<span class="pill badge-trial" title="تجربة مش خطة مجانية دائمة">تجربة</span>':'')+(r.link_detail?'<span class="ldet">'+esc(r.link_detail)+'</span>':'')+'</div>'
       +'<details><summary>تفاصيل البطاقة</summary><dl class="more">'+more.join('')+'</dl></details>'
-      +shareBlock(r.name, ROOT + '/s/' + (sec?sec.slug:String(r.sec||'').toLowerCase()) + '.html#' + r.id)
+      +shareBlock(r.name, (HAS_PAGE[r.id] ? ('/r/' + r.id) : (ROOT + '/s/' + (sec?sec.slug:String(r.sec||'').toLowerCase()) + '.html#' + r.id)))
       +'</article>';
   }
 
@@ -328,3 +329,9 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     if(PAGE==='search'||PAGE==='section'){renderList();wire();}
   });
 })();
+try{
+  fetch(ROOT + '/r/manifest.json').then(function(r){return r.json();}).then(function(d){
+    (d.records||[]).forEach(function(x){ HAS_PAGE[x.id]=true; });
+    if(typeof renderList==='function') renderList();
+  }).catch(function(){});
+}catch(e){}
