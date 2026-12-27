@@ -1,0 +1,328 @@
+{
+ "note": "بيانات هوية المكتبات الداخلية. الوصف والأرقام من الصفحة نفسها أو من بياناتها (data/canonical.json للتصنيفات، opps/assets/data/opps-*.json للفرص).",
+ "libraries": [
+  {
+   "path": "ai.html",
+   "name": "مكتبة الذكاء الاصطناعي",
+   "en": "AI Library",
+   "desc": "AI Library",
+   "stats": [
+    {
+     "num": "186",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "10",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "design.html",
+   "name": "مكتبة التصميم والجرافيك",
+   "en": "Design &amp; Graphics",
+   "desc": "Design & Graphics",
+   "stats": [
+    {
+     "num": "66",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "9",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "dev.html",
+   "name": "مكتبة البرمجة والتكنولوجيا",
+   "en": "Programming &amp; Tech",
+   "desc": "Programming & Tech",
+   "stats": [
+    {
+     "num": "86",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "10",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "marketing.html",
+   "name": "مكتبة التسويق والأعمال",
+   "en": "Marketing &amp; Business",
+   "desc": "Marketing & Business",
+   "stats": [
+    {
+     "num": "34",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "9",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "management.html",
+   "name": "مكتبة الإدارة والقيادة",
+   "en": "Management &amp; Leadership",
+   "desc": "Management & Leadership",
+   "stats": [
+    {
+     "num": "36",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "11",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "research.html",
+   "name": "مكتبة البحث العلمي",
+   "en": "Academic Research",
+   "desc": "Academic Research",
+   "stats": [
+    {
+     "num": "51",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "8",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "education.html",
+   "name": "مكتبة التعليم والتدريب",
+   "en": "Education &amp; Training",
+   "desc": "Education & Training",
+   "stats": [
+    {
+     "num": "72",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "8",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "engineering.html",
+   "name": "مكتبة الهندسة والعلوم",
+   "en": "Engineering &amp; Science",
+   "desc": "Engineering & Science",
+   "stats": [
+    {
+     "num": "28",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "6",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "languages.html",
+   "name": "مكتبة اللغات والثقافة",
+   "en": "Languages &amp; Culture",
+   "desc": "Languages & Culture",
+   "stats": [
+    {
+     "num": "44",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "6",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "selfdev.html",
+   "name": "مكتبة تطوير الذات والمهارات",
+   "en": "Self-Development &amp; Skills",
+   "desc": "Self-Development & Skills",
+   "stats": [
+    {
+     "num": "26",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "8",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "templates.html",
+   "name": "مكتبة القوالب والموارد الجاهزة",
+   "en": "Templates &amp; Resources",
+   "desc": "Templates & Resources",
+   "stats": [
+    {
+     "num": "29",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "10",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "earn.html",
+   "name": "مكتبة طرق الربح من الإنترنت",
+   "en": "Earning Online",
+   "desc": "Earning Online",
+   "stats": [
+    {
+     "num": "46",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "7",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "lit.html",
+   "name": "مكتبة الأدب والفكر والثقافة والإبداع",
+   "en": "Literature &amp; Thought",
+   "desc": "Literature & Thought",
+   "stats": [
+    {
+     "num": "71",
+     "label": "موردًا في المكتبة",
+     "label_en": "resources"
+    },
+    {
+     "num": "20",
+     "label": "تصنيفًا فرعيًا",
+     "label_en": "sub-categories"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "islamic/index.html",
+   "name": "المكتبة الإسلامية",
+   "en": "Islamic Knowledge",
+   "desc": "Islamic Knowledge",
+   "stats": [
+    {
+     "num": "128",
+     "label": "مصدرًا متحققًا",
+     "label_en": "verified sources"
+    },
+    {
+     "num": "20",
+     "label": "قسمًا",
+     "label_en": "sections"
+    }
+   ],
+   "note": "آخر فحص للمصادر: 2026-12-25"
+  },
+  {
+   "path": "life/index.html",
+   "name": "دليل الخدمات اليومية",
+   "en": "Life &amp; Citizen Services",
+   "desc": "Life & Citizen Services",
+   "stats": [
+    {
+     "num": "51",
+     "label": "خدمة متحقق منها",
+     "label_en": "verified services"
+    },
+    {
+     "num": "12",
+     "label": "مكتبة فرعية",
+     "label_en": "sub-libraries"
+    }
+   ],
+   "note": "آخر تحقق من الخدمات: 25 ديسمبر 2026"
+  },
+  {
+   "path": "laws/index.html",
+   "name": "المكتبة القانونية",
+   "en": "Legal Library",
+   "desc": "Legal Library",
+   "stats": [
+    {
+     "num": "70",
+     "label": "نصًا قانونيًا",
+     "label_en": "legal texts"
+    },
+    {
+     "num": "5,040",
+     "label": "مادة",
+     "label_en": "articles"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "path": "opps/index.html",
+   "name": "بوابة الفرص",
+   "en": "Opportunities Gateway",
+   "desc": "Opportunities Gateway",
+   "stats": [
+    {
+     "num": "60",
+     "label": "فرصة موثقة",
+     "label_en": "documented opportunities"
+    },
+    {
+     "num": "5",
+     "label": "أنواع فرص",
+     "label_en": "opportunity types"
+    }
+   ],
+   "note": ""
+  }
+ ]
+}

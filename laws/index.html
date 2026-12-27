@@ -11,72 +11,27 @@
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../style.css">
 <style>
 /* المكتبة الإلكترونية الشاملة — الفهرس الشامل | catalog.css */
-:root{
-  --navy:#0A1A33; --navy2:#0E2444; --navy3:#132F55;
+:root{--navy:#0A1A33; --navy2:#0E2444; --navy3:#132F55;
   --gold:#C8A45C; --gold2:#E7CE94; --golddim:rgba(200,164,92,.14);
   --paper:#F7F8FA; --ink:#0F1C2E; --muted:#5C6F87; --line:#E3E8EF;
   --ok:#1F7A55; --warn:#8A5D0A; --bad:#9B2C2C; --info:#1D4E89;
   --r:14px; --shadow:0 8px 24px rgba(8,20,38,.07);
-  --font:'Cairo','Tajawal','Segoe UI',Tahoma,system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.8;-webkit-text-size-adjust:100%}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button,input,select{font-family:inherit;font-size:1rem}
-.wrap{width:min(1180px,92vw);margin-inline:auto}
-.skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--gold);color:var(--navy);padding:.6rem 1rem;z-index:99;border-radius:0 0 8px 8px}
-.skip:focus{inset-inline-start:1rem}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-
+  --font:'Cairo','Tajawal','Segoe UI',Tahoma,system-ui,sans-serif;}
 /* header */
 .hdr{position:sticky;top:0;z-index:60;background:var(--navy);border-bottom:1px solid rgba(200,164,92,.25)}
-.hdr-in{display:flex;align-items:center;gap:.8rem;padding:.55rem 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:.55rem;color:#fff}
-.brand img{width:40px;height:40px}
-.brand-t{display:flex;flex-direction:column;line-height:1.2}
-.brand-t strong{font-size:1rem;font-weight:800}
-.brand-t strong span{color:var(--gold2)}
-.brand-t small{color:#9FB0C7;font-size:.68rem;font-weight:600}
-.nav{display:flex;gap:.15rem;flex-wrap:wrap;margin-inline-start:auto}
-.nav a{color:#D7E2F0;font-size:.82rem;font-weight:600;padding:.32rem .6rem;border-radius:8px;white-space:nowrap}
-.nav a:hover,.nav a[aria-current="page"]{background:var(--golddim);color:#fff}
-
 /* hero */
 .hero{background:
   radial-gradient(800px 340px at 82% -20%, rgba(200,164,92,.20), transparent 60%),
   radial-gradient(600px 300px at 8% 120%, rgba(19,47,85,.85), transparent 62%),
   linear-gradient(158deg,#07132A,#0A1A33 48%,#0E2444);
   color:#fff;padding:2.6rem 0 2.2rem;text-align:center;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
-.hero-in{position:relative;z-index:1}
-.kicker{display:inline-block;background:var(--golddim);border:1px solid rgba(200,164,92,.3);color:var(--gold2);padding:.3rem .8rem;border-radius:999px;font-size:.76rem;font-weight:700}
-.hero h1{margin:.7rem 0 .35rem;font-size:clamp(1.7rem,4.4vw,2.6rem);font-weight:900;letter-spacing:-.4px}
-.hero h1 span{color:var(--gold2)}
-.tagline{font-size:clamp(.98rem,2.1vw,1.18rem);color:#EADFC6;font-weight:700;margin:.2rem 0 .6rem}
-.sub{color:#B9C7DA;max-width:680px;margin:.4rem auto 1.4rem;font-size:.95rem}
-.searchbox{display:flex;gap:.5rem;max-width:640px;margin:0 auto;background:#fff;border-radius:13px;padding:.35rem}
-.searchbox input{flex:1;border:0;background:transparent;padding:.8rem 1rem;color:var(--ink);min-width:0}
-.searchbox input:focus{outline:none}
-.searchbox button{background:linear-gradient(135deg,var(--gold),#B8903F);color:#1A1206;border:0;border-radius:9px;padding:0 1.3rem;font-weight:800;cursor:pointer;white-space:nowrap}
-.stats{display:flex;justify-content:center;gap:1.4rem;flex-wrap:wrap;margin-top:1.4rem}
-.stat{text-align:center;min-width:92px}
-.stat b{display:block;font-size:1.5rem;color:var(--gold2);font-weight:900;line-height:1.25}
-.stat span{font-size:.76rem;color:#A9BAD1}
-
 /* blocks */
 .block{padding:2rem 0 1rem}
-.block-tight{padding:1.2rem 0 .4rem}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
-.sec-head h2{margin:0;font-size:1.25rem;font-weight:900}
-.sec-head p{margin:.2rem 0 0;color:var(--muted);font-size:.9rem}
 .crumb{font-size:.8rem;color:var(--muted);margin-bottom:.5rem}
 .crumb a{color:var(--info)}
-
 /* section grid */
 .secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:.9rem}
 .sec-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1rem 1rem .9rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.35rem;position:relative;transition:.15s}
@@ -94,7 +49,6 @@ button,input,select{font-family:inherit;font-size:1rem}
 .pill-empty{background:rgba(155,44,44,.08);color:var(--bad);border-color:rgba(155,44,44,.22)}
 .pill-info{background:rgba(29,78,137,.08);color:var(--info);border-color:rgba(29,78,137,.22)}
 .pill-gold{background:var(--golddim);color:#7A5A16;border-color:rgba(200,164,92,.4)}
-
 /* filters */
 .filters{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;position:sticky;top:56px;z-index:30}
 .filters input,.filters select{border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;background:#fff;color:var(--ink);min-width:0}
@@ -106,7 +60,6 @@ button,input,select{font-family:inherit;font-size:1rem}
 .filters .reset:hover{color:var(--ink);border-color:var(--gold)}
 .resline{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.9rem 0 .2rem;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
 .resline b{color:var(--navy);font-size:1rem}
-
 /* records */
 .recs{display:grid;gap:.7rem;margin-top:.6rem}
 .rec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.7rem .95rem;box-shadow:var(--shadow)}
@@ -133,7 +86,6 @@ button,input,select{font-family:inherit;font-size:1rem}
 .note{background:#FFFDF6;border:1px solid rgba(200,164,92,.45);border-radius:var(--r);padding:.9rem 1rem;font-size:.86rem;color:#4A3B1C;margin:1rem 0}
 .note b{color:#7A5A16}
 .statusnote{background:#F4F7FB;border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;font-size:.84rem;color:#37465A}
-
 /* tables (about) */
 .tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:.85rem;box-shadow:var(--shadow)}
 .tbl th,.tbl td{padding:.6rem .75rem;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
@@ -142,28 +94,17 @@ button,input,select{font-family:inherit;font-size:1rem}
 .tbl td code{font-family:ui-monospace,monospace;direction:ltr;display:inline-block;background:#F1F4F8;border-radius:6px;padding:.05rem .35rem;font-size:.78rem}
 ul.plain{margin:.4rem 0;padding-inline-start:1.2rem;color:#37465A;font-size:.88rem}
 ul.plain li{margin:.25rem 0}
-
 /* footer */
 .ftr{background:var(--navy);color:#B9C7DA;margin-top:2.5rem;padding:1.6rem 0;font-size:.82rem}
 .ftr-in{display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;align-items:center}
 .ftr a{color:var(--gold2)}
 .ftr .fl{display:flex;gap:.9rem;flex-wrap:wrap}
-
-@media(max-width:820px){
-  .filters{position:static}
-  .filters #fQ{flex:1 1 100%}
-  .filters select{flex:1 1 45%}
-  .nav{width:100%;justify-content:flex-start}
-  .hero{padding:1.9rem 0 1.6rem}
-  .rec .more dt{min-width:auto}
-}
-
+.filters{position:static}
+.filters #fQ{flex:1 1 100%}
+.filters select{flex:1 1 45%}
+.rec .more dt{min-width:auto}
 /* نبض الفهرس — لوحة أرقام على خلفية فاتحة */
 #pulse .stats{justify-content:flex-start;gap:.8rem;margin-top:.2rem}
-#pulse .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.85rem 1.15rem;min-width:158px;text-align:center;box-shadow:var(--shadow)}
-#pulse .stat b{color:var(--navy);font-size:1.7rem}
-#pulse .stat span{color:var(--muted);font-size:.8rem}
-
 /* المحاور الستة */
 .pillarwrap{display:block}
 .pillar{margin:1.8rem 0 0}
@@ -175,22 +116,8 @@ ul.plain li{margin:.25rem 0}
 .pillars-in{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem 0;scrollbar-width:thin}
 .pillars a{color:#D8E2F0;font-size:.8rem;font-weight:700;white-space:nowrap;padding:.3rem .7rem;border-radius:999px;border:1px solid rgba(216,226,240,.22)}
 .pillars a:hover,.pillars a:focus-visible{background:var(--golddim);color:var(--gold2);border-color:rgba(200,164,92,.45)}
-
-/* الموبايل: الإحصاءات شبكة ٢×٢ */
-@media(max-width:480px){
-  .hero .stats{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 1rem;justify-items:center}
-  .hero .stat{min-width:0}
-}
-
 /* تثبيت موضع المحور عند القفز من الشريط */
 #secgrid .pillar{scroll-margin-top:92px}
-
-
-html,body{overflow-x:hidden}
-.skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--gold);color:var(--navy);padding:.6rem 1rem;z-index:99;border-radius:0 0 8px 8px}
-.skip:focus{inset-inline-start:1rem}
-.nav a{min-height:44px;display:inline-flex;align-items:center}
-.brand{min-height:44px;display:inline-flex;align-items:center}
 .ftr a{min-height:44px;display:inline-flex;align-items:center}
 .lib{padding:22px 0 40px}
 .crumb{font-size:.86rem;color:var(--muted);margin:0 0 14px}
@@ -211,12 +138,11 @@ html,body{overflow-x:hidden}
 .lib .badge{background:var(--golddim);color:var(--warn);border-radius:20px;padding:1px 9px;font-size:.76rem}
 .lib .stat{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
 .lib .stat>div{flex:1 1 100%;min-width:0}
-@media(min-width:640px){.lib .stat>div{flex:1 1 0}}
+.lib .stat>div{flex:1 1 0}
 .lib .stat span{display:block;white-space:normal;overflow-wrap:anywhere}
 .lib .stat div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;box-shadow:var(--shadow)}
 .lib .stat b{display:block;font-size:1.3rem;color:var(--navy)}
 .lib .stat span{font-size:.82rem;color:var(--muted)}
-
 </style>
 <link rel="stylesheet" href="/soc.css"><link rel="manifest" href="/manifest.webmanifest">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://abacus.jasoncameron.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://abacus.jasoncameron.dev https://api.quran.com https://dspace.id.com.eg https://cdn.jsdelivr.net; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
@@ -225,17 +151,28 @@ html,body{overflow-x:hidden}
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body data-lib-shell="1">
 <a class="skip" href="#main">تخطي إلى المحتوى</a>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="../index.html" aria-label="مكتبة عز">
-      <img src="../logo.svg" alt="" width="40" height="40">
-      <span class="brand-t"><strong>مكتبة عز <span>الشاملة</span></strong><small>الفهرس الشامل للمصادر</small></span>
+    <a class="brand" href="../index.html" aria-current="page" aria-label="مكتبة عز للذكاء الاصطناعي">
+      <img class="brand-mark" src="../logo.svg" alt="" width="40" height="40">
+      <span class="brand-t"><strong>مكتبة <span class="gold">عز</span> للذكاء الاصطناعي</strong><small>Ezz Digital Library with AI</small></span>
     </a>
-    <nav class="nav" aria-label="التنقل"><a href="../index.html">الرئيسية</a><a href="../edu/index.html">المكتبة التعليمية</a><a href="../opps/index.html">بوابة الفرص</a><a href="../catalog/index.html" aria-current="page">الفهرس الشامل</a><a href="../laws/index.html">القوانين</a><a href="../catalog/search.html">البحث</a><a href="../catalog/about.html">المنهجية</a></nav>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" data-i18n="nav0" aria-current="page">الرئيسية</a>
+      <a href="../index.html#sections" data-i18n="nav1" >المكتبات</a>
+      <a href="../latest.html" data-i18n="nav2" >أحدث الإضافات</a>
+      <a href="../new/index.html" data-i18n="navNew">الجديد</a><a href="../islamic/index.html" data-i18n="navIsl">المكتبة الإسلامية</a>
+      <a href="../about.html" data-i18n="nav4" >عن المكتبة</a><a href="../why.html" data-i18n="navWhy">ليه مكتبة عز</a><a href="../compare.html" data-i18n="navCompare">مقارنة بالمشابه</a><a href="../edu/index.html" data-i18n="navEdu">المكتبة التعليمية</a><a href="../opps/index.html" data-i18n="navOpps">بوابة الفرص</a><a href="../catalog/index.html" data-i18n="navCatalog">الفهرس الشامل</a><a href="../laws/index.html" data-i18n="navLaws">القوانين</a>
+      <a href="../favorites.html" class="nav-fav" data-i18n="navFav">المفضلة <span class="badge-count" id="favCount">0</span></a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="icon-btn" id="authChip" type="button" hidden>دخول</button>
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    </div>
   </div>
-  <div class="pillars"><div class="wrap pillars-in" aria-label="المحاور الستة"><a href="../catalog/index.html#p1">التكنولوجيا والمستقبل الرقمي</a><a href="../catalog/index.html#p2">التعليم والبحث العلمي</a><a href="../catalog/index.html#p3">التطوير المهني والفرص</a><a href="../catalog/index.html#p4">المال والأعمال والإدارة</a><a href="../catalog/index.html#p5">القانون والخدمات الحكومية</a><a href="../catalog/index.html#p6">الحياة والمجتمع والاستدامة</a></div></div>
 </header><nav class="soc" data-ezz-follow aria-label="تابعنا على قنوات المكتبة">
   <div class="soc-in">
     <span class="soc-ttl">تابعنا</span>
@@ -249,8 +186,25 @@ html,body{overflow-x:hidden}
   </div>
 </nav>
 
+<!-- shell:hero -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <span class="kicker">مكتبة متخصصة داخل مكتبة عز</span>
+      <h1>المكتبة القانونية</h1>
+      <p class="h1en">Legal Library</p>
+      <p class="sub">Legal Library</p>
+      <p class="hero-suggest"><a class="btn btn-gold" href="../report.html">اقترح موردًا أو أبلغ عن رابط</a></p>
+      <div class="stats">
+        <div class="stat"><b>70</b><span>نصًا قانونيًا<em>legal texts</em></span></div>
+        <div class="stat"><b>5,040</b><span>مادة<em>articles</em></span></div>
+      </div>
+    </div>
+  </section>
+  <!-- /shell:hero -->
+
+
 <main class="wrap lib" id="main">
-<nav class="crumb"><a href="../catalog/index.html">الفهرس الشامل</a><span class="sep">←</span><a href="../laws/index.html">القانون والتشريعات</a><span class="sep">←</span><span>المكتبة القانونية</span></nav><h1>المكتبة القانونية</h1><p class="sub">نصوص التشريعات المصرية التي يعمل عليها صاحب المكتبة: قانون العمل والتأمينات الاجتماعية والضمان الاجتماعي والخدمة المدنية والإدارة المحلية والضرائب والبناء، ومعها اللوائح التنفيذية والقرارات الوزارية المرتبطة بها.</p><!--laws-stat:start--><div class="stat"><div><b>70</b><span>نصًا: 35 كامل النص + 35 بطاقة قيد الاستخراج</span></div><div><b>5040</b><span>مادة</span></div><div><b>47</b><span>نصًا برابط رسمي متحقق</span></div></div><!--laws-stat:end--><p class="src">كل نص مذكور معه مصدره وتاريخ التحقق منه. النصوص التي لم يُثبت لها رابط رسمي مكتوب عليها ذلك صراحة. آخر مراجعة للمصادر: 2026-12-16.</p><h2>النصوص</h2><ul class="idx"><li><a href="labour/index.html">قانون العمل</a><span class="cnt">308 مادة</span></li><li><a href="social/index.html">قانون الضمان الاجتماعي</a><span class="cnt">49 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="socialer/index.html">اللائحة التنفيذية لقانون الضمان الاجتماعي</a><span class="cnt">57 مادة</span></li><li><a href="insurance/index.html">قانون التأمينات الاجتماعية والمعاشات</a><span class="cnt">177 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="ngo/index.html">قانون تنظيم ممارسة العمل الأهلي</a><span class="cnt">106 مادة</span></li><li><a href="local/index.html">قانون نظام الإدارة المحلية</a><span class="cnt">168 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="publicshops/index.html">قانون المحال العامة</a><span class="cnt">41 مادة</span></li><li><a href="shopsreg/index.html">اللائحة التنفيذية لقانون المحال العامة</a><span class="cnt">30 مادة</span></li><li><a href="civil/index.html">قانون الخدمة المدنية</a><span class="cnt">82 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="disability/index.html">قانون حقوق الأشخاص ذوي الإعاقة</a><span class="cnt">62 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="child/index.html">قانون الطفل</a><span class="cnt">166 مادة</span></li><li><a href="finance/index.html">قانون المالية العامة الموحدة</a><span class="cnt">86 مادة</span></li><li><a href="vat/index.html">قانون الضريبة على القيمة المضافة</a><span class="cnt">87 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="incometax/index.html">قانون الضريبة على الدخل</a><span class="cnt">179 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="taxproc/index.html">قانون الإجراءات الضريبية الموحد</a><span class="cnt">93 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="building/index.html">قانون البناء الموحد</a><span class="cnt">121 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="buildingreg/index.html">اللائحة التنفيذية لقانون البناء الموحد</a><span class="cnt">159 مادة</span></li><li><a href="procurement/index.html">تنظيم التعاقدات التي تبرمها الجهات العامة</a><span class="cnt">99 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="procurementreg/index.html">اللائحة التنفيذية لقانون تنظيم التعاقدات</a><span class="cnt">186 مادة</span></li><li><a href="propertytax/index.html">الضريبة على العقارات المبنية</a><span class="cnt">48 مادة</span></li><li><a href="customs/index.html">قانون الجمارك</a><span class="cnt">98 مادة</span></li><li><a href="customsreg/index.html">اللائحة التنفيذية لقانون الجمارك</a><span class="cnt">374 مادة</span></li><li><a href="propertytaxreg/index.html">اللائحة التنفيذية لقانون الضريبة العقارية</a><span class="cnt">24 مادة</span></li><li><a href="insurancereg/index.html">اللائحة التنفيذية لقانون التأمينات الاجتماعية والمعاشات</a><span class="cnt">323 مادة</span></li><li><a href="ngoreg/index.html">اللائحة التنفيذية لقانون العمل الأهلي</a><span class="cnt">191 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="civilreg/index.html">اللائحة التنفيذية لقانون الخدمة المدنية</a><span class="cnt">202 مادة</span></li><li><a href="disabilityreg/index.html">اللائحة التنفيذية لقانون حقوق الأشخاص ذوي الإعاقة</a><span class="cnt">91 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="childreg/index.html">اللائحة التنفيذية لقانون الطفل</a><span class="cnt">194 مادة</span></li><li><a href="localreg/index.html">اللائحة التنفيذية لقانون نظام الإدارة المحلية</a><span class="cnt">103 مادة</span></li><li><a href="financereg/index.html">اللائحة التنفيذية لقانون المالية العامة الموحد</a><span class="cnt">100 مادة</span></li><li><a href="vatreg/index.html">اللائحة التنفيذية لقانون الضريبة على القيمة المضافة</a><span class="cnt">92 مادة</span></li><li><a href="incometaxreg/index.html">اللائحة التنفيذية لقانون الضريبة على الدخل</a><span class="cnt">177 مادة</span></li><li><a href="taxprocreg/index.html">اللائحة التنفيذية لقانون الإجراءات الضريبية الموحد</a><span class="cnt">74 مادة</span></li><li><a href="labourdecrees/index.html">قرارات وزير العمل المنفذة لقانون العمل</a><span class="cnt">485 مادة</span></li><li><a href="socialdecrees/index.html">قرارات وزيرة التضامن الاجتماعي</a><span class="cnt">208 مادة</span></li><li><a href="law-151-2026/index.html">قانون رقم 151 لسنة 2026 بتعديل بعض أحكام الضريبة على الدخل الصادر بالقانون 91 لسنة 2005</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-150-2026/index.html">قانون رقم 150 لسنة 2026 بتعديل بعض أحكام قانون الإجراءات الضريبية الموحدة 206 لسنة 2020</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-149-2026/index.html">قانون رقم 149 لسنة 2026 بتعديل بعض أحكام قانون الضريبة على القيمة المضافة 67 لسنة 2016</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-152-2026/index.html">قانون رقم 152 لسنة 2026 بتجديد العمل بأحكام وإجراءات إنهاء المنازعات الضريبية ومد سريانها حتى 31 ديسمبر 2026</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-153-2026/index.html">قانون رقم 153 لسنة 2026 بتعديل بعض أحكام ضريبة الدمغة 111 لسنة 1980 على تداول الأوراق المالية المقيدة بالبورصة</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-148-2026/index.html">قانون رقم 148 لسنة 2026 بتعديل بعض أحكام القانون 147 لسنة 1984 (رسوم تنمية الموارد المالية للدولة)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-157-2025/index.html">قانون رقم 157 لسنة 2025 بتعديل بعض أحكام قانون الضريبة على القيمة المضافة 67 لسنة 2016</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-7-2025/index.html">قانون رقم 7 لسنة 2025 بتعديل بعض أحكام قانون الإجراءات الضريبية الموحد 206 لسنة 2020</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-5-2025/index.html">قانون رقم 5 لسنة 2025 في شأن تسوية أوضاع بعض الممولين والمكلفين</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-6-2025/index.html">قانون رقم 6 لسنة 2025 بشأن بعض الحوافز والتيسيرات الضريبية للمشروعات التي لا يتجاوز حجم أعمالها السنوي 20 مليون جنيه</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-18-2024/index.html">قانون رقم 18 لسنة 2024 بتعديل بعض أحكام القانون 6 لسنة 2022 بإصدار قانون المالية العامة الموحد</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-262-2026/index.html">قرار وزير المالية رقم 262 لسنة 2026 بتعديل بعض أحكام اللائحة التنفيذية لقانون الجمارك (قرار 430 لسنة 2021)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-94-2025/index.html">قرار وزير المالية رقم 94 لسنة 2025 بتعديل بعض أحكام اللائحة التنفيذية لقانون المالية العامة الموحد (قرار 73 لسنة 2024)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-190-2025/index.html">قرار وزير المالية رقم 190 لسنة 2025 بتعديل بعض أحكام اللائحة التنفيذية لقانون الضريبة على القيمة المضافة (قرار 66 لسنة 2017)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-417-2025/index.html">قرار وزير المالية رقم 417 لسنة 2025 بتعديل بعض أحكام اللائحة التنفيذية لقانون الضريبة على القيمة المضافة (قرار 66 لسنة 2017)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-50-2024/index.html">قرار وزير المالية رقم 50 لسنة 2024 بتعديل بعض أحكام اللائحة التنفيذية لقانون الجمارك (قرار 430 لسنة 2021)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-54-2024/index.html">قرار وزير المالية رقم 54 لسنة 2024 بتعديل بعض أحكام اللائحة التنفيذية لقانون الجمارك (قرار 430 لسنة 2021)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-52-2024/index.html">قرار وزير المالية رقم 52 لسنة 2024 برفع حد الإعفاء المنصوص عليه في قانون الضريبة على الدخل</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-34-2024/index.html">قرار وزير المالية رقم 34 لسنة 2024 باعتماد فروق أرباح/خسائر تدبير العملة الأجنبية عند تحديد وعاء الضريبة على الدخل</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-123-2024/index.html">قرار وزير المالية رقم 123 لسنة 2024 بتعديل بعض أحكام قرار وزير المالية (الوقائع المصرية 77 تابع أ - 1 أبريل 2024)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-27-2024/index.html">قرار وزير التخطيط رقم 27 لسنة 2024 بتحديد الحد الأدنى للأجر بالقطاع الخاص</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-9-2024/index.html">قانون رقم 9 لسنة 2024 بتعجيل موعد استحقاق العلاوات الدورية ومنح علاوة خاصة لغير المخاطبين بقانون الخدمة المدنية</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-183-2024/index.html">قرار رئيس الجمهورية رقم 183 لسنة 2024 بزيادة المعاشات اعتبارا من 1/3/2024</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-19-2024/index.html">قانون رقم 19 لسنة 2024 بإصدار قانون رعاية حقوق المسنين</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-186-2023/index.html">قانون رقم 186 لسنة 2023 بتعديل بعض أحكام قانون الطفل 12 لسنة 1996</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-126-2008/index.html">قانون رقم 126 لسنة 2008 بتعديل بعض أحكام قانون الطفل</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-7-2015/index.html">قانون رقم 7 لسنة 2015 بتعديل بعض أحكام قانون الطفل</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-x28/index.html">قانون إجراءات التحفظ والحصر والإدارة والتصرف في أموال الجماعات الإرهابية والإرهابيين</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-x29/index.html">قانون الفصل من الوظيفة لتعاطي المخدرات (القانون المشار إليه على موقع الوزارة)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="reg-x30/index.html">اللائحة التنفيذية لقانون الفصل من الوظيفة لتعاطي المخدرات</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-x31/index.html">قانون إنشاء بنك ناصر الاجتماعي</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-115-1975/index.html">قانون رقم 115 لسنة 1975 بتعديل قانون بنك ناصر الاجتماعي</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-21-1978/index.html">قانون رقم 21 لسنة 1978 بتعديل قانون بنك ناصر الاجتماعي</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="reg-x34/index.html">اللائحة التنفيذية الجديدة لمنظومة الأسر البديلة</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="code-x35/index.html">مدونة سلوك وأخلاقيات الوظيفة العامة</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li></ul>
+<nav class="crumb"><a href="../catalog/index.html">الفهرس الشامل</a><span class="sep">←</span><a href="../laws/index.html">القانون والتشريعات</a><span class="sep">←</span><span>المكتبة القانونية</span></nav><p class="src">كل نص مذكور معه مصدره وتاريخ التحقق منه. النصوص التي لم يُثبت لها رابط رسمي مكتوب عليها ذلك صراحة. آخر مراجعة للمصادر: 2026-12-16.</p><h2>النصوص</h2><ul class="idx"><li><a href="labour/index.html">قانون العمل</a><span class="cnt">308 مادة</span></li><li><a href="social/index.html">قانون الضمان الاجتماعي</a><span class="cnt">49 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="socialer/index.html">اللائحة التنفيذية لقانون الضمان الاجتماعي</a><span class="cnt">57 مادة</span></li><li><a href="insurance/index.html">قانون التأمينات الاجتماعية والمعاشات</a><span class="cnt">177 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="ngo/index.html">قانون تنظيم ممارسة العمل الأهلي</a><span class="cnt">106 مادة</span></li><li><a href="local/index.html">قانون نظام الإدارة المحلية</a><span class="cnt">168 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="publicshops/index.html">قانون المحال العامة</a><span class="cnt">41 مادة</span></li><li><a href="shopsreg/index.html">اللائحة التنفيذية لقانون المحال العامة</a><span class="cnt">30 مادة</span></li><li><a href="civil/index.html">قانون الخدمة المدنية</a><span class="cnt">82 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="disability/index.html">قانون حقوق الأشخاص ذوي الإعاقة</a><span class="cnt">62 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="child/index.html">قانون الطفل</a><span class="cnt">166 مادة</span></li><li><a href="finance/index.html">قانون المالية العامة الموحدة</a><span class="cnt">86 مادة</span></li><li><a href="vat/index.html">قانون الضريبة على القيمة المضافة</a><span class="cnt">87 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="incometax/index.html">قانون الضريبة على الدخل</a><span class="cnt">179 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="taxproc/index.html">قانون الإجراءات الضريبية الموحد</a><span class="cnt">93 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="building/index.html">قانون البناء الموحد</a><span class="cnt">121 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="buildingreg/index.html">اللائحة التنفيذية لقانون البناء الموحد</a><span class="cnt">159 مادة</span></li><li><a href="procurement/index.html">تنظيم التعاقدات التي تبرمها الجهات العامة</a><span class="cnt">99 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="procurementreg/index.html">اللائحة التنفيذية لقانون تنظيم التعاقدات</a><span class="cnt">186 مادة</span></li><li><a href="propertytax/index.html">الضريبة على العقارات المبنية</a><span class="cnt">48 مادة</span></li><li><a href="customs/index.html">قانون الجمارك</a><span class="cnt">98 مادة</span></li><li><a href="customsreg/index.html">اللائحة التنفيذية لقانون الجمارك</a><span class="cnt">374 مادة</span></li><li><a href="propertytaxreg/index.html">اللائحة التنفيذية لقانون الضريبة العقارية</a><span class="cnt">24 مادة</span></li><li><a href="insurancereg/index.html">اللائحة التنفيذية لقانون التأمينات الاجتماعية والمعاشات</a><span class="cnt">323 مادة</span></li><li><a href="ngoreg/index.html">اللائحة التنفيذية لقانون العمل الأهلي</a><span class="cnt">191 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="civilreg/index.html">اللائحة التنفيذية لقانون الخدمة المدنية</a><span class="cnt">202 مادة</span></li><li><a href="disabilityreg/index.html">اللائحة التنفيذية لقانون حقوق الأشخاص ذوي الإعاقة</a><span class="cnt">91 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="childreg/index.html">اللائحة التنفيذية لقانون الطفل</a><span class="cnt">194 مادة</span></li><li><a href="localreg/index.html">اللائحة التنفيذية لقانون نظام الإدارة المحلية</a><span class="cnt">103 مادة</span></li><li><a href="financereg/index.html">اللائحة التنفيذية لقانون المالية العامة الموحد</a><span class="cnt">100 مادة</span></li><li><a href="vatreg/index.html">اللائحة التنفيذية لقانون الضريبة على القيمة المضافة</a><span class="cnt">92 مادة</span></li><li><a href="incometaxreg/index.html">اللائحة التنفيذية لقانون الضريبة على الدخل</a><span class="cnt">177 مادة</span></li><li><a href="taxprocreg/index.html">اللائحة التنفيذية لقانون الإجراءات الضريبية الموحد</a><span class="cnt">74 مادة</span></li><li><a href="labourdecrees/index.html">قرارات وزير العمل المنفذة لقانون العمل</a><span class="cnt">485 مادة</span></li><li><a href="socialdecrees/index.html">قرارات وزيرة التضامن الاجتماعي</a><span class="cnt">208 مادة</span></li><li><a href="law-151-2026/index.html">قانون رقم 151 لسنة 2026 بتعديل بعض أحكام الضريبة على الدخل الصادر بالقانون 91 لسنة 2005</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-150-2026/index.html">قانون رقم 150 لسنة 2026 بتعديل بعض أحكام قانون الإجراءات الضريبية الموحدة 206 لسنة 2020</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-149-2026/index.html">قانون رقم 149 لسنة 2026 بتعديل بعض أحكام قانون الضريبة على القيمة المضافة 67 لسنة 2016</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-152-2026/index.html">قانون رقم 152 لسنة 2026 بتجديد العمل بأحكام وإجراءات إنهاء المنازعات الضريبية ومد سريانها حتى 31 ديسمبر 2026</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-153-2026/index.html">قانون رقم 153 لسنة 2026 بتعديل بعض أحكام ضريبة الدمغة 111 لسنة 1980 على تداول الأوراق المالية المقيدة بالبورصة</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-148-2026/index.html">قانون رقم 148 لسنة 2026 بتعديل بعض أحكام القانون 147 لسنة 1984 (رسوم تنمية الموارد المالية للدولة)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-157-2025/index.html">قانون رقم 157 لسنة 2025 بتعديل بعض أحكام قانون الضريبة على القيمة المضافة 67 لسنة 2016</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-7-2025/index.html">قانون رقم 7 لسنة 2025 بتعديل بعض أحكام قانون الإجراءات الضريبية الموحد 206 لسنة 2020</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-5-2025/index.html">قانون رقم 5 لسنة 2025 في شأن تسوية أوضاع بعض الممولين والمكلفين</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-6-2025/index.html">قانون رقم 6 لسنة 2025 بشأن بعض الحوافز والتيسيرات الضريبية للمشروعات التي لا يتجاوز حجم أعمالها السنوي 20 مليون جنيه</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-18-2024/index.html">قانون رقم 18 لسنة 2024 بتعديل بعض أحكام القانون 6 لسنة 2022 بإصدار قانون المالية العامة الموحد</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-262-2026/index.html">قرار وزير المالية رقم 262 لسنة 2026 بتعديل بعض أحكام اللائحة التنفيذية لقانون الجمارك (قرار 430 لسنة 2021)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-94-2025/index.html">قرار وزير المالية رقم 94 لسنة 2025 بتعديل بعض أحكام اللائحة التنفيذية لقانون المالية العامة الموحد (قرار 73 لسنة 2024)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-190-2025/index.html">قرار وزير المالية رقم 190 لسنة 2025 بتعديل بعض أحكام اللائحة التنفيذية لقانون الضريبة على القيمة المضافة (قرار 66 لسنة 2017)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-417-2025/index.html">قرار وزير المالية رقم 417 لسنة 2025 بتعديل بعض أحكام اللائحة التنفيذية لقانون الضريبة على القيمة المضافة (قرار 66 لسنة 2017)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-50-2024/index.html">قرار وزير المالية رقم 50 لسنة 2024 بتعديل بعض أحكام اللائحة التنفيذية لقانون الجمارك (قرار 430 لسنة 2021)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-54-2024/index.html">قرار وزير المالية رقم 54 لسنة 2024 بتعديل بعض أحكام اللائحة التنفيذية لقانون الجمارك (قرار 430 لسنة 2021)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-52-2024/index.html">قرار وزير المالية رقم 52 لسنة 2024 برفع حد الإعفاء المنصوص عليه في قانون الضريبة على الدخل</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-34-2024/index.html">قرار وزير المالية رقم 34 لسنة 2024 باعتماد فروق أرباح/خسائر تدبير العملة الأجنبية عند تحديد وعاء الضريبة على الدخل</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-123-2024/index.html">قرار وزير المالية رقم 123 لسنة 2024 بتعديل بعض أحكام قرار وزير المالية (الوقائع المصرية 77 تابع أ - 1 أبريل 2024)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-27-2024/index.html">قرار وزير التخطيط رقم 27 لسنة 2024 بتحديد الحد الأدنى للأجر بالقطاع الخاص</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-9-2024/index.html">قانون رقم 9 لسنة 2024 بتعجيل موعد استحقاق العلاوات الدورية ومنح علاوة خاصة لغير المخاطبين بقانون الخدمة المدنية</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="decree-183-2024/index.html">قرار رئيس الجمهورية رقم 183 لسنة 2024 بزيادة المعاشات اعتبارا من 1/3/2024</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-19-2024/index.html">قانون رقم 19 لسنة 2024 بإصدار قانون رعاية حقوق المسنين</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-186-2023/index.html">قانون رقم 186 لسنة 2023 بتعديل بعض أحكام قانون الطفل 12 لسنة 1996</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-126-2008/index.html">قانون رقم 126 لسنة 2008 بتعديل بعض أحكام قانون الطفل</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-7-2015/index.html">قانون رقم 7 لسنة 2015 بتعديل بعض أحكام قانون الطفل</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-x28/index.html">قانون إجراءات التحفظ والحصر والإدارة والتصرف في أموال الجماعات الإرهابية والإرهابيين</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-x29/index.html">قانون الفصل من الوظيفة لتعاطي المخدرات (القانون المشار إليه على موقع الوزارة)</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="reg-x30/index.html">اللائحة التنفيذية لقانون الفصل من الوظيفة لتعاطي المخدرات</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-x31/index.html">قانون إنشاء بنك ناصر الاجتماعي</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-115-1975/index.html">قانون رقم 115 لسنة 1975 بتعديل قانون بنك ناصر الاجتماعي</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="law-21-1978/index.html">قانون رقم 21 لسنة 1978 بتعديل قانون بنك ناصر الاجتماعي</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="reg-x34/index.html">اللائحة التنفيذية الجديدة لمنظومة الأسر البديلة</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li><li><a href="code-x35/index.html">مدونة سلوك وأخلاقيات الوظيفة العامة</a><span class="cnt">0 مادة</span><span class="badge">رابط رسمي</span></li></ul>
 </main>
 <footer class="ftr">
   <div class="wrap ftr-in">
