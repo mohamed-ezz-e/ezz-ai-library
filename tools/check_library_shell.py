@@ -51,6 +51,21 @@ def main():
         hh = re.search(r"<header[^>]*>.*?</header>", h, re.S)
         if not hh or 'class="brand-mark"' not in hh.group(0):
             problems.append("%s: الهيدر مش بهيدر الرئيسية (ناقص brand-mark)" % p)
+        # هيرو واحد بس، وأرقام واحدة، وسطر تاريخ موحّد
+        if len(re.findall(r'<section class="hero"', h)) != 1:
+            problems.append("%s: عدد بلوكات الهيرو = %d (لازم ١)" % (p, len(re.findall(r'<section class="hero"', h))))
+        if h.count('<div class="stats">') != 1:
+            problems.append("%s: عدد بلوكات الأرقام = %d (لازم ١)" % (p, h.count('<div class="stats">')))
+        if "آخر فحص موثق للروابط" in h:
+            problems.append("%s: سطر الفحص القديم لسه في الفوتر (متكرر مع الهيرو)" % p)
+        note_m = re.search(r'<p class="hero-note"><span data-stat="([^"]+)">([^<]*)</span></p>', h)
+        if lib.get("note"):
+            if not note_m:
+                problems.append("%s: سطر التاريخ مش في الهيرو" % p)
+            elif not note_m.group(2).startswith("آخر فحص: "):
+                problems.append("%s: صيغة التاريخ مش موحّدة (%s)" % (p, note_m.group(2)))
+            elif AR.search(note_m.group(2)):
+                problems.append("%s: التاريخ بأرقام عربية-هندية" % p)
         # الأرقام
         hero = re.search(r"<!-- shell:hero -->.*?<!-- /shell:hero -->", h, re.S)
         if hero:

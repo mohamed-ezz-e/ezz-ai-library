@@ -54,7 +54,8 @@ def hero(lib, p):
     note = lib.get("note") or ""
     note_html = ""
     if note:
-        key = "library_checks." + lib["path"].split("/")[0].replace(".html", "")
+        slug = lib["path"].split("/")[0].replace(".html", "")
+        key = "library_checks." + ("core" if "/" not in lib["path"] else slug)
         note_html = '\n      <p class="hero-note"><span data-stat="%s">%s</span></p>' % (key, note)
     return """%s
   <section class="hero">
@@ -86,11 +87,18 @@ def strip_old_head(h, path):
         m = re.search(r'<section class="%s"[^>]*>.*?</section>\s*' % cls, h, re.S)
         if m:
             return h[:m.start()] + h[m.end():], cls
-    if path == "opps/index.html":
-        m = re.search(r'<section class="hero">.*?</section>\s*', h, re.S)
-        if m:
-            return h[:m.start()] + h[m.end():], "hero"
+    # أي هيرو قديم على أي صفحة مكتبة (lit/index.html و opps كانوا بيستخدموا .hero)
+    m = re.search(r'<section class="hero">.*?</section>\s*', h, re.S)
+    if m:
+        return h[:m.start()] + h[m.end():], "hero قديم"
     return h, None
+
+
+def strip_footer_check(h):
+    """يشيل سطر «آخر فحص موثق للروابط» من الفوتر (بقى في الهيرو) عشان ميتكررش."""
+    pat = (r'\s*<span data-i18n="lastUpdate">آخر فحص موثق للروابط</span>\s*'
+           r'<b data-stat="catalog\.last_check_ar"[^>]*>[^<]*</b>')
+    return re.sub(pat, '', h)
 
 
 def dedupe_old_title(h):
@@ -141,6 +149,7 @@ def apply_one(lib, header_src, check):
     h, deduped = dedupe_old_title(h)
     if deduped:
         removed = (removed + " + " + deduped) if removed else deduped
+    h = strip_footer_check(h)
     if h == orig:
         print("  = %-22s بلا تغيير" % path)
         return
