@@ -98,3 +98,7 @@ input[type=search],input[type=text],input[type=email],input[type=url]{min-height
 .p-bad,.pill.p-bad{background:var(--danger-bg) !important;color:var(--danger) !important;border-color:var(--danger-border) !important}
 .p-ok,.pill.p-ok{background:var(--success-bg) !important;color:var(--success) !important;border-color:var(--success-border) !important}
 .p-warn,.pill.p-warn{background:var(--warning-bg) !important;color:var(--warning) !important;border-color:var(--warning-border) !important}
+
+/* بريد التواصل المعلن في الفوتر (صفحات القوانين وغيرها اللي بتحمّل soc.css) */
+.ct-mail{margin:10px 0 0;font-size:.85rem;direction:rtl}
+.ct-mail a{font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
