@@ -156,6 +156,13 @@
       var n = String((noteEl && noteEl.value) || '').trim().slice(0, 500);
       var subj = encodeURIComponent(t === 'suggestion' ? 'اقتراح مورد — مكتبة عز' : 'بلاغ رابط متوقف — مكتبة عز');
       var body = encodeURIComponent((u ? 'الرابط: ' + u + '\n' : '') + (n ? 'ملاحظات: ' + n : ''));
+      /* عدّاد «فتح بريد»: بيتسجل لحظة فتح البريد، مش دليل إن الرسالة اتبعتت.
+         بيحترم ?nocount=1 زي باقي العدّادات (فحوصاتنا متتحسبش). */
+      try {
+        if (!/(?:^|[?&])nocount=1(?:&|$)/.test(location.search) && window.fetch) {
+          fetch('https://abacus.jasoncameron.dev/hit/ezz-ai-library/c-report-mail', { cache: 'no-store' });
+        }
+      } catch (e) {}
       window.location.href = 'mailto:ezz.ailibrary@gmail.com?subject=' + subj + '&body=' + body;
       say('فتحنا بريدك لإرسال البلاغ — ابعت الرسالة وهنراجعها.');
       return;
