@@ -61,6 +61,9 @@
 .soc .soc-b--yt { background: var(--c-brand-youtube, #C4302B); }
 .soc .soc-b--tt { background: var(--c-brand-tiktok, #010101); }
 .soc .soc-b--ig { background: var(--c-brand-instagram, #C13584); }
+.soc .soc-b--mail { background: var(--c-gold-400, #C8A45C); color: var(--text-on-gold, #1A1206);
+  border-color: var(--c-gold-500, #B8903F); }
+.soc .soc-b--mail:hover, .soc .soc-b--mail:focus-visible { color: var(--text-on-gold, #1A1206); }
 
 @media (max-width: 520px) {
   .soc .soc-in { gap: var(--sp-1, 4px); padding: var(--sp-2, 8px) var(--sp-3, 12px); }
