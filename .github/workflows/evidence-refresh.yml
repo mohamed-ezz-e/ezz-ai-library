@@ -21,7 +21,8 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 concurrency:
   group: evidence-refresh
@@ -54,6 +55,32 @@ jobs:
         run: |
           python3 tools/archive_evidence.py . --report
           python3 tools/license_probe.py . --report
+
+      - name: فرع + PR لو فيه تغيير حقيقي
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/canonical.json data/studies_verify.json; then
+            echo "لا تغيير — مفيش فرع ولا PR."
+            echo "### لا تغيير — مفيش PR" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          BEFORE=$(git show HEAD:data/canonical.json | python3 -c 'import sys,json;d=json.load(sys.stdin);print(sum(1 for r in d.get("entries",[]) if (r.get("views",{}).get("catalog") or {}).get("evidence_url")))')
+          AFTER=$(python3 -c 'import json;d=json.load(open("data/canonical.json",encoding="utf-8"));print(sum(1 for r in d.get("entries",[]) if (r.get("views",{}).get("catalog") or {}).get("evidence_url")))')
+          DATE=$(date -u +%Y-%m-%d)
+          BR="evidence-refresh/$DATE-${{ github.run_number }}"
+          git config user.name "ezz-agent"
+          git config user.email "368669275+mohamed-ezz-e@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add data/canonical.json data/studies_verify.json
+          git commit -m "evidence: دليل التحقق $DATE — $BEFORE → $AFTER"
+          git push origin "$BR"
+          gh pr create --base main --head "$BR" \
+            --title "evidence: دليل التحقق $DATE — $BEFORE → $AFTER" \
+            --body "$(printf 'تحديث تلقائي لدليل التحقق والترخيص (%s).\n\n- سجلات عليها دليل مؤرشف: **%s → %s**\n- الملفات: data/canonical.json · data/studies_verify.json\n- التشغيل: #%s — فرع %s فقط، مفيش دفع على main.\n\nالدمج يدوي بعد المراجعة.' "$DATE" "$BEFORE" "$AFTER" "${{ github.run_number }}" "$BR")" \
+          || echo "تعذّر فتح PR آليًا (إعداد المستودع) — افتحه من: https://github.com/${{ github.repository }}/compare/main...$BR?expand=1"
+          echo "### فرع جاهز: $BR — $BEFORE → $AFTER" >> "$GITHUB_STEP_SUMMARY"
 
       - name: حفظ الناتج كـartifact (الدمج يدوي)
         uses: actions/upload-artifact@v4
