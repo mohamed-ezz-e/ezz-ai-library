@@ -90,3 +90,11 @@ input[type=search],input[type=text],input[type=email],input[type=url]{min-height
 .rep-type{display:inline-flex;align-items:center;min-height:44px}
 .btn,.btn-gold,a.btn,button[type="submit"]{min-height:44px}
 #bgo,#ago{min-height:44px}
+
+/* على الموبايل: بطاقة تثبيت التطبيق كانت بتغطي شريط الوصولية (z-index أعلى) */
+@media (max-width:480px){.ezz-pwa{bottom:calc(12px + 3.6rem) !important}}
+
+/* شارات الحالة على الأشرطة الداكنة: خلفية ونص من توكنز الخطر */
+.p-bad,.pill.p-bad{background:var(--danger-bg) !important;color:var(--danger) !important;border-color:var(--danger-border) !important}
+.p-ok,.pill.p-ok{background:var(--success-bg) !important;color:var(--success) !important;border-color:var(--success-border) !important}
+.p-warn,.pill.p-warn{background:var(--warning-bg) !important;color:var(--warning) !important;border-color:var(--warning-border) !important}
