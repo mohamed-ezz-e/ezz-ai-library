@@ -16,7 +16,8 @@ import sys
 from datetime import date, timedelta
 
 OUT = os.path.join('new', 'index.html')
-DAYS = 14  # the window the page covers
+DAYS = 14   # نافذة الأيام الحقيقية
+MAX = 60    # سقف العرض لحد ما يبقى فيه تاريخ إضافة حقيقي
 
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
           'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
@@ -74,15 +75,38 @@ def build(root):
         added = (e['views'].get('catalog') or {}).get('added') or lr.get('v')
         if not added:
             continue
-        rows.append((added, lr))
+        rows.append((added, lr, e.get('eid')))
 
     today = date.today()
     start = (today - timedelta(days=DAYS - 1)).isoformat()
-    rows = [r for r in rows if r[0] >= start]
-    rows.sort(key=lambda x: (x[0], x[1].get('s', '')), reverse=True)
+
+    # `added` هو تاريخ استيراد جماعي (كل الـ١٣٤٢ سجل بين ١٥ و٢٨ ديسمبر)، فأي
+    # نافذة ١٤ يوم بتساوي المكتبة كلها. بنستخدم `first_seen` (بيتطبع مرة واحدة
+    # ومايتغيّرش) ونافتح النافذة الحقيقية **أوتوماتيك** أول ما يبقى عنده ١٤ يوم
+    # تاريخ حقيقي. لحد ساعتها: آخر MAX مورد بس، والصفة مكتوبة بحد.
+    fs_path = os.path.join(root, 'data', 'first_seen.json')
+    first_seen = {}
+    if os.path.exists(fs_path):
+        first_seen = json.load(open(fs_path, encoding='utf-8'))
+    oldest = min(first_seen.values()) if first_seen else None
+    real_window = bool(oldest) and oldest <= start
+
+    if real_window:
+        rows = [r for r in rows if first_seen.get(r[2]) and first_seen[r[2]] >= start]
+        rows.sort(key=lambda x: (first_seen.get(x[2], ''), x[0]), reverse=True)
+        window_line = ('كل مورد دخل المكتبة في آخر %s يوم، مرتب يوم بيوم بتاريخ الإضافة نفسه.'
+                       % ar_digits(DAYS))
+        count_line = ('%s مورد جديد في آخر %s يوم، من %s إلى %s.'
+                      % (ar_digits(len(rows)), ar_digits(DAYS), ar_date(start), ar_date(today.isoformat())))
+    else:
+        rows.sort(key=lambda x: (x[0], x[1].get('s', '')), reverse=True)
+        rows = rows[:MAX]
+        window_line = ('آخر %s مورد دخلوا المكتبة، مرتبين بتاريخ الإضافة — من الأحدث للأقدم.'
+                       % ar_digits(MAX))
+        count_line = 'آخر %s مورد — مرتب بتاريخ الإضافة.' % ar_digits(MAX)
 
     groups = []
-    for added, lr in rows:
+    for added, lr, _eid in rows:
         if not groups or groups[-1][0] != added:
             groups.append((added, []))
         groups[-1][1].append(lr)
@@ -98,18 +122,18 @@ def build(root):
         body.append('<div class="grid-cards">%s</div>' % ''.join(card(r) for r in items))
         body.append('</div></section>')
 
-    total = len(rows)
-    count_line = ('%s مورد جديد في آخر %s يوم، من %s إلى %s.'
-                  % (ar_digits(total), ar_digits(DAYS), ar_date(start), ar_date(today.isoformat())))
-
     tpl = open(os.path.join(root, 'tools', 'new_template.html'), encoding='utf-8').read()
     html = (tpl.replace('{{COUNT_LINE}}', count_line)
+               .replace('{{WINDOW_LINE}}', window_line)
                .replace('{{BODY}}', '\n'.join(body)))
     return html
 
 
 def main(argv):
-    root = argv[1] if len(argv) > 1 else '.'
+    # argv[1] كان بيتاخد كـroot، فـ`gen_new.py --check` كان بيدوّر في مجلد اسمه
+    # "--check" ويفشل — فمحدش شغّل الفحص، والصفحة فضلت متجمدة ٨ أيام (٢٨ ديسمبر).
+    args = [a for a in argv[1:] if not a.startswith('--')]
+    root = args[0] if args else '.'
     check = '--check' in argv
     html = build(root)
     path = os.path.join(root, OUT)

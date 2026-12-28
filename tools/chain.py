@@ -45,6 +45,12 @@ STEPS = [
     # المصادر ومش بتنشر محتواها (قرار main ٢٨ ديسمبر).
     ['python3', 'tools/gen_free_books.py', '.'],
     ['python3', 'tools/prerender_lists.py'],
+    # /new كان بيتولّد بالإيد برّه السلسلة، ففضل متجمّد على ٢٠ ديسمبر ٨ أيام
+    # بينما الفهرس بيعدّ إضافات ٢٢–٢٨. نفس نمط /r/ و sa-index.
+    # first_seen: تاريخ إضافة حقيقي، بيتكتب مرة واحدة ومايتغيّرش. لازم قبل gen_new.
+    ['python3', 'tools/stamp_first_seen.py', '.'],
+    ['python3', 'tools/gen_new.py', '.'],
+    ['python3', 'tools/gen_new.py', '.', '--check'],
     ['python3', 'tools/gen_jsonld.py'],
     ['python3', 'tools/gen_about_state.py'],
     ['python3', 'tools/gen_sec_stats.py'],
