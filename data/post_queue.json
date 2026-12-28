@@ -547,7 +547,14 @@
    "state": "published",
    "attempts": 1,
    "last_attempt_at": "2026-12-28T18:00:19Z",
-   "published_at": "2026-12-28T18:00:19Z"
+   "published_at": "2026-12-28T18:00:19Z",
+   "telegram_state": "published",
+   "telegram_sent_at": "2026-12-28T18:05:39Z",
+   "telegram_message_id": 107,
+   "telegram_chat": "@Ezz_library",
+   "telegram_text_message_ids": [
+    108
+   ]
   },
   {
    "guid": "ezz-0800-2026-12-29",
