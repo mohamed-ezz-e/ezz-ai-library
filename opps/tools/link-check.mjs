@@ -9,9 +9,9 @@ import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(here, '..', 'assets', 'data');
-const FILES = ['opps-courses-a', 'opps-courses-b', 'opps-scholarships-a', 'opps-scholarships-b', 'opps-careers', 'opps-week2-scholarships', 'opps-week2-courses', 'opps-jobs', 'opps-jobs-2', 'opps-jobs-3', 'opps-jobs-4', 'opps-courses-c', 'opps-courses-d'];
+const FILES = ['opps-courses-a', 'opps-courses-b', 'opps-scholarships-a', 'opps-scholarships-b', 'opps-careers', 'opps-week2-scholarships', 'opps-week2-courses', 'opps-jobs', 'opps-jobs-2', 'opps-jobs-3', 'opps-jobs-4', 'opps-jobs-5', 'opps-courses-c', 'opps-courses-d', 'opps-courses-e'];
 
-const UA = 'EzzOpportunitiesLinkCheck/1.0 (+https://ezz-library.pages.dev/)';
+const UA = 'EzzOpportunitiesLinkCheck/1.0 (+https://mohamed-ezz-e.github.io/ezz-ai-library/)';
 const TIMEOUT_MS = 25000;
 
 async function check(url) {
