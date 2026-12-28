@@ -24,6 +24,21 @@ SHELL_FROM = 'opps/index.html'
 KICKER = 'مكتبة متخصصة داخل مكتبة عز'
 
 
+MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
+             'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def ar_date(iso):
+    """2026-12-28 -> ٢٨ ديسمبر ٢٠٢٦ — صيغة الموقع، مش ISO خام."""
+    try:
+        y, m, d = (iso or '').split('-')
+        return '%s %s %s' % (str(int(d)).translate(AR_DIGITS), MONTHS_AR[int(m) - 1],
+                             str(y).translate(AR_DIGITS))
+    except (ValueError, IndexError):
+        return iso or ''
+
+
 def esc(s):
     return html.escape(s or '', quote=True)
 
@@ -59,12 +74,13 @@ def card(s):
         <p><b>إزاي توصله مجانًا:</b> %(access)s</p>
         <p class="fb-limits"><b>حدود الاستخدام:</b> %(limits)s</p>
         %(note)s
-        <p class="fb-meta">المصدر: <a href="%(limits_source)s" target="_blank" rel="noopener">%(limits_source)s</a> · آخر تحقق: <time datetime="%(checked)s">%(checked)s</time></p>
+        <p class="fb-meta">المصدر: <a href="%(limits_source)s" target="_blank" rel="noopener">%(limits_source)s</a> · آخر تحقق: <time datetime="%(checked_iso)s">%(checked_ar)s</time></p>
       </article>""" % {
         'url': esc(s['url']), 'name': esc(s['name_ar']), 'en': esc(s['name_en']),
         'badge': badge, 'offers': s['offers_ar'], 'access': s['access_ar'],
         'limits': s['limits_ar'], 'note': note,
-        'limits_source': esc(s['limits_source']), 'checked': esc(s['checked']),
+        'limits_source': esc(s['limits_source']),
+        'checked_iso': esc(s['checked']), 'checked_ar': ar_date(s['checked']),
     }
 
 

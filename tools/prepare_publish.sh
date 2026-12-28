@@ -27,4 +27,7 @@ python3 tools/check_download_stamps.py .
 # بوابة دليل التكلفة: دليل بلا مصدر = FAIL، ومصدر بلا تاريخ = FAIL.
 # عدد الأحكام اللي لسه من غير مصدر بيطلع كتحذير — لازم ينزل مع كل دورة فحص.
 python3 tools/check_cost_evidence.py .
+# بوابة صيغة التاريخ: أي صفحة **جديدة** بتاريخ خام = FAIL (المعتمد: ٢٨ ديسمبر ٢٠٢٦).
+# القائمة المجمّدة فيها ٣٥٩ صفحة قديمة، والرقم لازم ينزل مش يزيد.
+python3 tools/check_date_formats.py .
 bash tools/check_canonical.sh
