@@ -42,14 +42,17 @@ def main(root):
     sys.path.insert(0, 'tools')
     from gen_views import library_records
     lib_proj = library_records(canon)
-    cat_proj = [entries[e]['views']['catalog'] for e in cat_v['order']]
+    # recheck_by is derived at view-generation time, so it is not in the canonical
+    cat_proj = [{k: v for k, v in entries[e]['views']['catalog'].items() if k != 'recheck_by'}
+                for e in cat_v['order']]
+    cat_recs_cmp = [{k: v for k, v in r.items() if k != 'recheck_by'} for r in cat['records']]
     check('library records identical and in order', lib_proj == lib['resources'], '%d' % len(lib_proj))
-    check('catalog records identical and in order', cat_proj == cat['records'], '%d' % len(cat_proj))
+    check('catalog records identical and in order', cat_proj == cat_recs_cmp, '%d' % len(cat_proj))
     check('library ids unique', len({r['id'] for r in lib_proj}) == len(lib_proj))
     check('catalog ids unique', len({r['id'] for r in cat_proj}) == len(cat_proj))
     lost = [r['id'] for r in lib['resources'] if r not in lib_proj]
     check('no library record lost', not lost, str(lost[:5]))
-    lost = [r['id'] for r in cat['records'] if r not in cat_proj]
+    lost = [r['id'] for r in cat_recs_cmp if r not in cat_proj]
     check('no catalog record lost', not lost, str(lost[:5]))
 
     prev = json.dumps(stats, ensure_ascii=False, sort_keys=True, indent=1)

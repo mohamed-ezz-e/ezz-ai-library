@@ -12,6 +12,7 @@ Usage (repo root):
   python3 tools/gen_views.py --check    # compare only, exit 1 on any difference
 """
 import collections
+import datetime
 import json
 import os
 import sys
@@ -78,6 +79,12 @@ def build_outputs(canon):
         s2['checked'] = sum(1 for r in rs if r.get('tier') == 'checked')
         s2['cert_warn'] = sum(1 for r in rs if r.get('link') == 'cert')
         sections.append(s2)
+    for r in cat_recs:
+        rb = _recheck_by(r.get('checked'))
+        if rb:
+            r['recheck_by'] = rb
+        else:
+            r.pop('recheck_by', None)
     catalog = {
         "meta": cat_meta,
         "sections": sections,
@@ -91,7 +98,18 @@ def dumps_library(obj):
 
 
 def dumps_catalog(obj):
-    return json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+    # pretty-printed on purpose: one field per line keeps a daily diff to the
+    # fields that actually changed instead of rewriting the whole single line
+    return json.dumps(obj, ensure_ascii=False, indent=1)
+
+
+def _recheck_by(checked):
+    """recheck_by is derived from checked (+90 days); it is never stored."""
+    try:
+        d = datetime.date.fromisoformat((checked or '')[:10])
+    except ValueError:
+        return None
+    return (d + datetime.timedelta(days=90)).isoformat()
 
 
 def main(root, check=False):

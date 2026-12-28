@@ -11,7 +11,7 @@
   free_limits    نص مكتوب بالأرقام زي «٥٠٠٠ طلب شهريًا» — أو فاضي لو مش معروف
   card_required  no | yes | unknown   ← الافتراضي unknown، وممنوع تتخمّن
   tier_kind      permanent | trial | credit | unknown
-  recheck_by     تاريخ إعادة فحص التكلفة = آخر فحص للرابط + ٩٠ يومًا
+  recheck_by     مشتق وقت التوليد = آخر فحص للرابط + ٩٠ يومًا (مش مخزّن في الملف)
 
 قاعدة الأهلية (زي free-for.dev): الخطة المجانية مش تجربة، ولو محدودة بوقت لازم سنة على الأقل.
 السجل اللي مش متأكدين منه بيفضل unknown — وده مقصود: unknown معلومة صادقة، والتخمين كدبة.
@@ -57,10 +57,8 @@ def backfill(canon):
         if rec.get('tier_kind') not in TIER:
             rec['tier_kind'] = 'unknown'
             touched = True
-        rb = recheck_for(rec.get('checked'))
-        if rb and rec.get('recheck_by') != rb:
-            rec['recheck_by'] = rb
-            touched = True
+        # recheck_by is derived from checked when the views are generated
+        # (tools/gen_views.py) — it is never written into the canonical file
         if touched:
             n += 1
     return n
@@ -94,7 +92,7 @@ def report(canon):
         tk[rec.get('tier_kind') or '—'] += 1
         if rec.get('free_limits'):
             fl += 1
-        if rec.get('recheck_by'):
+        if recheck_for(rec.get('checked')):
             rb += 1
     print('سجلات: %d' % total)
     print('card_required: ' + ' · '.join('%s=%d' % kv for kv in cr.most_common()))
@@ -111,12 +109,12 @@ def selftest():
         {'eid': 'A-3', 'views': {'catalog': {'card_required': 'maybe'}}},
     ]}
     n = backfill(canon)
-    assert n == 3, n   # A-1 وA-3 اتملوا، وA-2 أخد recheck_by بس
+    assert n == 2, n   # A-1 وA-3 اتملوا (recheck_by بقى مشتقة مش مخزّنة)
     by = {e['eid']: e['views']['catalog'] for e in canon['entries']}
     assert by['A-1']['card_required'] == 'unknown' and by['A-1']['tier_kind'] == 'unknown'
-    assert by['A-1']['recheck_by'] == '2027-03-01', by['A-1']['recheck_by']   # 2026-12-01 + 90
+    assert recheck_for(by['A-1']['checked']) == '2027-03-01'   # 2026-12-01 + 90
     assert by['A-2']['card_required'] == 'no', 'قيمة معروفة اتلمست'
-    assert by['A-2']['recheck_by'] == '2027-02-09', by['A-2']['recheck_by']
+    assert recheck_for(by['A-2']['checked']) == '2027-02-09'
     assert by['A-3']['card_required'] == 'unknown', 'قيمة خارج القائمة مااتصلحتش'
     bad = check(canon)
     assert bad == [], bad
