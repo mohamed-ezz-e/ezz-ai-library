@@ -295,7 +295,7 @@ def main(root):
         checks = {}
         for lib in shell.get('libraries') or []:
             note = (lib.get('note') or '').strip()
-            m = re.match(r'^آخر فحص:\s*(.+)$', note)
+            m = re.match(r'^آخر فحص(?: للروابط)?:\s*(.+)$', note)
             if not m:
                 continue
             path = lib.get('path') or ''
