@@ -4,9 +4,20 @@
  "days": [
   {
    "date": "2026-12-28",
-   "count": 6,
-   "in_library": 6,
+   "count": 7,
+   "in_library": 7,
    "items": [
+    {
+     "id": "ART-37",
+     "name": "منصة الطاووس",
+     "en": "Tawoos Platform",
+     "url": "https://taoos.sa/",
+     "sec": "ART",
+     "secn": 24,
+     "sub": "القيادة الشخصية",
+     "cost": "مجاني",
+     "lib": true
+    },
     {
      "id": "DEV-120",
      "name": "جو أكسس",
@@ -1350,7 +1361,7 @@
   {
    "date": "2026-12-15",
    "count": 737,
-   "in_library": 426,
+   "in_library": 427,
    "items": [
     {
      "id": "AI-0001",
