@@ -141,11 +141,11 @@ def page(rid, v, sec_ar, sec_slug, related):
     title_bits=[name]
     if cost_ar: title_bits.append(cost_ar)
     title=f"{name} — {cost_ar} | مكتبة عز" if cost_ar else f"{name} | مكتبة عز"
-    descr=' '.join(x for x in [desc, (cost_ar+'،') if cost_ar else '', (f"آخر تحقق {ardate(checked)}." if checked else '')] if x)[:155]
+    descr=' '.join(x for x in [desc, (cost_ar+'،') if cost_ar else '', (f"آخر فحص للرابط {ardate(checked)}." if checked else '')] if x)[:155]
     canonical=f"https://ezz-library.pages.dev/r/{rid}"
     badges=[]
     if meaningful(cost_ar): badges.append(f'<span class="badge free">{esc(meaningful(cost_ar))}</span>')
-    if checked: badges.append(f'<span class="badge">آخر تحقق: {ardate(checked)}</span>')
+    if checked: badges.append(f'<span class="badge">آخر فحص للرابط: {ardate(checked)}</span>')
     if st_txt: badges.append(f'<span class="badge {st_cls}">{st_txt}</span>')
     if v.get('peer_oa'): badges.append('<span class="badge">محكم مفتوح الوصول</span>')
     _cl=[meaningful(country),meaningful(lang)]
@@ -164,7 +164,7 @@ def page(rid, v, sec_ar, sec_slug, related):
     if is_book and v.get('source_url'):
         src_dom = re.sub(r'^https?://', '', v['source_url']).split('/')[0]
         rows.append(('المصدر', esc(src_dom)))
-    if checked: rows.append(('تاريخ آخر تحقق',ardate(checked)))
+    if checked: rows.append(('تاريخ آخر فحص للرابط',ardate(checked)))
     facts=''.join(f'<dt>{k}</dt><dd>{v2}</dd>' for k,v2 in rows)
     if is_book:
         cta = f'<a class="cta" href="{esc(url)}" target="_blank" rel="nofollow noopener">اقرأ أو حمّل من المصدر</a>\n<div class="hint">الرابط بيوديك لصفحة الكتاب عند مصدره. المكتبة مش بتستضيف أي ملف ومش بتعيد توزيعه.</div>' if url else ''

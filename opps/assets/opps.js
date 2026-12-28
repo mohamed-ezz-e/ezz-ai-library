@@ -482,7 +482,7 @@
         '<p style="margin:.6rem 0 .4rem">' + esc(t(o.summary)) + '</p>' +
         '<div class="row"><a class="btn btn-gold" href="' + esc(o.links.apply) + '" target="_blank" rel="noopener noreferrer">' + (o.status === 'open' || o.status === 'upcoming' ? (lang === 'ar' ? 'التقديم من المصدر الرسمي' : 'Apply at official source') : (lang === 'ar' ? 'المصدر الرسمي — التقديم عبر الجهة' : 'Official source')) + '</a>' +
         '<a class="btn btn-ghost" href="' + esc(o.links.announcement) + '" target="_blank" rel="noopener noreferrer">' + (lang === 'ar' ? 'الإعلان الرسمي' : 'Official announcement') + '</a>' +
-        '<span class="muted" style="font-size:.8rem">' + (lang === 'ar' ? 'آخر تحقق: ' : 'Last verified: ') + esc(fmtDate(o.verified)) + '</span></div>' +
+        '<span class="muted" style="font-size:.8rem">' + (lang === 'ar' ? 'آخر فحص للرابط: ' : 'Last verified: ') + esc(fmtDate(o.verified)) + '</span></div>' +
       '</div>' +
       '<div class="dgrid"><div>' +
         '<h2 class="sec-title">' + (lang === 'ar' ? 'البيانات الأساسية' : 'Key facts') + '</h2>' +

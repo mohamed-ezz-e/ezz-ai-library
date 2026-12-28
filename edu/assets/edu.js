@@ -89,7 +89,7 @@
         '<h3><a href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.a) + '</a></h3>' +
         '<p class="rcard-en">' + esc(r.e) + '</p><p class="rcard-desc">' + esc(r.d) + '</p>' +
         (r.n ? '<p class="rcard-note">' + esc(r.n) + '</p>' : '') +
-        '<div class="rcard-meta"><span>آخر تحقق: ' + esc((r.v || '')) + '</span></div>' +
+        '<div class="rcard-meta"><span>آخر فحص للرابط: ' + esc((r.v || '')) + '</span></div>' +
         '<a class="btn-open" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">افتح المصدر ↗</a></article>';
     }
 

@@ -100,7 +100,7 @@ html[data-hc="1"]{--tm-working:#8CFFBE;--tm-partial:#FFE08A;--tm-missing:#FFB3AD
     summary = """  <section class="block">
     <div class="wrap">
       <div class="prose">
-        <p><strong>%d شغال</strong> · <strong>%d جزئي</strong> · <strong>%d غير موجود</strong> — آخر تحقق: %s</p>
+        <p><strong>%d شغال</strong> · <strong>%d جزئي</strong> · <strong>%d غير موجود</strong> — آخر فحص للرابط: %s</p>
         <p>الحالة بتتغير لوحدها: أول ما ملف الدليل ينتشر في المستودع، الدور بيتحول من «غير موجود» لـ«شغال» في التوليد الجاي. مفيش حد بيعدّل الحالة بإيده.</p>
       </div>
     </div>

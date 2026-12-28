@@ -88,7 +88,7 @@ for path in ["ai.html", "design.html", "dev.html", "marketing.html", "management
     elif path == "life/index.html":
         stats = [{"num": "51", "label": "خدمة متحقق منها", "label_en": "verified services"},
                  {"num": "12", "label": "مكتبة فرعية", "label_en": "sub-libraries"}]
-        note = "آخر تحقق من الخدمات: 25 ديسمبر 2026"
+        note = "آخر فحص للرابط من الخدمات: 25 ديسمبر 2026"
     elif path == "laws/index.html":
         stats = [{"num": "70", "label": "نصًا قانونيًا", "label_en": "legal texts"},
                  {"num": "5,040", "label": "مادة", "label_en": "articles"}]
