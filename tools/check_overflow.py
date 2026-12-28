@@ -40,13 +40,19 @@ def main(argv):
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        print('SKIP: Playwright مش متاح — البوابة مش هتقدر تقيس')
-        return 0
+        print('SKIP: Playwright مش متاح — البوابة مش هتقدر تقيس (مش FAIL)')
+        return 3
 
     fails = []
     rows = []
-    with sync_playwright() as p:
-        browser = p.chromium.launch(args=['--no-sandbox'])
+    try:
+        pw = sync_playwright().start()
+        browser = pw.chromium.launch(args=['--no-sandbox'])
+    except Exception as e:  # noqa: BLE001
+        print('SKIP: Playwright متاح لكن المتصفح نفسه مش قابل للتشغيل (%s) — '
+              'البوابة مش هتقدر تقيس، ومش FAIL' % type(e).__name__)
+        return 3
+    try:
         for w, h in VIEWPORTS:
             page = browser.new_page(viewport={'width': w, 'height': h})
             for rel in PAGES:
@@ -65,6 +71,11 @@ def main(argv):
                                  % (w, rel, sw, cw, over))
             page.close()
         browser.close()
+    finally:
+        try:
+            browser.close()
+        except Exception:  # noqa: BLE001
+            pass
 
     print('قياس التمرير الأفقي (والـclip متشال):')
     for w, rel, sw, cw, over in rows:

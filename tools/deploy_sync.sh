@@ -15,6 +15,44 @@ SRC="${1:-.}"
 DST="${2:-/workspace/deploy}"
 PART="${3:-all}"
 
+# ---- بوابة سلامة المصدر: مين الأحدث؟ ----
+# قاعدة «فيه فرق بين المصدر والمباشر → انشر من المصدر» مبنية على افتراض إن
+# المصدر هو الأحدث، والافتراض ده مش مضمون. ٢٨ ديسمبر ٢٠٢٦: المصدر كان
+# sw.js v39 والمباشر v40 — النشر منه كان بيرجّع الموقع لنسخة أقدم وهو فاكر
+# إنه بينشر تحديث. القاعدة الصح: اسأل مين الأحدث قبل أي نسخ.
+#
+# مخرجات مختلفة عن الفشل العادي:
+#   4 = مجلد النشر نفسه مش صالح (git تالف / مش مستودع)
+#   5 = المصدر أقدم من origin/main، أو مش قادر أتأكد مين الأحدث
+# في الحالتين: مفيش نشر، والمراقب بيبلّغ.
+SRC_ABS=$(cd "$SRC" && pwd)
+if [ -d "$SRC_ABS/.git" ]; then
+  if ! git -C "$SRC_ABS" rev-parse --verify HEAD >/dev/null 2>&1 \
+     || ! git -C "$SRC_ABS" cat-file -e 'HEAD^{commit}' 2>/dev/null; then
+    echo "STOP: $SRC_ABS مش مستودع صالح (كائنات git تالفة أو packfile مش مقروء)." >&2
+    echo "      مجلد مش قادر يعمل git add هو مجلد مش صالح للنشر. مفيش نشر." >&2
+    exit 4
+  fi
+  git -C "$SRC_ABS" fetch -q origin main 2>/dev/null || true
+  SRC_SHA=$(git -C "$SRC_ABS" rev-parse HEAD)
+  ORIG_SHA=$(git -C "$SRC_ABS" rev-parse origin/main 2>/dev/null || true)
+  if [ -z "$ORIG_SHA" ]; then
+    echo "STOP: مش قادر أحدد origin/main في $SRC_ABS — مفيش نشر بلا تأكيد إن المصدر هو الأحدث." >&2
+    exit 5
+  fi
+  if ! git -C "$SRC_ABS" merge-base --is-ancestor "$ORIG_SHA" "$SRC_SHA" 2>/dev/null; then
+    echo "STOP: $SRC_ABS أقدم من origin/main (المصدر ${SRC_SHA:0:8} · origin/main ${ORIG_SHA:0:8})." >&2
+    echo "      النشر منه بيرجّع الموقع لنسخة أقدم. مفيش نشر." >&2
+    exit 5
+  fi
+  echo "OK: المصدر هو الأحدث أو مساوي لـ origin/main (${SRC_SHA:0:8})"
+fi
+
+if [ "$PART" = "check" ]; then
+  echo "check only — no files copied"
+  exit 0
+fi
+
 mapfile -t ROOTS < <(python3 - "$SRC" <<'PYSPLIT'
 import os, sys
 src = sys.argv[1]
