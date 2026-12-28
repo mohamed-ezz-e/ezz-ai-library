@@ -381,6 +381,15 @@ body[data-page="report"] .panel.sync{display:block;max-width:720px;margin-inline
 .fb-follow::before{content:"f";font:900 15px/1 Georgia,"Times New Roman",serif}
 @media(max-width:620px){.f-follow{gap:var(--sp-2);margin:var(--sp-3) 0 0}.fb-follow{margin:0;font-size:var(--fs-14);padding:var(--sp-2) var(--sp-4)}}
 
+/* زر قناة واتساب في نفس صف المتابعة (tools/add_wa_channel.py) — نفس شكل جروب فيسبوك
+   بس بأيقونة واتساب الحقيقية بدل الحرف، عشان الأيقونة تفضل مفهومة */
+.wa-follow{display:inline-flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-4);
+  background:transparent;color:var(--c-gold-400) !important;border-radius:var(--r-pill);font-weight:700;font-size:var(--fs-14);
+  text-decoration:none !important;border:var(--bw-1) solid rgba(200,164,92,.55);vertical-align:middle;line-height:1.2}
+.wa-follow:hover{background:var(--c-gold-400);color:var(--text-strong) !important;border-color:var(--c-gold-400)}
+.wa-follow svg{flex:0 0 auto}
+@media(max-width:620px){.wa-follow{margin:0;font-size:var(--fs-14);padding:var(--sp-2) var(--sp-4)}}
+
 /* سطر البديل المجاني على البطاقات المدفوعة (tools/gen_free_alt.py) */
 .alt-free{margin:var(--sp-1) 0 var(--sp-1);font-size:var(--fs-14);color:var(--c-ink-500)}
 .alt-free a{color:var(--c-info-700);font-weight:700;text-decoration:underline}
