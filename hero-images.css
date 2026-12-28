@@ -49,3 +49,14 @@ section.hero[class*="lib-"] .kicker, section.hero[class*="lib-"] .h1en{ color: v
   .hero.lib-laws{ --lib-hero: url("/img/lib-laws-hero-mobile.jpg"); }
   .hero.lib-life{ --lib-hero: url("/img/lib-life-hero-mobile.jpg"); }
 }
+
+/* 4) وصف الهيرو في صفحات المكتبات: عرض أضيق + التفاف مريح.
+   القياس على 1280 و1024: كان max-width 640px والنص بياخد السطر كله ويلزق
+   في حواف الصندوق (خصوصًا الإسلامية والأدب). 560px بيرجّعه سطرين بهامش. */
+section.hero[class*="lib-"] .sub{
+  max-width: 560px;
+  margin-inline: auto;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.9;
+}
