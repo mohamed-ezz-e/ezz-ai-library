@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-25",
+ "updated": "2026-12-28",
  "note": "قائمة مفردات الترخيص الواحدة للمستودع كله: الفهرس الشامل ومكتبة الأدب. أي قيمة خارج القائمة دي بتفشل الفحص.",
  "values": {
   "CC0": {
@@ -97,6 +97,14 @@
   },
   "external-link": {
    "ar": "external-link — إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه",
+   "free": true
+  },
+  "LGPL-3.0": {
+   "ar": "LGPL-3.0 — GNU Lesser General Public License v3.0",
+   "free": true
+  },
+  "CC-BY-SA-4.0": {
+   "ar": "CC-BY-SA-4.0 — Creative Commons Attribution-ShareAlike 4.0",
    "free": true
   }
  },
