@@ -5,7 +5,7 @@
 
   var L = null, O = [], META = null;
   var LANG_KEY = 'ezz_opps_lang';
-  var lang = 'ar';
+  var lang = (function(){ try { var v = JSON.parse(localStorage.getItem('ezz_lang') || 'null'); return v === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } })();
 
   /* ---------- utils ---------- */
   function $(s, c) { return (c || document).querySelector(s); }

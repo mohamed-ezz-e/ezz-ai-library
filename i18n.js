@@ -109,7 +109,13 @@
       btn.addEventListener('click', function () { save(stored() === 'en' ? 'ar' : 'en'); apply(); });
     }
   }
-  function init() { apply(); wire(); }
+  function init() {
+    apply(); wire();
+    // صفحات زي /opps بتعيد ضبط lang بعد التحميل (سكربت الصفحة نفسها)، فالتبديل
+    // كان بيرجع عربي. بنعيد التطبيق بعد load وبعد لحظة.
+    window.addEventListener('load', apply);
+    setTimeout(apply, 400);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
   window.__ezzI18n = { apply: apply, wire: wire };

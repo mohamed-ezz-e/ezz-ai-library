@@ -15,15 +15,16 @@ import os
 import re
 import sys
 
-ASSETS = ['ezzbot.js', 'ezzbot.css', 'i18n.js', 'hero-images.css', 'hdr3.js', 'hdr3.css', 'brand3.css', 'app.js', 'a11y.js', 'count.js',
+ASSETS = ['opps.js', 'ezzbot.js', 'ezzbot.css', 'i18n.js', 'hero-images.css', 'hdr3.js', 'hdr3.css', 'brand3.css', 'app.js', 'a11y.js', 'count.js',
           'pwa.js', 'soc.css', 'style.css', 'fonts.css']
 SKIP_DIRS = {'.git', 'node_modules', 'pagefind', 'tools', 'data', 'img', 'fonts'}
 
 
 def hashes(root):
     out = {}
+    extra = {'opps.js': 'opps/assets/opps.js'}
     for a in ASSETS:
-        p = os.path.join(root, a)
+        p = os.path.join(root, extra.get(a, a))
         if os.path.exists(p):
             out[a] = hashlib.md5(open(p, 'rb').read()).hexdigest()[:8]
     return out
@@ -37,7 +38,7 @@ def main(argv):
     if not H:
         print('CANNOT MEASURE: مفيش ملفات أصول')
         return 3
-    pat = re.compile(r'(?P<attr>(?:src|href))="(?P<path>(?:\.\./)*/?(?:%s))(?:\?v=[^"]*)?"'
+    pat = re.compile(r'(?P<attr>(?:src|href))="(?P<path>[^"]*?(?:%s))(?:\?v=[^"]*)?"'
                      % '|'.join(re.escape(a) for a in H))
     changed = bad = 0
     for base, dirs, files in os.walk(root):
@@ -47,8 +48,12 @@ def main(argv):
                 continue
             p = os.path.join(base, f)
             s = io.open(p, encoding='utf-8').read()
-            new = pat.sub(lambda m: '%s="%s?v=%s"' % (m.group('attr'), m.group('path'),
-                                                      H[os.path.basename(m.group('path'))]), s)
+            def _sub(m):
+                key = os.path.basename(m.group('path'))
+                if key not in H:
+                    return m.group(0)
+                return '%s="%s?v=%s"' % (m.group('attr'), m.group('path'), H[key])
+            new = pat.sub(_sub, s)
             if new != s:
                 bad += 1
                 if check:

@@ -167,3 +167,16 @@ body :not([lang="en"]):not([dir="ltr"]):not(.h1en):not(.en-sub):not(.num):not([d
 /* ===== الاسم الرسمي في الوضع الإنجليزي (قرار محمد ٢٨ ديسمبر) =====
    العربي أولًا، والاسم الإنجليزي الرسمي تحته، وبعده الشعار. */
 html[lang="en"] .h1en{display:block}
+
+/* ===== صورة الرئيسية (اختيار محمد: (أ) كتاب مفتوح بينوّر) =====
+   الرئيسية مش بتستخدم خلفية CSS على section.hero — عندها عنصر .hero-band
+   منفصل. الصورة المرفقة ٩٠٠×١٢٠٠ للموبايل؛ صورة الديسكتوب ١٩٢٠×٨٠٠ لسه
+   عند مهندس الديكور، فالديسكتوب بيفضل على صورته الحالية لحد ما توصل. */
+@media (max-width:899px){
+  body[data-page="home"] .hero-band{
+    background-image:url("/img/hero-band-mobile.webp");
+    background-size:cover;
+    background-position:center top;
+    background-repeat:no-repeat;
+  }
+}
