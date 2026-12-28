@@ -172,6 +172,7 @@ function shareBlock(name, url) {
   /* ---------- section page ---------- */
   function initSection(db) {
     var grid = $('#grid'); if (!grid) return;
+    window.EzzLibFilterActive = true; /* فلترة القسم هنا بتشيل البحث كمان */
     var sid = document.body.getAttribute('data-section');
     var items = db.resources.filter(function (r) { return r.s === sid; });
     var s = secOf(db, sid);
@@ -197,6 +198,7 @@ function shareBlock(name, url) {
         if (ok && st.free && c.getAttribute('data-free') !== st.free) ok = false;
         if (ok && st.sign !== '' && c.getAttribute('data-sign') !== st.sign) ok = false;
         if (ok && st.lang && c.getAttribute('data-lang') !== st.lang) ok = false;
+        if (ok && window.EzzLibSearch && window.EzzLibSearch.q && !window.EzzLibSearch.has(c)) ok = false;
         c.hidden = !ok; if (ok) shown++;
       });
       var cl = $('#countLine'); if (cl) cl.textContent = 'عدد الموارد: ' + shown;
@@ -209,6 +211,7 @@ function shareBlock(name, url) {
     var fr = $('#freset'); if (fr) fr.addEventListener('click', function () {
       st = { q: '', sub: '', free: '', sign: '', lang: '' };
       if (fq) fq.value = ''; if (ff) ff.value = ''; if (fs) fs.value = ''; if (fl) fl.value = '';
+      if (window.EzzLibSearch && window.EzzLibSearch.clear) window.EzzLibSearch.clear();
       $$('#chips .chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-sub') === '' ? 'true' : 'false'); });
       apply();
     });
@@ -218,6 +221,7 @@ function shareBlock(name, url) {
       $$('#chips .chip').forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
       apply();
     });
+    document.addEventListener('ezzlibq', apply); /* خانة بحث الهيرو بتعيد الفلترة */
     apply();
   }
 
