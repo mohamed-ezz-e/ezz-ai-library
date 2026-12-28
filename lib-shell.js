@@ -9,7 +9,10 @@
   var grid = document.querySelector('.grid-cards');
   var hero = document.querySelector('.hero .hero-in');
   var h1 = document.querySelector('.hero h1');
-  if (!grid || !hero || !h1) return;
+  if (!hero || !h1) return;
+  /* PORTAL: صفحة أقسام (بوابة الفرص) — مفيش شبكة كروت، فالبحث بيقرا بيانات
+     الفرص نفسها (ملف فهرس واحد) وبيرسم نتايج تحت الخانة. */
+  var PORTAL = !grid;
   var LIB = (h1.textContent || '').trim();
 
   /* ---------- تطبيع عربي ---------- */
@@ -69,9 +72,73 @@
   function search(q) {
     var ts = tokens(q);
     if (!ts.length) return null;
+    if (PORTAL) return portalSearch(ts);
     return index().map(function (it) { return { it: it, s: score(it, ts) }; })
       .filter(function (x) { return x.s > 0; })
       .sort(function (a, b) { return b.s - a.s; });
+  }
+
+  /* ---------- وضع البوابة: بيانات الفرص + كروت الأقسام ---------- */
+  var oppState = 'idle';           // idle | loading | ready | failed
+  var oppItems = null;
+  var waiting = [];
+
+  function sections() {
+    var out = [];
+    var els = document.querySelectorAll('.scard');
+    for (var i = 0; i < els.length; i++) {
+      var a = els[i];
+      var h3 = a.querySelector('h3'), p = a.querySelector('p');
+      var nm = h3 ? (h3.textContent || '').trim() : '';
+      var ds = p ? (p.textContent || '').trim() : '';
+      out.push({ name: nm, en: '', desc: ds, tags: [], org: '', url: a.getAttribute('href') || '',
+                 nName: norm(nm), nEn: '', nDesc: norm(ds), nTags: '' });
+    }
+    return out;
+  }
+
+  function oppPool() {
+    if (oppItems) return oppItems;
+    oppItems = (oppData || []).map(function (o) {
+      var url = 'opportunity.html?id=' + encodeURIComponent(o.id || '');
+      return { name: o.n || o.ne || '', en: o.ne || '', desc: o.s || '',
+               tags: o.t || [], org: o.o || '', url: url,
+               nName: norm((o.n || '') + ' ' + (o.o || '')), nEn: norm(o.ne || ''),
+               nDesc: norm(o.s || ''), nTags: norm((o.t || []).join(' ')) };
+    });
+    return oppItems;
+  }
+
+  var oppData = null;
+  function loadOpps() {
+    if (oppState === 'loading' || oppState === 'ready' || oppState === 'failed') return;
+    oppState = 'loading';
+    fetch('assets/data/search-index.json', { cache: 'force-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+      .then(function (d) { oppData = (d && d.items) || []; oppState = 'ready'; flush(); })
+      .catch(function () { oppState = 'failed'; flush(); });
+  }
+  function flush() {
+    var w = waiting; waiting = [];
+    w.forEach(function (fn) { try { fn(); } catch (e) {} });
+  }
+  function whenReady(fn) {
+    if (!PORTAL || oppState === 'ready' || oppState === 'failed') return fn();
+    waiting.push(fn); loadOpps();
+  }
+
+  function portalSearch(ts) {
+    var out = [];
+    if (oppState === 'ready') {
+      out = oppPool().map(function (it) { return { it: it, s: score(it, ts) }; })
+        .filter(function (x) { return x.s > 0; });
+    }
+    if (!out.length) {
+      out = sections().map(function (it) { return { it: it, s: score(it, ts) }; })
+        .filter(function (x) { return x.s > 0; });
+    }
+    out.sort(function (a, b) { return b.s - a.s; });
+    return out;
   }
 
   /* ---------- خانه البحث ---------- */
@@ -87,6 +154,13 @@
 
   var input = box.querySelector('input');
   var status = box.querySelector('.libsearch-status');
+  var results = null;
+  if (PORTAL) {
+    results = document.createElement('div');
+    results.className = 'libresults';
+    results.hidden = true;
+    box.appendChild(results);
+  }
 
   /* البحث بقى مصدر واحد: بنحسب المطابقات هنا، وapp.js بيطبّقها مع الفلاتر
      عشان سطر «عدد الموارد» يفضل صح. لو app.js مش موجود (زى opps) بنفلتر هنا. */
@@ -115,10 +189,49 @@
     if (em) em.hidden = shown !== 0;
   }
 
+  function renderPortal(res, q) {
+    results.innerHTML = '';
+    res.slice(0, 10).forEach(function (r) {
+      var it = r.it;
+      var a = document.createElement('a');
+      a.className = 'libresult';
+      a.href = it.url || '#';
+      var b = document.createElement('b');
+      b.textContent = it.name || it.en || '';
+      a.appendChild(b);
+      if (it.org) {
+        var o = document.createElement('span');
+        o.className = 'libresult-org'; o.textContent = it.org;
+        a.appendChild(o);
+      }
+      if (it.desc) {
+        var s = document.createElement('span');
+        s.className = 'libresult-sum'; s.textContent = it.desc;
+        a.appendChild(s);
+      }
+      results.appendChild(a);
+    });
+    results.hidden = res.length === 0;
+    status.hidden = false;
+    if (oppState === 'failed') {
+      status.textContent = 'بحث الأقسام بس — بيانات الفرص مش متاحة دلوقتي' +
+        (res.length ? '' : ' · مفيش نتايج عن «' + q + '»');
+    } else {
+      status.textContent = res.length
+        ? ('نتايج البحث في الفرص: ' + res.length)
+        : ('مفيش نتايج في الفرص عن «' + q + '»');
+    }
+  }
+
   function set(q) {
     var res = search(q);
     LS.q = (q || '').trim();
     matchSet = null;
+    if (PORTAL) {
+      if (res === null) { results.innerHTML = ''; results.hidden = true; status.hidden = true; status.textContent = ''; return; }
+      renderPortal(res, q);
+      return;
+    }
     if (res === null) {
       status.hidden = true; status.textContent = '';
     } else {
@@ -136,7 +249,10 @@
   input.addEventListener('input', function () {
     clearTimeout(tmr);
     var v = input.value;
-    tmr = setTimeout(function () { set(v); }, 120);
+    tmr = setTimeout(function () {
+      if (PORTAL && v.trim()) whenReady(function () { set(v); });
+      else set(v);
+    }, 120);
   });
   box.querySelector('form').addEventListener('submit', function (e) {
     e.preventDefault(); clearTimeout(tmr); set(input.value);
@@ -195,8 +311,9 @@
       wrap.appendChild(b); wrap.appendChild(sm);
       if (it.url) {
         var a = document.createElement('a');
-        a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-        a.textContent = 'فتح المصدر ↗';
+        a.href = it.url;
+        if (/^https?:/i.test(it.url)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        a.textContent = /^https?:/i.test(it.url) ? 'فتح المصدر ↗' : 'التفاصيل ↗';
         wrap.appendChild(a);
       }
       d.appendChild(wrap);
@@ -222,8 +339,14 @@
     if (!v) return;
     say(v, 'me');
     q.value = '';
-    var res = search(v);
-    setTimeout(function () { sayResults(res || [], v); }, 120);
+    whenReady(function () {
+      if (PORTAL && oppState === 'failed') {
+        say('مش قادر أوصل لبيانات الفرص دلوقتي. جرّب تاني بعد شوية، أو افتح قسم من الأقسام فوق.');
+        return;
+      }
+      var res = search(v);
+      setTimeout(function () { sayResults(res || [], v); }, 120);
+    });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(q.value); });
 

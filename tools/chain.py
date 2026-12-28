@@ -79,6 +79,9 @@ STEPS = [
     # «عدد الموارد» الثابت في صفحات المكتبات يتولد من الكروت نفسها (مش مكتوب بإيد)
     ['python3', 'tools/sync_count_lines.py'],
     ['python3', 'tools/sync_count_lines.py', '--check'],
+    # فهرس بحث بوابة الفرص: ملف واحد صغير بدل ١٤ طلب على نت ضعيف
+    ['python3', 'tools/gen_opps_index.py'],
+    ['python3', 'tools/gen_opps_index.py', '--check'],
 ]
 
 
