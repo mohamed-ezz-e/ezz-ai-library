@@ -18,7 +18,9 @@ import os
 import re
 import sys
 
-PAGES = ('compare.html', 'why.html')
+SHORT = ('works', 'review', 'recheck', 'down', 'no_url')
+BLOCK = re.compile(r'</(?:li|p|div)>', re.I)
+SKIP_DIRS = {'.git', 'node_modules', 'pagefind', 'tools'}
 KEYS = ('catalog.link_works', 'catalog.link_review', 'catalog.link_recheck',
         'catalog.link_down', 'catalog.link_no_url')
 
@@ -32,14 +34,27 @@ def main(argv):
     fails = []
     if s != total:
         fails.append('stats.json: مساحات الروابط %d ≠ الإجمالي %d' % (s, total))
-    for page in PAGES:
-        path = os.path.join(root, page)
-        if not os.path.exists(path):
-            continue
-        html = io.open(path, encoding='utf-8').read()
-        for key in KEYS:
-            if 'data-stat="%s"' % key not in html:
-                fails.append('%s: مش بذكر %s — يعني رقم ناقص في جملة بتجمع' % (page, key))
+    # كل صفحة، مش صفحتين: أي جملة بتعدّ مساحات الروابط لازم تذكرهم كلهم.
+    # الشرط: بلوك فيه ٣ مساحات أو أكتر = جملة بتجمع، فلازم الخمسة.
+    pages_checked = 0
+    for base, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for name in files:
+            if not name.endswith('.html'):
+                continue
+            path = os.path.join(base, name)
+            rel = os.path.relpath(path, root).replace(os.sep, '/')
+            html = io.open(path, encoding='utf-8', errors='ignore').read()
+            if 'catalog.link_' not in html:
+                continue
+            pages_checked += 1
+            for block in BLOCK.split(html):
+                found = set(re.findall(r'data-stat="catalog\.link_(\w+)"', block))
+                if len(found) >= 3 and not set(SHORT) <= found:
+                    missing = sorted(set(SHORT) - found)
+                    fails.append('%s: جملة بتعدّ %d مساحات وناقصة %s'
+                                 % (rel, len(found), ' · '.join(missing)))
+    print('· اتفحص %d صفحة فيها أرقام روابط' % pages_checked)
     if fails:
         print('FAIL — %d مشكلة في جملة حالة الروابط:' % len(fails))
         for f in fails:
