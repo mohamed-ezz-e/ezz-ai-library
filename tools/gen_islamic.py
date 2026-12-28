@@ -442,6 +442,12 @@ def build_index(d):
 
 def build_sub(d, sub):
     cards = ''.join(src_card(s) for s in sub['sources'])
+    # «آخر فحص» = أقدم تاريخ في سجلات القسم، مش رقم القسم (قرار main ٢٨ ديسمبر).
+    # الرقم العلوي كان أحدث من السجلات، والزائر يقرا ٢٥ ديسمبر وتحتها ٢٠ و٢٢
+    # فيفتكر إن فيه غلط — والغلط كان في الرقم العلوي نفسه.
+    src_dates = [s.get('checked') for s in sub['sources']
+                 if isinstance(s.get('checked'), str) and s['checked'].startswith('20')]
+    sub_checked = min(src_dates) if src_dates else d['checked']
     reader_html, reader_js = READERS.get(sub['key'], ('', ''))
     gap = GAPS.get(sub['key'], '')
     gap_block = ('<div class="isl-note" style="margin-top:18px"><b>ما لم يكتمل بعد:</b> %s</div>' % esc(gap)) if gap else ''
@@ -453,7 +459,7 @@ def build_sub(d, sub):
             '<h2 style="margin-top:26px">المصادر الموثقة</h2>'
             '<p class="lead">كل مصدر فُتح فعليًا وظهر بمحتواه: آليًا، أو يدويًا في متصفح مع وسم «متحقق يدويًا». الروابط التي لم تُفتح لم تُدرَج هنا.</p>'
             '%s</div></section>'
-            % (esc(sub['ar']), esc(sub['en']), arabic(len(sub['sources'])), esc(ar_date(d['checked'])),
+            % (esc(sub['ar']), esc(sub['en']), arabic(len(sub['sources'])), esc(ar_date(sub_checked)),
                reader_html, gap_block, cards or '<div class="isl-note">لا يوجد مصدر متحقق لهذا القسم بعد.</div>'))
     return page('%s — القسم الإسلامي' % sub['ar'],
                 '%s: %s مصدرًا متحققًا في القسم الإسلامي بمكتبة عز.' % (sub['ar'], arabic(len(sub['sources']))),
