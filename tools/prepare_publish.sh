@@ -24,4 +24,7 @@ python3 tools/check_hero_images.py .
 python3 tools/check_library_check_dates.py .
 # بوابة ختم التحميل: أي مسار تحميل جديد من غير ختم = FAIL (الـQR استثناء مسجّل).
 python3 tools/check_download_stamps.py .
+# بوابة دليل التكلفة: دليل بلا مصدر = FAIL، ومصدر بلا تاريخ = FAIL.
+# عدد الأحكام اللي لسه من غير مصدر بيطلع كتحذير — لازم ينزل مع كل دورة فحص.
+python3 tools/check_cost_evidence.py .
 bash tools/check_canonical.sh

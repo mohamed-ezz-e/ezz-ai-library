@@ -43,6 +43,12 @@ def build(root):
         if not c.get('cost_evidence') and c.get('cost_class_evidence'):
             c = dict(c)
             c['cost_evidence'] = c['cost_class_evidence']
+        # قاعدة الدليل (٢٨ ديسمبر): دليل بلا مصدر = غير متحقق، وممنوع يتصدّر
+        # كأنه دليل. لو مفيش cost_source، cost_evidence بيطلع null — مش سلسلة
+        # من غير لينك وراها.
+        if not str(c.get('cost_source') or '').startswith('http'):
+            c = dict(c)
+            c['cost_evidence'] = None
         c.setdefault('human_reviewed_at', c.get('reviewed_at'))
         if 'arabic_support' not in c:
             la = c.get('lang_ar')
