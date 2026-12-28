@@ -12,6 +12,7 @@ Three checks, all fatal:
 Run it before any publish. Exit code 1 on the first drift found.
 """
 import json
+import os
 import subprocess
 import sys
 
@@ -40,9 +41,11 @@ def main():
             if entry.get(k) != want[k]:
                 bad.append('%s: %s مسجّل %s والبيانات تقول %s'
                            % (path, k, entry.get(k), want[k]))
-        actual = gen_posters.sha256(ROOT + '/' + path)
-        if actual != entry.get('sha256'):
-            bad.append('%s: الصورة اتعدّلت بعد التوليد (sha256 مختلف) - شغّل tools/gen_posters.py' % path)
+        # قرار ٢٩ ديسمبر ٢٠٢٦: الصور المولّدة مش متكومّتة، بتترسم وقت النشر.
+        # اختلاف البايتات بين بيئة وبيئة مش انحراف، فمش بيمنع نشر. اللي بيمنع
+        # النشر هو صورة ناقصة أصلاً أو رقم في السجل ما يطابقش البيانات.
+        if not os.path.exists(ROOT + '/' + path):
+            bad.append('%s: الصورة مش موجودة - شغّل tools/gen_posters.py' % path)
 
     for section in table:
         path = 'fb/lib-%s.jpg' % section

@@ -250,8 +250,11 @@ def build():
             '      <guid isPermaLink="false">%s</guid>' % it['guid'],
             '      <pubDate>%s</pubDate>' % it['pubdate'],
             '      <description><![CDATA[%s]]></description>' % it['desc'],
-            '      <enclosure url="%s" type="%s" length="%d" />'
-            % (it['url'], it['type'], it['len']),
+            # الطول بالبايت اتشال بقرار ٢٩ ديسمبر ٢٠٢٦: الصور بتترسم وقت النشر
+            # في البيئة اللي بتنشر، وكل بيئة بتطلع نفس الصورة ببايتات مختلفة،
+            # فطول الملف في الفيد كان بيخلّي نص الفيد يتغير بين البيئتين من غير
+            # أي تغيير حقيقي. الفيد بيشاور على الصورة، والبوابة بتقارن البيانات.
+            '      <enclosure url="%s" type="%s" />' % (it['url'], it['type']),
             '    </item>',
         ]
     out += ['  </channel>', '</rss>', '']
