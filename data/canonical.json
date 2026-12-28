@@ -1392,7 +1392,13 @@
     "BOOK-130",
     "BOOK-131",
     "ART-36",
-    "BOOK-132"
+    "BOOK-132",
+    "BOOK-0068",
+    "BOOK-0070",
+    "AI-0100",
+    "AI-0103",
+    "AI-0104",
+    "SEC-0015"
    ]
   },
   "catalog": {
@@ -51145,7 +51151,7 @@
   {
    "eid": "BOOK-0068",
    "origin": "catalog",
-   "match": null,
+   "match": "exact",
    "views": {
     "catalog": {
      "id": "BOOK-0068",
@@ -51176,7 +51182,26 @@
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "unknown",
      "peer_oa": true,
-     "peer_oa_note": "محكم ومفتوح الوصول — الجملة من الموقع نفسه: \"Administrative Sciences is an international, peer-reviewed, scholarly, open access journal on organization studies published monthly online by MDPI\" — https://www.mdpi.com/journal/admsci — اتفحص 2026-12-28"
+     "peer_oa_note": "محكم ومفتوح الوصول — الجملة من الموقع نفسه: \"Administrative Sciences is an international, peer-reviewed, scholarly, open access journal on organization studies published monthly online by MDPI\" — https://www.mdpi.com/journal/admsci — اتفحص 2026-12-28",
+     "en": "Administrative Sciences (MDPI)",
+     "lang_ar": "الإنجليزية",
+     "cost_ar": "مجاني"
+    },
+    "library": {
+     "id": "administrative-sciences-mdpi",
+     "n": "Administrative Sciences — مجلة محكّمة (MDPI)",
+     "e": "Administrative Sciences (MDPI)",
+     "s": "research",
+     "c": "publishing",
+     "d": "مجلة مفتوحة في علوم الإدارة، مقالاتها متاحة كاملة بلا رسوم قراءة.",
+     "u": "https://www.mdpi.com/journal/admsci",
+     "t": "دورية علمية",
+     "l": "الإنجليزية",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-27",
+     "st": "تم التحقق",
+     "hot": false
     }
    },
    "links": [
@@ -51235,7 +51260,7 @@
   {
    "eid": "BOOK-0070",
    "origin": "catalog",
-   "match": null,
+   "match": "exact",
    "views": {
     "catalog": {
      "id": "BOOK-0070",
@@ -51264,7 +51289,26 @@
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "unknown",
      "peer_oa": true,
-     "peer_oa_note": "محكم ومفتوح الوصول — الجملة من الموقع نفسه: \"is an interdisciplinary, double-blind peer-reviewed journal ... JEMI is open access ... This is in accordance with the BOAI definition of open access\" — https://www.jemi.edu.pl/ — اتفحص 2026-12-28"
+     "peer_oa_note": "محكم ومفتوح الوصول — الجملة من الموقع نفسه: \"is an interdisciplinary, double-blind peer-reviewed journal ... JEMI is open access ... This is in accordance with the BOAI definition of open access\" — https://www.jemi.edu.pl/ — اتفحص 2026-12-28",
+     "en": "JEMI — Journal of Entrepreneurship, Management and Innovation",
+     "lang_ar": "الإنجليزية",
+     "cost_ar": "مجاني"
+    },
+    "library": {
+     "id": "jemi-journal",
+     "n": "JEMI — مجلة ريادة الأعمال والإدارة والابتكار",
+     "e": "JEMI — Journal of Entrepreneurship, Management and Innovation",
+     "s": "research",
+     "c": "publishing",
+     "d": "مجلة أكاديمية مفتوحة في ريادة الأعمال والإدارة والابتكار.",
+     "u": "https://www.jemi.edu.pl/",
+     "t": "دورية علمية",
+     "l": "الإنجليزية",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-27",
+     "st": "تم التحقق",
+     "hot": false
     }
    },
    "links": [
@@ -51277,7 +51321,7 @@
   {
    "eid": "AI-0100",
    "origin": "catalog",
-   "match": null,
+   "match": "exact",
    "views": {
     "catalog": {
      "id": "AI-0100",
@@ -51311,7 +51355,26 @@
      "cost_source": "https://www.jair.org/index.php/jair",
      "cost_checked": "2026-12-27",
      "peer_oa": true,
-     "peer_oa_note": "محكم ومفتوح الوصول — الجملة من الموقع نفسه: \"publishing refereed research articles ... JAIR is an open access journal and articles are published for free distribution on the internet\" — https://www.jair.org/index.php/jair/about — اتفحص 2026-12-28"
+     "peer_oa_note": "محكم ومفتوح الوصول — الجملة من الموقع نفسه: \"publishing refereed research articles ... JAIR is an open access journal and articles are published for free distribution on the internet\" — https://www.jair.org/index.php/jair/about — اتفحص 2026-12-28",
+     "en": "Journal of Artificial Intelligence Research (JAIR)",
+     "lang_ar": "الإنجليزية",
+     "cost_ar": "مجاني"
+    },
+    "library": {
+     "id": "jair-journal",
+     "n": "JAIR — مجلة أبحاث الذكاء الاصطناعي",
+     "e": "Journal of Artificial Intelligence Research (JAIR)",
+     "s": "research",
+     "c": "publishing",
+     "d": "مجلة علمية مفتوحة في أبحاث الذكاء الاصطناعي، أوراقها كاملة ومجانية.",
+     "u": "https://www.jair.org",
+     "t": "دورية علمية",
+     "l": "الإنجليزية",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-27",
+     "st": "تم التحقق",
+     "hot": false
     }
    },
    "links": [
@@ -51414,7 +51477,7 @@
   {
    "eid": "AI-0103",
    "origin": "catalog",
-   "match": null,
+   "match": "exact",
    "views": {
     "catalog": {
      "id": "AI-0103",
@@ -51448,7 +51511,26 @@
      "cost_source": "https://www.mdpi.com/journal/automation",
      "cost_checked": "2026-12-27",
      "peer_oa": true,
-     "peer_oa_note": "محكم ومفتوح الوصول — الجملة من الموقع نفسه: \"Automation is an international, peer-reviewed, open access journal on automation and control systems published bimonthly online by MDPI\" — https://www.mdpi.com/journal/automation — اتفحص 2026-12-28"
+     "peer_oa_note": "محكم ومفتوح الوصول — الجملة من الموقع نفسه: \"Automation is an international, peer-reviewed, open access journal on automation and control systems published bimonthly online by MDPI\" — https://www.mdpi.com/journal/automation — اتفحص 2026-12-28",
+     "en": "Automation (MDPI)",
+     "lang_ar": "الإنجليزية",
+     "cost_ar": "مجاني"
+    },
+    "library": {
+     "id": "automation-mdpi",
+     "n": "Automation — مجلة محكّمة (MDPI)",
+     "e": "Automation (MDPI)",
+     "s": "research",
+     "c": "publishing",
+     "d": "مجلة مفتوحة في الأتمتة والأنظمة الذكية.",
+     "u": "https://www.mdpi.com/journal/automation",
+     "t": "دورية علمية",
+     "l": "الإنجليزية",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-27",
+     "st": "تم التحقق",
+     "hot": false
     }
    },
    "links": [
@@ -51461,7 +51543,7 @@
   {
    "eid": "AI-0104",
    "origin": "catalog",
-   "match": null,
+   "match": "exact",
    "views": {
     "catalog": {
      "id": "AI-0104",
@@ -51495,7 +51577,26 @@
      "cost_source": "https://www.mdpi.com/journal/robotics",
      "cost_checked": "2026-12-27",
      "peer_oa": true,
-     "peer_oa_note": "محكم ومفتوح الوصول — الجملة من الموقع نفسه: \"Robotics is an international, peer-reviewed, open access journal on robotic systems in theory, design, and applications, published monthly online by MDPI\" — https://www.mdpi.com/journal/robotics — اتفحص 2026-12-28"
+     "peer_oa_note": "محكم ومفتوح الوصول — الجملة من الموقع نفسه: \"Robotics is an international, peer-reviewed, open access journal on robotic systems in theory, design, and applications, published monthly online by MDPI\" — https://www.mdpi.com/journal/robotics — اتفحص 2026-12-28",
+     "en": "Robotics (MDPI)",
+     "lang_ar": "الإنجليزية",
+     "cost_ar": "مجاني"
+    },
+    "library": {
+     "id": "robotics-mdpi",
+     "n": "Robotics — مجلة محكّمة (MDPI)",
+     "e": "Robotics (MDPI)",
+     "s": "research",
+     "c": "publishing",
+     "d": "مجلة مفتوحة في الروبوتات.",
+     "u": "https://www.mdpi.com/journal/robotics",
+     "t": "دورية علمية",
+     "l": "الإنجليزية",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-27",
+     "st": "تم التحقق",
+     "hot": false
     }
    },
    "links": [
@@ -53257,7 +53358,7 @@
   {
    "eid": "SEC-0015",
    "origin": "catalog",
-   "match": null,
+   "match": "exact",
    "views": {
     "catalog": {
      "id": "SEC-0015",
@@ -53300,6 +53401,22 @@
      "cost_class": "unknown",
      "peer_oa": true,
      "peer_oa_note": "محكم ومفتوح الوصول — الجملة من الموقع نفسه: \"Journal of Cybersecurity and Privacy is an international, peer-reviewed, open access journal on all aspects of computer, systems, and information security\" — https://www.mdpi.com/journal/jcp — اتفحص 2026-12-28"
+    },
+    "library": {
+     "id": "journal-cybersecurity-privacy-mdpi",
+     "n": "الأمن السيبراني والخصوصية — مجلة محكّمة (MDPI)",
+     "e": "Journal of Cybersecurity and Privacy (MDPI)",
+     "s": "research",
+     "c": "publishing",
+     "d": "مجلة محكمة في أمن الحاسوب والشبكات وحماية البيانات، القراءة مجانية بالكامل ورسوم النشر على الباحث.",
+     "u": "https://www.mdpi.com/journal/jcp",
+     "t": "دورية علمية",
+     "l": "الإنجليزية",
+     "f": "مجاني بالكامل",
+     "r": false,
+     "v": "2026-12-27",
+     "st": "تم التحقق",
+     "hot": false
     }
    },
    "links": [
@@ -87583,9 +87700,9 @@
  ],
  "counts": {
   "entries": 1328,
-  "library_records": 775,
+  "library_records": 781,
   "catalog_records": 1328,
-  "matched_exact": 771,
+  "matched_exact": 777,
   "matched_by_name": 4,
   "library_only": 0,
   "shared_link_groups": 26
