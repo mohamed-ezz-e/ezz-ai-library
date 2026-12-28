@@ -897,7 +897,7 @@
   {
    "date": "2026-12-19",
    "count": 3,
-   "in_library": 2,
+   "in_library": 3,
    "items": [
     {
      "id": "AI-110",
@@ -930,7 +930,7 @@
      "secn": 3,
      "sub": "مصادر مكتبة الدراسات",
      "cost": "مجاني",
-     "lib": false
+     "lib": true
     }
    ]
   },
@@ -1138,7 +1138,7 @@
   {
    "date": "2026-12-16",
    "count": 54,
-   "in_library": 0,
+   "in_library": 5,
    "items": [
     {
      "id": "AI-0099",
@@ -1154,13 +1154,13 @@
     {
      "id": "AI-0100",
      "name": "JAIR — مجلة أبحاث الذكاء الاصطناعي",
-     "en": "",
+     "en": "Journal of Artificial Intelligence Research (JAIR)",
      "url": "https://www.jair.org",
      "sec": "AI",
      "secn": 1,
      "sub": "مصادر مكتبة الدراسات",
-     "cost": "",
-     "lib": false
+     "cost": "مجاني",
+     "lib": true
     },
     {
      "id": "AI-0101",
@@ -1187,24 +1187,24 @@
     {
      "id": "AI-0103",
      "name": "Automation — مجلة محكّمة (MDPI)",
-     "en": "",
+     "en": "Automation (MDPI)",
      "url": "https://www.mdpi.com/journal/automation",
      "sec": "AI",
      "secn": 1,
      "sub": "مصادر مكتبة الدراسات",
-     "cost": "",
-     "lib": false
+     "cost": "مجاني",
+     "lib": true
     },
     {
      "id": "AI-0104",
      "name": "Robotics — مجلة محكّمة (MDPI)",
-     "en": "",
+     "en": "Robotics (MDPI)",
      "url": "https://www.mdpi.com/journal/robotics",
      "sec": "AI",
      "secn": 1,
      "sub": "مصادر مكتبة الدراسات",
-     "cost": "",
-     "lib": false
+     "cost": "مجاني",
+     "lib": true
     },
     {
      "id": "AI-0105",
