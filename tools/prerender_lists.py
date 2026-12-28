@@ -168,6 +168,21 @@ def fill(html_text, container_re, cards):
     return html_text[:start] + open_tag + ''.join(cards) + close_tag + html_text[end:]
 
 
+CODE_TOKENS = ('global', 'ar', 'en', 'unknown')
+META_RE = re.compile(r'(<div class="rec-meta">)(.*?)(</div>)', re.S)
+
+
+def scrub_meta_codes(text):
+    """أكواد الدولة/اللغة (global/en/ar) مش نص للزائر: بتتشال من سطر الميتا."""
+    def fix(m):
+        inner = m.group(2)
+        for tok in CODE_TOKENS:
+            inner = inner.replace('<span class="sep">·</span>%s' % tok, '')
+            inner = inner.replace('%s<span class="sep">·</span>' % tok, '')
+        return m.group(1) + inner + m.group(3)
+    return META_RE.sub(fix, text)
+
+
 def process_catalog(root):
     try:
         cat = load(os.path.join(root, CATALOG))
@@ -187,6 +202,7 @@ def process_catalog(root):
         text = strip_prerendered(text)
         new = insert_cards(text, '<div class="recs" id="recs">',
                            ''.join(cat_card(r) for r in records))
+        new = scrub_meta_codes(new)
         if new == text and records:
             problems.append(page)
         elif new != text:
