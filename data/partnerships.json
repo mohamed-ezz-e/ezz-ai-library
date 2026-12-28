@@ -1,0 +1,814 @@
+{
+ "kind": "partnerships-sources",
+ "version": 1,
+ "updated": "2026-12-28",
+ "note": "قاعدة بيانات «جهات ممكن نتعاون معاها» — مش شراكات قائمة. مفيش أي شراكة مع أي جهة في الملف ده، ومفيش أي مراسلة اتبعتت لأي حد. التواصل موقوف بقرار محمد لحد ما يفعّل الدور. أي حقل «لم نتحقق» معناه إننا ما قرأناهوش من المصدر، مش إنه مش موجود.",
+ "role": "25",
+ "status": "مصادر محتملة — مفيش أي شراكة قائمة",
+ "fields": {
+  "offers": "اللي بيقدمه",
+  "terms": "شروط الاستخدام وإعادة الاستخدام",
+  "contact_path": "مسار التواصل لو منشور",
+  "compare": "مقارنتنا بيه على ٤ محاور",
+  "partnership_value": "إيه اللي شراكة مستقبلية معاه تضيفه للمكتبة (اقتراح، مش اتفاق)"
+ },
+ "counts": {
+  "sources": 42,
+  "excluded": 1,
+  "by_region": {
+   "مصر": 10,
+   "عربي": 9,
+   "عالمي": 23
+  },
+  "terms_read": 13,
+  "contact_published": 21,
+  "compare_measured": 23
+ },
+ "sources": [
+  {
+   "region": "مصر",
+   "name": "بنك المعرفة المصري",
+   "url": "https://www.ekb.eg/",
+   "offers": "مكتبة رقمية قومية مصرية: دوريات وكتب ومصادر علمية وموارد للمناهج، بتسجيل لحساب مصري.",
+   "site_check": "فتح في متصفح حقيقي؛ لم نصل لصفحة شروط/ترخيص.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "صفحات FAQ وAbout وRegister على الموقع",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "الوصول المؤسسي للدوريات المدفوعة للمصريين — لو حصل تفاهم، المكتبة تقدر توجه الزائر لمصدر مرخّص بدل بدائل غير قانونية.",
+   "id": "PS-01"
+  },
+  {
+   "region": "مصر",
+   "name": "نفهم",
+   "url": "https://nafham.com/",
+   "offers": "شرح المناهج المصرية بالفيديو حسب الصف والمادة.",
+   "site_check": "فتح ٢٠٢٦-١٢-٢٨ على www.nafham.com — عنوان الصفحة «شركاء النجاح» (مش صفحة منصة تعليمية). الدومين بلا www بيفشل. المحتوى محتاج تأكيد من متصفح مصري قبل أي استخدام.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "دروس مطابقة للمناهج المصرية بترتيب الصفوف — تكملة قسم التعليم في المكتبة.",
+   "id": "PS-02"
+  },
+  {
+   "region": "مصر",
+   "name": "إيجي موكس (المجلس الأعلى للجامعات)",
+   "url": "https://egymoocs.nelc.edu.eg/",
+   "offers": "منصة مساقات مصرية (MOOCs) تابعة للمجلس الأعلى للجامعات.",
+   "site_check": "٢٠٢٦-١٢-٢٨: لسه مش بيفتح (CRAWL_TIMEOUT) — الزاحف والمتصفح الحقيقي ما وصلوش.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "مساقات جامعية مصرية معتمدة — أقرب شريك لمسار «التعليم الجامعي» في المكتبة.",
+   "id": "PS-03"
+  },
+  {
+   "region": "مصر",
+   "name": "المدرسة",
+   "url": "https://www.elschoola.com/",
+   "offers": "منصة دروس ومراجعات للمناهج المصرية بالفيديو والامتحانات.",
+   "site_check": "الصفحة الرئيسية ردّت 404 في الفحص الآلي.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "صفحة HTML ~245KB",
+    "appearance": "عربي RTL · فيه بحث ظاهر · تسجيل",
+    "content": "elschoola.com – أول مدرسة افتراضية مصرية لتخفيف أعباء الدروس الخصوصية مجانية 100 % .. هتساعد كل أم مصرية في تعليم أبنائه",
+    "tools": "بحث · حساب"
+   },
+   "partnership_value": "مراجعات وامتحانات المناهج — محتوى تعليمي مصري جاهز.",
+   "id": "PS-04"
+  },
+  {
+   "region": "مصر",
+   "name": "مكتبة مصر العامة",
+   "url": "https://mpl.org.eg/",
+   "offers": "شبكة مكتبات عامة مصرية: فروع، استعارة، أنشطة.",
+   "site_check": "فتحت (200).",
+   "terms": "لم نتحقق — لا صفحة شروط ظاهرة على الموقع.",
+   "terms_url": null,
+   "contact_path": "https://mpl.org.eg/contact-us/ (عنوان ومواعيد)",
+   "compare": {
+    "performance": "صفحة HTML ~164KB",
+    "appearance": "عربي RTL · فيه بحث ظاهر · تسجيل",
+    "content": "MPL — Meet • Participate • Learn - misr public library",
+    "tools": "بحث · حساب"
+   },
+   "partnership_value": "خدمة استعارة وفيزيائية + فروع — بُعد «مكتبة حقيقية» مش موجود في المكتبة الرقمية.",
+   "id": "PS-05"
+  },
+  {
+   "region": "مصر",
+   "name": "الزيرو",
+   "url": "https://elzero.org/",
+   "offers": "أكاديمية برمجة عربية: كورسات مكتوبة ومرئية ومقالات.",
+   "site_check": "ردّ 403 آليًا؛ فُتحت عبر قارئ الويب (عنوان ووصف مؤكدان).",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "كورسات برمجة عربية متسلسلة — تغطي قسم البرمجة بمحتوى عربي مش مجرد روابط.",
+   "id": "PS-06"
+  },
+  {
+   "region": "مصر",
+   "name": "هنداوي",
+   "url": "https://www.hindawi.org/",
+   "offers": "مؤسسة نشر مجانية: كتب عربية للقراءة المجانية.",
+   "site_check": "ردّ 403 آليًا؛ فُتحت عبر قارئ الويب.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "صفحة About/Contact على الموقع",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "كتب عربية مرخّصة مجانًا — تغذية قسم الأدب بمحتوى قانوني بدل روابط قرصنة.",
+   "id": "PS-07"
+  },
+  {
+   "region": "مصر",
+   "name": "بوابة مصر الرقمية",
+   "url": "https://digital.gov.eg/",
+   "offers": "الخدمات الحكومية المصرية الرقمية.",
+   "site_check": "فتحت في المتصفح لكن الصفحة JS وفاضية نصيًا.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "خدمات حكومية موثقة بالخطوات — يكمّل «دليل الخدمات اليومية».",
+   "id": "PS-08"
+  },
+  {
+   "region": "مصر",
+   "name": "جامعة القناة",
+   "url": "https://scu.eg/",
+   "offers": "موقع المجلس الأعلى للجامعات: خدمات جامعية ومعادلات ومجلات.",
+   "site_check": "فتح (200).",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "https://scu.eg/contact/",
+   "compare": {
+    "performance": "صفحة HTML ~181KB",
+    "appearance": "عربي RTL · فيه بحث ظاهر · تسجيل",
+    "content": "الرئيسية - SCU - المجلس الأعلى للجامعات",
+    "tools": "بحث · حساب"
+   },
+   "partnership_value": "بيانات الجامعات والمعادلات — مرجع رسمي لقسم التعليم.",
+   "id": "PS-09"
+  },
+  {
+   "region": "مصر",
+   "name": "الجامعة الإلكترونية المصرية",
+   "url": "https://eulc.edu.eg/",
+   "offers": "تعليم جامعي إلكتروني مصري.",
+   "site_check": "٢٠٢٦-١٢-٢٨: لسه مش بيفتح (timeout).",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "برامج جامعية أونلاين — مسار تعليمي مصري معتمد.",
+   "id": "PS-10"
+  },
+  {
+   "region": "عربي",
+   "name": "إدراك",
+   "url": "https://www.edraak.org/",
+   "offers": "مساقات عربية مفتوحة (MOOCs) من مبادرة تعليمية أردنية.",
+   "site_check": "فتحت (200).",
+   "terms": "لم نتحقق (صفحة الشركاء موجودة، صفحة الشروط لم تُقرأ).",
+   "terms_url": "https://www.edraak.org/partners/",
+   "contact_path": "https://www.edraak.org/partners/ و about-us",
+   "compare": {
+    "performance": "صفحة HTML ~304KB",
+    "appearance": "عربي RTL · فيه بحث ظاهر · تسجيل",
+    "content": "إدراك هي منصة إلكترونية عربية للمساقات الجماعية مفتوحة المصادر (MOOCs). تم تأسيس إدراك بمبادرة من مؤسسة الملكة رانيا للتعليم والتنمية والتي تحرص على بذل كافة ال",
+    "tools": "بحث · حساب"
+   },
+   "partnership_value": "مساقات عربية مجانية بشهادات — تكمّل مسارات التعلم في المكتبة.",
+   "id": "PS-11"
+  },
+  {
+   "region": "عربي",
+   "name": "رواق",
+   "url": "https://www.rwaq.org/",
+   "offers": "منصة مساقات عربية مفتوحة.",
+   "site_check": "فتحت (200).",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "صفحات About على الموقع",
+   "compare": {
+    "performance": "صفحة HTML ~384KB",
+    "appearance": "عربي RTL · فيه بحث ظاهر · تسجيل",
+    "content": "رواق - المنصة العربية للتعليم المفتوح. تعليم وتدريب الكتروني مستقلة خاصة بها، وتقديم المشورة والخبرة، والخدمات التقنية.",
+    "tools": "بحث · حساب"
+   },
+   "partnership_value": "مساقات عربية متنوعة — مصدر محتوى تعليمي عربي.",
+   "id": "PS-12"
+  },
+  {
+   "region": "عربي",
+   "name": "أكاديمية حسوب",
+   "url": "https://academy.hsoub.com/",
+   "offers": "دورات برمجة وتصميم عربية.",
+   "site_check": "فتحت (200).",
+   "terms": "**نص صريح**: «Content licensed under CC BY-NC-SA 4.0» في فوتر صفحات الموقع.",
+   "terms_url": "https://academy.hsoub.com/pages/terms/",
+   "contact_path": "https://academy.hsoub.com/pages/privacy/ (وصفحة «درّب معنا» و«اكتب معنا»)",
+   "compare": {
+    "performance": "صفحة HTML ~109KB",
+    "appearance": "عربي RTL · تسجيل",
+    "content": "أكاديمية حسوب هي أكبر منصة تعليمية لتعلم البرمجة في الوطن العربي، تقدم دورات ودروس عالية الجودة بأسلوب شيق وعملي",
+    "tools": "حساب · صفحة شروط مقروءة"
+   },
+   "partnership_value": "محتوى مرخّص CC BY-NC-SA — يمكن الاقتباس مع نسبة المصدر وغير تجاري، وده متوافق مع سياسة المكتبة.",
+   "id": "PS-13"
+  },
+  {
+   "region": "عربي",
+   "name": "سطر",
+   "url": "https://satr.codes/",
+   "offers": "أكاديمية طويق: مسارات تقنية عربية (درونز، روبوتات، قواعد بيانات، ألعاب).",
+   "site_check": "فتحت (200).",
+   "terms": "**نص صريح**: «جميع الحقوق محفوظة لأكاديمية طويق 2026» في فوتر الموقع.",
+   "terms_url": "https://satr.codes/",
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "مسارات تقنية عربية متدرجة — تكمّل قسم البرمجة/الهندسة بمحتوى عربي.",
+   "id": "PS-14"
+  },
+  {
+   "region": "عربي",
+   "name": "مهارة",
+   "url": "https://maharah.net/",
+   "offers": "منصة تدريب عربية (لم يتم التحقق).",
+   "site_check": "٢٠٢٦-١٢-٢٨: لسه مش بيفتح (CRAWL_NETWORK_ERROR — DNS).",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير معروف",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "غير محدد — يحتاج التحقق من الموقع أولًا.",
+   "id": "PS-15"
+  },
+  {
+   "region": "عربي",
+   "name": "زادي",
+   "url": "https://zadi.net/",
+   "offers": "منصة تعليمية (لم يتم التحقق).",
+   "site_check": "إعادة تحويل متكررة/محجوب.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير معروف",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "غير محدد — يحتاج التحقق.",
+   "id": "PS-16"
+  },
+  {
+   "region": "عربي",
+   "name": "أبجد",
+   "url": "https://www.abjjad.com/",
+   "offers": "منصة كتب إلكترونية وصوتية عربية (بيع وقراءة).",
+   "site_check": "فتحت (200).",
+   "terms": "**نص صريح**: صفحة شروط تمنع التأجير أو الترخيص الفرعي أو نقل الموقع/التطبيق، وتُقيّد استخدام المواد.",
+   "terms_url": "https://www.abjjad.com/static/terms",
+   "contact_path": "https://www.abjjad.com/static/privacy",
+   "compare": {
+    "performance": "صفحة HTML ~341KB",
+    "appearance": "عربي RTL · تسجيل",
+    "content": "أبجد منصة الكتب الإلكترونية والصوتية الأولى عربي",
+    "tools": "حساب · صفحة شروط مقروءة"
+   },
+   "partnership_value": "فهرس كتب عربية — لكن الاستخدام مقيّد، فالشراكة تكون بربط (Link) فقط، مش نسخ محتوى.",
+   "id": "PS-17"
+  },
+  {
+   "region": "عربي",
+   "name": "المنهل",
+   "url": "https://platform.almanhal.com/",
+   "offers": "قاعدة بيانات عربية للدوريات والكتب (اشتراك مؤسسي).",
+   "site_check": "فتحت (200).",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "صفحة HTML ~100KB",
+    "appearance": "عربي RTL · فيه بحث ظاهر · تسجيل",
+    "content": "Use Library Search to access different Publications provided by the Kezana AI",
+    "tools": "بحث · حساب"
+   },
+   "partnership_value": "دوريات عربية مفهرسة — وصول مؤسسي لو اتفق عليه.",
+   "id": "PS-18"
+  },
+  {
+   "region": "عربي",
+   "name": "المكتبة الرقمية القطرية",
+   "url": "https://www.qdl.qa/ar",
+   "offers": "مكتبة قطر الرقمية: أرشيف ومخطوطات وخرائط رقمية.",
+   "site_check": "ردّ 403 آليًا.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "مخطوطات وأرشيف رقمي — يكمّل المكتبة الإسلامية/التاريخ.",
+   "id": "PS-19"
+  },
+  {
+   "region": "عالمي",
+   "name": "Futurepedia",
+   "url": "https://www.futurepedia.io/",
+   "offers": "دليل أدوات الذكاء الاصطناعي مع تصنيفات وتحديث.",
+   "site_check": "فتحت (200).",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "صفحة HTML ~249KB",
+    "appearance": "إنجليزي · تسجيل",
+    "content": "Futurepedia is a free site to help you find the best AI tools and software to make your work and life more efficient and productive. Updated daily, join million",
+    "tools": "حساب"
+   },
+   "partnership_value": "فهرس أدوات AI محدّث — يغذي قسم الذكاء الاصطناعي.",
+   "id": "PS-20"
+  },
+  {
+   "region": "عالمي",
+   "name": "Toolify",
+   "url": "https://www.toolify.ai/",
+   "offers": "دليل أدوات AI بأرقام استخدام.",
+   "site_check": "ردّ 403 آليًا.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "إحصاءات استخدام أدوات AI — ترتيب أولويات الإضافة.",
+   "id": "PS-21"
+  },
+  {
+   "region": "عالمي",
+   "name": "Hugging Face",
+   "url": "https://huggingface.co/",
+   "offers": "منصة مفتوحة لنماذج وبيانات ومجموعات AI.",
+   "site_check": "فتحت (200).",
+   "terms": "**نص صريح**: صفحة شروط الخدمة تنص على أن بعض العناصر قد تكون خاضعة لتراخيص مفتوحة/CC، مع شروط استخدام للمحتوى.",
+   "terms_url": "https://huggingface.co/terms-of-service",
+   "contact_path": "https://huggingface.co/privacy",
+   "compare": {
+    "performance": "صفحة HTML ~177KB",
+    "appearance": "إنجليزي · تسجيل",
+    "content": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+    "tools": "حساب · صفحة شروط مقروءة"
+   },
+   "partnership_value": "نماذج وبيانات مفتوحة — محتوى تقني عميق لقسم البرمجة/AI.",
+   "id": "PS-22"
+  },
+  {
+   "region": "عالمي",
+   "name": "GitHub",
+   "url": "https://github.com/",
+   "offers": "منصة استضافة كود ومشاريع مفتوحة المصدر.",
+   "site_check": "فتحت (200).",
+   "terms": "**نص صريح**: شروط الخدمة تمنع نسخ أو إعادة استخدام مظهر الموقع، وتُلزم بترخيص المحتوى الذي تنشره.",
+   "terms_url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+   "contact_path": "https://github.com/contact",
+   "compare": {
+    "performance": "صفحة HTML ~391KB",
+    "appearance": "إنجليزي · تسجيل",
+    "content": "Join the world's most widely adopted, AI-powered developer platform where millions of developers, businesses, and the largest open source community build softwa",
+    "tools": "حساب · صفحة شروط مقروءة"
+   },
+   "partnership_value": "مستودعات مفتوحة المصدر — مصدر أدوات بديلة مجانية.",
+   "id": "PS-23"
+  },
+  {
+   "region": "عالمي",
+   "name": "Khan Academy",
+   "url": "https://www.khanacademy.org/",
+   "offers": "منصة تعليمية عالمية مجانية (دروس وتمارين).",
+   "site_check": "فتحت (200، صفحة خفيفة JS).",
+   "terms": "لم نتحقق (صفحة الشروط لم تُقرأ في الفحص).",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "صفحة HTML ~3KB",
+    "appearance": "إنجليزي",
+    "content": "Client Challenge",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "دروس وتمارين مترجمة — دعم التعليم الأساسي.",
+   "id": "PS-24"
+  },
+  {
+   "region": "عالمي",
+   "name": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/",
+   "offers": "مواد كورسات MIT منشورة مجانًا.",
+   "site_check": "فتحت (200).",
+   "terms": "**نص صريح**: «Freely modify, remix, and reuse — just remember to cite» + الموقع يذكر تبنّي رخصة Creative Commons.",
+   "terms_url": "https://ocw.mit.edu/about/",
+   "contact_path": "https://ocw.mit.edu/contact/",
+   "compare": {
+    "performance": "صفحة HTML ~389KB",
+    "appearance": "إنجليزي · فيه بحث ظاهر · تسجيل",
+    "content": "MIT OpenCourseWare is a web based publication of virtually all MIT course content. OCW is open and available to the world and is a permanent MIT activity",
+    "tools": "بحث · حساب · صفحة شروط مقروءة"
+   },
+   "partnership_value": "مواد جامعية مفتوحة برخصة واضحة — إضافة قوية لقسم البحث العلمي.",
+   "id": "PS-25"
+  },
+  {
+   "region": "عالمي",
+   "name": "OpenStax",
+   "url": "https://openstax.org/",
+   "offers": "كتب جامعية مجانية (جامعة رايس).",
+   "site_check": "فتحت (200).",
+   "terms": "لم نتحقق (صفحة الرخصة ردّت لكن بدون مقتطف مطابق).",
+   "terms_url": "https://openstax.org/license",
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "صفحة HTML ~12KB",
+    "appearance": "إنجليزي",
+    "content": "OpenStax offers free college textbooks for all types of students, making education accessible & affordable for everyone. Browse our list of available subjects!",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "كتب جامعية مجانية — مراجع أكاديمية.",
+   "id": "PS-26"
+  },
+  {
+   "region": "عالمي",
+   "name": "OER Commons",
+   "url": "https://www.oercommons.org/",
+   "offers": "مكتبة موارد تعليمية مفتوحة.",
+   "site_check": "فتحت (200).",
+   "terms": "**نص صريح**: «Except where otherwise noted, content on this site is licensed under a Creative Commons…».",
+   "terms_url": "https://oercommons.org/about-hubs",
+   "contact_path": "https://oercommons.org/about",
+   "compare": {
+    "performance": "صفحة HTML ~56KB",
+    "appearance": "إنجليزي · تسجيل",
+    "content": "OER Commons is a dynamic digital library and network. Explore open education resources and join our network of educators dedicated to curriculum improvement.",
+    "tools": "حساب · صفحة شروط مقروءة"
+   },
+   "partnership_value": "موارد تعليمية مفتوحة الترخيص — تغذية قسم التعليم بمحتوى قابل لإعادة الاستخدام.",
+   "id": "PS-27"
+  },
+  {
+   "region": "عالمي",
+   "name": "Project Gutenberg",
+   "url": "https://www.gutenberg.org/",
+   "offers": "أكثر من ٧٥ ألف كتاب مجاني (ملكية عامة).",
+   "site_check": "فتحت (200).",
+   "terms": "**نص صريح**: صفحة رخصة كاملة (Full Project Gutenberg License) تشرح شروط إعادة التوزيع.",
+   "terms_url": "https://www.gutenberg.org/policy/license.html",
+   "contact_path": "https://www.gutenberg.org/about/contact_information.html",
+   "compare": {
+    "performance": "صفحة HTML ~30KB",
+    "appearance": "إنجليزي · فيه بحث ظاهر",
+    "content": "Project Gutenberg is a library of over 75,000 free eBooks. Choose from ebook formats or read online. No fees, no registration, no ads.",
+    "tools": "بحث · صفحة شروط مقروءة"
+   },
+   "partnership_value": "كتب ملكية عامة — قسم الأدب بمحتوى قانوني ١٠٠٪.",
+   "id": "PS-28"
+  },
+  {
+   "region": "عالمي",
+   "name": "Class Central",
+   "url": "https://www.classcentral.com/",
+   "offers": "محرك بحث عن كورسات MOOCs من منصات متعددة.",
+   "site_check": "ردّ 403 آليًا.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "فهرس كورسات عالمية — بحث مجاني في الكورسات.",
+   "id": "PS-29"
+  },
+  {
+   "region": "عالمي",
+   "name": "DOAJ",
+   "url": "https://doaj.org/",
+   "offers": "دليل الدوريات مفتوحة الوصول.",
+   "site_check": "ردّ 403 آليًا؛ صفحة about قرئت.",
+   "terms": "**نص صريح**: «Content on this site is licensed under a Creative Commons…» في فوتر about.",
+   "terms_url": "https://doaj.org/about/",
+   "contact_path": "https://doaj.org/contact/",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "صفحة شروط مقروءة"
+   },
+   "partnership_value": "فهرس دوريات OA — مرجع للباحثين، يكمّل مكتبة الدراسات.",
+   "id": "PS-30"
+  },
+  {
+   "region": "عالمي",
+   "name": "CORE",
+   "url": "https://core.ac.uk/",
+   "offers": "أكبر مستودع أوراق بحثية مفتوحة الوصول.",
+   "site_check": "فتحت (200).",
+   "terms": "**نص صريح**: صفحة الشروط تنص على احتفاظ CORE بحقوق قواعد البيانات ومنع الاستخراج أو الكشط غير المصرح.",
+   "terms_url": "https://core.ac.uk/terms",
+   "contact_path": "https://core.ac.uk/about",
+   "compare": {
+    "performance": "صفحة HTML ~301KB",
+    "appearance": "إنجليزي · فيه بحث ظاهر",
+    "content": "The world’s largest collection of open access research papers",
+    "tools": "بحث · صفحة شروط مقروءة"
+   },
+   "partnership_value": "أوراق بحثية مفتوحة + API — مصدر للبحث العلمي (مع احترام منع الكشط).",
+   "id": "PS-31"
+  },
+  {
+   "region": "عالمي",
+   "name": "OpenAlex",
+   "url": "https://openalex.org/",
+   "offers": "فهرس أكاديمي مفتوح (نصف مليار عمل).",
+   "site_check": "فتحت (200).",
+   "terms": "**نص صريح**: «all data is CC0 — no license worries» ويمكن التخزين والعرض وإعادة التوزيع.",
+   "terms_url": "https://docs.openalex.org/how-to-use-the-api/api-overview",
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "صفحة HTML ~11KB",
+    "appearance": "إنجليزي",
+    "content": "OpenAlex indexes half a billion scholarly works, with their authors, institutions, sources and topics, and makes them free to search, analyze and reuse through",
+    "tools": "صفحة شروط مقروءة"
+   },
+   "partnership_value": "بيانات CC0 + API — أفضل مصدر بيانات أكاديمية مجاني للربط بالمكتبة.",
+   "id": "PS-32"
+  },
+  {
+   "region": "عالمي",
+   "name": "Semantic Scholar",
+   "url": "https://www.semanticscholar.org/",
+   "offers": "محرك بحث أكاديمي مدعوم بالذكاء الاصطناعي.",
+   "site_check": "فتحت (200).",
+   "terms": "لم نتحقق (صفحة الشروط/API لم تُقرأ).",
+   "terms_url": "https://www.semanticscholar.org/about",
+   "contact_path": "https://www.semanticscholar.org/about (Terms/Contact)",
+   "compare": {
+    "performance": "صفحة HTML ~178KB",
+    "appearance": "إنجليزي · فيه بحث ظاهر · تسجيل",
+    "content": "Semantic Scholar uses groundbreaking AI and engineering to understand the semantics of scientific literature to help Scholars discover relevant research.",
+    "tools": "بحث · حساب"
+   },
+   "partnership_value": "بحث أكاديمي ذكي — أداة للباحث.",
+   "id": "PS-33"
+  },
+  {
+   "region": "عالمي",
+   "name": "Zotero",
+   "url": "https://www.zotero.org/",
+   "offers": "أداة مجانية لجمع وإدارة المراجع والاقتباسات.",
+   "site_check": "فتحت (200).",
+   "terms": "**نص صريح**: شروط الخدمة تمنع استخدام «spider/robot/scraper» وتحظر الوصول غير المصرح.",
+   "terms_url": "https://www.zotero.org/support/terms/terms_of_service",
+   "contact_path": "https://www.zotero.org/support/privacy",
+   "compare": {
+    "performance": "صفحة HTML ~44KB",
+    "appearance": "إنجليزي · تسجيل",
+    "content": "Zotero is a free, easy-to-use tool to help you collect, organize, cite, and share research.",
+    "tools": "حساب · صفحة شروط مقروءة"
+   },
+   "partnership_value": "إدارة مراجع — أداة أساسية لطلبة الماجستير.",
+   "id": "PS-34"
+  },
+  {
+   "region": "عالمي",
+   "name": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/",
+   "offers": "تعلم برمجة مجاني بشهادات.",
+   "site_check": "فتحت (200).",
+   "terms": "لم نتحقق (صفحة الشروط لم تُقرأ، صفحة about تتكلم عن كون المشروع مفتوح المصدر).",
+   "terms_url": "https://www.freecodecamp.org/news/about/",
+   "contact_path": "https://www.freecodecamp.org/news/about/",
+   "compare": {
+    "performance": "صفحة HTML ~196KB",
+    "appearance": "إنجليزي · تسجيل",
+    "content": "Learn to Code for Free",
+    "tools": "حساب"
+   },
+   "partnership_value": "منهج برمجة كامل مجاني — قسم البرمجة.",
+   "id": "PS-35"
+  },
+  {
+   "region": "عالمي",
+   "name": "MDN",
+   "url": "https://developer.mozilla.org/",
+   "offers": "توثيق تقنيات الويب (Mozilla).",
+   "site_check": "فتحت (200).",
+   "terms": "**نص صريح**: «Content available under a Creative Commons license» في فوتر الموقع.",
+   "terms_url": "https://developer.mozilla.org/en-US/about",
+   "contact_path": "https://developer.mozilla.org/en-US/about",
+   "compare": {
+    "performance": "صفحة HTML ~115KB",
+    "appearance": "إنجليزي",
+    "content": "The MDN Web Docs site provides information about Open Web technologies including HTML, CSS, and APIs for both Web sites and progressive web apps.",
+    "tools": "صفحة شروط مقروءة"
+   },
+   "partnership_value": "مرجع ويب موثوق برخصة CC — قسم البرمجة.",
+   "id": "PS-36"
+  },
+  {
+   "region": "عالمي",
+   "name": "Canva",
+   "url": "https://www.canva.com/",
+   "offers": "تصميم جرافيك أونلاين (خطة مجانية).",
+   "site_check": "ردّ 403 آليًا.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "قوالب تصميم — قسم التصميم.",
+   "id": "PS-37"
+  },
+  {
+   "region": "عالمي",
+   "name": "Photopea",
+   "url": "https://www.photopea.com/",
+   "offers": "محرر صور أونلاين شبيه بفوتوشوب.",
+   "site_check": "فتحت (200).",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "صفحة HTML ~16KB",
+    "appearance": "عربي RTL",
+    "content": "Photopea Online Photo Editor lets you edit photos, apply effects, filters, add text, crop or resize pictures. Do Online Photo Editing in your browser for free!",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "محرر صور مجاني في المتصفح — قسم التصميم.",
+   "id": "PS-38"
+  },
+  {
+   "region": "عالمي",
+   "name": "Pexels",
+   "url": "https://www.pexels.com/",
+   "offers": "صور وفيديو مجانية.",
+   "site_check": "ردّ 403 آليًا.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "أصول بصرية مجانية — قسم القوالب/التصميم.",
+   "id": "PS-39"
+  },
+  {
+   "region": "عالمي",
+   "name": "Pixabay",
+   "url": "https://pixabay.com/",
+   "offers": "صور وفيديو وموسيقى مجانية.",
+   "site_check": "ردّ 403 آليًا.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "أصول بصرية وصوتية — قسم القوالب.",
+   "id": "PS-40"
+  },
+  {
+   "region": "عالمي",
+   "name": "Openverse",
+   "url": "https://openverse.org/",
+   "offers": "بحث في محتوى مرخّص CC (صور وصوت).",
+   "site_check": "ردّ 403 آليًا.",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "بحث في محتوى CC — بديل قانوني للصور.",
+   "id": "PS-41"
+  },
+  {
+   "region": "عالمي",
+   "name": "OpenLearn (Open University)",
+   "url": "https://www.open.edu/openlearn/",
+   "offers": "كورسات مفتوحة من الجامعة المفتوحة البريطانية.",
+   "site_check": "٢٨ ديسمبر: فتح ✓ — OpenLearn شغال وعنوانه ظهر صح",
+   "terms": "لم نتحقق",
+   "terms_url": null,
+   "contact_path": "غير ظاهر",
+   "compare": {
+    "performance": "لم تُقَس (الموقع لم يفتح آليًا)",
+    "appearance": "لم يُقَس",
+    "content": "لم يُقرأ وصف الموقع",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "كورسات أكاديمية مفتوحة — قسم التعليم.",
+   "id": "PS-42"
+  }
+ ],
+ "excluded": [
+  {
+   "region": "عربي",
+   "name": "منصة شمس",
+   "url": "https://shms.sa/",
+   "offers": "**الرابط لا يفتح على المنصة المقصودة**: shms.sa بيعرض حاليًا موقع شركة تعبئة وتغليف (yhpacking).",
+   "site_check": "فتح (200) لكن المحتوى موقع مختلف تمامًا.",
+   "terms": "لا ينطبق — الموقع غلط.",
+   "terms_url": null,
+   "contact_path": "service@yhpacking.net (مش جهة تعليمية)",
+   "compare": {
+    "performance": "صفحة HTML ~74KB",
+    "appearance": "عربي RTL",
+    "content": "الصفحة الرئيسية",
+    "tools": "لم يُقَس"
+   },
+   "partnership_value": "**لازم يتشال أو يتصحح قبل أي استخدام** — الرابط في المواصفة قديم/خاطئ.",
+   "excluded_reason": "الرابط shms.sa بيوصل لشركة تغليف، مش منصة تعليمية — جهة مختلفة تمامًا"
+  }
+ ],
+ "title": "قاعدة بيانات مصادر الشراكات المحتملة",
+ "recheck": {
+  "date": "2026-12-28",
+  "tried": 4,
+  "opened": 1,
+  "still_closed": 3,
+  "detail": "أعدنا فحص الأربعة اللي كانوا معلّمين «لم تفتح»: www.nafham.com فتح (العنوان «شركاء النجاح») وسجّلنا ده مع تحفّظ؛ egymoocs.nelc.edu.eg وeulc.edu.eg وmaharah.net لسه مقفولين (timeout / DNS) وسايبينهم معلّمين.",
+  "method": "tools web_fetch بتاريخ ٢٠٢٦-١٢-٢٨"
+ }
+}
