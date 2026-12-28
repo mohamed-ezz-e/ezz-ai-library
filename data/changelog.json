@@ -4,8 +4,8 @@
  "days": [
   {
    "date": "2026-12-28",
-   "count": 9,
-   "in_library": 7,
+   "count": 14,
+   "in_library": 8,
    "items": [
     {
      "id": "AI-216",
@@ -103,6 +103,39 @@
      "sec": "EDU",
      "secn": 4,
      "sub": "أدوات المعلمين",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "ENV-21",
+     "name": "كوبرنيكوس — متجر البيانات المناخية",
+     "en": "Copernicus Climate Data Store (CDS)",
+     "url": "https://cds.climate.copernicus.eu/",
+     "sec": "ENV",
+     "secn": 22,
+     "sub": "بيانات ومؤشرات",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "ENV-22",
+     "name": "جلوبال نيتشر ووتش",
+     "en": "Global Nature Watch (formerly Global Forest Watch)",
+     "url": "https://www.globalnaturewatch.org/",
+     "sec": "ENV",
+     "secn": 22,
+     "sub": "بيانات ومؤشرات",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "ENV-23",
+     "name": "أوبن إيه كيو",
+     "en": "OpenAQ",
+     "url": "https://openaq.org/",
+     "sec": "ENV",
+     "secn": 22,
+     "sub": "بيانات ومؤشرات",
      "cost": "مجاني",
      "lib": false
     }
