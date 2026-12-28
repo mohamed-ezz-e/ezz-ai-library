@@ -65,8 +65,10 @@ echo "== 16/18 every list page ships its cards in the HTML, not only in JS"
 python3 tools/prerender_lists.py --check
 echo "== 17/18 every education path count equals the cards on its page"
 python3 tools/gen_edu_paths.py --check
-echo "== 18/18 every list page carries JSON-LD built from its own cards"
+echo "== 18/19 every list page carries JSON-LD built from its own cards"
 python3 tools/gen_jsonld.py --check
+echo "== 19/19 فهرس بحث بوابة الفرص مطابق لبيانات الفرص"
+python3 tools/gen_opps_index.py --check
 echo "== حالة الروابط: كل سجل «مراجعة» أو «متوقف» ليه شارة على صفحة قسمه"
 python3 - <<'CHK'
 import glob, io, json, sys
