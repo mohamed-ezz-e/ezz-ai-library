@@ -11,7 +11,7 @@
    - الصفحات الثقيلة (تقريبًا ٤٧٠ صفحة) مش في الـprecache: بس الهيكل وصفحات
      الأقسام الرئيسية، عشان أول زيارة على نت ضعيف متبقاش تحميل كبير. */
 
-var VERSION = 'v40';
+var VERSION = 'v42';
 var SHELL = 'ezz-shell-' + VERSION;
 var RUNTIME = 'ezz-runtime-' + VERSION;
 
@@ -92,6 +92,35 @@ function staleWhileRevalidate(req, cacheName, fallback) {
   });
 }
 
+// HTML: الشبكة الأول، والكاش للاوفلاين بس.
+// قبل كده كان stale-while-revalidate، فكل زائر راجع بيشوف نسخة الزيارة اللي
+// فاتت — وكل تحديث يومي كان بيوصل بعد زيارة تانية أو مبيوصلش. محتوى بيتغير
+// كل يوم لازم يجي من الشبكة.
+function matchAny(cacheName, req, fallback) {
+  return caches.open(cacheName).then(function (c) {
+    return c.match(req).then(function (hit) {
+      if (hit) return hit;
+      return caches.open(SHELL).then(function (sh) {
+        return sh.match(req).then(function (s) {
+          if (s) return s;
+          return fallback ? c.match(fallback).then(function (f) {
+            return f || sh.match(fallback);
+          }) : undefined;
+        });
+      });
+    });
+  });
+}
+
+function networkFirst(req, cacheName, fallback) {
+  return fetch(req).then(function (res) {
+    putIn(cacheName, req, res);
+    return res;
+  }).catch(function () {
+    return matchAny(cacheName, req, fallback);
+  });
+}
+
 // الكاش الأول مع تحديث في الخلفية
 function cacheFirst(req, cacheName) {
   return caches.open(cacheName).then(function (c) {
@@ -121,7 +150,7 @@ self.addEventListener('fetch', function (e) {
     (req.headers.get('accept') || '').indexOf('text/html') !== -1;
 
   if (isHTML) {
-    e.respondWith(staleWhileRevalidate(req, RUNTIME, '/offline.html'));
+    e.respondWith(networkFirst(req, RUNTIME, '/offline.html'));
     return;
   }
   if (STATIC_RE.test(url.pathname)) {
