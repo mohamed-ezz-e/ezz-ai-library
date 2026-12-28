@@ -127,6 +127,9 @@ STEPS = [
     # صفحة الأرقام الشفافة: كل رقم من data/stats.json ومعه ملفه
     ['python3', 'tools/gen_numbers.py'],
     ['python3', 'tools/gen_numbers.py', '--check'],
+    # حارس الصفات: أي صفة بتقول حاجة (مش unknown) بلا source+evidence+checked = فشل.
+    # اتختبر على التلات حالات: سليم 0 · فاسد 1 · مش قادر يقيس 3.
+    ['python3', 'tools/check_attrs.py'],
     # نسخ الأصول في الآخر خالص: أي مولّد بعدها بيمسح ?v= من الصفحات
     ['python3', 'tools/version_assets.py', '.'],
     ['python3', 'tools/version_assets.py', '.', '--check'],

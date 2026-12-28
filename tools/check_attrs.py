@@ -5,7 +5,7 @@
 الخروج: 0 = تمام · 1 = فيه صفة بلا دليل · 3 = مش قادر أقيس (الملف مش مقروء).
 """
 import json, sys
-ATTRS = ('works_in_egypt', 'signup_required', 'card_required', 'commercial_use', 'needs_vpn')
+ATTRS = ('works_in_egypt', 'signup_required', 'commercial_use', 'needs_vpn')
 EMPTY = {'', 'unknown', 'n/a', 'na', '-', '—', 'none', 'null'}
 CANON = sys.argv[1] if len(sys.argv) > 1 else 'data/canonical.json'
 try:

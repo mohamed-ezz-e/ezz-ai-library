@@ -182,7 +182,6 @@ def page(rid, v, sec_ar, sec_slug, related):
     _ATTRS = (
         ('works_in_egypt', 'متاح في مصر'),
         ('signup_required', 'التسجيل مطلوب'),
-        ('card_required', 'البطاقة مطلوبة'),
         ('commercial_use', 'الاستخدام التجاري'),
         ('needs_vpn', 'يحتاج VPN'),
     )
