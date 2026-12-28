@@ -1,0 +1,51 @@
+/* hero-images.css — صور هيرو المكتبات — مكتبة عز */
+/* 1) الهيرو: الصورة + طبقتا تعتيم. الأرقام مقيسة، مش تخمين. */
+section.hero{
+  background-image:
+    linear-gradient(180deg, rgba(6,20,36,.68) 0%, rgba(6,20,36,.68) 50%, rgba(6,20,36,0) 68%),
+    linear-gradient(0deg, rgba(6,20,36,.65) 0%, rgba(6,20,36,.65) 22%, rgba(6,20,36,0) 34%),
+    var(--lib-hero);
+  background-size: cover, cover, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat;
+}
+/* 2) ألوان نص الهيرو: توكنز موجودة في tokens.css (كانت #93A0B1) */
+section.hero[class*="lib-"] .sub, section.hero[class*="lib-"] .stats, section.hero[class*="lib-"] .stats *{ color: var(--c-ink-200, #DDE4EE); }
+section.hero[class*="lib-"] .kicker, section.hero[class*="lib-"] .h1en{ color: var(--c-gold-300, #E7CE94); }
+/* 3) صورة كل مكتبة */
+.hero.lib-ai{ --lib-hero: url("/img/lib-ai-hero.jpg"); }
+.hero.lib-islamic{ --lib-hero: url("/img/lib-islamic-hero.jpg"); }
+.hero.lib-opps{ --lib-hero: url("/img/lib-opps-hero.jpg"); }
+.hero.lib-dev{ --lib-hero: url("/img/lib-dev-hero.jpg"); }
+.hero.lib-education{ --lib-hero: url("/img/lib-education-hero.jpg"); }
+.hero.lib-lit{ --lib-hero: url("/img/lib-lit-hero.jpg"); }
+.hero.lib-design{ --lib-hero: url("/img/lib-design-hero.jpg"); }
+.hero.lib-research{ --lib-hero: url("/img/lib-research-hero.jpg"); }
+.hero.lib-earn{ --lib-hero: url("/img/lib-earn-hero.jpg"); }
+.hero.lib-lang{ --lib-hero: url("/img/lib-lang-hero.jpg"); }
+.hero.lib-mgmt{ --lib-hero: url("/img/lib-mgmt-hero.jpg"); }
+.hero.lib-mkt{ --lib-hero: url("/img/lib-mkt-hero.jpg"); }
+.hero.lib-templates{ --lib-hero: url("/img/lib-templates-hero.jpg"); }
+.hero.lib-eng{ --lib-hero: url("/img/lib-eng-hero.jpg"); }
+.hero.lib-selfdev{ --lib-hero: url("/img/lib-selfdev-hero.jpg"); }
+.hero.lib-laws{ --lib-hero: url("/img/lib-laws-hero.jpg"); }
+.hero.lib-life{ --lib-hero: url("/img/lib-life-hero.jpg"); }
+@media (max-width:640px){
+  .hero.lib-ai{ --lib-hero: url("/img/lib-ai-hero-mobile.jpg"); }
+  .hero.lib-islamic{ --lib-hero: url("/img/lib-islamic-hero-mobile.jpg"); }
+  .hero.lib-opps{ --lib-hero: url("/img/lib-opps-hero-mobile.jpg"); }
+  .hero.lib-dev{ --lib-hero: url("/img/lib-dev-hero-mobile.jpg"); }
+  .hero.lib-education{ --lib-hero: url("/img/lib-education-hero-mobile.jpg"); }
+  .hero.lib-lit{ --lib-hero: url("/img/lib-lit-hero-mobile.jpg"); }
+  .hero.lib-design{ --lib-hero: url("/img/lib-design-hero-mobile.jpg"); }
+  .hero.lib-research{ --lib-hero: url("/img/lib-research-hero-mobile.jpg"); }
+  .hero.lib-earn{ --lib-hero: url("/img/lib-earn-hero-mobile.jpg"); }
+  .hero.lib-lang{ --lib-hero: url("/img/lib-lang-hero-mobile.jpg"); }
+  .hero.lib-mgmt{ --lib-hero: url("/img/lib-mgmt-hero-mobile.jpg"); }
+  .hero.lib-mkt{ --lib-hero: url("/img/lib-mkt-hero-mobile.jpg"); }
+  .hero.lib-templates{ --lib-hero: url("/img/lib-templates-hero-mobile.jpg"); }
+  .hero.lib-eng{ --lib-hero: url("/img/lib-eng-hero-mobile.jpg"); }
+  .hero.lib-selfdev{ --lib-hero: url("/img/lib-selfdev-hero-mobile.jpg"); }
+  .hero.lib-laws{ --lib-hero: url("/img/lib-laws-hero-mobile.jpg"); }
+  .hero.lib-life{ --lib-hero: url("/img/lib-life-hero-mobile.jpg"); }
+}
