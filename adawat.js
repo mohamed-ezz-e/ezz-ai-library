@@ -18,20 +18,29 @@
   var STAMP_AR = 'مكتبة عز للذكاء الاصطناعي';
   var STAMP_URL = 'ezz-library.pages.dev';
   function stampImage(canvas, w, h) {
-    var pad = Math.max(18, Math.round(w * 0.012));
-    var lineH = Math.max(20, Math.round(Math.min(w, h) * 0.030));
+    /* الخط نسبي لعرض الصورة **النهائي** (بعد التصغير) — ١.٨٪ بحد أدنى ١١ وحد أقصى ٢٨ بكسل.
+       سبب النسبية (قرار main ٢٠٢٦-١٢-٢٨): ١١px ثابت على صورة ٤٠٠٠px = ٠.٢٧٪ من العرض،
+       يعني الختم موجود على الورق ومش موجود في الحقيقة. */
+    var fontPx = Math.min(28, Math.max(11, Math.round(w * 0.018)));
     var out = document.createElement('canvas');
-    out.width = w; out.height = h + lineH + pad;
+    out.width = w; out.height = h + Math.max(24, Math.round(fontPx * 2.2));
     var g = out.getContext('2d');
     g.fillStyle = '#ffffff';
     g.fillRect(0, 0, out.width, out.height);
     g.drawImage(canvas, 0, 0);
     g.fillStyle = '#5b6b80';
-    g.font = Math.max(11, Math.round(lineH * 0.52)) + 'px system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.direction = 'rtl';
-    g.fillText(STAMP_AR + ' · ' + STAMP_URL, out.width / 2, h + pad / 2 + lineH / 2);
+    var line = STAMP_AR + ' · ' + STAMP_URL;
+    /* الصور الضيقة جدًا: نصغر لحد ما السطر يدخل كامل بدل ما يتقص. */
+    g.font = fontPx + 'px system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif';
+    while (fontPx > 9 && g.measureText(line).width > w * 0.96) {
+      fontPx -= 1;
+      g.font = fontPx + 'px system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif';
+    }
+    var stripH = out.height - h;
+    g.fillText(line, out.width / 2, h + stripH / 2);
     return out;
   }
   function stampPng(cb) {
