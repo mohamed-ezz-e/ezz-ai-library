@@ -139,6 +139,7 @@ function shareBlock(name, url) {
       '<div class="tags"><span class="tag ' + free + '">' + esc(r.f) + '</span>' +
       (r.r ? '<span class="tag sign">يحتاج تسجيل</span>' : '<span class="tag">بدون تسجيل</span>') +
       '<span class="tag">' + esc(r.t) + '</span><span class="tag">' + esc(r.l) + '</span>' +
+      (r.lic ? '<a class="tag" href="' + esc(r.licu) + '" target="_blank" rel="noopener noreferrer nofollow" title="الترخيص متحقق من مصدره">الترخيص: ' + esc(r.lic) + '</a>' : '') +
       (r.hot ? '<span class="tag hot">مميز</span>' : '') + '</div>' +
       (r.ff ? '<div class="ffacts">' +
         '<b>المجاني فعليًا:</b> ' + esc(r.ff.free || '') +

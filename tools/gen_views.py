@@ -30,6 +30,10 @@ def library_records(canon):
         for k in ('terms', 'notes'):
             if cat.get(k) and not rec.get(k):
                 rec[k] = cat[k]
+        # الترخيص بينزل البطاقة بس لما يكون SPDX متحقق من مصدره — مش أي رمز حالة
+        if cat.get('license') and cat.get('license_url'):
+            rec['lic'] = cat['license']
+            rec['licu'] = cat['license_url']
         out.append(rec)
     return out
 
