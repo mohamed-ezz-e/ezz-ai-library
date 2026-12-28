@@ -105,6 +105,20 @@
       panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') close(); });
     }
 
+    // التحديد (aria-current) على الصفحة الحالية بس — مش موروث من شريط الصفحة القديم
+    var norm = function (p) {
+      return (p || '/').replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+    };
+    var here = norm(location.pathname);
+    order.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('#') > -1) { a.removeAttribute('aria-current'); return; }
+      var path;
+      try { path = new URL(a.href, location.href).pathname; } catch (e) { return; }
+      if (norm(path) === here) { a.setAttribute('aria-current', 'page'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+
     nav.textContent = '';
     nav.appendChild(frag);
     nav.setAttribute('data-hdr3', '1');
