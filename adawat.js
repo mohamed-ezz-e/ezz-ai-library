@@ -18,10 +18,12 @@
   var STAMP_AR = 'مكتبة عز للذكاء الاصطناعي';
   var STAMP_URL = 'ezz-library.pages.dev';
   function stampImage(canvas, w, h) {
-    /* الخط نسبي لعرض الصورة **النهائي** (بعد التصغير) — ١.٨٪ بحد أدنى ١١ وحد أقصى ٢٨ بكسل.
+    /* الخط نسبي لعرض الصورة **النهائي** (بعد التصغير) — ١.٨٪ بحد أدنى ١١ بكسل، ومن غير حد أقصى.
        سبب النسبية (قرار main ٢٠٢٦-١٢-٢٨): ١١px ثابت على صورة ٤٠٠٠px = ٠.٢٧٪ من العرض،
-       يعني الختم موجود على الورق ومش موجود في الحقيقة. */
-    var fontPx = Math.min(28, Math.max(11, Math.round(w * 0.018)));
+       يعني الختم موجود على الورق ومش موجود في الحقيقة.
+       وسيب الحد الأقصى بعيد (قرار main ٢٠٢٦-١٢-٢٨): صورة ٣٠٠٠px بحد ٢٨px = ٠.٩٣٪، ولما
+       الصورة تتصغّر للنشر (١٠٨٠px) الخط يبقى ١٠px ويختفي — والختم غرضه الانتشار. */
+    var fontPx = Math.max(11, Math.round(w * 0.018));
     var out = document.createElement('canvas');
     out.width = w; out.height = h + Math.max(24, Math.round(fontPx * 2.2));
     var g = out.getContext('2d');
