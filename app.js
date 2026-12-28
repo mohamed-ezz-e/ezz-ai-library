@@ -78,7 +78,7 @@ function shareBlock(name, url) {
 
   /* ---------- language ---------- */
   var I18N = {
-    skip: 'Skip to content', brand: 'مكتبة عز للذكاء الاصطناعي', brandSub: 'Ezz Digital Library with AI',
+    skip: 'Skip to content', brand: 'Ezz Digital Library with AI', brandSub: '',
     nav0: 'Home', nav1: 'Libraries', nav2: 'Newest', navNew: "What's new", navIsl: "Islamic Library", nav3: 'Favorites', nav4: 'About', navWhy: 'Why Ezz', navCompare: 'Compare', navOpps: 'Opportunities', navCatalog: 'Full catalog', navLaws: 'Laws', navEdu: 'Educational library', navFav: 'Favorites ', navLibs: 'Explore libraries', navSearchAll: 'Full search', navPaths: 'Learning paths', navMore: 'More',
     footTag: 'Knowledge is power.. and AI is your gateway to the future.',
     footSections: 'Library sections', footLinks: 'Links', search: 'Search', newest: 'Newest',
@@ -86,7 +86,7 @@ function shareBlock(name, url) {
     lastUpdate: 'Links last checked',
     footDesc: 'An Arabic digital library of real, free resources across specialist libraries and sections, with links verified regularly.',
     kicker: 'Arabic digital library · completely free',
-    h1: 'مكتبة <span>عز</span> للذكاء الاصطناعي', tagline: 'Knowledge is available to everyone',
+    h1: 'Ezz Digital Library with AI', tagline: 'Knowledge is available to everyone',
     heroSub: 'Knowledge is power, and AI is your gateway to the future. Real resources and verified links across specialist libraries and gateways, on phone or desktop.',
     searchBtn: 'Search', heroSuggest: 'Suggest a resource or report a link',
     heroExplore: 'Explore the libraries', heroStart: 'Start your learning journey',
