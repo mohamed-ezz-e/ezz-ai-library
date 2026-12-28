@@ -5,6 +5,7 @@
   var DICT = {
   skip: 'Skip to content',
   brand: 'Ezz Digital Library with AI',
+  heroFree: 'Free of charge · no subscription, no fees',
   brandSub: '',
   nav0: 'Home',
   nav1: 'Libraries',

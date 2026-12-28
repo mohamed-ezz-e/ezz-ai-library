@@ -78,7 +78,7 @@ function shareBlock(name, url) {
 
   /* ---------- language ---------- */
   var I18N = {
-    skip: 'Skip to content', brand: 'Ezz Digital Library with AI', brandSub: '',
+    skip: 'Skip to content', brand: 'Ezz Digital Library with AI', brandSub: '', heroFree: 'Free of charge · no subscription, no fees',
     nav0: 'Home', nav1: 'Libraries', nav2: 'Newest', navNew: "What's new", navIsl: "Islamic Library", nav3: 'Favorites', nav4: 'About', navWhy: 'Why Ezz', navCompare: 'Compare', navOpps: 'Opportunities', navCatalog: 'Full catalog', navLaws: 'Laws', navEdu: 'Educational library', navFav: 'Favorites ', navLibs: 'Explore libraries', navSearchAll: 'Full search', navPaths: 'Learning paths', navMore: 'More',
     footTag: 'Knowledge is power.. and AI is your gateway to the future.',
     footSections: 'Library sections', footLinks: 'Links', search: 'Search', newest: 'Newest',

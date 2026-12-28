@@ -198,3 +198,12 @@ html[lang="en"] .h1en{display:none}
 .scard li a{font-family:inherit;font-weight:var(--grp-item-weight);font-size:var(--grp-item-fs)}
 .scard ul{line-height:1.5}
 .scard li{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}
+
+/* «مجانية بالكامل»: سطر نصي حقيقي تحت الشعار، تباين عالي على ٣٩٠ — محمد مش شايف البيل الصغير */
+.hero-free{display:inline-block;margin:var(--sp-2) 0 var(--sp-3);padding:var(--sp-2) var(--sp-4);
+  border-radius:var(--r-pill,999px);background:var(--gold-2);color:var(--c-navy-900);
+  font-family:var(--font-ar);font-size:var(--fs-16);font-weight:800;line-height:1.4}
+@media (min-width:768px){.hero-free{font-size:var(--fs-18)}}
+
+/* اسم واحد مرة واحدة: العنوان الفرعي الإنجليزي مخفي في العربي والإنجليزي */
+body .h1en{display:none !important}
