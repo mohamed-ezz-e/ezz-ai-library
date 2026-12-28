@@ -127,6 +127,7 @@ def main(root):
     # الشارات على صفحات الأقسام بتتحسب على كل السجلات (سجل بلا رابط خارجي ممكن يكون
     # نصّه لسه مش منشور، فبياخد شارة «قيد المراجعة» برضه).
     link_all = collections.Counter(r.get('status3') for r in cat_recs)
+    no_url = collections.Counter(r.get('status3') for r in cat_recs if not is_external(r))
     cost = collections.Counter(r.get('cost') for r in cat_recs)
     # التصنيف المشتق من الدليل (cost_class) منفصل عن الحقل الخام (cost).
     cost_class = collections.Counter(str(r.get('cost_class') or 'unknown') for r in cat_recs)
@@ -153,11 +154,22 @@ def main(root):
         "links_down": link.get('down', 0),
         "link_ok_ratio": (int(100.0 * link.get('works', 0) / len(url_recs)) if url_recs else 0),
         "link_no_url": len(cat_recs) - len(url_recs),
+        # الـ٣٥ اللي بلا رابط خارجي مش «حالة مجهولة» — حالتهم معروفة
+        # (works/review) لكن مفيش رابط خارجي يتفحص. بنفصلهم بنوعهم عشان
+        # الجمع يقفل: works + review + recheck + down + no_url = records.
+        "link_no_url_works": no_url.get('works', 0),
+        "link_no_url_review": no_url.get('review', 0),
+        # بادج البطاقة على كل السجلات، وlink_* على اللي ليه رابط خارجي — نفس
+        # الحقل (status3) ومساحة مختلفة، والفرق مكتوب صريح عشان محدش يجمعهم.
         "review_badges": link_all.get('review', 0),
+        "review_badges_basis": "كل السجلات (%d) — بادج على البطاقة" % len(cat_recs),
+        "link_review_basis": "السجلات اللي ليها رابط خارجي (%d) — نتيجة فحص" % len(url_recs),
         "recheck_badges": link_all.get('recheck', 0),
         "down_badges": link_all.get('down', 0),
         "link_basis": ("الروابط الخارجية بس: %d سجل من %d رابطهم يبدأ بـhttp؛ و%d سجل رابطه داخلي أو بلا رابط، "
-                       "فمش داخلين في أي نسبة روابط." % (len(url_recs), len(cat_recs), len(cat_recs) - len(url_recs))),
+                       "فمش داخلين في أي نسبة روابط. "
+                       "link_* = على السجلات اللي ليها رابط خارجي · *_badges = على كل السجلات."
+                       % (len(url_recs), len(cat_recs), len(cat_recs) - len(url_recs))),
         "cost_free": cost.get('free', 0),
         "cost_free_partial": cost.get('free_partial', 0),
         "cost_paid": cost.get('paid', 0),
@@ -215,6 +227,16 @@ def main(root):
     lib_only = sum(1 for e in canon['entries'] if e['match'] == 'none')
     lib_links = {norm(r.get('u')) for r in lib_recs if r.get('u')}
     cat_links = {norm(r.get('url')) for r in cat_recs if r.get('url')}
+    # الجمع لازم يقفل: كل سجل إما له رابط خارجي (وحالته واحدة من أربع) أو بلا
+    # رابط خارجي. لو ماقفلش، رقمين هيتناقضوا على الصفحة ومحدش هيعرف ليه.
+    _c = out['catalog']
+    _sum = (_c['link_works'] + _c['link_review'] + _c['link_recheck']
+            + _c['link_down'] + _c['link_no_url'])
+    if _sum != _c['records']:
+        sys.exit('ERROR: link buckets do not close: %d + %d + %d + %d + %d = %d, records = %d'
+                 % (_c['link_works'], _c['link_review'], _c['link_recheck'],
+                    _c['link_down'], _c['link_no_url'], _sum, _c['records']))
+
     out['reconcile'] = {
         "library_resources": len(lib_recs),
         "catalog_records": len(cat_recs),

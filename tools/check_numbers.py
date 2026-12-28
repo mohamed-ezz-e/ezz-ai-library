@@ -64,6 +64,13 @@ def check_internal(stats, problems):
             problems.append('stats.json: مجموع تفصيل المكتبات %d ≠ libraries.count %s' % (n, libs.get('count')))
         if r != libs.get('resources'):
             problems.append('stats.json: مجموع موارد التفصيل %d ≠ libraries.resources %s' % (r, libs.get('resources')))
+    cat = stats.get('catalog') or {}
+    if cat.get('records'):
+        s2 = (cat.get('link_works', 0) + cat.get('link_review', 0) + cat.get('link_recheck', 0)
+              + cat.get('link_down', 0) + cat.get('link_no_url', 0))
+        if s2 != cat['records']:
+            problems.append('stats.json: مساحات الروابط مش مقفولة: %d ≠ records %d'
+                            % (s2, cat['records']))
     for key in ('libraries.count', 'libraries.resources', 'catalog.records'):
         if '.' not in key:
             continue
