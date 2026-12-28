@@ -87,41 +87,60 @@
 
   var input = box.querySelector('input');
   var status = box.querySelector('.libsearch-status');
+
+  /* البحث بقى مصدر واحد: بنحسب المطابقات هنا، وapp.js بيطبّقها مع الفلاتر
+     عشان سطر «عدد الموارد» يفضل صح. لو app.js مش موجود (زى opps) بنفلتر هنا. */
+  var matchSet = null;
+  var LS = {
+    q: '',
+    has: function (el) { return !matchSet ? true : matchSet.indexOf(el) > -1; },
+    clear: function () { input.value = ''; set(''); }
+  };
+  window.EzzLibSearch = LS;
+
   var cardsAll = null;
   function allCards() {
     if (!cardsAll) cardsAll = Array.prototype.slice.call(grid.querySelectorAll('.rcard'));
     return cardsAll;
   }
-  function apply(q) {
-    var res = search(q);
-    var all = allCards();
-    if (res === null) {
-      all.forEach(function (c) { c.hidden = false; });
-      status.hidden = true; status.textContent = '';
-      return;
-    }
-    var keep = {};
-    res.forEach(function (r) { keep[r.it.el.dataset.id || r.it.name] = 1; });
+  function selfFilter() {
     var shown = 0;
-    all.forEach(function (c) {
-      var k = c.dataset.id || '';
-      var ok = res.some(function (r) { return r.it.el === c; });
-      c.hidden = !ok;
-      if (ok) shown++;
+    allCards().forEach(function (c) {
+      var ok = !matchSet ? true : matchSet.indexOf(c) > -1;
+      c.hidden = !ok; if (ok) shown++;
     });
-    status.hidden = false;
-    status.textContent = shown ? ('نتائج البحث داخل ' + LIB + ': ' + shown) : ('مفيش نتائج داخل ' + LIB + ' عن «' + q + '»');
-    if (keep) { /* لا شيء */ }
+    var cl = document.getElementById('countLine');
+    if (cl) cl.textContent = 'عدد الموارد: ' + shown;
+    var em = document.getElementById('empty');
+    if (em) em.hidden = shown !== 0;
   }
+
+  function set(q) {
+    var res = search(q);
+    LS.q = (q || '').trim();
+    matchSet = null;
+    if (res === null) {
+      status.hidden = true; status.textContent = '';
+    } else {
+      matchSet = res.map(function (r) { return r.it.el; });
+      status.hidden = false;
+      status.textContent = res.length
+        ? ('نتائج البحث داخل ' + LIB + ': ' + res.length)
+        : ('مفيش نتائج داخل ' + LIB + ' عن «' + q + '»');
+    }
+    if (window.EzzLibFilterActive) document.dispatchEvent(new Event('ezzlibq'));
+    else selfFilter();
+  }
+
   var tmr = null;
   input.addEventListener('input', function () {
     clearTimeout(tmr);
     var v = input.value;
-    tmr = setTimeout(function () { apply(v); }, 120);
+    tmr = setTimeout(function () { set(v); }, 120);
   });
   box.querySelector('form').addEventListener('submit', function (e) {
-    e.preventDefault(); clearTimeout(tmr); apply(input.value);
-    var first = grid.querySelector('.rcard:not([hidden])');
+    e.preventDefault(); clearTimeout(tmr); set(input.value);
+    var first = allCards().filter(function (c) { return !c.hidden; })[0];
     if (first && input.value.trim()) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
 
