@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""يترجم أي تاريخ ظاهر باللاتيني في صفحات HTML لصيغة الموقع (أرقام عربية).
+
+  python3 tools/localize_dates.py .          # يصلّح
+  python3 tools/localize_dates.py . --check  # يفشل لو فيه تاريخ لاتيني ظاهر
+
+السبب (٢٨ ديسمبر ٢٠٢٦): المولّدات (gen_islamic / gen_life / gen_lit /
+gen_team_page) بتطبع الحقل زي ما هو في الداتا، والداتا بقت ISO لاتيني
+(2026-12-18) بعد دفعة البيانات اليومية — فـ٤٠ صفحة رجعت لتاريخ لاتيني مع كل
+chain، والبوابة check_date_formats.py كانت بتمسكها **بعد** ما المخرج يبوظ.
+
+القاعدة: الداتا تفضل ISO (للماكينات)، والعرض يتترجم. الملف ده خطوة في
+السلسلة بعد كل المولّدات، وقبل بوابة الصيغة — فمفيش مولّد جديد يقدر يفلت.
+
+مش بنلمس: attributes (datetime=/content=) · <script> · <style> · JSON-LD ·
+ولا نص جنبه «كما ورد في الأصل» (تاريخ مقتبس من نص قانوني بيفضل زي ما هو).
+"""
+import os
+import re
+import sys
+
+AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+ISO = re.compile(r'(?<![\d٠-٩])(20\d{2})-(\d{1,2})-(\d{1,2})(?![\d])')
+SKIP_DIRS = {'.git', 'node_modules', 'pagefind', 'tools', 'img', 'fonts', 'data'}
+HIDDEN = re.compile(r'<(script|style)\b[^>]*>.*?</\1>', re.S | re.I)
+TAG = re.compile(r'<[^>]+>')
+QUOTED = 'كما ورد في الأصل'
+
+
+def translate_text(txt):
+    if QUOTED in txt:
+        return txt, 0
+    n = 0
+
+    def rep(m):
+        nonlocal n
+        y = int(m.group(1))
+        if not (1900 <= y <= 2026):
+            return m.group(0)
+        n += 1
+        return m.group(0).translate(AR)
+
+    return ISO.sub(rep, txt), n
+
+
+def process(html):
+    """يشتغل على أجزاء النص الظاهر بس (بره الوسوم والسكربتات)."""
+    total = 0
+    out = []
+    pos = 0
+    # نقسّم لـ: وسم / سكربت / نص
+    for m in re.finditer(r'<(script|style)\b[^>]*>.*?</\1>|<[^>]+>', html, re.S | re.I):
+        chunk = html[pos:m.start()]
+        new, n = translate_text(chunk)
+        total += n
+        out.append(new)
+        out.append(m.group(0))
+        pos = m.end()
+    tail, n = translate_text(html[pos:])
+    total += n
+    out.append(tail)
+    return ''.join(out), total
+
+
+def main(argv):
+    root = argv[1] if len(argv) > 1 and not argv[1].startswith('--') else '.'
+    check = '--check' in argv
+    changed = files = 0
+    for base, dirs, names in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for name in names:
+            if not name.endswith('.html'):
+                continue
+            p = os.path.join(base, name)
+            try:
+                s = open(p, encoding='utf-8').read()
+            except (OSError, UnicodeDecodeError):
+                continue
+            new, n = process(s)
+            if not n:
+                continue
+            files += 1
+            changed += n
+            if check:
+                print('DATE %s: %d تاريخ لاتيني ظاهر' % (os.path.relpath(p, root), n))
+            else:
+                open(p, 'w', encoding='utf-8').write(new)
+    if check:
+        if files:
+            print('FAIL: %d صفحة فيها تاريخ لاتيني ظاهر — شغّل: python3 tools/localize_dates.py .' % files)
+            return 1
+        print('OK: مفيش تاريخ لاتيني ظاهر في أي صفحة')
+        return 0
+    print('localize_dates: %d تاريخ في %d صفحة' % (changed, files))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))
