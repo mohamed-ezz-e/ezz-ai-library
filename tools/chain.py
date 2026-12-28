@@ -17,6 +17,9 @@ STEPS = [
     # ومكانهم .github/workflows/evidence-refresh.yml عشان 429 مايوقفش النشر.
     ['python3', 'tools/free_terms.py', '.', '--backfill-unknown'],
     ['python3', 'tools/gen_free_alt.py'],
+    # جسر دليل الأرشيف → زر «نسخة مؤرشفة» (قبل gen_views عشان البطاقة تطلع بيه)
+    ['python3', 'tools/link_archive_evidence.py', '.'],
+    ['python3', 'tools/link_archive_evidence.py', '.', '--check'],
     ['python3', 'tools/gen_views.py', '.'],
     ['python3', 'tools/build_stats.py', '.'],
     ['python3', 'tools/apply_stats.py', '.'],
