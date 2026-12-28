@@ -47,6 +47,11 @@ jobs:
       - name: Sync with main before generating
         run: git pull --rebase --autostash origin main
 
+      # بوابة ختم التحميل بتقرا الـPDF بـpdftotext، والرنر مافهوش poppler.
+      # من غير السطر ده البوابة بتفشل كل ساعة وتوقف نشر السلوت كله.
+      - name: Install poppler for the PDF stamp check
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
       - name: What is queued
         run: python3 tools/queue_promote.py --status
 

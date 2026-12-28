@@ -79,7 +79,13 @@ def main(argv):
     problems = []
     check_internal(stats, problems)
 
-    pages = sorted(glob.glob(os.path.join(root, '*.html')))
+    pages = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in ('.git', 'node_modules', '__pycache__')]
+        for name in filenames:
+            if name.endswith('.html'):
+                pages.append(os.path.join(dirpath, name))
+    pages.sort()
     checked = 0
     for path in pages:
         with io.open(path, encoding='utf-8') as f:
