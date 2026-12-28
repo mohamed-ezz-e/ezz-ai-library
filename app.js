@@ -132,7 +132,8 @@ function shareBlock(name, url) {
     return '<article class="rcard" data-id="' + esc(r.id) + '"' +
       ' data-name="' + esc(norm(r.n + ' ' + r.e + ' ' + r.d)) + '"' +
       ' data-sub="' + esc(r.c) + '" data-free="' + esc(r.f) + '" data-sign="' + (r.r ? 1 : 0) + '"' +
-      ' data-lang="' + esc(r.l) + '" data-type="' + esc(r.t) + '">' +
+      ' data-lang="' + esc(r.l) + '" data-type="' + esc(r.t) + '"' +
+      ' data-host="' + esc(hostOf(r.u)) + '">' +
       '<div class="rcard-top"><h3 data-ar="' + esc(r.n) + '" data-en="' + esc(r.e) + '">' + esc(n) + '<small>' + esc(sub) + '</small></h3></div>' +
       '<p>' + esc(r.d) + '</p>' +
       '<div class="tags"><span class="tag ' + free + '">' + esc(r.f) + '</span>' +
@@ -153,6 +154,11 @@ function shareBlock(name, url) {
       (r.arch ? '<a class="btn btn-arch" href="' + esc(r.arch) + '" target="_blank" rel="noopener noreferrer" title="نسخة محفوظة على أرشيف الإنترنت">نسخة مؤرشفة</a>' : '') +
       shareBlock(r.n, r.id ? (location.origin + '/r/' + r.id) : (location.origin + location.pathname)) +
       '<button class="fav" type="button" aria-pressed="' + (isFav(r.id) ? 'true' : 'false') + '" aria-label="إضافة للمفضلة" data-fav="' + esc(r.id) + '">★</button></div></article>';
+  }
+
+  /* «المصدر (النطاق)»: النطاق من رابط المورد نفسه. مش «ناشر» — إحنا مش بنعرف الناشر. */
+  function hostOf(u) {
+    try { return new URL(u, location.href).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
   }
 
   function renderCards(el, list) {
@@ -195,7 +201,7 @@ function shareBlock(name, url) {
       if (t.indexOf('إنجليز') === 0 || t.indexOf('انجليز') === 0) return 'إنجليزي';
       return t || 'متعدد';
     }
-    var st = { q: '', sub: '', free: '', sign: '', lang: '', type: '' };
+    var st = { q: '', sub: '', free: '', sign: '', lang: '', type: '', host: '' };
     function apply() {
       var q = norm(st.q), shown = 0;
       $$('.rcard', grid).forEach(function (c) {
@@ -206,6 +212,7 @@ function shareBlock(name, url) {
         if (ok && st.free && c.getAttribute('data-free') !== st.free) ok = false;
         if (ok && st.sign !== '' && c.getAttribute('data-sign') !== st.sign) ok = false;
         if (ok && st.type && (c.getAttribute('data-type') || '') !== st.type) ok = false;
+        if (ok && st.host && (c.getAttribute('data-host') || '') !== st.host) ok = false;
         if (ok && st.lang && langOf(c.getAttribute('data-lang')) !== st.lang) ok = false;
         if (ok && window.EzzLibSearch && window.EzzLibSearch.q && !window.EzzLibSearch.has(c)) ok = false;
         c.hidden = !ok; if (ok) shown++;
@@ -234,14 +241,35 @@ function shareBlock(name, url) {
       }
     }
     if (ftype) ftype.addEventListener('change', function () { st.type = ftype.value; apply(); });
+
+    var fhost = $('#fhost');
+    if (!fhost && filtersBox) {
+      var hc = {};
+      items.forEach(function (r) { var h = hostOf(r.u); if (h) hc[h] = (hc[h] || 0) + 1; });
+      var hosts = Object.keys(hc).filter(function (h) { return hc[h] > 1; })
+        .sort(function (a, b) { return hc[b] - hc[a]; }).slice(0, 20);
+      if (hosts.length) {
+        fhost = document.createElement('select');
+        fhost.id = 'fhost';
+        fhost.setAttribute('aria-label', 'المصدر (النطاق)');
+        fhost.innerHTML = '<option value="">المصدر: الكل</option>' +
+          hosts.map(function (h) {
+            return '<option value="' + esc(h) + '">' + esc(h) + ' (' + hc[h] + ')</option>';
+          }).join('');
+        var rb = $('#freset');
+        if (rb && rb.parentNode === filtersBox) filtersBox.insertBefore(fhost, rb);
+        else filtersBox.appendChild(fhost);
+      }
+    }
+    if (fhost) fhost.addEventListener('change', function () { st.host = fhost.value; apply(); });
     var fq = $('#fq'); if (fq) fq.addEventListener('input', function () { st.q = fq.value; apply(); });
     var ff = $('#ffree'); if (ff) ff.addEventListener('change', function () { st.free = ff.value; apply(); });
     var fs = $('#fsign'); if (fs) fs.addEventListener('change', function () { st.sign = fs.value; apply(); });
     var fl = $('#flang'); if (fl) fl.addEventListener('change', function () { st.lang = fl.value; apply(); });
     var fr = $('#freset'); if (fr) fr.addEventListener('click', function () {
-      st = { q: '', sub: '', free: '', sign: '', lang: '', type: '' };
+      st = { q: '', sub: '', free: '', sign: '', lang: '', type: '', host: '' };
       if (fq) fq.value = ''; if (ff) ff.value = ''; if (fs) fs.value = ''; if (fl) fl.value = '';
-      if (ftype) ftype.value = '';
+      if (ftype) ftype.value = ''; if (fhost) fhost.value = '';
       if (window.EzzLibSearch && window.EzzLibSearch.clear) window.EzzLibSearch.clear();
       $$('#chips .chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-sub') === '' ? 'true' : 'false'); });
       apply();
