@@ -32,4 +32,7 @@ python3 tools/check_cost_evidence.py .
 python3 tools/check_date_formats.py .
 # بوابة حقول البطاقة: قيمة من غير جملة+لينك+تاريخ = FAIL (القيم القديمة مجمّدة).
 python3 tools/check_attr_evidence.py .
+# بوابة التمرير الأفقي: بتشيل overflow-x:clip مؤقتًا وتقيس الحقيقة على ٣٢٠ و٣٩٠.
+# الـclip للزائر، والبوابة تشوف اللي وراه (قرار main ٢٨ ديسمبر).
+python3 tools/check_overflow.py .
 bash tools/check_canonical.sh

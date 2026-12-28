@@ -76,7 +76,7 @@ CSS = """@import url("../tokens.css");
 .tag.gold{background:var(--c-amber-100);color:var(--warning)}
 .tag.warn{background:var(--c-red-100);color:var(--c-red-700)}
 .src-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:var(--bw-1) dashed var(--c-ink-150);flex-wrap:wrap}
-.src-foot a{color:var(--c-info-700);font-weight:700;font-size:var(--fs-14);direction:ltr;text-decoration:none}
+.src-foot a{color:var(--c-info-700);font-weight:700;font-size:var(--fs-14);direction:ltr;text-decoration:none;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
 .src-foot a:hover{text-decoration:underline}
 .src-foot .chk{font-size:var(--fs-12);color:var(--c-ink-500)}
 .reader{background:var(--bg-surface);border:var(--bw-1) solid var(--c-ink-150);border-radius:var(--r-2xl);padding:var(--sp-5);margin:0 0 var(--sp-4)}
