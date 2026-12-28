@@ -102,10 +102,38 @@ def main():
         if dead:
             fail('sitemap.xml فيه %d لينك لصفحة مش موجودة (أول ٥: %s)'
                  % (len(dead), ', '.join(dead[:5])))
-        if '/search-advanced' not in locs:
-            fail('sitemap.xml ناقص /search-advanced')
-        if not dead and '/search-advanced' in locs:
-            ok('sitemap.xml: %d لينك، كلهم لصفحات موجودة، وفيه search-advanced' % len(locs))
+        # القاعدة مشروطة بالـnoindex، مش قائمة أسماء ثابتة: صفحة عليها noindex
+        # لازم تكون **برّه** الـsitemap، ومن غير noindex لازم تكون **جوّه**.
+        # (القائمة الثابتة كانت بتكسر البوابة كل مرة نضيف noindex لصفحة.)
+        indexed = []
+        for base, dirs, files in os.walk('.'):
+            dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'pagefind',
+                                                    'tools', 'data', 'img', 'fonts')]
+            for f in files:
+                if not f.endswith('.html') or f.startswith('google'):
+                    continue
+                if '/admin' in base or f == 'admin.html':
+                    continue   # صفحات إدارة: برّه الـsitemap بحكم الوظيفة
+                fp = os.path.join(base, f)
+                s_html = open(fp, encoding='utf-8', errors='ignore').read()
+                if 'noindex' in s_html:
+                    continue
+                rel = os.path.relpath(fp, '.').replace(os.sep, '/')
+                url = '/' + rel[:-5] if rel.endswith('index.html') is False else '/' + rel[:-10]
+                if rel == 'index.html':
+                    url = '/'
+                elif rel.endswith('/index.html'):
+                    url = '/' + rel[:-10]
+                indexed.append(url.rstrip('/') or '/')
+        loc_paths = set(l.replace('https://ezz-library.pages.dev', '').rstrip('/') or '/' for l in locs)
+        missing = [u for u in indexed if u not in loc_paths and u + '/' not in loc_paths]
+        extra = [l for l in loc_paths if l not in indexed]
+        if missing:
+            fail('sitemap.xml ناقص %d صفحة مفهرسة (أول ٣: %s)' % (len(missing), ', '.join(missing[:3])))
+        if extra:
+            fail('sitemap.xml فيه %d صفحة عليها noindex (أول ٣: %s)' % (len(extra), ', '.join(extra[:3])))
+        if not dead and not missing and not extra:
+            ok('sitemap.xml: %d لينك، مطابق لقاعدة noindex' % len(locs))
     else:
         fail('sitemap.xml مش موجود')
 

@@ -50,6 +50,9 @@ def ensure(text, value):
     return text[:anchor.end()] + '\n' + tag + text[anchor.end():]
 
 
+ADMIN = ['opps/admin/index.html']
+
+
 def main(argv):
     root = '.'
     args = [a for a in argv[1:] if not a.startswith('-')]
