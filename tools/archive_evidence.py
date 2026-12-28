@@ -5,6 +5,7 @@
   python3 tools/archive_evidence.py . --limit 40          # دفعة ٤٠ سجلًا
   python3 tools/archive_evidence.py . --limit 40 --dry-run # يعرض بلا كتابة
   python3 tools/archive_evidence.py . --report            # حالة التغطية فقط
+  python3 tools/archive_evidence.py . --flagged --limit 30 # السجلات المعلّمة بس (متوقف/مراجعة/إعادة فحص)
   python3 tools/archive_evidence.py --selftest
 
 بيكتب حقلين في views.catalog:
@@ -65,12 +66,20 @@ def target(rec):
     return (rec.get('url') or rec.get('source_url') or '').strip()
 
 
-def candidates(canon, only_missing=True):
-    """only_missing=True: اللي لسه مالوش دليل. False: اللي عنده دليل بالفعل (لإعادة التحقق)."""
+def flagged(rec):
+    """السجل معلّم إن رابطه متوقف/محتاج مراجعة/إعادة فحص."""
+    return rec.get('status3') in ('down', 'review', 'recheck') or rec.get('link') == 'down'
+
+
+def candidates(canon, only_missing=True, only_flagged=False):
+    """only_missing=True: اللي لسه مالوش دليل. False: اللي عنده دليل بالفعل (لإعادة التحقق).
+    only_flagged=True: السجلات المعلّمة بس (رابط متوقف/مراجعة/إعادة فحص)."""
     out = []
     for e in canon.get('entries', []):
         rec = (e.get('views') or {}).get('catalog')
         if not rec:
+            continue
+        if only_flagged and not flagged(rec):
             continue
         u = target(rec)
         if not u.startswith('http'):
@@ -83,10 +92,10 @@ def candidates(canon, only_missing=True):
     return out
 
 
-def run(root, limit, delay, dry, only_missing=True, fetch=fetch_snapshot, sleep=time.sleep):
+def run(root, limit, delay, dry, only_missing=True, fetch=fetch_snapshot, sleep=time.sleep, only_flagged=False):
     path = os.path.join(root, 'data/canonical.json')
     canon = json.load(open(path, encoding='utf-8'))
-    todo = candidates(canon, only_missing)[:limit]
+    todo = candidates(canon, only_missing, only_flagged)[:limit]
     got = weak = none = failed = 0
     day = today()
     for eid, rec, u in todo:
@@ -196,10 +205,11 @@ def main(root, argv):
         return 0
     limit = int(argv[argv.index('--limit') + 1]) if '--limit' in argv else DEFAULT_LIMIT
     delay = float(argv[argv.index('--delay') + 1]) if '--delay' in argv else DEFAULT_DELAY
+    flg = '--flagged' in argv
     if '--recheck' in argv:
-        run(root, limit, delay, '--dry-run' in argv, only_missing=False)
+        run(root, limit, delay, '--dry-run' in argv, only_missing=False, only_flagged=flg)
     else:
-        run(root, limit, delay, '--dry-run' in argv, only_missing=True)
+        run(root, limit, delay, '--dry-run' in argv, only_missing=True, only_flagged=flg)
     return 0
 
 
