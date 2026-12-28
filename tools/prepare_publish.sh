@@ -20,4 +20,6 @@ python3 tools/sync_queue_numbers.py
 python3 tools/sync_free_basis.py .
 # بوابة صور هيرو المكتبات: مكتبة من غير صورة = FAIL، مش تحذير.
 python3 tools/check_hero_images.py .
+# تحذير (مش فشل): تاريخ «آخر فحص للروابط» لكل مكتبة لو عدّى 7 أيام.
+python3 tools/check_library_check_dates.py .
 bash tools/check_canonical.sh
