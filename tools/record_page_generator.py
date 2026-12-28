@@ -176,6 +176,35 @@ def page(rid, v, sec_ar, sec_slug, related):
             if _when:
                 _label += ' — مقروء في %s' % ardate(_when)
             rows.append(('مصدر المجانية', _label))
+    # حقول البطاقة الستة: بتظهر **بس** لما تكون مسنودة بجملة + لينك + تاريخ.
+    # القيمة اللي بلا دليل بتختفي خالص، ومش بنكتب «غير معروف» — صف بلا معنى
+    # بيعلّم الزائر يتجاهل باقي الصفوف (قرار main ٢٨ ديسمبر).
+    _ATTRS = (
+        ('works_in_egypt', 'متاح في مصر'),
+        ('signup_required', 'التسجيل مطلوب'),
+        ('card_required', 'البطاقة مطلوبة'),
+        ('commercial_use', 'الاستخدام التجاري'),
+        ('needs_vpn', 'يحتاج VPN'),
+    )
+    for _f, _label in _ATTRS:
+        _val = v.get(_f)
+        _src = str(v.get(_f + '_source') or '')
+        _ev = str(v.get(_f + '_evidence') or '').strip()
+        _chk = v.get(_f + '_checked') or ''
+        if _val is None or not _src.startswith('http') or not _ev:
+            continue
+        if _val is False:
+            _txt = 'لا'
+        elif _val is True:
+            _txt = 'نعم'
+        else:
+            _txt = esc(str(_val))
+        _dom2 = re.sub(r'^https?://', '', _src).split('/')[0]
+        _cell = '%s — <a href="%s" target="_blank" rel="nofollow noopener">%s</a>' % (
+            _txt, esc(_src), esc(_dom2))
+        if _chk:
+            _cell += ' · %s' % ardate(_chk)
+        rows.append((_label, _cell))
     if checked: rows.append(('تاريخ آخر فحص للرابط',ardate(checked)))
     facts=''.join(f'<dt>{k}</dt><dd>{v2}</dd>' for k,v2 in rows)
     if is_book:
