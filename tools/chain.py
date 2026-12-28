@@ -36,6 +36,9 @@ STEPS = [
     ['python3', 'tools/gen_feed.py'],
     ['python3', 'tools/gen_changelog.py'],
     ['python3', 'tools/gen_library_export.py', '.'],  # بطاقة المورد لكل سجل (JSON/CSV)
+    # صفحة الكتب المجانية: بتتولّد من data/free_books.json — المكتبة بتدل على
+    # المصادر ومش بتنشر محتواها (قرار main ٢٨ ديسمبر).
+    ['python3', 'tools/gen_free_books.py', '.'],
     ['python3', 'tools/prerender_lists.py'],
     ['python3', 'tools/gen_jsonld.py'],
     ['python3', 'tools/gen_about_state.py'],
