@@ -60,9 +60,58 @@ def build(root):
     return text
 
 
+EN_NAMES = {
+    'منظمات غير ربحية': 'non-profits',
+    'جهات حكومية': 'government bodies',
+    'جامعات ومؤسسات أكاديمية': 'universities and academic bodies',
+    'منظمات ووكالات أممية': 'UN and international agencies',
+    'جهات أخرى': 'others',
+}
+
+
+def build_en(root):
+    """نفس السطر بالإنجليزي — الوضع EN ممنوع يبان فيه حرف عربي."""
+    c = json.load(open(os.path.join(root, 'data/canonical.json'), encoding='utf-8'))
+    counts, free_total, with_accr = {}, 0, 0
+    for e in c['entries']:
+        v = e.get('views') or {}
+        r = v.get('catalog') or {}
+        if not v.get('library'):
+            continue
+        if r.get('cost') not in FREE:
+            continue
+        free_total += 1
+        a = (r.get('accr') or '').strip()
+        if not a:
+            continue
+        with_accr += 1
+        if 'غير هادئة' in a or 'غير ربحية' in a or 'غير هادفة' in a:
+            key = 'منظمات غير ربحية'
+        elif 'حكوم' in a:
+            key = 'جهات حكومية'
+        elif 'جامعة' in a or 'أكاديمي' in a:
+            key = 'جامعات ومؤسسات أكاديمية'
+        elif 'أمم' in a or 'وكالة' in a:
+            key = 'منظمات ووكالات أممية'
+        else:
+            key = 'جهات أخرى'
+        counts[key] = counts.get(key, 0) + 1
+    order = ['منظمات غير ربحية', 'جهات حكومية', 'جامعات ومؤسسات أكاديمية', 'منظمات ووكالات أممية', 'جهات أخرى']
+    parts = ['%s %s' % (EN_NAMES[k], '{:,}'.format(counts[k])) for k in order if counts.get(k)]
+    if not parts:
+        return ''
+    return ('By publisher type: %s — %s of the %s free records in the main library have '
+            'a recorded publisher type.' % (' · '.join(parts), '{:,}'.format(with_accr),
+                                            '{:,}'.format(free_total)))
+
+
 def main(root, argv):
     check = '--check' in argv
-    text = build(root)
+    ar_text = build(root)
+    en_text = build_en(root)
+    # الوضع الإنجليزي ممنوع يبان فيه حرف عربي: نفس السطر بنسختين، والـCSS بيختار
+    # واحدة حسب <html lang>. النسخة العربية هي الافتراضية.
+    text = '<span class="fb-ar">%s</span><span class="fb-en" lang="en">%s</span>' % (ar_text, en_text)
     pages = ['index.html', 'numbers.html']
     bad = []
     for page in pages:
