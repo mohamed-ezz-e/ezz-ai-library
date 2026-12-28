@@ -30,6 +30,10 @@ def human(y, m, d):
     return '%s %s %s' % (str(int(d)).translate(AR), MONTHS[int(m) - 1], str(int(y)).translate(AR))
 ISO = re.compile(r'(?<![\d٠-٩])(20\d{2}|٢٠\d{2})-(\d{1,2}|[٠-٩]{1,2})-(\d{1,2}|[٠-٩]{1,2})(?![\d٠-٩])')
 LAT = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+# «15 ديسمبر 2026» — الشكل صح والأرقام لاتينية: نحوّلها عربي
+LATMON = re.compile(r'(?<![\d٠-٩])(\d{1,2})[\s\u200e\u200f\u00a0]+(يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)[\s\u200e\u200f\u00a0]+(20\d{2})(?![\d])')
+# 1/5/2012 و 1-5-2012 (يوم/شهر/سنة) — تواريخ نشر قوانين
+DMY = re.compile(r'(?<![\d٠-٩])(\d{1,2}|[٠-٩]{1,2})[/\-.](\d{1,2}|[٠-٩]{1,2})[/\-.](20\d{2}|٢٠\d{2})(?![\d٠-٩])')
 SKIP_DIRS = {'.git', 'node_modules', 'pagefind', 'tools', 'img', 'fonts', 'data'}
 HIDDEN = re.compile(r'<(script|style)\b[^>]*>.*?</\1>', re.S | re.I)
 TAG = re.compile(r'<[^>]+>')
@@ -49,7 +53,16 @@ def translate_text(txt):
         n += 1
         return human(m.group(1).translate(LAT), m.group(2).translate(LAT), m.group(3).translate(LAT))
 
-    return ISO.sub(rep, txt), n
+    txt, n = ISO.sub(rep, txt), n
+    m = DMY.search(txt)
+    if m:
+        d = int(m.group(1).translate(LAT)); mo = int(m.group(2).translate(LAT)); y = m.group(3)
+        if 1 <= d <= 31 and 1 <= mo <= 12:
+            txt = txt[:m.start()] + human(y, str(mo), str(d)) + txt[m.end():]
+            n += 1
+    txt = LATMON.sub(lambda m: m.group(1).translate(AR) + ' ' + m.group(2) + ' ' + m.group(3).translate(AR), txt)
+    n += 0 if not LATMON.search(txt) else 0
+    return txt, n
 
 
 def process(html):

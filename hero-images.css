@@ -9,7 +9,7 @@
 
 /* ١) الأساس: تدرّج الموقع الأصلي لو مفيش صورة */
 section.hero{
-  background-image: var(--lib-hero, linear-gradient(160deg, #061427 0%, #07182F 45%, #0B2340 100%));
+  background-image: var(--lib-hero, linear-gradient(160deg, var(--c-navy-900) 0%, var(--c-navy-900) 45%, var(--c-navy-850) 100%));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -28,15 +28,15 @@ body[class*="lib-"] section.hero{
 }
 
 /* ٣) ألوان نص الهيرو — التعتيم الغامق بيقتل النص الرمادي القديم */
-section.hero{ color: var(--c-ink-200, #DDE4EE); }
+section.hero{ color: var(--c-ink-200, var(--c-ink-200)); }
 section.hero .sub,
 section.hero .stats,
 section.hero .stats *,
 section.hero .meta,
 section.hero .date,
-section.hero small{ color: var(--c-ink-200, #DDE4EE); }
+section.hero small{ color: var(--c-ink-200, var(--c-ink-200)); }
 section.hero .kicker,
-section.hero .h1en{ color: var(--c-gold-300, #E7CE94); }
+section.hero .h1en{ color: var(--c-gold-300, var(--c-gold-300)); }
 
 /* ٤) صورة كل مكتبة (ديسكتوب) */
 .hero.lib-ai,        body.lib-ai        section.hero{ --lib-hero: url("/img/lib-ai-hero.webp"); }
