@@ -58,6 +58,10 @@ def main(argv):
         for f in FIELDS:
             if v.get(f) is None:
                 continue
+            # «unknown» تصريح بعدم المعرفة، مش ادعاء — فمش محتاج دليل.
+            # أي قيمة حقيقية (required / not_required …) لازم دليل زي ما هي.
+            if str(v.get(f)).strip() in ('unknown', 'غير محدد', ''):
+                continue
             set_count[f] += 1
             src = str(v.get(f + '_source') or '')
             ev = str(v.get(f + '_evidence') or '')

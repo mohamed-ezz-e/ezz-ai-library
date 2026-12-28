@@ -112,7 +112,7 @@ def main(root, argv):
     # الوضع الإنجليزي ممنوع يبان فيه حرف عربي: نفس السطر بنسختين، والـCSS بيختار
     # واحدة حسب <html lang>. النسخة العربية هي الافتراضية.
     text = '<span class="fb-ar">%s</span><span class="fb-en" lang="en">%s</span>' % (ar_text, en_text)
-    pages = ['index.html', 'numbers.html']
+    pages = ['index.html']  # numbers.html بيتولّد من gen_numbers.py — سطر المجاني عليه ملك المولّد
     bad = []
     for page in pages:
         p = os.path.join(root, page)

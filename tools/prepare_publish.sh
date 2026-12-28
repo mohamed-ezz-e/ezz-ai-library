@@ -60,6 +60,9 @@ gate "دليل الحقول" python3 tools/check_attr_evidence.py .
 gate "التمرير الأفقي" python3 tools/check_overflow.py .
 gate "أرقام الصفحات" python3 tools/check_numbers.py .
 gate "جملة الروابط" python3 tools/check_link_sentence.py .
+# صفحة الأرقام الشفافة ملف مشتق من data/stats.json — تتولّد قبل الفحص،
+# وإلا البوابة بتفشل على نسخة قديمة حتى لو الأرقام نفسها صح.
+python3 tools/gen_numbers.py .
 bash tools/check_canonical.sh
 
 if [ ${#UNMEASURED[@]} -gt 0 ]; then

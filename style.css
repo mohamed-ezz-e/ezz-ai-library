@@ -443,3 +443,10 @@ footer .btn-gold,footer a.btn-gold{color:var(--text-on-gold)}
 .fb-en{display:none}
 html[lang="en"] .fb-ar{display:none}
 html[lang="en"] .fb-en{display:inline}
+
+/* زر EN مخفي لحد ما الرئيسية تتترجم بالكامل: قياس ٢٨ ديسمبر طلّع ٨٤ عنصر
+   عربي ظاهر في وضع EN (المحتوى مش متترجم، مش سطر واحد). الزائر اللي يدوس EN
+   بيشوف موقع نصه إنجليزي ونصه عربي — أسوأ من إن الزرار مايبانش.
+   اللغة نفسها مش متشالة: i18n.js و localStorage['ezz_lang'] زي ما هما،
+   ولما الترجمة تخلص يرجع بكوميت واحد يشيل السطر ده. */
+#langBtn{display:none !important}
