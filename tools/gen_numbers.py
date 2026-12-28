@@ -137,11 +137,11 @@ def breakdown_table(st):
     libs = st.get('libraries') or {}
     rows = []
     for b in libs.get('breakdown') or []:
-        rows.append('<tr><td>%s<small class="num-src" dir="ltr">%s</small></td>'
-                    '<td>%s</td><td>%s</td><td dir="ltr">%s</td></tr>' % (
-                        b.get('name_ar') or '', b.get('source') or '',
+        rows.append('<tr><td>%s<small class="num-src">%s</small></td>'
+                    '<td>%s</td><td>%s</td><td>%s</td></tr>' % (
+                        b.get('name_ar') or '', src_label(b.get('source')),
                         num(b.get('libraries')), num(b.get('resources')),
-                        b.get('source') or ''))
+                        src_label(b.get('source'))))
     if not rows:
         return ''
     return ('<div class="panel" style="margin-top:var(--sp-4)">'
@@ -163,7 +163,7 @@ def explain(st):
          'كلها موجودة في الفهرس (سجلات المكتبة اللي برّه الفهرس: %s).'
          % num(rec.get('library_only', 0))),
         ('الفهرس الموحد', num(cat.get('records')),
-         'كل سجلات data/canonical.json. فيه %s سجل زيادة على المكتبة الرئيسية '
+         'كل سجلات المكتبة. فيه %s سجل زيادة على المكتبة الرئيسية '
          '(مصادر تعليم ومنح ووظائف وقانون)، و%s سجل مشترك معاها.'
          % (num(rec.get('catalog_only', 0)), num(rec.get('exact_link_matches', 0)))),
         ('المكتبات الـ17', num(libs.get('resources')),
@@ -185,6 +185,20 @@ def explain(st):
         out.append('<li><b>%s</b><span>%s</span><p>%s</p></li>' % (value, name, note))
     out.append('</ul></div>')
     return ''.join(out)
+
+
+SRC_LABEL = {
+    'data/canonical.json': 'قاعدة بيانات المكتبة',
+    'data/stats.json': 'إحصاءات المكتبة',
+    'resources.json': 'ملف المكتبة الرئيسية',
+}
+
+
+def src_label(x):
+    """الزائر مش محتاج يعرف مسار الملف الداخلي — محتاج يعرف الرقم جاي من فين."""
+    if not x:
+        return ''
+    return SRC_LABEL.get(x, 'بيانات المكتبة')
 
 
 def content(st):
@@ -212,18 +226,16 @@ def content(st):
         parts.append('<div class="stats">')
         for label, value, src in rows:
             parts.append('<div class="stat"><b>%s</b><span>%s</span>'
-                         '<small class="num-src" dir="ltr">%s</small></div>'
-                         % (value, label, src))
+                         '<small class="num-src">%s</small></div>'
+                         % (value, label, src_label(src)))
         parts.append('</div>')
         if title == 'المكتبات كلها':
             parts.append(breakdown_table(st))
         parts.append('</div></section>')
 
     parts.append('<section class="block"><div class="wrap">')
-    parts.append('<p class="muted">الأرقام دي بتتحسب آليًا من '
-                 '<span dir="ltr">data/canonical.json</span> وملفات كل مكتبة، '
-                 'والحارس <span dir="ltr">tools/check_canonical.sh</span> بيرفض أي رقم '
-                 'مايتولّدش من مصدره.</p>')
+    parts.append('<p class="muted">الأرقام دي بتتحسب آليًا من بيانات المكتبة '
+                 'نفسها، مش مكتوبة بالإيد. أي رقم مايتحسبش من مصدره مش بينشر.</p>')
     parts.append('</div></section>')
     return '\n'.join(parts)
 
