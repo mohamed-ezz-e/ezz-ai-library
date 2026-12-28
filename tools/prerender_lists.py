@@ -16,6 +16,7 @@ Usage (repo root):
   python3 tools/prerender_lists.py            # write the cards into the pages
   python3 tools/prerender_lists.py --check    # fail if a page is out of date
 """
+import datetime
 import html
 import json
 import os
@@ -24,6 +25,20 @@ import sys
 
 CATALOG = 'catalog/data/catalog.json'
 RESOURCES = 'resources.json'
+
+
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+             'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+
+def ar_date(iso):
+    """ISO stays in the data; the card shows the Arabic date the readers use."""
+    try:
+        d = datetime.date.fromisoformat((iso or '')[:10])
+    except ValueError:
+        return str(iso or '')
+    ar = lambda n: str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+    return '%s %s %s' % (ar(d.day), AR_MONTHS[d.month - 1], ar(d.year))
 
 
 def esc(s):
@@ -97,15 +112,18 @@ def cat_card(r):
         note += ('<div class="rec-arch ev"><a href="%s" target="_blank" rel="noopener nofollow">'
                  'دليل التحقق: نسخة مؤرشفة%s</a> <small>بتاريخ النسخة — الأرشيف مش دليل إن الرابط شغال دلوقتي</small></div>'
                  % (esc(r['evidence_url']),
-                    (' (%s)' % esc(r['evidence_date'])) if r.get('evidence_date') else ''))
+                    (' (%s)' % esc(ar_date(r['evidence_date']))) if r.get('evidence_date') else ''))
+    # one part per line on purpose: a card whose date changes must not rewrite
+    # the whole container line in every diff
     return (
-        '<article class="rec" id="%s" data-sec="%s" data-prerendered="1">'
-        '<div class="rec-h"><span class="rec-id">%s</span><h3>%s</h3></div>'
-        '%s'
-        '%s'
-        '%s'
-        '<div class="rec-foot">%s<span class="sep">·</span><span>آخر فحص للرابط: %s</span>%s%s</div>'
-        '</article>'
+        '<article class="rec" id="%s" data-sec="%s" data-prerendered="1">\n'
+        '<div class="rec-h"><span class="rec-id">%s</span><h3>%s</h3></div>\n'
+        '%s\n'
+        '%s\n'
+        '%s\n'
+        '<div class="rec-foot">%s<span class="sep">·</span>\n'
+        '<span>آخر فحص للرابط: %s</span>%s%s</div>\n'
+        '</article>\n'
     ) % (
         esc(r.get('id')), esc(r.get('sec')), esc(r.get('id')), esc(r.get('name')),
         ('<p class="rec-desc">%s</p>' % esc(r.get('desc'))) if r.get('desc') else '',
