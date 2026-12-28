@@ -106,3 +106,7 @@ python3 tools/check_share_buttons.py .
 
 # 20) «عدد الموارد» في صفحات المكتبات لازم يساوي عدد الكروت (مش رقم مكتوب بإيد)
 python3 tools/sync_count_lines.py --check
+
+# 21) الملفات المشتقة: قائمة صفحات السجلات · sitemap · stats · resources · canonical
+#     (٢٨ ديسمبر ٢٠٢٦: الداتا اتغيّرت و٣ ملفات مشتقة فضلت قديمة فوقّفت النشر)
+python3 tools/check_derived.py
