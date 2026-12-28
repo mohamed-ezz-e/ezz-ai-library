@@ -229,6 +229,11 @@ def content(st):
 
 def build():
     html = io.open(TEMPLATE, encoding='utf-8').read()
+    # القالب جاي من about.html، فكان بيحمل JSON-LD بتاع «عن المكتبة» (AboutPage)
+    # على صفحة الأرقام. gen_schema كان بيصلّحه، والمولّد بيعيده — فالبوابتين
+    # بيتخانقوا. الوسم الصح بقى جزء من التوليد نفسه.
+    _GOOD_LD = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"الأرقام الشفافة","description":"كل رقم في المكتبة ومصدره: عدد المكتبات والموارد والتصنيفات والمجاني بالكامل والعربي والمصادر الرسمية، وكل رقم معاه الملف اللي اتحسب منه.","url":"https://ezz-library.pages.dev/numbers"}</script>'
+    html = re.sub(r'<script type="application/ld\+json">.*?</script>', _GOOD_LD, html, count=1, flags=re.S)
     st = load()
 
     html = re.sub(r'<title>.*?</title>', '<title>%s</title>' % TITLE, html, count=1, flags=re.S)
@@ -247,8 +252,15 @@ def build():
 def main():
     check = '--check' in sys.argv
     html = build()
+    cur = io.open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
+    # gen_schema بيضيف JSON-LD بعد ما الصفحة تتولد. قبل كده كان كل تشغيل
+    # لأرقام الصفحة بيشيل الوسم، وبوابتين بيتخانقوا: numbers --check يفشل بعد
+    # schema، وschema --check يفشل بعد numbers. الحفظ هنا بيقطع الدايرة.
+    if 'application/ld+json' not in html:
+        m = re.search(r'<script type="application/ld\+json">.*?</script>\s*', cur, re.S)
+        if m:
+            html = html.replace('</head>', m.group(0) + '</head>', 1)
     if check:
-        cur = io.open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
         if cur != html:
             print('FAIL  %s مش مطابق للأرقام' % OUT)
             return 1
