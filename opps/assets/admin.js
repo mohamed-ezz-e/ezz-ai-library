@@ -171,7 +171,7 @@
     }
     var exp = $('#exportBtn');
     if (exp) exp.addEventListener('click', function () {
-      var out = { generated: new Date().toISOString(), drafts: drafts, unpublished: Object.keys(pub).filter(function (k) { return pub[k] === 'draft'; }), hidden: hidden, records: merged() };
+      var out = { library: 'مكتبة عز للذكاء الاصطناعي', url: 'https://ezz-library.pages.dev', generated: new Date().toISOString(), drafts: drafts, unpublished: Object.keys(pub).filter(function (k) { return pub[k] === 'draft'; }), hidden: hidden, records: merged() };
       download('ezz-opps-export-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(out, null, 2));
       toast('تم تصدير الملف');
     });

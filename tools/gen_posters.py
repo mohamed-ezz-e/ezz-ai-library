@@ -258,6 +258,15 @@ def add_date_strip(img, text=None):
 
 
 LABELS = (None, 'مكتبة متخصصة', 'تصنيفًا فرعيًا')   # card 1 keeps its own baked label
+
+# ختم المكتبة على البوستر نفسه (اسم + رابط) — قرار main ٢٠٢٦-١٢-٢٨:
+# القاعدة تتضاف دلوقتي وتتنفّذ على الجيل الجاي بس. البوسترات الحالية منشورة
+# ومجدولة، وإعادة توليدها بتخاطر بسلوتات مقابل تحسين صغير.
+# لتفعيلها: STAMP_ON_POSTERS = True (وبعدها أي تشغيل بيعيد توليد البوسترات).
+STAMP_ON_POSTERS = False
+STAMP_AR = 'مكتبة عز للذكاء الاصطناعي'
+STAMP_URL = 'ezz-library.pages.dev'
+
 RIBBON_TEXT = 'مكتبات متخصصة في كل مجال'      # the ribbon carries no number any more
 LABEL_SCAN = (660, 780)          # where the baked label sits, below the number band
 

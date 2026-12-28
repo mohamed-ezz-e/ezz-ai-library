@@ -1,0 +1,61 @@
+{
+ "note": "كل مسار تحميل في المكتبة، وحالته من ناحية ختم المكتبة (اسم + رابط). البوابة tools/check_download_stamps.py بتقرأ الملف ده: أي ملف JS بيعمل تنزيل ومش مسجّل هنا = FAIL، وأي مسار مسجّل stamped=true لازم يكون فيه STAMP_URL.",
+ "paths": [
+  {
+   "id": "weekly-plan-pdf",
+   "file": "downloads/files/ezz-weekly-plan.pdf",
+   "what": "قالب خطة أسبوعية PDF جاهز",
+   "stamped": true,
+   "how": "مكتوب جوه الملف: «مكتبة عز للذكاء الاصطناعي · ezz-library.pages.dev»"
+  },
+  {
+   "id": "img-compress",
+   "file": "adawat.js",
+   "what": "صورة مضغوطة على جهاز الزائر",
+   "stamped": true,
+   "how": "stampImage(): سطر واحد أسفل الصورة"
+  },
+  {
+   "id": "qr",
+   "file": "adawat.js",
+   "what": "رمز QR",
+   "stamped": false,
+   "exception": "الختم تحت الـQR ممكن ياكل الـquiet zone ويكسر المسح، والاسم والرابط موجودين على الصفحة حواليه (قرار main ٢٠٢٦-١٢-٢٨)"
+  },
+  {
+   "id": "pdf-merge",
+   "file": "adawat.js",
+   "what": "PDF مدمج",
+   "stamped": true,
+   "how": "withStampPage(): صفحة ختم أخيرة صغيرة"
+  },
+  {
+   "id": "pdf-split",
+   "file": "adawat.js",
+   "what": "PDF مقسّم",
+   "stamped": true,
+   "how": "withStampPage(): صفحة ختم أخيرة صغيرة"
+  },
+  {
+   "id": "edu-json",
+   "file": "edu/assets/edu.js",
+   "what": "تصدير JSON للموارد المضافة",
+   "stamped": true,
+   "how": "meta.library + meta.url + meta.as_of"
+  },
+  {
+   "id": "posters",
+   "file": "tools/gen_posters.py",
+   "what": "بوسترات المنشورات fb/*.jpg",
+   "stamped": false,
+   "exception": "STAMP_ON_POSTERS=False — القاعدة اتضافت والتنفيذ على الجيل الجاي بقرار main (البوسترات الحالية منشورة ومجدولة)"
+  },
+  {
+   "id": "opps-admin-json",
+   "file": "opps/assets/admin.js",
+   "what": "تصدير JSON من لوحة إدارة الفرص",
+   "stamped": true,
+   "how": "library + url + generated في جسم التصدير"
+  }
+ ]
+}

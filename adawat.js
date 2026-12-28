@@ -12,6 +12,58 @@
     el.textContent = msg || '';
     el.className = 'tool-note' + (bad ? ' bad' : '');
   }
+
+  /* ختم المكتبة — سطر واحد صغير أسفل الملف. الزائر جه يظبط ملفه مش يتفرّج على إعلان،
+     فالسطر صغير ومقروء ومش فوق المحتوى. (قرار main ٢٠٢٦-١٢-٢٨) */
+  var STAMP_AR = 'مكتبة عز للذكاء الاصطناعي';
+  var STAMP_URL = 'ezz-library.pages.dev';
+  function stampImage(canvas, w, h) {
+    var pad = Math.max(18, Math.round(w * 0.012));
+    var lineH = Math.max(20, Math.round(Math.min(w, h) * 0.030));
+    var out = document.createElement('canvas');
+    out.width = w; out.height = h + lineH + pad;
+    var g = out.getContext('2d');
+    g.fillStyle = '#ffffff';
+    g.fillRect(0, 0, out.width, out.height);
+    g.drawImage(canvas, 0, 0);
+    g.fillStyle = '#5b6b80';
+    g.font = Math.max(11, Math.round(lineH * 0.52)) + 'px system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.direction = 'rtl';
+    g.fillText(STAMP_AR + ' · ' + STAMP_URL, out.width / 2, h + pad / 2 + lineH / 2);
+    return out;
+  }
+  function stampPng(cb) {
+    /* صورة الختم اللي بتتحط كصفحة أخيرة في PDF — الرسم بالكانفس عشان العربي يطلع صح
+       (pdf-lib مفيهاش خطوط عربية). */
+    var w = 1000, h = 120;
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    var g = c.getContext('2d');
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#0A1A33';
+    g.font = '30px system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+    g.fillText(STAMP_AR + ' · ' + STAMP_URL, w / 2, h / 2);
+    c.toBlob(function (b) {
+      if (!b) { cb(null); return; }
+      var r = new FileReader();
+      r.onload = function () { cb(new Uint8Array(r.result)); };
+      r.onerror = function () { cb(null); };
+      r.readAsArrayBuffer(b);
+    }, 'image/png');
+  }
+
+  function withStampPage(bytes, lib) {
+    return new Promise(function (resolve) {
+      stampPng(function (png) {
+        if (!png) { resolve(bytes); return; }
+        EzzPDF.appendStampPage(bytes, lib, png).then(resolve, function () { resolve(bytes); });
+      });
+    });
+  }
+
   function download(blob, name) {
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -46,6 +98,7 @@
         c.getContext('2d').drawImage(img, 0, 0, w, h);
         URL.revokeObjectURL(url);
         var type = (picked.type === 'image/png') ? 'image/png' : 'image/jpeg';
+        c = stampImage(c, w, h);
         c.toBlob(function (blob) {
           if (!blob) { note(info, 'المتصفح مش قادر يضغط الصيغة دي', true); return; }
           var saved = picked.size ? Math.max(0, 100 - Math.round(blob.size / picked.size * 100)) : 0;
@@ -69,6 +122,9 @@
   }
 
   /* ---------- 2) رمز QR ---------- */
+  /* استثناء مقصود (قرار main ٢٠٢٦-١٢-٢٨): رمز الـQR مابيتختمش.
+     الختم تحته ممكن ياكل الـquiet zone ويكسر المسح، وQR مش بيمسح مش بيفيد حد.
+     اسم المكتبة والرابط موجودين على الصفحة حواليه. متصلّحهاش. */
   function initQR() {
     var run = $('qrRun'), text = $('qrText'), out = $('qrOut'), info = $('qrInfo');
     if (!run) return;
@@ -144,6 +200,7 @@
         for (var i = 0; i < files.length; i++) bufs.push(await readFile(files[i]));
         var out = await EzzPDF.merge(bufs, lib);
         var pages = await EzzPDF.pageCount(out.buffer, lib);
+        out = await withStampPage(out, lib);
         download(new Blob([out], { type: 'application/pdf' }), 'ezz-merged.pdf');
         note(info, 'اتدمج ' + files.length + ' ملف في ملف واحد — ' + pages + ' صفحة');
       } catch (e) { note(info, 'فشل الدمج: ' + e.message, true); }
@@ -159,6 +216,7 @@
         var buf = await readFile(f);
         var out = await EzzPDF.split(buf, spec, lib);
         var pages = await EzzPDF.pageCount(out.buffer, lib);
+        out = await withStampPage(out, lib);
         download(new Blob([out], { type: 'application/pdf' }), 'ezz-split.pdf');
         note(info, 'اتقصّ ' + pages + ' صفحة في ملف جديد');
       } catch (e) { note(info, 'فشل التقسيم: ' + e.message, true); }
