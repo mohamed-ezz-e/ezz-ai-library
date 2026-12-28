@@ -3,6 +3,10 @@
    من نفس الكروت — مستحيل يخترع معلومة مش في المكتبة. */
 (function () {
   'use strict';
+  // حارس تحميل مزدوج: لو السكربت اتحمّل مرتين (نسخة بـ?v= ونسخة بدونها) كان
+  // بيحقن مربع بحث في كل مرة → مربعين متطابقين فوق بعض (٢٨ ديسمبر).
+  if (window.__ezzLibShell) return;
+  window.__ezzLibShell = true;
   var page = document.body;
   if (!page.hasAttribute('data-lib-shell')) return;
 

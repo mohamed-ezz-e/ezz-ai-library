@@ -33,6 +33,13 @@ def main(argv):
                 why.append('الهيرو قبل <html>')
             if not re.search(r'<!DOCTYPE html>', s[:200], re.I):
                 why.append('DOCTYPE مش سليم')
+            srcs = re.findall(r'<script[^>]+src="([^"]+)"', s)
+            seen = {}
+            for x in srcs:
+                seen[x.split('?')[0]] = seen.get(x.split('?')[0], 0) + 1
+            dup = [k for k, v in seen.items() if v > 1]
+            if dup:
+                why.append('سكربت مكرر: ' + ', '.join(dup[:2]))
             if STRAY.search(s):
                 why.append('نص type html> ظاهر')
             if why:

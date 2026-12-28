@@ -85,7 +85,9 @@ def ensure_css(h, p):
     if not re.search(r'href="%slib-shell\.css"' % re.escape(p), h):
         m = re.search(r'<link rel="stylesheet" href="%sstyle\.css">' % re.escape(p), h)
         h = h[:m.end()] + '\n<link rel="stylesheet" href="%slib-shell.css">' % p + h[m.end():]
-    if not re.search(r'src="%slib-shell\.js"' % re.escape(p), h):
+    # ?v=... جزء من نفس الملف: المقارنة الحرفية كانت بتضيف سكربت تاني فوق
+    # الموجود، وlib-shell.js بيحقن مربع بحث في كل تحميل → مربعين على الصفحة.
+    if not re.search(r'src="%slib-shell\.js[^"]*"' % re.escape(p), h):
         m = re.search(r'</body>', h)
         h = h[:m.start()] + '<script src="%slib-shell.js" defer></script>\n' % p + h[m.start():]
     return h
