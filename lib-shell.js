@@ -307,7 +307,9 @@
       var wrap = document.createElement('span');
       wrap.className = 'ezzbot-hit';
       var b = document.createElement('b'); b.textContent = it.name || it.en;
-      var sm = document.createElement('small'); sm.textContent = it.tags.join(' · ');
+      var sm = document.createElement('small');
+      /* في وضع البوابة الوسوم مفاتيح بيانات إنجليزية (fully_funded…) — بنعرض الجهة بدلها */
+      sm.textContent = it.org || (it.tags || []).join(' · ');
       wrap.appendChild(b); wrap.appendChild(sm);
       if (it.url) {
         var a = document.createElement('a');
