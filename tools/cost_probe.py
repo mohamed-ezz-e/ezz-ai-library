@@ -175,12 +175,20 @@ def main(argv):
 
     can_path = os.path.join(root, 'data/canonical.json')
     can = json.load(open(can_path, encoding='utf-8'))
+    # --attrs: الزيارة دي مخصوصة لحقول البطاقة الستة (works_in_egypt أولها)،
+    # مش للتكلفة. الهدف = أي سجل ناقصه حقل من الستة، بغض النظر عن cost_class.
+    # القاعدة زي ما هي: الجملة + اللينك + التاريخ، وإلا الحقل يفضل null.
+    attr_mode = '--attrs' in argv
     targets = []
     for e in can['entries']:
         c = (e.get('views') or {}).get('catalog')
         if not c:
             continue
-        if c.get('cost_class') not in (None, '', 'unknown'):
+        if attr_mode:
+            if all(c.get(f) is not None for f, _v, _p in ATTR_RULES if f in
+                   ('works_in_egypt', 'commercial_use', 'needs_vpn', 'card_required', 'signup_required')):
+                continue
+        elif c.get('cost_class') not in (None, '', 'unknown'):
             continue
         url = norm_url(c.get('url'))
         if not url:

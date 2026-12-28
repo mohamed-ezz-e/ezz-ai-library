@@ -1,14 +1,14 @@
 {
  "visits": {
   "www.perplexity.ai": "2026-12-27",
-  "gemini.google.com": "2026-12-27",
-  "notebooklm.google.com": "2026-12-27",
+  "gemini.google.com": "2026-12-28",
+  "notebooklm.google.com": "2026-12-28",
   "chatgpt.com": "2026-12-26",
-  "otio.ai": "2026-12-27",
+  "otio.ai": "2026-12-28",
   "poe.com": "2026-12-26",
-  "aistudio.google.com": "2026-12-27",
-  "www.genspark.ai": "2026-12-27",
-  "chat.deepseek.com": "2026-12-27",
+  "aistudio.google.com": "2026-12-28",
+  "www.genspark.ai": "2026-12-28",
+  "chat.deepseek.com": "2026-12-28",
   "claude.ai": "2026-12-26",
   "manus.im": "2026-12-27",
   "copilot.microsoft.com": "2026-12-26",
@@ -173,13 +173,13 @@
    "retry_after": "2026-12-29"
   },
   "AI-0002": {
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "url": "https://gemini.google.com/",
    "status": "no_price",
    "reason": "مفيش جملة تسعير في الصفحة"
   },
   "AI-0003": {
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "url": "https://notebooklm.google.com",
    "status": "no_price",
    "reason": "مفيش جملة تسعير في الصفحة"
@@ -191,7 +191,7 @@
    "reason": "robots-disallowed"
   },
   "AI-0005": {
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "url": "https://otio.ai",
    "status": "no_price",
    "reason": "مفيش جملة تسعير في الصفحة"
@@ -203,19 +203,19 @@
    "reason": "robots-disallowed"
   },
   "AI-0007": {
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "url": "https://aistudio.google.com",
    "status": "no_price",
    "reason": "مفيش جملة تسعير في الصفحة"
   },
   "AI-0008": {
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "url": "https://www.genspark.ai/",
    "status": "no_price",
    "reason": "مفيش جملة تسعير في الصفحة"
   },
   "AI-0009": {
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "url": "https://chat.deepseek.com/",
    "status": "no_price",
    "reason": "مفيش جملة تسعير في الصفحة"
@@ -1320,6 +1320,15 @@
    "robots": 0,
    "no_price": 39,
    "error": 1
+  },
+  {
+   "ts": "2026-12-28T11:11",
+   "probed": 6,
+   "evidence": 0,
+   "blocked": 0,
+   "robots": 0,
+   "no_price": 6,
+   "error": 0
   }
  ]
 }

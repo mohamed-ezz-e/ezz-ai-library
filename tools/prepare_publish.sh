@@ -30,4 +30,6 @@ python3 tools/check_cost_evidence.py .
 # بوابة صيغة التاريخ: أي صفحة **جديدة** بتاريخ خام = FAIL (المعتمد: ٢٨ ديسمبر ٢٠٢٦).
 # القائمة المجمّدة فيها ٣٥٩ صفحة قديمة، والرقم لازم ينزل مش يزيد.
 python3 tools/check_date_formats.py .
+# بوابة حقول البطاقة: قيمة من غير جملة+لينك+تاريخ = FAIL (القيم القديمة مجمّدة).
+python3 tools/check_attr_evidence.py .
 bash tools/check_canonical.sh
