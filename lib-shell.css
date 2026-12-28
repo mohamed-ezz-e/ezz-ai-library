@@ -8,7 +8,7 @@
 .libsearch input:focus{outline:none}
 .libsearch button{background:linear-gradient(135deg,var(--gold),var(--c-gold-500));color:var(--text-on-gold);border:0;border-radius:var(--r-md);padding:0 var(--sp-5);font-weight:800;font-size:var(--fs-16);cursor:pointer;white-space:nowrap;min-height:44px}
 .libsearch .libsearch-status{margin:var(--sp-2) 0 0;font-size:var(--fs-12);font-weight:700;color:var(--c-ink-300);text-align:center}
-@media(max-width:520px){.libsearch .searchbox{flex-direction:row;padding:var(--sp-2)}.libsearch input{font-size:var(--fs-14)}.libsearch button{padding:0 var(--sp-3);font-size:var(--fs-14)}}
+@media(max-width:520px){.libsearch .searchbox{flex-direction:row;padding:var(--sp-2)}.libsearch button{padding:0 var(--sp-4);font-size:var(--fs-14)}}
 @media(max-width:300px){.libsearch .searchbox{flex-direction:column}.libsearch button{width:100%}}
 
 /* ---------- نتائج البحث في وضع البوابة (بوابة الفرص) ---------- */
