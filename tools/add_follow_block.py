@@ -88,7 +88,10 @@ SOC_CSS = '<link rel="stylesheet" href="/soc.css">'
 
 def ensure_css(html):
     """الشريط ستايله في soc.css مشترك — نتأكد إن الصفحة بتحمّله مرة واحدة بس."""
-    if 'href="/soc.css"' in html:
+    # الفحص لازم يغطي الشكل المُصدَّر بـ?v= كمان: version_assets.py بيحوّل
+    # href="/soc.css" لـ href="/soc.css?v=xxxx"، والفحص القديم كان بيدوّر على
+    # النص بدون ?v= فمايلاقيهوش ويضيف نسخة جديدة كل تشغيل (تراكم لحد ٨ نسخ).
+    if 'href="/soc.css' in html:
         return html
     i = html.find('</head>')
     if i == -1:
