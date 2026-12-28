@@ -273,8 +273,13 @@ def main(root):
         prev_stats = {}
     try:
         lh = read('laws/index.html')
-        nums = [int(n.replace(',', '')) for n in
-                re.findall(r'<div class="stat"><(?:div><)?b>([\d,]+)</b>', lh)]
+        # الأرقام جوه بلوك laws-stat (٧١ نص · ٥٢٢٣ مادة · ٥١ رابط) — الشكل
+        # اتغيّر في نسخة ٦٦ (div.stat واحد فيه تلات div)، فبنقرا البلوك نفسه.
+        block = lh
+        m = re.search(r'<!--laws-stat:start-->(.*?)<!--laws-stat:end-->', lh, re.S)
+        if m:
+            block = m.group(1)
+        nums = [int(n.replace(',', '')) for n in re.findall(r'<b>([\d,]+)</b>', block)]
         if len(nums) >= 2:
             # official_links مكانه الصفحة قبل كده؛ لو مش معروض فيها بنحافظ على آخر رقم
             # متحقق (مش بنخترع صفر ولا رقم جديد) - والمصدر القانوني بيملك الرقم ده.
