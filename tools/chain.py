@@ -100,6 +100,10 @@ STEPS = [
     # صفحة الأرقام الشفافة: كل رقم من data/stats.json ومعه ملفه
     ['python3', 'tools/gen_numbers.py'],
     ['python3', 'tools/gen_numbers.py', '--check'],
+    # فهرس البحث (data/sa-index.json) بقى جزء من السلسلة: كان بيتشغّل بالإيد،
+    # ففضل ٧٨١/٦٠ والصفحة بتعلن أرقام قديمة (اتكشف ٢٨ ديسمبر مع الهوية ٣.٠).
+    ['python3', 'tools/gen_sa_index.py'],
+    ['python3', 'tools/check_sa_index.py', '.'],
 ]
 
 
