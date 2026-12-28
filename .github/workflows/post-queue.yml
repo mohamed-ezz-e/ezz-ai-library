@@ -58,6 +58,13 @@ jobs:
       - name: Generate the posters and the feed, then verify every number
         run: bash tools/prepare_publish.sh
 
+      # سلوت ٠٨:٠٠ بيلخّص «إضافات أمس»، فما ينفعش يتكتب قبل يومه. قبل كده كان
+      # بيتكتب بكلام عام أو يتأجل، والكيو كان دايمًا واقف عند بكرة. بيتولّد هنا من
+      # data/changelog.json بعد ما prepare_publish يجدده؛ ولو مفيش إضافات أمس
+      # مابيعملش سلوت خالص — صفحة بلا جديد مش عيب، بوست عام كل يوم عيب.
+      - name: Generate today's 08:00 slot from yesterday's additions
+        run: python3 tools/gen_daily_slot.py
+
       - name: Promote the due slot
         run: python3 tools/queue_promote.py --write
 
@@ -74,7 +81,7 @@ jobs:
           git config user.name "ezz-post-queue"
           git config user.email "post-queue@users.noreply.github.com"
           git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json
-          git commit -m "chore(queue): publish the due post slot"
+          git commit -m "chore(queue): due slot and/or today 08:00 slot"
           for attempt in 1 2 3 4 5; do
             if ! git pull --rebase --autostash origin main; then
               git rebase --abort 2>/dev/null || true
