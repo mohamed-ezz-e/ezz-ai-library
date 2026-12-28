@@ -63,6 +63,8 @@ STEPS = [
     ['python3', 'tools/laws_stat.py', '.'],
     ['python3', 'tools/gen_tasks.py'],
     ['python3', 'tools/gen_lit.py'],
+    # المساعدين: كانوا برّه السلسلة، والفهرس المدمج كان ١٠٩ مصدر بدل ٢١٠
+    ['python3', 'tools/gen_assistants.py', '.'],
     # «تابعنا» لازم بعد كل مولّد صفحات: gen_islamic/gen_tasks بيعيدوا بناء الصفحة
     # من غير البلوك، فمن غيره أي run للchain بيمسحه من ٤٨٠ صفحة.
     ['python3', 'tools/add_footer_link.py'],  # لينك «كيف يعمل الفريق» في فوتر كل صفحة

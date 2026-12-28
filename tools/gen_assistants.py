@@ -5,7 +5,7 @@
 Each page embeds that section's own verified index, greets in the owner's format,
 and posts {question, context, section} to the grounded Cloudflare Worker.
 """
-import io, json, os, html, sys, subprocess
+import io, json, os, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assistants')
@@ -127,7 +127,7 @@ PAGE_JS = r"""
 (function(){
   var IDX = window.AS_INDEX || [], SECTION = window.AS_SECTION || '', BOT = window.AS_BOT || '';
   var q = document.getElementById('aq'), out = document.getElementById('aout'), btn = document.getElementById('ago');
-  var ENDPOINT = 'https://ezz-islamic-ai.dmohamedomar7.workers.dev/';
+  var ENDPOINT = '/api/ask';
   function norm(s){
     return (s||'').toString().replace(/[\u064B-\u0652\u0670\u0640]/g,'')
       .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A')
@@ -261,6 +261,7 @@ def page(p, items):
         '<li>لا يخترع مرجعًا ولا اسم كتاب ولا رقم مادة ولا رابطًا.</li>'
         '<li>%s</li></ul></div>'
         '</div></section>'
+        '</main>'
         '<footer class="ftr"><div class="wrap ftr-in"><div>مكتبة عز للذكاء الاصطناعي · %s</div>'
         '<div class="fl"><a href="index.html">كل المساعدين</a><a href="../%s">صفحة القسم</a>'
         '<a href="../index.html">المكتبة</a></div></div></footer>'
@@ -278,16 +279,17 @@ def page(p, items):
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s — مساعدو مكتبة عز</title>'
             '<meta name="description" content="%s: مساعد ذكي متخصص يعمل على مصادر القسم الموثقة داخل مكتبة عز.">'
-            '<link rel="canonical" href="%s/assistants/%s.html">'
+            '<link rel="canonical" href="%s/assistants/%s">'
             '<meta property="og:title" content="%s — مساعدو مكتبة عز">'
             '<meta property="og:url" content="%s/assistants/%s.html">'
             '<link rel="icon" href="../favicon-32.png" sizes="32x32">'
             '<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../style.css">'
-            '<link rel="stylesheet" href="../islamic/islamic.css"></head><body>'
+            '<link rel="stylesheet" href="../islamic/islamic.css"><link rel="stylesheet" href="/hdr3.css"></head><body>'
+            '<a class="skip" href="#main" data-i18n="skip">تخطي إلى المحتوى</a><main id="main">'
             % (esc(bot), esc(sec), SITE, pid, esc(bot), SITE, pid))
     script = ('<script>window.AS_INDEX = %s; window.AS_SECTION = %s; window.AS_BOT = %s;</script>%s'
               % (data, json.dumps(pid), json.dumps(bot, ensure_ascii=False), PAGE_JS))
-    return head + body + script + '</body></html>\n'
+    return head + body + script + '<script src="../a11y.js" defer></script></body></html>\n'
 
 
 def hub():
@@ -313,14 +315,15 @@ def hub():
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>مساعدو مكتبة عز — أربعة عشر مساعدًا متخصصًا</title>'
             '<meta name="description" content="أربعة عشر مساعدًا ذكيًا متخصصًا داخل مكتبة عز، كل واحد يعمل على مصادر قسمه الموثقة.">'
-            '<link rel="canonical" href="%s/assistants/index.html">'
+            '<link rel="canonical" href="%s/assistants/">'
             '<link rel="icon" href="../favicon-32.png" sizes="32x32">'
             '<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../style.css">'
-            '<link rel="stylesheet" href="../islamic/islamic.css"></head><body>' % SITE)
-    foot = ('<footer class="ftr"><div class="wrap ftr-in"><div>مكتبة عز للذكاء الاصطناعي · مساعدون متخصصون</div>'
+            '<link rel="stylesheet" href="../islamic/islamic.css"><link rel="stylesheet" href="/hdr3.css"></head><body>'
+            '<a class="skip" href="#main" data-i18n="skip">تخطي إلى المحتوى</a><main id="main">' % SITE)
+    foot = ('</main><footer class="ftr"><div class="wrap ftr-in"><div>مكتبة عز للذكاء الاصطناعي · مساعدون متخصصون</div>'
             '<div class="fl"><a href="../index.html">المكتبة</a><a href="../islamic/index.html">المكتبة الإسلامية</a>'
             '<a href="../laws/index.html">المكتبة القانونية</a></div></div></footer>')
-    return head + body + foot + '</body></html>\n'
+    return head + body + foot + '<script src="../a11y.js" defer></script></body></html>\n'
 
 
 def main():
@@ -334,11 +337,9 @@ def main():
     for name, content in files.items():
         io.open(os.path.join(OUT, name), 'w', encoding='utf-8').write(content)
     print(json.dumps(counts, ensure_ascii=False))
-    # الصفحات المولّدة بتحتاج خطوات chain (CSP · manifest · soc.css · og) —
-    # من غيرها أول بناء بيمسح وسوم الرأس. فبنشغّل chain تلقائيًا بعد التوليد.
-    if '--no-chain' not in sys.argv:
-        subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'chain.py')],
-                       cwd=ROOT, check=True)
+    # مفيش auto-chain هنا: المولّد بقى خطوة في tools/chain.py، والخطوات اللي
+    # بتزخرف الصفحات (CSP · manifest · soc.css · og · brand3) بعديه في السلسلة.
+    # مولّد بينادي السلسلة اللي بتناديه = حلقة هشة (اتشالت ٢٨ ديسمبر).
 
 
 if __name__ == '__main__':
