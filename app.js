@@ -97,7 +97,7 @@ function shareBlock(name, url) {
     freeTitle: 'Completely free', freeSub: 'No sign-up and no bank card.',
     aiTitle: 'AI tools', aiSub: 'Writing, images, video, voice and data analysis.',
     resTitle: 'Academic references', resSub: 'Open databases, citation and statistics tools.',
-    popTitle: 'Most used', popSub: 'The tools visitors open most.',
+    popTitle: 'Most used', popSub: 'The tools you open most on this device.',
     ctaTitle: 'Help the library grow', ctaSub: 'Send us a useful free tool or a broken link and we will review it.',
     ctaBtn: 'Suggest a resource'
   };
