@@ -20,7 +20,7 @@ on:
     # كل ساعة، مش كل ٥ دقايق: التشغيل الفاشل كل ٥ دقايق كان بيعمل ٧٣ سطر فشل في
     # اليوم ويجرب نفس العنصر من غير داعي. العنصر اللي بيفشل ٣ مرات بيتحط failed
     # بسبب، والسلوت اللي عدّى الـgrace بيتحط missed - فمفيش إعادة للأبد.
-    - cron: '5 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -109,3 +109,50 @@ jobs:
       # slot from publishing.
       - name: Fail loudly when the queue is short
         run: python3 tools/check_queue_depth.py --hours 48
+
+      # النشر: المشروع Direct Upload مش متوصل بـGitHub (source = null)، فالـcommit
+      # مابيوصلش للموقع لوحده. والزاب بيقرا الفيد من **الموقع**، فسلوت بيتسجل
+      # published في الريبو وبوسط ماطلعش = سجل بيقول تم وحقيقة بتقول لأ — وده أسوأ
+      # من سلوت فات، لأن الفوت بيبان في السجل ده لأ.
+      - name: Deploy the site so the feed the Zap reads actually changes
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::سر CLOUDFLARE_API_TOKEN مش موجود — الفيد مش هينشر والبوسط مش هيطلع. Settings → Secrets and variables → Actions → New repository secret."
+            exit 1
+          fi
+          npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=true
+
+      # الحالة النهائية هي الدليل: السلوت مش «published» غير لما الفيد المباشر
+      # يحمله فعلًا. بنقرا الفيد من الموقع بـUser-Agent متصفح.
+      - name: Verify the live feed carries the slot this run promoted
+        run: python3 tools/verify_live_feed.py
+
+  # إشارة واحدة متتكررة لازم يبقى معناها حقيقي: تنبيه واحد بعد ٣ فشل متتالي،
+  # مش تنبيه على كل تشغيل (الإيقاع بقى كل ١٥ دقيقة).
+  alert:
+    needs: promote
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - name: Open one issue after three failures in a row
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          streak=$(gh run list --workflow post-queue.yml --limit 3 --json conclusion -q '[.[] | select(.conclusion=="failure")] | length')
+          echo "consecutive failures: $streak"
+          if [ "$streak" -lt 3 ]; then
+            echo "less than 3 - no alert. one signal is not a pattern."
+            exit 0
+          fi
+          open=$(gh issue list --state open --search "post-queue" --json number -q 'length')
+          if [ "$open" != "0" ]; then
+            echo "an open issue already exists - not opening another."
+            exit 0
+          fi
+          gh issue create --title "post-queue: 3 failed runs in a row" --body "The Post queue workflow failed three times in a row, so posts are not going out. Read the failing step in the log before changing anything. Runs: https://github.com/${{ github.repository }}/actions/workflows/post-queue.yml"
