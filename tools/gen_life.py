@@ -51,8 +51,7 @@ def page(title, desc, body, script='', path=''):
         url = re.sub(r'/index\.html$', '/', url)
         url = re.sub(r'\.html$', '', url)
         canon = ('<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n' % (url, url))
-    return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="google" content="notranslate">\n'
+    return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="google" content="notranslate">\n'
             '%s'
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             '<title>%s</title>\n<meta name="description" content="%s">\n'

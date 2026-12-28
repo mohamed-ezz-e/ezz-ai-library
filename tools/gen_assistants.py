@@ -275,8 +275,7 @@ def page(p, items):
          ('درجة الحديث تُنسب إلى العالم ومرجعه، ولا فتوى.' if pid == 'islamic' else
           'لا يقدم رأيًا قانونيًا ولا فتوى.'),
          esc(sec), esc(href))
-    head = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="google" content="notranslate">'
+    head = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="google" content="notranslate">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s — مساعدو مكتبة عز</title>'
             '<meta name="description" content="%s: مساعد ذكي متخصص يعمل على مصادر القسم الموثقة داخل مكتبة عز.">'
