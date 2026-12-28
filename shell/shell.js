@@ -134,8 +134,23 @@
     }
   }
 
+  /* البراند من الصفحة: <body data-brand-title="..." data-brand-sub="...">
+     الافتراضي في الهيدر هو «مكتبة عز للذكاء الاصطناعي». كل مكتبة داخلية بتكتب اسمها. */
+  function applyBrand() {
+    var t = document.body.getAttribute('data-brand-title');
+    var s = document.body.getAttribute('data-brand-sub');
+    var bt = document.getElementById('brandTitle');
+    var bs = document.getElementById('brandSub');
+    if (bt && t) {
+      var safe = t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      bt.innerHTML = safe.replace(/عز/g, '<span class="gold">عز</span>');
+    }
+    if (bs && s) bs.textContent = s;
+  }
+
   function boot() {
     applyNums(document);
+    applyBrand();
     initDrawer();
     markCurrent();
   }
