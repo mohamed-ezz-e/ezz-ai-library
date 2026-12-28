@@ -192,3 +192,9 @@ body[data-page="home"] .hero-band{
 /* EN: الاسم الإنجليزي بس في الهيدر، والـH1 الإنجليزي مش مكرر */
 html[lang="en"] .brand-t small{display:none}
 html[lang="en"] .h1en{display:none}
+
+/* اسم المكتبة جوّه كارت المجموعة: نفس عائلة الخط، أصغر بدرجة، ووزن أقل */
+.scard h3,.scard li a{font-family:var(--font-ar)}
+.scard li a{font-family:inherit;font-weight:var(--grp-item-weight);font-size:var(--grp-item-fs)}
+.scard ul{line-height:1.5}
+.scard li{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}

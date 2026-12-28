@@ -344,3 +344,10 @@ button, input, select, textarea { font-size: var(--fs-16); font-family: inherit;
     scroll-behavior: auto !important;
   }
 }
+
+/* كروت المجموعات: اسم المجموعة واسم المكتبة بنفس الخط، والفرق في الحجم بس */
+:root{
+  --grp-title-fs: var(--fs-16);
+  --grp-item-fs: calc(var(--fs-16) * .85);
+  --grp-item-weight: 600;
+}
