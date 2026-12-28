@@ -95,3 +95,21 @@ body[data-page="home"] .hero::before{
       var(--hero-home-w, url("/img/hero-bg.webp"));
   }
 }
+
+/* ---- mobile v2 (من المصمم، ٢٨ ديسمبر): الصورة على ::after لأن ::before مقفول عند ≤640 ---- */
+/* home-hero-mobile-v2.css  (supersedes v1: kicker + en-sub were 4.11/4.01 at p98) */
+@media (max-width: 640px) {
+  body[data-page="home"] .hero::after {
+    background-image:
+      radial-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px),
+      linear-gradient(rgba(6, 20, 36, .62) 0%, rgba(6, 20, 36, .70) 18%, rgba(6, 20, 36, .70) 45%, rgba(6, 20, 36, 0) 62%),
+      linear-gradient(0deg, rgba(6, 20, 36, .65) 0%, rgba(6, 20, 36, .65) 16%, rgba(6, 20, 36, 0) 34%),
+      url("/img/hero-home-v2-m.webp");
+    background-size: 22px 22px, cover, cover, cover;
+    background-position: 0 0, 50% 50%, 50% 50%, 50% 50%;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+    opacity: 1;
+    z-index: 0;
+  }
+  body[data-page="home"] .hero-in { position: relative; z-index: 3; }
+}

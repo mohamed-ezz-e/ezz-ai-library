@@ -1,0 +1,284 @@
+/* ============================================================
+   ezz-library — shell.css v1
+   الطبقة الواحدة: هيدر + فوتر + أرقام + مساحة آمنة + طباعة.
+   تُحمَّل قبل أي CSS خاص بالصفحة. ممنوع أي صفحة تعرّف هيدر/فوتر خاص.
+   بُنيت على قياس ١٤ صفحة × ٣٩٠/١٢٨٠. مفيش نشر — ده ملف للـdeployer.
+   ============================================================ */
+
+:root{
+  /* أرقام: latn (افتراضي) أو arab — يتغيّر بسطر واحد، والـJS بيقرأه */
+  --num-style: latn;
+
+  /* توكنز بفولباك على توكنز الموقع الحالية */
+  --sh-bg:        var(--bg, #f7f8fa);
+  --sh-surface:   var(--surface, #ffffff);
+  --sh-surface-2: var(--surface-2, #eef1f5);
+  --sh-text:      var(--text, #0b1b2b);
+  --sh-muted:     var(--text-muted, #5b6b80);
+  --sh-gold:      var(--gold, #d4af37);
+  --sh-line:      var(--line, #dfe4ea);
+  --sh-hdr-h:     56px;
+  --sh-font:      var(--font, "Cairo", "CairoFallback", "Tajawal", "Segoe UI", sans-serif);
+  --sh-fab:       48px;
+  --sh-fab-gap:   16px;
+}
+
+/* ---------- ١ · الهيدر ---------- */
+header.hdr{
+  position: sticky; top: 0; z-index: 60;
+  height: var(--sh-hdr-h);
+  background: color-mix(in srgb, var(--sh-surface) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--sh-line);
+}
+@supports not (background: color-mix(in srgb, #fff 90%, transparent)){
+  header.hdr{ background: var(--sh-surface); }
+}
+header.hdr .hdr-in{
+  height: 100%; max-width: 1200px; margin-inline: auto;
+  padding-inline: 12px;
+  display: flex; align-items: center; flex-wrap: nowrap; gap: 10px;
+}
+header.hdr .brand{
+  display: inline-flex; align-items: center; gap: 8px;
+  min-width: max-content; flex: 0 0 auto;
+  text-decoration: none; color: inherit;
+}
+header.hdr .brand img{ width: 32px; height: 32px; display: block; }
+header.hdr .brand-t,
+header.hdr .brand-txt,
+header.hdr .brand-t strong{
+  font: 700 15px/1.15 var(--sh-font);
+  color: var(--sh-text);
+  white-space: nowrap !important;   /* ثابت القشرة: ممنوع يلفّ سطرين */
+  min-width: max-content;
+}
+header.hdr .brand-txt{ display: block; }
+header.hdr .brand-t .gold{ display: inline !important; color: var(--sh-gold); }
+header.hdr .brand-t strong{ display: inline !important; }
+header.hdr .brand-t .gold{ color: var(--sh-gold); }
+header.hdr .brand-sub{ display: none; }
+
+header.hdr .nav{
+  display: none;                  /* على الموبايل: drawer بس */
+  align-items: center; gap: 18px;
+  margin-inline-start: auto;
+  flex-wrap: nowrap;              /* ممنوع wrap */
+}
+header.hdr .nav a{
+  font: 600 13.5px/1 var(--sh-font);
+  color: var(--sh-muted); text-decoration: none;
+  white-space: nowrap; padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+}
+header.hdr .nav a[aria-current="page"]{
+  color: var(--sh-text);
+  border-bottom-color: var(--sh-gold);
+  /* مواصفة ١.٣: الصفحة الحالية = خط سفلي ذهبي ٢px بس. ممنوع خلفية (بتتلخبط مع الـhover). */
+  background: transparent !important;
+  box-shadow: inset 0 -2px 0 var(--sh-gold);
+}
+
+header.hdr .hdr-tools{
+  display: flex; align-items: center; gap: 6px;
+  margin-inline-start: auto; flex: 0 0 auto;
+}
+header.hdr .hdr-tools button{
+  font: 600 12px/1 var(--sh-font);
+  min-width: 40px; height: 40px; padding-inline: 8px;   /* هدف لمس 40+ */
+  border: 1px solid var(--sh-line); border-radius: 10px;
+  background: var(--sh-surface); color: var(--sh-text);
+  cursor: pointer;
+}
+header.hdr .nav-btn{ min-width: 44px; height: 44px; font-size: 18px; }
+
+/* ≥900: ٥ لينكات + هامبرجر | ≥1200: التسعة كلهم بدون هامبرجر */
+@media (min-width: 900px){
+  header.hdr .nav{ display: flex; margin-inline-start: auto; }
+  .hdr .nav a:nth-child(n+6){ display: none; }
+  header.hdr .hdr-tools{ margin-inline-start: 12px; }
+}
+@media (min-width: 1200px){
+  header.hdr{ --sh-hdr-h: 64px; }
+  .hdr .nav a:nth-child(n+6){ display: inline-flex; }
+  header.hdr .nav{ gap: 20px; }
+  header.hdr .brand-t,
+header.hdr .brand-txt,
+header.hdr .brand-t strong{ font-size: 16px; }
+  header.hdr .brand-sub{ display: block; font: 400 10.5px/1.2 var(--sh-font); color: var(--sh-muted); }
+  header.hdr .nav-btn{ display: none; }
+}
+
+/* ---------- ٢ · الـdrawer ---------- */
+html body.nav-open{ overflow: hidden; }
+.nav-scrim{
+  position: fixed; inset: var(--sh-hdr-h) 0 0; z-index: 58;
+  background: rgba(7,24,47,.42);
+  opacity: 0; pointer-events: none; transition: opacity .18s;
+}
+html body.nav-open .nav-scrim{ opacity: 1; pointer-events: auto; }
+@media (max-width: 1199px){
+  header.hdr .nav{
+    position: fixed; inset: var(--sh-hdr-h) 0 auto 0; z-index: 59;
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--sh-surface); border-bottom: 1px solid var(--sh-line);
+    padding: 8px 12px 14px;
+    max-height: calc(100dvh - var(--sh-hdr-h)); overflow: auto;
+    transform: translateY(-8px); opacity: 0; pointer-events: none;
+    transition: transform .18s, opacity .18s;
+  }
+  html body.nav-open header.hdr .nav{ transform: none; opacity: 1; pointer-events: auto; }
+  html body.nav-open .hdr .nav a:nth-child(n){ display: flex; }
+  header.hdr .nav a{
+    font-size: 15px; padding: 13px 4px; min-height: 46px;
+    border-bottom: 1px solid var(--sh-line);
+  }
+  .hdr .nav a:last-child{ border-bottom: 0; }
+}
+
+/* ---------- ٣ · المساحة الآمنة ---------- */
+html body{
+  padding-block-end: calc(var(--sh-fab) + 32px);
+}
+.ezzbot-btn{
+  position: fixed; inset-block-end: var(--sh-fab-gap); inset-inline-start: var(--sh-fab-gap);
+  width: var(--sh-fab); height: var(--sh-fab); z-index: 90; opacity: .94;
+}
+.a11y{
+  position: static !important;    /* تتحول لسطر في الفوتر، مش عايمة */
+  width: auto !important; height: auto !important;
+  z-index: auto !important;
+}
+
+/* ---------- ٤ · الفوتر ---------- */
+footer.shell-footer{
+  border-top: 1px solid var(--sh-line);
+  background: var(--sh-surface);
+  padding: 28px 16px calc(var(--sh-fab) + 24px);
+  font: 400 13px/1.7 var(--sh-font);
+  color: var(--sh-muted);
+}
+.shell-footer .f-in{
+  max-width: 1200px; margin-inline: auto;
+  display: grid; gap: 18px;
+}
+.shell-footer .f-brand{ font: 700 15px/1.3 var(--sh-font); color: var(--sh-text); }
+.shell-footer .f-links{ display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.shell-footer a{ color: var(--sh-muted); text-decoration: none; }
+.shell-footer a:hover{ color: var(--sh-text); }
+.shell-footer .f-legal{ font-size: 12px; }
+@media (min-width: 900px){
+  footer.shell-footer{ padding-block-end: 28px; }
+  .shell-footer .f-in{ grid-template-columns: 1.2fr 1fr 1fr; align-items: start; }
+}
+
+/* ---------- ٥ · الأرقام ---------- */
+[data-num], .num{ font-variant-numeric: tabular-nums; }
+
+/* ---------- ٦ · صف الاسم/الرقم (الرقم جنب الاسم دائمًا) ---------- */
+.row-name{
+  display: flex; align-items: baseline; gap: 8px;      /* ≤ 12px */
+  justify-content: flex-start;                        /* ممنوع space-between */
+}
+.row-name .name{ font: 600 16px/1.6 var(--sh-font); }  /* كان 13.6 */
+.row-name .count{
+  font: 600 11.5px/1.6 var(--sh-font);
+  padding: 1px 7px; border-radius: 999px;
+  background: var(--sh-surface-2); color: var(--sh-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- ٧ · الطباعة ---------- */
+html body{ font-family: var(--sh-font); }
+h1{ font: 700 32px/1.25 var(--sh-font); }
+h2{ font: 700 22px/1.35 var(--sh-font); }
+.small, .meta{ font: 400 12.5px/1.5 var(--sh-font); }
+
+/* ---------- ٨ · منع أي عنصر عايم يغطي نص ---------- */
+@media (max-width: 899px){
+  .a11y, .shell-fixed-bar{ display: none !important; }   /* الأدوات في الفوتر على الموبايل */
+}
+
+/* drawer (موبايل بس): لوحة بارتفاع الشاشة تحت الهيدر + تركيز ذهبي.
+   !important مقصود: CSS الصفحات بتفرض ارتفاع تاني على .nav، ومقيس إن من غيرها اللوحة تفضل 437px. */
+@media (max-width: 899px){
+  header.hdr .nav{
+    /* top الفعلي 48px (CSS الصفحة بتفرضه) — الارتفاع محسوب منه عشان اللوحة توصل آخر الشاشة */
+    height: calc(100dvh - 48px) !important;
+    max-height: calc(100dvh - 48px) !important;
+    overflow-y: auto !important;
+  }
+}
+header.hdr .nav a:focus-visible,
+header.hdr #shellNavBtn:focus-visible{
+  outline: 2px solid var(--sh-gold) !important;
+  outline-offset: 2px !important;
+  border-radius: 8px;
+}
+
+/* اللوحة بتاخد التركيز برمجيًا عند الفتح — من غير إطار حوالين اللوحة كلها */
+header.hdr .nav:focus,
+header.hdr .nav:focus-visible{ outline: none !important; }
+
+/* ============================================================
+   v1e — إضافات المنفّذ (مش من المصمم):
+   ١) المفضلة + عدّادها في الهيدر (app.js بيكتب في #favCount).
+   ٢) «المزيد» على الديسكتوب / لينكات مسطّحة في الدرج — عشان الـ٧ لينكات
+      اللي كانت في هيدر الرئيسية ماتضيعش. ١٦ لينك مش بيدخلوا ١٢٨٠.
+   ٣) #authChip في الأدوات (زر الدخول اللي كان في الهيدر القديم).
+   ============================================================ */
+header.hdr .nav .nav-fav{ display: inline-flex; align-items: center; gap: 6px; }
+header.hdr .badge-count{
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: rgba(212,175,55,.16); color: var(--sh-gold);
+  font: 700 11px/18px var(--sh-font); text-align: center;
+}
+header.hdr .hdr-tools .icon-btn{
+  font: 600 12px/1 var(--sh-font);
+  min-width: 40px; height: 40px; padding-inline: 8px;
+  border: 1px solid var(--sh-line); border-radius: 10px;
+  background: var(--sh-surface); color: var(--sh-text); cursor: pointer;
+}
+header.hdr .nav-more{ display: none; }
+
+@media (max-width: 1199px){
+  /* في الشريط: مخفي (الدرج هو اللي بيعرضه) */
+  header.hdr .nav-more{ display: none; }
+  /* في الدرج: اللينكات بتنفرد مسطّحة جوّه نفس عمود الدرج.
+     ممنوع display:contents هنا — بيكسر تمرير الدرج وبيخلّي آخر ٦ لينكات برّه الشاشة. */
+  html body.nav-open header.hdr .nav-more{ display: block; }
+  html body.nav-open header.hdr .nav-more > summary{ display: none; }
+  html body.nav-open header.hdr .nav-more .nav-panel{ display: flex; flex-direction: column; }
+  /* الدرج نفسه: يتقصّ جوه الشاشة فعلاً ويتمرّر (max-height على content-box كان بيطلّع آخره برّه) */
+  html body.nav-open header.hdr .nav{
+    display: block;
+    box-sizing: border-box;
+    max-height: calc(100dvh - var(--sh-hdr-h) - 6px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body.nav-open header.hdr .nav a{ display: flex; align-items: center; }
+}
+@media (min-width: 1200px){
+  header.hdr .nav-more{ display: block; position: relative; }
+  header.hdr .nav-more > summary{
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    font: 600 13.5px/1 var(--sh-font); color: var(--sh-muted);
+    padding: 6px 2px; border-bottom: 2px solid transparent; white-space: nowrap;
+  }
+  header.hdr .nav-more > summary::-webkit-details-marker{ display: none; }
+  header.hdr .nav-more > summary::after{ content: "⌄"; font-size: 12px; line-height: 1; }
+  header.hdr .nav-more[open] > summary{ color: var(--sh-text); border-bottom-color: var(--sh-gold); }
+  header.hdr .nav-more .nav-panel{
+    position: absolute; inset-inline-end: 0; top: calc(100% + 12px); z-index: 70;
+    min-width: 210px; display: flex; flex-direction: column; gap: 2px;
+    background: var(--sh-surface); border: 1px solid var(--sh-line);
+    border-radius: 12px; padding: 6px; box-shadow: 0 14px 36px rgba(0,0,0,.42);
+  }
+  header.hdr .nav-more .nav-panel a{
+    padding: 10px 12px; border-radius: 8px; border-bottom: 0; color: var(--sh-text);
+  }
+  header.hdr .nav-more .nav-panel a:hover{ background: rgba(255,255,255,.06); }
+}
