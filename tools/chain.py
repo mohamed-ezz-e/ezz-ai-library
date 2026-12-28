@@ -76,6 +76,10 @@ STEPS = [
     ['python3', 'tools/apply_brand3.py', '.'],
     ['python3', 'tools/apply_brand3.py', '.', '--check'],
     ['python3', 'tools/check_page_shell.py', '.'],  # الهيرو جوه <html> مش فوقه
+    ['python3', 'tools/apply_i18n.py', '.'],
+    ['python3', 'tools/apply_i18n.py', '.', '--check'],
+    ['python3', 'tools/apply_ezzbot.py', '.'],
+    ['python3', 'tools/apply_ezzbot.py', '.', '--check'],
     ['python3', 'tools/version_assets.py', '.'],
     ['python3', 'tools/add_follow_block.py'],
     ['python3', 'tools/add_pwa.py'],  # manifest + apple-touch + /pwa.js على كل صفحة (بعد المولّدات)

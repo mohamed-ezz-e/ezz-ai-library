@@ -15,7 +15,7 @@ import os
 import re
 import sys
 
-ASSETS = ['i18n.js', 'hero-images.css', 'hdr3.js', 'hdr3.css', 'brand3.css', 'app.js', 'a11y.js', 'count.js',
+ASSETS = ['ezzbot.js', 'ezzbot.css', 'i18n.js', 'hero-images.css', 'hdr3.js', 'hdr3.css', 'brand3.css', 'app.js', 'a11y.js', 'count.js',
           'pwa.js', 'soc.css', 'style.css', 'fonts.css']
 SKIP_DIRS = {'.git', 'node_modules', 'pagefind', 'tools', 'data', 'img', 'fonts'}
 
