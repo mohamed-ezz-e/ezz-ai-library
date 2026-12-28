@@ -69,6 +69,7 @@ STEPS = [
     # غير الرابط، فمن غير الخطوة دي أي run للـchain بيرجّع الهوية القديمة.
     ['python3', 'tools/apply_brand3.py', '.'],
     ['python3', 'tools/apply_brand3.py', '.', '--check'],
+    ['python3', 'tools/check_page_shell.py', '.'],  # الهيرو جوه <html> مش فوقه
     ['python3', 'tools/add_follow_block.py'],
     ['python3', 'tools/add_pwa.py'],  # manifest + apple-touch + /pwa.js على كل صفحة (بعد المولّدات)
     ['python3', 'tools/check_endpoints.py', '.'],  # المساعد لازم يمر على /api/ask — يفشل بدل ما يرجع للرابط القديم

@@ -151,7 +151,13 @@ def apply_one(lib, header_src, check):
     anchor = h.find("</header>")
     j = h.find("data-ezz-follow", anchor)
     if j > 0 and j - anchor < 60000:
-        anchor = h.find("</nav>", j) + len("</nav>")
+        nav = h.find("</nav>", j)
+        # لو </nav> مش موجود، find بترجع -1 وده كان بيحط الهيرو جوه <!DOCTYPE>
+        # نفسه (opps) — الصفحة كانت بتطلع مكسورة: الهيرو فوق <html> والهيدر القديم تحته.
+        if nav > 0:
+            anchor = nav + len("</nav>")
+    if anchor < 0:
+        raise SystemExit("no insertion anchor in %s" % path)
     else:
         anchor = anchor + len("</header>")
     h = h[:anchor] + "\n\n" + hero(lib, p) + "\n" + h[anchor:]
