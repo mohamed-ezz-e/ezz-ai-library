@@ -296,7 +296,7 @@ def page_index(recs, subs, geo, stats, geo_c, geo_l):
   <div class="stat"><b>%s</b><span>مصدرًا متحققًا</span></div>
   <div class="stat"><b>%s</b><span>دولة / ثقافة</span></div>
   <div class="stat"><b>%s</b><span>لغة</span></div>
-  <div class="stat"><b>%s</b><span>آخر تحقق</span></div></div>
+  <div class="stat"><b>%s</b><span>آخر فحص للرابط</span></div></div>
 </div></section>
 <section class="sec"><div class="wrap"><h2>الأقسام العشرون</h2>
 <p class="lead">كل قسم صفحة مستقلة بأعماله ومصادره. القسم المكتوب عليه «قيد التعبئة» لسه مفيش فيه مصدر متحقق، وما بنعلنش اكتمال قسم قبل التحقق الفعلي.</p>

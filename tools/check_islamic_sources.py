@@ -148,7 +148,7 @@ def main(argv):
             r['last_ok'] = last
             r['verified'] = last
             r['note'] = ('الرابط شغال على الأرجح، لكن ما اتأكدش منه النهاردة — الفحص الآلي '
-                         'والمتصفح من بيئتنا محجوب (%s). آخر تحقق ناجح: %s. %s'
+                         'والمتصفح من بيئتنا محجوب (%s). آخر فحص للرابط ناجح: %s. %s'
                          % (r['status'], last, r.get('note') or '')).strip()
             good.append(r)
             blocked_kept.append(r)

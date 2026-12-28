@@ -5,7 +5,7 @@
   python3 tools/check_life.py .
 
 القواعد اللي بيفشل عليها:
-  * كل صفحة في القسم لازم تعرض تاريخ تحقق ظاهر («آخر تحقق») — مش صفحة واحدة بس.
+  * كل صفحة في القسم لازم تعرض تاريخ تحقق ظاهر («آخر فحص للرابط») — مش صفحة واحدة بس.
   * عدد كروت الخدمات في كل صفحة فرعية لازم يساوي عددها في البيانات.
   * حالة الرابط تتعرض بالعربي، ممنوع تظهر قيمة إنجليزية خام زي works/ok.
   * الخدمات اللي اتشالت متظهرش في أي صفحة، ومحسوبة على صفحة القسم.
@@ -39,7 +39,7 @@ def check(name):
 
 for page in ['index', 'search', 'guide', 'authorities'] + SUBS:
     t = check(page)
-    if t and 'آخر تحقق' not in t:
+    if t and 'آخر فحص للرابط' not in t:
         fails.append('%s.html: مفيش تاريخ تحقق ظاهر' % page)
 
 for key in SUBS:
@@ -50,9 +50,9 @@ for key in SUBS:
     got = t.count('class="svc"')
     if got != want:
         fails.append('%s.html: %d كارت، والبيانات فيها %d' % (key, got, want))
-    if t.count('آخر تحقق') < want + 1:
+    if t.count('آخر فحص للرابط') < want + 1:
         fails.append('%s.html: تاريخ التحقق مش ظاهر على كل خدمة (%d مرة لـ%d خدمة)'
-                     % (key, t.count('آخر تحقق'), want))
+                     % (key, t.count('آخر فحص للرابط'), want))
     for raw in ('>works<', '>ok<', '>legacy<'):
         if raw in t:
             fails.append('%s.html: حالة الرابط ظاهرة بالإنجليزي (%s)' % (key, raw.strip('<>')))

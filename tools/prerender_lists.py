@@ -104,7 +104,7 @@ def cat_card(r):
         '%s'
         '%s'
         '%s'
-        '<div class="rec-foot">%s<span class="sep">·</span><span>آخر تحقق: %s</span>%s%s</div>'
+        '<div class="rec-foot">%s<span class="sep">·</span><span>آخر فحص للرابط: %s</span>%s%s</div>'
         '</article>'
     ) % (
         esc(r.get('id')), esc(r.get('sec')), esc(r.get('id')), esc(r.get('name')),

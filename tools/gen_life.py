@@ -164,7 +164,7 @@ def svc_block(s):
                      % esc(link)))
     else:
         rows += [('وسيلة تواصل رسمية', s['phone']), ('صفحة رسمية', s['social'])]
-    rows += [('نوع الخدمة', s['cost']), ('آخر تحقق', ar_date(s['verified'])),
+    rows += [('نوع الخدمة', s['cost']), ('آخر فحص للرابط', ar_date(s['verified'])),
             ('حالة الرابط', status_live(s))]
     a = AUTS.get(s.get('authority') or '')
     if a:
@@ -215,7 +215,7 @@ def build_index():
             '<div class="life-stat"><b>%s</b><span>مكتبة فرعية</span></div>'
             '<div class="life-stat"><b>%s</b><span>خدمة متحقق منها</span></div>'
             '<div class="life-stat"><b>%s</b><span>دولة (مصر أولًا)</span></div>'
-            '<div class="life-stat"><b>%s</b><span>آخر تحقق</span></div>'
+            '<div class="life-stat"><b>%s</b><span>آخر فحص للرابط</span></div>'
             '</div></div></section>'
             '<section class="life-sec"><div class="wrap"><h2>المكتبات الفرعية الاثنتا عشرة</h2>'
             '<p class="lead">كل مكتبة صفحة مستقلة. البداية بالمحتوى المصري الرسمي المتحقق، ثم الدول العربية بالتدريج.</p>'
@@ -245,7 +245,7 @@ def build_sub(s):
     body = ('<section class="life-hero" style="padding:34px 0 28px"><div class="wrap">'
             '<a href="index.html" style="color:#C8A45C;text-decoration:none">→ رجوع إلى الدليل</a>'
             '<h1 style="font-size:28px;margin-top:10px">%s<span>%s</span></h1>'
-            '<p>%s خدمة متحقق منها · آخر تحقق %s · الدولة: مصر</p></div></section>'
+            '<p>%s خدمة متحقق منها · آخر فحص للرابط %s · الدولة: مصر</p></div></section>'
             '<section class="life-sec"><div class="wrap">%s</div></section>'
             % (esc(s['ar']), esc(s['en']), arabic(len(items)), esc(sub_date(s['key'])), content))
     return page('%s — دليل الخدمات | مكتبة عز' % s['ar'], s['desc'], body, path='life/%s.html' % s['key'])
@@ -258,7 +258,7 @@ def build_search():
             '<a href="index.html" style="color:#C8A45C;text-decoration:none">→ رجوع إلى الدليل</a>'
             '<h1 style="font-size:28px;margin-top:10px">البحث في خدمات الدليل<span>Search &amp; filters</span></h1>'
             '<p>ابحث باسم الخدمة أو الجهة أو الكلمة المفتاحية، وصفِّ حسب المكتبة أو نوع الخدمة. كل النتائج روابط رسمية فقط.</p>'
-            '<p>%s خدمة متحقق منها · آخر تحقق %s</p>'
+            '<p>%s خدمة متحقق منها · آخر فحص للرابط %s</p>'
             '</div></section><section class="life-sec"><div class="wrap">'
             '<div class="filters">'
             '<input id="q" type="search" placeholder="اكتب اسم الخدمة أو الجهة…" aria-label="بحث">'
@@ -292,7 +292,7 @@ def build_guide():
             '<h1 style="font-size:28px;margin-top:10px">المساعد الإرشادي<span>Service guide</span></h1>'
             '<p>اكتب ما تحتاجه بكلماتك (مثال: «أريد شهادة ميلاد» أو «شكوى فاتورة كهرباء») فيعرض لك الخدمة والجهة الرسمية ورابطها. '
             'المساعد لا يطلب أي بيانات شخصية، ولا يقدّم فتوى قانونية أو طبية، والجهة الرسمية هي المرجع النهائي.</p>'
-            '<p>%s خدمة متحقق منها · آخر تحقق %s</p>'
+            '<p>%s خدمة متحقق منها · آخر فحص للرابط %s</p>'
             '</div></section><section class="life-sec"><div class="wrap">'
             '<div class="filters"><input id="q" type="search" placeholder="اكتب ما تحتاجه…" aria-label="سؤالك">'
             '<button class="go" id="go" style="border:0;cursor:pointer">اعرض الخدمة</button></div>'
@@ -325,7 +325,7 @@ def build_authorities():
         portals = a['portals'] or ''
         plist = ''.join('<li>%s</li>' % esc(x.strip()) for x in portals.split('؛') if x.strip())
         parts.append('<article class="aut" id="%s"><h3>%s</h3>'
-                     '<div class="ent">آخر تحقق: %s</div><table>%s</table>'
+                     '<div class="ent">آخر فحص للرابط: %s</div><table>%s</table>'
                      '%s'
                      '<div class="note">الشكاوى الحكومية الموحدة: %s</div></article>'
                      % (esc(a['key']), esc(a['name']), ar_date(a['verified']), trs,
@@ -335,7 +335,7 @@ def build_authorities():
             '<h1>الجهات الرسمية والتواصل</h1>'
             '<p>لكل جهة في الدليل: موقعها، وخطها الساخن، وبوابات خدماتها، ورابط الشكاوى والمقترحات. '
             'اللي الجهة مش ناشرة له رقم أو بريد مكتوب عليه «الجهة لا تنشر» — مفيش أرقام مخترعة.</p>'
-            '<p>آخر تحقق %s · %s جهة رسمية</p></div></section>'
+            '<p>آخر فحص للرابط %s · %s جهة رسمية</p></div></section>'
             '<section class="block"><div class="wrap">%s</div></section>'
             '<section class="block"><div class="wrap"><div class="note">'
             'الشكاوى الحكومية الموحدة: <b>١٦٥٢٨</b> — وبوابة shakwa.gov.eg لم تفتح وقت الفحص بتاريخ ٢٢ ديسمبر ٢٠٢٦، فمكتوبة هنا كرقم فقط لحد ما ترجع تفتح.'
