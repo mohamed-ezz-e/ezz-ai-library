@@ -29,6 +29,8 @@ python3 tools/check_download_stamps.py .
 python3 tools/check_cost_evidence.py .
 # بوابة صيغة التاريخ: أي صفحة **جديدة** بتاريخ خام = FAIL (المعتمد: ٢٨ ديسمبر ٢٠٢٦).
 # القائمة المجمّدة فيها ٣٥٩ صفحة قديمة، والرقم لازم ينزل مش يزيد.
+# توحيد التواريخ: بيحوّل النص الظاهر بس (مش السكربتات ولا الـattributes).
+python3 tools/normalize_dates.py .
 python3 tools/check_date_formats.py .
 # بوابة حقول البطاقة: قيمة من غير جملة+لينك+تاريخ = FAIL (القيم القديمة مجمّدة).
 python3 tools/check_attr_evidence.py .
