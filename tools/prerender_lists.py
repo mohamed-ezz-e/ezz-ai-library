@@ -61,6 +61,20 @@ def mng(x):
     return s
 
 
+ISO_IN_TEXT = re.compile(r'\b(20\d{2})-(\d{1,2})-(\d{1,2})\b')
+
+
+def ar_dates(text):
+    """التاريخ في نص الكارت عربي زي باقي الصفحة، والـISO يفضل في الداتا بس.
+    المولّد هو اللي بيحوّل، مش الملف المولّد — عشان أي chain يعيد نفس الشكل."""
+    def _sub(m):
+        try:
+            return ar_date('%s-%02d-%02d' % (m.group(1), int(m.group(2)), int(m.group(3))))
+        except (ValueError, IndexError):
+            return m.group(0)
+    return ISO_IN_TEXT.sub(_sub, text or '')
+
+
 def cat_card(r):
     """A static catalog card: the same identity and the same facts as the
     scripted one, without the interactive parts."""
@@ -103,9 +117,9 @@ def cat_card(r):
         badge += ('<span class="pill badge-trial" title="تجربة مش خطة مجانية دائمة" '
                   'aria-label="تجربة">تجربة</span>')
     if r.get('notes'):
-        note = '<p class="rec-note">%s</p>' % esc(r['notes'])
+        note = '<p class="rec-note">%s</p>' % esc(ar_dates(r['notes']))
     elif state != 'works' and reason:
-        note = '<p class="rec-note">%s</p>' % esc(reason)
+        note = '<p class="rec-note">%s</p>' % esc(ar_dates(reason))
     else:
         note = ''
     if r.get('evidence_url'):
@@ -131,7 +145,7 @@ def cat_card(r):
         note,
         ('<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (
             esc(link), esc(re.sub(r'^https?://', '', link).rstrip('/')))) if link else '<span>بلا رابط خارجي</span>',
-        esc(r.get('checked') or ''),
+        esc(ar_date(r.get('checked')) if r.get('checked') else ''),
         badge,
         # صفحة السجل الثابتة /r/<ID> — موجودة بس للسجلات اللي اتنشرت لها صفحة
         ('<a class="rec-page" href="/r/%s">صفحة السجل</a>' % esc(r.get('id')))
@@ -176,14 +190,24 @@ def insert_cards(text, container, cards):
 
 
 def fill(html_text, container_re, cards):
-    """Replace whatever is inside the list container with the static cards."""
+    """Replace whatever is inside the list container with the static cards.
+
+    الإغلاق لازم يكون `</div>` **المطابق** للحاوية، مش أول `</div>` بعدها.
+    قبل كده كان بيقفل على أول واحد، فالكروت القديمة كانت بتفضل بعد الكروت
+    الجديدة — وده اللي كان بيعمل ١٣٥٤ سطر فاضي + كروت مكررة في كل تشغيل.
+    """
     m = re.search(container_re, html_text)
     if not m:
         return None
-    start, end = m.span()
-    open_tag, close_tag = m.group(0), '</div>'
-    inner = m.group('inner') if 'inner' in (m.groupdict() or {}) else ''
-    return html_text[:start] + open_tag + ''.join(cards) + close_tag + html_text[end:]
+    start, open_tag = m.start(), m.group(0)
+    depth = 1
+    for t in re.finditer(r'<(/?)div\b[^>]*>', html_text[m.end():], re.I):
+        depth += -1 if t.group(1) else 1
+        if depth == 0:
+            close_at = m.end() + t.start()
+            return (html_text[:start] + open_tag + ''.join(cards).rstrip('\n')
+                    + html_text[close_at:])
+    return None
 
 
 CODE_TOKENS = ('global', 'ar', 'en', 'unknown')
