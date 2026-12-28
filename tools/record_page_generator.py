@@ -13,6 +13,14 @@ def _arg(flag, default):
     return _argv[_argv.index(flag)+1] if flag in _argv and _argv.index(flag)+1<len(_argv) else default
 CANON=_arg('--canon',CANON); PRI=_arg('--pri',PRI); OUT=_arg('--out',OUT)
 LIMIT=int(_arg('--limit','0') or 0)
+# جدول واحد: كود التكلفة -> اللابل العربي. أي كود مش هنا = فشل، مش لابل افتراضي.
+COST_AR = {
+    'free': 'مجاني',
+    'free_partial': 'مجاني جزئيًا',
+    'paid': 'مدفوع',
+    'conditional': 'مجاني بشروط',
+    'unknown': '',          # «مش عارف» مش لابل — الشريحة تختفي
+}
 d=json.load(open(CANON))
 E={e['eid']:e['views']['catalog'] for e in d['entries'] if e.get('views',{}).get('catalog')}
 pri=json.load(open(PRI))['records']
@@ -126,7 +134,9 @@ def page(rid, v, sec_ar, sec_slug, related):
     name=v.get('name') or ''
     en=v.get('en') or ''
     desc=v.get('desc') or ''
-    cost_ar=v.get('cost_ar') or ''
+    # لابل التكلفة بيتولّد من الكود بجدول واحد — مش من حقل مكتوب بالإيد.
+    # قبل كده ١٦١ سجل كانوا بيقولوا حاجتين متضادتين: cost=free و cost_ar=«السعر غير معلن».
+    cost_ar=COST_AR.get((v.get('cost') or 'unknown'), '')
     cost=v.get('cost') or ''
     checked=v.get('checked') or ''
     url=v.get('url') or v.get('source_url') or ''

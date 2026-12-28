@@ -6,6 +6,7 @@
 """
 import json, sys
 ATTRS = ('works_in_egypt', 'signup_required', 'commercial_use', 'needs_vpn')
+COST_AR = {'free':'مجاني','free_partial':'مجاني جزئيًا','paid':'مدفوع','conditional':'مجاني بشروط','unknown':''}
 EMPTY = {'', 'unknown', 'n/a', 'na', '-', '—', 'none', 'null'}
 CANON = sys.argv[1] if len(sys.argv) > 1 else 'data/canonical.json'
 try:
@@ -34,6 +35,19 @@ for e in entries:
 print('صفات معلنة: %d · بلا دليل: %d' % (checked, len(bad)))
 for b in bad[:40]:
     print('  %s · %s = %s · ناقص: %s' % b)
+# وسم التكلفة مصدره `cost` بس — مش `cost_ar` المكتوب ولا `tier` ولا نموذج العمل.
+for e in entries:
+    v = (e.get('views') or {}).get('catalog')
+    if not v: continue
+    code = (v.get('cost') or 'unknown')
+    if code not in COST_AR:
+        bad.append((v.get('id'), 'cost', code, 'كود مش في جدول التكلفة'))
+        continue
+    want = COST_AR[code]
+    got = str(v.get('cost_ar') or '').strip()
+    if got and got != want:
+        bad.append((v.get('id'), 'cost_ar', got, 'لازم يكون %s' % (want or '(فاضي)')))
+
 if bad:
     print('FAIL — %d صفة بلا دليل' % len(bad))
     sys.exit(1)
