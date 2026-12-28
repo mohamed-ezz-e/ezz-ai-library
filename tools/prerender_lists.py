@@ -244,6 +244,8 @@ def process_catalog(root):
         text = strip_prerendered(text)
         new = insert_cards(text, '<div class="recs" id="recs">',
                            ''.join(cat_card(r) for r in records))
+        # strip_prerendered بيشيل الكروت ويسيب أسطرها الفاضية جوه الحاوية فبتتراكم
+        new = re.sub(r'\n{3,}', r'\n\n', new)
         new = scrub_meta_codes(new)
         if new == text and records:
             problems.append(page)
@@ -270,6 +272,7 @@ def process_library(root):
         text = strip_prerendered(text)
         new = insert_cards(text, '<div class="grid-cards" id="grid">',
                            ''.join(lib_card(r) for r in records))
+        new = re.sub(r'\n{3,}', r'\n\n', new)
         if new == text:
             problems.append(page)
         else:

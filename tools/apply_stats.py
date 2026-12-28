@@ -228,11 +228,21 @@ def main(root):
          'متوقف. و<strong data-stat="catalog.link_no_url">%s</strong> سجل نصّه جوّه المكتبة '
          'بلا رابط خارجي، فمش داخل في حساب التلاتة دول. البطاقة اللي' % noun),
     ], must=False)
-    edit('compare.html', [
-        ('متوقف، وكل حالة بسببها.',
-         'متوقف، وكل حالة بسببها. و<strong data-stat="catalog.link_no_url">%s</strong> '
-         'سجل نصّه جوّه المكتبة بلا رابط خارجي، فمش داخل في حساب نسبة الروابط.' % noun),
-    ], must=False)
+    # الحارس: الجملة نفسها بتفضل موجودة في النص بعد الإضافة، فكل تشغيل كان
+    # بيضيفها تاني — ٥٧ تكرار على /compare حيّ. لو العلامة موجودة، مفيش إضافة.
+    def _once(path):
+        try:
+            with open(path, encoding='utf-8') as f:
+                return 'data-stat="catalog.link_no_url"' in f.read()
+        except OSError:
+            return True
+
+    if not _once('compare.html'):
+        edit('compare.html', [
+            ('متوقف، وكل حالة بسببها.',
+             'متوقف، وكل حالة بسببها. و<strong data-stat="catalog.link_no_url">%s</strong> '
+             'سجل نصّه جوّه المكتبة بلا رابط خارجي، فمش داخل في حساب نسبة الروابط.' % noun),
+        ], must=False)
 
     for page in ('index.html', 'about.html', 'catalog/index.html',
                  'studies/index.html', 'studies/tools.html',

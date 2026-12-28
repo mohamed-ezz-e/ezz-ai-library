@@ -116,6 +116,16 @@ def strip_blocks(html):
         start = html.rfind('<', 0, i)
         if start == -1:
             return html
+        # المسافات اللي قبل البلوك بتتشال معاه مهما كان مكانه: في صفحات
+        # المساعدين البلوك على نفس السطر مع محتوى قبله، فالاعتماد على بداية
+        # السطر مش كافي. من غير كده المسافة بتزيد ٢ كل تشغيل (٢٤ → ٢٦ → ٢٨).
+        while start > 0 and html[start - 1] in ' \t':
+            start -= 1
+        # مسافة البداية بتتشال مع البلوك. من غير كده كل تشغيل بيضيف مسافتين
+        # (٤٠٤.html: ٢٤ → ٢٦ → ٢٨) والـchain عمره ما بيبقى idempotent.
+        line_start = html.rfind('\n', 0, start) + 1
+        if html[line_start:start].strip() == '':
+            start = line_start
         depth, pos = 0, start
         while True:
             m = re.compile(r'<(/?)(div|section|nav)\b', re.I).search(html, pos)

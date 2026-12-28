@@ -24,6 +24,11 @@ STEPS = [
     ['python3', 'tools/build_stats.py', '.'],
     ['python3', 'tools/apply_stats.py', '.'],
     ['python3', 'tools/sync_numbers.py', '.'],
+    # صفحات /r/ كانت بتتولد بالإيد، فكل مورد جديد بيكسر النشر لحد ما حد
+    # يفتحها. هنا بقى جزء من السلسلة: تتولد من البيانات الحالية قبل أي
+    # زخرفة (CSP/og/PWA/preload) اللي بتتضاف بعد كده على كل الصفحات.
+    ['python3', 'tools/record_page_generator.py', '--canon', 'data/canonical.json',
+     '--pri', 'data/record_pages_priority.json', '--out', 'r', '--limit', '0'],
     ['python3', 'tools/sync_notes.py'],
     ['python3', 'tools/add_batch.py', '--sync-expect'],
     ['python3', 'tools/gen_islamic.py'],  # before gen_og: نفس السبب — gen_og بيرجّع وسوم og
