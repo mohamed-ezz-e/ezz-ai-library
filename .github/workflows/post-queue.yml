@@ -92,7 +92,7 @@ jobs:
               sleep $((attempt * 5))
               continue
             fi
-            if git push; then
+            if git push origin HEAD:main; then
               echo "pushed the promoted slot on attempt $attempt"
               exit 0
             fi

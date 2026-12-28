@@ -141,7 +141,7 @@ jobs:
           git commit -q -m "video: نشر $DATE/$SLOT (message_id=$MID)"
           # main بيتحرك مع كل دمج — push من غير pull بيرفض والنشر يبقى مسجلش.
           for i in 1 2 3; do
-            if git pull --rebase --autostash -q && git push -q origin HEAD:main; then
+            if git pull --rebase --autostash -q origin main && git push -q origin HEAD:main; then
               echo "سجل النشر اتدفع"
               exit 0
             fi
@@ -193,8 +193,11 @@ jobs:
           git config user.email "telegram-post@users.noreply.github.com"
           git add data/post_queue.json data/post_images.json facebook-feed.xml fb/ video/posted.json
           git commit -m "chore(telegram): record the posted slot and redraw any poster whose numbers changed"
+          # actions/checkout بيسيب الـHEAD detached، و«git pull» من غير remote/branch
+          # بيفشل بـ«You are not currently on a branch» — فالحالة مااتحفظتش والنشر
+          # اتعاد. لازم الريموت والبرانش صريحين، والدفع بـHEAD:main.
           for i in 1 2 3; do
-            if git pull --rebase --autostash && git push; then
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
               echo "state pushed"
               exit 0
             fi
