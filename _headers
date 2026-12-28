@@ -37,6 +37,12 @@
   Cache-Control: no-cache, must-revalidate, max-age=0
   CDN-Cache-Control: no-cache
 
+# الأرقام المعلنة: ملف واحد بيتقرأ في كل صفحة، فمايتخدمش من كاش أبدًا —
+# نسخة قديمة هنا معناها الزائر يشوف رقمين مختلفين في نفس الزيارة.
+/data/stats.json
+  Cache-Control: no-store, max-age=0
+  CDN-Cache-Control: no-store
+
 /catalog/data/*
   Cache-Control: no-cache, must-revalidate, max-age=0
   CDN-Cache-Control: no-cache
