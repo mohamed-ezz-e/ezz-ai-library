@@ -1,0 +1,51 @@
+name: تقرير النمو
+
+# أرقام الزيارات من عدّاد abacus اللي الموقع بيبعته فعلًا (بلا كوكيز).
+# أسبوعي، ومكتوب في data/growth.json — أرقام حقيقية بس، وأي قراءة فاشلة
+# بتتسجل في errors ومش بيتخترع رقم مكانها.
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  growth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: فحص ذاتي
+        run: python3 tools/growth_report.py --selftest
+      - name: التقرير
+        run: python3 tools/growth_report.py .
+      - name: حفظ التقرير
+        run: |
+          git config user.name "ezz-growth-report"
+          git config user.email "growth-report@users.noreply.github.com"
+          if git diff --quiet data/growth.json; then
+            echo "لا تغيير في data/growth.json"
+            exit 0
+          fi
+          git add data/growth.json
+          git commit -m "chore(growth): weekly growth report from the visit counter"
+          for attempt in 1 2 3 4 5; do
+            if ! git pull --rebase --autostash origin main; then
+              git rebase --abort 2>/dev/null || true
+              echo "rebase failed on attempt $attempt"
+              sleep $((attempt * 5))
+              continue
+            fi
+            if git push; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "could not push the growth report after 5 attempts"
+          exit 1
