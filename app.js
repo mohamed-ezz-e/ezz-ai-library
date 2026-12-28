@@ -97,6 +97,9 @@ function shareBlock(name, url) {
     freeTitle: 'Completely free', freeSub: 'No sign-up and no bank card.',
     aiTitle: 'Selected AI tools', aiSub: 'Tools we marked as featured after reviewing their link.',
     oppTitle: 'Grants, opportunities and training', oppSub: 'Open grants, courses and jobs, each linked to its source and review date.',
+    begTitle: 'Beginners and seniors corner', begSub: 'An easy start for beginners, and real services for older people who need help.',
+    begTitle1: 'If you are a beginner', begSub1: 'Start with an ordered path and fully free Arabic content, no sign-up, no card.',
+    begTitle2: 'If you help an older person', begSub2: 'Government and community services with their source: pensions, care, seniors clubs.',
     resTitle: 'Academic references', resSub: 'Open databases, citation and statistics tools.',
     popTitle: 'Most used', popSub: 'The tools you open most on this device.',
     ctaTitle: 'Help the library grow', ctaSub: 'Send us a useful free tool or a broken link and we will review it.',
@@ -556,10 +559,54 @@ function shareBlock(name, url) {
     }).catch(function () { });
   }
 
+  /* ---------- home: beginner corner + seniors (real records only) ---------- */
+  var LIFE_FILE = 'data/life_services.json';
+  function initHomeStart(db) {
+    var beg = $('#home-beginner'), sen = $('#home-seniors');
+    if (beg) {
+      var AR = { 'عربي': 1, 'العربية': 1, 'العربية (ترجمة)': 1 };
+      var arabicFree = db.resources.filter(function (r) {
+        return AR[r.l] && r.f === 'مجاني بالكامل' && !r.r;
+      }).length;
+      var cards = [
+        { t: 'مسار «ابدأ مع الذكاء الاصطناعي»', s: 'أربع خطوات مرتبة على موارد موجودة في المكتبة', u: 'paths.html', b: 'مسار' },
+        { t: 'مكتبة التعليم والتدريب', s: 'دورات ومساقات مجانية للمبتدئين', u: 'education.html', b: 'مكتبة' },
+        { t: arabicFree + ' موردًا عربيًا مجانيًا بالكامل', s: 'محسوب من سجلات المكتبة — شرح عربي وبدون تسجيل وبدون بطاقة', u: 'search.html', b: 'عدد محسوب' }
+      ];
+      beg.innerHTML = cards.map(function (c) {
+        return '<article class="rcard"><div class="rcard-top"><h3>' + esc(c.t) + '<small>' + esc(c.s) + '</small></h3></div>' +
+          '<div class="tags"><span class="tag">' + esc(c.b) + '</span></div>' +
+          '<div class="rcard-foot"><a class="btn btn-primary" href="' + esc(c.u) + '">افتح ↗</a></div></article>';
+      }).join('');
+    }
+    if (!sen) return;
+    fetch(LIFE_FILE).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var list = (d && d.services) || [];
+      var want = ['ذوو الهمم وكبار السن', 'المعاشات والتأمينات الاجتماعية'];
+      var pick = list.filter(function (s) { return want.indexOf(s.cat) >= 0; });
+      /* services that actually name seniors or pensions first; the rest of the
+         category (disability services) only fills the remaining slots */
+      function senScore(s) {
+        var n = String(s.name || '');
+        if (/مسن|معاش|تأمين اجتماعي/.test(n)) return 0;
+        if (s.cat === 'المعاشات والتأمينات الاجتماعية') return 1;
+        return 2;
+      }
+      pick.sort(function (a, b) { return senScore(a) - senScore(b); });
+      sen.innerHTML = pick.slice(0, 4).map(function (s) {
+        var u = s.u || 'life/guide.html';
+        return '<article class="rcard"><div class="rcard-top"><h3>' + esc(s.name || '') + '<small>' + esc(s.entity || '') + '</small></h3></div>' +
+          '<div class="tags"><span class="tag">' + esc(s.cat || '') + '</span></div>' +
+          '<div class="rcard-foot"><a class="btn btn-primary" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">فتح المصدر ↗</a></div></article>';
+      }).join('');
+    }).catch(function () { });
+  }
+
   /* ---------- home ---------- */
   function initHome(db) {
     renderToday();
     initHomeOpps();
+    initHomeStart(db);
     var hot = db.resources.filter(function (r) { return r.hot; });
     renderCards($('#home-latest'), db.resources.slice().reverse().slice(0, 4));
     renderCards($('#home-free'), db.resources.filter(function (r) { return r.f === 'مجاني بالكامل' && !r.r; }).slice(0, 6));
