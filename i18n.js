@@ -4,8 +4,8 @@
   var KEY = 'ezz_lang';
   var DICT = {
   skip: 'Skip to content',
-  brand: 'مكتبة عز للذكاء الاصطناعي',
-  brandSub: 'Ezz Digital Library with AI',
+  brand: 'Ezz Digital Library with AI',
+  brandSub: '',
   nav0: 'Home',
   nav1: 'Libraries',
   nav2: 'Newest',
@@ -36,7 +36,7 @@
   lastUpdate: 'Links last checked',
   footDesc: 'An Arabic digital library of real, free resources across specialist libraries and sections, with links verified regularly.',
   kicker: 'Arabic digital library · completely free',
-  h1: 'مكتبة <span>عز</span> للذكاء الاصطناعي',
+  h1: 'Ezz Digital Library with AI',
   tagline: 'Knowledge is available to everyone',
   heroSub: 'Knowledge is power, and AI is your gateway to the future. Real resources and verified links across specialist libraries and gateways, on phone or desktop.',
   searchBtn: 'Search',
