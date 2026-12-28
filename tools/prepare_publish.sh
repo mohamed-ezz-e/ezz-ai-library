@@ -37,4 +37,5 @@ python3 tools/check_attr_evidence.py .
 # بوابة التمرير الأفقي: بتشيل overflow-x:clip مؤقتًا وتقيس الحقيقة على ٣٢٠ و٣٩٠.
 # الـclip للزائر، والبوابة تشوف اللي وراه (قرار main ٢٨ ديسمبر).
 python3 tools/check_overflow.py .
+python3 tools/check_numbers.py .
 bash tools/check_canonical.sh
