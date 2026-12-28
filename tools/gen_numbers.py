@@ -192,10 +192,11 @@ def content(st):
     parts.append('<section class="block"><div class="wrap">')
     parts.append(NUM_CSS)
     parts.append('<h1>الأرقام الشفافة</h1>')
-    parts.append('<p class="lede">كل رقم في الموقع، ومعاه الملف اللي اتحسب منه. '
-                 'مفيش رقم مكتوب بالإيد — الملف ده نفسه بيتولّد من '
-                 '<span dir="ltr">data/stats.json</span> بأمر '
-                 '<span dir="ltr">tools/gen_numbers.py</span>.</p>')
+    # أسماء الملفات والسكربتات الداخلية متعرضة للزائر (٢٨ ديسمبر): الزائر
+    # محتاج يعرف إن الرقم محسوب، مش يعرف إحنا بنولّده بأي أداة.
+    parts.append('<p class="lede">كل رقم في الموقع، ومعاه مصدره: القسم اللي '
+                 'اتحسب منه. مفيش رقم مكتوب بالإيد — كل الأرقام بتتحسب من '
+                 'بيانات المكتبة نفسها، وبتتحدّث معاها.</p>')
     as_of = st.get('as_of')
     if as_of:
         parts.append('<p class="muted">آخر تحديث للأرقام: %s</p>' % ar_date(as_of))
