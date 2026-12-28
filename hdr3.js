@@ -6,7 +6,16 @@
 (function () {
   var SEARCH_HREF = '/search-advanced.html';
   var PATHS_HREF = '/paths.html';
-  var EN = { navLibs: 'Explore libraries', navSearchAll: 'Full search', navPaths: 'Learning paths', navMore: 'More' };
+  // قاموس الهيدر كامل: صفحات كتير بتحمّل hdr3.js من غير app.js، فكانت روابط
+  // النافبار تفضل عربي في الوضع الإنجليزي (اتكشف في مصفوفة الفحص ٢٨ ديسمبر).
+  var EN = {
+    nav0: 'Home', nav1: 'Libraries', nav2: 'Newest', navNew: "What's new",
+    navIsl: 'Islamic Library', nav3: 'Favorites', nav4: 'About', navWhy: 'Why Ezz',
+    navCompare: 'Compare', navOpps: 'Opportunities', navCatalog: 'Full catalog',
+    navLaws: 'Laws', navEdu: 'Educational library', navFav: 'Favorites',
+    navLibs: 'Explore libraries', navSearchAll: 'Full search',
+    navPaths: 'Learning paths', navMore: 'More', skip: 'Skip to content'
+  };
 
   function isEn() { return document.documentElement.lang === 'en'; }
   function txt(ar, key) { return isEn() && EN[key] ? EN[key] : ar; }
@@ -17,6 +26,17 @@
     a.textContent = label;
     if (key) a.setAttribute('data-i18n', key);
     return a;
+  }
+
+  function translateNav(root) {
+    if (!isEn()) return;
+    var els = [].slice.call(root.querySelectorAll('[data-i18n]'));
+    var skip = document.querySelector('.skip[data-i18n]');
+    if (skip) els.push(skip);
+    els.forEach(function (a) {
+      var k = a.getAttribute('data-i18n');
+      if (EN[k]) a.textContent = EN[k];
+    });
   }
 
   function currentPath() { return location.pathname.replace(/\/+$/, '') || '/'; }
@@ -158,6 +178,7 @@
     if (!hdr) return;
     var nav = hdr.querySelector('nav.nav');
     if (nav && !nav.getAttribute('data-hdr3')) buildNav(nav);
+    translateNav(hdr);
     buildThemeBtn(hdr);
   }
 

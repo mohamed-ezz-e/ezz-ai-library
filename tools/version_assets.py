@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""يضع نسخة (hash) في رابط كل ملف ثابت في كل صفحة: hdr3.js?v=ab12cd34
+
+  python3 tools/version_assets.py .
+  python3 tools/version_assets.py . --check
+
+السبب (٢٨ ديسمبر): brand3.css وhdr3.js بدون ?v=، فالمتصفح اللي زار قبل كده
+بيفضل على نسخة قديمة (شفت brand3.css بحمّل ١٣ قاعدة من ٢١). النسخة بتتحسب من
+محتوى الملف، فأي تعديل بيبطل الكاش أوتوماتيك.
+"""
+import hashlib
+import io
+import os
+import re
+import sys
+
+ASSETS = ['hero-images.css', 'hdr3.js', 'hdr3.css', 'brand3.css', 'app.js', 'a11y.js', 'count.js',
+          'pwa.js', 'soc.css', 'style.css', 'fonts.css']
+SKIP_DIRS = {'.git', 'node_modules', 'pagefind', 'tools', 'data', 'img', 'fonts'}
+
+
+def hashes(root):
+    out = {}
+    for a in ASSETS:
+        p = os.path.join(root, a)
+        if os.path.exists(p):
+            out[a] = hashlib.md5(open(p, 'rb').read()).hexdigest()[:8]
+    return out
+
+
+def main(argv):
+    args = [a for a in argv[1:] if not a.startswith('--')]
+    root = args[0] if args else '.'
+    check = '--check' in argv
+    H = hashes(root)
+    if not H:
+        print('CANNOT MEASURE: مفيش ملفات أصول')
+        return 3
+    pat = re.compile(r'(?P<attr>(?:src|href))="(?P<path>(?:\.\./)*/?(?:%s))(?:\?v=[^"]*)?"'
+                     % '|'.join(re.escape(a) for a in H))
+    changed = bad = 0
+    for base, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for f in files:
+            if not f.endswith('.html'):
+                continue
+            p = os.path.join(base, f)
+            s = io.open(p, encoding='utf-8').read()
+            new = pat.sub(lambda m: '%s="%s?v=%s"' % (m.group('attr'), m.group('path'),
+                                                      H[os.path.basename(m.group('path'))]), s)
+            if new != s:
+                bad += 1
+                if check:
+                    continue
+                io.open(p, 'w', encoding='utf-8').write(new)
+                changed += 1
+    if check:
+        if bad:
+            print('FAIL: %d صفحة فيها رابط أصل بلا نسخة أو بنسخة قديمة' % bad)
+            return 1
+        print('OK: كل ملفات الأصول مربوطة بنسختها الحالية')
+        return 0
+    print('version_assets: %d صفحة اتحدّثت' % changed)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

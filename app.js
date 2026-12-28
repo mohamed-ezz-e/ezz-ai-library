@@ -78,7 +78,7 @@ function shareBlock(name, url) {
 
   /* ---------- language ---------- */
   var I18N = {
-    skip: 'Skip to content', brand: 'Ezz Library', brandSub: 'for Artificial Intelligence',
+    skip: 'Skip to content', brand: 'مكتبة عز للذكاء الاصطناعي', brandSub: 'Ezz Digital Library with AI',
     nav0: 'Home', nav1: 'Libraries', nav2: 'Newest', navNew: "What's new", navIsl: "Islamic Library", nav3: 'Favorites', nav4: 'About', navWhy: 'Why Ezz', navCompare: 'Compare', navOpps: 'Opportunities', navCatalog: 'Full catalog', navLaws: 'Laws', navEdu: 'Educational library', navFav: 'Favorites ', navLibs: 'Explore libraries', navSearchAll: 'Full search', navPaths: 'Learning paths', navMore: 'More',
     footTag: 'Knowledge is power.. and AI is your gateway to the future.',
     footSections: 'Library sections', footLinks: 'Links', search: 'Search', newest: 'Newest',
@@ -86,9 +86,14 @@ function shareBlock(name, url) {
     lastUpdate: 'Links last checked',
     footDesc: 'An Arabic digital library of real, free resources across specialist libraries and sections, with links verified regularly.',
     kicker: 'Arabic digital library · completely free',
-    h1: 'Ezz <span>AI</span> Library', tagline: 'Knowledge is available to everyone',
+    h1: 'مكتبة <span>عز</span> للذكاء الاصطناعي', tagline: 'Knowledge is available to everyone',
     heroSub: 'Knowledge is power, and AI is your gateway to the future. Real resources and verified links across specialist libraries and gateways, on phone or desktop.',
-    searchBtn: 'Search', heroSuggest: 'Suggest a resource or report a link', statRes: 'resources across specialist libraries', statLibs: 'libraries', statSub: 'sub-categories', statFree: 'free in the main library',
+    searchBtn: 'Search', heroSuggest: 'Suggest a resource or report a link',
+    heroExplore: 'Explore the libraries', heroStart: 'Start your learning journey',
+    seeAll: 'See all', todayTitle: "Today's newest additions",
+    todaySub: 'Everything added to the library, with its date.', todayAll: 'All additions',
+    ctaSuggest: 'Suggest a resource', ctaReport: 'Report a broken link',
+ statRes: 'resources across specialist libraries', statLibs: 'libraries', statSub: 'sub-categories', statFree: 'free in the main library',
     secTitle: 'Libraries', secSub: 'Specialist libraries, each with its own page and its own verified records.',
     pbPathsT: 'Ready-made paths', pbPathsD: 'Three practical step-by-step paths, each step linked to a card already in the catalog.', pbPathsM: '3 paths · 6 steps each',
     pbStudT: 'Studies & research library', pbStudD: 'Five fields and fifteen gateways: free books, theses, journals and research tools.', pbStudM: '5 fields · 15 gateways',

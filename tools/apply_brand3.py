@@ -16,6 +16,8 @@ import sys
 
 SKIP_DIRS = {'.git', 'node_modules', 'pagefind', 'tools', 'img', 'fonts', 'data', 'functions'}
 SKIP_FILES = {'googlea0a53bc22ed3a2c7.html'}
+# نسخة في الرابط: من غيرها المتصفح بيفضل على CSS قديم مخزّن (اتأكد ٢٨ ديسمبر).
+VER = '3.3'
 LINK = re.compile(r'<link[^>]+rel="stylesheet"[^>]*>')
 
 
@@ -33,6 +35,15 @@ def main(argv):
             rel = os.path.relpath(p, root)
             s = io.open(p, encoding='utf-8').read()
             if 'brand3.css' in s:
+                new_s = re.sub(r'href="([^"]*brand3\.css)(\?v=[^"]*)?"',
+                               lambda m: 'href="%s"' % m.group(1), s)
+                if new_s != s:
+                    if check:
+                        missing += 1
+                        misses.append(rel)
+                        continue
+                    io.open(p, 'w', encoding='utf-8').write(new_s)
+                    added += 1
                 continue
             links = list(LINK.finditer(s))
             if not links:

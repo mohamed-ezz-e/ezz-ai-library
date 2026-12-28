@@ -76,6 +76,7 @@ STEPS = [
     ['python3', 'tools/apply_brand3.py', '.'],
     ['python3', 'tools/apply_brand3.py', '.', '--check'],
     ['python3', 'tools/check_page_shell.py', '.'],  # الهيرو جوه <html> مش فوقه
+    ['python3', 'tools/version_assets.py', '.'],
     ['python3', 'tools/add_follow_block.py'],
     ['python3', 'tools/add_pwa.py'],  # manifest + apple-touch + /pwa.js على كل صفحة (بعد المولّدات)
     ['python3', 'tools/check_endpoints.py', '.'],  # المساعد لازم يمر على /api/ask — يفشل بدل ما يرجع للرابط القديم
@@ -116,6 +117,7 @@ STEPS = [
     ['python3', 'tools/gen_numbers.py'],
     ['python3', 'tools/gen_numbers.py', '--check'],
     ['python3', 'tools/check_date_formats.py', '.'],  # بوابة: أي تاريخ لاتيني ظاهر = فشل
+    ['python3', 'tools/version_assets.py', '.', '--check'],
     # فهرس البحث (data/sa-index.json) بقى جزء من السلسلة: كان بيتشغّل بالإيد،
     # ففضل ٧٨١/٦٠ والصفحة بتعلن أرقام قديمة (اتكشف ٢٨ ديسمبر مع الهوية ٣.٠).
     ['python3', 'tools/gen_sa_index.py'],

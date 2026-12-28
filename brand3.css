@@ -150,3 +150,20 @@ body :not([lang="en"]):not([dir="ltr"]):not(.h1en):not(.en-sub):not(.num):not([d
 .en-sub{
   letter-spacing: var(--ls-en) !important;
 }
+
+/* ===== الهيدر على الموبايل — الوضع الإنجليزي (٢٨ ديسمبر) =====
+   في EN نصوص النافبار والأزرار أطول، فـ.hdr-actions كان بيطلع ١١px برّه
+   الشاشة على ٣٩٠ (محمد بعت سكرين شوت: عنصر مقطوع + شريط تمرير أفقي). */
+@media (max-width:480px){
+  .hdr-in{gap:.4rem}
+  .hdr-actions{gap:.25rem;margin-inline-start:auto;flex:0 0 auto}
+  .hdr .brand{min-width:0;gap:.35rem}
+  .hdr .brand-t{min-width:0}
+  /* القص بس في الإنجليزي وبحد أوسع: العربي اسم المكتبة الرسمي مايتقصّش */
+  html[lang="en"] .hdr .brand-t strong{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hdr .icon-btn{min-width:32px;min-height:32px;padding:0 .35rem;font-size:.8rem}
+}
+
+/* ===== الاسم الرسمي في الوضع الإنجليزي (قرار محمد ٢٨ ديسمبر) =====
+   العربي أولًا، والاسم الإنجليزي الرسمي تحته، وبعده الشعار. */
+html[lang="en"] .h1en{display:block}

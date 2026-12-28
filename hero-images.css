@@ -1,6 +1,21 @@
-/* hero-images.css — صور هيرو المكتبات — مكتبة عز */
-/* 1) الهيرو: الصورة + طبقتا تعتيم. الأرقام مقيسة، مش تخمين. */
+/* ============================================================
+   hero-images.css — v2 (٢٨/١٢/٢٠٢٦)
+   إصلاح عاجل: v1 كان بيستخدم var(--lib-hero) من غير fallback،
+   فلو الكلاس مش موجود على الصفحة الـbackground-image كله بيبقى
+   invalid → الهيرو يبقى من غير خلفية والنص الأبيض يختفي.
+   في v2: أي صفحة من غير كلاس lib-* بترجع لتدرّج الموقع الأصلي.
+   ============================================================ */
+
+/* 1) الحالة الأساسية: نفس تدرّج الموقع الأصلي بالحرف (مفيش صورة) */
 section.hero{
+  background-image: var(--lib-hero, linear-gradient(160deg, #061427 0%, #07182F 45%, #0B2340 100%));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 2) لما كلاس المكتبة موجود: الصورة + طبقتا التعتيم */
+section.hero[class*="lib-"]{
   background-image:
     linear-gradient(180deg, rgba(6,20,36,.68) 0%, rgba(6,20,36,.68) 50%, rgba(6,20,36,0) 68%),
     linear-gradient(0deg, rgba(6,20,36,.65) 0%, rgba(6,20,36,.65) 22%, rgba(6,20,36,0) 34%),
@@ -9,10 +24,12 @@ section.hero{
   background-position: center, center, center;
   background-repeat: no-repeat;
 }
-/* 2) ألوان نص الهيرو: توكنز موجودة في tokens.css (كانت لون ثابت) */
-section.hero[class*="lib-"] .sub, section.hero[class*="lib-"] .stats, section.hero[class*="lib-"] .stats *{ color: var(--c-ink-200); }
-section.hero[class*="lib-"] .kicker, section.hero[class*="lib-"] .h1en{ color: var(--c-gold-300); }
-/* 3) صورة كل مكتبة */
+
+/* 3) ألوان نص الهيرو (توكنز موجودة في tokens.css) */
+section.hero .sub, section.hero .stats, section.hero .stats *{ color: var(--c-ink-200, #DDE4EE); }
+section.hero .kicker, section.hero .h1en{ color: var(--c-gold-300, #E7CE94); }
+
+/* 4) صورة كل مكتبة */
 .hero.lib-ai{ --lib-hero: url("/img/lib-ai-hero.jpg"); }
 .hero.lib-islamic{ --lib-hero: url("/img/lib-islamic-hero.jpg"); }
 .hero.lib-opps{ --lib-hero: url("/img/lib-opps-hero.jpg"); }
@@ -30,6 +47,7 @@ section.hero[class*="lib-"] .kicker, section.hero[class*="lib-"] .h1en{ color: v
 .hero.lib-selfdev{ --lib-hero: url("/img/lib-selfdev-hero.jpg"); }
 .hero.lib-laws{ --lib-hero: url("/img/lib-laws-hero.jpg"); }
 .hero.lib-life{ --lib-hero: url("/img/lib-life-hero.jpg"); }
+
 @media (max-width:640px){
   .hero.lib-ai{ --lib-hero: url("/img/lib-ai-hero-mobile.jpg"); }
   .hero.lib-islamic{ --lib-hero: url("/img/lib-islamic-hero-mobile.jpg"); }
@@ -48,15 +66,4 @@ section.hero[class*="lib-"] .kicker, section.hero[class*="lib-"] .h1en{ color: v
   .hero.lib-selfdev{ --lib-hero: url("/img/lib-selfdev-hero-mobile.jpg"); }
   .hero.lib-laws{ --lib-hero: url("/img/lib-laws-hero-mobile.jpg"); }
   .hero.lib-life{ --lib-hero: url("/img/lib-life-hero-mobile.jpg"); }
-}
-
-/* 4) وصف الهيرو في صفحات المكتبات: عرض أضيق + التفاف مريح.
-   القياس على 1280 و1024: كان max-width 640px والنص بياخد السطر كله ويلزق
-   في حواف الصندوق (خصوصًا الإسلامية والأدب). 560px بيرجّعه سطرين بهامش. */
-section.hero[class*="lib-"] .sub{
-  max-width: 560px;
-  margin-inline: auto;
-  white-space: normal;
-  overflow-wrap: break-word;
-  line-height: 1.9;
 }
