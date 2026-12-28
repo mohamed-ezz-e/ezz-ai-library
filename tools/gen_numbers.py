@@ -32,9 +32,15 @@ NUM_CSS = ('<style>'
            '#main .panel{overflow-x:auto}'
            '#main table.admin{margin-top:var(--sp-2);min-width:560px}'
            '#main .panel{-webkit-overflow-scrolling:touch}'
-           '@media(max-width:600px){#main table.admin{min-width:0}'
-           '#main table.admin th:last-child,#main table.admin td:last-child{display:none}'
-           '#main table.admin td .num-src{margin-top:.15rem}}'
+           '@media(max-width:600px){#main table.tbl-break{min-width:0}'
+           '#main table.tbl-break th:last-child,#main table.tbl-break td:last-child{display:none}'
+           '#main table.tbl-break td .num-src{margin-top:.15rem}}'
+           '#main .num-why{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3)}'
+           '#main .num-why li{border-top:var(--bw-1) solid var(--c-ink-150);padding-top:var(--sp-3)}'
+           '#main .num-why li:first-child{border-top:0;padding-top:0}'
+           '#main .num-why b{color:var(--gold-2);font-size:var(--fs-20);font-weight:900}'
+           '#main .num-why span{font-weight:800;margin-inline-start:.5rem;color:var(--c-ink-300)}'
+           '#main .num-why p{margin:.35rem 0 0;font-size:var(--fs-13);line-height:1.7;color:var(--c-ink-400)}'
            '#main table.admin td,#main table.admin th{word-break:break-word;overflow-wrap:anywhere}'
            '</style>')
 
@@ -139,9 +145,46 @@ def breakdown_table(st):
     if not rows:
         return ''
     return ('<div class="panel" style="margin-top:var(--sp-4)">'
-            '<table class="admin"><thead><tr><th>المكتبة</th><th>عدد المكتبات</th>'
+            '<table class="admin tbl-break"><thead><tr><th>المكتبة</th><th>عدد المكتبات</th>'
             '<th>الموارد</th><th>الملف</th></tr></thead><tbody>%s</tbody></table></div>'
             % ''.join(rows))
+
+
+def explain(st):
+    """بلوك «ليه الأرقام مختلفة؟» — كل سطر بيقول نطاقه، والأرقام كلها من stats.json."""
+    lib = st.get('library') or {}
+    cat = st.get('catalog') or {}
+    libs = st.get('libraries') or {}
+    rec = st.get('reconcile') or {}
+    bd = {b.get('id'): b for b in (libs.get('breakdown') or [])}
+    rows = [
+        ('المكتبة الرئيسية', num(lib.get('resources')),
+         'الموارد المنشورة في الصفحة الرئيسية وصفحات المكتبات الـ13. '
+         'كلها موجودة في الفهرس (سجلات المكتبة اللي برّه الفهرس: %s).'
+         % num(rec.get('library_only', 0))),
+        ('الفهرس الموحد', num(cat.get('records')),
+         'كل سجلات data/canonical.json. فيه %s سجل زيادة على المكتبة الرئيسية '
+         '(مصادر تعليم ومنح ووظائف وقانون)، و%s سجل مشترك معاها.'
+         % (num(rec.get('catalog_only', 0)), num(rec.get('exact_link_matches', 0)))),
+        ('المكتبات الـ17', num(libs.get('resources')),
+         'مجموع سجلات ملفات كل مكتبة: الرئيسية %s + الإسلامية %s + دليل الخدمات %s '
+         '+ القانونية %s + الفرص %s.'
+         % (num(bd.get('core', {}).get('resources', 0)),
+            num(bd.get('islamic', {}).get('resources', 0)),
+            num(bd.get('life', {}).get('resources', 0)),
+            num(bd.get('laws', {}).get('resources', 0)),
+            num(bd.get('opps', {}).get('resources', 0)))),
+        ('مفيش إجمالي واحد', '—',
+         'المجموعات دي بتتراكب: نفس المورد ممكن يكون في المكتبة الرئيسية وفي الفهرس '
+         'وفي مكتبته في نفس الوقت. عشان كده بنعرض نطاق كل رقم بدل ما نجمعهم في رقم واحد.'),
+    ]
+    out = ['<div class="panel num-explain">',
+           '<h2 style="margin:0 0 var(--sp-3)">ليه الأرقام مختلفة؟</h2>',
+           '<ul class="num-why">']
+    for name, value, note in rows:
+        out.append('<li><b>%s</b><span>%s</span><p>%s</p></li>' % (value, name, note))
+    out.append('</ul></div>')
+    return ''.join(out)
 
 
 def content(st):
@@ -156,6 +199,10 @@ def content(st):
     as_of = st.get('as_of')
     if as_of:
         parts.append('<p class="muted">آخر تحديث للأرقام: %s</p>' % ar_date(as_of))
+    parts.append('</div></section>')
+
+    parts.append('<section class="block alt"><div class="wrap">')
+    parts.append(explain(st))
     parts.append('</div></section>')
 
     for title, rows in rows_for(st, None):
