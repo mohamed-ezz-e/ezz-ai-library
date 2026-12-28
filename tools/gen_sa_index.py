@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""يبني data/sa-index.json لصفحة /search-advanced.html من المصادر الحقيقية:
+resources.json (781) + opps/assets/data/opps-*.json (60) + data/life_services.json (51).
+بيتطبّع اللغة لـ3 قيم، وبيصنّف موعد الفرصة (متاح/قرب يقفل/مفتوح دائم/غير محدد/انتهى) من الداتا فقط.
+شغّله من جذر الريبو: python3 tools/gen_sa_index.py
+"""
+import json, glob, re, datetime, collections, os
+
+TODAY = datetime.date(2026, 12, 28)
+
+def lang3(v):
+    v = (v or '').strip()
+    if not v: return 'غير محدد'
+    has_ar = 'عرب' in v
+    has_en = ('إنجليز' in v or 'انجليز' in v)
+    if 'متعدد' in v or (has_ar and has_en): return 'متعدد'
+    if has_ar: return 'عربي'
+    if has_en: return 'إنجليزي'
+    return 'غير محدد'
+
+def ar(o, k):
+    v = o.get(k)
+    return v.get('ar', '') if isinstance(v, dict) else (v or '')
+
+def main():
+    R = json.load(open('resources.json'))
+    res = [{'id': r['id'], 'n': r.get('n', ''), 'e': r.get('e', ''), 's': r.get('s', ''), 'c': r.get('c', ''),
+            't': r.get('t', ''), 'l': lang3(r.get('l')), 'f': r.get('f', ''),
+            'hot': '1' if r.get('hot') is True else '0', 'ar': '1' if r.get('arch') else '0',
+            'v': r.get('v', ''), 'u': r.get('u', '')} for r in R['resources']]
+    raw = []
+    for f in sorted(glob.glob('opps/assets/data/opps-*.json')):
+        try: j = json.load(open(f))
+        except Exception: continue
+        for v in (j.values() if isinstance(j, dict) else [j]):
+            if isinstance(v, list): raw += [o for o in v if isinstance(o, dict) and 'kind' in o]
+    opps = []
+    for o in raw:
+        dates = o.get('dates') or {}
+        dl = dates.get('deadline')
+        rolling = bool(re.search(r'دائم|مستمر|rolling|على مدار العام', json.dumps(dates, ensure_ascii=False)))
+        if dl:
+            try:
+                dd = datetime.date.fromisoformat(str(dl)[:10])
+                state = 'انتهى' if dd < TODAY else ('قرب يقفل' if (dd - TODAY).days <= 30 else 'متاح')
+            except Exception:
+                state = 'غير محدد'
+        elif rolling:
+            state = 'مفتوح دائم'
+        else:
+            state = 'غير محدد'
+        cids = o.get('country_ids') or []
+        opps.append({'id': o.get('id') or ar(o, 'title_ar'), 'n': ar(o, 'title_ar') or ar(o, 'name'),
+                     'o': ar(o, 'publisher_ar'), 's': ar(o, 'summary'), 'kind': o.get('kind', ''),
+                     'status': o.get('status', ''), 'country': cids[0] if cids else '',
+                     'mode': o.get('mode', ''), 'field': (o.get('field_ids') or [])[:3],
+                     'lang': (o.get('language_ids') or [])[:3], 'dl': str(dl)[:10] if dl else '',
+                     'state': state, 'u': (o.get('links') or {}).get('apply') or o.get('url') or ''})
+    LS = json.load(open('data/life_services.json'))
+    sv = [{'id': s['id'], 'n': s.get('name', ''), 'sub': s.get('sub', ''), 'cat': s.get('cat', ''),
+           'aud': (s.get('audience') or [])[:3] if isinstance(s.get('audience'), list) else ([s.get('audience')] if s.get('audience') else []),
+           'ent': s.get('entity', ''), 'u': s.get('url', '')} for s in LS['services']]
+    lk = json.load(open('opps/assets/data/lookups.json'))
+    labels = {'secs': {s['id']: s['title'] for s in R['sections']},
+              'subs': {x['key']: x['ar'] for x in LS['subsections']},
+              'fields': {x['id']: x['ar'] for x in lk.get('fields', [])},
+              'countries': {x['id']: x['ar'] for x in lk.get('countries', [])},
+              'languages': {x['id']: x['ar'] for x in lk.get('languages', [])},
+              'kinds': {'job': 'وظيفة', 'course': 'دورة', 'scholarship': 'منحة', 'internship': 'تدريب', 'fellowship': 'زمالة'},
+              'statuses': {'open': 'مفتوح', 'upcoming': 'قريبًا', 'pending': 'قيد المراجعة', 'closed': 'مغلق', 'archived': 'مؤرشف'},
+              'modes': {'onsite': 'حضوري', 'online': 'أونلاين', 'remote': 'عن بعد'}}
+    out = {'meta': {'generated': TODAY.isoformat(),
+                    'counts': {'resources': len(res), 'opps': len(opps), 'services': len(sv)},
+                    'labels': labels},
+           'resources': res, 'opps': opps, 'services': sv}
+    json.dump(out, open('data/sa-index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('resources', len(res), 'opps', len(opps), 'services', len(sv),
+          'states', dict(collections.Counter(o['state'] for o in opps)),
+          'bytes', os.path.getsize('data/sa-index.json'))
+
+if __name__ == '__main__':
+    main()

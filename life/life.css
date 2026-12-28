@@ -1,4 +1,5 @@
 @import url("../tokens.css");
+@import url("../brand3.css");
 
 .life-hero{background:linear-gradient(135deg,var(--c-navy-800),var(--c-navy-600));color:var(--text-on-dark);padding:var(--sp-7) 0 var(--sp-7)}
 .life-hero .kick{color:var(--c-gold-400);font-weight:700;font-size:var(--fs-14);letter-spacing:.4px}

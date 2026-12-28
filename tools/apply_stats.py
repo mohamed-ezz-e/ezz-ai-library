@@ -34,9 +34,8 @@ def refresh_fallbacks(path, stats):
             v = pick(stats, key)
             if v is None or isinstance(v, (dict, list)):
                 return m.group(0)
-            txt = str(v)
-            if 'data-stat-fmt="ar"' in attrs:
-                txt = ar(v)
+            txt = str(v)   # أرقام الإحصاءات لاتينية بفاصل آلاف (سبيك 3.0، قاعدة ٣)
+            attrs = attrs.replace('', '')
             return '<%s%s>%s</%s>' % (tag, attrs, txt, tag)
         return _rep
 
@@ -130,10 +129,10 @@ def main(root):
         h = re.sub(r'\s*<p class="srcscope">.*?</p>', '', h, flags=re.S)
         h = re.sub(r'\s*<p class="src">الفهرس ده أوسع.*?</p>', '', h, flags=re.S)
         note = ('<p class="srcscope">الفهرس أوسع من المكتبة الرئيسية، والرقمين مش بديلين لبعض: '
-                '<b data-stat="reconcile.exact_link_matches" data-stat-fmt="ar">%d</b> من '
-                '<b data-stat="reconcile.library_resources" data-stat-fmt="ar">%d</b> موردًا في المكتبة الرئيسية موجودين في الفهرس بنفس الرابط، '
+                '<b data-stat="reconcile.exact_link_matches">%d</b> من '
+                '<b data-stat="reconcile.library_resources">%d</b> موردًا في المكتبة الرئيسية موجودين في الفهرس بنفس الرابط، '
                 'والأربعة الباقيين نفس المصدر برابط مختلف، والفهرس فيه '
-                '<b data-stat="reconcile.catalog_only" data-stat-fmt="ar">%d</b> رابط زيادة مش في المكتبة الرئيسية '
+                '<b data-stat="reconcile.catalog_only">%d</b> رابط زيادة مش في المكتبة الرئيسية '
                 '(تعليم وتدريب ومنح ووظائف وقانون واستثمار).</p>') % (
             R['exact_link_matches'], R['library_resources'], R['catalog_only'])
         anchor = '<span>رابط مفحوص اليوم</span></div>\n    </div>'
@@ -156,10 +155,10 @@ def main(root):
     if P:
         h = open('catalog/index.html', encoding='utf-8').read()
         new_stats = (
-            '      <div class="stat"><b data-stat="catalog.link_works" data-stat-fmt="ar">%s</b><span>رابط يعمل</span></div>\n'
-            '      <div class="stat"><b data-stat="catalog.link_review" data-stat-fmt="ar">%s</b><span>رابط يحتاج مراجعة</span></div>\n'
-            '      <div class="stat"><b data-stat="catalog.link_down" data-stat-fmt="ar">%s</b><span>رابط متوقف</span></div>\n'
-            '      <div class="stat"><b data-stat="pulse.added_7d" data-stat-fmt="ar">%s</b><span>بطاقة دخلت الفهرس في آخر ٧ أيام</span></div>'
+            '      <div class="stat"><b data-stat="catalog.link_works">%s</b><span>رابط يعمل</span></div>\n'
+            '      <div class="stat"><b data-stat="catalog.link_review">%s</b><span>رابط يحتاج مراجعة</span></div>\n'
+            '      <div class="stat"><b data-stat="catalog.link_down">%s</b><span>رابط متوقف</span></div>\n'
+            '      <div class="stat"><b data-stat="pulse.added_7d">%s</b><span>بطاقة دخلت الفهرس في آخر ٧ أيام</span></div>'
         ) % (ar(C['link_works']), ar(C['link_review']), ar(C['link_down']), ar(P['added_7d']))
         pat = re.compile(r'(<section class="block" id="pulse">.*?<div class="stats">)(.*?)(\n    </div>)', re.S)
         h2, n = pat.subn(lambda m: m.group(1) + '\n' + new_stats + m.group(3), h, count=1)
@@ -168,7 +167,7 @@ def main(root):
         note = ('    <p class="statusnote" style="margin-top:.9rem">نافذة السبعة أيام من %s إلى %s. '
                 '«يعمل» رابط اتفتح واتأكد إنه شغال، «يحتاج مراجعة» رابط محتاج فحص بشري قبل الحكم عليه، '
                 'و«متوقف» رابط اتأكد إنه مش شغال — والتلاتة مكتوبين على البطاقة نفسها بسبب واضح. '
-                'و<b data-stat="catalog.link_no_url" data-stat-fmt="ar">15</b> سجل نصّه جوّه المكتبة بلا رابط خارجي، '
+                'و<b data-stat="catalog.link_no_url">15</b> سجل نصّه جوّه المكتبة بلا رابط خارجي، '
                 'فمش داخل في حساب التلاتة دول (حساب الروابط على ' + ar((C.get('records') or 0) - (C.get('link_no_url') or 0)) + ' سجل بس). ' +
                 '«بطاقة دخلت في آخر ٧ أيام» معناها إن تاريخ الإضافة المسجل على البطاقة جوه النافذة. '
                 'الأرقام دي محسوبة من سجلات الفهرس نفسها، ومفيش رقم منها مكتوب باليد. '
@@ -183,9 +182,9 @@ def main(root):
     edit('catalog/index.html', [
         ('<p>الأربعة والعشرون قسمًا كما وردت', '<p>الخمسة والعشرون قسمًا كما وردت'),
         ('وبُذرت بـ٥٧١ بطاقة متحققة',
-         'وبُذرت بـ<b data-stat="catalog.verified" data-stat-fmt="ar">%s</b> بطاقة متحققة' % ar(C['verified'])),
+         'وبُذرت بـ<b data-stat="catalog.verified">%s</b> بطاقة متحققة' % ar(C['verified'])),
         ('وأُضيفت ٢٣٦ بطاقة',
-         'وأُضيفت <b data-stat="catalog.checked" data-stat-fmt="ar">%s</b> بطاقة' % ar(C['checked'])),
+         'وأُضيفت <b data-stat="catalog.checked">%s</b> بطاقة' % ar(C['checked'])),
     ], must=False)
 
     # ---------- studies ----------
@@ -214,9 +213,9 @@ def main(root):
         R = stats['reconcile']
         edit('about.html', [
             ('مش المكتبة الرئيسية بس.</li>',
-             'مش المكتبة الرئيسية بس: <b data-stat="reconcile.exact_link_matches" data-stat-fmt="ar">%d</b> من <b data-stat="reconcile.library_resources" data-stat-fmt="ar">%d</b> '
+             'مش المكتبة الرئيسية بس: <b data-stat="reconcile.exact_link_matches">%d</b> من <b data-stat="reconcile.library_resources">%d</b> '
              'موردًا موجودين في الفهرس بنفس الرابط، والأربعة الباقيين نفس المصدر برابط مختلف، والفهرس فيه '
-             '<b data-stat="reconcile.catalog_only" data-stat-fmt="ar">%d</b> رابط زيادة.</li>' % (
+             '<b data-stat="reconcile.catalog_only">%d</b> رابط زيادة.</li>' % (
                  R['exact_link_matches'], R['library_resources'], R['catalog_only'])),
             ('<code>data/stats.json</code>', '<code dir="ltr">data/stats.json</code>'),
             ('<code>stats.json</code>', '<code dir="ltr">stats.json</code>'),
@@ -226,12 +225,12 @@ def main(root):
     noun = ar(C.get('link_no_url', 0))
     edit('why.html', [
         ('متوقف. البطاقة اللي',
-         'متوقف. و<strong data-stat="catalog.link_no_url" data-stat-fmt="ar">%s</strong> سجل نصّه جوّه المكتبة '
+         'متوقف. و<strong data-stat="catalog.link_no_url">%s</strong> سجل نصّه جوّه المكتبة '
          'بلا رابط خارجي، فمش داخل في حساب التلاتة دول. البطاقة اللي' % noun),
     ], must=False)
     edit('compare.html', [
         ('متوقف، وكل حالة بسببها.',
-         'متوقف، وكل حالة بسببها. و<strong data-stat="catalog.link_no_url" data-stat-fmt="ar">%s</strong> '
+         'متوقف، وكل حالة بسببها. و<strong data-stat="catalog.link_no_url">%s</strong> '
          'سجل نصّه جوّه المكتبة بلا رابط خارجي، فمش داخل في حساب نسبة الروابط.' % noun),
     ], must=False)
 
