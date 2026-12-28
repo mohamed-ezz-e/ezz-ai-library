@@ -118,6 +118,8 @@ def build(root):
 """ % ('\n'.join(card(s) for s in srcs))
 
     css = """<style>
+.hero h1{color:var(--text-strong,#0A1A33)}
+.hero .stat em{display:block;font-style:normal;font-size:.72em;color:var(--text-muted,#5b6b80)}
 .fb-wrap{max-width:1000px;margin:0 auto;padding:1.2rem}
 .fb-card{background:var(--bg-surface,#fff);border:1px solid var(--border,#dde3ec);border-radius:14px;padding:1rem 1.15rem;margin:1rem 0}
 .fb-card h3{margin:0 0 .25rem;font-size:1.15rem}
@@ -132,7 +134,7 @@ def build(root):
 .badge.warn{background:rgba(138,91,0,.14);color:#8A5B00}
 </style>
 """
-    page = head + css + '</head>\n<body data-page="books" data-lib-shell="1">\n' + header + hero + \
+    page = head + css + '</head>\n<body data-page="books">\n' + header + hero + \
         '<main id="main">' + body + '</main>\n' + footer
     return page
 
