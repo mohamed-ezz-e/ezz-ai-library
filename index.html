@@ -64,6 +64,16 @@ body[data-page="home"] .hero::after{content:"";position:absolute;inset:0;z-index
 .contrib-desc{font-size:.82rem;color:#DCE2EA;line-height:1.75}
 .contrib-go{margin-top:.45rem;font-size:.8rem;font-weight:700;color:var(--c-gold-300)}
 @media(max-width:640px){.contrib-grid{grid-template-columns:1fr}}
+
+/* بلوك ١٢: المسارات */
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.path-card{display:flex;flex-direction:column;gap:.2rem;padding:1rem 1.1rem;border:1px solid var(--c-ink-150);border-radius:14px;background:#fff;text-decoration:none;color:var(--c-ink-800);transition:border-color .15s,box-shadow .15s,transform .15s}
+.path-card:hover,.path-card:focus-visible{border-color:var(--c-gold-600);box-shadow:0 8px 24px rgba(7,24,47,.10);transform:translateY(-1px)}
+.path-ico{font-size:1.15rem;margin-bottom:.15rem}
+.path-card b{font-size:.98rem;line-height:1.45}
+.path-desc{font-size:.82rem;color:var(--c-ink-600);line-height:1.7;margin-top:.2rem}
+.path-go{margin-top:.5rem;font-size:.8rem;font-weight:700;color:#8A6E1C}
+@media(max-width:900px){.path-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-page="home">
@@ -262,6 +272,36 @@ body[data-page="home"] .hero::after{content:"";position:absolute;inset:0;z-index
         <div><h2 data-i18n="popTitle">الأكثر استخدامًا</h2><p data-i18n="popSub">الأدوات اللي فتحتها أكثر من غيرها على الجهاز ده.</p></div>
       </div>
       <div class="grid-cards" id="popularGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="paths" style="background:var(--bg-surface);border-block:1px solid var(--bg-surface-2)">
+    <div class="wrap">
+      <div class="sec-head sec-head--home">
+        <h2>مسارات التعلم الجاهزة<span>Ready-made learning paths</span></h2>
+        <p class="muted">ترتيب مقترح خطوة بخطوة من موارد المكتبة نفسها — ابدأ من أول خطوة وامشي بالترتيب، أو افتح المسار كامل.</p>
+        <a class="more" href="paths.html">كل المسارات ←</a>
+      </div>
+      <div class="path-grid">
+        <a class="path-card" href="paths.html#ai">
+          <span class="path-ico" aria-hidden="true">🤖</span>
+          <b>ابدأ مع الذكاء الاصطناعي</b>
+          <span class="path-desc">من أول حساب على ChatGPT لحد أدوات البحث والتلخيص — ٤ خطوات مرتبة.</span>
+          <span class="path-go">افتح المسار ←</span>
+        </a>
+        <a class="path-card" href="paths.html#dev">
+          <span class="path-ico" aria-hidden="true">💻</span>
+          <b>تعلّم البرمجة من الصفر</b>
+          <span class="path-desc">٣ خطوات من أول درس مجاني لحد أول مشروع صغير.</span>
+          <span class="path-go">افتح المسار ←</span>
+        </a>
+        <a class="path-card" href="paths.html#research">
+          <span class="path-ico" aria-hidden="true">📚</span>
+          <b>البحث العلمي وكتابة الرسالة</b>
+          <span class="path-desc">٤ خطوات: البحث عن المصادر، إدارة المراجع، الكتابة، والتحقق.</span>
+          <span class="path-go">افتح المسار ←</span>
+        </a>
+      </div>
     </div>
   </section>
 
