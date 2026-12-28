@@ -65,6 +65,16 @@
     return m <= 1 ? 'دقيقة تقريبًا' : m + ' دقايق';
   }
 
+  // ?type=suggest / ?type=broken يختار نوع البلاغ من اللينك اللي جاي من الرئيسية
+  (function preselect() {
+    try {
+      var t = new URLSearchParams(location.search).get('type');
+      if (!t) return;
+      var el = document.querySelector('input[name="type"][value="' + t.replace(/[^a-z]/g, '') + '"]');
+      if (el) { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); }
+    } catch (e) { /* متصفح قديم — الفورم بيفضل على الافتراضي */ }
+  })();
+
   async function nextSlot(c, type) {
     var uid = c.auth.currentUser.uid;
     var ids = [];

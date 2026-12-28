@@ -54,7 +54,17 @@ body[data-page="home"] .hero::after{content:"";position:absolute;inset:0;z-index
     -webkit-mask-image:linear-gradient(to right,#000 0%,#000 14%,transparent 20%,transparent 91%,#000 96%,#000 100%);
             mask-image:linear-gradient(to right,#000 0%,#000 14%,transparent 20%,transparent 91%,#000 96%,#000 100%)}
   body[data-page="home"] .hero-band::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom, rgba(7,24,47,0) 56%, rgba(7,24,47,.82) 84%, #07182f 100%)}
-}@media(max-width:1024px){#opps .grid-cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){#opps .grid-cards{grid-template-columns:1fr}}#beginner .start-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5)}@media(max-width:900px){#beginner .start-cols{grid-template-columns:1fr}}#beginner h3{margin:0 0 var(--sp-1);font-size:var(--fs-20)}#beginner .start-cols p{margin:0 0 var(--sp-4);color:var(--text-muted)}</style>
+}@media(max-width:1024px){#opps .grid-cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){#opps .grid-cards{grid-template-columns:1fr}}#beginner .start-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5)}@media(max-width:900px){#beginner .start-cols{grid-template-columns:1fr}}#beginner h3{margin:0 0 var(--sp-1);font-size:var(--fs-20)}#beginner .start-cols p{margin:0 0 var(--sp-4);color:var(--text-muted)}
+/* بلوك ١٦: اقترح / أبلغ */
+.contrib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;max-width:820px;margin:0 auto}
+.contrib-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.1rem;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);text-decoration:none;color:var(--text-on-dark);transition:border-color .15s,background .15s,transform .15s}
+.contrib-card:hover,.contrib-card:focus-visible{border-color:var(--c-gold-400);background:rgba(255,255,255,.10);transform:translateY(-1px)}
+.contrib-ico{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:rgba(212,175,55,.16);color:var(--c-gold-300);font-size:1.05rem;margin-bottom:.3rem}
+.contrib-card b{font-size:1rem;color:#fff}
+.contrib-desc{font-size:.82rem;color:var(--text-on-dark-muted);line-height:1.75}
+.contrib-go{margin-top:.45rem;font-size:.8rem;font-weight:700;color:var(--c-gold-300)}
+@media(max-width:640px){.contrib-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body data-page="home">
 <a class="skip" href="#main" data-i18n="skip">تخطي إلى المحتوى</a>
@@ -255,11 +265,26 @@ body[data-page="home"] .hero::after{content:"";position:absolute;inset:0;z-index
     </div>
   </section>
 
-<section class="block" style="background:linear-gradient(160deg,var(--c-navy-850),var(--c-navy-700));color:var(--text-on-dark)">
-    <div class="wrap" style="text-align:center">
-      <h2 style="margin:0 0 .4rem" data-i18n="ctaTitle">ساهم في تطوير المكتبة</h2>
-      <p style="color:var(--text-on-dark-muted);max-width:620px;margin:0 auto 1.2rem" data-i18n="ctaSub">لو عندك أداة مجانية مفيدة أو رابط توقف، ابعتها لينا ونراجعها ونضيفها للمكتبة.</p>
-      <a class="btn btn-gold" id="suggestLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="ctaBtn">اقترح موردًا أو أبلغ عن رابط</a>
+<section class="block" id="contribute" style="background:linear-gradient(160deg,var(--c-navy-850),var(--c-navy-700));color:var(--text-on-dark)">
+    <div class="wrap">
+      <div class="sec-head sec-head--home" style="text-align:center;margin-bottom:1.1rem">
+        <h2 style="color:var(--text-on-dark)" data-i18n="ctaTitle">ساهم في تطوير المكتبة</h2>
+        <p style="color:var(--text-on-dark-muted);max-width:620px;margin:.3rem auto 0" data-i18n="ctaSub">المكتبة بتكبر باقتراحات المستخدمين. اختار اللي يناسبك — مفيش تسجيل، وكل بلاغ بيتراجع قبل ما يتنفذ.</p>
+      </div>
+      <div class="contrib-grid">
+        <a class="contrib-card" id="suggestLink" href="report.html?type=suggestion">
+          <span class="contrib-ico" aria-hidden="true">＋</span>
+          <b data-i18n="ctaSuggest">اقترح موردًا</b>
+          <span class="contrib-desc">عندك أداة أو كتاب أو دورة مجانية تستاهل تكون في المكتبة؟ ابعت اللينك واسم الجهة.</span>
+          <span class="contrib-go">افتح نموذج الاقتراح ←</span>
+        </a>
+        <a class="contrib-card" id="reportLink" href="report.html?type=broken">
+          <span class="contrib-ico" aria-hidden="true">⚠</span>
+          <b data-i18n="ctaReport">أبلغ عن رابط لا يعمل</b>
+          <span class="contrib-desc">رابط مش بيفتح، أو محتواه اتغيّر، أو الصفحة بقت مدفوعة؟ قولّنا ونراجعه.</span>
+          <span class="contrib-go">افتح نموذج البلاغ ←</span>
+        </a>
+      </div>
     </div>
   </section>
 
