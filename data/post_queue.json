@@ -173,7 +173,7 @@
    "link": "https://gemini.google.com/",
    "image": "fb/lib-ai.jpg",
    "description": "🛠️ أداة اليوم: جوجل جيميناي\n\nتوليد وتعديل الصور داخل Gemini، وكمان أصوات Gemini TTS.\n\n✅ آخر فحص للرابط في المكتبة بتاريخ 2026-12-22، والرابط كان شغالًا وقتها.\n📍 موجودة في مكتبة الذكاء الاصطناعي: https://ezz-library.pages.dev/ai\n🔗 https://gemini.google.com/\n\nالمكتبة كلها: 1096 موردًا موثقًا في 17 مكتبة متخصصة، و154 تصنيفًا فرعيًا.\n🆓 مجانية بالكامل وبدون تسجيل.\nأرقام المكتبة بتاريخ 23 ديسمبر 2026\n\n🌐 https://ezz-library.pages.dev\n\n#مكتبة_عز #أداة_اليوم",
-   "state": "pending",
+   "state": "missed",
    "telegram_only": true,
    "note": "Telegram-only 16:00 slot: never enters the Facebook feed (queue_promote skips telegram_only).",
    "telegram_state": "published",
@@ -182,7 +182,9 @@
    "telegram_chat": "@Ezz_library",
    "telegram_text_message_ids": [
     59
-   ]
+   ],
+   "missed_at": "2026-12-28T07:45:00Z",
+   "missed_reason": "سلوت تلجرام فقط، عدّى موعده بأيام — اتحوّل missed بقرار main 2026-12-28 (مش هينزل متأخر)"
   },
   {
    "guid": "ezz-lib-marketing-2026-12-23",
@@ -242,7 +244,7 @@
    "link": "https://belmasry.aic.gov.eg/",
    "image": "fb/lib-languages.jpg",
    "description": "🛠️ أداة اليوم: بالمصري\n\nمنصة مصرية مجانية من وزارة الاتصالات (مركز الابتكار التطبيقي) للعربية الفصحى والمصرية: قراءة الصوت وتحويله لنص وترجمة لأكثر من ٥٠ لغة، نسخة تجريبية.\n\n✅ آخر فحص للرابط في المكتبة بتاريخ 2026-12-22، والرابط كان شغالًا وقتها.\n📍 موجودة في مكتبة اللغات والثقافة: https://ezz-library.pages.dev/languages\n🔗 https://belmasry.aic.gov.eg/\n\nالمكتبة كلها: 1096 موردًا موثقًا في 17 مكتبة متخصصة، و154 تصنيفًا فرعيًا.\n🆓 مجانية بالكامل وبدون تسجيل.\nأرقام المكتبة بتاريخ 24 ديسمبر 2026\n\n🌐 https://ezz-library.pages.dev\n\n#مكتبة_عز #أداة_اليوم",
-   "state": "pending",
+   "state": "missed",
    "telegram_only": true,
    "note": "Telegram-only 16:00 slot: never enters the Facebook feed (queue_promote skips telegram_only).",
    "telegram_state": "published",
@@ -251,7 +253,9 @@
    "telegram_chat": "@Ezz_library",
    "telegram_text_message_ids": [
     67
-   ]
+   ],
+   "missed_at": "2026-12-28T07:45:00Z",
+   "missed_reason": "سلوت تلجرام فقط، عدّى موعده بأيام — اتحوّل missed بقرار main 2026-12-28 (مش هينزل متأخر)"
   },
   {
    "guid": "ezz-lib-education-2026-12-23",
@@ -311,7 +315,7 @@
    "link": "https://pitch.com",
    "image": "fb/lib-templates.jpg",
    "description": "🛠️ أداة اليوم: بيتش\n\nبناء عروض تعاونية بقوالب جاهزة وخطة مجانية.\n\n✅ آخر فحص للرابط في المكتبة بتاريخ 2026-12-22، والرابط كان شغالًا وقتها.\n📍 موجودة في مكتبة القوالب والموارد الجاهزة: https://ezz-library.pages.dev/templates\n🔗 https://pitch.com\n\nالمكتبة كلها: 1096 موردًا موثقًا في 17 مكتبة متخصصة، و154 تصنيفًا فرعيًا.\n🆓 مجانية بالكامل وبدون تسجيل.\nأرقام المكتبة بتاريخ 25 ديسمبر 2026\n\n🌐 https://ezz-library.pages.dev\n\n#مكتبة_عز #أداة_اليوم",
-   "state": "pending",
+   "state": "missed",
    "telegram_only": true,
    "note": "Telegram-only 16:00 slot: never enters the Facebook feed (queue_promote skips telegram_only).",
    "telegram_state": "published",
@@ -320,7 +324,9 @@
    "telegram_chat": "@Ezz_library",
    "telegram_text_message_ids": [
     75
-   ]
+   ],
+   "missed_at": "2026-12-28T07:45:00Z",
+   "missed_reason": "سلوت تلجرام فقط، عدّى موعده بأيام — اتحوّل missed بقرار main 2026-12-28 (مش هينزل متأخر)"
   },
   {
    "guid": "ezz-lib-selfdev-2026-12-24",
@@ -483,14 +489,16 @@
    "link": "https://ezz-library.pages.dev/",
    "image": "fb/cover-655-2026-12-21.jpg",
    "description": "🆕 إضافات جديدة في مكتبة عز\n\nمفيش إضافات جديدة أمس، ودي أحدث إضافات اتضافت للمكتبة (2026-12-26):\n\n🔹 منصة بيانات منظمة الصحة العالمية — بيانات وإحصاءات الصحة العالمية الرسمية من منظمة الصحة العالمية، قابلة للتنزيل والاستخدام مجانًا في البحوث وال…\n\nالمكتبة كلها: 1096 موردًا موثقًا في 17 مكتبة متخصصة، و154 تصنيفًا فرعيًا.\n🆓 مجانية بالكامل وبدون تسجيل.\nأرقام المكتبة بتاريخ 28 ديسمبر 2026\n\n🌐 https://ezz-library.pages.dev\n\n#مكتبة_عز #إضافات_جديدة\n",
-   "state": "pending",
+   "state": "missed",
    "telegram_state": "published",
    "telegram_sent_at": "2026-12-28T07:19:53Z",
    "telegram_message_id": 101,
    "telegram_chat": "@Ezz_library",
    "telegram_text_message_ids": [
     102
-   ]
+   ],
+   "missed_at": "2026-12-28T07:44:49Z",
+   "missed_reason": "the workflow did not run inside the 90-minute grace window"
   },
   {
    "guid": "ezz-1200-2026-12-28",
