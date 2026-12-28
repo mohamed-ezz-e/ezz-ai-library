@@ -1,0 +1,256 @@
+{
+ "opportunities": [
+  {
+   "id": "cisco-skills-for-all",
+   "kind": "course",
+   "section": "A",
+   "track": "professional",
+   "name": {
+    "ar": "Cisco Skills for All — كورسات تقنية مجانية (أمن سيبراني، شبكات، Python، بيانات)",
+    "en": "Cisco Skills for All — free tech courses"
+   },
+   "org_id": "cisco-netacad",
+   "country_ids": [
+    "us"
+   ],
+   "organizer_type": "private",
+   "sector": "private",
+   "region": "remote",
+   "field_ids": [
+    "cybersecurity",
+    "networks",
+    "programming",
+    "data",
+    "digital-basics"
+   ],
+   "language_ids": [
+    "en"
+   ],
+   "stage_ids": [
+    "any"
+   ],
+   "summary": {
+    "ar": "منصة أكاديمية سيسكو للشبكات (Skills for All): كورسات مجانية أونلاين في الأمن السيبراني والشبكات وبايثون وعلوم البيانات، كل كورس من ساعتين إلى 6 ساعات، بمستوى مبتدئ، ومسارات مصممة لتتوافق مع شهادات سيسكو المهنية. المنصة تعلن أن الكورسات مجانية (Price: Free)."
+   },
+   "notes": {
+    "ar": "الشهادة غير معلنة على صفحة الكورسات — المنصة تتحدث عن «مسارات متوافقة مع الشهادات» وعن شهادات مهنية تحتاج امتحانًا منفصلًا. راجع صفحة كل كورس قبل التقديم."
+   },
+   "objectives": {
+    "ar": [
+     "بناء مهارات تقنية من الصفر عبر كورسات قصيرة",
+     "الاستعداد لمسارات شهادات سيسكو المهنية"
+    ]
+   },
+   "skills": {
+    "ar": [
+     "أساسيات الأمن السيبراني",
+     "أساسيات الشبكات",
+     "بايثون",
+     "علوم البيانات",
+     "Packet Tracer"
+    ]
+   },
+   "audience": {
+    "ar": [
+     "مبتدئون وطلاب وخريجون — المستوى مبتدئ بحسب المنصة"
+    ]
+   },
+   "qualification": {
+    "ar": "لا يشترط مؤهل"
+   },
+   "conditions": {
+    "ar": [
+     "إنشاء حساب مجاني على المنصة",
+     "الدراسة الذاتية أونلاين"
+    ]
+   },
+   "age": {
+    "ar": "غير معلن على المصدر"
+   },
+   "experience": {
+    "ar": "غير مطلوبة"
+   },
+   "duration": {
+    "ar": "من ساعتين إلى 6 ساعات للكورس بحسب صفحته"
+   },
+   "hours": 6,
+   "mode": "online",
+   "cost": {
+    "type": "free_content",
+    "amount": 0,
+    "currency": "USD",
+    "note": {
+     "ar": "بطاقات الكورسات على المنصة تعرض «Price: Free»."
+    }
+   },
+   "certificate": {
+    "available": null,
+    "cost": null,
+    "note": {
+     "ar": "الشهادة غير مذكورة على صفحة المنصة؛ المذكور مسارات متوافقة مع شهادات سيسكو المهنية (الامتحان منفصل ومدفوع عادة)."
+    }
+   },
+   "dates": {
+    "announced": null,
+    "opens": null,
+    "deadline": null,
+    "next_round": null,
+    "note": {
+     "ar": "تسجيل مفتوح دائم — دراسة ذاتية"
+    }
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://skillsforall.com/",
+    "apply": "https://skillsforall.com/",
+    "organizer": "https://www.netacad.com/"
+   },
+   "documents": {
+    "ar": [
+     "لا مستندات — حساب مجاني"
+    ]
+   },
+   "verified": "2026-12-28",
+   "source_id": "src-cisco-sfa",
+   "source_class": "A",
+   "caveats": [
+    "الشهادة غير معلنة على صفحة الكورسات — لا تفترض شهادة مجانية عند إتمام الكورس.",
+    "الشهادات المهنية من سيسكو تحتاج امتحانًا منفصلًا برسوم."
+   ],
+   "evidence": [
+    {
+     "id": "ev-sfa-1",
+     "date": "2026-12-28",
+     "fact_ar": "الصفحة الرسمية: «Free online courses»، وبطاقات الكورسات تعرض «Price: Free» ومدة من 2 إلى 6 ساعات ومستوى Beginner.",
+     "url": "https://skillsforall.com/"
+    }
+   ],
+   "notes_ar": "كورسات مجانية قصيرة — الشهادة غير معلنة."
+  },
+  {
+   "id": "aws-skill-builder-free",
+   "kind": "course",
+   "section": "A",
+   "track": "professional",
+   "name": {
+    "ar": "AWS Skill Builder — أكثر من 900 كورس سحابة وذكاء اصطناعي مجاني",
+    "en": "AWS Skill Builder — 900+ free cloud & AI digital courses"
+   },
+   "org_id": "aws-training",
+   "country_ids": [
+    "us"
+   ],
+   "organizer_type": "private",
+   "sector": "private",
+   "region": "remote",
+   "field_ids": [
+    "it",
+    "data",
+    "ai",
+    "digital-basics"
+   ],
+   "language_ids": [
+    "en"
+   ],
+   "stage_ids": [
+    "any"
+   ],
+   "summary": {
+    "ar": "مركز التدريب الرقمي من أمازون ويب سيرفيسز: أكثر من 900 كورس ذاتي التعلم مجاني يغطي خدمات AWS ومستويات المهارة المختلفة، ونقطة بداية للمتعلمين من سن 13 سنة. المختبرات التفاعلية والمسارات المتقدمة تحتاج اشتراكًا مدفوعًا."
+   },
+   "notes": {
+    "ar": "المجاني هو الكورسات الرقمية ذاتية التعلم. المختبرات العملية والسيناريوهات التفاعلية والمسارات الكاملة تحتاج اشتراكًا (Individual/Team). الشهادة الرسمية من AWS تحتاج امتحانًا مدفوعًا منفصلًا."
+   },
+   "objectives": {
+    "ar": [
+     "تعلّم أساسيات السحابة والذكاء الاصطناعي مجانًا",
+     "الاستعداد لشهادات AWS عبر مسارات التحضير"
+    ]
+   },
+   "skills": {
+    "ar": [
+     "أساسيات AWS السحابية",
+     "الذكاء الاصطناعي التوليدي",
+     "الأمن السحابي",
+     "تحليل البيانات"
+    ]
+   },
+   "audience": {
+    "ar": [
+     "مبتدئون من سن 13 سنة وأي متعلم بالغ"
+    ]
+   },
+   "qualification": {
+    "ar": "لا يشترط مؤهل"
+   },
+   "conditions": {
+    "ar": [
+     "حساب AWS Skill Builder مجاني",
+     "الدراسة الذاتية أونلاين"
+    ]
+   },
+   "age": {
+    "ar": "من 13 سنة (نقطة بداية للمتعلمين الأصغر بحسب الصفحة)"
+   },
+   "experience": {
+    "ar": "غير مطلوبة للمستوى المبتدئ"
+   },
+   "duration": {
+    "ar": "دراسة ذاتية — مدة كل كورس على صفحته"
+   },
+   "hours": null,
+   "mode": "online",
+   "cost": {
+    "type": "free_content",
+    "amount": 0,
+    "currency": "USD",
+    "note": {
+     "ar": "«1,000+ free learning resources» و«Access over 900 free self-paced digital courses» — والمختبرات والمسارات المتقدمة باشتراك مدفوع."
+    }
+   },
+   "certificate": {
+    "available": null,
+    "cost": null,
+    "note": {
+     "ar": "الصفحة تذكر «Skills Profile» لعرض الشهادات والشارات والإنجازات، لكنها لا تعلن شهادة مجانية لكل كورس؛ شهادات AWS الرسمية تحتاج امتحانًا."
+    }
+   },
+   "dates": {
+    "announced": null,
+    "opens": null,
+    "deadline": null,
+    "next_round": null,
+    "note": {
+     "ar": "تسجيل مفتوح دائم"
+    }
+   },
+   "status": "open",
+   "links": {
+    "announcement": "https://aws.amazon.com/training/digital/",
+    "apply": "https://aws.amazon.com/training/digital/",
+    "organizer": "https://aws.amazon.com/training/"
+   },
+   "documents": {
+    "ar": [
+     "لا مستندات — حساب مجاني"
+    ]
+   },
+   "verified": "2026-12-28",
+   "source_id": "src-aws-skillbuilder",
+   "source_class": "A",
+   "caveats": [
+    "المجاني كورسات رقمية فقط — المختبرات والسيناريوهات التفاعلية باشتراك.",
+    "شهادة AWS الرسمية بامتحان مدفوع منفصل، وليست ضمن الكورسات المجانية."
+   ],
+   "evidence": [
+    {
+     "id": "ev-aws-1",
+     "date": "2026-12-28",
+     "fact_ar": "الصفحة الرسمية: «Start with 1,000+ free learning resources» و«Access over 900 free self-paced digital courses»، و«Upgrade to a Skill Builder Individual or Team subscription» للمختبرات والسيناريوهات، ونقطة بداية «for learners as young as 13».",
+     "url": "https://aws.amazon.com/training/digital/"
+    }
+   ],
+   "notes_ar": "900+ كورس مجاني — المختبرات والشهادات الرسمية بمقابل."
+  }
+ ]
+}

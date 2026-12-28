@@ -884,6 +884,22 @@
    "type": "gov",
    "country": "eg",
    "url": "https://apps.emys.gov.eg/"
+  },
+  {
+   "id": "cisco-netacad",
+   "ar": "أكاديمية سيسكو للشبكات (Cisco Networking Academy / Skills for All)",
+   "en": "Cisco Networking Academy — Skills for All",
+   "type": "private",
+   "country": "us",
+   "url": "https://skillsforall.com/"
+  },
+  {
+   "id": "aws-training",
+   "ar": "أمازون ويب سيرفيسز — AWS Skill Builder",
+   "en": "Amazon Web Services — AWS Skill Builder",
+   "type": "private",
+   "country": "us",
+   "url": "https://aws.amazon.com/training/digital/"
   }
  ],
  "sources": [
@@ -1222,6 +1238,22 @@
    "url": "https://edf.edu.eg/ar/projects/technology-skills",
    "publisher_ar": "صندوق تطوير التعليم",
    "checked": "2026-12-25"
+  },
+  {
+   "id": "src-cisco-sfa",
+   "class": "A",
+   "title_ar": "Cisco Skills for All — الكورسات المجانية",
+   "url": "https://skillsforall.com/",
+   "publisher_ar": "Cisco Networking Academy",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "src-aws-skillbuilder",
+   "class": "A",
+   "title_ar": "AWS Skill Builder — التدريب الرقمي",
+   "url": "https://aws.amazon.com/training/digital/",
+   "publisher_ar": "Amazon Web Services",
+   "checked": "2026-12-28"
   }
  ]
 }

@@ -1,6 +1,14 @@
 {
  "change_log": [
   {
+   "date": "2026-12-28",
+   "opp_id": "weekly-batch",
+   "field": "dataset",
+   "from": null,
+   "to": "6 فرص جديدة (4 وظائف + 2 كورسات)",
+   "note_ar": "المراجعة الأسبوعية: 4 إعلانات جديدة من منصة العمل المصرية (حارس أمن 100 وظيفة، سائق نقل ثقيل، سائق نقل مغطى، مشغل خلاط خرسانة) + كورسا Cisco Skills for All وAWS Skill Builder. وأُعيد التحقق من 6 فرص قديمة (15 ديسمبر)."
+  },
+  {
    "date": "2026-12-25",
    "opp_id": "courses-batch-2",
    "field": "dataset",
@@ -434,13 +442,13 @@
  "coverage": {
   "note_ar": "تقرير التغطية هذا مقصود: يوضح ما هو مُوثّق فعلًا وما هو فارغ، بدلًا من ملء الصفحات بعناصر غير محققة.",
   "counts": {
-   "total": 60,
-   "courses": 14,
+   "total": 66,
+   "courses": 16,
    "scholarships": 10,
    "fellowships_internships": 3,
-   "jobs": 33,
-   "jobs_technical_services": 6,
-   "open": 52,
+   "jobs": 37,
+   "jobs_technical_services": 10,
+   "open": 58,
    "upcoming": 3,
    "pending": 3,
    "closed_or_expired": 2
@@ -513,6 +521,14 @@
     "week": 9,
     "target": 100,
     "focus_ar": "استكمال التغطية الجغرافية + مراجعة شاملة لكل الروابط والحالات"
+   },
+   {
+    "week": 6,
+    "target": 10,
+    "focus_ar": "وظائف منصة وزارة العمل + كورسات تقنية مجانية موثقة",
+    "done": true,
+    "added": 6,
+    "note_ar": "أُضيف 6 من 10: 4 وظائف (منصة العمل المصرية) + 2 كورس (Cisco Skills for All، AWS Skill Builder). المتبقي: المنح العربية (السعودية/الإمارات/الكويت) تحتاج تحققًا من صفحات القبول الرسمية، ولم تُضف لعدم اكتمال التحقق."
    }
   ]
  }

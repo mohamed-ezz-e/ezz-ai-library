@@ -176,10 +176,19 @@ FAIL = []
 
 def main():
     check = "--check" in sys.argv
+    # --only <path> يطبّق على صفحة واحدة بس. السبب (٢٨ ديسمبر): صفحات
+    # islamic/lit/life بتتولّد من مولّدات مش بتعرف الهيدر، فتشغيل التوحيد على
+    # الـ18 كلهم بيمسح صور الهيرو من التلاتة دول. التحديث الجزئي بيخلّي
+    # تعديل رقم مكتبة واحدة مش بيلمس الباقي.
+    only = None
+    if "--only" in sys.argv:
+        only = sys.argv[sys.argv.index("--only") + 1]
     data = json.load(open(os.path.join(ROOT, "data/library_shell.json"), encoding="utf-8"))
     header_src = home_header()
     print("توحيد هوية المكتبات على هوية الرئيسية" + (" (فحص)" if check else ""))
     for lib in data["libraries"]:
+        if only and lib["path"] != only:
+            continue
         apply_one(lib, header_src, check)
     if check and FAIL:
         print("FAIL: %d صفحة محتاجة توحيد" % len(FAIL))
