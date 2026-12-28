@@ -11,7 +11,7 @@
   var h1 = document.querySelector('.hero h1');
   if (!hero || !h1) return;
   /* PORTAL: صفحة أقسام (بوابة الفرص) — مفيش شبكة كروت، فالبحث بيقرا بيانات
-     الفرص نفسها (ملف فهرس واحد) وبيرسم نتايج تحت الخانة. */
+     الفرص نفسها (ملف فهرس واحد) وبيرسم نتائج تحت الخانة. */
   var PORTAL = !grid;
   var LIB = (h1.textContent || '').trim();
 
@@ -220,11 +220,11 @@
     status.hidden = false;
     if (oppState === 'failed') {
       status.textContent = 'بحث الأقسام بس — بيانات الفرص مش متاحة دلوقتي' +
-        (res.length ? '' : ' · مفيش نتايج عن «' + q + '»');
+        (res.length ? '' : ' · مفيش نتائج عن «' + q + '»');
     } else {
       status.textContent = res.length
-        ? ('نتايج البحث في الفرص: ' + res.length + (res.length > 10 ? ' — بيظهر أول 10' : ''))
-        : ('مفيش نتايج في الفرص عن «' + q + '»');
+        ? ('نتائج البحث في الفرص: ' + res.length + (res.length > 10 ? ' — بيظهر أول 10' : ''))
+        : ('مفيش نتائج في الفرص عن «' + q + '»');
     }
   }
 
@@ -314,7 +314,8 @@
       var b = document.createElement('b'); b.textContent = it.name || it.en;
       var sm = document.createElement('small');
       /* الوسوم بقت عربية من الفهرس (gen_opps_index.py)، وأي مفتاح بلا تسمية بيتشال هناك */
-      sm.textContent = [it.org, (it.tags || []).join(' · ')].filter(Boolean).join(' · ');
+      sm.textContent = [((it.org || '').trim()), (it.tags || []).join(' · ')]
+        .filter(function (x) { return x && x.trim(); }).join(' · ');
       wrap.appendChild(b); wrap.appendChild(sm);
       if (it.url) {
         var a = document.createElement('a');

@@ -11,7 +11,7 @@
 @media(max-width:520px){.libsearch .searchbox{flex-direction:row;padding:var(--sp-2)}.libsearch input{font-size:var(--fs-14)}.libsearch button{padding:0 var(--sp-3);font-size:var(--fs-14)}}
 @media(max-width:300px){.libsearch .searchbox{flex-direction:column}.libsearch button{width:100%}}
 
-/* ---------- نتايج البحث في وضع البوابة (بوابة الفرص) ---------- */
+/* ---------- نتائج البحث في وضع البوابة (بوابة الفرص) ---------- */
 .libresults{margin:var(--sp-3) 0 0;display:grid;gap:var(--sp-2);max-height:60vh;overflow:auto}
 .libresult{display:block;background:var(--bg-surface);border-radius:var(--r-lg);padding:var(--sp-3) var(--sp-4);
   text-decoration:none;color:var(--ink);border:1px solid rgba(7,24,47,.10);box-shadow:0 6px 16px rgba(3,10,22,.12)}
