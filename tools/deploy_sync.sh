@@ -2,6 +2,9 @@
 # مزامنة النشر بقائمة مسموح (allowlist) مش بقائمة استثناءات.
 # كل حاجة في مجلد النشر لازم تكون محتوى موقع؛ المراجع الداخلية بتتشال.
 #
+# ملاحظة (٢٨ ديسمبر ٢٠٢٦): كان --size-only بيسقط ملفات اتغيّر محتواها من غير ما يتغيّر حجمها
+# (data/stats.json: ١٠٨٤ → ١٠٩٠ نفس عدد البايتات)، فالموقع فضل يخدم نسخة قديمة. بقى --checksum.
+#
 # الأداء (٢٨ ديسمبر ٢٠٢٦): الشجرة ~٢٢٠٠ ملف / ١٢٨ ميجا والقرص بطيء، والمزامنة الواحدة
 # عدّت مهلة ١١٥ ثانية. عشان كده المزامنة مقسومة على نصين بيتشغّلوا كأمرين منفصلين:
 #   bash tools/deploy_sync.sh <SRC> <DST> 1     # ملفات الجذر + نص المجلدات
@@ -41,9 +44,9 @@ PYSPLIT
 
 sync_root() {
   if [ "$1" = "." ]; then
-    rsync -a --size-only --exclude='.git' "$SRC"/ "$DST"/ --exclude='*/'
+    rsync -a --checksum --exclude='.git' "$SRC"/ "$DST"/ --exclude='*/'
   else
-    rsync -a --size-only --delete --exclude='.git' "$SRC/$1"/ "$DST/$1"/
+    rsync -a --checksum --delete --exclude='.git' "$SRC/$1"/ "$DST/$1"/
   fi
 }
 
@@ -59,7 +62,7 @@ case "$PART" in
     echo "part 2/2 synced"
     ;;
   *)
-    rsync -a --size-only --delete --exclude='.git' "$SRC"/ "$DST"/
+    rsync -a --checksum --delete --exclude='.git' "$SRC"/ "$DST"/
     ;;
 esac
 
