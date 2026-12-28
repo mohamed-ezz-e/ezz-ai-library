@@ -14,6 +14,56 @@ import json
 import os
 import sys
 
+# ---------- تسميات عربية للوسوم ----------
+# مفتاح مالوش تسمية عربية ما بيتعرضش خالص (مش بنعرض المفتاح الخام للمستخدم).
+TAG_AR = {
+    'fully_funded': 'منحة كاملة',
+    'partially_funded': 'منحة جزئية',
+    'free': 'مجاني',
+    'free-study': 'دراسة مجانية',
+    'paid-certificate': 'شهادة برسوم',
+    'certificate': 'بشهادة',
+    'egypt': 'مصر',
+    'egypt_eligible': 'متاح لمصر',
+    'cairo': 'القاهرة',
+    'arab': 'عربي',
+    'arabic': 'بالعربي',
+    'english': 'بالإنجليزي',
+    'deadline_soon': 'موعد قريب',
+    'upcoming': 'فتح قريب',
+    'urgent': 'عاجل',
+    'pending_confirmation': 'بانتظار التأكيد',
+    'training_grant': 'بتمويل تدريبي',
+    'self-paced': 'بالسرعة اللي تناسبك',
+    'remote': 'عن بُعد',
+    'internship': 'تدريب صيفي',
+    'job': 'وظيفة',
+    'contract': 'بعقد',
+    'consultant': 'استشاري',
+    'project': 'مشروع',
+    'research': 'بحث',
+    'master': 'ماجستير',
+    'bachelor': 'بكالوريوس',
+    'phd': 'دكتوراه',
+    'un': 'الأمم المتحدة',
+    'ai': 'ذكاء اصطناعي',
+    'it': 'تقنية معلومات',
+    'cybersecurity': 'أمن سيبراني',
+    'banking': 'بنوك',
+    'finance': 'تمويل',
+    'business': 'أعمال',
+    'media': 'إعلام',
+    'health': 'صحة',
+    'europe': 'أوروبا',
+    'france': 'فرنسا',
+    'sweden': 'السويد',
+    'china': 'الصين',
+    'saudi': 'السعودية',
+    'qatar': 'قطر',
+    'turkiye': 'تركيا',
+    'international': 'دولي',
+}
+
 DATA = 'opps/assets/data'
 OUT = os.path.join(DATA, 'search-index.json')
 SUMMARY_MAX = 150
@@ -70,7 +120,7 @@ def build(root):
                 'ne': (name.get('en') or '').strip(),
                 's': s,
                 'o': orgs.get(o.get('org_id'), ''),
-                't': o.get('tags') or [],
+                't': [TAG_AR[k] for k in (o.get('tags') or []) if k in TAG_AR],
                 'sec': o.get('section') or '',
                 'st': o.get('status') or '',
                 'u': links.get('apply') or links.get('announcement') or '',

@@ -8,8 +8,8 @@
 .libsearch input:focus{outline:none}
 .libsearch button{background:linear-gradient(135deg,var(--gold),var(--c-gold-500));color:var(--text-on-gold);border:0;border-radius:var(--r-md);padding:0 var(--sp-5);font-weight:800;font-size:var(--fs-16);cursor:pointer;white-space:nowrap;min-height:44px}
 .libsearch .libsearch-status{margin:var(--sp-2) 0 0;font-size:var(--fs-12);font-weight:700;color:var(--c-ink-300);text-align:center}
-@media(max-width:520px){.libsearch .searchbox{flex-direction:row;padding:var(--sp-2)}.libsearch input{font-size:var(--fs-14)}.libsearch button{padding:0 var(--sp-3)}}
-@media(max-width:340px){.libsearch .searchbox{flex-direction:column}.libsearch button{width:100%}}
+@media(max-width:520px){.libsearch .searchbox{flex-direction:row;padding:var(--sp-2)}.libsearch input{font-size:var(--fs-14)}.libsearch button{padding:0 var(--sp-3);font-size:var(--fs-14)}}
+@media(max-width:300px){.libsearch .searchbox{flex-direction:column}.libsearch button{width:100%}}
 
 /* ---------- نتايج البحث في وضع البوابة (بوابة الفرص) ---------- */
 .libresults{margin:var(--sp-3) 0 0;display:grid;gap:var(--sp-2);max-height:60vh;overflow:auto}
@@ -29,7 +29,8 @@
 .ezzbot-btn:focus-visible{outline:3px solid #E7CE94;outline-offset:3px}
 .ezzbot-btn svg{width:26px;height:26px;display:block}
 .ezzbot-btn[hidden]{display:none}
-@media(max-width:480px){.ezzbot-btn{inset-inline-end:12px;bottom:calc(3.7rem + 8px)}}
+@media(max-width:480px){.ezzbot-btn{inset-inline-end:16px;bottom:calc(3.7rem + 20px + env(safe-area-inset-bottom,0px))}}
+@media(min-width:481px){.ezzbot-btn{inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 
 /* ---------- لوحة البوت ---------- */
 .ezzbot{position:fixed;inset-inline-end:12px;bottom:24px;width:380px;height:560px;max-height:calc(100vh - 48px);
@@ -69,3 +70,4 @@
 /* مساحة تحت الصفحة عشان الزر مايغطيش آخر حاجة */
 body[data-lib-shell]{padding-bottom:88px}
 @media(max-width:480px){body[data-lib-shell]{padding-bottom:155.2px}}
+.libresult-tags{display:block;margin-top:4px;font-size:var(--fs-12);font-weight:700;color:var(--c-gold-600,#8a6a1f)}
