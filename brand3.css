@@ -188,3 +188,7 @@ body[data-page="home"] .hero-band{
 .tagline .en-sub{display:block;margin-top:.3rem;font-weight:600;opacity:.9}
 /* زر البوت ما يغطّيش زر «ابدأ رحلتك» على الموبايل */
 @media (max-width:480px){.ezzbot-btn.is-hidden{display:none}}
+
+/* EN: الاسم الإنجليزي بس في الهيدر، والـH1 الإنجليزي مش مكرر */
+html[lang="en"] .brand-t small{display:none}
+html[lang="en"] .h1en{display:none}
