@@ -231,3 +231,22 @@ body a.src-url{
    فآخر عنصر في أي صفحة لازم يقف فوقه مش تحته. */
 html body{padding-bottom:calc(59px + var(--sp-5, 24px))}
 @media (max-width:400px){html body{padding-bottom:calc(59px + var(--sp-4, 16px))}}
+
+/* بلوك مجتمع المكتبة (١٥) */
+.comm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.comm-card{display:flex;flex-direction:column;gap:.15rem;padding:.85rem .9rem;border:1px solid #E3E8EF;
+  border-radius:14px;background:#FFFFFF;text-decoration:none;color:#1B2C42;
+  transition:border-color .15s,box-shadow .15s,transform .15s}
+.comm-card:hover,.comm-card:focus-visible{border-color:#A9862A;box-shadow:0 8px 24px rgba(7,24,47,.10);transform:translateY(-1px)}
+.comm-ico{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;
+  background:#07182F;color:#E3C463;margin-bottom:.35rem}
+.comm-card b{font-size:.92rem;line-height:1.4}
+.comm-handle{font-size:.75rem;color:#5B6B80;direction:ltr;text-align:start;unicode-bidi:isolate}
+.comm-desc{font-size:.78rem;color:#44546A;line-height:1.6;margin-top:.15rem}
+@media(max-width:900px){.comm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.comm-grid{grid-template-columns:1fr}}
+
+html[data-theme="dark"] .comm-card{background:#121C2E;border-color:rgba(255,255,255,.14);color:#E9EEF7}
+html[data-theme="dark"] .comm-handle{color:#C8D3E2}
+html[data-theme="dark"] .comm-desc{color:#C8D3E2}
+html[data-theme="dark"] .comm-ico{background:#1A2740;color:#FFD400}
