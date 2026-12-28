@@ -17,4 +17,6 @@ python3 tools/gen_feed.py
 # captions quote the same numbers as the posters, so they are rebuilt from the
 # data here too: a caption can never go out with yesterday's totals.
 python3 tools/sync_queue_numbers.py
+# بوابة صور هيرو المكتبات: مكتبة من غير صورة = FAIL، مش تحذير.
+python3 tools/check_hero_images.py .
 bash tools/check_canonical.sh
