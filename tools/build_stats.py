@@ -260,16 +260,50 @@ def main(root):
     }
 
     # ---------- laws (read only, owned by the law agent) ----------
+    # الصفحة اتغيّر شكل هيروها في توحيد الشل (#491/#493) من
+    #   <div class="stat"><div><b>N</b><span>..
+    # لـ  <div class="stat"><b>N</b><span>..
+    # والريجيكس القديم بقى مابيطابقش، فالأرقام كانت بتسقط بصمت ويطلع الإجمالي ناقص ٧٠.
+    # بقى بيقرا أي <div class="stat"><b>N</b> أياً كان الشكل الداخلي، وبيشيل الفواصل.
+    prev_stats_path = 'data/stats.json'
+    prev_stats = {}
+    try:
+        prev_stats = json.load(open(prev_stats_path, encoding='utf-8'))
+    except (FileNotFoundError, ValueError):
+        prev_stats = {}
     try:
         lh = read('laws/index.html')
-        mm = re.search(r'<div class="stat"><div><b>(\d+)</b><span>[^<]*</span></div>'
-                       r'<div><b>(\d+)</b><span>[^<]*</span></div>'
-                       r'<div><b>(\d+)</b><span>[^<]*</span></div>', lh)
-        if mm:
-            out['laws'] = {"texts": int(mm.group(1)), "articles": int(mm.group(2)),
-                           "official_links": int(mm.group(3)),
+        nums = [int(n.replace(',', '')) for n in
+                re.findall(r'<div class="stat"><(?:div><)?b>([\d,]+)</b>', lh)]
+        if len(nums) >= 2:
+            # official_links مكانه الصفحة قبل كده؛ لو مش معروض فيها بنحافظ على آخر رقم
+            # متحقق (مش بنخترع صفر ولا رقم جديد) - والمصدر القانوني بيملك الرقم ده.
+            prev_official = ((prev_stats.get('laws') or {}).get('official_links'))
+            official = nums[2] if len(nums) >= 3 else (prev_official if prev_official is not None else 0)
+            out['laws'] = {"texts": nums[0], "articles": nums[1],
+                           "official_links": official,
                            "scope_ar": "مكتبة القوانين: نصوص ولوائح وقرارات",
                            "derived_from": "laws/index.html"}
+    except FileNotFoundError:
+        pass
+
+    # ---------- library_checks: تواريخ آخر فحص، مصدرها data/library_shell.json ----------
+    # قبل كده كانت بتتحقن في stats.json من برّه المولّد، فالحارس
+    # «stats.json reproducible from canonical» كان بيفشل على main.
+    try:
+        shell = json.load(open('data/library_shell.json', encoding='utf-8'))
+        checks = {}
+        for lib in shell.get('libraries') or []:
+            note = (lib.get('note') or '').strip()
+            m = re.match(r'^آخر فحص:\s*(.+)$', note)
+            if not m:
+                continue
+            path = lib.get('path') or ''
+            slug = 'core' if '/' not in path else path.split('/')[0]
+            checks.setdefault(slug, m.group(1).strip())
+        if checks:
+            checks['note_ar'] = 'تاريخ آخر فحص للروابط، بصيغة موحّدة (أرقام لاتينية).'
+            out['library_checks'] = checks
     except FileNotFoundError:
         pass
 
