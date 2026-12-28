@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://abacus.jasoncameron.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://abacus.jasoncameron.dev https://api.quran.com https://dspace.id.com.eg https://cdn.jsdelivr.net; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>البحث المتقدم — مكتبة عز للذكاء الاصطناعي</title>
-<meta name="description" content="بحث متقدم في مكتبة عز: 781 مورد و60 فرصة و51 خدمة، بفلاتر حقيقية وتطبيع عربي للبحث.">
+<meta name="description" content="بحث متقدم في مكتبة عز: موارد وفرص وخدمات المكتبة، بفلاتر حقيقية وتطبيع عربي للبحث.">
 <meta name="theme-color" content="#0A1A33">
 <meta property="og:title" content="البحث الشامل — مكتبة عز للذكاء الاصطناعي">
 <meta property="og:description" content="ابحث في كل موارد مكتبة عز للذكاء الاصطناعي بالاسم أو الوصف أو القسم.">
@@ -19,6 +19,7 @@
   <link rel="canonical" href="https://ezz-library.pages.dev/search-advanced.html">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/soc.css"><meta property="og:image" content="https://ezz-library.pages.dev/og-image.png">
+<link rel="stylesheet" href="/hdr3.css">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,6 +34,8 @@
 .sa-tab b{color:#8a97a8;font-weight:700;font-size:.8rem}
 .sa-tab[aria-selected="true"]{background:#0b2545;color:#fff;border-color:#0b2545}
 .sa-tab[aria-selected="true"] b{color:#e9c46a}
+/* التاب المفتوح عدّاده مخفي — العدد ظاهر في سطر النتيجة تحته، مش مكرر */
+.sa-tab[aria-selected="true"] b{display:none}
 .sa-bar{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap;margin:0 0 .7rem;font-size:.9rem}
 .sa-bar select{padding:.4rem .6rem;border-radius:10px;border:1px solid #d8dee9;font:inherit}
 .sa-clear{border:1px solid #d8dee9;background:#fff;border-radius:10px;padding:.35rem .8rem;font:inherit;font-size:.82rem;cursor:pointer;color:#54637a}
@@ -43,7 +46,12 @@
 .sa-facet{border:1px solid #e3e8f0;border-radius:12px;padding:.55rem .8rem;margin:0 0 .55rem;background:#fff}
 .sa-facet summary{cursor:pointer;font-weight:700;font-size:.88rem}
 .sa-facet summary b{color:#0b5cad}
-.sa-opts{display:flex;flex-direction:column;gap:.3rem;padding:.55rem 0 0;max-height:230px;overflow:auto}
+/* شريط التمرير في لوحة الفلاتر — رفيع ومقصود، مش عنصر مكسور */
+.sa-opts{display:flex;flex-direction:column;gap:.3rem;padding:.55rem 0 0;max-height:230px;overflow:auto;scrollbar-width:thin;scrollbar-color:#c9d2de transparent;scrollbar-gutter:stable}
+.sa-opts::-webkit-scrollbar{width:9px}
+.sa-opts::-webkit-scrollbar-track{background:transparent}
+.sa-opts::-webkit-scrollbar-thumb{background:#ccd5e0;border-radius:9px;border:3px solid #fff}
+.sa-opts::-webkit-scrollbar-thumb:hover{background:#aab6c6}
 .sa-opt{font-size:.85rem;display:flex;gap:.4rem;align-items:center;cursor:pointer}
 .sa-opt i{color:#8a97a8;font-style:normal;font-size:.74rem;margin-inline-start:auto}
 .sa-card{border:1px solid #e3e8f0;border-radius:14px;padding:.85rem 1rem;margin:0 0 .65rem;background:#fff}
@@ -64,6 +72,13 @@
 .sa-more{font-size:.85rem;color:#54637a}
 .sa-none{font-size:.85rem;color:#7a8798}
 @media(max-width:900px){.sa-body{grid-template-columns:1fr}.sa-facets{position:static}.sa-q{flex-wrap:wrap}.sa-q button{width:100%}}
+/* موبايل: رأس الصفحة مضغوط — الوصف سطر واحد قبل مربع البحث */
+@media(max-width:640px){
+.page-head{padding-block:1rem .85rem}
+.page-head h1{font-size:1.45rem;margin:0 0 .3rem;line-height:1.35}
+.page-head p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:.85rem;line-height:1.75}
+.crumb{font-size:.76rem;margin-bottom:.35rem}
+}
 </style>
 
 <body data-page="search">
@@ -118,7 +133,7 @@
     <div class="wrap">
       <div class="crumb"><a href="index.html">الرئيسية</a> / البحث المتقدم</div>
       <h1>البحث المتقدم</h1>
-      <p>بحث واحد في <strong>781</strong> مورد و<strong>60</strong> فرصة و<strong>51</strong> خدمة — بفلاتر حقيقية من الداتا، وبحث بيتحمّل الألف والياء والتاء المربوطة والتشكيل والأرقام العربية.</p>
+      <p>بحث واحد في <strong id="saHeroRes">…</strong> مورد في المكتبة الرئيسية، و<strong id="saHeroOpp">…</strong> فرصة، و<strong id="saHeroSrv">…</strong> خدمة — بفلاتر حقيقية من الداتا، وبحث بيتحمّل الألف والياء والتاء المربوطة والتشكيل والأرقام العربية.</p>
     </div>
   </section>
   <section class="block" style="padding-top:1.1rem">
@@ -203,6 +218,7 @@
 <script src="app.js?v=libq4" defer></script>
 <script src="stats.js" defer></script>
 <script src="a11y.js" defer></script>
+<script src="/hdr3.js" defer></script>
 <script src="/pwa.js" defer></script>
 <script src="search-advanced.js" defer></script>
 </body>
