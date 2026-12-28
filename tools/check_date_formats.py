@@ -51,6 +51,34 @@ def load_baseline(root):
         return set()
 
 
+QUOTED = 'كما ورد في الأصل'
+THIS_YEAR = 2026
+
+
+def plausible(raw):
+    """السنة لازم تكون معقولة. «2039-87-4» رقم تسجيل كيماوي (CAS) مش تاريخ،
+    و«2039» مستحيل يبقى سنة نشر — فبنستبعد أي مرشح سنته بره ١٩٠٠..السنة الحالية."""
+    years = [int(y) for y in re.findall(r'\b(\d{4})\b', raw)]
+    return all(1900 <= y <= THIS_YEAR for y in years)
+
+
+def annotated(txt, end):
+    """تاريخ مقتبس من نص قانوني منقول: مسموح بصيغته الأصلية لو جنبه
+    «(كما ورد في الأصل)» — القرار: التاريخ مايتغيّرش، والتسمية هي اللي تحمي القارئ."""
+    return QUOTED in txt[end:end + 80]
+
+
+def first_bad(txt):
+    for rx, name in RAW:
+        for m in rx.finditer(txt):
+            if not plausible(m.group(0)):
+                continue
+            if annotated(txt, m.end()):
+                continue
+            return name, m.group(0)
+    return None
+
+
 def main(root, argv):
     report = '--report' in argv
     freeze = '--freeze' in argv
@@ -69,15 +97,13 @@ def main(root, argv):
             except OSError:
                 continue
             scanned += 1
-            for rx, name in RAW:
-                m = rx.search(txt)
-                if m:
-                    line = '%s: تاريخ بصيغة %s — «%s»' % (rel, name, m.group(0))
-                    (known if rel in baseline else fails).append(line)
-                    break
+            hit = first_bad(txt)
+            if hit:
+                line = '%s: تاريخ بصيغة %s — «%s»' % (rel, hit[0], hit[1])
+                (known if rel in baseline else fails).append(line)
     print('اتفحص %d صفحة HTML' % scanned)
     if freeze:
-        pages = sorted(set(l.split(':')[0] for l in fails + known))
+        pages = sorted(set(l.split(':')[0] for l in fails))
         json.dump({'note': 'صفحات فيها تاريخ بصيغة خام — قائمة مجمّدة، لازم تنزل. '
                            'أي صفحة جديدة بصيغة خام = FAIL.',
                    'frozen_at': '2026-12-28', 'count': len(pages), 'pages': pages},
