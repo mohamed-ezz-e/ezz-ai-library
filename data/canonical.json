@@ -87126,14 +87126,15 @@
      "recheck_by": "2027-03-27",
      "status3": "works",
      "source_url": "https://www.unesco.org/en/inclusion-education",
-     "license": "official-site-link",
-     "license_note": "صفحة يونسكو الرسمية — الترخيص مسجّل كـofficial-site-link (شروط الموقع نفسه)، مش ترخيص SPDX.",
+     "license": "unrecorded",
+     "license_note": "صفحة يونسكو الرسمية؛ الاستخدام بشروط الموقع نفسه (official-site-link) — مسجّل كمصدر مش كترخيص. الترخيص نفسه غير مسجّل.",
      "reviewed_by": "audit-agent 2026-12-27",
      "reviewed_at": "2026-12-27",
      "review_checks": {
       "source_opened": true,
       "number_matched": true
-     }
+     },
+     "source_kind": "official-site-link"
     }
    },
    "links": [
