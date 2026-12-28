@@ -9,9 +9,9 @@ section.hero{
   background-position: center, center, center;
   background-repeat: no-repeat;
 }
-/* 2) ألوان نص الهيرو: توكنز موجودة في tokens.css (كانت #93A0B1) */
-section.hero[class*="lib-"] .sub, section.hero[class*="lib-"] .stats, section.hero[class*="lib-"] .stats *{ color: var(--c-ink-200, #DDE4EE); }
-section.hero[class*="lib-"] .kicker, section.hero[class*="lib-"] .h1en{ color: var(--c-gold-300, #E7CE94); }
+/* 2) ألوان نص الهيرو: توكنز موجودة في tokens.css (كانت لون ثابت) */
+section.hero[class*="lib-"] .sub, section.hero[class*="lib-"] .stats, section.hero[class*="lib-"] .stats *{ color: var(--c-ink-200); }
+section.hero[class*="lib-"] .kicker, section.hero[class*="lib-"] .h1en{ color: var(--c-gold-300); }
 /* 3) صورة كل مكتبة */
 .hero.lib-ai{ --lib-hero: url("/img/lib-ai-hero.jpg"); }
 .hero.lib-islamic{ --lib-hero: url("/img/lib-islamic-hero.jpg"); }
