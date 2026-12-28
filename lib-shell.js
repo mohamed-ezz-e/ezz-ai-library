@@ -209,6 +209,11 @@
         s.className = 'libresult-sum'; s.textContent = it.desc;
         a.appendChild(s);
       }
+      if (it.tags && it.tags.length) {
+        var tg = document.createElement('span');
+        tg.className = 'libresult-tags'; tg.textContent = it.tags.slice(0, 4).join(' · ');
+        a.appendChild(tg);
+      }
       results.appendChild(a);
     });
     results.hidden = res.length === 0;
@@ -218,7 +223,7 @@
         (res.length ? '' : ' · مفيش نتايج عن «' + q + '»');
     } else {
       status.textContent = res.length
-        ? ('نتايج البحث في الفرص: ' + res.length)
+        ? ('نتايج البحث في الفرص: ' + res.length + (res.length > 10 ? ' — بيظهر أول 10' : ''))
         : ('مفيش نتايج في الفرص عن «' + q + '»');
     }
   }
@@ -308,8 +313,8 @@
       wrap.className = 'ezzbot-hit';
       var b = document.createElement('b'); b.textContent = it.name || it.en;
       var sm = document.createElement('small');
-      /* في وضع البوابة الوسوم مفاتيح بيانات إنجليزية (fully_funded…) — بنعرض الجهة بدلها */
-      sm.textContent = it.org || (it.tags || []).join(' · ');
+      /* الوسوم بقت عربية من الفهرس (gen_opps_index.py)، وأي مفتاح بلا تسمية بيتشال هناك */
+      sm.textContent = [it.org, (it.tags || []).join(' · ')].filter(Boolean).join(' · ');
       wrap.appendChild(b); wrap.appendChild(sm);
       if (it.url) {
         var a = document.createElement('a');
