@@ -12,6 +12,27 @@
 # the data, the run stops before anything is published.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+
+# بوابة ليها تلات حالات، مش اتنين:
+#   0 = قاست ومفيش عيب  ·  1 = قاست ولقت عيب (النشر بيقف)
+#   3 = **مش قادرة تقيس** (أداة ناقصة في البيئة) — بتتسجل وتتحذّر، ومابتوقفش النشر
+#       ومابتتحولش لـ«فيه عيب». الدرس (٢٨ ديسمبر ٢٠٢٦): بوابة ختم الـPDF كانت
+#       بتقول «الملف مفيهوش الختم» وهو فيه، لمجرد إن poppler مش متاح على الرنر،
+#       فوقفت نشر البوستات ساعات بتشخيص كاذب.
+UNMEASURED=()
+gate() {
+  local label="$1"; shift
+  local rc=0
+  set +e
+  "$@"
+  rc=$?
+  set -e
+  if [ "$rc" = "3" ]; then
+    UNMEASURED+=("$label")
+    return 0
+  fi
+  return "$rc"
+}
 python3 tools/gen_posters.py
 python3 tools/gen_feed.py
 # captions quote the same numbers as the posters, so they are rebuilt from the
@@ -23,19 +44,25 @@ python3 tools/check_hero_images.py .
 # تحذير (مش فشل): تاريخ «آخر فحص للروابط» لكل مكتبة لو عدّى 7 أيام.
 python3 tools/check_library_check_dates.py .
 # بوابة ختم التحميل: أي مسار تحميل جديد من غير ختم = FAIL (الـQR استثناء مسجّل).
-python3 tools/check_download_stamps.py .
+gate "ختم التحميل" python3 tools/check_download_stamps.py .
 # بوابة دليل التكلفة: دليل بلا مصدر = FAIL، ومصدر بلا تاريخ = FAIL.
 # عدد الأحكام اللي لسه من غير مصدر بيطلع كتحذير — لازم ينزل مع كل دورة فحص.
-python3 tools/check_cost_evidence.py .
+gate "دليل التكلفة" python3 tools/check_cost_evidence.py .
 # بوابة صيغة التاريخ: أي صفحة **جديدة** بتاريخ خام = FAIL (المعتمد: ٢٨ ديسمبر ٢٠٢٦).
 # القائمة المجمّدة فيها ٣٥٩ صفحة قديمة، والرقم لازم ينزل مش يزيد.
 # توحيد التواريخ: بيحوّل النص الظاهر بس (مش السكربتات ولا الـattributes).
 python3 tools/normalize_dates.py .
-python3 tools/check_date_formats.py .
+gate "صيغة التاريخ" python3 tools/check_date_formats.py .
 # بوابة حقول البطاقة: قيمة من غير جملة+لينك+تاريخ = FAIL (القيم القديمة مجمّدة).
-python3 tools/check_attr_evidence.py .
+gate "دليل الحقول" python3 tools/check_attr_evidence.py .
 # بوابة التمرير الأفقي: بتشيل overflow-x:clip مؤقتًا وتقيس الحقيقة على ٣٢٠ و٣٩٠.
 # الـclip للزائر، والبوابة تشوف اللي وراه (قرار main ٢٨ ديسمبر).
-python3 tools/check_overflow.py .
-python3 tools/check_numbers.py .
+gate "التمرير الأفقي" python3 tools/check_overflow.py .
+gate "أرقام الصفحات" python3 tools/check_numbers.py .
 bash tools/check_canonical.sh
+
+if [ ${#UNMEASURED[@]} -gt 0 ]; then
+  echo
+  echo "⚠ غير مقيس — ${#UNMEASURED[@]} بوابة ماقدرتش تقيس في البيئة دي: ${UNMEASURED[*]}"
+  echo "  المحتوى اتنشر، بس الحماية دي مش شغالة هنا. ثبّت الأداة الناقصة (poppler / Playwright) عشان تبقى مقيسة."
+fi

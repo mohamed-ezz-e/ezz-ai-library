@@ -27,6 +27,7 @@ def main(root, argv):
     paths = reg.get('paths') or []
     registered = {p['file'] for p in paths}
     fails = []
+    unmeasured = []
 
     # 1) أي ملف JS بيعمل تنزيل ومش مسجّل
     for base, dirs, files in os.walk(root):
@@ -60,8 +61,7 @@ def main(root, argv):
                 if b'ezz-library.pages.dev' in raw:
                     txt = 'ezz-library.pages.dev'
                 else:
-                    fails.append('%s: تعذّر قراءة الـPDF (pdftotext مش متاح) — '
-                                 'الختم مش متحقق، ثبّت poppler-utils' % p.get('id'))
+                    unmeasured.append('%s (محتاج poppler-utils)' % p.get('id'))
                     continue
             except Exception:
                 txt = ''
@@ -81,6 +81,13 @@ def main(root, argv):
     if fails:
         print('FAIL: %d مشكلة في ختم التحميل' % len(fails))
         return 1
+    if unmeasured:
+        print('SKIP: مش قادر أقيس %d مسار — الأداة الناقصة: poppler (pdftotext).'
+              % len(unmeasured))
+        for u in unmeasured:
+            print('  ? %s' % u)
+        print('  الحالة التالتة: مفيش عيب متحقق، ومفيش قياس. مش FAIL.')
+        return 3
     print('OK: كل مسار تحميل مختوم أو له استثناء مكتوب')
     return 0
 
