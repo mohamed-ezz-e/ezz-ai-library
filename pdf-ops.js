@@ -46,5 +46,18 @@
     return doc.getPageCount();
   }
 
-  global.EzzPDF = { parseRanges: parseRanges, merge: merge, split: split, pageCount: pageCount };
+
+  /* صفحة ختم صغيرة في آخر الملف — قرار main ٢٠٢٦-١٢-٢٨: صفحة أخيرة، مش تذييل
+     متكرر على مستند الزائر. الصورة بتيجي جاهزة من الكانفس عشان العربي. */
+  async function appendStampPage(pdfBytes, PDFLib, pngBytes) {
+    if (!pngBytes) return pdfBytes;
+    var doc = await PDFLib.PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+    var img = await doc.embedPng(pngBytes);
+    var w = 420, h = Math.round(420 * img.height / img.width);
+    var page = doc.addPage([w, h]);
+    page.drawImage(img, { x: 0, y: 0, width: w, height: h });
+    return doc.save();
+  }
+
+  global.EzzPDF = { parseRanges: parseRanges, merge: merge, split: split, pageCount: pageCount, appendStampPage: appendStampPage };
 })(typeof window !== 'undefined' ? window : globalThis);
