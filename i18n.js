@@ -96,8 +96,15 @@
     els.forEach(function (el) {
       var k = el.getAttribute('data-i18n');
       if (!DICT[k]) return;
-      if (!el._ar) el._ar = el.textContent;
-      el.textContent = en ? DICT[k] : el._ar;
+      if (!el._ar) el._ar = el.innerHTML;
+      var v = en ? DICT[k] : el._ar;
+      // بعض القيم فيها وسم (زي h1: مكتبة <span>عز</span>) — textContent كان
+      // بيطبع الوسم حرفيًا على الشاشة في الوضع الإنجليزي.
+      // عربي: رجّع الـmarkup الأصلي زي ما هو (فيه <span class="en-sub"> الترجمة).
+      // إنجليزي: قيمة فيها وسم تتحقن كـHTML، وإلا نص عادي.
+      if (!en) el.innerHTML = v;
+      else if (/[<&]/.test(v)) el.innerHTML = v;
+      else el.textContent = v;
     });
     var btn = document.getElementById('langBtn');
     if (btn) btn.textContent = en ? 'ع' : 'EN';

@@ -183,3 +183,8 @@ body[data-page="home"] .hero-band{
     background-position:center;
   }
 }
+
+/* الترجمة الإنجليزية تحت الشعار — سطر مستقل (كانت بتتراكب مع العربي في RTL) */
+.tagline .en-sub{display:block;margin-top:.3rem;font-weight:600;opacity:.9}
+/* زر البوت ما يغطّيش زر «ابدأ رحلتك» على الموبايل */
+@media (max-width:480px){.ezzbot-btn.is-hidden{display:none}}
