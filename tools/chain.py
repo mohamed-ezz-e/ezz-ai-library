@@ -82,6 +82,9 @@ STEPS = [
     # فهرس بحث بوابة الفرص: ملف واحد صغير بدل ١٤ طلب على نت ضعيف
     ['python3', 'tools/gen_opps_index.py'],
     ['python3', 'tools/gen_opps_index.py', '--check'],
+    # صفحة الأرقام الشفافة: كل رقم من data/stats.json ومعه ملفه
+    ['python3', 'tools/gen_numbers.py'],
+    ['python3', 'tools/gen_numbers.py', '--check'],
 ]
 
 

@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""يبني numbers.html — صفحة الأرقام الشفافة.
+
+كل رقم معروض هنا بيتقرا من data/stats.json (اللي بيتولّد بدوره من
+data/canonical.json وملفات البيانات)، ومعاه الملف اللي اتحسب منه.
+مفيش رقم مكتوب بالإيد في الملف ده.
+
+الشل (الهيدر/الفوتر/الـhead) بيتاخد من about.html عشان يفضل متطابق مع الموقع،
+والمحتوى بس هو اللي بيتولّد.
+
+Usage (repo root): python3 tools/gen_numbers.py [--check]
+"""
+import io
+import json
+import os
+import re
+import sys
+
+TEMPLATE = 'about.html'
+OUT = 'numbers.html'
+TITLE = 'الأرقام الشفافة — مكتبة عز للذكاء الاصطناعي'
+DESC = ('كل رقم في المكتبة ومصدره: عدد المكتبات والموارد والتصنيفات والمجاني بالكامل '
+        'والعربي والمصادر الرسمية، وكل رقم معاه الملف اللي اتحسب منه.')
+CANON = 'https://ezz-library.pages.dev/numbers'
+
+
+NUM_CSS = ('<style>'
+           '#main .stats{gap:var(--sp-6) var(--sp-7);margin-top:var(--sp-5)}'
+           '#main .stat{max-width:220px}'
+           '#main .num-src{display:block;margin-top:.4rem;font-size:var(--fs-12);'
+           'font-weight:600;color:var(--c-ink-400);word-break:break-word;overflow-wrap:anywhere}'
+           '#main .panel{overflow-x:auto}'
+           '#main table.admin{margin-top:var(--sp-2);min-width:560px}'
+           '#main .panel{-webkit-overflow-scrolling:touch}'
+           '@media(max-width:600px){#main table.tbl-break{min-width:0}'
+           '#main table.tbl-break th:last-child,#main table.tbl-break td:last-child{display:none}'
+           '#main table.tbl-break td .num-src{margin-top:.15rem}}'
+           '#main .num-why{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3)}'
+           '#main .num-why li{border-top:var(--bw-1) solid var(--c-ink-150);padding-top:var(--sp-3)}'
+           '#main .num-why li:first-child{border-top:0;padding-top:0}'
+           '#main .num-why b{color:var(--gold-2);font-size:var(--fs-20);font-weight:900}'
+           '#main .num-why span{font-weight:800;margin-inline-start:.5rem;color:var(--c-ink-300)}'
+           '#main .num-why p{margin:.35rem 0 0;font-size:var(--fs-13);line-height:1.7;color:var(--c-ink-400)}'
+           '#main table.admin td,#main table.admin th{word-break:break-word;overflow-wrap:anywhere}'
+           '</style>')
+
+MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+          'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+
+def ar_date(iso):
+    """2026-12-27 -> 27 ديسمبر 2026"""
+    try:
+        y, m, d = [int(x) for x in str(iso).split('-')]
+        return '%d %s %d' % (d, MONTHS[m - 1], y)
+    except (ValueError, IndexError):
+        return str(iso)
+
+
+def num(n):
+    """أرقام لاتينية بفواصل آلاف."""
+    try:
+        return '{:,}'.format(int(n))
+    except (TypeError, ValueError):
+        return str(n)
+
+
+def load():
+    with io.open('data/stats.json', encoding='utf-8') as f:
+        return json.load(f)
+
+
+def rows_for(st, key):
+    """(عنوان القسم، [(التسمية، القيمة، الملف المصدر)]) لكل قسم."""
+    out = []
+
+    lib = st.get('library') or {}
+    out.append(('المكتبة الرئيسية', [
+        ('موردًا في المكتبة الرئيسية', num(lib.get('resources')), 'data/canonical.json'),
+        ('مكتبة متخصصة', num(lib.get('sections')), 'data/canonical.json'),
+        ('تصنيفًا فرعيًا', num(lib.get('subcategories')), 'data/canonical.json'),
+        ('مجاني بالكامل', num(lib.get('free_count')), 'تصنيف التكلفة على كل بطاقة'),
+        ('مدفوع', num(lib.get('paid_count')), 'تصنيف التكلفة على كل بطاقة'),
+        ('نسبة المجاني', '%s%%' % num(lib.get('free_share')), 'محسوبة من العدّين اللي فوق'),
+    ]))
+
+    cat = st.get('catalog') or {}
+    out.append(('الفهرس الموحد', [
+        ('سجلًا في الفهرس', num(cat.get('records')), 'data/canonical.json'),
+        ('قسمًا في الفهرس', num(cat.get('sections')), 'data/canonical.json'),
+        ('رابطًا متحقق منه', num(cat.get('verified')), 'data/canonical.json'),
+        ('رابطًا شغّال', num(cat.get('link_works')), 'فحص الروابط'),
+        ('رابطًا محتاج مراجعة', num(cat.get('link_review')), 'فحص الروابط'),
+        ('رابطًا متوقف', num(cat.get('link_down')), 'فحص الروابط'),
+    ]))
+
+    libs = st.get('libraries') or {}
+    out.append(('المكتبات كلها', [
+        ('مكتبة داخلية', num(libs.get('count')), 'data/library_shell.json'),
+        ('موردًا في كل المكتبات', num(libs.get('resources')), 'مجموع سجلات كل مكتبة'),
+        ('تصنيفًا فرعيًا في كل المكتبات', num(libs.get('subcategories')), 'بيانات كل مكتبة'),
+    ]))
+
+    lit = st.get('lit') or {}
+    out.append(('مكتبة الأدب والفكر والثقافة', [
+        ('موردًا', num(lit.get('resources')), 'data/lit_sources.json'),
+        ('قسمًا', num(lit.get('sections')), 'data/lit_sources.json'),
+        ('دولة', num(lit.get('countries')), 'بيانات المكتبة'),
+        ('لغة', num(lit.get('languages')), 'بيانات المكتبة'),
+        ('متاح للتحميل', num(lit.get('downloadable')), 'بيانات المكتبة'),
+    ]))
+
+    laws = st.get('laws') or {}
+    out.append(('المكتبة القانونية', [
+        ('نصًا قانونيًا', num(laws.get('texts')), laws.get('derived_from') or 'laws/index.html'),
+        ('مادة', num(laws.get('articles')), laws.get('derived_from') or 'laws/index.html'),
+        ('رابطًا رسميًا', num(laws.get('official_links')), laws.get('derived_from') or 'laws/index.html'),
+    ]))
+
+    sts = st.get('studies') or {}
+    out.append(('الدراسات', [
+        ('مصدرًا', num(sts.get('sources')), 'studies/*.html'),
+        ('مجالًا', num(sts.get('fields')), 'studies/*.html'),
+        ('أداة', num(sts.get('tools')), 'studies/*.html'),
+        ('أمرًا جاهزًا (prompt)', num(sts.get('prompts')), 'studies/*.html'),
+    ]))
+
+    edu = st.get('edu') or {}
+    out.append(('مسارات التعليم', [
+        ('مسارًا', num(edu.get('paths')), edu.get('source') or 'catalog/paths/*'),
+    ]))
+
+    return out
+
+
+def breakdown_table(st):
+    libs = st.get('libraries') or {}
+    rows = []
+    for b in libs.get('breakdown') or []:
+        rows.append('<tr><td>%s<small class="num-src" dir="ltr">%s</small></td>'
+                    '<td>%s</td><td>%s</td><td dir="ltr">%s</td></tr>' % (
+                        b.get('name_ar') or '', b.get('source') or '',
+                        num(b.get('libraries')), num(b.get('resources')),
+                        b.get('source') or ''))
+    if not rows:
+        return ''
+    return ('<div class="panel" style="margin-top:var(--sp-4)">'
+            '<table class="admin tbl-break"><thead><tr><th>المكتبة</th><th>عدد المكتبات</th>'
+            '<th>الموارد</th><th>الملف</th></tr></thead><tbody>%s</tbody></table></div>'
+            % ''.join(rows))
+
+
+def explain(st):
+    """بلوك «ليه الأرقام مختلفة؟» — كل سطر بيقول نطاقه، والأرقام كلها من stats.json."""
+    lib = st.get('library') or {}
+    cat = st.get('catalog') or {}
+    libs = st.get('libraries') or {}
+    rec = st.get('reconcile') or {}
+    bd = {b.get('id'): b for b in (libs.get('breakdown') or [])}
+    rows = [
+        ('المكتبة الرئيسية', num(lib.get('resources')),
+         'الموارد المنشورة في الصفحة الرئيسية وصفحات المكتبات الـ13. '
+         'كلها موجودة في الفهرس (سجلات المكتبة اللي برّه الفهرس: %s).'
+         % num(rec.get('library_only', 0))),
+        ('الفهرس الموحد', num(cat.get('records')),
+         'كل سجلات data/canonical.json. فيه %s سجل زيادة على المكتبة الرئيسية '
+         '(مصادر تعليم ومنح ووظائف وقانون)، و%s سجل مشترك معاها.'
+         % (num(rec.get('catalog_only', 0)), num(rec.get('exact_link_matches', 0)))),
+        ('المكتبات الـ17', num(libs.get('resources')),
+         'مجموع سجلات ملفات كل مكتبة: الرئيسية %s + الإسلامية %s + دليل الخدمات %s '
+         '+ القانونية %s + الفرص %s.'
+         % (num(bd.get('core', {}).get('resources', 0)),
+            num(bd.get('islamic', {}).get('resources', 0)),
+            num(bd.get('life', {}).get('resources', 0)),
+            num(bd.get('laws', {}).get('resources', 0)),
+            num(bd.get('opps', {}).get('resources', 0)))),
+        ('مفيش إجمالي واحد', '—',
+         'المجموعات دي بتتراكب: نفس المورد ممكن يكون في المكتبة الرئيسية وفي الفهرس '
+         'وفي مكتبته في نفس الوقت. عشان كده بنعرض نطاق كل رقم بدل ما نجمعهم في رقم واحد.'),
+    ]
+    out = ['<div class="panel num-explain">',
+           '<h2 style="margin:0 0 var(--sp-3)">ليه الأرقام مختلفة؟</h2>',
+           '<ul class="num-why">']
+    for name, value, note in rows:
+        out.append('<li><b>%s</b><span>%s</span><p>%s</p></li>' % (value, name, note))
+    out.append('</ul></div>')
+    return ''.join(out)
+
+
+def content(st):
+    parts = []
+    parts.append('<section class="block"><div class="wrap">')
+    parts.append(NUM_CSS)
+    parts.append('<h1>الأرقام الشفافة</h1>')
+    parts.append('<p class="lede">كل رقم في الموقع، ومعاه الملف اللي اتحسب منه. '
+                 'مفيش رقم مكتوب بالإيد — الملف ده نفسه بيتولّد من '
+                 '<span dir="ltr">data/stats.json</span> بأمر '
+                 '<span dir="ltr">tools/gen_numbers.py</span>.</p>')
+    as_of = st.get('as_of')
+    if as_of:
+        parts.append('<p class="muted">آخر تحديث للأرقام: %s</p>' % ar_date(as_of))
+    parts.append('</div></section>')
+
+    parts.append('<section class="block alt"><div class="wrap">')
+    parts.append(explain(st))
+    parts.append('</div></section>')
+
+    for title, rows in rows_for(st, None):
+        parts.append('<section class="block alt"><div class="wrap">')
+        parts.append('<div class="sec-head"><h2>%s</h2></div>' % title)
+        parts.append('<div class="stats">')
+        for label, value, src in rows:
+            parts.append('<div class="stat"><b>%s</b><span>%s</span>'
+                         '<small class="num-src" dir="ltr">%s</small></div>'
+                         % (value, label, src))
+        parts.append('</div>')
+        if title == 'المكتبات كلها':
+            parts.append(breakdown_table(st))
+        parts.append('</div></section>')
+
+    parts.append('<section class="block"><div class="wrap">')
+    parts.append('<p class="muted">الأرقام دي بتتحسب آليًا من '
+                 '<span dir="ltr">data/canonical.json</span> وملفات كل مكتبة، '
+                 'والحارس <span dir="ltr">tools/check_canonical.sh</span> بيرفض أي رقم '
+                 'مايتولّدش من مصدره.</p>')
+    parts.append('</div></section>')
+    return '\n'.join(parts)
+
+
+def build():
+    html = io.open(TEMPLATE, encoding='utf-8').read()
+    st = load()
+
+    html = re.sub(r'<title>.*?</title>', '<title>%s</title>' % TITLE, html, count=1, flags=re.S)
+    html = re.sub(r'(<meta name="description" content=")[^"]*(")',
+                  lambda m: m.group(1) + DESC + m.group(2), html, count=1)
+    html = re.sub(r'(<link rel="canonical" href=")[^"]*(")',
+                  lambda m: m.group(1) + CANON + m.group(2), html, count=1)
+
+    start = html.index('<main id="main">') + len('<main id="main">')
+    end = html.index('</main>')
+    body = content(st)
+    html = html[:start] + '\n' + body + '\n' + html[end:]
+    return html
+
+
+def main():
+    check = '--check' in sys.argv
+    html = build()
+    if check:
+        cur = io.open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
+        if cur != html:
+            print('FAIL  %s مش مطابق للأرقام' % OUT)
+            return 1
+        print('OK: %s مطابق' % OUT)
+        return 0
+    io.open(OUT, 'w', encoding='utf-8').write(html)
+    print('wrote %s — %d bytes' % (OUT, len(html.encode('utf-8'))))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
