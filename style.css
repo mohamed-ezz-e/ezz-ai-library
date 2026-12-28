@@ -61,6 +61,10 @@ button{font-family:inherit}
    بيعدّي ٦px جوّه المحتوى في ai.html — لسه مش معزول) */
 body[data-lib-shell]{overflow-x:clip}
 html:has(body[data-lib-shell]){overflow-x:clip}
+/* ونفس الحماية لكل الصفحات: /catalog/s/* مالوش data-lib-shell وكان بيعمل
+   **٣٧px** تمرير أفقي على ٣٢٠ (قياس ٢٨ ديسمبر: scrollWidth 342 · clientWidth 305).
+   ده بيسدّ العَرَض — السبب الجذري للـ٦px في ai.html لسه مش معزول. */
+html,body{overflow-x:clip}
 .hero-note{margin:var(--sp-4) 0 0;font-size:var(--fs-12);font-weight:700;color:var(--c-ink-300);letter-spacing:.02em}
 .hero-suggest .btn{font-size:var(--fs-14);padding:var(--sp-2) var(--sp-4)}
 .stats{display:flex;justify-content:center;gap:var(--sp-5);flex-wrap:wrap;margin-top:var(--sp-5)}
