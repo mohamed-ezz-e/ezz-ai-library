@@ -177,8 +177,20 @@ def main(argv):
     due = [s for s in due if s['guid'] not in retired]
     manual = load_manual()
     taken = {x.get('guid') for x in manual}
+    max_attempts = int(queue.get('max_attempts', 3))
     for slot in due:
         dt = slot_time(slot)
+        # سقف المحاولات: العنصر اللي فشل ٣ مرات مايتعادش للأبد، بيتحط failed بسبب
+        if int(slot.get('attempts') or 0) >= max_attempts:
+            if write:
+                slot['state'] = 'failed'
+                slot['failed_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+                slot['failed_reason'] = ('تجاوز سقف %d محاولات نشر' % max_attempts)
+            print('FAILED  %s تجاوز %d محاولات - مش هيتعاد' % (slot['guid'], max_attempts))
+            continue
+        if write:
+            slot['attempts'] = int(slot.get('attempts') or 0) + 1
+            slot['last_attempt_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         if slot['guid'] in taken:
             print('%s is already in %s - marking it published' % (slot['guid'], MANUAL))
         else:
