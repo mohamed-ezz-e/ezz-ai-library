@@ -32,6 +32,8 @@ RAW = [
     (re.compile(r'\b\d{1,2}/\d{1,2}/20\d{2}\b'), 'DD/MM/YYYY'),
     (re.compile(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},\s*20\d{2}\b'),
      'Mon DD, YYYY'),
+    # «28 ديسمبر 2026» — شهر عربي وأرقام لاتينية: مش الصيغة المعتمدة
+
 ]
 TAG = re.compile(r'<[^>]+>')
 # محتوى مش ظاهر للزائر: سكربتات وأنماط
@@ -52,6 +54,7 @@ def load_baseline(root):
 
 
 QUOTED = 'كما ورد في الأصل'
+LAT_MONTH = re.compile(r'\b\d{1,2}\s+(يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s+20\d{2}\b')
 THIS_YEAR = 2026
 
 
@@ -73,6 +76,10 @@ AR2LAT = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 
 def first_bad(txt):
     # الأنماط كانت لاتينية بس، فأي تاريخ «٢٠٢٦-١٢-٢٠» كان بيعدّي والبواية تقول OK.
+    # «28 ديسمبر 2026» بأرقام لاتينية = مخالفة؛ «٢٨ ديسمبر ٢٠٢٦» = الصيغة المعتمدة
+    for m in LAT_MONTH.finditer(txt):
+        if not annotated(txt, m.end()):
+            return 'DD month YYYY', m.group(0)
     txt = txt.translate(AR2LAT)
     for rx, name in RAW:
         for m in rx.finditer(txt):

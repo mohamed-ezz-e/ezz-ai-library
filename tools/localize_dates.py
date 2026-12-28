@@ -21,7 +21,15 @@ import re
 import sys
 
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
-ISO = re.compile(r'(?<![\d٠-٩])(20\d{2})-(\d{1,2})-(\d{1,2})(?![\d])')
+MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+          'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+
+def human(y, m, d):
+    """2026-12-20 → «٢٠ ديسمبر ٢٠٢٦» — الصيغة المعتمدة الوحيدة للزائر."""
+    return '%s %s %s' % (str(int(d)).translate(AR), MONTHS[int(m) - 1], str(int(y)).translate(AR))
+ISO = re.compile(r'(?<![\d٠-٩])(20\d{2}|٢٠\d{2})-(\d{1,2}|[٠-٩]{1,2})-(\d{1,2}|[٠-٩]{1,2})(?![\d٠-٩])')
+LAT = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 SKIP_DIRS = {'.git', 'node_modules', 'pagefind', 'tools', 'img', 'fonts', 'data'}
 HIDDEN = re.compile(r'<(script|style)\b[^>]*>.*?</\1>', re.S | re.I)
 TAG = re.compile(r'<[^>]+>')
@@ -35,11 +43,11 @@ def translate_text(txt):
 
     def rep(m):
         nonlocal n
-        y = int(m.group(1))
+        y = int(m.group(1).translate(LAT))
         if not (1900 <= y <= 2026):
             return m.group(0)
         n += 1
-        return m.group(0).translate(AR)
+        return human(m.group(1).translate(LAT), m.group(2).translate(LAT), m.group(3).translate(LAT))
 
     return ISO.sub(rep, txt), n
 
