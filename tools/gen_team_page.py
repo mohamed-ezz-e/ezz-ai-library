@@ -38,6 +38,7 @@ def build(roles, status, verified_at):
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta http-equiv="Content-Security-Policy" content="%s">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فريق المكتبة — %d دورًا في %d محركات | مكتبة عز</title>

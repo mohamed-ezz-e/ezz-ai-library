@@ -65,7 +65,8 @@ def main():
             arch = ('<a class="arch" href="%s" target="_blank" rel="noopener noreferrer">نسخة مؤرشفة</a>' % r['arch']) if r.get('arch') else ''
             cards.append('<div class="tool"><b>%s</b><span>%s</span><a href="%s" target="_blank" rel="noopener noreferrer">افتح الأداة</a>%s</div>' % (r['n'], (r.get('d') or '')[:110], r['u'], arch))
         blocks.append('<section class="task"><h2>%s</h2><div class="sub">%s — ٣ أدوات مختارة من المكتبة</div><div class="tools">%s</div></section>' % (title, sub, ''.join(cards)))
-    html = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+    html = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="google" content="notranslate">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' https:; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https:; connect-src \'self\' https:; font-src \'self\' data:; object-src \'none\'; base-uri \'self\'; form-action \'self\'">'
             '<title>ابدأ من مهمتك | مكتبة عز للذكاء الاصطناعي</title>'

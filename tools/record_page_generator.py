@@ -272,6 +272,7 @@ def page(rid, v, sec_ar, sec_slug, related):
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(descr)}">

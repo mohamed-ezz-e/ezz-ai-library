@@ -24,7 +24,9 @@ button{font-family:inherit}
 .hdr{position:sticky;top:0;z-index:50;background:rgba(10,26,51,.96);backdrop-filter:blur(10px);border-bottom:var(--bw-1) solid var(--line-2)}
 /* الهيدر يلتف بدل ما يطلع بره الشاشة (كان بيعمل تمرير أفقي) */
 .hdr-in{display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-3) 0;flex-wrap:wrap;row-gap:var(--sp-2)}
-.brand{display:flex;align-items:center;gap:var(--sp-2);color:var(--text-on-dark);flex:0 0 auto;min-height:44px}
+.brand{display:flex;align-items:center;gap:var(--sp-2);color:var(--text-on-dark);flex:0 1 auto;min-width:0;min-height:44px}
+.brand-t{min-width:0}
+.brand-t strong,.brand-t small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .brand img{width:42px;height:42px}
 .brand-t{display:flex;flex-direction:column;line-height:1.25}
 .brand-t strong{font-size:var(--fs-16);font-weight:800;letter-spacing:.2px}
@@ -33,7 +35,7 @@ button{font-family:inherit}
 .nav a{color:var(--c-ink-200);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);font-size:var(--fs-14);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 .nav a:hover,.nav a[aria-current="page"]{background:var(--gold-dim);color:var(--text-on-dark)}
 .nav .badge-count{display:inline-block;min-width:20px;padding:0 var(--sp-1);margin-inline-start:var(--sp-1);border-radius:var(--r-2xl);background:var(--gold);color:var(--text-on-gold);font-size:var(--fs-12);font-weight:800;text-align:center}
-.hdr-actions{display:flex;gap:var(--sp-2);align-items:center}
+.hdr-actions{display:flex;gap:var(--sp-2);align-items:center;flex:0 0 auto;flex-shrink:0}
 .icon-btn{background:rgba(255,255,255,.06);color:var(--text-on-dark);border:var(--bw-1) solid var(--line-2);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-2);font-size:var(--fs-14);font-weight:700;cursor:pointer}
 .icon-btn:hover{background:var(--gold-dim);border-color:var(--line)}
 .menu-btn{display:none}

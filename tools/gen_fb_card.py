@@ -24,6 +24,7 @@ AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 
 TEMPLATE = """<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="google" content="notranslate">
 <link rel="stylesheet" href="../fonts.css">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}

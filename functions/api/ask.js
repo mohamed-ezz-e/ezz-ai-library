@@ -11,12 +11,23 @@ function json(obj, status) {
   });
 }
 
+// حد صلب لحجم الجسم: أي طلب أكبر من ٤ كيلوبايت بيترفض قبل ما يتقرا كامل
+// وقبل ما يوصل للأب — أرخص حماية من إغراق الحصة.
+const MAX_BODY = 4096;
+
 export async function onRequestPost({ request }) {
+  const declared = parseInt(request.headers.get('content-length') || '0', 10);
+  if (declared > MAX_BODY) {
+    return json({ error: 'body_too_large', limit: MAX_BODY }, 413);
+  }
   let body;
   try {
     body = await request.text();
   } catch (e) {
     return json({ error: 'bad_body' }, 400);
+  }
+  if (body.length > MAX_BODY) {
+    return json({ error: 'body_too_large', limit: MAX_BODY }, 413);
   }
   try {
     const r = await fetch(UPSTREAM, {

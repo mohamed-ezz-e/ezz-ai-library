@@ -123,6 +123,7 @@ def card(r, geo_c, geo_l):
 def head(title, desc, path, canon_url, up='../'):
     out = """<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="google" content="notranslate">
 %s
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title>
