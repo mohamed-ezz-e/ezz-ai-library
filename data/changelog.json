@@ -4,9 +4,20 @@
  "days": [
   {
    "date": "2026-12-28",
-   "count": 7,
+   "count": 9,
    "in_library": 7,
    "items": [
+    {
+     "id": "AI-216",
+     "name": "n8n — أتمتة سير العمل (Community ذاتي الاستضافة · Cloud مدفوع)",
+     "en": "n8n — workflow automation",
+     "url": "https://docs.n8n.io/choose-how-to-use-n8n",
+     "sec": "AI",
+     "secn": 1,
+     "sub": "المساعدات الذكية والأتمتة",
+     "cost": "مجاني جزئيًا",
+     "lib": false
+    },
     {
      "id": "ART-37",
      "name": "منصة الطاووس",
@@ -83,6 +94,17 @@
      "sub": "أدوات مفتوحة المصدر",
      "cost": "مجاني",
      "lib": true
+    },
+    {
+     "id": "EDU-179",
+     "name": "برومبت خطة جلسة تدريب للكبار بأهداف وتقويم واضح",
+     "en": "Training Session Plan Prompt (measurable objectives)",
+     "url": "https://promptak.blogspot.com/2026/12/lesson-plan-prompt-measurable-objectives.html",
+     "sec": "EDU",
+     "secn": 4,
+     "sub": "أدوات المعلمين",
+     "cost": "مجاني",
+     "lib": false
     }
    ]
   },
