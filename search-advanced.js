@@ -119,7 +119,7 @@
     return '<article class="sa-card"><h3><a href="' + esc(r.u || '#') + '" target="_blank" rel="noopener">' + esc(r.n) + '</a></h3>' +
       (r.e ? '<p class="sa-en">' + esc(r.e) + '</p>' : '') +
       '<p class="sa-meta">' + esc(lbl('s', r.s)) + ' · ' + esc(r.t || '') + (r.f ? ' · ' + esc(r.f) : '') +
-      (r.l ? ' · ' + esc(r.l) : '') + (r.v ? ' · اتحقق ' + esc(r.v) : '') + '</p></article>';
+      (r.l ? ' · ' + esc(r.l) : '') + (r.v ? ' · آخر فحص للرابط ' + esc(r.v) : '') + '</p></article>';
   }
   function cardOpp(r) {
     var st = { 'متاح': 'ok', 'قرب يقفل': 'soon', 'مفتوح دائم': 'open', 'غير محدد': 'unk', 'انتهى': 'over' }[r.state] || 'unk';
