@@ -144,15 +144,24 @@
   /* ---------- خانه البحث ---------- */
   var box = document.createElement('div');
   box.className = 'libsearch';
+  /* على الموبايل الضيق الاسم الطويل بيتقطع في نص الكلمة، فبنقصّر النص */
+  function phText() {
+    return (window.innerWidth <= 480) ? 'ابحث فى المكتبة…' : ('ابحث داخل ' + LIB + '…');
+  }
   box.innerHTML = '<form class="searchbox" role="search">' +
     '<input type="search" autocomplete="off" aria-label="ابحث داخل ' + LIB + '" ' +
-    'placeholder="ابحث داخل ' + LIB + '…">' +
+    'placeholder="' + phText() + '">' +
     '<button type="submit">ابحث</button></form>' +
     '<p class="libsearch-status" hidden></p>';
   var suggest = hero.querySelector('.hero-suggest');
   if (suggest) hero.insertBefore(box, suggest); else hero.appendChild(box);
 
   var input = box.querySelector('input');
+  var phTmr = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(phTmr);
+    phTmr = setTimeout(function () { input.placeholder = phText(); }, 150);
+  });
   var status = box.querySelector('.libsearch-status');
   var results = null;
   if (PORTAL) {
