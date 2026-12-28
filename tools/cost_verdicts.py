@@ -30,6 +30,10 @@ CANON = 'data/canonical.json'
 PROBE = 'data/cost_probe_state.json'
 VERIFY = 'data/verify_source_state.json'
 NO_PRICE_MARK = 'مفيش جملة تسعير'
+# اللي بيتعرض على الزائر. «ممنوع الفحص الآلي» و«فُحص بتاريخ» كلام داخلي — مكانه
+# cost_reason، مش عنوان صفحة ولا شارة على بطاقة. الاتنين بيروحوا لنفس الليبل
+# الصادق: إحنا قرينا الصفحة ومفيش سعر معلن.
+PUBLIC_UNKNOWN = 'السعر غير معلن'
 
 
 def load(p, d):
@@ -56,16 +60,16 @@ def verdict(read, date):
     """بيرجّع dict بالحكم كامل، أو None لو القراءة مش كفاية."""
     url, status, code, quote = read
     if status == 'blocked':
-        return {'cost_class': 'blocked_auto', 'cost_ar': 'ممنوع الفحص الآلي',
+        return {'cost_class': 'blocked_auto', 'cost_ar': PUBLIC_UNKNOWN,
                 'cost_reason': 'الصفحة ردت %s — مفيش تأكيد للسعر (فُحص %s)' % (code or '؟', date),
                 'cost_source': url, 'cost_evidence': None, 'cost_checked': date}
     if status == 'robots':
-        return {'cost_class': 'blocked_auto', 'cost_ar': 'ممنوع الفحص الآلي',
+        return {'cost_class': 'blocked_auto', 'cost_ar': PUBLIC_UNKNOWN,
                 'cost_reason': 'الصفحة بتمنع الفحص الآلي بالـrobots — مفيش تأكيد للسعر (فُحص %s)' % date,
                 'cost_source': url, 'cost_evidence': None, 'cost_checked': date}
     if status in ('no_price', 'error'):
         ev = quote if quote and NO_PRICE_MARK not in quote else None
-        return {'cost_class': 'no_price_listed', 'cost_ar': 'لا يوجد سعر معلن',
+        return {'cost_class': 'no_price_listed', 'cost_ar': PUBLIC_UNKNOWN,
                 'cost_reason': 'لا يوجد سعر معلن — فُحص بتاريخ %s' % date,
                 'cost_source': url, 'cost_evidence': ev[:140] if ev else None, 'cost_checked': date}
     return None

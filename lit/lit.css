@@ -1,5 +1,4 @@
 @import url("../tokens.css");
-@import url("../brand3.css");
 :root{--lit-navy:var(--c-navy-800);--lit-gold:var(--c-gold-400);--lit-paper:var(--c-ink-050);--lit-ink:var(--c-ink-900);--lit-line:var(--c-ink-150)}
 body[data-page="lit"]{background:var(--lit-paper)}
 .lit-skip{position:absolute;inset-inline-start:-999px}
@@ -15,13 +14,10 @@ body[data-page="lit"]{background:var(--lit-paper)}
 .en-sub{color:var(--c-gold-400);font-size:var(--fs-14);margin:var(--sp-1) 0 var(--sp-2)}
 .crumb{font-size:var(--fs-12);color:var(--c-ink-300);margin:0 0 var(--sp-1)}
 .crumb a{color:var(--c-gold-300)}
-/* قواعد الأرقام دي بتخص صفحات lit القديمة. صفحات المكتبة اللي على شل الرئيسية
-   (body[data-lib-shell]) شكل أرقامها جاي من lib-shell.css/style.css — والملف ده
-   بيتحمّل بعدهم، فكان بيلغي شكل الشل ويطلع الأرقام بإطار. */
-body:not([data-lib-shell]) .stats{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-5)}
-body:not([data-lib-shell]) .stat{background:rgba(255,255,255,.06);border:var(--bw-1) solid rgba(200,164,92,.3);border-radius:var(--r-lg);padding:var(--sp-3) var(--sp-4);min-width:96px}
-body:not([data-lib-shell]) .stat b{display:block;font-size:var(--fs-20);color:var(--c-gold-300);font-weight:900}
-body:not([data-lib-shell]) .stat span{font-size:var(--fs-12);color:var(--c-ink-200)}
+.stats{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-5)}
+.stat{background:rgba(255,255,255,.06);border:var(--bw-1) solid rgba(200,164,92,.3);border-radius:var(--r-lg);padding:var(--sp-3) var(--sp-4);min-width:96px}
+.stat b{display:block;font-size:var(--fs-20);color:var(--c-gold-300);font-weight:900}
+.stat span{font-size:var(--fs-12);color:var(--c-ink-200)}
 .sec{padding:var(--sp-6) 0}
 .sec.alt{background:var(--bg-surface);border-block:var(--bw-1) solid var(--lit-line)}
 .sec h2{font-size:var(--fs-20);font-weight:900;color:var(--lit-navy);margin:0 0 var(--sp-2)}

@@ -1,5 +1,4 @@
 @import url("../tokens.css");
-@import url("../brand3.css");
 
 .isl-hero{background:linear-gradient(160deg,var(--c-navy-800) 0%,var(--c-navy-700) 60%,var(--c-navy-800) 100%);color:var(--text-on-dark);padding:var(--sp-7) 0 var(--sp-7);position:relative;overflow:hidden}
 .isl-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 82% 18%,rgba(200,164,92,.20),transparent 55%);pointer-events:none}
