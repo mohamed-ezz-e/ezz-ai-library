@@ -30,6 +30,7 @@ STATUS={'works':('الرابط يعمل',''),'review':('يحتاج مراجعة'
         'recheck':('إعادة فحص','warn')}
 SEC_SLUG={'AI':'ai','EDU':'edu','LAW':'law','MEDIA':'media','DEV':'dev','BOOK':'books','LANG':'languages','ISLAMIC':'islamic','LIT':'lit','LIFE':'life'}
 def esc(s): return html.escape(str(s or ''), quote=True)
+BOOK_TYPES={'كتاب','كتاب إلكتروني','كتاب مدرسي رسمي'}
 
 CSS = """:root{--wa:#25D366;--tg:#229ED9;--gold2x:#C9A227;--card-on-dark:#fff;--hairline:rgba(255,255,255,.14);--hairline2:rgba(255,255,255,.2);--ink-soft:#475569}
 .share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--hairline)}
@@ -88,6 +89,7 @@ def page(rid, v, sec_ar, sec_slug, related):
     typ=v.get('type') or ''
     st=v.get('status3') or ''
     st_txt,st_cls=STATUS.get(st,('',''))
+    is_book = typ in BOOK_TYPES
     dom=re.sub(r'^https?://','',url).split('/')[0] if url else ''
     title_bits=[name]
     if cost_ar: title_bits.append(cost_ar)
@@ -98,6 +100,7 @@ def page(rid, v, sec_ar, sec_slug, related):
     if cost_ar: badges.append(f'<span class="badge free">{esc(cost_ar)}</span>')
     if checked: badges.append(f'<span class="badge">آخر تحقق: {ardate(checked)}</span>')
     if st_txt: badges.append(f'<span class="badge {st_cls}">{st_txt}</span>')
+    if v.get('peer_oa'): badges.append('<span class="badge">محكم مفتوح الوصول</span>')
     if country or lang:
         badges.append(f'<span class="badge">{esc(" · ".join(x for x in [country,lang] if x))}</span>')
     rows=[('المعرّف',rid),('القسم',f'<a href="/catalog/s/{sec_slug}">{esc(sec_ar)}</a>')]
@@ -107,9 +110,18 @@ def page(rid, v, sec_ar, sec_slug, related):
     if country: rows.append(('الدولة',esc(country)))
     if lang: rows.append(('اللغة',esc(lang)))
     if dom: rows.append(('الرابط الرسمي',esc(dom)))
+    if v.get('license_url') and v.get('license'):
+        rows.append(('الترخيص', '<a href="%s" target="_blank" rel="nofollow noopener">%s</a>'
+                     % (esc(v['license_url']), esc(v['license']))))
+    if is_book and v.get('source_url'):
+        src_dom = re.sub(r'^https?://', '', v['source_url']).split('/')[0]
+        rows.append(('المصدر', esc(src_dom)))
     if checked: rows.append(('تاريخ آخر تحقق',ardate(checked)))
     facts=''.join(f'<dt>{k}</dt><dd>{v2}</dd>' for k,v2 in rows)
-    cta = f'<a class="cta" href="{esc(url)}" target="_blank" rel="nofollow noopener">افتح الموقع الرسمي</a>\n<div class="hint">الرابط بيوديك للموقع الرسمي مباشرة. المكتبة مش بتستضيف أي ملف من الموقع.</div>' if url else ''
+    if is_book:
+        cta = f'<a class="cta" href="{esc(url)}" target="_blank" rel="nofollow noopener">اقرأ أو حمّل من المصدر</a>\n<div class="hint">الرابط بيوديك لصفحة الكتاب عند مصدره. المكتبة مش بتستضيف أي ملف ومش بتعيد توزيعه.</div>' if url else ''
+    else:
+        cta = f'<a class="cta" href="{esc(url)}" target="_blank" rel="nofollow noopener">افتح الموقع الرسمي</a>\n<div class="hint">الرابط بيوديك للموقع الرسمي مباشرة. المكتبة مش بتستضيف أي ملف من الموقع.</div>' if url else ''
 
     _share_txt = esc(name) + ' — مكتبة عز للذكاء الاصطناعي'
     _share_msg = _share_txt + '\n' + canonical
