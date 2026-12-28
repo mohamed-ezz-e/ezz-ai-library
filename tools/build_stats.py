@@ -327,9 +327,11 @@ def main(root):
                 continue
             path = lib.get('path') or ''
             slug = 'core' if '/' not in path else path.split('/')[0]
-            checks.setdefault(slug, m.group(1).strip())
+            # أرقام عربية: «27 ديسمبر 2026» كانت تظهر «2026 ديسمبر 27» في الـbidi
+            _d = m.group(1).strip().translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+            checks.setdefault(slug, _d)
         if checks:
-            checks['note_ar'] = 'تاريخ آخر فحص للروابط، بصيغة موحّدة (أرقام لاتينية).'
+            checks['note_ar'] = 'تاريخ آخر فحص للروابط، بصيغة موحّدة (أرقام عربية).'
             out['library_checks'] = checks
     except FileNotFoundError:
         pass

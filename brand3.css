@@ -207,3 +207,6 @@ html[lang="en"] .h1en{display:none}
 
 /* اسم واحد مرة واحدة: العنوان الفرعي الإنجليزي مخفي في العربي والإنجليزي */
 body .h1en{display:none !important}
+
+/* علامة % في الإحصائيات: خط Cairo المضغوط مالوش الرمز، فكان بيطلع مربّع فاضي */
+.stat i{font-family:var(--font-en)}

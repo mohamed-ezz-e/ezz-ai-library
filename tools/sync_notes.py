@@ -24,9 +24,14 @@ MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', '�
 PATTERN = re.compile(r'(تم فتحه والتحقق منه بتاريخ\s+)([^.<]+?)(\.)')
 
 
+AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
 def fmt(iso):
+    """تاريخ عربي بأرقام عربية — الأرقام اللاتينية جوه جملة عربية بتقلب ترتيبها
+    في الـbidi، فالزائر كان بيقرا «27 2026 ديسمبر» بدل «٢٧ ديسمبر ٢٠٢٦»."""
     y, m, d = (int(x) for x in iso.split('-'))
-    return '%d %s %d' % (d, MONTHS[m - 1], y)
+    return ('%d %s %d' % (d, MONTHS[m - 1], y)).translate(AR_DIGITS)
 
 
 def latest_dates(resources):

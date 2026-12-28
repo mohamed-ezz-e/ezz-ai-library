@@ -41,6 +41,11 @@ def fmt(d, m, y):
     return '%s %s %s' % (ar(d), MONTHS[m - 1], ar(y))
 
 
+_M = r'(?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)'
+LAT_DAY = re.compile(r'\b(\d{1,2})(\s*' + _M + r')')
+LAT_YEAR = re.compile(r'(' + _M + r')(\s*)(\d{4})\b')
+
+
 def fix_text(t):
     def iso(m):
         r = fmt(int(m.group(3)), int(m.group(2)), m.group(1))
@@ -52,6 +57,10 @@ def fix_text(t):
     t = ISO.sub(iso, t)
     t = DMY_SLASH.sub(dmy, t)
     t = DMY_DASH.sub(dmy, t)
+    # أرقام لاتينية جنب اسم شهر عربي بتقلب ترتيبها في الـbidi:
+    # «27 ديسمبر 2026» كانت تظهر «27 2026 ديسمبر». الحل أرقام عربية.
+    t = LAT_DAY.sub(lambda m: ar(m.group(1)) + m.group(2), t)
+    t = LAT_YEAR.sub(lambda m: m.group(1) + m.group(2) + ar(m.group(3)), t)
     return t
 
 

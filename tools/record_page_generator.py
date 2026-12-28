@@ -75,12 +75,13 @@ h2{font-size:20px;color:#C8A45C;margin:34px 0 14px}
 .related{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:0;list-style:none}
 .related li{background:#0E2444;border-radius:12px;padding:14px}.related a{text-decoration:none}
 .related .rid{display:block;color:#9FB0C7;font-size:12px;margin-top:6px}
+h2 span{display:block;font-size:13px;font-weight:400;color:#9FB0C7;margin-top:2px}
 footer{border-top:1px solid rgba(200,164,92,.25);margin-top:40px;padding-top:16px;color:#9FB0C7;font-size:13px}"""
 
 NAV = r"""<section class="block" id="community" data-ezz-follow>
     <div class="wrap">
       <div class="sec-head sec-head--home">
-        <h2>مجتمع مكتبة عز<span>Ezz Library community</span></h2>
+        <h2>مجتمع مكتبة عز <span>Ezz Library community</span></h2>
         <p class="muted">كل قنوات المكتبة الرسمية في مكان واحد — تابع اللي يناسبك، والروابط كلها بتتفتح في تاب جديد.</p>
       </div>
       <div class="comm-grid">
@@ -130,7 +131,19 @@ NAV = r"""<section class="block" id="community" data-ezz-follow>
     </div>
   </section>"""
 
+def section_href(slug):
+    """رابط القسم الصح. ١٨ سجل كانوا بيربطوا /catalog/s/research و/selfdev
+    وهي صفحات مش موجودة → ٤٠٤ للزائر. لو مفيش صفحة قسم، نروح لصفحة المكتبة،
+    ولو مفيش، للفهرس."""
+    if os.path.exists('catalog/s/%s.html' % slug):
+        return '/catalog/s/%s' % slug
+    if os.path.exists('%s.html' % slug):
+        return '/%s' % slug
+    return '/catalog/'
+
+
 def page(rid, v, sec_ar, sec_slug, related):
+    sec_href = section_href(sec_slug)
     name=v.get('name') or ''
     en=v.get('en') or ''
     desc=v.get('desc') or ''
@@ -161,7 +174,7 @@ def page(rid, v, sec_ar, sec_slug, related):
     _cl=[meaningful(country),meaningful(lang)]
     if any(_cl):
         badges.append(f'<span class="badge">{esc(" · ".join(x for x in _cl if x))}</span>')
-    rows=[('المعرّف',rid),('القسم',f'<a href="/catalog/s/{sec_slug}">{esc(sec_ar)}</a>')]
+    rows=[('المعرّف',rid),('القسم',f'<a href="{sec_href}">{esc(sec_ar)}</a>')]
     if meaningful(sub): rows.append(('التصنيف',esc(meaningful(sub))))
     if meaningful(typ): rows.append(('النوع',esc(meaningful(typ))))
     if meaningful(cost_ar): rows.append(('التكلفة',esc(meaningful(cost_ar))))
@@ -251,7 +264,7 @@ def page(rid, v, sec_ar, sec_slug, related):
         {'@type':'BreadcrumbList','itemListElement':[
             {'@type':'ListItem','position':1,'name':'الرئيسية','item':'https://ezz-library.pages.dev/'},
             {'@type':'ListItem','position':2,'name':'الفهرس الشامل','item':'https://ezz-library.pages.dev/catalog/'},
-            {'@type':'ListItem','position':3,'name':sec_ar,'item':f'https://ezz-library.pages.dev/catalog/s/{sec_slug}'},
+            {'@type':'ListItem','position':3,'name':sec_ar,'item':f'https://ezz-library.pages.dev{sec_href}'},
             {'@type':'ListItem','position':4,'name':name,'item':canonical}]}]}
     ld={k:v2 for k,v2 in ld.items()}
     ld['@graph'][1]={k:v2 for k,v2 in ld['@graph'][1].items() if v2 is not None}
@@ -277,8 +290,7 @@ def page(rid, v, sec_ar, sec_slug, related):
 <a class="skip" href="#main">تخطي إلى المحتوى</a>
 <main id="main" class="wrap">
 <header class="top"><div class="brand">مكتبة عز <span class="sub">للذكاء الاصطناعي</span></div></header>
-{NAV}
-<nav class="crumb"><a href="/">الرئيسية</a> › <a href="/catalog/">الفهرس الشامل</a> › <a href="/catalog/s/{sec_slug}">{esc(sec_ar)}</a> › {esc(name)}</nav>
+<nav class="crumb"><a href="/">الرئيسية</a> › <a href="/catalog/">الفهرس الشامل</a> › <a href="{sec_href}">{esc(sec_ar)}</a> › {esc(name)}</nav>
 <h1>{esc(name)}</h1>
 {f'<div class="en">{esc(en)}</div>' if en else ''}
 <div class="badges">{''.join(badges)}</div>
@@ -287,7 +299,8 @@ def page(rid, v, sec_ar, sec_slug, related):
 {cta}
 {share}
 <h2>موارد قريبة من نفس القسم</h2>
-<ul class="related">{rel}<li><a href="/catalog/s/{sec_slug}">كل {esc(sec_ar)} ←</a></li></ul>
+<ul class="related">{rel}<li><a href="{sec_href}">كل {esc(sec_ar)} ←</a></li></ul>
+{NAV}
 <footer>مكتبة عز للذكاء الاصطناعي — المعرفة متاحة للجميع · <a href="https://ezz-library.pages.dev">ezz-library.pages.dev</a></footer>
 </main>
 <script src="/pwa.js" defer></script>
