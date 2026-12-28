@@ -95,7 +95,8 @@ function shareBlock(name, url) {
     featTitle: 'Featured tools', featSub: 'Stable, tried tools for work, study and production.',
     newTitle: 'Newest additions', newSub: 'The latest resources added and link-checked.',
     freeTitle: 'Completely free', freeSub: 'No sign-up and no bank card.',
-    aiTitle: 'AI tools', aiSub: 'Writing, images, video, voice and data analysis.',
+    aiTitle: 'Selected AI tools', aiSub: 'Tools we marked as featured after reviewing their link.',
+    oppTitle: 'Grants, opportunities and training', oppSub: 'Open grants, courses and jobs, each linked to its source and review date.',
     resTitle: 'Academic references', resSub: 'Open databases, citation and statistics tools.',
     popTitle: 'Most used', popSub: 'The tools you open most on this device.',
     ctaTitle: 'Help the library grow', ctaSub: 'Send us a useful free tool or a broken link and we will review it.',
@@ -505,14 +506,64 @@ function shareBlock(name, url) {
       }).catch(function () { });
   }
 
+  /* ---------- home: grants & opportunities (real records only) ---------- */
+  var OPP_FILES = ['opps/assets/data/opps-scholarships-a.json', 'opps/assets/data/opps-scholarships-b.json',
+    'opps/assets/data/opps-courses-a.json', 'opps/assets/data/opps-courses-b.json',
+    'opps/assets/data/opps-courses-c.json', 'opps/assets/data/opps-courses-d.json',
+    'opps/assets/data/opps-careers.json', 'opps/assets/data/opps-jobs.json',
+    'opps/assets/data/opps-jobs-2.json', 'opps/assets/data/opps-jobs-3.json',
+    'opps/assets/data/opps-jobs-4.json', 'opps/assets/data/opps-week2-courses.json',
+    'opps/assets/data/opps-week2-scholarships.json'];
+  var OPP_KIND = { scholarship: 'منحة', course: 'دورة', internship: 'تدريب', fellowship: 'زمالة', job: 'وظيفة' };
+  function initHomeOpps() {
+    var grid = $('#home-opps');
+    if (!grid) return;
+    Promise.all(OPP_FILES.map(function (f) {
+      return fetch(f).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    })).then(function (res) {
+      var ops = [];
+      res.forEach(function (d) { if (d && d.opportunities) ops = ops.concat(d.opportunities); });
+      var today = new Date().toISOString().slice(0, 10);
+      var open = ops.filter(function (o) {
+        if (o.status !== 'open') return false;
+        var dl = o.dates && o.dates.deadline;
+        return !dl || dl >= today;
+      });
+      /* one card per kind, so the block shows grants + training + courses + jobs,
+         not four of the same; inside a kind: featured first, then nearest deadline */
+      var KIND_ORDER = ['scholarship', 'fellowship', 'internship', 'course', 'job'];
+      var picked = [];
+      KIND_ORDER.forEach(function (k) {
+        var group = open.filter(function (o) { return o.kind === k; });
+        group.sort(function (x, y) {
+          if (!!y.featured !== !!x.featured) return y.featured ? 1 : -1;
+          var dx = (x.dates && x.dates.deadline) || '9999', dy = (y.dates && y.dates.deadline) || '9999';
+          if (dx !== dy) return dx < dy ? -1 : 1;
+          return String(x.verified || '') < String(y.verified || '') ? -1 : 1;
+        });
+        if (group.length) picked.push(group[0]);
+      });
+      grid.innerHTML = picked.slice(0, 4).map(function (o) {
+        var nm = plain(o.name), fu = plain(o.funder) || plain(o.host);
+        var dl = o.dates && o.dates.deadline ? String(o.dates.deadline).slice(0, 10) : '';
+        return '<article class="rcard">' +
+          '<div class="rcard-top"><h3>' + esc(nm) + (fu ? '<small>' + esc(fu) + '</small>' : '') + '</h3></div>' +
+          '<div class="tags"><span class="tag">' + esc(OPP_KIND[o.kind] || o.kind) + '</span>' +
+          (dl ? '<span class="tag free">آخر موعد: ' + esc(dl) + '</span>' : '') + '</div>' +
+          '<div class="rcard-foot"><a class="btn btn-primary" href="opps/opportunity.html?id=' +
+          encodeURIComponent(o.id) + '">التفاصيل ↗</a></div></article>';
+      }).join('');
+    }).catch(function () { });
+  }
+
   /* ---------- home ---------- */
   function initHome(db) {
     renderToday();
+    initHomeOpps();
     var hot = db.resources.filter(function (r) { return r.hot; });
-    renderCards($('#home-featured'), hot.slice(0, 8));
     renderCards($('#home-latest'), db.resources.slice().reverse().slice(0, 4));
     renderCards($('#home-free'), db.resources.filter(function (r) { return r.f === 'مجاني بالكامل' && !r.r; }).slice(0, 6));
-    renderCards($('#home-ai'), db.resources.filter(function (r) { return r.s === 'ai'; }).slice(0, 4));
+    renderCards($('#home-ai'), hot.filter(function (r) { return r.s === 'ai'; }).slice(0, 8));
     renderCards($('#home-research'), db.resources.filter(function (r) { return r.s === 'research'; }).slice(0, 4));
 
     var uses = store(USE_KEY) || {};
