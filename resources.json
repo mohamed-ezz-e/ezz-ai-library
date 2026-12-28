@@ -3587,7 +3587,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "GPL-3.0",
+   "licu": "https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE"
   },
   {
    "id": "github-com-Rikorose-DeepFilterNet",
@@ -3621,7 +3623,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "MIT",
+   "licu": "https://github.com/facebookresearch/demucs/blob/main/LICENSE"
   },
   {
    "id": "github-com-docling-project-docling",
@@ -3637,7 +3641,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "MIT",
+   "licu": "https://github.com/docling-project/docling/blob/main/LICENSE"
   },
   {
    "id": "github-com-rany2-edge-tts",
@@ -3671,7 +3677,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "MIT",
+   "licu": "https://github.com/danielmiessler/Fabric/blob/main/LICENSE"
   },
   {
    "id": "github-com-SYSTRAN-faster-whisper",
@@ -3687,7 +3695,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "MIT",
+   "licu": "https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE"
   },
   {
    "id": "ffmpeg-org",
@@ -3719,7 +3729,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "Apache-2.0",
+   "licu": "https://github.com/google-gemini/gemini-cli/blob/main/LICENSE"
   },
   {
    "id": "github-com-hexgrad-kokoro",
@@ -3735,7 +3747,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "Apache-2.0",
+   "licu": "https://github.com/hexgrad/kokoro/blob/main/LICENSE"
   },
   {
    "id": "github-com-langbot-app-LangBot",
@@ -3751,7 +3765,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "Apache-2.0",
+   "licu": "https://github.com/langbot-app/LangBot/blob/master/LICENSE"
   },
   {
    "id": "github-com-Zulko-moviepy",
@@ -3767,7 +3783,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "MIT",
+   "licu": "https://github.com/Zulko/moviepy/blob/master/LICENCE.txt"
   },
   {
    "id": "ollama-com",
@@ -3800,7 +3818,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "MIT",
+   "licu": "https://github.com/rhasspy/piper/blob/master/LICENSE.md"
   },
   {
    "id": "github-com-xinntao-Real-ESRGAN",
@@ -3816,7 +3836,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "BSD-3-Clause",
+   "licu": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE"
   },
   {
    "id": "github-com-danielgatis-rembg",
@@ -3832,7 +3854,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "MIT",
+   "licu": "https://github.com/danielgatis/rembg/blob/main/LICENSE.txt"
   },
   {
    "id": "github-com-m-bain-whisperX",
@@ -3848,7 +3872,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "BSD-2-Clause",
+   "licu": "https://github.com/m-bain/whisperX/blob/main/LICENSE"
   },
   {
    "id": "github-com-yt-dlp-yt-dlp",
@@ -3864,7 +3890,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "lic": "Unlicense",
+   "licu": "https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE"
   },
   {
    "id": "skillshop-withgoogle-com",
@@ -9244,7 +9272,9 @@
    "hot": false,
    "id": "github-com-openai-whisper",
    "terms": "مفتوح المصدر MIT · مجاني بالكامل · محتاج Python أو إحدى النسخ الأسهل",
-   "notes": "115347 نجمة و13998 fork، رخصة MIT، آخر دفع 31 أغسطس 2026. النسخ الأسهل: ggml-org/whisper.cpp (56368 نجمة، MIT) وSYSTRAN/faster-whisper (27714 نجمة، MIT)."
+   "notes": "115347 نجمة و13998 fork، رخصة MIT، آخر دفع 31 أغسطس 2026. النسخ الأسهل: ggml-org/whisper.cpp (56368 نجمة، MIT) وSYSTRAN/faster-whisper (27714 نجمة، MIT).",
+   "lic": "MIT",
+   "licu": "https://github.com/openai/whisper/blob/main/LICENSE"
   },
   {
    "n": "عناوين AI — دليل أدوات عربي",
@@ -11265,7 +11295,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-mrdoob-three-js"
+   "id": "github-com-mrdoob-three-js",
+   "lic": "MIT",
+   "licu": "https://github.com/mrdoob/three.js/blob/dev/LICENSE"
   },
   {
    "n": "ريموشن",
@@ -11333,7 +11365,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-pmndrs-react-three-fiber"
+   "id": "github-com-pmndrs-react-three-fiber",
+   "lic": "MIT",
+   "licu": "https://github.com/pmndrs/react-three-fiber/blob/master/LICENSE"
   },
   {
    "n": "لوتي ويب",
@@ -11349,7 +11383,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-airbnb-lottie-web"
+   "id": "github-com-airbnb-lottie-web",
+   "lic": "MIT",
+   "licu": "https://github.com/airbnb/lottie-web/blob/master/LICENSE.md"
   },
   {
    "n": "موشن كانفس",
@@ -11365,7 +11401,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-motion-canvas-motion-canvas"
+   "id": "github-com-motion-canvas-motion-canvas",
+   "lic": "MIT",
+   "licu": "https://github.com/motion-canvas/motion-canvas/blob/main/LICENSE"
   },
   {
    "n": "سوبر باورز",
@@ -11381,7 +11419,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-obra-superpowers"
+   "id": "github-com-obra-superpowers",
+   "lic": "MIT",
+   "licu": "https://github.com/obra/superpowers/blob/main/LICENSE"
   },
   {
    "n": "إمبيكابل",
@@ -11397,7 +11437,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-pbakaus-impeccable"
+   "id": "github-com-pbakaus-impeccable",
+   "lic": "Apache-2.0",
+   "licu": "https://github.com/pbakaus/impeccable/blob/main/LICENSE"
   },
   {
    "n": "يو آي يو إكس برو ماكس",
@@ -11413,7 +11455,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-nextlevelbuilder-ui-ux-pro-max-skill"
+   "id": "github-com-nextlevelbuilder-ui-ux-pro-max-skill",
+   "lic": "MIT",
+   "licu": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/LICENSE"
   },
   {
    "n": "هايبر فريمز",
@@ -11429,7 +11473,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-heygen-com-hyperframes"
+   "id": "github-com-heygen-com-hyperframes",
+   "lic": "Apache-2.0",
+   "licu": "https://github.com/heygen-com/hyperframes/blob/main/LICENSE"
   },
   {
    "n": "فيديو يوز",
@@ -11445,7 +11491,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-browser-use-video-use"
+   "id": "github-com-browser-use-video-use",
+   "lic": "MIT",
+   "licu": "https://github.com/browser-use/video-use/blob/main/LICENSE"
   },
   {
    "n": "سينيتك",
@@ -11461,7 +11509,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-leonxlnx-cinetic"
+   "id": "github-com-leonxlnx-cinetic",
+   "lic": "MIT",
+   "licu": "https://github.com/Leonxlnx/cinetic/blob/main/LICENSE"
   },
   {
    "n": "هواشو موشن",
@@ -11477,7 +11527,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-alchaincyf-huashu-motion"
+   "id": "github-com-alchaincyf-huashu-motion",
+   "lic": "MIT",
+   "licu": "https://github.com/alchaincyf/huashu-motion/blob/main/LICENSE"
   },
   {
    "n": "إم سي بي فور بلندر",
@@ -11493,7 +11545,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-ahujasid-mcp-for-blender"
+   "id": "github-com-ahujasid-mcp-for-blender",
+   "lic": "GPL-3.0",
+   "licu": "https://github.com/ahujasid/mcp-for-blender/blob/main/LICENSE"
   },
   {
    "n": "إفكت كرافت",
@@ -11509,7 +11563,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-storytold-effectcraft"
+   "id": "github-com-storytold-effectcraft",
+   "lic": "Apache-2.0",
+   "licu": "https://github.com/storytold/effectcraft/blob/main/LICENSE-APACHE"
   },
   {
    "n": "موشن ديزاين سكيل",
@@ -11525,7 +11581,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "github-com-lottiefiles-motion-design-skill"
+   "id": "github-com-lottiefiles-motion-design-skill",
+   "lic": "MIT",
+   "licu": "https://github.com/LottieFiles/motion-design-skill/blob/main/LICENSE"
   },
   {
    "n": "ريموشن سكيلز",
