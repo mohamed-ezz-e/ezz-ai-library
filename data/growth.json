@@ -2,7 +2,7 @@
  "generated_by": "tools/growth_report.py",
  "note": "أرقام من عدّاد الزيارات المجاني على الموقع. زيارات مجمّعة بلا كوكيز — مفيش زوار فريدين.",
  "as_of": "2026-12-28",
- "total_visits": 2221,
+ "total_visits": 2424,
  "last_7_days": [
   {
    "date": "2026-12-22",
@@ -18,11 +18,13 @@
   },
   {
    "date": "2026-12-25",
-   "visits": 692
+   "visits": 692,
+   "suspect": true
   },
   {
    "date": "2026-12-26",
-   "visits": 634
+   "visits": 634,
+   "suspect": true
   },
   {
    "date": "2026-12-27",
@@ -30,26 +32,31 @@
   },
   {
    "date": "2026-12-28",
-   "visits": 127
+   "visits": 330
   }
  ],
- "week_total": 1730,
+ "week_total": 1933,
+ "week_total_clean": 607,
+ "suspect_days": [
+  "2026-12-25",
+  "2026-12-26"
+ ],
  "top_pages": [
   {
    "page": "home",
-   "visits": 612
+   "visits": 693
   },
   {
    "page": "catalog",
-   "visits": 193
+   "visits": 198
   },
   {
    "page": "catalog-s-ai",
-   "visits": 167
+   "visits": 182
   },
   {
    "page": "team",
-   "visits": 53
+   "visits": 56
   },
   {
    "page": "about",

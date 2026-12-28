@@ -57,6 +57,14 @@ def collect(fetcher, today=None):
             errors.append({"key": "p-" + slug, "error": err})
         pages.append({"page": slug, "visits": v})
     known = [d["visits"] for d in days if d["visits"] is not None]
+    med = sorted(known)[len(known) // 2] if known else 0
+    suspect = []
+    if med:
+        for d in days:
+            if d["visits"] is not None and d["visits"] > 5 * med:
+                d["suspect"] = True
+                suspect.append(d["date"])
+    clean = [d["visits"] for d in days if d["visits"] is not None and not d.get("suspect")]
     pages_known = [p for p in pages if p["visits"] is not None]
     return {
         "generated_by": "tools/growth_report.py",
@@ -65,6 +73,8 @@ def collect(fetcher, today=None):
         "total_visits": total,
         "last_7_days": days,
         "week_total": sum(known) if known else None,
+        "week_total_clean": sum(clean) if clean else None,
+        "suspect_days": suspect,
         "top_pages": sorted(pages_known, key=lambda p: -p["visits"])[:5],
         "errors": errors,
     }
@@ -73,8 +83,11 @@ def collect(fetcher, today=None):
 def table(doc):
     out = ["إجمالي الزيارات: %s" % (doc["total_visits"] if doc["total_visits"] is not None else "—")]
     out.append("آخر ٧ أيام: %s" % (doc["week_total"] if doc["week_total"] is not None else "—"))
+    if doc.get("suspect_days"):
+        out.append("بدون الأيام المشكوكة: %s" % (doc["week_total_clean"] if doc["week_total_clean"] is not None else "—"))
     for d in doc["last_7_days"]:
-        out.append("  %s  %s" % (d["date"], d["visits"] if d["visits"] is not None else "—"))
+        mark = "  ← مشكوك (تلوث آلي)" if d.get("suspect") else ""
+        out.append("  %s  %s%s" % (d["date"], d["visits"] if d["visits"] is not None else "—", mark))
     if doc["top_pages"]:
         out.append("أكثر الصفحات:")
         for p in doc["top_pages"]:
