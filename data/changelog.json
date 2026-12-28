@@ -3,6 +3,79 @@
  "note": "كل يوم وعدد اللي اتضاف فيه؛ المصدر: data/canonical.json (حقل added).",
  "days": [
   {
+   "date": "2026-12-28",
+   "count": 6,
+   "in_library": 6,
+   "items": [
+    {
+     "id": "DEV-120",
+     "name": "جو أكسس",
+     "en": "GoAccess",
+     "url": "http://goaccess.io/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "أدوات مفتوحة المصدر",
+     "cost": "مجاني",
+     "lib": true
+    },
+    {
+     "id": "DEV-121",
+     "name": "ليوان",
+     "en": "Liwan",
+     "url": "https://liwan.dev/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "أدوات مفتوحة المصدر",
+     "cost": "مجاني",
+     "lib": true
+    },
+    {
+     "id": "DEV-122",
+     "name": "جوت كاونتر",
+     "en": "GoatCounter",
+     "url": "https://www.goatcounter.com",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "أدوات مفتوحة المصدر",
+     "cost": "مجاني",
+     "lib": true
+    },
+    {
+     "id": "DEV-123",
+     "name": "أوفن",
+     "en": "Offen",
+     "url": "https://www.offen.dev/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "أدوات مفتوحة المصدر",
+     "cost": "مجاني",
+     "lib": true
+    },
+    {
+     "id": "DEV-124",
+     "name": "ميتابيس",
+     "en": "Metabase",
+     "url": "https://metabase.com/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "أدوات مفتوحة المصدر",
+     "cost": "مجاني",
+     "lib": true
+    },
+    {
+     "id": "DEV-125",
+     "name": "شيبَر",
+     "en": "Shaper",
+     "url": "https://taleshape.com/shaper/docs",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "أدوات مفتوحة المصدر",
+     "cost": "مجاني",
+     "lib": true
+    }
+   ]
+  },
+  {
    "date": "2026-12-27",
    "count": 20,
    "in_library": 0,

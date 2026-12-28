@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-12-26T21:18:00+02:00",
  "source": "data/canonical.json (live, 1308 entries)",
- "count": 859,
+ "count": 865,
  "records": [
   {
    "id": "AI-0001",
@@ -12887,6 +12887,96 @@
    "has_en": true,
    "has_desc": true,
    "checked": "2026-12-27"
+  },
+  {
+   "id": "DEV-120",
+   "file": "DEV-120.html",
+   "url": "https://ezz-library.pages.dev/r/DEV-120",
+   "section": "dev",
+   "section_ar": 2,
+   "title": "جو أكسس — مجاني | مكتبة عز",
+   "descr": "محلّل سجلات سيرفر في الوقت الحقيقي في المتصفح، مفتوح المصدر برخصة MIT، بيتثبت على السيرفر وبيقرأ الـaccess log ويعرض تقارير زيارات وروابط وأخطاء. مجاني، آخ",
+   "ld_type": "SoftwareApplication",
+   "has_price": true,
+   "has_url": true,
+   "has_en": true,
+   "has_desc": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "DEV-121",
+   "file": "DEV-121.html",
+   "url": "https://ezz-library.pages.dev/r/DEV-121",
+   "section": "dev",
+   "section_ar": 2,
+   "title": "ليوان — مجاني | مكتبة عز",
+   "descr": "تحليلات ويب تحترم الخصوصية وبتتثبت على سيرفرك، كل الميزات مفتوحة بلا نسخة مدفوعة، برخصة Apache 2.0، ومن غير كوكيز. مجاني، آخر تحقق ٢٨ ديسمبر ٢٠٢٦.",
+   "ld_type": "SoftwareApplication",
+   "has_price": true,
+   "has_url": true,
+   "has_en": true,
+   "has_desc": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "DEV-122",
+   "file": "DEV-122.html",
+   "url": "https://ezz-library.pages.dev/r/DEV-122",
+   "section": "dev",
+   "section_ar": 2,
+   "title": "جوت كاونتر — مجاني | مكتبة عز",
+   "descr": "تحليلات ويب خفيفة مفتوحة المصدر: نسخة مستضافة مجانية بالتبرعات أو تثبيت على سيرفرك، بلا كوكيز وبلا جمع بيانات شخصية. مجاني، آخر تحقق ٢٨ ديسمبر ٢٠٢٦.",
+   "ld_type": "SoftwareApplication",
+   "has_price": true,
+   "has_url": true,
+   "has_en": true,
+   "has_desc": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "DEV-123",
+   "file": "DEV-123.html",
+   "url": "https://ezz-library.pages.dev/r/DEV-123",
+   "section": "dev",
+   "section_ar": 2,
+   "title": "أوفن — مجاني | مكتبة عز",
+   "descr": "تحليلات ويب عادلة: مفتوحة المصدر، مجانية دايمًا، بيانات المستخدم مشفّرة من الطرف للطرف، وبتتثبت على سيرفرك وتتوافق مع GDPR. مجاني، آخر تحقق ٢٨ ديسمبر ٢٠٢٦.",
+   "ld_type": "SoftwareApplication",
+   "has_price": true,
+   "has_url": true,
+   "has_en": true,
+   "has_desc": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "DEV-124",
+   "file": "DEV-124.html",
+   "url": "https://ezz-library.pages.dev/r/DEV-124",
+   "section": "dev",
+   "section_ar": 2,
+   "title": "ميتابيس — مجاني | مكتبة عز",
+   "descr": "أداة تحليلات ولوحات بيانات مفتوحة المصدر: نسخة مجانية بتتثبت محليًا، بتربط قاعدة البيانات وتسألها بالعربي المفهوم وترسم النتائج. مجاني، آخر تحقق ٢٨ ديسمبر ",
+   "ld_type": "SoftwareApplication",
+   "has_price": true,
+   "has_url": true,
+   "has_en": true,
+   "has_desc": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "DEV-125",
+   "file": "DEV-125.html",
+   "url": "https://ezz-library.pages.dev/r/DEV-125",
+   "section": "dev",
+   "section_ar": 2,
+   "title": "شيبَر — مجاني | مكتبة عز",
+   "descr": "لوحات بيانات مبنية على SQL، مفتوحة المصدر ومجانية، بتشتغل جوه قاعدة البيانات نفسها من غير ما تطلّع بياناتك بره. مجاني، آخر تحقق ٢٨ ديسمبر ٢٠٢٦.",
+   "ld_type": "SoftwareApplication",
+   "has_price": true,
+   "has_url": true,
+   "has_en": true,
+   "has_desc": true,
+   "checked": "2026-12-28"
   }
  ]
 }
