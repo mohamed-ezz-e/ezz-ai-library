@@ -176,7 +176,8 @@
     if (exp) exp.addEventListener('click', function () {
       var arr = read();
       if (!arr.length) { msg.textContent = 'لا يوجد ما يُصدَّر.'; return; }
-      var blob = new Blob([JSON.stringify({ meta: { exported: new Date().toISOString().slice(0, 10), count: arr.length }, resources: arr }, null, 1)], { type: 'application/json' });
+      var blob = new Blob([JSON.stringify({ meta: { exported: new Date().toISOString().slice(0, 10), count: arr.length,
+        library: 'مكتبة عز للذكاء الاصطناعي', url: 'https://ezz-library.pages.dev' }, resources: arr }, null, 1)], { type: 'application/json' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'edu-added-items.json';
