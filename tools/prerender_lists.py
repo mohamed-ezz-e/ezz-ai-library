@@ -35,19 +35,26 @@ def load(path):
         return json.load(fh)
 
 
+PLACEHOLDERS = {'غير محدد', 'عالمي / غير محدد', 'غير معروف', 'unknown', '—', '-'}
+
+
+def mng(x):
+    """«عالمي / غير محدد» مش قيمة: الحقل يختفي بدل ما يتحوّل لنص بديل."""
+    s = ('' if x is None else str(x)).strip()
+    if not s or s in PLACEHOLDERS or 'غير محدد' in s or 'غير معروف' in s:
+        return ''
+    return s
+
+
 def cat_card(r):
     """A static catalog card: the same identity and the same facts as the
     scripted one, without the interactive parts."""
     link = r.get('url') or ''
     bits = []
-    if r.get('provider'):
-        bits.append(esc(r['provider']))
-    if r.get('sub'):
-        bits.append(esc(r['sub']))
-    if r.get('country'):
-        bits.append(esc(r['country']))
-    if r.get('lang'):
-        bits.append(esc(r['lang']))
+    for _k in ('provider', 'sub', 'country_ar', 'lang_ar'):
+        _v = mng(r.get(_k))
+        if _v:
+            bits.append(esc(_v))
     meta = '<span class="sep">·</span>'.join(bits)
     # A record whose link is not working must not look like the rest: the reader
     # clicks a dead link and blames the library. The state is written in words

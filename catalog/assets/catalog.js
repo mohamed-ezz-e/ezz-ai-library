@@ -117,22 +117,30 @@ var ROOT = document.body.getAttribute('data-root') || '.';
   if(!window.__hashRecBound){window.__hashRecBound=1;window.addEventListener('hashchange',function(){hashOpen();});}
 
   /* ---------- record card ---------- */
+  // «عالمي / غير محدد» مش قيمة — بنشيل الحقل بدل ما نكتب نص بديل
+  var PLACEHOLDERS={'غير محدد':1,'عالمي / غير محدد':1,'غير معروف':1,'unknown':1,'—':1,'-':1};
+  function mng(x){
+    var t=(x==null?'':String(x)).trim();
+    if(!t) return '';
+    if(PLACEHOLDERS[t] || t.indexOf('غير محدد')>-1 || t.indexOf('غير معروف')>-1) return '';
+    return t;
+  }
   function card(r,showSec){
     var lk=STATUS3[r.status3]||STATUS3.review;
     var sec=showSec? secByKey(r.sec):null;
     var meta=[];
-    if(r.provider) meta.push('<b>'+esc(r.provider)+'</b>');
-    if(r.type) meta.push(esc(r.type));
-    if(r.cost && r.cost!=='unknown') meta.push(esc(r.cost_ar));
-    if(r.country_ar) meta.push(esc(r.country_ar));
-    if(r.lang) meta.push(esc(r.lang_ar));
+    if(mng(r.provider)) meta.push('<b>'+esc(mng(r.provider))+'</b>');
+    if(mng(r.type)) meta.push(esc(mng(r.type)));
+    if(r.cost && r.cost!=='unknown' && mng(r.cost_ar)) meta.push(esc(mng(r.cost_ar)));
+    if(mng(r.country_ar)) meta.push(esc(mng(r.country_ar)));
+    if(mng(r.lang_ar)) meta.push(esc(mng(r.lang_ar)));
     if(sec) meta.push('<a href="'+ROOT+'/s/'+sec.slug+'.html">'+esc(sec.title)+'</a>');
     if(r.peer_oa) meta.push('<span class="pill" title="محكم ومفتوح الوصول — متحقق من موقع المجلة">محكم مفتوح الوصول</span>');
     var linkHtml = r.url
       ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener nofollow" title="'+esc(r.url)+'">'+esc(srcLabel(r))+'</a>'
       : '<span>النص الكامل داخل المكتبة القانونية، بلا رابط خارجي</span>';
     var more=[];
-    more.push('<div><dt>الجهة المقدمة</dt><dd>'+(r.provider?esc(r.provider):'<span style="color:var(--text-gold)">لم تُسجَّل بعد</span>')+'</dd></div>');
+    if(mng(r.provider)) more.push('<div><dt>الجهة المقدمة</dt><dd>'+esc(mng(r.provider))+'</dd></div>');
     if(r.accr) more.push('<div><dt>الجهة والاعتماد</dt><dd>'+esc(r.accr)+'</dd></div>');
     more.push('<div><dt>الوسوم</dt><dd>'+((r.tags&&r.tags.length)?r.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join(' '):'—')+'</dd></div>');
     if(r.terms) more.push('<div><dt>التقديم والشروط</dt><dd>'+esc(r.terms)+'</dd></div>');
