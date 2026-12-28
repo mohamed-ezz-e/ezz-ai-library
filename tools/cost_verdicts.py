@@ -1,8 +1,20 @@
 #!/usr/bin/env python3
-"""حكم صريح للسجلات اللي سعرها مش معروف — بدل ما تفضل unknown للأبد.
+# -*- coding: utf-8 -*-
+"""حكم صريح للسجلات اللي سعرها مش معروف — بشرط يكون الحكم مسنود بقراءة حقيقية.
 
 قاعدة ٢٧ ديسمبر ٢٠٢٦: دورات التكلفة اتقفلت بعد إصابة ٠٪ في ٣ دورات متتالية.
 كل سجل متبقي بياخد حكم مكتوب، وممنوع يتكتب «مجاني» لأي سجل مش متحقق إنه مجاني.
+
+قاعدة ٢٨ ديسمبر ٢٠٢٦ (تصحيح تسجيل الدليل): الحكم مايتكتبش غير لو فيه **قراءة
+مسجّلة** للصفحة (data/cost_probe_state.json أو data/verify_source_state.json).
+مع كل حكم بيتكتب:
+    cost_source   اللينك اللي اتقرأ فعلًا
+    cost_checked  تاريخ القراءة
+    cost_evidence الجملة اللي اتقرأت (≤١٤٠ حرف) — أو null لو الصفحة مقرتش
+                  فيها جملة تسعير، وده جواب صح مش فشل
+    cost_reason   سبب الحكم بالعربي
+سجل من غير قراءة مسجّلة مابيتكتبش له حكم — بيفضل unknown وبيتطبع في قائمة
+«محتاج فحص». الأرقام من غير مصدر ممنوعة.
 
   لا يوجد سعر معلن — فُحص بتاريخ <التاريخ>     (الصفحة اتقرت ومفيش فيها سعر)
   ممنوع الفحص الآلي — مفيش تأكيد للسعر         (403/429/503/robots)
@@ -10,48 +22,94 @@
 الاستخدام: python3 tools/cost_verdicts.py . [--date YYYY-MM-DD] [--apply]
 """
 import json
+import os
 import sys
 
 CAT = 'catalog/data/catalog.json'
 CANON = 'data/canonical.json'
-BLOCKED_HINTS = ('503', '502', '429', '403', 'محجوب', 'robots', 'ممنوع')
+PROBE = 'data/cost_probe_state.json'
+VERIFY = 'data/verify_source_state.json'
+NO_PRICE_MARK = 'مفيش جملة تسعير'
 
 
-def is_blocked(reason):
-    r = (reason or '').lower()
-    return any(h in r for h in BLOCKED_HINTS)
+def load(p, d):
+    try:
+        return json.load(open(p, encoding='utf-8'))
+    except (OSError, ValueError):
+        return d
 
 
-def verdict(reason, date):
-    if is_blocked(reason):
-        return ('blocked_auto', 'ممنوع الفحص الآلي',
-                'الصفحة بتمنع الفحص الآلي — مفيش تأكيد للسعر (فُحص %s)' % date)
-    return ('no_price_listed', 'لا يوجد سعر معلن',
-            'لا يوجد سعر معلن — فُحص بتاريخ %s' % date)
+def read_of(eid, probe, verify):
+    """آخر قراءة مسجّلة للسجل: (url, status, code, quote) أو None."""
+    for src in (probe, verify):
+        r = (src.get('results') or {}).get(eid)
+        if not r:
+            continue
+        url = (r.get('url') or r.get('source') or '').strip()
+        if not url.startswith('http'):
+            continue
+        return url, r.get('status'), r.get('code'), (r.get('quote') or r.get('reason') or '').strip()
+    return None
+
+
+def verdict(read, date):
+    """بيرجّع dict بالحكم كامل، أو None لو القراءة مش كفاية."""
+    url, status, code, quote = read
+    if status == 'blocked':
+        return {'cost_class': 'blocked_auto', 'cost_ar': 'ممنوع الفحص الآلي',
+                'cost_reason': 'الصفحة ردت %s — مفيش تأكيد للسعر (فُحص %s)' % (code or '؟', date),
+                'cost_source': url, 'cost_evidence': None, 'cost_checked': date}
+    if status == 'robots':
+        return {'cost_class': 'blocked_auto', 'cost_ar': 'ممنوع الفحص الآلي',
+                'cost_reason': 'الصفحة بتمنع الفحص الآلي بالـrobots — مفيش تأكيد للسعر (فُحص %s)' % date,
+                'cost_source': url, 'cost_evidence': None, 'cost_checked': date}
+    if status in ('no_price', 'error'):
+        ev = quote if quote and NO_PRICE_MARK not in quote else None
+        return {'cost_class': 'no_price_listed', 'cost_ar': 'لا يوجد سعر معلن',
+                'cost_reason': 'لا يوجد سعر معلن — فُحص بتاريخ %s' % date,
+                'cost_source': url, 'cost_evidence': ev[:140] if ev else None, 'cost_checked': date}
+    return None
 
 
 def main(argv):
-    date = '2026-12-27'
+    root = [a for a in argv[1:] if not a.startswith('--')]
+    root = root[0] if root else '.'
+    date = '2026-12-28'
     if '--date' in argv:
         date = argv[argv.index('--date') + 1]
     apply = '--apply' in argv
 
-    canon = json.load(open(CANON, encoding='utf-8'))
+    can = load(os.path.join(root, CANON), None)
+    if can is None:
+        print('مش لاقي %s' % CANON)
+        return 1
+    probe = load(os.path.join(root, PROBE), {})
+    verify = load(os.path.join(root, VERIFY), {})
+
     counts = {'no_price_listed': 0, 'blocked_auto': 0}
-    for e in canon.get('entries', []):
+    no_read = []
+    for e in can.get('entries', []):
         v = (e.get('views') or {}).get('catalog') or {}
-        if v.get('cost') != 'unknown':
+        if v.get('cost_class') not in (None, '', 'unknown'):
             continue
-        cls, ar, reason = verdict(v.get('cost_reason'), date)
-        v['cost_class'] = cls
-        v['cost_ar'] = ar
-        v['cost_reason'] = reason
-        v['cost_checked'] = date
-        counts[cls] += 1
-    print('سجلات اتكتب لها حكم: %d (لا يوجد سعر %d · ممنوع الفحص %d)'
-          % (sum(counts.values()), counts['no_price_listed'], counts['blocked_auto']))
+        read = read_of(e.get('eid'), probe, verify)
+        if not read:
+            no_read.append(e.get('eid'))
+            continue
+        got = verdict(read, date)
+        if not got:
+            no_read.append(e.get('eid'))
+            continue
+        v.update(got)
+        counts[got['cost_class']] += 1
+
+    total = sum(counts.values())
+    print('أحكام مسنودة بقراءة: %d (لا يوجد سعر %d · ممنوع الفحص %d)'
+          % (total, counts['no_price_listed'], counts['blocked_auto']))
+    print('محتاج فحص (مفيش قراءة مسجّلة): %d — دول بيفضلوا unknown عن قصد' % len(no_read))
     if apply:
-        json.dump(canon, open(CANON, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        json.dump(can, open(os.path.join(root, CANON), 'w', encoding='utf-8'),
+                  ensure_ascii=False, indent=1)
         print('اتكتب في %s — شغّل gen_views بعدها' % CANON)
     else:
         print('(تجربة — استخدم --apply)')
