@@ -74,6 +74,13 @@ body[data-page="home"] .hero::after{content:"";position:absolute;inset:0;z-index
 .path-desc{font-size:.82rem;color:var(--c-ink-600);line-height:1.7;margin-top:.2rem}
 .path-go{margin-top:.5rem;font-size:.8rem;font-weight:700;color:#8A6E1C}
 @media(max-width:900px){.path-grid{grid-template-columns:1fr}}
+
+/* زرّا الهيرو */
+.hero-cta{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin:.9rem 0 .2rem}
+.hero-cta .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:.6rem 1.25rem;font-weight:800}
+.hero-cta .btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.42)}
+.hero-cta .btn-ghost:hover,.hero-cta .btn-ghost:focus-visible{background:rgba(255,255,255,.18);border-color:#fff}
+@media(max-width:480px){.hero-cta{gap:.45rem}.hero-cta .btn{flex:1 1 100%}}
 </style>
 </head>
 <body data-page="home">
@@ -111,7 +118,7 @@ body[data-page="home"] .hero::after{content:"";position:absolute;inset:0;z-index
         <input type="search" name="q" id="homeSearch" placeholder="ابحث باسم الأداة أو الكتاب أو الدورة…" aria-label="بحث" data-i18n-ph="searchPh" autocomplete="off">
         <button type="submit" data-i18n="searchBtn">ابحث</button>
       </form>
-      <p class="hero-suggest"><a class="btn btn-gold" href="report.html" data-i18n="heroSuggest">اقترح موردًا أو أبلغ عن رابط</a></p>
+      <p class="hero-cta"><a class="btn btn-gold" href="#sections" data-i18n="heroExplore">استكشف المكتبات</a><a class="btn btn-ghost" href="#start" data-i18n="heroStart">ابدأ رحلتك المعرفية</a></p>
       <div class="stats">
         <div class="stat"><b data-stat="libraries.count">17</b><span data-i18n="statLibs">مكتبة متخصصة<em>libraries</em></span></div>
         <div class="stat"><b data-stat="libraries.resources">1090</b><span data-i18n="statRes">مورد في المكتبات المتخصصة<em>resources across specialist libraries</em></span></div>
