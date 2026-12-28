@@ -56,6 +56,10 @@ STEPS = [
     # من غير البلوك، فمن غيره أي run للchain بيمسحه من ٤٨٠ صفحة.
     ['python3', 'tools/add_footer_link.py'],  # لينك «كيف يعمل الفريق» في فوتر كل صفحة
     ['python3', 'tools/gen_downloads.py'],  # صفحة التحميلات من data/downloads.json
+    # صور الهيرو بعد كل المولّدات: gen_islamic/gen_lit/gen_life بيعيدوا بناء
+    # صفحاتهم من غير رابط hero-images.css ولا كلاس lib-<slug>، فمن غير الخطوة
+    # دي أي تشغيل للـchain بيكسر بوابة صور الهيرو (حصل ٢٨ ديسمبر).
+    ['python3', 'tools/apply_hero_images.py', '.'],
     ['python3', 'tools/add_follow_block.py'],
     ['python3', 'tools/add_pwa.py'],  # manifest + apple-touch + /pwa.js على كل صفحة (بعد المولّدات)
     ['python3', 'tools/check_endpoints.py', '.'],  # المساعد لازم يمر على /api/ask — يفشل بدل ما يرجع للرابط القديم
