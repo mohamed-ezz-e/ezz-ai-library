@@ -68,7 +68,8 @@ jobs:
           git config user.name "ezz-bot"
           git config user.email "bot@ezz.local"
           git checkout -q -b "$BR"
-          git add data/candidates.json
+          # -A عشان أي حذف/إعادة تسمية في الملف تتسجّل كمان، مش الإضافات بس.
+          git add -A data/candidates.json
           git commit -q -m "اكتشاف آلي: مرشحون جدد للمراجعة"
           git push -q origin "$BR"
           echo "branch=$BR" >> "$GITHUB_OUTPUT"
