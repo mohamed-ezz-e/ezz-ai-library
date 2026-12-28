@@ -66,7 +66,7 @@
 
 <main id="main">
 <section class="block"><div class="wrap">
-<style>#main .stats{gap:var(--sp-6) var(--sp-7);margin-top:var(--sp-5)}#main .stat{max-width:220px}#main .num-src{display:block;margin-top:.4rem;font-size:var(--fs-12);font-weight:600;color:var(--c-ink-400);word-break:break-all}#main table.admin{margin-top:var(--sp-2)}</style>
+<style>#main .stats{gap:var(--sp-6) var(--sp-7);margin-top:var(--sp-5)}#main .stat{max-width:220px}#main .num-src{display:block;margin-top:.4rem;font-size:var(--fs-12);font-weight:600;color:var(--c-ink-400);word-break:break-word;overflow-wrap:anywhere}#main .panel{overflow-x:auto}#main table.admin{margin-top:var(--sp-2);min-width:560px}#main .panel{-webkit-overflow-scrolling:touch}@media(max-width:600px){#main table.admin{min-width:0}#main table.admin th:last-child,#main table.admin td:last-child{display:none}#main table.admin td .num-src{margin-top:.15rem}}#main table.admin td,#main table.admin th{word-break:break-word;overflow-wrap:anywhere}</style>
 <h1>الأرقام الشفافة</h1>
 <p class="lede">كل رقم في الموقع، ومعاه الملف اللي اتحسب منه. مفيش رقم مكتوب بالإيد — الملف ده نفسه بيتولّد من <span dir="ltr">data/stats.json</span> بأمر <span dir="ltr">tools/gen_numbers.py</span>.</p>
 <p class="muted">آخر تحديث للأرقام: 27 ديسمبر 2026</p>
@@ -100,7 +100,7 @@
 <div class="stat"><b>1,084</b><span>موردًا في كل المكتبات</span><small class="num-src" dir="ltr">مجموع سجلات كل مكتبة</small></div>
 <div class="stat"><b>154</b><span>تصنيفًا فرعيًا في كل المكتبات</span><small class="num-src" dir="ltr">بيانات كل مكتبة</small></div>
 </div>
-<div class="panel" style="margin-top:var(--sp-4)"><table class="admin"><thead><tr><th>المكتبة</th><th>عدد المكتبات</th><th>الموارد</th><th>الملف</th></tr></thead><tbody><tr><td>المكتبات الأساسية</td><td>13</td><td>775</td><td dir="ltr">data/canonical.json</td></tr><tr><td>المكتبة الإسلامية</td><td>1</td><td>128</td><td dir="ltr">data/islamic_sources.json</td></tr><tr><td>دليل الخدمات اليومية</td><td>1</td><td>51</td><td dir="ltr">data/life_services.json</td></tr><tr><td>المكتبة القانونية</td><td>1</td><td>70</td><td dir="ltr">laws/index.html</td></tr><tr><td>بوابة الفرص</td><td>1</td><td>60</td><td dir="ltr">opps/assets/data/opps-*.json</td></tr></tbody></table></div>
+<div class="panel" style="margin-top:var(--sp-4)"><table class="admin"><thead><tr><th>المكتبة</th><th>عدد المكتبات</th><th>الموارد</th><th>الملف</th></tr></thead><tbody><tr><td>المكتبات الأساسية<small class="num-src" dir="ltr">data/canonical.json</small></td><td>13</td><td>775</td><td dir="ltr">data/canonical.json</td></tr><tr><td>المكتبة الإسلامية<small class="num-src" dir="ltr">data/islamic_sources.json</small></td><td>1</td><td>128</td><td dir="ltr">data/islamic_sources.json</td></tr><tr><td>دليل الخدمات اليومية<small class="num-src" dir="ltr">data/life_services.json</small></td><td>1</td><td>51</td><td dir="ltr">data/life_services.json</td></tr><tr><td>المكتبة القانونية<small class="num-src" dir="ltr">laws/index.html</small></td><td>1</td><td>70</td><td dir="ltr">laws/index.html</td></tr><tr><td>بوابة الفرص<small class="num-src" dir="ltr">opps/assets/data/opps-*.json</small></td><td>1</td><td>60</td><td dir="ltr">opps/assets/data/opps-*.json</td></tr></tbody></table></div>
 </div></section>
 <section class="block alt"><div class="wrap">
 <div class="sec-head"><h2>مكتبة الأدب والفكر والثقافة</h2></div>

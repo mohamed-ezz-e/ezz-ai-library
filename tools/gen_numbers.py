@@ -28,8 +28,14 @@ NUM_CSS = ('<style>'
            '#main .stats{gap:var(--sp-6) var(--sp-7);margin-top:var(--sp-5)}'
            '#main .stat{max-width:220px}'
            '#main .num-src{display:block;margin-top:.4rem;font-size:var(--fs-12);'
-           'font-weight:600;color:var(--c-ink-400);word-break:break-all}'
-           '#main table.admin{margin-top:var(--sp-2)}'
+           'font-weight:600;color:var(--c-ink-400);word-break:break-word;overflow-wrap:anywhere}'
+           '#main .panel{overflow-x:auto}'
+           '#main table.admin{margin-top:var(--sp-2);min-width:560px}'
+           '#main .panel{-webkit-overflow-scrolling:touch}'
+           '@media(max-width:600px){#main table.admin{min-width:0}'
+           '#main table.admin th:last-child,#main table.admin td:last-child{display:none}'
+           '#main table.admin td .num-src{margin-top:.15rem}}'
+           '#main table.admin td,#main table.admin th{word-break:break-word;overflow-wrap:anywhere}'
            '</style>')
 
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
@@ -125,9 +131,11 @@ def breakdown_table(st):
     libs = st.get('libraries') or {}
     rows = []
     for b in libs.get('breakdown') or []:
-        rows.append('<tr><td>%s</td><td>%s</td><td>%s</td><td dir="ltr">%s</td></tr>' % (
-            b.get('name_ar') or '', num(b.get('libraries')), num(b.get('resources')),
-            b.get('source') or ''))
+        rows.append('<tr><td>%s<small class="num-src" dir="ltr">%s</small></td>'
+                    '<td>%s</td><td>%s</td><td dir="ltr">%s</td></tr>' % (
+                        b.get('name_ar') or '', b.get('source') or '',
+                        num(b.get('libraries')), num(b.get('resources')),
+                        b.get('source') or ''))
     if not rows:
         return ''
     return ('<div class="panel" style="margin-top:var(--sp-4)">'
