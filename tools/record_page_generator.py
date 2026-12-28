@@ -31,6 +31,12 @@ STATUS={'works':('الرابط يعمل',''),'review':('يحتاج مراجعة'
 SEC_SLUG={'AI':'ai','EDU':'edu','LAW':'law','MEDIA':'media','DEV':'dev','BOOK':'books','LANG':'languages','ISLAMIC':'islamic','LIT':'lit','LIFE':'life'}
 def esc(s): return html.escape(str(s or ''), quote=True)
 BOOK_TYPES={'كتاب','كتاب إلكتروني','كتاب مدرسي رسمي'}
+PLACEHOLDERS={'غير محدد','عالمي / غير محدد','unknown','—','-','غير معروف'}
+def meaningful(x):
+    t=(x or '').strip()
+    if not t: return ''
+    if t in PLACEHOLDERS or 'غير محدد' in t or 'غير معروف' in t: return ''
+    return t
 
 CSS = """:root{--wa:#25D366;--tg:#229ED9;--gold2x:#C9A227;--card-on-dark:#fff;--hairline:rgba(255,255,255,.14);--hairline2:rgba(255,255,255,.2);--ink-soft:#475569}
 .share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--hairline)}
@@ -97,18 +103,19 @@ def page(rid, v, sec_ar, sec_slug, related):
     descr=' '.join(x for x in [desc, (cost_ar+'،') if cost_ar else '', (f"آخر تحقق {ardate(checked)}." if checked else '')] if x)[:155]
     canonical=f"https://ezz-library.pages.dev/r/{rid}"
     badges=[]
-    if cost_ar: badges.append(f'<span class="badge free">{esc(cost_ar)}</span>')
+    if meaningful(cost_ar): badges.append(f'<span class="badge free">{esc(meaningful(cost_ar))}</span>')
     if checked: badges.append(f'<span class="badge">آخر تحقق: {ardate(checked)}</span>')
     if st_txt: badges.append(f'<span class="badge {st_cls}">{st_txt}</span>')
     if v.get('peer_oa'): badges.append('<span class="badge">محكم مفتوح الوصول</span>')
-    if country or lang:
-        badges.append(f'<span class="badge">{esc(" · ".join(x for x in [country,lang] if x))}</span>')
+    _cl=[meaningful(country),meaningful(lang)]
+    if any(_cl):
+        badges.append(f'<span class="badge">{esc(" · ".join(x for x in _cl if x))}</span>')
     rows=[('المعرّف',rid),('القسم',f'<a href="/catalog/s/{sec_slug}">{esc(sec_ar)}</a>')]
-    if sub: rows.append(('التصنيف',esc(sub)))
-    if typ: rows.append(('النوع',esc(typ)))
-    if cost_ar: rows.append(('التكلفة',esc(cost_ar)))
-    if country: rows.append(('الدولة',esc(country)))
-    if lang: rows.append(('اللغة',esc(lang)))
+    if meaningful(sub): rows.append(('التصنيف',esc(meaningful(sub))))
+    if meaningful(typ): rows.append(('النوع',esc(meaningful(typ))))
+    if meaningful(cost_ar): rows.append(('التكلفة',esc(meaningful(cost_ar))))
+    if meaningful(country): rows.append(('الدولة',esc(meaningful(country))))
+    if meaningful(lang): rows.append(('اللغة',esc(meaningful(lang))))
     if dom: rows.append(('الرابط الرسمي',esc(dom)))
     if v.get('license_url') and v.get('license'):
         rows.append(('الترخيص', '<a href="%s" target="_blank" rel="nofollow noopener">%s</a>'
