@@ -55,6 +55,30 @@ def fix_text(t):
     return t
 
 
+QUOTED = re.compile(r'(\b20\d{2}/\d{1,2}/\d{1,2}\b)(?!\s*\(كما ورد في الأصل\))')
+AS_IS = ' (كما ورد في الأصل)'
+
+
+def annotate_quoted(h):
+    """تاريخ جوه نص قانوني مقتبس (2026/6/21) مايتغيّرش — بيتحط جنبه
+    «كما ورد في الأصل» عشان الزائر يعرف إن الصيغة من المصدر مش من المكتبة."""
+    parts = re.split(r'(<(?:script|style)\b[^>]*>.*?</(?:script|style)>)', h, flags=re.S | re.I)
+    n = 0
+    for idx, seg in enumerate(parts):
+        if re.match(r'<(?:script|style)\b', seg, re.I):
+            continue
+        sub = re.split(r'(<[^>]*>)', seg)
+        for i, p2 in enumerate(sub):
+            if p2.startswith('<'):
+                continue
+            new, k = QUOTED.subn(lambda m: m.group(1) + AS_IS, p2)
+            if k:
+                n += k
+                sub[i] = new
+        parts[idx] = ''.join(sub)
+    return ''.join(parts), n
+
+
 def fix_html(h):
     # السكربتات والستايل بتتقصّ خالص (JSON-LD وdatetime لازم يفضلوا ISO)،
     # وبعدين النص الظاهر بس هو اللي بيتحوّل.
@@ -108,6 +132,9 @@ def main(argv):
             h = open(p, encoding='utf-8', errors='ignore').read()
             scanned += 1
             new, n = fix_html(h)
+            new, k = annotate_quoted(new)
+            if k:
+                n += k
             if not n:
                 continue
             fixed_pages += 1
