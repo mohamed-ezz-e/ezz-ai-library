@@ -30,13 +30,34 @@ PAGES = [
     'about.html',
 ]
 VIEWPORTS = [(320, 800), (390, 844)]
+# كل قناع، مش القاعدة اللي نعرفها: أي overflow-x على أي عنصر (زي
+# body[data-lib-shell]{overflow-x:clip}) بيخفي تمرير حقيقي. القناع الواحد اللي
+# بتشيله الأداة = قياس على حالة مقنّعة = طمأنينة كاذبة.
 STRIP = 'html,body{overflow-x:visible!important;max-width:none!important}'
+# الوضع الواسع: بيشيل **كل** قناع overflow-x على أي عنصر. ده تشخيص مش حكم:
+# عنصر بـoverflow-x:auto (جدول بيتسحب) هو تصميم مش عيب، ولو شيلناه الصفحة
+# بتوسع. فالوضع الواسع بيكشف القدوة، والحكم بيتعمل على الحالة المنشورة.
+STRIP_ALL = ('*,*::before,*::after{overflow-x:visible!important}'
+             'html,body{max-width:none!important}')
+# جرد الأقنعة: كل عنصر بيعلن overflow-x غير visible في الـCSS المنشور.
+MASK_INVENTORY = '''(() => {
+  const out = [];
+  for (const el of document.querySelectorAll('*')) {
+    const cs = getComputedStyle(el);
+    if (cs.overflowX !== 'visible') {
+      out.push((el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
+        (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\\s+/).slice(0,2).join('.') : '')) + ':' + cs.overflowX);
+    }
+  }
+  return out;
+})()'''
 
 
 def main(argv):
     root = [a for a in argv[1:] if not a.startswith('--')]
     root = root[0] if root else '.'
     report = '--report' in argv
+    strip_all = '--strip-all' in argv
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
@@ -60,7 +81,12 @@ def main(argv):
                 if not os.path.exists(path):
                     continue
                 page.goto('file://' + os.path.abspath(path), wait_until='load')
-                page.add_style_tag(content=STRIP)
+                page.add_style_tag(content=STRIP_ALL if strip_all else STRIP)
+                if '--masks' in argv and rel == PAGES[0]:
+                    try:
+                        print('  أقنعة %s: %s' % (rel, page.evaluate(MASK_INVENTORY)))
+                    except Exception as e:  # noqa: BLE001
+                        print('  جرد الأقنعة فشل: %s' % type(e).__name__)
                 page.wait_for_timeout(120)
                 sw, cw = page.evaluate(
                     '[document.documentElement.scrollWidth, document.documentElement.clientWidth]')
