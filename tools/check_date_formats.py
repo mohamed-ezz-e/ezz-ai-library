@@ -68,7 +68,12 @@ def annotated(txt, end):
     return QUOTED in txt[end:end + 80]
 
 
+AR2LAT = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+
+
 def first_bad(txt):
+    # الأنماط كانت لاتينية بس، فأي تاريخ «٢٠٢٦-١٢-٢٠» كان بيعدّي والبواية تقول OK.
+    txt = txt.translate(AR2LAT)
     for rx, name in RAW:
         for m in rx.finditer(txt):
             if not plausible(m.group(0)):
