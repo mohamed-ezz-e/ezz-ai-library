@@ -187,7 +187,15 @@ function shareBlock(name, url) {
     }
     renderCards(grid, items);
 
-    var st = { q: '', sub: '', free: '', sign: '', lang: '' };
+    /* اللغة في البيانات مكتوبة بأكتر من شكل: عربي / العربية / العربية (ترجمة).
+       الفلتر كان بيقارن النص بالحرف، فسجلات عربية كتير ماكانتش بتظهر في فلتر «عربي». */
+    function langOf(v) {
+      var t = (v || '').trim();
+      if (t.indexOf('عرب') === 0) return 'عربي';
+      if (t.indexOf('إنجليز') === 0 || t.indexOf('انجليز') === 0) return 'إنجليزي';
+      return t || 'متعدد';
+    }
+    var st = { q: '', sub: '', free: '', sign: '', lang: '', type: '' };
     function apply() {
       var q = norm(st.q), shown = 0;
       $$('.rcard', grid).forEach(function (c) {
@@ -197,20 +205,43 @@ function shareBlock(name, url) {
         if (ok && st.sub && c.getAttribute('data-sub') !== st.sub) ok = false;
         if (ok && st.free && c.getAttribute('data-free') !== st.free) ok = false;
         if (ok && st.sign !== '' && c.getAttribute('data-sign') !== st.sign) ok = false;
-        if (ok && st.lang && c.getAttribute('data-lang') !== st.lang) ok = false;
+        if (ok && st.type && (c.getAttribute('data-type') || '') !== st.type) ok = false;
+        if (ok && st.lang && langOf(c.getAttribute('data-lang')) !== st.lang) ok = false;
         if (ok && window.EzzLibSearch && window.EzzLibSearch.q && !window.EzzLibSearch.has(c)) ok = false;
         c.hidden = !ok; if (ok) shown++;
       });
       var cl = $('#countLine'); if (cl) cl.textContent = 'عدد الموارد: ' + shown;
       var em = $('#empty'); if (em) em.hidden = shown !== 0;
     }
+    /* نوع المورد: القايمة بتتبني من كروت الصفحة نفسها — مفيش لستة مكتوبة بالإيد */
+    var ftype = $('#ftype');
+    var filtersBox = $('.filters');
+    if (!ftype && filtersBox) {
+      var counts = {};
+      items.forEach(function (r) { var t = (r.t || '').trim(); if (t) counts[t] = (counts[t] || 0) + 1; });
+      var names = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+      if (names.length > 1) {
+        ftype = document.createElement('select');
+        ftype.id = 'ftype';
+        ftype.setAttribute('aria-label', 'نوع المورد');
+        ftype.innerHTML = '<option value="">النوع: الكل</option>' +
+          names.map(function (n) {
+            return '<option value="' + esc(n) + '">' + esc(n) + ' (' + counts[n] + ')</option>';
+          }).join('');
+        var resetBtn = $('#freset');
+        if (resetBtn && resetBtn.parentNode === filtersBox) filtersBox.insertBefore(ftype, resetBtn);
+        else filtersBox.appendChild(ftype);
+      }
+    }
+    if (ftype) ftype.addEventListener('change', function () { st.type = ftype.value; apply(); });
     var fq = $('#fq'); if (fq) fq.addEventListener('input', function () { st.q = fq.value; apply(); });
     var ff = $('#ffree'); if (ff) ff.addEventListener('change', function () { st.free = ff.value; apply(); });
     var fs = $('#fsign'); if (fs) fs.addEventListener('change', function () { st.sign = fs.value; apply(); });
     var fl = $('#flang'); if (fl) fl.addEventListener('change', function () { st.lang = fl.value; apply(); });
     var fr = $('#freset'); if (fr) fr.addEventListener('click', function () {
-      st = { q: '', sub: '', free: '', sign: '', lang: '' };
+      st = { q: '', sub: '', free: '', sign: '', lang: '', type: '' };
       if (fq) fq.value = ''; if (ff) ff.value = ''; if (fs) fs.value = ''; if (fl) fl.value = '';
+      if (ftype) ftype.value = '';
       if (window.EzzLibSearch && window.EzzLibSearch.clear) window.EzzLibSearch.clear();
       $$('#chips .chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-sub') === '' ? 'true' : 'false'); });
       apply();
