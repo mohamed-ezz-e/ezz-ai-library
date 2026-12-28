@@ -149,6 +149,10 @@
       html += '<p class="sa-more">بيبان أول 60 من ' + list.length + ' — ضيّق البحث أو استخدم فلتر.</p>';
     }
     $('saResults').innerHTML = html;
+    var _c = (DATA.meta && DATA.meta.counts) || {};
+    if ($('saHeroRes') && _c.resources != null) $('saHeroRes').textContent = _c.resources;
+    if ($('saHeroOpp') && _c.opps != null) $('saHeroOpp').textContent = _c.opps;
+    if ($('saHeroSrv') && _c.services != null) $('saHeroSrv').textContent = _c.services;
     $('saCount').textContent = list.length + ' نتيجة';
     TABS.forEach(function (t) {
       var n = DATA[SRC[t[0]]].filter(passQ).length;
