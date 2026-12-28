@@ -37,6 +37,12 @@ def shell(root):
     """هيدر وفوتر وذيل الصفحة من صفحة مكتبة موجودة — نفس الهوية بالحرف."""
     src = read(os.path.join(root, SHELL_FROM))
     head = src[:src.index('</head>')]
+    # صفحة المصدر بتحمل بلوك هيرو مدسوس جوّه الـhead (unify بيحطّه بين
+    # <!doc و type html>). بنشيله هنا، وإلا الصفحة الجديدة تطلع بهيرو مكرر
+    # وبالدوك تايب مقطوع.
+    head = re.sub(r'<!--\s*shell:hero\s*-->.*?<!--\s*/shell:hero\s*-->', '', head, flags=re.S)
+    head = re.sub(r'<!doc\s*\n?', '<!doctype html>\n', head, count=1)
+    head = head.replace('\ntype html>', '')
     header = src[src.index('<header'):src.index('</header>') + len('</header>')]
     footer = src[src.index('<footer'):]
     return head, header, footer
