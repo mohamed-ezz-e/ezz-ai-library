@@ -172,11 +172,14 @@ html[lang="en"] .h1en{display:block}
    الرئيسية مش بتستخدم خلفية CSS على section.hero — عندها عنصر .hero-band
    منفصل. الصورة المرفقة ٩٠٠×١٢٠٠ للموبايل؛ صورة الديسكتوب ١٩٢٠×٨٠٠ لسه
    عند مهندس الديكور، فالديسكتوب بيفضل على صورته الحالية لحد ما توصل. */
-@media (max-width:899px){
+/* الرئيسية: صورة (أ) بلا نص محروق — النص كله عناصر حقيقية فوقها */
+body[data-page="home"] .hero-band{
+  background-image:url("/img/lib-ai-hero-mobile.webp");
+  background-size:cover;background-position:center top;background-repeat:no-repeat;
+}
+@media (min-width:900px){
   body[data-page="home"] .hero-band{
-    background-image:url("/img/hero-band-mobile.webp");
-    background-size:cover;
-    background-position:center top;
-    background-repeat:no-repeat;
+    background-image:url("/img/lib-ai-hero.webp");
+    background-position:center;
   }
 }
