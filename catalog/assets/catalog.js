@@ -127,6 +127,7 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     if(r.country_ar) meta.push(esc(r.country_ar));
     if(r.lang) meta.push(esc(r.lang_ar));
     if(sec) meta.push('<a href="'+ROOT+'/s/'+sec.slug+'.html">'+esc(sec.title)+'</a>');
+    if(r.peer_oa) meta.push('<span class="pill" title="محكم ومفتوح الوصول — متحقق من موقع المجلة">محكم مفتوح الوصول</span>');
     var linkHtml = r.url
       ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener nofollow" title="'+esc(r.url)+'">'+esc(srcLabel(r))+'</a>'
       : '<span>النص الكامل داخل المكتبة القانونية، بلا رابط خارجي</span>';
@@ -200,6 +201,16 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     fillSelect('fTag',tl.map(function(t){return [t,t+' ('+fmt(tags[t])+')'];}));
     if(el('fSec')) fillSelect('fSec',DATA.sections.map(function(s){return [s.key,fmt(s.n)+'. '+s.title];}),'كل الأقسام');
     if(el('fAud')) fillSelect('fAud',Object.keys(AUD).map(function(k){return [k,AUD[k].t];}),'كل الفئات');
+    // «محكم مفتوح الوصول»: الفلتر بيظهر بس لما يبقى فيه سجل متحقق واحد على الأقل
+    var peerN=RECS.filter(function(r){return r.peer_oa && (!SECKEY || r.sec===SECKEY);}).length;
+    var fb=document.querySelector('.filters');
+    if(fb && peerN && !el('fPeer')){
+      var sel=document.createElement('select');
+      sel.id='fPeer'; sel.setAttribute('aria-label','محكم مفتوح الوصول');
+      sel.innerHTML='<option value="">كل السجلات</option><option value="1">محكم مفتوح الوصول ('+fmt(peerN)+')</option>';
+      var rst=el('fReset');
+      if(rst && rst.parentNode===fb) fb.insertBefore(sel,rst); else fb.appendChild(sel);
+    }
   }
 
   function currentFilters(){
@@ -210,7 +221,8 @@ var ROOT = document.body.getAttribute('data-root') || '.';
       country:(el('fCountry')||{}).value||'',
       lang:(el('fLang')||{}).value||'',
       tag:(el('fTag')||{}).value||'',
-      aud:(el('fAud')||{}).value||''
+      aud:(el('fAud')||{}).value||'',
+      peer:(el('fPeer')||{}).value||''
     };
   }
   function matches(r,f){
@@ -221,6 +233,7 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     if(f.lang && r.lang!==f.lang) return false;
     if(f.tag && (r.tags||[]).indexOf(f.tag)===-1) return false;
     if(f.aud && AUD[f.aud] && AUD[f.aud].sec.indexOf(r.sec)===-1) return false;
+    if(f.peer && !r.peer_oa) return false;
     if(f.q){
       var q=f.q.trim().toLowerCase();
       if(q){
@@ -264,13 +277,13 @@ var ROOT = document.body.getAttribute('data-root') || '.';
   }
 
   function wire(){
-    ['fQ','fSec','fCost','fCountry','fLang','fTag','fAud'].forEach(function(id){
+    ['fQ','fSec','fCost','fCountry','fLang','fTag','fAud','fPeer'].forEach(function(id){
       var n=el(id); if(!n) return;
       n.addEventListener(id==='fQ'?'input':'change',renderList);
     });
     var b=el('fReset');
     if(b) b.addEventListener('click',function(){
-      ['fQ','fSec','fCost','fCountry','fLang','fTag','fAud'].forEach(function(id){var n=el(id); if(n) n.value='';});
+      ['fQ','fSec','fCost','fCountry','fLang','fTag','fAud','fPeer'].forEach(function(id){var n=el(id); if(n) n.value='';});
       renderList();
     });
   }

@@ -73,6 +73,10 @@ def cat_card(r):
     elif r.get('card_required') == 'no':
         badge += ('<span class="pill badge-nocard" title="مش بيطلب كارت" '
                   'aria-label="بلا كارت">بلا كارت</span>')
+    # «محكم مفتوح الوصول»: الوسم بيتحط بس للسجلات اللي موقعها نفسه قال الاتنين
+    if r.get('peer_oa'):
+        badge += ('<span class="pill" title="محكم ومفتوح الوصول — متحقق من موقع المجلة" '
+                  'aria-label="محكم مفتوح الوصول">محكم مفتوح الوصول</span>')
     if r.get('tier_kind') == 'trial':
         badge += ('<span class="pill badge-trial" title="تجربة مش خطة مجانية دائمة" '
                   'aria-label="تجربة">تجربة</span>')
