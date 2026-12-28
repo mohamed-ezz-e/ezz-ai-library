@@ -47,9 +47,22 @@ def main(root, argv):
             fails.append('%s: الملف مش موجود' % f)
             continue
         if full.lower().endswith('.pdf'):
+            # pdftotext مش مضمون إنه متاح (runners بتاعت GitHub Actions مافهاش
+            # poppler افتراضيًا). قبل كده كان الفشل بيقول «مفيهوش الاسم/الرابط»
+            # وإحنا أصلًا مقدرناش نقرا الملف — تشخيص غلط بيوقف النشر كله.
             import subprocess
+            txt = ''
             try:
-                txt = subprocess.run(['pdftotext', full, '-'], capture_output=True, text=True, timeout=20).stdout
+                r = subprocess.run(['pdftotext', full, '-'], capture_output=True, text=True, timeout=20)
+                txt = r.stdout or ''
+            except FileNotFoundError:
+                raw = open(full, 'rb').read()
+                if b'ezz-library.pages.dev' in raw:
+                    txt = 'ezz-library.pages.dev'
+                else:
+                    fails.append('%s: تعذّر قراءة الـPDF (pdftotext مش متاح) — '
+                                 'الختم مش متحقق، ثبّت poppler-utils' % p.get('id'))
+                    continue
             except Exception:
                 txt = ''
         else:
