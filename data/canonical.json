@@ -86650,7 +86650,7 @@
      "lang": "en",
      "type": "مرجع",
      "cost": "free",
-     "checked": "2026-12-27",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "source_url": "https://www.who.int/health-topics/disability",
@@ -86677,7 +86677,11 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true
-     }
+     },
+     "cost_source": "https://www.who.int/health-topics/disability",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "المحتوى نفسه مقروء على الصفحة (نص Overview كامل)"
     }
    },
    "links": [
@@ -86704,7 +86708,7 @@
      "lang": "en",
      "type": "مرجع",
      "cost": "free",
-     "checked": "2026-12-27",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "source_url": "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
@@ -86731,7 +86735,11 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true
-     }
+     },
+     "cost_source": "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "صحيفة الحقائق كاملة على الصفحة (Key facts + الأسباب)"
     }
    },
    "links": [
@@ -86758,7 +86766,7 @@
      "lang": "en",
      "type": "مرجع",
      "cost": "free",
-     "checked": "2026-12-27",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "source_url": "https://social.desa.un.org/issues/disability",
@@ -86785,7 +86793,11 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true
-     }
+     },
+     "cost_source": "https://social.desa.un.org/issues/disability",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "نص صفحة البرنامج نفسه مقروء"
     }
    },
    "links": [
@@ -86805,17 +86817,17 @@
      "sub": "مصادر القسم",
      "name": "الاتفاقية الدولية لحقوق الأشخاص ذوي الإعاقة (CRPD) — النص",
      "en": "UN CRPD — Convention text",
-     "url": "https://social.desa.un.org/issues/disability/crpd/convention-on-the-rights-of-persons-with-disabilities-crpd",
-     "desc": "النص الكامل للاتفاقية الدولية لحقوق الأشخاص ذوي الإعاقة على موقع الأمم المتحدة. المرجع الأول لأي عمل تشريعي أو حقوقي في المجال.",
+     "url": "https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-persons-disabilities",
+     "desc": "النص الكامل للاتفاقية الدولية لحقوق الأشخاص ذوي الإعاقة (CRPD) على موقع مفوضية الأمم المتحدة لحقوق الإنسان — الأربعة والخمسون مادة كاملة بالنص الرسمي، مش صفحة تعريفية.",
      "notes": "اتفتحت وتحققت ٢٧ ديسمبر ٢٠٢٦: 200 على HTTPS بعد تحويل من مسار un.org القديم.",
      "country": "global",
      "lang": "en",
      "type": "مرجع",
      "cost": "free",
-     "checked": "2026-12-27",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
-     "source_url": "https://social.desa.un.org/issues/disability/crpd/convention-on-the-rights-of-persons-with-disabilities-crpd",
+     "source_url": "https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-persons-disabilities",
      "license": "external-link",
      "title": "UN CRPD — full text",
      "cost_ar": "مجاني",
@@ -86839,7 +86851,12 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true
-     }
+     },
+     "cost_source": "https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-persons-disabilities",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "النص الكامل (٥٤ مادة) مقروء على صفحة OHCHR — ٨٠ إشارة لمادة في نص الصفحة",
+     "cost_basis": "open_access_observed"
     }
    },
    "links": [
@@ -86866,7 +86883,7 @@
      "lang": "en",
      "type": "أداة",
      "cost": "free",
-     "checked": "2026-12-27",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "source_url": "https://github.com/dequelabs/axe-core/blob/develop/LICENSE",
@@ -86895,7 +86912,11 @@
       "number_matched": true
      },
      "license_url": "https://github.com/dequelabs/axe-core/blob/develop/LICENSE",
-     "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: MPL-2.0 — ملف الترخيص: https://github.com/dequelabs/axe-core/blob/develop/LICENSE"
+     "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: MPL-2.0 — ملف الترخيص: https://github.com/dequelabs/axe-core/blob/develop/LICENSE",
+     "cost_source": "https://github.com/dequelabs/axe-core",
+     "cost_class": "open_source",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "ترخيص MPL-2.0 معلن على صفحة المشروع"
     }
    },
    "links": [
@@ -86921,8 +86942,8 @@
      "country": "global",
      "lang": "en",
      "type": "مرجع",
-     "cost": "free",
-     "checked": "2026-12-27",
+     "cost": "unknown",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "source_url": "https://nvd.nist.gov/",
@@ -86949,7 +86970,11 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true
-     }
+     },
+     "cost_source": "https://nvd.nist.gov/",
+     "cost_class": "unknown",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "بوابة بحث: ١٠١٠ حرف بس، سجلات CVE ورا البحث"
     }
    },
    "links": [
@@ -86975,8 +87000,8 @@
      "country": "global",
      "lang": "en",
      "type": "مرجع",
-     "cost": "free",
-     "checked": "2026-12-27",
+     "cost": "unknown",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "source_url": "https://csrc.nist.gov/",
@@ -87003,7 +87028,11 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true
-     }
+     },
+     "cost_source": "https://csrc.nist.gov/",
+     "cost_class": "unknown",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "بوابة: قائمة روابط مميزة، المنشورات ورا روابط"
     }
    },
    "links": [
@@ -87030,7 +87059,7 @@
      "lang": "en",
      "type": "أداة",
      "cost": "free",
-     "checked": "2026-12-27",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "source_url": "https://github.com/pa11y/pa11y/blob/main/LICENSE",
@@ -87059,7 +87088,11 @@
       "number_matched": true
      },
      "license_url": "https://github.com/pa11y/pa11y/blob/main/LICENSE",
-     "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: LGPL-3.0 — ملف الترخيص: https://github.com/pa11y/pa11y/blob/main/LICENSE"
+     "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: LGPL-3.0 — ملف الترخيص: https://github.com/pa11y/pa11y/blob/main/LICENSE",
+     "cost_source": "https://github.com/pa11y/pa11y",
+     "cost_class": "open_source",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "ترخيص LGPL معلن على صفحة المشروع"
     }
    },
    "links": [
@@ -87086,7 +87119,7 @@
      "lang": "en",
      "type": "مرجع",
      "cost": "free",
-     "checked": "2026-12-27",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "source_url": "https://github.com/OWASP/CheatSheetSeries/blob/master/LICENSE.md",
@@ -87115,7 +87148,11 @@
       "number_matched": true
      },
      "license_url": "https://github.com/OWASP/CheatSheetSeries/blob/master/LICENSE.md",
-     "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: CC-BY-SA-4.0 — ملف الترخيص: https://github.com/OWASP/CheatSheetSeries/blob/master/LICENSE.md"
+     "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: CC-BY-SA-4.0 — ملف الترخيص: https://github.com/OWASP/CheatSheetSeries/blob/master/LICENSE.md",
+     "cost_source": "https://github.com/OWASP/CheatSheetSeries",
+     "cost_class": "open_source",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "ترخيص CC-BY-SA معلن على صفحة المشروع"
     }
    },
    "links": [
@@ -87142,7 +87179,7 @@
      "lang": "en",
      "type": "مرجع",
      "cost": "free",
-     "checked": "2026-12-27",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "title": "UNESCO inclusive education",
@@ -87171,7 +87208,11 @@
       "source_opened": true,
       "number_matched": true
      },
-     "source_kind": "official-site-link"
+     "source_kind": "official-site-link",
+     "cost_source": "https://www.unesco.org/en/inclusion-education",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "محتوى الصفحة مقروء بلا تسجيل"
     }
    },
    "links": [
@@ -87198,7 +87239,7 @@
      "lang": "en",
      "type": "مرجع",
      "cost": "free",
-     "checked": "2026-12-27",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "title": "World Bank disability inclusion",
@@ -87221,12 +87262,16 @@
      "source_url": "https://www.worldbank.org/en/topic/disability",
      "license": "unrecorded",
      "license_note": "الصفحة الرسمية مش بتذكر ترخيص صريح — مسجّل unrecorded ومش مخمّن.",
-     "reviewed_at": "2026-12-28",
+     "reviewed_at": "2026-12-27",
      "reviewed_by": "audit-agent 2026-12-27",
      "review_checks": {
       "source_opened": true,
       "number_matched": true
-     }
+     },
+     "cost_source": "https://www.worldbank.org/en/topic/disability",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "محتوى الصفحة مقروء (٢٠ ألف حرف)"
     }
    },
    "links": [
@@ -87253,7 +87298,7 @@
      "lang": "en",
      "type": "مرجع",
      "cost": "free",
-     "checked": "2026-12-27",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "title": "WHO assistive technology",
@@ -87276,12 +87321,16 @@
      "source_url": "https://www.who.int/health-topics/assistive-technology",
      "license": "unrecorded",
      "license_note": "الصفحة الرسمية مش بتذكر ترخيص صريح — مسجّل unrecorded ومش مخمّن.",
-     "reviewed_at": "2026-12-28",
+     "reviewed_at": "2026-12-27",
      "reviewed_by": "audit-agent 2026-12-27",
      "review_checks": {
       "source_opened": true,
       "number_matched": true
-     }
+     },
+     "cost_source": "https://www.who.int/health-topics/assistive-technology",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "محتوى الصفحة مقروء بلا تسجيل"
     }
    },
    "links": [
@@ -87308,7 +87357,7 @@
      "lang": "en",
      "type": "منصة",
      "cost": "free",
-     "checked": "2026-12-27",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "title": "WHO careers",
@@ -87331,12 +87380,16 @@
      "source_url": "https://www.who.int/careers",
      "license": "unrecorded",
      "license_note": "الصفحة الرسمية مش بتذكر ترخيص صريح — مسجّل unrecorded ومش مخمّن.",
-     "reviewed_at": "2026-12-28",
+     "reviewed_at": "2026-12-27",
      "reviewed_by": "audit-agent 2026-12-27",
      "review_checks": {
       "source_opened": true,
       "number_matched": true
-     }
+     },
+     "cost_source": "https://www.who.int/careers",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "محتوى صفحة التوظيف مقروء (١١ ألف حرف)"
     }
    },
    "links": [
@@ -87362,8 +87415,8 @@
      "country": "global",
      "lang": "en",
      "type": "منصة",
-     "cost": "free",
-     "checked": "2026-12-27",
+     "cost": "unknown",
+     "checked": "2026-12-28",
      "link": "works",
      "tier": "verified",
      "title": "UNESCO careers",
@@ -87386,12 +87439,16 @@
      "source_url": "https://www.unesco.org/en/careers",
      "license": "unrecorded",
      "license_note": "الصفحة الرسمية مش بتذكر ترخيص صريح — مسجّل unrecorded ومش مخمّن.",
-     "reviewed_at": "2026-12-28",
+     "reviewed_at": "2026-12-27",
      "reviewed_by": "audit-agent 2026-12-27",
      "review_checks": {
       "source_opened": true,
       "number_matched": true
-     }
+     },
+     "cost_source": "https://www.unesco.org/en/careers",
+     "cost_class": "unknown",
+     "cost_checked": "2026-12-28",
+     "cost_evidence": "صفحة هبوط ١٤٦٠ حرف — الوظائف ورا روابط"
     }
    },
    "links": [
