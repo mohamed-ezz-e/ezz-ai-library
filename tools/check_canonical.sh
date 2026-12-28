@@ -110,3 +110,9 @@ python3 tools/sync_count_lines.py --check
 # 21) الملفات المشتقة: قائمة صفحات السجلات · sitemap · stats · resources · canonical
 #     (٢٨ ديسمبر ٢٠٢٦: الداتا اتغيّرت و٣ ملفات مشتقة فضلت قديمة فوقّفت النشر)
 python3 tools/check_derived.py
+
+# الصفحات الوظيفية لازم تبقى noindex (وبالتالي بره الـsitemap)
+python3 tools/gen_noindex.py . --check
+
+# البيانات المنظمة: كل صفحة محتوى عندها JSON-LD بنوعها من خريطة المسار
+python3 tools/gen_schema.py . --check

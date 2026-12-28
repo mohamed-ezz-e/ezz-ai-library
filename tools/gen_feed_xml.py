@@ -23,8 +23,22 @@ def esc(s):
     return html.escape((s or '').strip(), quote=True)
 
 def short(s, n=180):
+    """قص عند آخر نهاية جملة قبل الحد — مش عند الحرف رقم n.
+
+    القص عند الحرف كان بيطلّع «أدوات تحليل. تحميل…» و«في ٦٧…»: جملة مقطوعة في
+    نص كلمة (٢٨ ديسمبر ٢٠٢٦). القاعدة: آخر نقطة/استفهام قبل الحد، ولو مفيش
+    جملة كاملة، آخر مسافة — ومن غير «…» لو النص كله اتقص عند جملة كاملة.
+    """
     s = (s or '').strip()
-    return s if len(s) <= n else s[:n].rsplit(' ', 1)[0] + '…'
+    if len(s) <= n:
+        return s
+    cut = s[:n]
+    best = max(cut.rfind('.'), cut.rfind('!'), cut.rfind('?'),
+               cut.rfind('؟'), cut.rfind('۔'))
+    if best >= int(n * 0.4):
+        return cut[:best + 1].strip()
+    sp = cut.rfind(' ')
+    return (cut[:sp] if sp > 0 else cut).rstrip(' ،,') + '…'
 
 def iso_to_rfc(date_str):
     try:

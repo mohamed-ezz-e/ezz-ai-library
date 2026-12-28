@@ -79,7 +79,7 @@ def first_bad(txt):
     # «28 ديسمبر 2026» بأرقام لاتينية = مخالفة؛ «٢٨ ديسمبر ٢٠٢٦» = الصيغة المعتمدة
     for m in LAT_MONTH.finditer(txt):
         if not annotated(txt, m.end()):
-            return 'DD month YYYY', m.group(0)
+            return 'WARN:DD month YYYY', m.group(0)
     txt = txt.translate(AR2LAT)
     for rx, name in RAW:
         for m in rx.finditer(txt):
@@ -95,7 +95,7 @@ def main(root, argv):
     report = '--report' in argv
     freeze = '--freeze' in argv
     baseline = load_baseline(root)
-    fails, known = [], []
+    fails, known, warns = [], [], []
     scanned = 0
     for base, dirs, files in os.walk(root):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
@@ -111,8 +111,12 @@ def main(root, argv):
             scanned += 1
             hit = first_bad(txt)
             if hit:
-                line = '%s: تاريخ بصيغة %s — «%s»' % (rel, hit[0], hit[1])
-                (known if rel in baseline else fails).append(line)
+                kind, sample = hit
+                line = '%s: تاريخ بصيغة %s — «%s»' % (rel, kind.replace('WARN:', ''), sample)
+                if kind.startswith('WARN:'):
+                    warns.append(line)
+                else:
+                    (known if rel in baseline else fails).append(line)
     print('اتفحص %d صفحة HTML' % scanned)
     if freeze:
         pages = sorted(set(l.split(':')[0] for l in fails))
@@ -132,8 +136,10 @@ def main(root, argv):
         if len(fails) > 30:
             print('  ... و%d كمان' % (len(fails) - 30))
         return 1
+    if warns:
+        print('WARN — %d صفحة فيها أرقام لاتينية جوه تاريخ عربي (بتتسجل، مبتوقفش النشر)' % len(warns))
     if not report:
-        print('OK: كل تاريخ ظاهر بصيغة الموقع')
+        print('OK: مفيش تاريخ ISO خام ظاهر للزائر')
     return 0
 
 

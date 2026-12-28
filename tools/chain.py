@@ -80,7 +80,6 @@ STEPS = [
     ['python3', 'tools/apply_i18n.py', '.', '--check'],
     ['python3', 'tools/apply_ezzbot.py', '.'],
     ['python3', 'tools/apply_ezzbot.py', '.', '--check'],
-    ['python3', 'tools/version_assets.py', '.'],
     ['python3', 'tools/add_follow_block.py'],
     ['python3', 'tools/add_pwa.py'],  # manifest + apple-touch + /pwa.js على كل صفحة (بعد المولّدات)
     ['python3', 'tools/check_endpoints.py', '.'],  # المساعد لازم يمر على /api/ask — يفشل بدل ما يرجع للرابط القديم
@@ -98,6 +97,12 @@ STEPS = [
     # تاريخ ظاهر باللاتيني في صفحة مولّدة = فشل بوابة الصيغة. الترجمة هنا قبل
     # page_dates/gen_sitemap عشان بصمة الصفحة تتحسب بعد آخر تعديل عليها، والبوابة
     # في الآخر تفشل بدل ما المخرج يبوظ بصمت (٢٨ ديسمبر: ٤٠ صفحة رجعت لاتيني).
+    # noindex للصفحات الوظيفية (بحث · مفضلة · أخطاء · تفويض · مسودة محلية)
+    # قبل gen_sitemap عشان تخرج منه أوتوماتيك.
+    ['python3', 'tools/gen_noindex.py', '.'],
+    # بيانات منظمة (JSON-LD) لكل صفحة محتوى من خريطة المسار — بعد مولّدات
+    # الصفحات وقبل تواريخ الصفحات.
+    ['python3', 'tools/gen_schema.py', '.'],
     ['python3', 'tools/localize_dates.py', '.'],
     ['python3', 'tools/page_dates.py'],
     ['python3', 'tools/gen_sitemap.py'],
@@ -120,8 +125,10 @@ STEPS = [
     # صفحة الأرقام الشفافة: كل رقم من data/stats.json ومعه ملفه
     ['python3', 'tools/gen_numbers.py'],
     ['python3', 'tools/gen_numbers.py', '--check'],
-    ['python3', 'tools/check_date_formats.py', '.'],  # بوابة: أي تاريخ لاتيني ظاهر = فشل
+    # نسخ الأصول في الآخر خالص: أي مولّد بعدها بيمسح ?v= من الصفحات
+    ['python3', 'tools/version_assets.py', '.'],
     ['python3', 'tools/version_assets.py', '.', '--check'],
+    ['python3', 'tools/check_date_formats.py', '.'],  # بوابة: أي تاريخ لاتيني ظاهر = فشل
     # فهرس البحث (data/sa-index.json) بقى جزء من السلسلة: كان بيتشغّل بالإيد،
     # ففضل ٧٨١/٦٠ والصفحة بتعلن أرقام قديمة (اتكشف ٢٨ ديسمبر مع الهوية ٣.٠).
     ['python3', 'tools/gen_sa_index.py'],
