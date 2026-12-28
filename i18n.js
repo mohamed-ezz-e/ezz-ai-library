@@ -107,6 +107,23 @@
       else if (/[<&]/.test(v)) el.innerHTML = v;
       else el.textContent = v;
     });
+    // اسم واحد مرة واحدة: العنوان الفرعي الإنجليزي مخفي في الوضعين (JS، مش CSS
+    // بس — القاعدة كانت بتتغلّب في بعض الصفحات).
+    [].slice.call(document.querySelectorAll('.h1en')).forEach(function (e) {
+      e.style.display = 'none';
+      e.setAttribute('aria-hidden', 'true');
+    });
+    // شريط «أدوات العرض» بيتبني من a11y.js بنص عربي ثابت — نترجمه هنا.
+    // a11y.js بيبني الزر بعد i18n في بعض الصفحات — فبنعيد المحاولة بعد البناء.
+    var _a11y = function () {
+      [].slice.call(document.querySelectorAll('.a11y-toggle')).forEach(function (e) {
+        e.textContent = en ? 'Display tools' : 'أدوات العرض';
+      });
+      [].slice.call(document.querySelectorAll('.h1en')).forEach(function (e) {
+        e.style.display = 'none'; e.setAttribute('aria-hidden', 'true');
+      });
+    };
+    _a11y(); setTimeout(_a11y, 300); setTimeout(_a11y, 1200);
     var btn = document.getElementById('langBtn');
     if (btn) btn.textContent = en ? 'ع' : 'EN';
   }
