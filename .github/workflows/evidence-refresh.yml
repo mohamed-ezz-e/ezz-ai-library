@@ -42,9 +42,21 @@ jobs:
           python3 tools/archive_evidence.py . --report
           python3 tools/license_probe.py . --report
 
+      # السجلات المعلّمة (رابط متوقف/محتاج مراجعة/إعادة فحص) بتيجي الأول:
+      # دي اللي الزائر بيشوفها مكسورة، وماينفعش تستنى دورها في الطابور.
+      - name: دفعة السجلات المعلّمة (Wayback) — أولوية
+        continue-on-error: true
+        run: python3 tools/archive_evidence.py . --flagged --limit 60 --delay 1.5
+
       - name: دفعة دليل التحقق (Wayback)
         continue-on-error: true
         run: python3 tools/archive_evidence.py . --limit "${{ inputs.limit || '200' }}" --delay 1.2
+
+      # الدليل المتحقق بيتنقل لزر «نسخة مؤرشفة» على البطاقة قبل ما الملف يتحفظ،
+      # فالـartifact بيطلع جاهز للدمج من غير خطوة زيادة.
+      - name: جسر الدليل إلى زر النسخة المؤرشفة
+        continue-on-error: true
+        run: python3 tools/link_archive_evidence.py .
 
       - name: دفعة الترخيص (GitHub API)
         continue-on-error: true
@@ -62,6 +74,8 @@ jobs:
           path: |
             data/canonical.json
             data/studies_verify.json
+            resources.json
+            catalog/data/catalog.json
           if-no-files-found: ignore
           retention-days: 14
 
