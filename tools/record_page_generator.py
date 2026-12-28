@@ -164,6 +164,18 @@ def page(rid, v, sec_ar, sec_slug, related):
     if is_book and v.get('source_url'):
         src_dom = re.sub(r'^https?://', '', v['source_url']).split('/')[0]
         rows.append(('المصدر', esc(src_dom)))
+    # مصدر المجانية: الصفحة اللي قريت منها إن المورد مجاني — مش تخمين.
+    # بيظهر بس لما السجل مجاني/مجاني جزئيًا وفيه رابط مصدر مقروء.
+    if cost in ('free','free_partial'):
+        _src = v.get('source_url') or v.get('evidence_url') or ''
+        if _src.startswith('http'):
+            _dom = re.sub(r'^https?://', '', _src).split('/')[0]
+            _when = v.get('cost_checked') or checked
+            _label = ('<a href="%s" target="_blank" rel="nofollow noopener">%s</a>'
+                      % (esc(_src), esc(_dom)))
+            if _when:
+                _label += ' — مقروء في %s' % ardate(_when)
+            rows.append(('مصدر المجانية', _label))
     if checked: rows.append(('تاريخ آخر فحص للرابط',ardate(checked)))
     facts=''.join(f'<dt>{k}</dt><dd>{v2}</dd>' for k,v2 in rows)
     if is_book:
