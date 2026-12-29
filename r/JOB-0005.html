@@ -134,6 +134,19 @@ footer{border-top:1px solid rgba(200,164,92,.25);margin-top:40px;padding-top:16p
 <script src="/pwa.js?v=790ef740" defer></script>
 <script src="/a11y.js?v=ce82c7a0" defer></script>
 <script src="../count.js?v=d734c5bd" defer></script>
+<script>
+(function(){
+  var bar=document.querySelector('.a11y'); if(!bar) return;
+  function pad(){
+    var need=Math.round(bar.getBoundingClientRect().height)+24;
+    var cur=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
+    if(need>cur) document.body.style.paddingBottom=need+'px';
+  }
+  pad();
+  window.addEventListener('resize',pad);
+  window.addEventListener('load',pad);
+})();
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",

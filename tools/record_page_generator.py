@@ -341,6 +341,24 @@ def page(rid, v, sec_ar, sec_slug, related):
 <script src="/pwa.js" defer></script>
 <script src="/a11y.js" defer></script>
 <script src="../count.js" defer></script>
+<!-- شريط «أدوات العرض» ثابت فوق المحتوى (في a11y.js: .a11y ثابت تحت بـposition: fixed).
+     من غير مساحة تحته، آخر صف في الجدول بيتخفي وراه على الموبايل: القياس على
+     ٣٩٠px (٢٩ ديسمبر) كان الصف عند ٧٨٢-٨١٢ والشريط عند ٧٩١-٨٣٩ = تقاطع ٢١ بكسل.
+     بنقيس ارتفاع الشريط من الـDOM مش رقم ثابت، عشان لو الشريط اتغيّر بكره
+     المساحة تفضل صح؛ وبناخد الأكبر من الـpadding الموجود عشان ما نلغيش تنسيقًا. -->
+<script>
+(function(){{
+  var bar=document.querySelector('.a11y'); if(!bar) return;
+  function pad(){{
+    var need=Math.round(bar.getBoundingClientRect().height)+24;
+    var cur=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
+    if(need>cur) document.body.style.paddingBottom=need+'px';
+  }}
+  pad();
+  window.addEventListener('resize',pad);
+  window.addEventListener('load',pad);
+}})();
+</script>
 <script type="application/ld+json">
 {json.dumps(ld,ensure_ascii=False,indent=1)}
 </script>
