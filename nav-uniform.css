@@ -57,8 +57,10 @@
   .nav .nav-more.is-open .nav-more-panel { display: block; }
   .hdr-actions .icon-btn {
     background: transparent;
-    color: inherit;
+    color: #fff;
     border: 1px solid rgba(255, 255, 255, .28);
     border-radius: 8px;
+    font-size: 18px;
+    line-height: 1;
   }
 }
