@@ -13,6 +13,18 @@
     srv: [['sub', 'القسم'], ['cat', 'التصنيف'], ['aud', 'الجمهور']]
   };
   var SRC = { res: 'resources', opp: 'opps', srv: 'services' };
+  // قاموس مرادفات عربي (٢٩ ديسمبر). كل مدخل: الكلمة اللي الزائر بيكتبها -> كل الصيغ
+  // اللي بتعنيلها في المكتبة. القاعدة: أي صيغة تطابق = الكلمة اتطابقت.
+  var SYN = {
+    'ماجستير': ['ماجستير', 'ماستر', 'ماجيستير', 'دراسات عليا', 'postgraduate', 'master'],
+    'منحة': ['منحة', 'منح', 'بعثة', 'بعثات', 'تمويل', 'scholarship', 'scholarships'],
+    'بديل': ['بديل', 'بدائل', 'عوض', 'alternative', 'alternatives'],
+    'كورس': ['كورس', 'كورسات', 'دورة', 'دورات', 'تدريب', 'course', 'courses'],
+    'فيديو': ['فيديو', 'مونتاج', 'تحرير', 'video'],
+    'صورة': ['صورة', 'صور', 'تصميم', 'image', 'images'],
+    'وظيفة': ['وظيفة', 'وظائف', 'شغل', 'توظيف', 'job', 'jobs'],
+    'قانون': ['قانون', 'قوانين', 'تشريع', 'لائحة', 'law', 'laws']
+  };
   var $ = function (id) { return document.getElementById(id); };
   function val(v) { return Array.isArray(v) ? v.map(String) : (v === undefined || v === null || v === '' ? [] : [String(v)]); }
   function lbl(k, v) { return (LAB[k] && LAB[k][v]) || v; }
@@ -53,7 +65,21 @@
     var i;
     for (i = 0; i < PQ.phrases.length; i++) if (r._norm.indexOf(PQ.phrases[i]) < 0) return false;
     for (i = 0; i < PQ.neg.length; i++) if (r._norm.indexOf(PQ.neg[i]) > -1) return false;
-    if (PQ.words.length && !AR.match(r._hay, PQ.words.join(' '))) return false;
+    // (٢٩ ديسمبر) كان بيطالب بكل الكلمات في نفس السجل، فـ«بديل الفوتوشوب» بيرجع صفر
+    // حتى لو فيه سجل بيقول «بديل». الصح: أي كلمة تكفي، والترتيب بعدد الكلمات المطابقة.
+    if (PQ.words.length) {
+      var hit = 0, w, k, forms, ok;
+      for (w = 0; w < PQ.words.length; w++) {
+        forms = SYN[PQ.words[w]] || [PQ.words[w]];
+        ok = false;
+        for (k = 0; k < forms.length; k++) {
+          if (AR.match(r._hay, forms[k])) { ok = true; break; }
+        }
+        if (ok) hit++;
+      }
+      if (!hit) return false;
+      r._hits = hit;
+    }
     return true;
   }
   function passFacets(r, skip) {
@@ -68,7 +94,11 @@
     }
     return true;
   }
-  function score(r) { return PQ.words.length ? AR.score(r.n || '', r._hay, PQ.words.join(' ')) : (r.hot === '1' ? 2 : 1); }
+  function score(r) {
+    if (!PQ.words.length) return r.hot === '1' ? 2 : 1;
+    // الأولوية لعدد الكلمات المطابقة، وبعدها جودة المطابقة (الاسم قبل الوصف)
+    return (r._hits || 0) * 1000 + AR.score(r.n || '', r._hay, PQ.words.join(' '));
+  }
   function rows() { return DATA[SRC[ST.tab]]; }
   function filtered(skip) { return rows().filter(function (r) { return passQ(r) && passFacets(r, skip); }); }
 

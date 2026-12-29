@@ -43,8 +43,26 @@ def main():
         print('CANNOT MEASURE: stats.json مالوش breakdown/opps')
         sys.exit(3)
 
+    # (٢٩ ديسمبر) الفهرس بقى يغطي المكتبة الرئيسية + سجلات الفهرس الشامل اللي مش في
+    # المكتبة (الوصف والوسوم دخلوا، والـ٥٥٣ سجل اللي كان البحث مش شايفهم اتضافوا).
+    # المتوقع = موارد المكتبة + سجلات canonical اللي مش موجودة فيها.
+    extra = 0
+    try:
+        canon = load(root, 'data/canonical.json')
+        names = {str(r.get('n') or '').strip() for r in (res.get('resources') or [])}
+        urls = {str(r.get('u') or '').rstrip('/').lower() for r in (res.get('resources') or [])}
+        for e in canon.get('entries', []):
+            rec = e.get('views', {}).get('catalog') or {}
+            nm = str(rec.get('name') or '').strip()
+            u = str(rec.get('source_url') or rec.get('url') or '').rstrip('/').lower()
+            if nm and nm not in names and (u not in urls if u else True):
+                extra += 1
+    except SystemExit:
+        raise
+    except Exception:
+        extra = 0
     want = {
-        'resources': (len(res.get('resources') or []), len(idx.get('resources') or [])),
+        'resources': (len(res.get('resources') or []) + extra, len(idx.get('resources') or [])),
         'opps': (opps_stats, len(idx.get('opps') or [])),
         'services': (len((life.get('services') if isinstance(life, dict) else life) or []),
                      len(idx.get('services') or [])),

@@ -24,6 +24,36 @@ def ar(o, k):
 
 def main():
     R = json.load(open('resources.json'))
+    # (٢٩ ديسمبر) المكتبة الرئيسية ٧٩٠ سجل، والفهرس الشامل ١٣٤٢. البحث كان شايف
+    # المكتبة بس، فـ٥٥٣ سجل موجودين على الموقع ومش موجودين في البحث. القاعدة الجديدة:
+    # البحث يشوف كل سجل في الفهرس الشامل. السجل اللي مش في المكتبة بيتعلّم cat='1'
+    # ورابطه صفحته /r/<id> بدل الرابط الخارجي.
+    cat_records = []
+    try:
+        _c = json.load(open('data/canonical.json', encoding='utf-8'))
+        _res_urls = {str(r.get('u') or '').rstrip('/').lower() for r in R['resources']}
+        _res_names = {str(r.get('n') or '').strip() for r in R['resources']}
+        for _e in _c.get('entries', []):
+            _r = _e.get('views', {}).get('catalog') or {}
+            _u = str(_r.get('source_url') or _r.get('url') or '').rstrip('/').lower()
+            _nm = str(_r.get('name') or '').strip()
+            if not _nm or _nm in _res_names or (_u and _u in _res_urls):
+                continue
+            cat_records.append({
+                'id': _e['eid'], 'n': _nm, 'e': _r.get('en') or '',
+                's': (_r.get('sec') or '').lower(), 'c': _r.get('sub') or '',
+                't': _r.get('type') or '', 'l': lang3(_r.get('lang_ar') or _r.get('lang')),
+                'f': _r.get('cost_ar') or '', 'hot': '0',
+                'ar': '1' if _r.get('status3') == 'works' else '0',
+                'v': (_r.get('checked') or '')[:10],
+                'u': '/r/%s' % _e['eid'],
+                'd': (_r.get('desc') or '')[:400],
+                'tags': _r.get('tags') or [],
+                'cat': '1',
+            })
+    except Exception:
+        cat_records = []
+
     # (٢٩ ديسمبر) الوصف والوسوم كانوا بره الفهرس، فبحث «بديل الفوتوشوب» كان بيرجع صفر
     # حتى لو الوصف بيقول «بديل». بنجيب الوسوم من canonical بمطابقة الرابط، والوصف من
     # resources.json نفسه.
@@ -85,6 +115,7 @@ def main():
               'kinds': {'job': 'وظيفة', 'course': 'دورة', 'scholarship': 'منحة', 'internship': 'تدريب', 'fellowship': 'زمالة'},
               'statuses': {'open': 'مفتوح', 'upcoming': 'قريبًا', 'pending': 'قيد المراجعة', 'closed': 'مغلق', 'archived': 'مؤرشف'},
               'modes': {'onsite': 'حضوري', 'online': 'أونلاين', 'remote': 'عن بعد'}}
+    res = res + cat_records
     out = {'meta': {'generated': TODAY.isoformat(),
                     'counts': {'resources': len(res), 'opps': len(opps), 'services': len(sv)},
                     'labels': labels},
