@@ -27,10 +27,14 @@ for p in sorted(ROOT.rglob('*.html')):
     if not m:
         skipped.append(str(p)); continue
     inner = m.group(2)
+    # الرابط النظيف هو الصح: /lit مش /lit/index.html — التاني كان بيعدّي 308 لـ/lit/
+    # اللي كان بيرجّع الصفحة القديمة (من غير شل). اتصلّح ٢٩ ديسمبر.
     if 'lit/index.html' in inner:
+        fixed = src.replace(m.group(0), m.group(1) + inner.replace('lit/index.html', 'lit') + m.group(3))
+        p.write_text(fixed, encoding='utf-8')
         already.append(str(p)); continue
     rel = '../' * (len(p.parts) - 1)
-    new_a = '<a href="%slit/index.html" data-i18n="navLit">مكتبة الأدب</a>' % rel
+    new_a = '<a href="%slit" data-i18n="navLit">مكتبة الأدب</a>' % rel
     # مش بنستخدم MORE_RE: \bnav-more\b بيطابق «nav-more-panel» كمان، فاللينك كان
     # بينزل جوّه لوحة «المزيد» المخفية (display:none) — قياس ٢٩ ديسمبر: عرض ٠×٠
     # على ٣٢٠ و٣٩٠ و١٢٨٠. الصح: بعد أول «المفضلة» في الشريط الظاهر.

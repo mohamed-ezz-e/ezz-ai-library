@@ -104,7 +104,7 @@ def data_lastmods(root):
         for sid, dates in by_lit.items():
             out['lit/s/%s.html' % sid] = max(dates)
         if by_lit:
-            out['lit/index.html'] = max(max(v) for v in by_lit.values())
+            out['lit.html'] = max(max(v) for v in by_lit.values())
     except Exception:
         pass
     return out

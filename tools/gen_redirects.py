@@ -35,6 +35,12 @@ def pages():
                 yield os.path.relpath(os.path.join(base, f), ROOT).replace(os.sep, '/')
 
 
+# مسارات مضمونة بالإيد: مجلد قديم بقى عنده صفحة في الجذر بنفس الاسم.
+# lit/index.html اتشال ٢٩ ديسمبر (كان بيخدم /lit/ بتصميم قديم من غير شل)،
+# فلازم /lit/ يوصل للصفحة الصح بدل 404.
+MANUAL = [('/lit/', '/lit')]
+
+
 def build():
     rules, seen = [], set()
     for rel in sorted(pages()):
@@ -48,6 +54,10 @@ def build():
             continue
         seen.add(src)
         rules.append('%s %s 301' % (src, dst))
+    for src, dst in MANUAL:
+        if src not in seen:
+            seen.add(src)
+            rules.append('%s %s 301' % (src, dst))
     if len(rules) > MAX_RULES:
         raise SystemExit('عدد التحويلات %d عدّى السقف الآمن %d — راجع الخريطة قبل النشر'
                          % (len(rules), MAX_RULES))

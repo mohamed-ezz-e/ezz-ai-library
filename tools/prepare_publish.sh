@@ -43,6 +43,10 @@ python3 tools/sync_free_basis.py .
 python3 tools/check_hero_images.py .
 # تحذير (مش فشل): تاريخ «آخر فحص للروابط» لكل مكتبة لو عدّى 7 أيام.
 python3 tools/check_library_check_dates.py .
+# رقم المصادر في هيرو كل مكتبة بيتحسب من الكروت نفسها، مش مكتوب بإيد.
+python3 tools/sync_lib_stats.py
+# بوابة هوية المكتبات الـ١٧: شل + هيرو + هيدر + رقمين مطابقين للكروت.
+gate "هوية المكتبات" python3 tools/check_library_shell.py
 # بوابة ختم التحميل: أي مسار تحميل جديد من غير ختم = FAIL (الـQR استثناء مسجّل).
 gate "ختم التحميل" python3 tools/check_download_stamps.py .
 # بوابة دليل التكلفة: دليل بلا مصدر = FAIL، ومصدر بلا تاريخ = FAIL.
