@@ -459,3 +459,15 @@ html[lang="en"] .fb-en{display:inline}
    اللغة نفسها مش متشالة: i18n.js و localStorage['ezz_lang'] زي ما هما،
    ولما الترجمة تخلص يرجع بكوميت واحد يشيل السطر ده. */
 #langBtn{display:none !important}
+
+/* تمرير أفقي على /catalog/s/* عند 320px — روابط طويلة في حقول النص (٢٩ ديسمبر ٢٠٢٦)
+   الكسر بيحصل بس عند ضيق المساحة، فمفيش أثر بصري على النصوص العربية العادية. */
+.rec-note,
+.rec-desc,
+.rec-meta,
+.rec-arch,
+.rec-arch a,
+.rec-arch small,
+.rec .more dd,
+.rec .more dt,
+.src-url { overflow-wrap: anywhere; }
