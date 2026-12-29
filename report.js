@@ -205,51 +205,8 @@
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = 'إرسال'; }
     }
-    if (okSent) return;
-
-    var type = (form.querySelector('input[name="type"]:checked') || {}).value || 'broken';
-    if (type !== 'broken' && type !== 'suggestion') type = 'broken';
-
-    var url = normalizeUrl(urlEl ? urlEl.value : '');
-    if (!url) { say('اكتب رابطًا صحيحًا يبدأ بـ https://'); if (urlEl) urlEl.focus(); return; }
-
-    var note = String((noteEl && noteEl.value) || '').trim().slice(0, 500);
-
-    if (btn) { btn.disabled = true; btn.textContent = 'جارٍ الإرسال…'; }
-    say('');
-    try {
-      var c = await getClient();
-      if (!c.auth.currentUser) {
-        say('مقدرناش نجهّز الإرسال من المتصفح ده. جرّب متصفح تاني أو اقفل مانع التتبّع.');
-        return;
-      }
-
-      var slot = await nextSlot(c, type);
-      if (slot.full) {
-        say('وصلت للحد الأقصى (' + MAX_PER_TYPE + ') من النوع ده من المتصفح ده. ابعتها من «اقترح موردًا» في المكتبة.');
-        return;
-      }
-      if (slot.prev) {
-        var prevData = slot.prev.data() || {};
-        var prevMs = prevData.createdAt && prevData.createdAt.toMillis ? prevData.createdAt.toMillis() : 0;
-        var left = prevMs + WAIT_MS - Date.now();
-        if (left > 0) {
-          say('قبلنا رسالتك السابقة قريب. تقدر تبعت تاني بعد ' + minsLeft(left) + '.');
-          return;
-        }
-      }
-
-      var uid = c.auth.currentUser.uid;
-      var payload = { type: type, url: url, note: note, createdAt: c.fs.serverTimestamp() };
-      var mail = String((mailEl && mailEl.value) || '').trim().slice(0, 120);
-      if (mail && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) payload.email = mail;
-      await c.fs.setDoc(c.fs.doc(c.db, 'reports', uid + '_' + type + '_' + slot.index), payload);
-      form.reset();
-      say('تم الإرسال. شكرًا — هنراجعه ونحدّث المكتبة.');
-    } catch (err) {
-      say('الإرسال ما نجحش. جرّب تاني بعد شوية.');
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = 'إرسال'; }
-    }
+    // المسار القديم (Firestore) اتشال ٢٩ ديسمبر: كان بيشتغل بعد فشل /api/report،
+    // بيكتب البلاغ في Firestore اللي محدش بيقراه، وبيقول للزائر «تم الإرسال» —
+    // يعني بلاغ بيضيع بصمت ورسالة نجاح كدب.
   });
 })();

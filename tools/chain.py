@@ -80,11 +80,17 @@ STEPS = [
     # صور الهيرو بعد كل المولّدات: gen_islamic/gen_lit/gen_life بيعيدوا بناء
     # صفحاتهم من غير رابط hero-images.css ولا كلاس lib-<slug>، فمن غير الخطوة
     # دي أي تشغيل للـchain بيكسر بوابة صور الهيرو (حصل ٢٨ ديسمبر).
+    # توحيد هوية المكتبات لازم بعد كل مولّد (gen_life/gen_islamic بيعيدوا بناء
+    # صفحاتهم من قوالب قديمة: هيرو مختلف، شريط ١١ عنصر بدل ١٤، ومفيش سطر تاريخ).
+    ['python3', 'tools/unify_library_shell.py'],
     ['python3', 'tools/apply_hero_images.py', '.'],
     # طبقة الهوية ٣.٠: نفس سبب hero-images — المولّدات بتعيد بناء الصفحات من
     # غير الرابط، فمن غير الخطوة دي أي run للـchain بيرجّع الهوية القديمة.
     ['python3', 'tools/apply_brand3.py', '.'],
     ['python3', 'tools/apply_brand3.py', '.', '--check'],
+    # أرقام الصفحات تاني بعد المولّدات: gen_islamic/gen_life بيرجّعوا الصفحات من
+    # غير stats.js، وsync_numbers اللي فوق بيشتغل قبلهم — فالنتيجة drift عند البوابة.
+    ['python3', 'tools/sync_numbers.py', '.'],
     ['python3', 'tools/check_page_shell.py', '.'],  # الهيرو جوه <html> مش فوقه
     ['python3', 'tools/apply_i18n.py', '.'],
     ['python3', 'tools/apply_i18n.py', '.', '--check'],
