@@ -133,7 +133,9 @@ def main(argv):
     for r in roots:
         if os.path.isdir(r):
             for base, dirs, names in os.walk(r):
-                dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'pagefind', 'tools', 'data')]
+                # data/ مقصود: ملفات HTML تحت data/downloads بتترفع للموقع وبتتخدم للزائر،
+                # فلو استثنيناها البوابة بتقول «سليم» وفيه صفحة منشورة مش مفحوصة.
+                dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'pagefind', 'tools')]
                 files += [os.path.join(base, n) for n in names if n.endswith('.html')]
         elif r.endswith('.html'):
             files.append(r)
