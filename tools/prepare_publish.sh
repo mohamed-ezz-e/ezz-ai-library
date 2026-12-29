@@ -50,6 +50,10 @@ python3 tools/sync_lib_stats.py
 # AI-0056/AI-0063: الداتا اتحدّثت والصفحة فضلت «مجانًا تمامًا»).
 python3 tools/record_page_generator.py
 # بوابة هوية المكتبات الـ١٧: شل + هيرو + هيدر + رقمين مطابقين للكروت.
+# أول بوابة: أي سكربت بيستخدم اسم مش معرّف هيفشل وقت التشغيل. الدرس (٢٩ ديسمبر):
+# _log استخدم ROOT مش معرّف -> NameError بعد إرسال البوست وقبل حفظ الحالة ->
+# البوست نزل 8 مرات. الحارس ده بيكشف النمط قبل ما يوصل للworkflow.
+gate "أسماء معرّفة" python3 tools/check_undefined_names.py
 gate "هوية المكتبات" python3 tools/check_library_shell.py
 # بوابة ختم التحميل: أي مسار تحميل جديد من غير ختم = FAIL (الـQR استثناء مسجّل).
 gate "ختم التحميل" python3 tools/check_download_stamps.py .
