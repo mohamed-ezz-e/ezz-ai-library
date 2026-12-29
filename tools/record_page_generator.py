@@ -14,6 +14,10 @@ def _arg(flag, default):
 CANON=_arg('--canon',CANON); PRI=_arg('--pri',PRI); OUT=_arg('--out',OUT)
 LIMIT=int(_arg('--limit','0') or 0)
 # جدول واحد: كود التكلفة -> اللابل العربي. أي كود مش هنا = فشل، مش لابل افتراضي.
+COST_STATE_AR = {'A': 'مجاني بالكامل', 'B': 'مجاني بدون تسجيل', 'C': 'مجاني مع تسجيل',
+                'D': 'مجاني بحدود', 'E': 'مفتوح المصدر', 'F': 'مفتوح الوصول',
+                'G': 'تجربة مجانية مؤقتة', 'H': 'مدفوع',
+                'U': 'السعر غير مؤكد — راجع الموقع'}
 COST_AR = {
     'free': 'مجاني',
     'free_partial': 'مجاني جزئيًا',
@@ -166,8 +170,10 @@ def page(rid, v, sec_ar, sec_slug, related):
     # قبل كده ١٦١ سجل كانوا بيقولوا حاجتين متضادتين: cost=free و cost_ar=«السعر غير معلن».
     # (٢٩ ديسمبر) «غير محسوم» لوحدها بتقرأ كأننا مش عارفين. الصياغة بتقول للزائر
     # إن ده احتياط مش جهل: «السعر غير مؤكد — راجع الموقع».
-    cost_ar=('السعر غير مؤكد — راجع الموقع' if v.get('cost_state') == 'U'
-             else COST_AR.get((v.get('cost') or 'unknown'), ''))
+    # (٢٩ ديسمبر) اللابل على /r/ بيطلع من cost_state — نفس حقل البطاقة، وإلا
+    # الزائر بيشوف رقمين متناقضين لنفس السجل (الكارت «مفتوح المصدر» والصفحة «مجاني»).
+    cost_ar=(COST_STATE_AR.get(v.get('cost_state'))
+             or COST_AR.get((v.get('cost') or 'unknown'), ''))
     cost=v.get('cost') or ''
     checked=v.get('checked') or ''
     url=v.get('url') or v.get('source_url') or ''
