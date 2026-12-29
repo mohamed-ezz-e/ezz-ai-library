@@ -59,6 +59,13 @@ def main():
     deferred = []
     for lib in data["libraries"]:
         p = lib["path"]
+        # (٣٠ ديسمبر ٢٠٢٦) مكتبة الأدب بقت صفحتها lit/index.html بدل lit.html
+        # (main قرر إن النسخة الكاملة هي الصفحة). المانيفست لسه بيقول lit.html،
+        # فبندوّر على مجلد الصفحة قبل ما نقول «مش موجودة».
+        if not os.path.exists(os.path.join(ROOT, p)) and p.endswith('.html'):
+            alt = p[:-5] + '/index.html'
+            if os.path.exists(os.path.join(ROOT, alt)):
+                p = alt
         if not os.path.exists(os.path.join(ROOT, p)):
             problems.append("%s: الصفحة مش موجودة" % p)
             continue
@@ -72,7 +79,9 @@ def main():
             problems.append("%s: عدد h1 = %d (لازم ١)" % (p, len(h1s)))
         if "<!-- shell:hero -->" not in h:
             problems.append("%s: مفيش بلوك الهيرو الموحّد" % p)
-        if not re.search(r'href="(?:\.\./)?style\.css(?:\?[^"]*)?"', h):
+        # (٣٠ ديسمبر) المسار المطلق «/style.css» صح برضه — صفحات /lit بقت
+        # بتستخدم مسارات مطلقة عشان تتخدم على /lit من غير سلاش.
+        if not re.search(r'href="(?:\.\./|/)?style\.css(?:\?[^"]*)?"', h):
             problems.append("%s: style.css مش محمّل" % p)
         if "data-lib-shell" not in re.search(r"<body[^>]*>", h).group(0):
             problems.append("%s: data-lib-shell مش على body" % p)
