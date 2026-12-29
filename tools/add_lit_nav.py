@@ -30,14 +30,13 @@ for p in sorted(ROOT.rglob('*.html')):
         already.append(str(p)); continue
     rel = '../' * (len(p.parts) - 1)
     new_a = '<a href="%slit/index.html" data-i18n="navLit">مكتبة الأدب</a>' % rel
-    mm = MORE_RE.search(inner)
-    if mm:                                   # قبل قائمة «المزيد» = بند ظاهر في الشريط
-        new_inner = inner[:mm.start(1)] + inner[mm.start(1):mm.end(1)] + new_a + inner[mm.end(1):]
-    else:
-        anchor = FAV_RE.search(inner) or EDU_RE.search(inner) or ISL_RE.search(inner)
-        if not anchor:
-            skipped.append(str(p)); continue
-        new_inner = inner[:anchor.end()] + new_a + inner[anchor.end():]
+    # مش بنستخدم MORE_RE: \bnav-more\b بيطابق «nav-more-panel» كمان، فاللينك كان
+    # بينزل جوّه لوحة «المزيد» المخفية (display:none) — قياس ٢٩ ديسمبر: عرض ٠×٠
+    # على ٣٢٠ و٣٩٠ و١٢٨٠. الصح: بعد أول «المفضلة» في الشريط الظاهر.
+    anchor = FAV_RE.search(inner) or EDU_RE.search(inner) or ISL_RE.search(inner)
+    if not anchor:
+        skipped.append(str(p)); continue
+    new_inner = inner[:anchor.end()] + new_a + inner[anchor.end():]
     out = src[:m.start(2)] + new_inner + src[m.end(2):]
     changed.append(str(p))
     if not dry:

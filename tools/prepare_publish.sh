@@ -69,6 +69,8 @@ python3 tools/gen_latest_static.py
 # وإلا الفحص بيقارن البلوك الجديد ببيانات منظمة قديمة ويفشل.
 python3 tools/gen_jsonld.py
 gate "بلوك /latest" python3 tools/gen_latest_static.py --check
+# رابط «مكتبة الأدب» في الشريط: صفحات بتتولّد من جديد بتحتاجه يتضاف تاني.
+python3 tools/add_lit_nav.py > /dev/null
 python3 tools/gen_redirects.py
 gate "خريطة التحويلات" python3 tools/gen_redirects.py --check
 gate "أرقام بوابة الفرص" python3 tools/check_opps_tracking.py .
