@@ -101,7 +101,40 @@ def first_bad(txt):
     return None
 
 
+def live(url, cb=True):
+    """فحص صفحة على اللايف — بهيدر no-cache وcache-buster إجباريًا.
+
+    السبب (٢٩ ديسمبر ٢٠٢٦): أي فحص بيقرأ اللايف من غير الهيدر ده بيقيس نسخة
+    الكاش، فبيطلع «صفر» في مرة و«٥٣» في مرة تانية على نفس الصفحة. الفحص مش
+    حجّة إلا لو قرأ نفس اللي الزائر بيشوفه الآن.
+    """
+    import random
+    import urllib.request
+    full = url
+    if cb:
+        full = url + ('&' if '?' in url else '?') + 'cb=%d' % random.randrange(10 ** 9)
+    req = urllib.request.Request(full, headers={
+        'Cache-Control': 'no-cache', 'Pragma': 'no-cache',
+        'User-Agent': 'ezz-date-gate/1.0'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        body = r.read().decode('utf-8', 'ignore')
+    txt = visible(body)
+    hit = first_bad(txt)
+    print('live: %s (%d حرف ظاهر)' % (full, len(txt)))
+    if hit:
+        print('FAIL %s — مثال: %s' % (hit[0], hit[1]))
+        return 1
+    print('OK: مفيش تاريخ بصيغة ممنوعة في النص الظاهر')
+    return 0
+
+
 def main(root, argv):
+    if '--live' in argv:
+        i = argv.index('--live')
+        if i + 1 >= len(argv):
+            print('استخدم: --live <url>')
+            return 1
+        return live(argv[i + 1])
     report = '--report' in argv
     freeze = '--freeze' in argv
     baseline = load_baseline(root)

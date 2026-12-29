@@ -69,6 +69,7 @@ python3 tools/gen_latest_static.py
 # وإلا الفحص بيقارن البلوك الجديد ببيانات منظمة قديمة ويفشل.
 python3 tools/gen_jsonld.py
 gate "بلوك /latest" python3 tools/gen_latest_static.py --check
+gate "أرقام بوابة الفرص" python3 tools/check_opps_tracking.py .
 bash tools/check_canonical.sh
 
 if [ ${#UNMEASURED[@]} -gt 0 ]; then
