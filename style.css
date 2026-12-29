@@ -3,7 +3,7 @@
 :root{
   --navy:var(--c-navy-800); --navy-2:var(--c-navy-700); --navy-3:var(--c-navy-600);
   --gold:var(--c-gold-400); --gold-2:var(--c-gold-300); --gold-dim:rgba(200,164,92,.16);
-  --white:var(--c-ink-050); --ink:var(--c-ink-900); --muted:var(--c-ink-300); --muted-2:var(--c-ink-500); --muted-2:var(--c-ink-500);
+  --white:var(--c-ink-050); --ink:var(--c-ink-900); --muted:var(--c-ink-500); --muted-2:var(--c-ink-500); --muted-2:var(--c-ink-500);
   --card:var(--c-white); --line:rgba(200,164,92,.22); --line-2:rgba(255,255,255,.10);
   --ok:var(--c-green-600); --radius:16px; --shadow:0 10px 30px rgba(5,15,30,.10);
   --font:'Cairo','CairoFallback','Tajawal','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;
@@ -470,3 +470,32 @@ html[lang="en"] .fb-en{display:inline}
 .rec .more dd,
 .rec .more dt,
 .src-url { overflow-wrap: anywhere; }
+
+/* patch ٢٩ ديسمبر — تباين النص: توحيد --muted على ink-500 (5.44:1) وتوكنات
+   ذهبية نصية بدل استخدام gold-300 (1.59:1 على فاتح) وink-400 (3.18:1) كنص.
+   البراند نفسه ما اتلمسش. */
+:root{
+  --text-gold-lg:var(--c-gold-600);
+  --text-gold-sm:var(--c-gold-700);
+}
+
+#main .stat b,
+#main .num-why li>b,
+main.wrap.lib .stat b{color:var(--text-gold-lg)!important}
+
+#main .num-src{color:var(--c-ink-500)!important}
+#main .num-why p{color:var(--c-ink-500)!important}
+#main .num-why span{color:var(--c-ink-500)!important}
+#main .stat:has(.num-src) span{color:var(--c-ink-500)!important}
+main.wrap.lib .stat span{color:var(--c-ink-500)!important}
+main.wrap.lib .crumb span{color:var(--c-ink-500)!important}
+
+main.wrap.lib .crumb a,
+p.today-new a{color:var(--text-gold-sm)!important}
+
+body:not([data-page="home"]) .hdr .nav-more-btn{color:var(--c-ink-200)}
+
+/* patch ٢٩ ديسمبر — /numbers: الرقم واللقب كانوا ملزوقين (المكتبة الرئيسية٧٩٠). */
+#main .num-why li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .65rem}
+#main .num-why li>p{flex-basis:100%}
+#main .num-why span{margin-inline-start:0}
