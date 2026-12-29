@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""خريطة انتقال الموارد: _redirects مولّدة من الشجرة المنشورة.
+
+الواقع المقيس (٢٩ ديسمبر ٢٠٢٦): الموقع مابعدّيش على دومين تاني ولا غيّر مساراته
+بالقوة — المسار القديم الوحيد الموجود هو **الرابط اللي فيه .html**، وكل صفحة
+فيه بتتحوّل تلقائيًا على Pages بـ308 للرابط النظيف. الخريطة دي بتكتب التحويل
+ده صريح في `_redirects` بدل ما تعتمد على سلوك المنصة اللي ممكن يتغير:
+
+    /about.html        -> /about        301
+    /catalog/s/edu.html-> /catalog/s/edu 301
+    /new/index.html    -> /new/          301
+
+وسطر تحقق جوجل اللي في أول الملف بيتحفظ زي ما هو، ومفيش قاعدة بتتكتب بالإيد.
+
+    python3 tools/gen_redirects.py            # يكتب _redirects
+    python3 tools/gen_redirects.py --check    # يفشل لو الملف مش محدّث
+"""
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, '_redirects')
+# سقف Pages للتحويلات الثابتة 2100؛ بنسيب هامش أمان.
+MAX_RULES = 2000
+SKIP = {'.git', 'node_modules', 'pagefind', 'data', 'tools', 'fb', 'img', 'fonts', 'assets'}
+KEEP = ('/googlea0a53bc22ed3a2c7.html',)
+
+
+def pages():
+    for base, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in SKIP and not d.startswith('.')]
+        for f in files:
+            if f.endswith('.html'):
+                yield os.path.relpath(os.path.join(base, f), ROOT).replace(os.sep, '/')
+
+
+def build():
+    rules, seen = [], set()
+    for rel in sorted(pages()):
+        if rel.endswith('/index.html'):
+            src = '/' + rel[:-len('index.html')]          # /new/
+            dst = src
+        else:
+            src = '/' + rel                               # /about.html
+            dst = '/' + rel[:-len('.html')]               # /about
+        if src in KEEP or src in seen or src == dst:
+            continue
+        seen.add(src)
+        rules.append('%s %s 301' % (src, dst))
+    if len(rules) > MAX_RULES:
+        raise SystemExit('عدد التحويلات %d عدّى السقف الآمن %d — راجع الخريطة قبل النشر'
+                         % (len(rules), MAX_RULES))
+    header = [
+        '# خريطة انتقال الموارد — مولّدة بـtools/gen_redirects.py. متتعدّلش بالإيد.',
+        '# كل مسار .html بيروح للرابط النظيف بـ301، وأي index.html بيروح للمجلد.',
+        '# سطر تحقق جوجل تحت محفوظ زي ما هو.',
+        '',
+    ]
+    keep = ['/googlea0a53bc22ed3a2c7.html /googlea0a53bc22ed3a2c7 200', '']
+    return '\n'.join(header + rules + keep) + '\n'
+
+
+def main(argv):
+    check = '--check' in argv
+    want = build()
+    try:
+        cur = open(OUT, encoding='utf-8').read()
+    except OSError:
+        cur = ''
+    if check:
+        if cur != want:
+            print('_redirects مش محدّث — شغّل tools/gen_redirects.py')
+            return 1
+        print('OK: خريطة التحويلات محدّثة (%d قاعدة)' % (want.count(' 301') + want.count(' 200')))
+        return 0
+    if cur == want:
+        print('_redirects محدّث بالفعل')
+        return 0
+    open(OUT, 'w', encoding='utf-8').write(want)
+    print('_redirects: كتبت %d قاعدة' % (want.count(' 301') + want.count(' 200')))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
