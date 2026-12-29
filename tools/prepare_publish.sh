@@ -45,6 +45,10 @@ python3 tools/check_hero_images.py .
 python3 tools/check_library_check_dates.py .
 # رقم المصادر في هيرو كل مكتبة بيتحسب من الكروت نفسها، مش مكتوب بإيد.
 python3 tools/sync_lib_stats.py
+# صفحات السجلات /r/ بتتولد من data/canonical.json — لو الداتا اتغيّرت ومحدش
+# شغّل المولّد، الصفحة تفضل بالنص القديم على اللايف (حصل ٢٩ ديسمبر مع
+# AI-0056/AI-0063: الداتا اتحدّثت والصفحة فضلت «مجانًا تمامًا»).
+python3 tools/record_page_generator.py
 # بوابة هوية المكتبات الـ١٧: شل + هيرو + هيدر + رقمين مطابقين للكروت.
 gate "هوية المكتبات" python3 tools/check_library_shell.py
 # بوابة ختم التحميل: أي مسار تحميل جديد من غير ختم = FAIL (الـQR استثناء مسجّل).
