@@ -116,3 +116,30 @@ python3 tools/gen_noindex.py . --check
 
 # البيانات المنظمة: كل صفحة محتوى عندها JSON-LD بنوعها من خريطة المسار
 python3 tools/gen_schema.py . --check
+
+# 22) كل سجل له tier من المجموعة المعروفة، وtier_ar مطابق للـtier، ومجموع الأقسام
+#     يساوي المنشور. (٢٩ ديسمبر ٢٠٢٦: سجل واحد في EDU جاله tier=carried — قيمة
+#     من قاموس حقل الرابط مش حقل التصنيف — ففضل بره «متحقق» وبره «لسه ما اتحققش»،
+#     وصفحة القسم بقت تعرض ١٧٨ منشور و١٧٣ متحقق و٤ لسه، ومجموعهم ١٧٧.)
+python3 - <<'CHK'
+import io, json, sys
+cat = json.load(io.open('catalog/data/catalog.json', encoding='utf-8'))
+LABEL = {'verified': 'متحقق في المكتبة',
+         'checked': 'مصدر لم يُتحقق بعد',
+         'legal-library': 'نص كامل في المكتبة القانونية'}
+bad = []
+for r in cat['records']:
+    t = r.get('tier')
+    if t not in LABEL:
+        bad.append('%s: tier=%r مش من المجموعة المعروفة' % (r.get('id'), t))
+    elif r.get('tier_ar') and r['tier_ar'] != LABEL[t]:
+        bad.append('%s: tier=%s بس tier_ar=%s' % (r.get('id'), t, r['tier_ar']))
+for s in cat['sections']:
+    if s['verified'] + s['checked'] != s['count']:
+        bad.append('%s: منشور %d ≠ متحقق %d + لسه ما اتحققش %d'
+                   % (s['slug'], s['count'], s['verified'], s['checked']))
+if bad:
+    print('FAIL %d حالة مش متسقة: %s' % (len(bad), ' · '.join(bad[:4]))); sys.exit(1)
+print('PASS كل الـtiers معروفة ومتطابقة مع tier_ar، وكل قسم: منشور = متحقق + لسه ما اتحققش (%d سجل، %d قسم)'
+      % (len(cat['records']), len(cat['sections'])))
+CHK
