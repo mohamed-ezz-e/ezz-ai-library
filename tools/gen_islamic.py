@@ -399,7 +399,7 @@ def build_index(d):
     # اتفحصت ٢٨ ديسمبر). الرقم بيتحسب من الداتا، فمش ممكن يبات.
     _all = [s.get("checked") for _sub in d["subsections"] for s in _sub.get("sources", [])
             if isinstance(s.get("checked"), str) and s["checked"].startswith("20")]
-    sec_checked = max(_all) if _all else d["checked"]
+    sec_checked = min(_all) if _all else d["checked"]
 
     body = (
         '<section class="isl-hero"><div class="wrap">'
@@ -449,12 +449,12 @@ def build_index(d):
 
 def build_sub(d, sub):
     cards = ''.join(src_card(s) for s in sub['sources'])
-    # «آخر فحص» = أحدث فحص فعلي في سجلات القسم (قرار main ٢٩ ديسمبر). كان min
-    # لفترة عشان الرقم العلوي القديم كان بيكذب، بس «آخر فحص» معناها آخر فحص
-    # مش أقدم مصدر — والاتنين بقوا max دلوقتي، الأساسي والفرعي.
+    # «آخر فحص» = أقدم تاريخ متحقق في سجلات القسم (قرار main ٢٩ ديسمبر، ونفس
+    # قاعدة recheck_islamic_sources.py: sub['checked'] = min(dates)). الرقم
+    # العلوي بقى min كمان: max كان بيدّي إحساس حداثة مش حقيقية.
     src_dates = [s.get('checked') for s in sub['sources']
                  if isinstance(s.get('checked'), str) and s['checked'].startswith('20')]
-    sub_checked = max(src_dates) if src_dates else d['checked']
+    sub_checked = min(src_dates) if src_dates else d['checked']
     reader_html, reader_js = READERS.get(sub['key'], ('', ''))
     gap = GAPS.get(sub['key'], '')
     gap_block = ('<div class="isl-note" style="margin-top:18px"><b>ما لم يكتمل بعد:</b> %s</div>' % esc(gap)) if gap else ''

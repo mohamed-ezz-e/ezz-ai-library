@@ -27,7 +27,8 @@ def main(root='.'):
     idx = json.load(open(os.path.join(root, INDEX), encoding='utf-8'))
     total = len(idx if isinstance(idx, list) else idx.get('records') or idx.get('items') or [])
 
-    m = re.search(r'موثق الآن: ([٠-٩0-9]+) فرصة موثّقة من ([٠-٩0-9]+)', page)
+    m = (re.search(r'متابَعة: ([٠-٩0-9]+) فرصة لها سجل متابعة من ([٠-٩0-9]+)', page)
+         or re.search(r'موثق الآن: ([٠-٩0-9]+) فرصة موثّقة من ([٠-٩0-9]+)', page))
     if not m:
         print('FAIL: سطر «موثق الآن: X فرصة موثّقة من Y» مش موجود في %s' % PAGE)
         return 1
@@ -37,7 +38,7 @@ def main(root='.'):
         return 1
 
     # مجموع البنود في القائمة لازم يساوي الرقم الموثق
-    block = page[page.index('موثق الآن'):]
+    block = page[page.index('سجل متابعة') if 'سجل متابعة' in page else page.index('موثق الآن'):]
     block = block[:block.index('</ul>')]
     items = [num(x) for x in re.findall(r'<li>([٠-٩0-9]+) ', block)]
     if items and sum(items) != documented:
