@@ -30,7 +30,13 @@ def candidate_ids(text):
 
 def main(argv):
     delete = '--delete' in argv
-    main_ids = candidate_ids(open('data/candidates.json', encoding='utf-8').read()) or set()
+    # خط الأساس هو main نفسه، مش الشغل الحالي: في الـworkflow الخطوة دي بتشتغل
+    # وإحنا واقفين على فرع الاكتشاف، و`data/candidates.json` وقتها هو المرشحين
+    # الجدد مش اللي في main — فالمقارنة كانت هتبقى غلط.
+    base = git('show', 'origin/main:data/candidates.json').stdout
+    if not base:
+        base = open('data/candidates.json', encoding='utf-8').read()
+    main_ids = candidate_ids(base) or set()
     refs = git('for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin/' + PREFIX).stdout.split()
     if not refs:
         print('مفيش فروع اكتشاف على الريموت.')
@@ -52,15 +58,23 @@ def main(argv):
 
     print('main فيه %d مرشح · فروع: %d · مدموج: %d · لسه: %d'
           % (len(main_ids), len(refs), len(pruned), len(kept)))
+    failed = []
     for b in pruned:
         if delete:
             r = git('push', 'origin', '--delete', b)
-            print('  %s %s' % ('MERGED-مسح' if r.returncode == 0 else 'MERGED-فشل المسح', b))
+            err = (r.stderr or '')
+            # الفرع اللي اتمسح قبل كده (مرجع محلي قديم) مش فشل — الهدف اتحقق.
+            if r.returncode == 0 or 'remote ref does not exist' in err:
+                print('  MERGED-مسح %s' % b)
+            else:
+                failed.append(b)
+                print('  MERGED-فشل المسح %s — %s' % (b, (r.stderr or '').strip()[:200]))
         else:
             print('  MERGED (dry) %s' % b)
     for b, why in kept:
         print('  KEEP %s — %s' % (b, why))
-    return 0
+    # الخروج بكود غير صفر لما المسح يفشل — عشان الفشل يبان، مش يتقال «تم».
+    return 1 if failed else 0
 
 
 if __name__ == '__main__':
