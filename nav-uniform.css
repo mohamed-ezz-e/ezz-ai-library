@@ -28,6 +28,11 @@
     white-space: nowrap;
     min-height: 38px;
     box-sizing: border-box;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
   }
   .nav .nav-more-panel {
     position: absolute;
