@@ -21,3 +21,8 @@
 .libresult-sum{display:block;margin-top:4px;font-size:var(--fs-13);line-height:1.6;color:var(--c-ink-500)}
 
 /* ---------- زر البوت ---------- */
+/* سطر الروابط الخاصة بالمكتبة (بحث القسم/المساعد/المنهجية) — بره شريط التنقل
+   عشان الشريط يفضل واحد في الـ١٧ مكتبة. */
+.hero-links{margin:.35rem 0 .9rem;font-size:.92rem;opacity:.9}
+.hero-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.hero-links a:hover{opacity:.8}

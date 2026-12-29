@@ -37,6 +37,17 @@ def read(p):
         return f.read()
 
 
+NAV_A = re.compile(r'<a\b[^>]*>(.*?)</a>', re.S)
+
+
+def nav_signature(h):
+    """بصمة شريط التنقل: نصوص الروابط بترتيبها. أي فرق = شريط مختلف."""
+    m = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', h, re.S)
+    if not m:
+        return None
+    return tuple(re.sub(r'<[^>]+>', '', x).strip() for x in NAV_A.findall(m.group(1)))
+
+
 def main():
     data = json.load(open(os.path.join(ROOT, "data/library_shell.json"), encoding="utf-8"))
     home = read("index.html")
@@ -44,16 +55,18 @@ def main():
     home_brand = re.search(r'class="brand-mark"', hm.group(0)) is not None
     if not home_brand:
         problems.append("الرئيسية: الهيدر مافيهوش brand-mark (الشعار)")
+    navs = {}
     deferred = []
     for lib in data["libraries"]:
         p = lib["path"]
         if not os.path.exists(os.path.join(ROOT, p)):
             problems.append("%s: الصفحة مش موجودة" % p)
             continue
+        h = read(p)
+        navs[p] = nav_signature(h)
         if p in DEFERRED:
             deferred.append(p)
             continue
-        h = read(p)
         h1s = re.findall(r"<h1[^>]*>", h)
         if len(h1s) != 1:
             problems.append("%s: عدد h1 = %d (لازم ١)" % (p, len(h1s)))
@@ -99,6 +112,15 @@ def main():
                 problems.append("%s: رقم المصادر %s ≠ عدد الكروت %d" % (p, nums[0], cards))
             if lib.get("note") and norm_digits(lib["note"]) not in norm_digits(seg):
                 problems.append("%s: سطر الملاحظة (%s) مش في الهيرو" % (p, lib["note"]))
+    # كل المكتبات بنفس الشريط: نفس العدد ونفس الترتيب ونفس النصوص.
+    if navs:
+        base = max(set(navs.values()), key=list(navs.values()).count)
+        for p, sig in navs.items():
+            if sig is None:
+                problems.append("%s: مفيش شريط تنقل" % p)
+            elif sig != base:
+                problems.append("%s: شريط التنقل مختلف (%d عنصر بدل %d)"
+                                % (p, len(sig), len(base)))
     if deferred:
         print("⚠ مؤجّل معلن (%d): %s — دفعة الشل، لسه من غير شل وبيتطبعوا كل مرة."
               % (len(deferred), ", ".join(deferred)))
