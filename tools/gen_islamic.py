@@ -394,6 +394,13 @@ def build_index(d):
         cards.append('<a class="isl-card" href="%s.html"><span class="n">القسم %s</span>'
                      '<h3>%s</h3><p>%s</p><span class="c">%s مصدرًا موثقًا</span></a>'
                      % (s['key'], arabic(i), esc(s['ar']), esc(s['en']), arabic(n)))
+    # تاريخ فحص القسم = أحدث فحص فعلي بين مصادره. الحقل d["checked"] حقل ثابت
+    # بيفضل قديم لما تتفحص مصادر جديدة (٢٩ ديسمبر: كان ٢٥ ديسمبر وفيه ٦ مصادر
+    # اتفحصت ٢٨ ديسمبر). الرقم بيتحسب من الداتا، فمش ممكن يبات.
+    _all = [s.get("checked") for _sub in d["subsections"] for s in _sub.get("sources", [])
+            if isinstance(s.get("checked"), str) and s["checked"].startswith("20")]
+    sec_checked = max(_all) if _all else d["checked"]
+
     body = (
         '<section class="isl-hero"><div class="wrap">'
         '<span class="isl-kicker">%s · Islamic Knowledge &amp; Spirituality</span>'
@@ -433,7 +440,7 @@ def build_index(d):
         '<p>Ezz Assistants</p><span class="c">١٤ مساعدًا متخصصًا</span></a>'
         '</div></section>'
         % (esc(d['title_ar']), esc('موسوعة إسلامية رقمية شاملة للقرآن الكريم والسنة النبوية والعلوم الشرعية والتراث الإسلامي.'),
-           arabic(t['subsections']), arabic(t['verified']), arabic(t['rejected']), esc(ar_date(d['checked'])),
+           arabic(t['subsections']), arabic(t['verified']), arabic(t['rejected']), esc(ar_date(sec_checked)),
            ''.join(cards)))
     return page('%s — مكتبة عز' % d['title_ar'],
                 'القسم الإسلامي والمعرفة الإيمانية في مكتبة عز: %s مصدرًا متحققًا في %s قسمًا، بفحص فعلي وتاريخ تحقق.'
