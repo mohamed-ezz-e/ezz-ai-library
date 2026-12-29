@@ -50,6 +50,11 @@ def section_subs():
         elif isinstance(sub, list):
             out[sid] = len(sub)
     # two libraries keep their own data file instead of resources.json
+    # صفحة الفهرس الشامل: الكابشن بيقول «٢٦ قسمًا» يعني أقسام الفهرس نفسها.
+    try:
+        out['catalog'] = len(load(ROOT + '/catalog/data/catalog.json')['sections'])
+    except (OSError, KeyError, TypeError):
+        pass
     for path, sid in (('/data/life_services.json', 'life'),
                       ('/data/islamic_sources.json', 'islamic')):
         try:
@@ -110,7 +115,24 @@ def main():
         for m in re.finditer(NUM + r'\s*مورد(?:ًا)?(?: موثقًا)?', text):
             num = m.group(1)
             tail = text[m.end():m.end() + 60]
-            if re.match(r'\s*في مكتبة عز كلها', tail):
+            if re.match(r'\s*في\s*[٠-٩0-9]+\s*تصنيف', tail):
+                # (٣٠ ديسمبر) الكابشن الإسلامي: «١٢٨ مورد في ٢٠ تصنيف». الرقم ده
+                # خاص بالقسم اللي اللينك بيوّدي له، مش إجمالي المكتبة — البوابة
+                # كانت بتحسبه على الإجمالي وتفشل كابشن صح.
+                want = counts.get(slug)
+                if want is None:
+                    sp.append((title, 'قسم غير معروف للكابشن (%s)' % (slug or '؟'), num, '-'))
+                else:
+                    if ar2int(num) != want:
+                        sp.append((title, 'مكتبة %s' % section_name(slug), num, want))
+                    mm = re.match(r'\s*في\s*([٠-٩0-9]+)\s*تصنيف', tail)
+                    if mm:
+                        wsub = subs.get(slug)
+                        if wsub is None:
+                            sp.append((title, 'تصنيف (قسم غير معروف %s)' % (slug or '؟'), mm.group(1), '-'))
+                        elif ar2int(mm.group(1)) != wsub:
+                            sp.append((title, 'تصنيف في %s' % section_name(slug), mm.group(1), wsub))
+            elif re.match(r'\s*في مكتبة عز كلها', tail):
                 if ar2int(num) != lib['resources']:
                     sp.append((title, 'مورد في المكتبة كلها', num, lib['resources']))
             elif re.match(r'\s*في مكتبة', tail):
