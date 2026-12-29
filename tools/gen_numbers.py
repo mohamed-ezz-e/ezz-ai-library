@@ -272,6 +272,11 @@ def build():
 def main():
     check = '--check' in sys.argv
     html = build()
+    # أرقام الصفحة كلها هندية-عربية زي /islamic (قرار main ٢٩ ديسمبر). التحويل
+    # جوه المولّد مش بعده، وإلا --check كان هيفشل على صفحة محوَّلة بالخارج.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from ar_digits import process as _arify
+    html = _arify(html)
     cur = io.open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
     # gen_schema بيضيف JSON-LD بعد ما الصفحة تتولد. قبل كده كان كل تشغيل
     # لأرقام الصفحة بيشيل الوسم، وبوابتين بيتخانقوا: numbers --check يفشل بعد

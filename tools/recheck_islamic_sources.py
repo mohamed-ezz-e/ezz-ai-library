@@ -78,6 +78,13 @@ def main(argv):
                  if isinstance(x.get('checked'), str) and x['checked'].startswith('20')]
         if dates:
             sub['checked'] = min(dates)
+    # حقل القسم العلوي: كان مكتوب بإيد ومفيش أداة بتحدّثه، فبات على ٢٥ ديسمبر
+    # بينما أقدم مصدر متحقق ١٨ (اتكشف ٢٩ ديسمبر). بقى بيتكتب هنا = min، ونفس
+    # القيمة اللي gen_islamic وgen_feed_xml بيقروا منها.
+    _all = [x.get('checked') for sub in d['subsections'] for x in sub['sources']
+            if isinstance(x.get('checked'), str) and x['checked'].startswith('20')]
+    if _all:
+        d['checked'] = min(_all)
 
     print('اتأكد %d · فشل %d · اتجاهل %d · التاريخ %s' % (ok, failed, skipped, TODAY))
     for f in fails[:15]:
