@@ -12,6 +12,16 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# قفل: نشرين متزامنين بيكوّنوا نشرات «وهمية» — wrangler بيطبع complete والـID
+# مابيظهرش في المشروع، والإنتاج بيفضل على نسخة قديمة (حصل مرتين ٢٩ ديسمبر:
+# 79f09571 وdf982cca). القفل يمنع التزامن، والتحقق تحت يمنع النجاح الكداب.
+LOCK=/tmp/ezz-publish.lock
+exec 9>"$LOCK"
+if ! flock -n 9; then
+  echo "✗ فيه نشر تاني شغال دلوقتي (قفل $LOCK) — استنى يخلص."
+  exit 1
+fi
+
 echo "== بوابة ما قبل النشر =="
 if ! bash tools/prepare_publish.sh; then
   echo
@@ -37,4 +47,53 @@ fi
 export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-69ae85861091a430075bed630a3a551b}"
 
 echo "== نشر على ezz-library (branch main) =="
-npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=true
+# بصمة بيلد: بتتكتب قبل الرفع وبتتقري من اللايف بعده. رقم الـexit code مش دليل
+# إن الحاجة حصلت — الدليل إن اللي على الدومين هو اللي إحنا رفعناه.
+BUILD_ID="$(git rev-parse --short HEAD)-$(date +%s)"
+printf '%s\n' "$BUILD_ID" > build-id.txt
+echo "== بصمة البيلد: $BUILD_ID =="
+
+DEPLOY_LOG=$(mktemp)
+set +e
+npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=true 2>&1 | tee "$DEPLOY_LOG"
+WRANGLER_RC=${PIPESTATUS[0]}
+set -e
+if [ "$WRANGLER_RC" -ne 0 ]; then
+  echo "✗ wrangler رجع $WRANGLER_RC — مفيش نشر."
+  exit 1
+fi
+
+NEW_ID=$(grep -oE 'https://[0-9a-f]{8}\.ezz-library\.pages\.dev' "$DEPLOY_LOG" | tail -1 | sed -E 's#.*//([0-9a-f]{8})\..*#\1#')
+if [ -z "$NEW_ID" ]; then
+  echo "✗ مش قادر أقرا deployment ID من مخرجات wrangler — مش هعتبر النشر ناجح."
+  exit 1
+fi
+echo "== اتأكد إن النشرة $NEW_ID ظهرت في المشروع =="
+
+API="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/ezz-library"
+FOUND=0
+for i in $(seq 1 12); do
+  LATEST=$(curl -s -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "$API/deployments?per_page=5&cb=$(date +%s%N)" \
+            | jq -r '.result[]?.short_id' 2>/dev/null | head -5 || true)
+  if printf '%s\n' "$LATEST" | grep -qx "$NEW_ID"; then FOUND=1; break; fi
+  sleep 5
+done
+if [ "$FOUND" -ne 1 ]; then
+  echo "✗ النشرة $NEW_ID مش موجودة في نشرات المشروع بعد ٦٠ ثانية — النشر فشل فعليًا."
+  exit 1
+fi
+echo "✓ النشرة $NEW_ID مسجّلة في المشروع"
+
+echo "== اتأكد إن الإنتاج بيخدم البيلد $BUILD_ID =="
+LIVE_ID=""
+for i in $(seq 1 12); do
+  LIVE_ID=$(curl -s -H 'Cache-Control: no-cache' "https://ezz-library.pages.dev/build-id.txt?cb=$(date +%s%N)$RANDOM" | tr -d '\r\n' || true)
+  if [ "$LIVE_ID" = "$BUILD_ID" ]; then break; fi
+  sleep 5
+done
+if [ "$LIVE_ID" != "$BUILD_ID" ]; then
+  echo "✗ اللايف بيرجّع بصمة «$LIVE_ID» والمرفوع «$BUILD_ID» — الإنتاج مش على البيلد الجديد."
+  exit 1
+fi
+echo "✓ الإنتاج بيخدم البصمة $BUILD_ID (deployment $NEW_ID)"
+
