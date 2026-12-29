@@ -45,7 +45,7 @@ def nav_signature(h):
     m = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', h, re.S)
     if not m:
         return None
-    return tuple(re.sub(r'<[^>]+>', '', x).strip() for x in NAV_A.findall(m.group(1)))
+    return tuple(norm_digits(re.sub(r'<[^>]+>', '', x).strip()) for x in NAV_A.findall(m.group(1)))
 
 
 def main():
