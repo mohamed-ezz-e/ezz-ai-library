@@ -39,17 +39,23 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 def _log(rec):
-    """سجل دائم في data/post_log.jsonl: البوست اللي بيضيع أو بيتأخر لازم يفضل
-    مكتوب، مش مجرد حالة في post_queue.json بتتعاد توليده (قرار main ٢٩ ديسمبر)."""
+    """سجل دائم في data/post_log.jsonl.
+
+    ⚠️ درس ٢٩ ديسمبر: النسخة الأولى استخدمت ROOT وهو مش معرّف في الموديول، فرفعت
+    NameError **بعد** ما الصورة اتبعتت وقبل save_queue — فالرسالة نزلت ٧ مرات
+    والحالة عمرها ما اتسجلت. السجل تشخيص: **ممنوع يوقف النشر أو يرمي استثناء.**
+    """
     import datetime
-    rec = dict(rec)
-    rec.setdefault('at', datetime.datetime.now(datetime.timezone.utc)
-                   .strftime('%Y-%m-%dT%H:%M:%SZ'))
     try:
-        with open(os.path.join(ROOT, 'data/post_log.jsonl'), 'a', encoding='utf-8') as fh:
+        rec = dict(rec)
+        rec.setdefault('at', datetime.datetime.now(datetime.timezone.utc)
+                       .strftime('%Y-%m-%dT%H:%M:%SZ'))
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            'data/post_log.jsonl')
+        with open(path, 'a', encoding='utf-8') as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + '\n')
-    except OSError:
-        pass
+    except Exception as e:      # noqa: BLE001 — السجل مايكسرش النشر أبدًا
+        print('log skipped: %r' % (e,))
 
 
 QUEUE = 'data/post_queue.json'
@@ -325,20 +331,25 @@ def main(argv):
     print('posting %s (%s) to %s' % (slot['guid'], slot_time(slot).strftime('%Y-%m-%d %H:%M %z'), chat_id))
     print('poster %s, caption %d chars, text %d chars' % (slot.get('image'), len(cap), len(text)))
 
+    # idempotency: لو السلوت معاه message_id يبقى اتبعت خلاص — مفيش إرسال تاني
+    # مهما حصل في التشغيلات اللي قبله (٢٩ ديسمبر: ٧ نسخ من نفس البوست).
+    if slot.get('telegram_message_id') and not dry:
+        print('SKIP %s — already sent as message %s' % (slot['guid'], slot['telegram_message_id']))
+        return 0
+
     photo = send_photo(token, chat_id, slot['image'], cap, dry)
-    # the photo is what makes it a post: record it before anything else can fail,
-    # so a re-run can never send the same poster twice
+    # الحالة الأول، والحفظ فورًا: اللي بيبعت لازم يسجّل إنه بعت قبل أي حاجة
+    # تانية ممكن تفشل. أي كود تشخيصي (سجل/طباعة) بييجي بعده.
     slot['telegram_state'] = 'published'
     slot['telegram_sent_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-    # سجل التأخير: البوست اللي نزل متأخر لازم يبان في السجل بالدقايق، عشان نعرف
-    # إذا الـ٩٠/١٨٠ دقيقة بيتكسروا كل يوم ولا لأ (قرار main ٢٩ ديسمبر).
-    _log({'event': 'posted', 'guid': slot.get('guid'), 'slot': slot.get('slot'),
-          'title': slot.get('title'),
-          'minutes_late': max(0, int((now - slot_time(slot)).total_seconds() // 60))})
     slot['telegram_message_id'] = photo.get('message_id')
     slot['telegram_chat'] = chat_id
     if write and not dry:
         save_queue(queue)
+
+    _log({'event': 'posted', 'guid': slot.get('guid'), 'slot': slot.get('slot'),
+          'title': slot.get('title'),
+          'minutes_late': max(0, int((now - slot_time(slot)).total_seconds() // 60))})
 
     ids = send_text(token, chat_id, text, dry)
     slot['telegram_text_message_ids'] = ids
@@ -354,4 +365,14 @@ def main(argv):
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    # السبب لازم يتطبع ويتسجل: من غير كده بنشوف «فشل» وما نعرفش ليه.
+    import traceback
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except SystemExit:
+        raise
+    except Exception:
+        tb = traceback.format_exc()
+        print(tb)
+        _log({'event': 'publish_error', 'traceback': tb[-1500:]})
+        sys.exit(1)
