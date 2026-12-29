@@ -9,3 +9,4 @@
 {"event": "run_start", "at": "2026-12-29T13:55:00Z", "run_id": "52535335400", "trigger": "schedule", "sha": "7d1dcc5"}
 {"event": "run_end", "at": "2026-12-29T13:55:27Z", "run_id": "52535335400", "trigger": "schedule", "result": "success"}
 {"event": "run_start", "at": "2026-12-29T14:14:28Z", "run_id": "52538839746", "trigger": "push", "sha": "e3d70fd"}
+{"event": "run_end", "at": "2026-12-29T14:14:48Z", "run_id": "52538839746", "trigger": "push", "result": "failure"}
