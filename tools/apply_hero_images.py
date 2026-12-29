@@ -29,6 +29,48 @@ def preloads(slug):
             '<link rel="stylesheet" href="%s">\n' % (slug, slug, CSS))
 
 
+def discover(root):
+    """أي صفحة عليها كلاس lib-<slug> لازم تحمّل hero-images.css.
+
+    الرابط في المانيفست بيغطي الـ١٧ مكتبة بس. صفحات الأقسام (/catalog/s/*.html)
+    وصفحات بتتولّد بمولّدات برّه الريبو كانت بتطلع بالكلاس من غير الرابط،
+    فالصورة ما بتظهرش أبدًا. الاكتشاف هنا بيخلّي أي قسم جديد يتولّد صح من الأول.
+    """
+    found = []
+    skip = {'.git', 'node_modules', 'functions', 'pagefind'}
+    for dirpath, dirnames, files in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in skip and not d.startswith('.')]
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(dirpath, fn)
+            rel = os.path.relpath(p, root)
+            with open(p, encoding='utf-8', errors='ignore') as f:
+                h = f.read()
+            m = re.search(r'<body[^>]*class="([^"]*)"', h)
+            if not m:
+                continue
+            slugs = [c for c in m.group(1).split() if c.startswith('lib-') and c != 'lib-shell']
+            if slugs and rel != 'index.html':  # الرئيسية ليها نظام هيرو خاص (home-hero-v2.css)
+                found.append((rel, slugs[0]))
+    return found
+
+
+def ensure_css_link(root, rel, slug, check):
+    p = os.path.join(root, rel)
+    with open(p, encoding='utf-8') as f:
+        h = f.read()
+    if CSS in h:
+        return 'ok'
+    if '</head>' not in h:
+        return 'no-head'
+    if check:
+        return 'diff'
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(h.replace('</head>', preloads(slug) + '</head>', 1))
+    return 'fixed'
+
+
 def apply_one(root, lib, check):
     slug = lib.get('slug')
     page = (lib.get('page') or '').lstrip('/')
@@ -78,7 +120,15 @@ def main(argv):
         counts[state] = counts.get(state, 0) + 1
         if state in ('missing', 'no-head', 'no-hero', 'diff'):
             bad.append('%s (%s)' % (page, state))
-    print('صور الهيرو: %d مكتبة · %s' % (len(libs),
+    # ٢) أي صفحة عليها كلاس lib-<slug> لازم يكون معاها الرابط (صفحات الأقسام)
+    disc = discover(root)
+    for rel, slug in disc:
+        state = ensure_css_link(root, rel, slug, check)
+        counts['sec-' + state] = counts.get('sec-' + state, 0) + 1
+        if state in ('no-head', 'diff'):
+            bad.append('%s (%s)' % (rel, state))
+
+    print('صور الهيرو: %d مكتبة · %d صفحة عليها كلاس · %s' % (len(libs), len(disc),
           ' · '.join('%s %d' % (k, v) for k, v in sorted(counts.items()))))
     if bad:
         for b in bad:
