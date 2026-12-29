@@ -19,7 +19,7 @@ import re
 import sys
 
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
-DEFAULT = ['numbers.html'] + ['opps/' + f for f in
+DEFAULT = ['numbers.html', 'about.html'] + ['opps/' + f for f in
                               ('index.html', 'tracking.html', 'opportunity.html', 'finder.html',
                                'scholarships.html', 'courses.html', 'careers.html', 'technical.html',
                                'search.html', 'alerts.html', 'admin.html')]
@@ -28,13 +28,25 @@ TOKEN = re.compile(r'[A-Za-z0-9][A-Za-z0-9._/:%+-]*')
 NUM = re.compile(r'\d+')
 
 
+ENTITY = re.compile(r'&#(?:[0-9]+|x[0-9A-Fa-f]+);')
+
+
 def arify_text(t):
+    # كيانات HTML الرقمية (&#101;) مش أرقام للزائر: تحويلها بيكسرها وبيطلع نص
+    # غريب أو عرض زايد (حصل ٢٩ ديسمبر على بريد about.html: &#١٠١;zz&#٤٦;...).
+    keep = []
+    def stash(m):
+        keep.append(m.group(0))
+        return '\x00%d\x00' % (len(keep) - 1)
+    t = ENTITY.sub(stash, t)
+
     def rep(m):
         tok = m.group(0)
         if re.search(r'[A-Za-z]', tok):      # معرّف/كود/إصدار — يفضل لاتيني
             return tok
         return NUM.sub(lambda n: n.group(0).translate(AR), tok)
-    return TOKEN.sub(rep, t)
+    t = TOKEN.sub(rep, t)
+    return re.sub(r'\x00(\d+)\x00', lambda m: keep[int(m.group(1))], t)
 
 
 def process(html):
@@ -59,6 +71,8 @@ def _text_and_tags(chunk):
 
 def latin_left(html):
     plain = re.sub(r'<[^>]+>', ' ', SKIP_TAGS.sub(' ', html))
+    # كيانات HTML (&#101;) بتتعرض حرف واحد للزائر، مش رقم — مش مخالفة.
+    plain = re.sub(r'&#(?:[0-9]+|x[0-9A-Fa-f]+);', ' ', plain)
     left = []
     for m in TOKEN.finditer(plain):
         tok = m.group(0)

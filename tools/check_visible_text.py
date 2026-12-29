@@ -55,7 +55,7 @@ def lineno(text, idx):
     return text.count('\n', 0, idx) + 1
 
 
-DIGIT_SCOPE = ['numbers.html'] + ['opps/' + f for f in (
+DIGIT_SCOPE = ['numbers.html', 'about.html'] + ['opps/' + f for f in (
     'index.html', 'tracking.html', 'opportunity.html', 'finder.html', 'scholarships.html',
     'courses.html', 'careers.html', 'technical.html', 'search.html', 'alerts.html', 'admin.html')]
 
@@ -68,6 +68,8 @@ def in_digit_scope(name):
 def check_html(html, name='(inline)', digits=True):
     bad = []
     for seg, whole, off in visible_segments(html):
+        # كيانات HTML (&#101;) حرف واحد عند الزائر، مش رقم ولا تاريخ.
+        seg = re.sub(r'&#(?:[0-9]+|x[0-9A-Fa-f]+);', ' ', seg)
         if not seg.strip():
             continue
         flat = TASHKEEL.sub('', seg)
