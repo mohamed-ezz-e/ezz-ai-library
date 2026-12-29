@@ -348,15 +348,19 @@ def page(rid, v, sec_ar, sec_slug, related):
      المساحة تفضل صح؛ وبناخد الأكبر من الـpadding الموجود عشان ما نلغيش تنسيقًا. -->
 <script>
 (function(){{
-  var bar=document.querySelector('.a11y'); if(!bar) return;
   function pad(){{
+    var bar=document.querySelector('.a11y'); if(!bar) return false;
     var need=Math.round(bar.getBoundingClientRect().height)+24;
     var cur=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
     if(need>cur) document.body.style.paddingBottom=need+'px';
+    return true;
   }}
-  pad();
+  function start(){{
+    if(pad()) return;
+    var n=0, t=setInterval(function(){{ if(pad()||++n>20) clearInterval(t); }},250);
+  }}
+  if(document.readyState==='complete') start(); else window.addEventListener('load',start);
   window.addEventListener('resize',pad);
-  window.addEventListener('load',pad);
 }})();
 </script>
 <script type="application/ld+json">

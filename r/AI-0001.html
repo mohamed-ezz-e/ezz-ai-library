@@ -136,15 +136,19 @@ footer{border-top:1px solid rgba(200,164,92,.25);margin-top:40px;padding-top:16p
 <script src="../count.js?v=d734c5bd" defer></script>
 <script>
 (function(){
-  var bar=document.querySelector('.a11y'); if(!bar) return;
   function pad(){
+    var bar=document.querySelector('.a11y'); if(!bar) return false;
     var need=Math.round(bar.getBoundingClientRect().height)+24;
     var cur=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
     if(need>cur) document.body.style.paddingBottom=need+'px';
+    return true;
   }
-  pad();
+  function start(){
+    if(pad()) return;
+    var n=0, t=setInterval(function(){ if(pad()||++n>20) clearInterval(t); },250);
+  }
+  if(document.readyState==='complete') start(); else window.addEventListener('load',start);
   window.addEventListener('resize',pad);
-  window.addEventListener('load',pad);
 })();
 </script>
 <script type="application/ld+json">
