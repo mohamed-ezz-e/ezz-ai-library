@@ -31,9 +31,9 @@ jobs:
         run: |
           set -x
           python3 -m pip install --upgrade pip
-          # نفس النسخة اللي publish-check وprepare_publish بيشتغلوا بيها: الصور المشتقة
-# (بوسترات/og) بتترسم بالنسخة دي، فأي نسخة تانية بترسم بايتس مختلفة والفحص
-# بيقول «drift» وهو سليم (٢٩ ديسمبر: كان 13.0.0 هنا و12.3.0 هناك).
+          # نفس النسخة اللي publish-check وprepare_publish بيشتغلوا بيها: الصور
+          # المشتقة (بوسترات/og) بتترسم بالنسخة دي، فأي نسخة تانية بترسم بايتس
+          # مختلفة والفحص بيقول «drift» وهو سليم (٢٩ ديسمبر: 13.0.0 هنا و12.3.0 هناك).
           python3 -m pip install --retries 5 --timeout 60 pillow==12.3.0 "numpy==2.2.6"
 
       - name: Confirm the drawing libraries import
