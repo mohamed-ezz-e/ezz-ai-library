@@ -240,6 +240,9 @@ jobs:
       # إن التشغيل بدأ وخلص/فشل، مش يسيب سطر بداية بلا نهاية.
       - name: Heartbeat — نهاية التشغيل
         if: always()
+        # الـheartbeat تشخيص، مش نشر: فشل الدفع بتاعه مايخلّيش الـrun يبان فاشل
+        # وهو ناجح (حصل ٢٩ ديسمبر: البوست نزل والـrun اتسجل failure بسبب تعارض دفع).
+        continue-on-error: true
         run: |
           python3 - <<'PY'
           import json, os, datetime

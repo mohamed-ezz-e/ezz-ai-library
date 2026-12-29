@@ -330,6 +330,11 @@ def main(argv):
     # so a re-run can never send the same poster twice
     slot['telegram_state'] = 'published'
     slot['telegram_sent_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    # سجل التأخير: البوست اللي نزل متأخر لازم يبان في السجل بالدقايق، عشان نعرف
+    # إذا الـ٩٠/١٨٠ دقيقة بيتكسروا كل يوم ولا لأ (قرار main ٢٩ ديسمبر).
+    _log({'event': 'posted', 'guid': slot.get('guid'), 'slot': slot.get('slot'),
+          'title': slot.get('title'),
+          'minutes_late': max(0, int((now - slot_time(slot)).total_seconds() // 60))})
     slot['telegram_message_id'] = photo.get('message_id')
     slot['telegram_chat'] = chat_id
     if write and not dry:
