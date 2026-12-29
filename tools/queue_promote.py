@@ -162,7 +162,9 @@ def main(argv):
     if write:
         # سجل دائم: البوست اللي بيضيع لازم يفضل مكتوب حتى لو post_queue.json
         # اتعاد توليده. من غير السطر ده، بوست ضايع = بوست هيتكرر بكرة ومحدش عارف.
-        log_path = os.path.join(ROOT, 'data/post_log.jsonl')
+        # ROOT مش معرّف في الموديول ده — نفس عيب telegram_publish (٢٩ ديسمبر).
+        log_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                'data/post_log.jsonl')
         for s in stale:
             s['state'] = 'missed'
             s['missed_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
