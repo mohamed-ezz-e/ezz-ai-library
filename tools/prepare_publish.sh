@@ -53,6 +53,9 @@ gate "دليل التكلفة" python3 tools/check_cost_evidence.py .
 # توحيد التواريخ: بيحوّل النص الظاهر بس (مش السكربتات ولا الـattributes).
 python3 tools/normalize_dates.py .
 gate "صيغة التاريخ" python3 tools/check_date_formats.py .
+# بوابة النص الظاهر: ISO ظاهر (لاتيني أو هندي) · «الفهرس الموحد» · رقم لاتيني
+# في الصفحات العربي-هندية. نفس بوابة السلسلة، بس على مسار النشر نفسه (٢٩ ديسمبر).
+gate "النص الظاهر" python3 tools/check_visible_text.py .
 # بوابة حقول البطاقة: قيمة من غير جملة+لينك+تاريخ = FAIL (القيم القديمة مجمّدة).
 gate "دليل الحقول" python3 tools/check_attr_evidence.py .
 # بوابة التمرير الأفقي: بتشيل overflow-x:clip مؤقتًا وتقيس الحقيقة على ٣٢٠ و٣٩٠.
