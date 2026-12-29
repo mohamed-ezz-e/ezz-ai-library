@@ -65,11 +65,15 @@ def block():
     recs = d['records']
     w = d.get('window') or {}
     cards = '\n'.join(card(r) for r in recs)
-    return (START + '\n'
-            + '<p class="count-line" id="countLine">%d موردًا أُضيفوا في %s — '
-              'كل واحد بلينك صفحة سجله وفحص رابطه.</p>\n'
-              % (len(recs), ar_date(w['to']))
-            + cards + '\n' + END)
+    return START + '\n' + cards + '\n' + END
+
+
+def count_line():
+    d = json.load(open(DATA, encoding='utf-8'))
+    recs = d['records']
+    w = d.get('window') or {}
+    return ('%d موردًا أُضيفوا في %s — كل واحد بلينك صفحة سجله وفحص رابطه.'
+            % (len(recs), ar_date(w['to'])))
 
 
 def main(argv):
@@ -87,6 +91,10 @@ def main(argv):
             return 1
         i = h.index(anchor) + len(anchor)
         out = h[:i] + new_block + h[i:]
+    # سطر العدد: بيتكتب جوه السطر الموجود أصلاً، مش نسخة تانية بـid مكرر.
+    import re as _re
+    out = _re.sub(r'(<p class="count-line" id="countLine">)(.*?)(</p>)',
+                  lambda m: m.group(1) + count_line() + m.group(3), out, count=1)
     if check:
         if out != h:
             print('latest.html: البلوك الثابت مش محدّث — شغّل tools/gen_latest_static.py')
