@@ -12,7 +12,10 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ["ai.html", "design.html", "dev.html", "marketing.html", "management.html", "research.html",
          "education.html", "engineering.html", "languages.html", "selfdev.html", "templates.html",
-         "earn.html", "lit.html"]
+         "earn.html"]
+# (٣٠ ديسمبر ٢٠٢٦) lit.html اتشال من القائمة: صفحة مكتبة الأدب بقت
+# lit/index.html، وهي صفحة هبوط مكتبة (هيرو + أقسام) مش صفحة بطاقات،
+# فمفيش «عدد الموارد» بطاقات تتزامن معاه. العدّاد بيظهر في إحصاءات الهيرو.
 PAT = re.compile(r'(<p class="count-line" id="countLine">عدد الموارد: )([0-9]+)')
 
 
@@ -21,6 +24,11 @@ def main():
     bad, fixed = [], []
     for p in PAGES:
         path = os.path.join(ROOT, p)
+        # (٣٠ ديسمبر ٢٠٢٦) صفحة مكتبة الأدب بقت lit/index.html بدل lit.html.
+        if not os.path.exists(path) and p.endswith('.html'):
+            alt = os.path.join(ROOT, p[:-5], 'index.html')
+            if os.path.exists(alt):
+                path = alt
         if not os.path.exists(path):
             bad.append((p, "الصفحة مش موجودة", None, None))
             continue
