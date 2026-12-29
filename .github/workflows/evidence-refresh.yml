@@ -1,18 +1,21 @@
 name: تحديث دليل التحقق والترخيص
 
 # الخدمات الخارجية (Wayback وGitHub API) مش مكانها في chain.py: أي 429 هناك هيوقّع النشر.
-# هنا: ٣ دفعات في اليوم (200 سجل للدفعة)، بتكمّل من حيث وقفت.
+# هنا: دفعة عند الطلب (workflow_dispatch) بتكمّل من حيث وقفت.
 #
-# المخرج **مش PR**: الـaction اللي بيفتح PR محتاج إعداد في حساب المستودع
-# ("Allow GitHub Actions to create and approve pull requests")، وده تغيير في إعدادات
-# صاحب الحساب — مش حاجة نعملها من غير موافقته. البديل النضيف: الملف المعدّل
-# بيتحفظ كـartifact في التشغيل، والملخص في اللوج، والدمج يدوي.
+# ⚠️ الجدول معطّل بقرار ٢٩ ديسمبر ٢٠٢٦ لحد ما main يراجع الـdiff. التشغيل يدوي بس.
+#
+# المخرج كوميت على main بـGITHUB_TOKEN، بشرطين:
+#   ١) بوابة prepare_publish.sh عدّت (rc=0). لو فشلت: **مفيش كوميت** وبيتفتح issue بالسبب.
+#   ٢) فيه تغيير فعلي (مفيش كوميت فاضي).
+# الملفات اللي بتتكومّت هي ناتج الدفعة بس. الصفحات المشتقة (numbers/feed/...) بتتولّد
+# وقت النشر من نفس البيانات، فمش بتتكومّت من هنا.
 #
 # لو الخدمة رفضت أو الطابور خلص، التشغيل بينجح بهدوء — الموقع مايتأثرش بحال من الأحوال.
 
 on:
-  schedule:
-    - cron: "20 0,8,16 * * *"   # ٣ مرات في اليوم بتوقيت UTC (٠٢:٢٠/١٠:٢٠/١٨:٢٠ القاهرة) — الدفعة تبقى جاهزة قبل الدمج اليدوي ٣/١١/١٩ القاهرة.
+  # schedule:
+  #   - cron: "20 0,8,16 * * *"   # معطّل بقرار main ٢٩ ديسمبر ٢٠٢٦ — يتفعّل بعد مراجعة الـdiff.
   workflow_dispatch:
     inputs:
       limit:
@@ -21,7 +24,8 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
+  issues: write
 
 concurrency:
   group: evidence-refresh
@@ -52,8 +56,7 @@ jobs:
         continue-on-error: true
         run: python3 tools/archive_evidence.py . --limit "${{ inputs.limit || '200' }}" --delay 1.2
 
-      # الدليل المتحقق بيتنقل لزر «نسخة مؤرشفة» على البطاقة قبل ما الملف يتحفظ،
-      # فالـartifact بيطلع جاهز للدمج من غير خطوة زيادة.
+      # الدليل المتحقق بيتنقل لزر «نسخة مؤرشفة» على البطاقة قبل الكوميت.
       - name: جسر الدليل إلى زر النسخة المؤرشفة
         continue-on-error: true
         run: python3 tools/link_archive_evidence.py .
@@ -62,28 +65,68 @@ jobs:
         continue-on-error: true
         run: python3 tools/license_probe.py . --limit "${{ inputs.limit || '200' }}" --delay 0.6
 
+      # الملفات المشتقة من canonical لازم تتولّد قبل البوابة، وإلا بوابة «الملفات
+      # المشتقة» بتفشل: resources.json وcatalog.json بيفضلوا على الحالة القديمة.
+      # (اتكشف في dry run ٢٩ ديسمبر: البوابة رجعت rc=1 على DIFFERS.)
+      - name: توليد الملفات المشتقة من canonical
+        run: python3 tools/gen_views.py .
+
       - name: بعد — تغطية الدليل والترخيص
         run: |
           python3 tools/archive_evidence.py . --report
           python3 tools/license_probe.py . --report
 
-      - name: حفظ الناتج كـartifact (الدمج يدوي)
-        uses: actions/upload-artifact@v4
-        with:
-          name: canonical-${{ github.run_number }}
-          path: |
-            data/canonical.json
-            data/studies_verify.json
-            resources.json
-            catalog/data/catalog.json
-          if-no-files-found: ignore
-          retention-days: 14
+      # البوابة أولًا: لو حمرا، مفيش كوميت — وبيتفتح issue بالسبب.
+      - name: البوابة (prepare_publish.sh)
+        id: gate
+        run: |
+          set +e
+          bash tools/prepare_publish.sh > /tmp/gate.log 2>&1
+          rc=$?
+          tail -40 /tmp/gate.log
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: البوابة فشلت — issue بالسبب، من غير كوميت
+        if: steps.gate.outputs.rc != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "بوابة ما قبل النشر رجعت rc=${{ steps.gate.outputs.rc }} في تشغيل \`تحديث دليل التحقق والترخيص\`،"
+            echo "فمافيش كوميت اتعمل والملفات مش منشورة."
+            echo
+            echo "التشغيل: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo '```'
+            tail -60 /tmp/gate.log
+            echo '```'
+          } > /tmp/issue.md
+          gh issue create --title "بوابة النشر حمرا — دليل التحقق ($(date -u +%Y-%m-%d))" \
+            --body-file /tmp/issue.md || true
+          exit 1
+
+      - name: كوميت بس لو فيه تغيير فعلي
+        if: steps.gate.outputs.rc == '0'
+        run: |
+          git config user.name "ezz-agent"
+          git config user.email "368669275+mohamed-ezz-e@users.noreply.github.com"
+          git add data/canonical.json data/studies_verify.json resources.json catalog/data/catalog.json
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير فعلي — مفيش كوميت."
+            echo "changed=no" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          git diff --cached --stat
+          git commit -m "chore(evidence): دفعة دليل التحقق والترخيص — بوابة خضرا"
+          git push origin HEAD:main
+          echo "changed=yes" >> "$GITHUB_ENV"
 
       - name: ملخص في اللوج
         run: |
           echo "### دفعة دليل التحقق والترخيص" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "الناتج في الـartifact \`canonical-${{ github.run_number }}\` — الدمج يدوي." >> "$GITHUB_STEP_SUMMARY"
+          echo "البوابة: rc=${{ steps.gate.outputs.rc }} · كوميت: ${changed:-no}" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           python3 tools/archive_evidence.py . --report >> "$GITHUB_STEP_SUMMARY"
