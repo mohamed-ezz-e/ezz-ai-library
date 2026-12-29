@@ -63,6 +63,12 @@ gate "جملة الروابط" python3 tools/check_link_sentence.py .
 # صفحة الأرقام الشفافة ملف مشتق من data/stats.json — تتولّد قبل الفحص،
 # وإلا البوابة بتفشل على نسخة قديمة حتى لو الأرقام نفسها صح.
 python3 tools/gen_numbers.py .
+# بلوك /latest الثابت: بيتولّد من data/latest-48h.json قبل الفحص، زي numbers.html.
+python3 tools/gen_latest_static.py
+# الـJSON-LD للصفحات اللي كروتها بتتغير (زي /latest) بيتولّد قبل الفحص،
+# وإلا الفحص بيقارن البلوك الجديد ببيانات منظمة قديمة ويفشل.
+python3 tools/gen_jsonld.py
+gate "بلوك /latest" python3 tools/gen_latest_static.py --check
 bash tools/check_canonical.sh
 
 if [ ${#UNMEASURED[@]} -gt 0 ]; then

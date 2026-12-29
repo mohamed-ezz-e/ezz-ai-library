@@ -22,23 +22,28 @@ CHECK = '--check' in sys.argv
 def esc(s):
     return html.escape((s or '').strip(), quote=True)
 
-def short(s, n=180):
-    """قص عند آخر نهاية جملة قبل الحد — مش عند الحرف رقم n.
+def short(s, n=180, hard=420):
+    """يرجّع الوصف كامل لو ينفع، ويقصّ عند آخر نهاية جملة — مش في نص كلمة.
 
-    القص عند الحرف كان بيطلّع «أدوات تحليل. تحميل…» و«في ٦٧…»: جملة مقطوعة في
-    نص كلمة (٢٨ ديسمبر ٢٠٢٦). القاعدة: آخر نقطة/استفهام قبل الحد، ولو مفيش
-    جملة كاملة، آخر مسافة — ومن غير «…» لو النص كله اتقص عند جملة كاملة.
+    قرار ٢٩ ديسمبر ٢٠٢٦: الوصف المقطوع في ١٨٠ حرف كان بيوصل للقارئ ناقص
+    («…البيانات اللي محتاجها للتحليل…»). الحد بقى هدفًا مش سقفًا: لو النص أطول
+    من n بندوّر على آخر نقطة/استفهام، ولو مفيش جملة كاملة قبل hard بنرجّع
+    النص كله زي ما هو بدل ما نقطعه. القص عند مسافة + «…» بقى آخر حل فقط،
+    لما النص يعدّي hard من غير أي نهاية جملة.
     """
     s = (s or '').strip()
     if len(s) <= n:
         return s
-    cut = s[:n]
-    best = max(cut.rfind('.'), cut.rfind('!'), cut.rfind('?'),
-               cut.rfind('؟'), cut.rfind('۔'))
+    window = s[:hard]
+    if len(s) <= hard:
+        # النص كله داخل السقف: نرجّعه كامل بدل ما نقطع جملة
+        return s
+    best = max(window.rfind('.'), window.rfind('!'), window.rfind('?'),
+               window.rfind('؟'), window.rfind('۔'))
     if best >= int(n * 0.4):
-        return cut[:best + 1].strip()
-    sp = cut.rfind(' ')
-    return (cut[:sp] if sp > 0 else cut).rstrip(' ،,') + '…'
+        return window[:best + 1].strip()
+    sp = window.rfind(' ')
+    return (window[:sp] if sp > 0 else window).rstrip(' ،,') + '…'
 
 def iso_to_rfc(date_str):
     try:
