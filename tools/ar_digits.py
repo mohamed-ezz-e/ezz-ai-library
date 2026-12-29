@@ -19,7 +19,7 @@ import re
 import sys
 
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
-DEFAULT = ['numbers.html', 'about.html'] + ['opps/' + f for f in
+DEFAULT = ['numbers.html', 'about.html', 'laws/index.html'] + ['opps/' + f for f in
                               ('index.html', 'tracking.html', 'opportunity.html', 'finder.html',
                                'scholarships.html', 'courses.html', 'careers.html', 'technical.html',
                                'search.html', 'alerts.html', 'admin.html')]
