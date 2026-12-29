@@ -86613,7 +86613,7 @@
      "lang": "en",
      "type": "أداة",
      "cost": "free",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "en": "GoAccess",
@@ -86625,8 +86625,8 @@
      "added": "2026-12-28",
      "source_url": "http://goaccess.io/",
      "license": "MIT",
-     "reviewed_by": "audit-agent 2026-12-27",
-     "reviewed_at": "2026-12-28",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
      "review_checks": {
       "source_opened": true,
       "number_matched": true
@@ -86639,7 +86639,11 @@
       "مجاني"
      ],
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "cost_source": "http://goaccess.io/",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-29",
+     "cost_evidence": "الصفحة تعرض البرنامج ولوحة النتائج مباشرة"
     },
     "library": {
      "n": "جو أكسس",
@@ -86681,7 +86685,7 @@
      "lang": "en",
      "type": "أداة",
      "cost": "free",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "en": "Liwan",
@@ -86693,8 +86697,8 @@
      "added": "2026-12-28",
      "source_url": "https://liwan.dev/",
      "license": "Apache-2.0",
-     "reviewed_by": "audit-agent 2026-12-27",
-     "reviewed_at": "2026-12-28",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
      "review_checks": {
       "source_opened": true,
       "number_matched": true
@@ -86707,7 +86711,11 @@
       "مجاني"
      ],
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "cost_source": "https://liwan.dev/",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-29",
+     "cost_evidence": "«Self-hosted, privacy-first web analytics» — صفحة المشروع كاملة"
     },
     "library": {
      "n": "ليوان",
@@ -86749,7 +86757,7 @@
      "lang": "en",
      "type": "أداة",
      "cost": "free",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "en": "GoatCounter",
@@ -86761,8 +86769,8 @@
      "added": "2026-12-28",
      "source_url": "https://www.goatcounter.com",
      "license": "unrecorded",
-     "reviewed_by": "audit-agent 2026-12-27",
-     "reviewed_at": "2026-12-28",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
      "review_checks": {
       "source_opened": true,
       "number_matched": true
@@ -86775,7 +86783,11 @@
       "مجاني"
      ],
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "cost_source": "https://www.goatcounter.com",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-29",
+     "cost_evidence": "«GoatCounter – open source web analytics» + «No tracking of personal data»"
     },
     "library": {
      "n": "جوت كاونتر",
@@ -86817,7 +86829,7 @@
      "lang": "en",
      "type": "أداة",
      "cost": "free",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "en": "Offen",
@@ -86829,8 +86841,8 @@
      "added": "2026-12-28",
      "source_url": "https://www.offen.dev/",
      "license": "unrecorded",
-     "reviewed_by": "audit-agent 2026-12-27",
-     "reviewed_at": "2026-12-28",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
      "review_checks": {
       "source_opened": true,
       "number_matched": true
@@ -86843,7 +86855,11 @@
       "مجاني"
      ],
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "cost_source": "https://www.offen.dev/",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-29",
+     "cost_evidence": "«Fair Web Analytics … Open, lightweight, self-hosted»"
     },
     "library": {
      "n": "أوفن",
@@ -86885,7 +86901,7 @@
      "lang": "en",
      "type": "أداة",
      "cost": "free",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "en": "Metabase",
@@ -86897,8 +86913,8 @@
      "added": "2026-12-28",
      "source_url": "https://metabase.com/",
      "license": "unrecorded",
-     "reviewed_by": "audit-agent 2026-12-27",
-     "reviewed_at": "2026-12-28",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
      "review_checks": {
       "source_opened": true,
       "number_matched": true
@@ -86911,7 +86927,11 @@
       "مجاني"
      ],
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "cost_source": "https://metabase.com/",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-29",
+     "cost_evidence": "«Open source AI analytics you can verify»"
     },
     "library": {
      "n": "ميتابيس",
@@ -86953,7 +86973,7 @@
      "lang": "en",
      "type": "أداة",
      "cost": "free",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "en": "Shaper",
@@ -86965,8 +86985,8 @@
      "added": "2026-12-28",
      "source_url": "https://taleshape.com/shaper/docs",
      "license": "unrecorded",
-     "reviewed_by": "audit-agent 2026-12-27",
-     "reviewed_at": "2026-12-28",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
      "review_checks": {
       "source_opened": true,
       "number_matched": true
@@ -86979,7 +86999,11 @@
       "مجاني"
      ],
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "cost_source": "https://taleshape.com/shaper/docs",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-29",
+     "cost_evidence": "«Open Source, SQL-driven Data Dashboards powered by DuckDB»"
     },
     "library": {
      "n": "شيبَر",
@@ -87022,7 +87046,7 @@
      "type": "منصة",
      "cost": "free",
      "terms": "مجاني بالكامل · ٢٥ شهادة تدريبية",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "notes": "من صفحة «عن المنصة» ٢٧ ديسمبر ٢٠٢٦: «مشروع كن مثالياً مجاناً بالكامل — 5 برامج و25 مهارة… 5 برامج تدريبية 25 مهارة 100% مجاني للجميع… 25 شهادة تدريبية».",
@@ -87042,14 +87066,18 @@
       "مجاني"
      ],
      "added": "2026-12-28",
-     "reviewed_by": "audit-agent 2026-12-27",
-     "reviewed_at": "2026-12-28",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
      "review_checks": {
       "source_opened": true,
       "number_matched": true
      },
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "cost_source": "https://taoos.sa/",
+     "cost_class": "explicit_free_statement",
+     "cost_checked": "2026-12-29",
+     "cost_evidence": "الصفحة بتقول «مجاناً» نصًّا"
     },
     "library": {
      "n": "منصة الطاووس",
@@ -87092,7 +87120,7 @@
      "type": "برومبت",
      "cost": "free",
      "terms": "مجاني · بدون حساب · شغال على أي نموذج",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "carried",
      "notes": "تحقق 2026-12-28: الصفحة اتقرأت واتأكد إن البرومبت منشور فيها. **الكاتب بلا إحالات، والهوية غير متحققة** — عشان كده التصنيف «مثال عملي» مش «مرجع تربوي». المصدر: https://promptak.blogspot.com/2026/12/lesson-plan-prompt-measurable-objectives.html",
@@ -87103,8 +87131,8 @@
      "status3": "works",
      "prompt_ar": "أعدّ خطة جلسة تدريبية للكبار عن [الموضوع]، موجّهة إلى [فئة المشاركين وخبراتهم]، ومدتها [الدقائق]. اعتمد في المحتوى على [المواد المعتمدة أو المصادر المرفقة] فقط.\n\nقبل إعداد الخطة، اسألني باختصار عن أي معلومة جوهرية ناقصة مثل الهدف التدريبي أو مدة الجلسة أو القيود. لا تفترض معيارًا مؤسسيًا أو معلومة فنية أو مرجعًا غير مرفق. إذا كان تقدير ما مقترحًا لا حقيقة، سمّه اقتراحًا يحتاج موافقتي.\n\nقدّم: (1) هدفًا عامًا و2 إلى 4 مخرجات تعلم بأفعال قابلة للملاحظة ومعيار تحقق واضح؛ وإذا لم أزوّدك بمعيار، اقترح معيارًا منفصلًا للتأكيد بدل عرضه كحقيقة. (2) جدولًا لمراحل الجلسة يتضمن الزمن ودور المدرّب ونشاط المشاركين، ويكون مجموع الدقائق مساويًا لمدة الجلسة تمامًا. (3) نشاطًا تطبيقيًا قصيرًا مرتبطًا بالمخرجات. (4) تقويمًا قبليًا وتكوينيًا وختاميًا، مع مصفوفة تبين أي نشاط وأداة تقيس كل مخرج. (5) تكييفات للدعم والإثراء مبنية على الاحتياجات التي أذكرها فقط. (6) قائمة تجهيزات، وثلاثة مؤشرات نجاح قابلة للملاحظة، وأسئلة تأمل للمدرّب بعد الجلسة.\n\nميّز بين المعلومات المنقولة من المواد وبين اقتراحات التصميم، وحدد موضع الاستشهاد عند توفره. لا تختلق مصادر أو أرقامًا. لا تطلب أسماء المتدربين أو بياناتهم الشخصية أو مستندات عمل سرية؛ استخدم وصفًا عامًا أو مواد مصرحًا بها ومنزوعة الهوية.",
      "cost_source": "https://promptak.blogspot.com/2026/12/lesson-plan-prompt-measurable-objectives.html",
-     "cost_evidence": "برومبت منشور مجانًا على الصفحة",
-     "cost_checked": "2026-12-28",
+     "cost_evidence": "مقال مفتوح بلا تسجيل",
+     "cost_checked": "2026-12-29",
      "source_url": "https://promptak.blogspot.com/2026/12/lesson-plan-prompt-measurable-objectives.html",
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-28",
@@ -87118,7 +87146,10 @@
      ],
      "added": "2026-12-28",
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
+     "cost_class": "open_access"
     }
    },
    "links": [
@@ -87144,7 +87175,7 @@
      "type": "أداة",
      "cost": "free_partial",
      "terms": "Community: مجاني ذاتي الاستضافة · Cloud: مدفوع · التجربة مؤقتة",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "notes": "تحقق 2026-12-28 من التوثيق الرسمي: https://docs.n8n.io/choose-how-to-use-n8n — وصفحة الأسعار https://n8n.io/pricing/. **ممنوع وصف النسخة المستضافة بأنها مجانية دائمًا.**",
@@ -87153,9 +87184,9 @@
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
      "status3": "works",
-     "cost_source": "https://n8n.io/pricing/",
-     "cost_evidence": "Official docs distinguish free self-hosted Community edition from hosted Cloud plans",
-     "cost_checked": "2026-12-28",
+     "cost_source": "https://docs.n8n.io/choose-how-to-use-n8n",
+     "cost_evidence": "الصفحة بتشرح خيارين: Cloud مدفوع وself-hosted مجاني",
+     "cost_checked": "2026-12-29",
      "source_url": "https://docs.n8n.io/choose-how-to-use-n8n",
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-28",
@@ -87174,7 +87205,10 @@
       "src": "https://n8n.io/pricing/",
       "checked": "2026-12-28"
      },
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
+     "cost_class": "open_access"
     }
    },
    "links": [
@@ -87196,7 +87230,7 @@
      "lang": "en",
      "type": "منصة",
      "cost": "free",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "status3": "works",
@@ -87221,7 +87255,13 @@
      ],
      "added": "2026-12-28",
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
+     "cost_source": "https://cds.climate.copernicus.eu/",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-29",
+     "cost_evidence": "بيانات مفتوحة على الصفحة"
     }
    },
    "links": [
@@ -87243,7 +87283,7 @@
      "lang": "en",
      "type": "منصة",
      "cost": "free",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "status3": "works",
@@ -87268,7 +87308,13 @@
      ],
      "added": "2026-12-28",
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
+     "cost_source": "https://www.globalnaturewatch.org/",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-29",
+     "cost_evidence": "«Nature Monitoring Designed for Action» — أدوات مفتوحة"
     }
    },
    "links": [
@@ -87290,7 +87336,7 @@
      "lang": "en",
      "type": "منصة",
      "cost": "free",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "status3": "works",
@@ -87315,7 +87361,13 @@
      ],
      "added": "2026-12-28",
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
+     "cost_source": "https://openaq.org/",
+     "cost_class": "explicit_free_statement",
+     "cost_checked": "2026-12-29",
+     "cost_evidence": "العنوان نفسه: «Free Global Air Quality Data & API»"
     }
    },
    "links": [
@@ -87337,7 +87389,7 @@
      "lang": "en",
      "type": "منصة",
      "cost": "free",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "status3": "works",
@@ -87362,7 +87414,13 @@
      ],
      "added": "2026-12-28",
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
+     "cost_source": "https://climatetrace.org/",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-29",
+     "cost_evidence": "«Independent emissions data built for action» — بيانات مفتوحة"
     }
    },
    "links": [
@@ -87388,7 +87446,7 @@
      "type": "مكتبة",
      "cost": "free_partial",
      "terms": "مجموعة مجانية · الاشتراك المدفوع اختياري",
-     "checked": "2026-12-28",
+     "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
      "notes": "من الموقع ٢٧ ديسمبر ٢٠٢٦: «كتب وروايات مجانية للتحميل والقراءة… لدينا لك هذه المجموعة المميّزة من الكتب والروايات المتاحة مجاناً لتستمتع بقراءتها على تطبيق أبجد». ومن الأسئلة الشائعة: الاشتراك بيفتح أكثر من ٣٠ ألف كتاب.",
@@ -87414,7 +87472,13 @@
      ],
      "added": "2026-12-28",
      "tier_kind": "unknown",
-     "card_required": "unknown"
+     "card_required": "unknown",
+     "reviewed_by": "audit-agent 2026-12-29",
+     "reviewed_at": "2026-12-29",
+     "cost_source": "https://www.abjjad.com/",
+     "cost_class": "open_access",
+     "cost_checked": "2026-12-29",
+     "cost_evidence": "منصة قراءة: جزء مجاني وجزء باشتراك"
     },
     "library": {
      "n": "أبجد",
