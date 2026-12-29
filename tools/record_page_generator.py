@@ -88,6 +88,7 @@ h1{font-size:30px;line-height:1.5;margin:6px 0 10px}.en{color:#9FB0C7;font-size:
 .desc{background:#0E2444;border-radius:14px;padding:20px;margin-bottom:22px;font-size:18px}
 dl.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0 0 26px;font-size:15px}
 dl.facts dt{color:#9FB0C7}dl.facts dd{margin:0}
+dl.facts dt,dl.facts dd{line-height:1.6}
 .cta{display:inline-block;background:#C8A45C;color:#0A1A33;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:12px;margin-bottom:8px}
 .hint{font-size:13px;color:#9FB0C7;margin-bottom:34px}
 h2{font-size:20px;color:#C8A45C;margin:34px 0 14px}
