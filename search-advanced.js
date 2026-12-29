@@ -68,7 +68,7 @@
     // (٢٩ ديسمبر) كان بيطالب بكل الكلمات في نفس السجل، فـ«بديل الفوتوشوب» بيرجع صفر
     // حتى لو فيه سجل بيقول «بديل». الصح: أي كلمة تكفي، والترتيب بعدد الكلمات المطابقة.
     if (PQ.words.length) {
-      var hit = 0, w, k, forms, ok;
+      var hit = 0, exact = 0, w, k, forms, ok;
       for (w = 0; w < PQ.words.length; w++) {
         forms = SYN[PQ.words[w]] || [PQ.words[w]];
         ok = false;
@@ -79,9 +79,13 @@
           } else if (AR.match(r._hay, forms[k])) { ok = true; break; }
         }
         if (ok) hit++;
+        // الكلمة الأصلية (مش المرادف) بتاخد أولوية في الترتيب: اللي اسمه فيه
+        // «ماجستير» بيسبق اللي اسمه «ماستر» بس.
+        if (AR.match(r._hay, PQ.words[w])) exact++;
       }
       if (!hit) return false;
       r._hits = hit;
+      r._exact = exact;
     }
     return true;
   }
@@ -100,7 +104,7 @@
   function score(r) {
     if (!PQ.words.length) return r.hot === '1' ? 2 : 1;
     // الأولوية لعدد الكلمات المطابقة، وبعدها جودة المطابقة (الاسم قبل الوصف)
-    return (r._hits || 0) * 1000 + AR.score(r.n || '', r._hay, PQ.words.join(' '));
+    return (r._exact || 0) * 100000 + (r._hits || 0) * 1000 + AR.score(r.n || '', r._hay, PQ.words.join(' '));
   }
   function rows() { return DATA[SRC[ST.tab]]; }
   function filtered(skip) { return rows().filter(function (r) { return passQ(r) && passFacets(r, skip); }); }
