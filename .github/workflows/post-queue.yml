@@ -38,9 +38,9 @@ concurrency:
 
 jobs:
   promote:
-    # حماية من الحلقة: الووركفلو بيكوميت حالة النشر بنفسه، وكوميت البوت مش
-    # مفروض يشغّله تاني. و[skip ci] في رسالة الكوميت بتتجاهله كمان.
-    if: github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message || '', '[skip ci]')
+    # حماية من الحلقة: الووركفلو بيكوميت حالة النشر بنفسه، وكوميت البوت مش\.
+    # مفروض يشغّله تاني. (و[skip ci] في رسالة الكوميت GitHub بيتجاهلها بنفسه.)
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
