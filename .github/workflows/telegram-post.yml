@@ -110,7 +110,40 @@ jobs:
       # those images, and the drift check runs last. A failure there stops the
       # run before the Bot API is touched.
       - name: Generate the posters and the feed, then verify every number
-        run: bash tools/prepare_publish.sh
+        # البوابة هنا بتفشل في CI في ~١٨ ثانية وإحنا مش شايفين لوج Actions.
+        # فبنكتب آخر ٤٠ سطر من مخرجاتها في data/post_log.jsonl — السجل نفسه
+        # اللي بنقراه من الريبو، فبنعرف السبب من غير ما نطلب توكن.
+        run: |
+          set +e
+          bash tools/prepare_publish.sh > /tmp/prep.log 2>&1
+          rc=$?
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::prepare_publish.sh rc=$rc"
+            tail -40 /tmp/prep.log
+            python3 - <<'PY'
+          import json, os, datetime
+          tail = open('/tmp/prep.log', encoding='utf-8', errors='ignore').read().splitlines()[-40:]
+          rec = {'event': 'gate_failed',
+                 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                 'run_id': os.environ.get('GITHUB_RUN_ID', ''),
+                 'rc': os.environ.get('GATE_RC', ''),
+                 'tail': tail}
+          with open('data/post_log.jsonl', 'a', encoding='utf-8') as fh:
+              fh.write(json.dumps(rec, ensure_ascii=False) + '\n')
+          PY
+            git config user.name 'ezz-bot'
+            git config user.email 'bot@ezz.local'
+            git add data/post_log.jsonl
+            git commit -q -m "diagnostics: سبب فشل البوابة في CI" || true
+            for i in 1 2 3; do
+              if git pull --rebase --autostash -q origin main && git push -q origin HEAD:main; then break; fi
+              sleep 5
+            done
+            exit "$rc"
+          fi
+          tail -5 /tmp/prep.log
+        env:
+          GATE_RC: "0"
 
       # فيديو الإعلان: بينزل من الموقع نفسه (الرابط العام اللي فيسبوك كمان بياخده)
       # وبيروح بـsendVideo بالنص المعتمد في الملف. مابيلمسش طابور المنشورات.
