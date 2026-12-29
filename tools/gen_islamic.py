@@ -449,12 +449,12 @@ def build_index(d):
 
 def build_sub(d, sub):
     cards = ''.join(src_card(s) for s in sub['sources'])
-    # «آخر فحص» = أقدم تاريخ في سجلات القسم، مش رقم القسم (قرار main ٢٨ ديسمبر).
-    # الرقم العلوي كان أحدث من السجلات، والزائر يقرا ٢٥ ديسمبر وتحتها ٢٠ و٢٢
-    # فيفتكر إن فيه غلط — والغلط كان في الرقم العلوي نفسه.
+    # «آخر فحص» = أحدث فحص فعلي في سجلات القسم (قرار main ٢٩ ديسمبر). كان min
+    # لفترة عشان الرقم العلوي القديم كان بيكذب، بس «آخر فحص» معناها آخر فحص
+    # مش أقدم مصدر — والاتنين بقوا max دلوقتي، الأساسي والفرعي.
     src_dates = [s.get('checked') for s in sub['sources']
                  if isinstance(s.get('checked'), str) and s['checked'].startswith('20')]
-    sub_checked = min(src_dates) if src_dates else d['checked']
+    sub_checked = max(src_dates) if src_dates else d['checked']
     reader_html, reader_js = READERS.get(sub['key'], ('', ''))
     gap = GAPS.get(sub['key'], '')
     gap_block = ('<div class="isl-note" style="margin-top:18px"><b>ما لم يكتمل بعد:</b> %s</div>' % esc(gap)) if gap else ''

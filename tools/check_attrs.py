@@ -32,9 +32,6 @@ for e in entries:
         miss = [n for n, ok in (('source', src.startswith('http')), ('evidence', bool(ev)), ('checked', bool(chk))) if not ok]
         if miss:
             bad.append((v.get('id') or e.get('eid'), f, val, ','.join(miss)))
-print('صفات معلنة: %d · بلا دليل: %d' % (checked, len(bad)))
-for b in bad[:40]:
-    print('  %s · %s = %s · ناقص: %s' % b)
 # وسم التكلفة مصدره `cost` بس — مش `cost_ar` المكتوب ولا `tier` ولا نموذج العمل.
 for e in entries:
     v = (e.get('views') or {}).get('catalog')
@@ -48,7 +45,14 @@ for e in entries:
     if got and got != want:
         bad.append((v.get('id'), 'cost_ar', got, 'لازم يكون %s' % (want or '(فاضي)')))
 
+# الطباعة بعد الفحصين مع بعض: قبل كده كانت بينهم، فأي عيب في جدول التكلفة
+# كان بيطلع «FAIL — 1 صفة بلا دليل» من غير ما يقول أنهي صفة ولا أنهي سجل
+# (اتكشف ٢٩ ديسمبر). الرسالة لازم تسمّي السجل والصفة والسبب.
+print('صفات معلنة: %d · بلا دليل: %d' % (checked, len(bad)))
+for b in bad[:40]:
+    print('  %s · %s = %s · ناقص: %s' % b)
 if bad:
-    print('FAIL — %d صفة بلا دليل' % len(bad))
+    print('FAIL — %d صفة/وسم محتاج دليل: %s' % (
+        len(bad), ' · '.join('%s/%s' % (b[0], b[1]) for b in bad[:8])))
     sys.exit(1)
 print('OK — كل صفة معلنة مسنودة بدليل')

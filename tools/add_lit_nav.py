@@ -7,6 +7,7 @@ import re, sys, pathlib
 
 ROOT = pathlib.Path('.')
 dry = '--dry' in sys.argv
+check = '--check' in sys.argv
 NAV_RE = re.compile(r'(<nav\b[^>]*>)(.*?)(</nav>)', re.S)
 MORE_RE = re.compile(r'(</a>)(\s*<div[^>]*class="[^"]*\bnav-more\b)')
 FAV_RE = re.compile(r'<a\b[^>]*class="[^"]*\bnav-fav\b[^>]*>.*?</a>', re.S)
@@ -39,14 +40,30 @@ for p in sorted(ROOT.rglob('*.html')):
     new_inner = inner[:anchor.end()] + new_a + inner[anchor.end():]
     out = src[:m.start(2)] + new_inner + src[m.end(2):]
     changed.append(str(p))
-    if not dry:
+    if not (dry or check):
         p.write_text(out, encoding='utf-8')
 
-print('changed:', len(changed))
+print(('ناقص: %d صفحة' % len(changed)) if check else ('changed: %d' % len(changed)))
 for c in changed[:60]: print('  +', c)
 print('already had lit link:', len(already))
 print('no nav / no islamic link:', len(skipped))
 
+
+# --- بوابة: كل صفحة فيها شريط لازم يكون فيه لينك «مكتبة الأدب» ---
+# سبب الوجود: قوالب الهيدر في المولّدات مش عارفة navLit، فأي run للchain كان
+# بيمسح اللينك من ١٦ صفحة في life/ بهدوء (اتكشف ٢٩ ديسمبر). الفحص ده بيفشل
+# بدل ما المخرج يبوظ بصمت.
+if check:
+    app = ROOT / 'app.js'
+    js_missing = app.exists() and 'navLit' not in app.read_text(encoding='utf-8')
+    if changed or js_missing:
+        print('FAIL — %d صفحة فيها شريط ومن غير لينك «مكتبة الأدب»%s'
+              % (len(changed), ' + app.js بلا navLit' if js_missing else ''))
+        for c in changed[:40]:
+            print('  -', c)
+        sys.exit(1)
+    print('OK — لينك «مكتبة الأدب» موجود في شريط %d صفحة' % len(already))
+    sys.exit(0)
 
 # --- نص الواجهة الإنجليزية: navLit ---
 app = ROOT / 'app.js'

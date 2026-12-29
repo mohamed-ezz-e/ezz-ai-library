@@ -68,6 +68,11 @@ STEPS = [
     # «تابعنا» لازم بعد كل مولّد صفحات: gen_islamic/gen_tasks بيعيدوا بناء الصفحة
     # من غير البلوك، فمن غيره أي run للchain بيمسحه من ٤٨٠ صفحة.
     ['python3', 'tools/add_footer_link.py'],  # لينك «كيف يعمل الفريق» في فوتر كل صفحة
+    # «مكتبة الأدب» في الشريط: مولّدات الهيدر (gen_life وغيرها) مش عارفة navLit،
+    # فأي run للchain كان بيمسح اللينك من ١٦ صفحة في life/ (اتكشف ٢٩ ديسمبر).
+    # الخطوة دي بتضيفه بعد المولّدات، والفحص بيفشل لو رجع ناقص في أي صفحة.
+    ['python3', 'tools/add_lit_nav.py'],
+    ['python3', 'tools/add_lit_nav.py', '--check'],
     ['python3', 'tools/gen_downloads.py'],  # صفحة التحميلات من data/downloads.json
     # صور الهيرو بعد كل المولّدات: gen_islamic/gen_lit/gen_life بيعيدوا بناء
     # صفحاتهم من غير رابط hero-images.css ولا كلاس lib-<slug>، فمن غير الخطوة

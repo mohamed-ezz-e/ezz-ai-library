@@ -55,7 +55,10 @@ MAP = {
 CERT = {'CompTIA', 'ISC2 CC', 'OffSec', 'ISACA'}
 
 # records that are open source are free, never paid
-FREE_RECLASS = {'WordPress.org': 'مجاني — برنامج مفتوح المصدر'}
+# القيمة هنا لازم تطابق جدول التكلفة بالحرف (free → «مجاني») لأن check_attrs
+# بيفشل على أي cost_ar مكتوب بإيد. «برنامج مفتوح المصدر» مش وسم تكلفة —
+# مكانها وصف السجل، مش شارة السعر (٢٩ ديسمبر: كانت مخبّية وراء FAIL مبهم).
+FREE_RECLASS = {'WordPress.org': 'مجاني'}
 
 
 def find_free(entries, name):
