@@ -224,16 +224,21 @@ def page(rid, v, sec_ar, sec_slug, related):
         rows.append(('المصدر', esc(src_dom)))
     # مصدر المجانية: الصفحة اللي قريت منها إن المورد مجاني — مش تخمين.
     # بيظهر بس لما السجل مجاني/مجاني جزئيًا وفيه رابط مصدر مقروء.
+    # تاريخ قراءة الشروط: `cost_checked` أو `evidence_checked` بس. ممنوع
+    # السقوط على `checked` (تاريخ فحص الرابط) — ده كان بيدي تاريخ فحص لينك
+    # على إنه تاريخ قراءة شروط، وده ادعاء مش مسنود (٢٩ ديسمبر ٢٠٢٦).
+    # الصف مش بيظهر خالص لو مفيش تاريخ قراءة حقيقي؛ سطر فحص الرابط لوحده هو
+    # الحقيقة الوحيدة اللي بنعرفها وقتها.
     if cost in ('free','free_partial'):
-        _src = v.get('source_url') or v.get('evidence_url') or ''
-        if _src.startswith('http'):
-            _dom = re.sub(r'^https?://', '', _src).split('/')[0]
-            _when = v.get('cost_checked') or checked
-            _label = ('<a href="%s" target="_blank" rel="nofollow noopener">%s</a>'
-                      % (esc(_src), esc(_dom)))
-            if _when:
-                _label += ' — مقروء في %s' % ardate(_when)
-            rows.append(('مصدر المجانية', _label))
+        _read = v.get('cost_checked') or v.get('evidence_checked') or ''
+        _src = v.get('cost_source') or v.get('source_url') or v.get('evidence_url') or ''
+        if _read:
+            _val = 'اتقرأت في %s' % ardate(_read)
+            if _src.startswith('http'):
+                _dom = re.sub(r'^https?://', '', _src).rstrip('/')
+                _val += (' — <a href="%s" target="_blank" rel="nofollow noopener">%s</a>'
+                         % (esc(_src), esc(_dom)))
+            rows.append(('شروط المجانية', _val))
     # حقول البطاقة الستة: بتظهر **بس** لما تكون مسنودة بجملة + لينك + تاريخ.
     # القيمة اللي بلا دليل بتختفي خالص، ومش بنكتب «غير معروف» — صف بلا معنى
     # بيعلّم الزائر يتجاهل باقي الصفوف (قرار main ٢٨ ديسمبر).
