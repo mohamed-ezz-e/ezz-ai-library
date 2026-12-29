@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Write every section page's stat tiles and state pill from the catalog data.
+"""Write every section page's stat tiles from the catalog data.
 
 The tiles were hand-written once and never moved: the AI section page said ١٠٦
 sources while the catalog held ٢٠٧ and the page listed ٢٠٧ cards. Every number a
 visitor reads has to be the number the data holds, so it is generated here.
 
-State (owner's decision, ٢٤ Dec): «مكتمل» = ٢٠ مصدرًا فأكثر, «قيد التعبئة» = less.
+The hero state pill («مكتمل» / «قيد التعبئة») was removed ٢٩ Dec ٢٠٢٦: a hero that
+reads «مكتمل» above cards marked «قيد المراجعة» tells the visitor two different
+things on one page. The per-card badges are the real state and stay as they are.
+This script now strips that pill so it cannot come back on the next build.
 
-    python3 tools/gen_sec_stats.py           # write the tiles and pills
+    python3 tools/gen_sec_stats.py           # write the tiles, strip any state pill
     python3 tools/gen_sec_stats.py --check   # fail if any page disagrees
 """
 import html
@@ -20,11 +23,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'catalog', 'data', 'catalog.json')
-TARGET = 20
 AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 
 STATS_RE = re.compile(r'(<div class="stats" id="secStats">)(.*?)(\n\s*</div>)', re.S)
-STATE_RE = re.compile(r'<span class="pill pill-[a-z]+" id="secState">[^<]*</span>\n?\s*')
+STATE_RE = re.compile(r'[ \t]*<span class="pill pill-[a-z]+" id="secState">[^<]*</span>\n')
 
 
 def ar(n):
@@ -37,12 +39,6 @@ def tiles(s):
             '\n      <div class="stat"><b>%s</b><span>رابط مفحوص اليوم</span></div>'
             '\n      <div class="stat"><b>%s</b><span>رابط لم يُنشر بعد</span></div>'
             % (ar(s['count']), ar(s['verified']), ar(s['checked']), ar(s['pending'])))
-
-
-def pill(s):
-    if s['count'] >= TARGET:
-        return '<span class="pill pill-live" id="secState">مكتمل</span>'
-    return '<span class="pill pill-partial" id="secState">قيد التعبئة</span>'
 
 
 def main():
@@ -59,12 +55,7 @@ def main():
             missing.append(s['slug'])
             continue
         new = STATS_RE.sub(lambda m: m.group(1) + tiles(s) + m.group(3), page, count=1)
-        if STATE_RE.search(new):
-            new = STATE_RE.sub(pill(s) + '\n    ', new, count=1)
-        else:
-            m = re.search(r'(<p class="sub" id="secDesc">.*?</p>)\n', new, re.S)
-            if m:
-                new = new[:m.end()] + '    ' + pill(s) + '\n' + new[m.end():]
+        new = STATE_RE.sub('', new, count=1)
         if new != page:
             stale.append(s['slug'])
             if not check:
