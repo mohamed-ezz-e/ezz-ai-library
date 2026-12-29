@@ -1,0 +1,13 @@
+/* شريط تنقل موحّد — يُحمَّل بعد CSS الصفحة عشان يغلب قواعده.
+   السبب (٢٩ ديسمبر ٢٠٢٦): islamic.css وlife.css وbrand3.css كانوا بيعرّفوا
+   .nav بـflex-wrap:wrap وحجم خط أكبر، فالشريط كان بيكسر صفين على الصفحات
+   التلاتة وباقي الـ١٤ صف واحد. القيم هنا هي نفس القيم المقيسة على /ai. */
+@media (min-width: 900px) {
+  .nav { display: flex; flex-wrap: nowrap; gap: 2px; align-items: center; }
+  .nav > a {
+    font-size: 13.12px;
+    padding: 5.6px 9.6px;
+    line-height: 22.96px;
+    white-space: nowrap;
+  }
+}
