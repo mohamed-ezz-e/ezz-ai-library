@@ -87209,7 +87209,11 @@
      "card_required": "unknown",
      "reviewed_by": "audit-agent 2026-12-29",
      "reviewed_at": "2026-12-29",
-     "cost_class": "open_access"
+     "cost_class": "open_access",
+     "review_checks": {
+      "source_opened": true,
+      "number_matched": true
+     }
     }
    },
    "links": [
@@ -87262,7 +87266,11 @@
      "cost_source": "https://cds.climate.copernicus.eu/",
      "cost_class": "open_access",
      "cost_checked": "2026-12-29",
-     "cost_evidence": "بيانات مفتوحة على الصفحة"
+     "cost_evidence": "بيانات مفتوحة على الصفحة",
+     "review_checks": {
+      "source_opened": true,
+      "number_matched": true
+     }
     }
    },
    "links": [
@@ -87315,7 +87323,11 @@
      "cost_source": "https://www.globalnaturewatch.org/",
      "cost_class": "open_access",
      "cost_checked": "2026-12-29",
-     "cost_evidence": "«Nature Monitoring Designed for Action» — أدوات مفتوحة"
+     "cost_evidence": "«Nature Monitoring Designed for Action» — أدوات مفتوحة",
+     "review_checks": {
+      "source_opened": true,
+      "number_matched": true
+     }
     }
    },
    "links": [
@@ -87368,7 +87380,11 @@
      "cost_source": "https://openaq.org/",
      "cost_class": "explicit_free_statement",
      "cost_checked": "2026-12-29",
-     "cost_evidence": "العنوان نفسه: «Free Global Air Quality Data & API»"
+     "cost_evidence": "العنوان نفسه: «Free Global Air Quality Data & API»",
+     "review_checks": {
+      "source_opened": true,
+      "number_matched": true
+     }
     }
    },
    "links": [
@@ -87421,7 +87437,11 @@
      "cost_source": "https://climatetrace.org/",
      "cost_class": "open_access",
      "cost_checked": "2026-12-29",
-     "cost_evidence": "«Independent emissions data built for action» — بيانات مفتوحة"
+     "cost_evidence": "«Independent emissions data built for action» — بيانات مفتوحة",
+     "review_checks": {
+      "source_opened": true,
+      "number_matched": true
+     }
     }
    },
    "links": [
@@ -87479,7 +87499,11 @@
      "cost_source": "https://www.abjjad.com/",
      "cost_class": "open_access",
      "cost_checked": "2026-12-29",
-     "cost_evidence": "منصة قراءة: جزء مجاني وجزء باشتراك"
+     "cost_evidence": "منصة قراءة: جزء مجاني وجزء باشتراك",
+     "review_checks": {
+      "source_opened": true,
+      "number_matched": true
+     }
     },
     "library": {
      "n": "أبجد",
