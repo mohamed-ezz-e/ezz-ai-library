@@ -326,6 +326,13 @@ def main(root):
             if not m:
                 continue
             path = lib.get('path') or ''
+            # (٣٠ ديسمبر ٢٠٢٦) صفحة مكتبة بقت مجلد (lit/index.html): المفتاح
+            # اسم المجلد، وإلا بتروح على 'core' وسطر التاريخ في الهيرو بيطلع
+            # «undefined» لأن library_checks.lit مش موجود.
+            if '/' not in path and path.endswith('.html'):
+                _dir = path[:-5]
+                if os.path.isdir(_dir):
+                    path = _dir + '/index.html'
             slug = 'core' if '/' not in path else path.split('/')[0]
             # أرقام عربية: «27 ديسمبر 2026» كانت تظهر «2026 ديسمبر 27» في الـbidi
             _d = m.group(1).strip().translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
