@@ -145,3 +145,5 @@ print('PASS كل الـtiers معروفة ومتطابقة مع tier_ar، وكل
 CHK
 # رقم القسم: «القسم X من Y» لازم يطابق عدد صفحات catalog/s (٢٩ ديسمبر ٢٠٢٦).
 python3 tools/check_section_numbers.py .
+# أي لينك نسبي لازم يتحلّ على المسار المنشور (٣٠ ديسمبر ٢٠٢٦).
+python3 tools/check_relative_links.py .
