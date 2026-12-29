@@ -14,7 +14,7 @@ FAV_RE = re.compile(r'<a\b[^>]*class="[^"]*\bnav-fav\b[^>]*>.*?</a>', re.S)
 EDU_RE = re.compile(r'<a\b[^>]*>\s*المكتبة التعليمية\s*</a>')
 ISL_RE = re.compile(r'<a\b[^>]*>\s*المكتبة الإسلامية\s*</a>')
 
-changed, skipped, already = [], [], []
+changed, skipped, already, dup = [], [], [], []
 
 for p in sorted(ROOT.rglob('*.html')):
     if p.parts[0] in ('node_modules', 'lit'):
@@ -29,6 +29,9 @@ for p in sorted(ROOT.rglob('*.html')):
     inner = m.group(2)
     # الرابط النظيف هو الصح: /lit مش /lit/index.html — التاني كان بيعدّي 308 لـ/lit/
     # اللي كان بيرجّع الصفحة القديمة (من غير شل). اتصلّح ٢٩ ديسمبر.
+    # لينك مكرر = عيب ظاهر في الشريط (حصل ٢٩ ديسمبر: ٢١٢ صفحة بقى فيها ٣ لينكات).
+    if inner.count('data-i18n="navLit"') > 1:
+        dup.append(str(p)); continue
     if re.search(r'href="[^"]*lit(?:/index\.html)?"', inner) or 'navLit' in inner:
         if 'lit/index.html' in inner:          # توحيد الرابط القديم على النظيف
             fixed = src.replace(m.group(0), m.group(1) + inner.replace('lit/index.html', 'lit') + m.group(3))
@@ -51,6 +54,8 @@ for p in sorted(ROOT.rglob('*.html')):
 print(('ناقص: %d صفحة' % len(changed)) if check else ('changed: %d' % len(changed)))
 for c in changed[:60]: print('  +', c)
 print('already had lit link:', len(already))
+if dup:
+    print('FAIL — لينك «مكتبة الأدب» مكرر في %d صفحة: %s' % (len(dup), ', '.join(dup[:5])))
 print('no nav / no islamic link:', len(skipped))
 
 
