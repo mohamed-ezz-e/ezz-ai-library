@@ -100,7 +100,13 @@ jobs:
           done
 
       - name: Install the drawing libraries
-        run: python3 -m pip install --quiet pillow numpy
+        # نسخ مثبّتة + إعادات: نفس اللي publish-check وcanonical-drift بيستخدموه.
+        # التركيب غير المثبّت كان بيسقط الـrun في ~٢٠ ثانية قبل خطوة النشر
+        # (٢٩ ديسمبر)، والبوست ما كانش ينزل.
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --retries 5 --timeout 60 --quiet "pillow==12.3.0" "numpy==2.2.6"
+          python3 -c "import PIL, numpy; print('Pillow', PIL.__version__, '| numpy', numpy.__version__)"
 
       - name: What is queued
         run: python3 tools/telegram_publish.py --status
