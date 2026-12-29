@@ -4,7 +4,7 @@
  "days": [
   {
    "date": "2026-12-29",
-   "count": 1,
+   "count": 4,
    "in_library": 0,
    "items": [
     {
@@ -15,6 +15,39 @@
      "sec": "BOOK",
      "secn": 18,
      "sub": "مصادر مكتبة الدراسات",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "SME-21",
+     "name": "نايل برينورز",
+     "en": "NilePreneurs",
+     "url": "https://np.eg/",
+     "sec": "SME",
+     "secn": 10,
+     "sub": "جهات دعم رسمية",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "STAT-21",
+     "name": "الباروميتر العربي",
+     "en": "Arab Barometer",
+     "url": "https://www.arabbarometer.org/",
+     "sec": "STAT",
+     "secn": 10,
+     "sub": "بيانات اجتماعية",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "STAT-22",
+     "name": "المسح العالمي للقيم",
+     "en": "World Values Survey (WVS)",
+     "url": "https://www.worldvaluessurvey.org/",
+     "sec": "STAT",
+     "secn": 10,
+     "sub": "بيانات اجتماعية",
      "cost": "مجاني",
      "lib": false
     }

@@ -1,9 +1,9 @@
 {
  "generated_by": "tools/discover.py",
- "cap": 25,
+ "cap": 60,
  "run_at": "2026-12-29 08:20",
  "note": "مرشحون للمراجعة فقط. ممنوع النشر من الملف ده مباشرة — لازم يعدّوا على مدقق المصادر وبوابة المراجعة.",
- "count": 50,
+ "count": 57,
  "errors": [],
  "candidates": [
   {
@@ -530,6 +530,70 @@
    "reason": "مرفوض: الرابط at:// (AT Protocol) مش HTTP — مش قابل للربط من الموقع، والمحتوى نشرة/مقال مش أداة.",
    "judged_by": "audit-agent",
    "judged_at": "2026-12-27"
+  },
+  {
+   "url": "http://goaccess.io/",
+   "title": "GoAccess",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-28",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://www.goatcounter.com",
+   "title": "GoatCounter",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-28",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://litlyx.com",
+   "title": "Litlyx",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-28",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://liwan.dev/",
+   "title": "Liwan",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-28",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://metabase.com/",
+   "title": "Metabase",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-28",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://www.offen.dev/",
+   "title": "Offen",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-28",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://taleshape.com/shaper/docs",
+   "title": "Shaper",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-28",
+   "status": "CANDIDATE"
   }
- ]
+ ],
+ "merge_note": "دمج تراكمي ٢٩ ديسمبر: ٢٥ (٢٧ ديسمبر) + ٢٥ (٢٩ ديسمبر) + ٧ من فرع ٢٨ ديسمبر اللي كان أسقطهم الـcap"
 }

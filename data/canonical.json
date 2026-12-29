@@ -3449,7 +3449,10 @@
     "DIS-29",
     "JOB-21",
     "JOB-22",
-    "BOOK-0135"
+    "BOOK-0135",
+    "SME-21",
+    "STAT-21",
+    "STAT-22"
    ]
   }
  },
@@ -7370,7 +7373,7 @@
      "country": "global",
      "lang": "en",
      "type": "أداة",
-     "cost": "free",
+     "cost": "free_partial",
      "checked": "2026-12-29",
      "link": "carried",
      "tier": "verified",
@@ -7912,7 +7915,7 @@
      "country": "global",
      "lang": "en",
      "type": "أداة",
-     "cost": "free",
+     "cost": "free_partial",
      "checked": "2026-12-29",
      "link": "carried",
      "tier": "verified",
@@ -31201,7 +31204,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "قانون العمل — القانون رقم 14 لسنة 2025",
-     "url": "/law/labour.html",
+     "url": "/laws/labour/",
      "desc": "نص كامل بمواد مرقمة، مقسم إلى أبواب وفصول، مستخرج من الجريدة الرسمية.",
      "country": "eg",
      "lang": "ar",
@@ -31227,7 +31230,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/labour.html",
+     "source_url": "/laws/labour/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -31241,7 +31244,7 @@
     }
    },
    "links": [
-    "/law/labour.html"
+    "/laws/labour/"
    ],
    "order": {
     "catalog": 430
@@ -31256,7 +31259,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "قانون التأمينات الاجتماعية — القانون رقم 12 لسنة 2025",
-     "url": "/law/social.html",
+     "url": "/laws/social/",
      "desc": "نص كامل بمواد مرقمة.",
      "country": "eg",
      "lang": "ar",
@@ -31282,7 +31285,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/social.html",
+     "source_url": "/laws/social/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -31296,7 +31299,7 @@
     }
    },
    "links": [
-    "/law/social.html"
+    "/laws/social/"
    ],
    "order": {
     "catalog": 431
@@ -31311,7 +31314,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "اللائحة التنفيذية لقانون التأمينات الاجتماعية — قرار 522 لسنة 2026",
-     "url": "/law/socialer.html",
+     "url": "/laws/socialer/",
      "desc": "نص كامل.",
      "country": "eg",
      "lang": "ar",
@@ -31337,7 +31340,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/socialer.html",
+     "source_url": "/laws/socialer/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -31351,7 +31354,7 @@
     }
    },
    "links": [
-    "/law/socialer.html"
+    "/laws/socialer/"
    ],
    "order": {
     "catalog": 432
@@ -31577,7 +31580,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "اللائحة التنفيذية لقانون الإدارة المحلية — قرار 707 لسنة 1979",
-     "url": "/law/localreg.html",
+     "url": "/laws/localreg/",
      "desc": "101 مادة.",
      "country": "eg",
      "lang": "ar",
@@ -31603,7 +31606,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/localreg.html",
+     "source_url": "/laws/localreg/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -31617,7 +31620,7 @@
     }
    },
    "links": [
-    "/law/localreg.html"
+    "/laws/localreg/"
    ],
    "order": {
     "catalog": 437
@@ -31632,7 +31635,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "قانون الخدمة المدنية — القانون رقم 81 لسنة 2016",
-     "url": "/law/civil.html",
+     "url": "/laws/civil/",
      "desc": "نص كامل بمواد مرقمة.",
      "country": "eg",
      "lang": "ar",
@@ -31658,7 +31661,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/civil.html",
+     "source_url": "/laws/civil/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -31672,7 +31675,7 @@
     }
    },
    "links": [
-    "/law/civil.html"
+    "/laws/civil/"
    ],
    "order": {
     "catalog": 438
@@ -31687,7 +31690,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "اللائحة التنفيذية لقانون الخدمة المدنية — قرار رئيس الوزراء 1216 لسنة 2017",
-     "url": "/law/civilreg.html",
+     "url": "/laws/civilreg/",
      "desc": "202 مادة في 9 أبواب.",
      "country": "eg",
      "lang": "ar",
@@ -31713,7 +31716,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/civilreg.html",
+     "source_url": "/laws/civilreg/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -31727,7 +31730,7 @@
     }
    },
    "links": [
-    "/law/civilreg.html"
+    "/laws/civilreg/"
    ],
    "order": {
     "catalog": 439
@@ -31901,7 +31904,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "اللائحة التنفيذية لقانون الطفل — قرار رئيس الوزراء 2075 لسنة 2010",
-     "url": "/law/childreg.html",
+     "url": "/laws/childreg/",
      "desc": "192 مادة.",
      "country": "eg",
      "lang": "ar",
@@ -31927,7 +31930,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/childreg.html",
+     "source_url": "/laws/childreg/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -31941,7 +31944,7 @@
     }
    },
    "links": [
-    "/law/childreg.html"
+    "/laws/childreg/"
    ],
    "order": {
     "catalog": 443
@@ -32009,7 +32012,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "اللائحة التنفيذية لقانون المالية العامة — قرار 73 لسنة 2024",
-     "url": "/law/financereg.html",
+     "url": "/laws/financereg/",
      "desc": "96 مادة + 4 مواد إصدار.",
      "country": "eg",
      "lang": "ar",
@@ -32035,7 +32038,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/financereg.html",
+     "source_url": "/laws/financereg/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -32049,7 +32052,7 @@
     }
    },
    "links": [
-    "/law/financereg.html"
+    "/laws/financereg/"
    ],
    "order": {
     "catalog": 445
@@ -32117,7 +32120,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "اللائحة التنفيذية لقانون الضريبة على القيمة المضافة — قرار 66 لسنة 2017",
-     "url": "/law/vatreg.html",
+     "url": "/laws/vatreg/",
      "desc": "84 مادة.",
      "country": "eg",
      "lang": "ar",
@@ -32143,7 +32146,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/vatreg.html",
+     "source_url": "/laws/vatreg/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -32157,7 +32160,7 @@
     }
    },
    "links": [
-    "/law/vatreg.html"
+    "/laws/vatreg/"
    ],
    "order": {
     "catalog": 447
@@ -32225,7 +32228,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "اللائحة التنفيذية لقانون الضريبة على الدخل — قرار 991 لسنة 2005",
-     "url": "/law/incometaxreg.html",
+     "url": "/laws/incometaxreg/",
      "desc": "173 مادة + 4 مواد إصدار.",
      "country": "eg",
      "lang": "ar",
@@ -32251,7 +32254,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/incometaxreg.html",
+     "source_url": "/laws/incometaxreg/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -32265,7 +32268,7 @@
     }
    },
    "links": [
-    "/law/incometaxreg.html"
+    "/laws/incometaxreg/"
    ],
    "order": {
     "catalog": 449
@@ -32439,7 +32442,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "اللائحة التنفيذية لقانون المحال العامة — قرار 590 لسنة 2020",
-     "url": "/law/shopsreg.html",
+     "url": "/laws/shopsreg/",
      "desc": "نص كامل.",
      "country": "eg",
      "lang": "ar",
@@ -32465,7 +32468,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/shopsreg.html",
+     "source_url": "/laws/shopsreg/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -32479,7 +32482,7 @@
     }
    },
    "links": [
-    "/law/shopsreg.html"
+    "/laws/shopsreg/"
    ],
    "order": {
     "catalog": 453
@@ -32547,7 +32550,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "اللائحة التنفيذية لقانون الإجراءات الضريبية الموحد — قرار 286 لسنة 2021",
-     "url": "/law/taxprocreg.html",
+     "url": "/laws/taxprocreg/",
      "desc": "74 مادة و10 تعديلات حتى قرار 42/2026.",
      "country": "eg",
      "lang": "ar",
@@ -32573,7 +32576,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/taxprocreg.html",
+     "source_url": "/laws/taxprocreg/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -32587,7 +32590,7 @@
     }
    },
    "links": [
-    "/law/taxprocreg.html"
+    "/laws/taxprocreg/"
    ],
    "order": {
     "catalog": 455
@@ -32602,7 +32605,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "قرار رئيس الوزراء 162 لسنة 2026 — قواعد تنظيم العمل",
-     "url": "/law/labourdecrees.html#s-199",
+     "url": "/laws/labourdecrees/#s-199",
      "desc": "66 مادة، صادر 28 يوليو 2026، منشور في الوقائع المصرية 13 أغسطس 2026.",
      "country": "eg",
      "lang": "ar",
@@ -32628,7 +32631,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/labourdecrees.html#s-199",
+     "source_url": "/laws/labourdecrees/#s-199",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -32642,12 +32645,12 @@
     }
    },
    "links": [
-    "/law/labourdecrees.html"
+    "/laws/labourdecrees/"
    ],
    "order": {
     "catalog": 456
    },
-   "group": "/law/labourdecrees.html"
+   "group": "/laws/labourdecrees/"
   },
   {
    "eid": "LAW-0028",
@@ -32658,7 +32661,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "قرار وزير العمل 250 لسنة 2026 — قواعد السلامة والصحة المهنية",
-     "url": "/law/labourdecrees.html#s-393",
+     "url": "/laws/labourdecrees/#s-393",
      "desc": "63 مادة.",
      "country": "eg",
      "lang": "ar",
@@ -32684,7 +32687,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/labourdecrees.html#s-393",
+     "source_url": "/laws/labourdecrees/#s-393",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -32698,12 +32701,12 @@
     }
    },
    "links": [
-    "/law/labourdecrees.html"
+    "/laws/labourdecrees/"
    ],
    "order": {
     "catalog": 457
    },
-   "group": "/law/labourdecrees.html"
+   "group": "/laws/labourdecrees/"
   },
   {
    "eid": "LAW-0029",
@@ -32714,7 +32717,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "قرار وزير التضامن الاجتماعي 401 لسنة 2020 — لائحة مكاتب المراقبة الاجتماعية",
-     "url": "/law/socialdecrees.html#s-106",
+     "url": "/laws/socialdecrees/#s-106",
      "desc": "24 مادة.",
      "country": "eg",
      "lang": "ar",
@@ -32740,7 +32743,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/socialdecrees.html#s-106",
+     "source_url": "/laws/socialdecrees/#s-106",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -32754,12 +32757,12 @@
     }
    },
    "links": [
-    "/law/socialdecrees.html"
+    "/laws/socialdecrees/"
    ],
    "order": {
     "catalog": 458
    },
-   "group": "/law/socialdecrees.html"
+   "group": "/laws/socialdecrees/"
   },
   {
    "eid": "LAW-0030",
@@ -32770,7 +32773,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "قرار وزير التضامن الاجتماعي 506 لسنة 2019 — وحدات إدارة حالة الطفل",
-     "url": "/law/socialdecrees.html#s-1",
+     "url": "/laws/socialdecrees/#s-1",
      "desc": "نص كامل.",
      "country": "eg",
      "lang": "ar",
@@ -32796,7 +32799,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/socialdecrees.html#s-1",
+     "source_url": "/laws/socialdecrees/#s-1",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -32810,12 +32813,12 @@
     }
    },
    "links": [
-    "/law/socialdecrees.html"
+    "/laws/socialdecrees/"
    ],
    "order": {
     "catalog": 459
    },
-   "group": "/law/socialdecrees.html"
+   "group": "/laws/socialdecrees/"
   },
   {
    "eid": "LAW-0031",
@@ -32826,7 +32829,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "قرار وزير التضامن الاجتماعي 289 لسنة 2021 — مراكز ضحايا الاتجار بالبشر",
-     "url": "/law/socialdecrees.html#s-21",
+     "url": "/laws/socialdecrees/#s-21",
      "desc": "نص كامل.",
      "country": "eg",
      "lang": "ar",
@@ -32852,7 +32855,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/socialdecrees.html#s-21",
+     "source_url": "/laws/socialdecrees/#s-21",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -32866,12 +32869,12 @@
     }
    },
    "links": [
-    "/law/socialdecrees.html"
+    "/laws/socialdecrees/"
    ],
    "order": {
     "catalog": 460
    },
-   "group": "/law/socialdecrees.html"
+   "group": "/laws/socialdecrees/"
   },
   {
    "eid": "LAW-0032",
@@ -32882,7 +32885,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "قرار وزير التضامن الاجتماعي 767 لسنة 2022 — مراكز مكافحة عمل الأطفال",
-     "url": "/law/socialdecrees.html#s-68",
+     "url": "/laws/socialdecrees/#s-68",
      "desc": "نص كامل.",
      "country": "eg",
      "lang": "ar",
@@ -32908,7 +32911,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/socialdecrees.html#s-68",
+     "source_url": "/laws/socialdecrees/#s-68",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -32922,12 +32925,12 @@
     }
    },
    "links": [
-    "/law/socialdecrees.html"
+    "/laws/socialdecrees/"
    ],
    "order": {
     "catalog": 461
    },
-   "group": "/law/socialdecrees.html"
+   "group": "/laws/socialdecrees/"
   },
   {
    "eid": "LAW-0033",
@@ -32938,7 +32941,7 @@
      "sec": "LAW",
      "sub": "نصوص كاملة في المكتبة القانونية",
      "name": "قرارات وزير العمل التنفيذية لقانون العمل 14/2025 — 15 قرارًا",
-     "url": "/law/labourdecrees.html",
+     "url": "/laws/labourdecrees/",
      "desc": "قرارات 259 و260 و289 و290 و291 و294 و301 و264 و266 و272 و279 و214 و300 لسنة 2025، و49 و75 لسنة 2026.",
      "country": "eg",
      "lang": "ar",
@@ -32964,7 +32967,7 @@
       "مصر"
      ],
      "added": "2026-12-15",
-     "source_url": "/law/labourdecrees.html",
+     "source_url": "/laws/labourdecrees/",
      "license": "legacy",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
@@ -32978,12 +32981,12 @@
     }
    },
    "links": [
-    "/law/labourdecrees.html"
+    "/laws/labourdecrees/"
    ],
    "order": {
     "catalog": 462
    },
-   "group": "/law/labourdecrees.html"
+   "group": "/laws/labourdecrees/"
   },
   {
    "eid": "LAW-0034",
@@ -44914,7 +44917,7 @@
      "country": "global",
      "lang": "en",
      "type": "أداة",
-     "cost": "free",
+     "cost": "free_partial",
      "checked": "2026-12-29",
      "link": "carried",
      "tier": "verified",
@@ -56978,7 +56981,7 @@
      "country": "EG",
      "lang": "ar",
      "type": "جهة رسمية",
-     "cost": "free",
+     "cost": "unknown",
      "checked": "2026-12-29",
      "link": "works",
      "tier": "verified",
@@ -61282,7 +61285,7 @@
      "country": "global",
      "lang": "ar",
      "type": "منصة",
-     "cost": "free",
+     "cost": "free_partial",
      "provider": "إنستجرافيك للتطوير",
      "checked": "2026-12-29",
      "link": "ok",
@@ -90717,12 +90720,168 @@
    "order": {
     "catalog": 1335
    }
+  },
+  {
+   "eid": "SME-21",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "SME",
+     "sub": "جهات دعم رسمية",
+     "name": "نايل برينورز",
+     "url": "https://np.eg/",
+     "desc": "مبادرة وطنية أطلقها البنك المركزي المصري بالتعاون مع القطاع المصرفي المصري وجامعة النيل، لهدف دعم رواد الأعمال والشركات الناشئة والمشروعات الصغيرة والمتوسطة في مصر، بتقديم خدمات استشارية وفنية ومالية وغير مالية، وبرامج بناء مشروعات ومسرّعات أعمال.",
+     "country": "eg",
+     "lang": "ar",
+     "type": "مبادرة",
+     "cost": "free",
+     "checked": "2026-12-29",
+     "link": "works",
+     "tier": "verified",
+     "en": "NilePreneurs",
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-29",
+     "id": "SME-21",
+     "secn": 10,
+     "tags": [
+      "تمويل وشراكات",
+      "جهة دولية",
+      "مجاني"
+     ],
+     "source_url": "https://np.eg/about-us/",
+     "license": "external-link",
+     "reviewed_by": "daily-batch-2026-12-29",
+     "tier_kind": "unknown",
+     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
+     "cost_class": "unknown",
+     "card_required": "unknown",
+     "cost_state": "A",
+     "recheck_by": "2027-03-28",
+     "terms": "خدمات مجانية · بدون رسوم",
+     "notes": "من صفحة «About Us»: «NilePreneurs is a national initiative launched by the Central Bank of Egypt in collaboration with the Egyptian banking sector and Nile University. It aims to support entrepreneurs and small and medium-sized enterprises (SMEs) in Egypt… providing advisory, technical, financial, and non-financial services». ومجانية الخدمات من إنفوجرافيك البنك المركزي عن برامج «رواد النيل»: «خدمات مجانية» (https://www.cbe.org.eg/-/media/project/cbe/listing/blogs/giz-infographs/final-infographs/np-programs.pdf). فحص ٢٩ ديسمبر ٢٠٢٦."
+    }
+   },
+   "links": [
+    "np.eg"
+   ],
+   "order": {
+    "catalog": 1342
+   }
+  },
+  {
+   "eid": "STAT-21",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "STAT",
+     "sub": "بيانات اجتماعية",
+     "name": "الباروميتر العربي",
+     "url": "https://www.arabbarometer.org/",
+     "desc": "شبكة بحثية غير حزبية بتقدّم رؤية عن الاتجاهات والقيم الاجتماعية والسياسية والاقتصادية للمواطنين العاديين في العالم العربي، وبتجري استقصاءات رأي عام في الشرق الأوسط وشمال أفريقيا من سنة ٢٠٠٦. الموقع بيوصف نفسه إنه أقدم وأكبر مستودع للبيانات المتاحة للجمهور عن آراء الرجال والنساء في المنطقة، وفيه أداة تحليل بيانات مجانية للمستويات والأقطار كلها.",
+     "country": "global",
+     "lang": "ar",
+     "type": "بيانات ومسوح",
+     "cost": "free",
+     "checked": "2026-12-29",
+     "link": "works",
+     "tier": "verified",
+     "en": "Arab Barometer",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-29",
+     "id": "STAT-21",
+     "secn": 10,
+     "tags": [
+      "تمويل وشراكات",
+      "جهة دولية",
+      "مجاني"
+     ],
+     "source_url": "https://www.arabbarometer.org/about/",
+     "license": "external-link",
+     "reviewed_by": "daily-batch-2026-12-29",
+     "tier_kind": "unknown",
+     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
+     "cost_class": "unknown",
+     "card_required": "unknown",
+     "cost_state": "A",
+     "recheck_by": "2027-03-28",
+     "terms": "بيانات متاحة للجمهور · أداة تحليل مجانية",
+     "notes": "من صفحة «About»: «Arab Barometer is a nonpartisan research network that provides insight into the social, political, and economic attitudes and values of ordinary citizens across the Arab world… We are the longest-standing and the largest repository of publicly available data on the views of men and women in the MENA region». ومن صفحة «Data Analysis Tool»: الأداة بتتيح تحليل وصفي لكل الموجات والأقطار و«All results can be downloaded». فحص ٢٩ ديسمبر ٢٠٢٦."
+    }
+   },
+   "links": [
+    "arabbarometer.org"
+   ],
+   "order": {
+    "catalog": 1343
+   }
+  },
+  {
+   "eid": "STAT-22",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "STAT",
+     "sub": "بيانات اجتماعية",
+     "name": "المسح العالمي للقيم",
+     "url": "https://www.worldvaluessurvey.org/",
+     "desc": "برنامج بحثي دولي لدراسة القيم الاجتماعية والسياسية والاقتصادية والدينية والثقافية للناس في العالم، وبيحاول يقيس تأثير القيم على التنمية في المجتمعات. اتبدأ سنة ١٩٨١ واشتغل في أكتر من ١٢٠ مجتمع. ملفات البيانات متاحة بدون قيود بشرط الاستخدام غير الربحي والإسناد الصحيح وعدم إعادة توزيع الملفات، والتحميل بيتطلب تسجيل بيانات بسيطة والموافقة على شروط الاستخدام.",
+     "country": "global",
+     "lang": "en",
+     "type": "بيانات ومسوح",
+     "cost": "free",
+     "checked": "2026-12-29",
+     "link": "works",
+     "tier": "verified",
+     "en": "World Values Survey (WVS)",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "added": "2026-12-29",
+     "id": "STAT-22",
+     "secn": 10,
+     "tags": [
+      "تمويل وشراكات",
+      "جهة دولية",
+      "مجاني"
+     ],
+     "source_url": "https://www.worldvaluessurvey.org/AJDownloadLicense.jsp",
+     "license": "external-link",
+     "reviewed_by": "daily-batch-2026-12-29",
+     "tier_kind": "unknown",
+     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
+     "cost_class": "unknown",
+     "card_required": "unknown",
+     "cost_state": "A",
+     "recheck_by": "2027-03-28",
+     "terms": "بيانات مجانية · استخدام غير ربحي · تسجيل مطلوب",
+     "notes": "من صفحة «Who we are»: «The World Values Survey (WVS) is an international research program devoted to the scientific and academic study of social, political, economic, religious and cultural values of people in the world… started in 1981… operating in more than 120 world societies». ومن شروط الاستخدام: «These data files are available without restrictions, provided: (a) that they are used for non-profit purposes; (b) correct citations are provided…; (c) the data files themselves are not redistributed; (d) proper citation to the WVS data is included». والتحميل بعد «registration form». فحص ٢٩ ديسمبر ٢٠٢٦."
+    }
+   },
+   "links": [
+    "worldvaluessurvey.org"
+   ],
+   "order": {
+    "catalog": 1344
+   }
   }
  ],
  "counts": {
-  "entries": 1343,
+  "entries": 1346,
   "library_records": 790,
-  "catalog_records": 1343,
+  "catalog_records": 1346,
   "matched_exact": 785,
   "matched_by_name": 5,
   "library_only": 0,

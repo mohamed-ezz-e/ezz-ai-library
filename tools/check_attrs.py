@@ -7,6 +7,9 @@
 import json, sys
 ATTRS = ('works_in_egypt', 'signup_required', 'commercial_use', 'needs_vpn')
 COST_AR = {'free':'مجاني','free_partial':'مجاني جزئيًا','paid':'مدفوع','conditional':'مجاني بشروط','unknown':''}
+# صياغات مقبولة لنفس الكود: النص هو الحقيقة (قرار ٢٩ ديسمبر)، والبوابة لازم
+# تعرف تعبّر عن «مجاني بحدود» بدل ما تجبر حد يكتب «مجاني جزئيًا» وهو أعم.
+COST_AR_ALIASES = {'free_partial': ('مجاني جزئيًا', 'مجاني بحدود')}
 EMPTY = {'', 'unknown', 'n/a', 'na', '-', '—', 'none', 'null'}
 CANON = sys.argv[1] if len(sys.argv) > 1 else 'data/canonical.json'
 try:
@@ -42,8 +45,13 @@ for e in entries:
         continue
     want = COST_AR[code]
     got = str(v.get('cost_ar') or '').strip()
-    if got and got != want:
-        bad.append((v.get('id'), 'cost_ar', got, 'لازم يكون %s' % (want or '(فاضي)')))
+    # unknown = «مش عارف»: السطر اللي فيه ملاحظة للقارئ («السعر غير مؤكد — راجع
+    # الموقع») مش ادعاء سعر، فمش بيتقارن بوسم.
+    if code == 'unknown':
+        continue
+    allowed = COST_AR_ALIASES.get(code, (want,))
+    if got and got not in allowed:
+        bad.append((v.get('id'), 'cost_ar', got, 'لازم يكون %s' % (' أو '.join(a for a in allowed if a) or '(فاضي)')))
 
 # الطباعة بعد الفحصين مع بعض: قبل كده كانت بينهم، فأي عيب في جدول التكلفة
 # كان بيطلع «FAIL — 1 صفة بلا دليل» من غير ما يقول أنهي صفة ولا أنهي سجل
