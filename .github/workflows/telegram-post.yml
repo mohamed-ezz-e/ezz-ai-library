@@ -25,6 +25,12 @@ on:
     # بتمنع تشغيلين متوازيين، فالتكرار مش خطر.
     - cron: '*/15 * * * *'
     - cron: '3,18,33,48 * * * *'
+  # الترجّيغر اليدوي: أي push على data/post-now.txt بيشغّل الـworkflow فورًا.
+  # السبب (٢٩ ديسمبر): main كان بيدفع الملف ده ويستنى، ومفيش أي trigger مربوط بيه
+  # في الريبو — فالترجّيغر كان بيضيع والسلوت ما بينزلش.
+  push:
+    paths:
+      - 'data/post-now.txt'
   workflow_dispatch:
     inputs:
       slot:
@@ -65,6 +71,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      # Heartbeat: سطر في data/post_log.jsonl قبل أي شغل. من غيره مش بنعرف نفرّق
+      # بين «الـworkflow فشل» و«الـworkflow ماشتغلش أصلًا» — والاتنين علاجهم مختلف.
+      - name: Heartbeat — بداية التشغيل
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          rec = {'event': 'run_start',
+                 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                 'run_id': os.environ.get('GITHUB_RUN_ID', ''),
+                 'trigger': os.environ.get('GITHUB_EVENT_NAME', ''),
+                 'sha': os.environ.get('GITHUB_SHA', '')[:7]}
+          with open('data/post_log.jsonl', 'a', encoding='utf-8') as fh:
+              fh.write(json.dumps(rec, ensure_ascii=False) + '\n')
+          print('heartbeat', rec)
+          PY
+          git config user.name 'ezz-bot'
+          git config user.email 'bot@ezz.local'
+          git add data/post_log.jsonl
+          git commit -q -m "heartbeat: بداية تشغيل تليجرام (${{ github.run_id }})" || true
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q origin main && git push -q origin HEAD:main; then break; fi
+            sleep 5
+          done
 
       - name: Install the drawing libraries
         run: python3 -m pip install --quiet pillow numpy
@@ -205,3 +235,30 @@ jobs:
           done
           echo "::error::the slot was posted but the state could not be pushed - check for a duplicate before the next run"
           exit 1
+
+      # Heartbeat الختام: بيتسجّل حتى لو اللي قبله فشل (always) — عشان السجل يقول
+      # إن التشغيل بدأ وخلص/فشل، مش يسيب سطر بداية بلا نهاية.
+      - name: Heartbeat — نهاية التشغيل
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          rec = {'event': 'run_end',
+                 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                 'run_id': os.environ.get('GITHUB_RUN_ID', ''),
+                 'trigger': os.environ.get('GITHUB_EVENT_NAME', ''),
+                 'result': os.environ.get('JOB_STATUS', 'unknown')}
+          with open('data/post_log.jsonl', 'a', encoding='utf-8') as fh:
+              fh.write(json.dumps(rec, ensure_ascii=False) + '\n')
+          print('heartbeat end', rec)
+          PY
+          git config user.name 'ezz-bot'
+          git config user.email 'bot@ezz.local'
+          git add data/post_log.jsonl
+          git commit -q -m "heartbeat: نهاية تشغيل تليجرام (${{ github.run_id }})" || true
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q origin main && git push -q origin HEAD:main; then break; fi
+            sleep 5
+          done
+        env:
+          JOB_STATUS: ${{ job.status }}

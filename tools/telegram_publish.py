@@ -38,6 +38,20 @@ from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+def _log(rec):
+    """سجل دائم في data/post_log.jsonl: البوست اللي بيضيع أو بيتأخر لازم يفضل
+    مكتوب، مش مجرد حالة في post_queue.json بتتعاد توليده (قرار main ٢٩ ديسمبر)."""
+    import datetime
+    rec = dict(rec)
+    rec.setdefault('at', datetime.datetime.now(datetime.timezone.utc)
+                   .strftime('%Y-%m-%dT%H:%M:%SZ'))
+    try:
+        with open(os.path.join(ROOT, 'data/post_log.jsonl'), 'a', encoding='utf-8') as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + '\n')
+    except OSError:
+        pass
+
+
 QUEUE = 'data/post_queue.json'
 API = 'https://api.telegram.org/bot%s/%s'
 CAPTION_LIMIT = 1024
@@ -273,6 +287,9 @@ def main(argv):
                      int(window.total_seconds() // 60)))
             if write and not dry:
                 s['telegram_state'] = 'missed'
+                _log({'event': 'missed', 'guid': s.get('guid'), 'slot': s.get('slot'),
+                      'title': s.get('title'),
+                      'reason': 'more than %d minutes late' % int(queue.get('telegram_late_window_minutes', 180))})
                 s['telegram_missed_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
     if only:
