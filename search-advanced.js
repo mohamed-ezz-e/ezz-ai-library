@@ -62,9 +62,9 @@
     }
   }
   // (٢٩ ديسمبر) ترتيب بالأهمية: الكلمة الأندر وزنها أعلى («فوتوشوب» أهم من «بديل»).
-  var IDF = {}, IDF_N = 0;
+  var IDF = {}, DF = {}, IDF_N = 0;
   function computeIDF() {
-    IDF = {};
+    IDF = {}; DF = {};
     var all = DATA.resources.concat(DATA.opps, DATA.services);
     IDF_N = all.length || 1;
     PQ.words.forEach(function (w) {
@@ -77,7 +77,24 @@
         if (ok) df++;
       });
       IDF[w] = Math.log((IDF_N + 1) / (df + 1)) + 1;
+      DF[w] = df;
     });
+    // شرط الكلمة الأندر (٢٩ ديسمبر): في استعلام من كلمتين أو أكتر، السجل لازم يحتوي
+    // أقل الكلمات شيوعًا. لو مفيش ولا سجل بيحتويها، الشرط بيتشال وبنرجع للمطابقة بأي
+    // كلمة + اللافتة — ممنوع الشرط يخلّي نتيجة موجودة تبقى صفر.
+    PQ.rarest = null;
+    PQ.rarestAny = false;
+    if (PQ.words.length > 1) {
+      var best = null, bd = 1e9;
+      PQ.words.forEach(function (w) { if (DF[w] < bd) { bd = DF[w]; best = w; } });
+      PQ.rarest = best;
+      PQ.rarestAny = bd > 0;
+    }
+  }
+  function hasForm(r, w) {
+    var forms = SYN[w] || [w], k;
+    for (k = 0; k < forms.length; k++) if (AR.match(r._hay, forms[k])) return true;
+    return false;
   }
   function idfScore(r) {
     var t = 0;
@@ -113,6 +130,7 @@
         if (AR.match(r._hay, PQ.words[w])) exact++;
       }
       if (!hit) return false;
+      if (PQ.rarest && PQ.rarestAny && !hasForm(r, PQ.rarest)) return false;
       r._hits = hit;
       r._exact = exact;
     }
