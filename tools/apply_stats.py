@@ -135,7 +135,7 @@ def main(root):
                 '<b data-stat="reconcile.catalog_only">%d</b> رابط زيادة مش في المكتبة الرئيسية '
                 '(تعليم وتدريب ومنح ووظائف وقانون واستثمار).</p>') % (
             R['exact_link_matches'], R['library_resources'], R['catalog_only'])
-        anchor = '<span>رابط مفحوص اليوم</span></div>\n    </div>'
+        anchor = '<span>مصدر لم يُتحقق بعد</span></div>\n    </div>'
         if anchor not in h:
             raise SystemExit('catalog hero stats anchor missing')
         h = h.replace(anchor, anchor + '\n    ' + note, 1)

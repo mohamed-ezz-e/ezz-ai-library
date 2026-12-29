@@ -69,6 +69,12 @@ def build_outputs(canon):
     cat_meta['sections_live'] = statuses.get('live', 0)
     cat_meta['sections_partial'] = statuses.get('partial', 0)
     cat_meta['sections_empty'] = statuses.get('empty', 0)
+    # built moves when a record is added, never when one is re-checked: gen_sitemap.py
+    # takes lastmod from this date, and a site-wide bump on every re-check is noise.
+    added = [r.get('added') for r in (entries[e]['views']['catalog'] for e in cat_v['order'])
+             if r.get('added')]
+    if added:
+        cat_meta['built'] = max(added)
     cat_recs = [entries[e]['views']['catalog'] for e in cat_v['order']]
     sections = []
     for s in cat_v['sections']:
@@ -79,6 +85,8 @@ def build_outputs(canon):
         s2['checked'] = sum(1 for r in rs if r.get('tier') == 'checked')
         s2['cert_warn'] = sum(1 for r in rs if r.get('link') == 'cert')
         sections.append(s2)
+    # the file's own label must equal what the sections hold, not a stored total
+    cat_meta['pending_links'] = sum(s.get('pending') or 0 for s in sections)
     for r in cat_recs:
         rb = _recheck_by(r.get('checked'))
         if rb:

@@ -36,7 +36,7 @@ def ar(n):
 def tiles(s):
     return ('\n      <div class="stat"><b>%s</b><span>مصدرًا منشورًا</span></div>'
             '\n      <div class="stat"><b>%s</b><span>متحقق في المكتبة</span></div>'
-            '\n      <div class="stat"><b>%s</b><span>رابط مفحوص اليوم</span></div>'
+            '\n      <div class="stat"><b>%s</b><span>مصدر لم يُتحقق بعد</span></div>'
             '\n      <div class="stat"><b>%s</b><span>رابط لم يُنشر بعد</span></div>'
             % (ar(s['count']), ar(s['verified']), ar(s['checked']), ar(s['pending'])))
 

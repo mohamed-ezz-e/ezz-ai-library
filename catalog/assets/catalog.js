@@ -311,7 +311,7 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     if(el('secStats')){
       var tiles='<div class="stat"><b>'+fmt(s.count)+'</b><span>مصدرًا منشورًا</span></div>'
         +'<div class="stat"><b>'+fmt(s.verified)+'</b><span>متحقق في المكتبة</span></div>';
-      if(s.checked>0) tiles+='<div class="stat"><b>'+fmt(s.checked)+'</b><span>رابط مفحوص اليوم</span></div>';
+      if(s.checked>0) tiles+='<div class="stat"><b>'+fmt(s.checked)+'</b><span>مصدر لم يُتحقق بعد</span></div>';
       if(s.pending>0) tiles+='<div class="stat"><b>'+fmt(s.pending)+'</b><span>رابط لم يُنشر بعد</span></div>';
       el('secStats').innerHTML=tiles;
     }
