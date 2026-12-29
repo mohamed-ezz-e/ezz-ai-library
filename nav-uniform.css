@@ -1,7 +1,8 @@
 /* شريط تنقل موحّد — يُحمَّل بعد CSS الصفحة عشان يغلب قواعده.
    السبب (٢٩ ديسمبر ٢٠٢٦): islamic.css وlife.css وbrand3.css كانوا بيعرّفوا
-   .nav بـflex-wrap:wrap وحجم خط أكبر، فالشريط كان بيكسر صفين على الصفحات
-   التلاتة وباقي الـ١٤ صف واحد. القيم هنا هي نفس القيم المقيسة على /ai. */
+   .nav و.nav-more و.nav-more-panel بقواعد مختلفة، فقائمة «المزيد» كانت بتظهر
+   مفتوحة وبتحتل ٥٥٥px والشريط كان بيكسر صفين/تلاتة، وباقي الـ١٤ صفحة صف واحد.
+   القيم هنا هي نفسها المقيسة على /ai بالظبط. */
 @media (min-width: 900px) {
   .nav { display: flex; flex-wrap: nowrap; gap: 2px; align-items: center; }
   .nav > a {
@@ -10,4 +11,27 @@
     line-height: 22.96px;
     white-space: nowrap;
   }
+  .nav .nav-more {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 38px;
+  }
+  .nav .nav-more-btn {
+    display: flex;
+    align-items: center;
+    font-size: 13.12px;
+    padding: 5.6px 9.6px;
+    line-height: 22.96px;
+    white-space: nowrap;
+  }
+  .nav .nav-more-panel {
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    display: none;
+    z-index: 60;
+  }
+  .nav .nav-more[data-open="true"] .nav-more-panel,
+  .nav .nav-more.is-open .nav-more-panel { display: block; }
 }
