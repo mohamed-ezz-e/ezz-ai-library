@@ -1,11 +1,236 @@
 {
  "generated_by": "tools/discover.py",
  "cap": 25,
- "run_at": "2026-12-27 21:09",
- "note": "مرشحون للمراجعة فقط. ممنوع النشر من الملف ده مباشرة — لازم يعدّوا على مدقق المصادر وبوابة المراجعة. الملف ده بقى محفوظ في الريبو (state دائم) عشان أي وكيل جديد يلاقي شغل اللي قبله: اللي اتقيّم بيفضل بـstatus/reason، وtools/discover.py بينقلهم مع كل تشغيل.",
- "count": 25,
+ "run_at": "2026-12-29 08:20",
+ "note": "مرشحون للمراجعة فقط. ممنوع النشر من الملف ده مباشرة — لازم يعدّوا على مدقق المصادر وبوابة المراجعة.",
+ "count": 50,
  "errors": [],
  "candidates": [
+  {
+   "url": "https://superset.apache.org/",
+   "title": "Apache Superset",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://aptabase.com/",
+   "title": "Aptabase",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://count.ly",
+   "title": "Countly Community Edition",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://d8a.tech",
+   "title": "d8a.tech",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://emanuelef.github.io/daily-stars-explorer",
+   "title": "Daily Stars Explorer",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://dreeve.app/",
+   "title": "Dreeve",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://druid.apache.org",
+   "title": "Druid",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://hitkeep.com/",
+   "title": "HitKeep",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://matomo.org/",
+   "title": "Matomo",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://middlewarehq.com/",
+   "title": "Middleware",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://netron.app/",
+   "title": "Netron",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://plausible.io/",
+   "title": "Plausible Analytics",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://posthog.com",
+   "title": "PostHog",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://postiz.com",
+   "title": "Postiz",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://www.prismeanalytics.com",
+   "title": "Prisme Analytics",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "http://redash.io",
+   "title": "Redash",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://rybbit.com/",
+   "title": "Rybbit",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://swetrix.com/",
+   "title": "Swetrix",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://umami.is/",
+   "title": "Umami",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://archivebox.io/",
+   "title": "ArchiveBox",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://archivesspace.org/",
+   "title": "ArchivesSpace",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://bitmagnet.io",
+   "title": "bitmagnet",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://ckan.org",
+   "title": "CKAN",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://collectiveaccess.org/",
+   "title": "Collective Access - Providence",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
+  {
+   "url": "https://dacid99.gitlab.io/eonvelope",
+   "title": "Eonvelope",
+   "source": "awesome-selfhosted",
+   "scope": "tools",
+   "section_hint": "DEV",
+   "found_at": "2026-12-29",
+   "status": "CANDIDATE"
+  },
   {
    "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
    "title": "What if your data analytics agent can learn in between requests?",
