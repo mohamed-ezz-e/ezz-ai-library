@@ -41,6 +41,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      # (٢٩ ديسمبر) الـworkflow كان بيفشل من أول خطوة: ModuleNotFoundError: PIL.
+      # Pillow مش في صورة الـrunner، وtools/license_probe.py بتحتاجه.
+      - name: مكتبة الصور (Pillow) اللي license_probe.py بتحتاجها
+        run: python3 -m pip install --quiet "pillow==12.3.0"
+
       - name: قبل — تغطية الدليل والترخيص
         run: |
           python3 tools/archive_evidence.py . --report

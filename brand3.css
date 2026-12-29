@@ -12,6 +12,20 @@
   font-display:swap;
 }
 
+/* (٢٩ ديسمبر) بديل مقاساته مطابقة لـInter، فتبديل الخط ما بيزحش حاجة.
+   CLS على /catalog/ كان ٠٫٣٣ والسبب كله «Web font loaded» لملف Inter:
+   النص بيرسم بخط النظام بمقاسات مختلفة، وأول ما Inter يوصل الصفحة بتنط.
+   الأرقام محسوبة بقياس فعلي في Chrome عند 100px: عرض Inter ٢٧٤٣٫٥١ مقابل
+   Arial ٢٥٦٢٫٧٠، وصعود/هبوط ٩٧/٢٤ مقابل ٩١/٢١. */
+@font-face{
+  font-family:'InterFallback';
+  src:local('Arial'),local('Liberation Sans'),local('DejaVu Sans');
+  size-adjust:107.06%;
+  ascent-override:90.61%;
+  descent-override:22.42%;
+  line-gap-override:0%;
+}
+
 :root{
   /* ---------- كحلى (ramp) ---------- */
   --c-navy-900:#04101F;  --c-navy-850:#061424;  --c-navy-800:#07182F;  /* البراند */
@@ -43,7 +57,7 @@
 
   /* ---------- خطوط ---------- */
   --font-ar:'Cairo','CairoFallback',system-ui,-apple-system,sans-serif;
-  --font-en:'Inter','Cairo','CairoFallback',system-ui,sans-serif;
+  --font-en:'Inter','InterFallback','Cairo','CairoFallback',system-ui,sans-serif;
 
   /* ---------- مقاسات الخط: size / line-height / weight / letter-spacing ---------- */
   --fs-display:40px; --lh-display:1.25; --fw-display:900; --ls-display:0;
@@ -93,7 +107,7 @@
 }
 .tagline .en-sub{color:var(--c-sky-400)}
 .hero .stats .stat b{
-  font-family:'Inter','Cairo','CairoFallback',sans-serif;
+  font-family:'Inter','InterFallback','Cairo','CairoFallback',sans-serif;
   font-variant-numeric:tabular-nums;
   font-weight:600;
 }
@@ -117,7 +131,7 @@ a:focus-visible,button:focus-visible{outline-color:var(--c-sky-400)}
    ========================================================================== */
 :root{
   --font-ar: 'Cairo','CairoFallback',system-ui,-apple-system,sans-serif;
-  --font-en: 'Inter','Cairo','CairoFallback',system-ui,sans-serif;
+  --font-en: 'Inter','InterFallback','Cairo','CairoFallback',system-ui,sans-serif;
 }
 
 [data-stat],
