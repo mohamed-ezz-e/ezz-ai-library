@@ -133,6 +133,13 @@
   function oppPool() {
     if (oppItems) return oppItems;
     oppItems = (oppData || []).map(function (o) {
+      /* نتيجة من فهرس مقيّد (scope): الحقول عربية عادية مش حقول الفرص المختصرة. */
+      if (o && o.name !== undefined) {
+        return { name: o.name, en: o.en || '', desc: o.desc || '', tags: o.tags || [],
+                 org: o.org || '', url: o.url || '#',
+                 nName: norm(o.name + ' ' + (o.org || '')), nEn: norm(o.en || ''),
+                 nDesc: norm(o.desc || ''), nTags: norm((o.tags || []).join(' ')) };
+      }
       var url = 'opportunity.html?id=' + encodeURIComponent(o.id || '');
       return { name: o.n || o.ne || '', en: o.ne || '', desc: o.s || '',
                tags: o.t || [], org: o.o || '', url: url,
