@@ -61,6 +61,35 @@
       }
     }
   }
+  // (٢٩ ديسمبر) ترتيب بالأهمية: الكلمة الأندر وزنها أعلى («فوتوشوب» أهم من «بديل»).
+  var IDF = {}, IDF_N = 0;
+  function computeIDF() {
+    IDF = {};
+    var all = DATA.resources.concat(DATA.opps, DATA.services);
+    IDF_N = all.length || 1;
+    PQ.words.forEach(function (w) {
+      var forms = SYN[w] || [w], df = 0;
+      all.forEach(function (r) {
+        var h = r._norm || '', k, ok = false;
+        for (k = 0; k < forms.length; k++) {
+          if (AR.match(r._hay, forms[k])) { ok = true; break; }
+        }
+        if (ok) df++;
+      });
+      IDF[w] = Math.log((IDF_N + 1) / (df + 1)) + 1;
+    });
+  }
+  function idfScore(r) {
+    var t = 0;
+    PQ.words.forEach(function (w) {
+      var forms = SYN[w] || [w], k;
+      for (k = 0; k < forms.length; k++) {
+        if (AR.match(r._hay, forms[k])) { t += IDF[w] || 0; break; }
+      }
+    });
+    return t;
+  }
+
   function passQ(r) {
     var i;
     for (i = 0; i < PQ.phrases.length; i++) if (r._norm.indexOf(PQ.phrases[i]) < 0) return false;
@@ -104,7 +133,8 @@
   function score(r) {
     if (!PQ.words.length) return r.hot === '1' ? 2 : 1;
     // الأولوية لعدد الكلمات المطابقة، وبعدها جودة المطابقة (الاسم قبل الوصف)
-    return (r._exact || 0) * 100000 + (r._hits || 0) * 1000 + AR.score(r.n || '', r._hay, PQ.words.join(' '));
+    // (١) عدد الكلمات المطابقة (٢) أهمية الكلمة الأندر (٣) الكلمة الأصلية قبل المرادف
+    return (r._hits || 0) * 1e6 + idfScore(r) * 1e3 + (r._exact || 0) * 1e2 + AR.score(r.n || '', r._hay, PQ.words.join(' '));
   }
   function rows() { return DATA[SRC[ST.tab]]; }
   function filtered(skip) { return rows().filter(function (r) { return passQ(r) && passFacets(r, skip); }); }
@@ -172,6 +202,7 @@
 
   function render() {
     parseQ(ST.q);
+    computeIDF();
     var list = sortRows(filtered());
     var html = list.slice(0, 60).map(function (r) {
       return ST.tab === 'res' ? cardRes(r) : ST.tab === 'opp' ? cardOpp(r) : cardSrv(r);
@@ -184,6 +215,12 @@
         }).join('') : '') + '</div>';
     } else if (list.length > 60) {
       html += '<p class="sa-more">بيبان أول 60 من ' + list.length + ' — ضيّق البحث أو استخدم فلتر.</p>';
+    }
+    if (PQ.words.length > 1 && list.length) {
+      var full = list.some(function (r) { return (r._hits || 0) === PQ.words.length; });
+      if (!full) {
+        html = '<p class="sa-more">مفيش نتيجة مطابقة لكل الكلمات — دي أقرب النتائج.</p>' + html;
+      }
     }
     $('saResults').innerHTML = html;
     var _c = (DATA.meta && DATA.meta.counts) || {};
