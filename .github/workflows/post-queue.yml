@@ -22,6 +22,12 @@ on:
     # بسبب، والسلوت اللي عدّى الـgrace بيتحط missed - فمفيش إعادة للأبد.
     - cron: '*/15 * * * *'
   workflow_dispatch:
+  # مُشغّل يدوي بكوميت: GitHub بيبتلع أغلب الجدولة تحت الحمل (٢٩ ديسمبر: ٣
+  # تشغيلات في ٨ ساعات بدل ٣٢)، فسلوت ٨ص اتحوّل missed امبارح والنهاردة. أي
+  # حد عنده وصول للريبو يقدر يشغّله بتعديل الملف ده، من غير توكن ولا زرار.
+  push:
+    paths:
+      - 'data/post-now.txt'
 
 permissions:
   contents: write
@@ -32,6 +38,9 @@ concurrency:
 
 jobs:
   promote:
+    # حماية من الحلقة: الووركفلو بيكوميت حالة النشر بنفسه، وكوميت البوت مش
+    # مفروض يشغّله تاني. و[skip ci] في رسالة الكوميت بتتجاهله كمان.
+    if: github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message || '', '[skip ci]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
