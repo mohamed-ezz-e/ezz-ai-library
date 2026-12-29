@@ -76,6 +76,9 @@ def main():
             problems.append("%s: style.css مش محمّل" % p)
         if "data-lib-shell" not in re.search(r"<body[^>]*>", h).group(0):
             problems.append("%s: data-lib-shell مش على body" % p)
+        # زر القائمة على الموبايل: من غيره التنقل مقفول تحت ٩٠٠px.
+        if 'id="menuBtn"' not in h:
+            problems.append("%s: مفيش زر قائمة (menuBtn) — التنقل مقفول على الموبايل" % p)
         # الهيدر زي الرئيسية
         hh = re.search(r"<header[^>]*>.*?</header>", h, re.S)
         if not hh or 'class="brand-mark"' not in hh.group(0):
