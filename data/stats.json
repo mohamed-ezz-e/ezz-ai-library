@@ -1,214 +1,214 @@
 {
- "version": 2,
- "as_of": "2026-12-29",
- "note_ar": "مصدر واحد لكل الأرقام المعروضة في الموقع. بيتولّد من data/canonical.json آليًا، وممنوع تعديله باليد.",
- "sources": {
-  "canonical": "data/canonical.json",
-  "studies": "studies/*.html",
-  "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
- },
- "library": {
-  "resources": 790,
-  "sections": 13,
-  "subcategories": 122,
-  "free_count": 788,
-  "paid_count": 2,
-  "unknown_cost_count": 0,
-  "free_share": 99,
-  "free_basis_ar": "٧٨٨ من ٧٩٠ موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ و٢ مدفوع و٠ غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها.",
-  "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٣ مكتبة متخصصة",
-  "updated": "2026-12-28",
-  "ui_sections": 0,
-  "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
- },
- "catalog": {
-  "records": 1342,
-  "sections": 26,
-  "sections_live": 26,
-  "sections_partial": 0,
-  "sections_with_records": 26,
-  "verified": 1216,
-  "checked": 125,
-  "pending_links": 54,
-  "link_works": 1290,
-  "link_review": 11,
-  "link_recheck": 3,
-  "link_down": 3,
-  "links_measured": 1307,
-  "links_ok": 1290,
-  "links_cert": 0,
-  "links_recheck": 3,
-  "links_down": 3,
-  "link_ok_ratio": 98,
-  "link_no_url": 35,
-  "link_no_url_works": 20,
-  "link_no_url_review": 15,
-  "review_badges": 26,
-  "review_badges_basis": "كل السجلات (1342) — بادج على البطاقة",
-  "link_review_basis": "السجلات اللي ليها رابط خارجي (1307) — نتيجة فحص",
-  "recheck_badges": 3,
-  "down_badges": 3,
-  "link_basis": "الروابط الخارجية بس: 1307 سجل من 1342 رابطهم يبدأ بـhttp؛ و35 سجل رابطه داخلي أو بلا رابط، فمش داخلين في أي نسبة روابط. link_* = على السجلات اللي ليها رابط خارجي · *_badges = على كل السجلات.",
-  "cost_free": 851,
-  "cost_free_partial": 344,
-  "cost_paid": 30,
-  "cost_conditional": 12,
-  "cost_unknown": 105,
-  "cost_class_unknown": 613,
-  "cost_raw_unknown": 105,
-  "scope_ar": "الفهرس الشامل: تعليم وتدريب ومنح ووظائف وقانون واستثمار في ٢٦ قسمًا",
-  "built": "2026-12-15",
-  "daily": {
-   "date": "2026-12-28",
-   "auto_checked": 1306,
-   "browser_verified": 2,
-   "down": 0,
-   "review": 3,
-   "relinked": 1
+  "version": 2,
+  "as_of": "2026-12-29",
+  "note_ar": "مصدر واحد لكل الأرقام المعروضة في الموقع. بيتولّد من data/canonical.json آليًا، وممنوع تعديله باليد.",
+  "sources": {
+    "canonical": "data/canonical.json",
+    "studies": "studies/*.html",
+    "laws": "laws/index.html (مشتق، ملك وكيل القانون)"
   },
-  "last_check": "2026-12-29",
-  "last_check_ar": "٢٩ ديسمبر ٢٠٢٦",
-  "no_signup_no": 0,
-  "no_signup_yes": 0,
-  "no_signup_measured": 0,
-  "no_signup_unknown": 1342,
-  "license_present": 1295,
-  "license_present_unclassified": 4,
-  "license_unrecorded": 12,
-  "license_external_only": 1263,
-  "license_missing": 12,
-  "license_basis": "نسبة الترخيص بتتحسب على السجلات اللي ليها رابط خارجي (1307): 1295 ترخيصها واضح (مكتوب على السجل أو منصوص عليه عند الجهة) و12 ناقص.",
-  "license_ratio": 99
- },
- "lit": {
-  "resources": 71,
-  "sections": 20,
-  "sections_with_records": 19,
-  "countries": 26,
-  "languages": 13,
-  "rights": {
-   "pd": 40,
-   "cc": 0,
-   "licensed": 23,
-   "read-only": 8
-  },
-  "downloadable": 39,
-  "last_check": "2026-12-23",
-  "last_check_ar": "٢٣ ديسمبر ٢٠٢٦",
-  "scope_ar": "مكتبة الأدب والفكر والثقافة والإبداع: أعمال ومصادر أدبية وثقافية بلغات العالم"
- },
- "reconcile": {
-  "library_resources": 790,
-  "catalog_records": 1342,
-  "catalog_distinct_links": 1322,
-  "exact_link_matches": 785,
-  "matched_by_name_only": 5,
-  "matched_by_name_names": [
-   "أوبس كليب",
-   "سمارت شيت للتقارير",
-   "سمارت شيت للتخطيط",
-   "سمارت شيت لإدارة المشروعات",
-   "قوالب تقييم الأداء"
-  ],
-  "library_only": 0,
-  "catalog_only": 537,
-  "catalog_only_entries": 552,
-  "shared_link_groups": 2,
-  "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
-  "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
- },
- "pulse": {
-  "window_start": "2026-12-22",
-  "window_end": "2026-12-28",
-  "added_7d": 472,
-  "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
- },
- "studies": {
-  "sources": 77,
-  "field_sources": 38,
-  "tools": 16,
-  "prompts": 71,
-  "fields": 5,
-  "index_sources": 23,
-  "scope_ar": "مكتبة الدراسات: كتب ورسائل ومجلات وأدوات بحث"
- },
- "laws": {
-  "texts": 71,
-  "articles": 5226,
-  "official_links": 51,
-  "scope_ar": "مكتبة القوانين: نصوص ولوائح وقرارات",
-  "derived_from": "laws/index.html"
- },
- "library_checks": {
-  "core": "٢٧ ديسمبر ٢٠٢٦",
-  "islamic": "٢٥ ديسمبر ٢٠٢٦",
-  "life": "٢٥ ديسمبر ٢٠٢٦",
-  "laws": "١٦ ديسمبر ٢٠٢٦",
-  "note_ar": "تاريخ آخر فحص للروابط، بصيغة موحّدة (أرقام عربية)."
- },
- "libraries": {
-  "count": 17,
-  "resources": 1106,
-  "subcategories": 154,
-  "note_ar": "١٧ مكتبة: ١٣ مكتبة من الفهرس الشامل + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
-  "breakdown": [
-   {
-    "id": "core",
-    "name_ar": "المكتبات الأساسية",
-    "libraries": 13,
+  "library": {
     "resources": 790,
+    "sections": 13,
     "subcategories": 122,
-    "source": "data/canonical.json"
-   },
-   {
-    "id": "islamic",
-    "name_ar": "المكتبة الإسلامية",
-    "libraries": 1,
-    "resources": 128,
-    "subcategories": 20,
-    "source": "data/islamic_sources.json"
-   },
-   {
-    "id": "life",
-    "name_ar": "دليل الخدمات اليومية",
-    "libraries": 1,
-    "resources": 51,
-    "subcategories": 12,
-    "source": "data/life_services.json"
-   },
-   {
-    "id": "laws",
-    "name_ar": "المكتبة القانونية",
-    "libraries": 1,
+    "free_count": 788,
+    "paid_count": 2,
+    "unknown_cost_count": 0,
+    "free_share": 99,
+    "free_basis_ar": "٧٨٨ من ٧٩٠ موردًا في المكتبة الرئيسية مجانية الاستخدام أو فيها خطة مجانية؛ و٢ مدفوع و٠ غير محدد التكلفة. النسبة محسوبة من تصنيف التكلفة على البطاقات نفسها.",
+    "scope_ar": "المكتبة الرئيسية: أدوات ومراجع مجانية في ١٣ مكتبة متخصصة",
+    "updated": "2026-12-28",
+    "ui_sections": 0,
+    "ui_sections_source": "index.html (بطاقات الأقسام المرسومة)"
+  },
+  "catalog": {
+    "records": 1343,
+    "sections": 26,
+    "sections_live": 26,
+    "sections_partial": 0,
+    "sections_with_records": 26,
+    "verified": 1217,
+    "checked": 125,
+    "pending_links": 54,
+    "link_works": 1293,
+    "link_review": 9,
+    "link_recheck": 3,
+    "link_down": 3,
+    "links_measured": 1308,
+    "links_ok": 1293,
+    "links_cert": 0,
+    "links_recheck": 3,
+    "links_down": 3,
+    "link_ok_ratio": 98,
+    "link_no_url": 35,
+    "link_no_url_works": 20,
+    "link_no_url_review": 15,
+    "review_badges": 24,
+    "review_badges_basis": "كل السجلات (1343) — بادج على البطاقة",
+    "link_review_basis": "السجلات اللي ليها رابط خارجي (1308) — نتيجة فحص",
+    "recheck_badges": 3,
+    "down_badges": 3,
+    "link_basis": "الروابط الخارجية بس: 1308 سجل من 1343 رابطهم يبدأ بـhttp؛ و35 سجل رابطه داخلي أو بلا رابط، فمش داخلين في أي نسبة روابط. link_* = على السجلات اللي ليها رابط خارجي · *_badges = على كل السجلات.",
+    "cost_free": 852,
+    "cost_free_partial": 344,
+    "cost_paid": 30,
+    "cost_conditional": 12,
+    "cost_unknown": 105,
+    "cost_class_unknown": 614,
+    "cost_raw_unknown": 105,
+    "scope_ar": "الفهرس الشامل: تعليم وتدريب ومنح ووظائف وقانون واستثمار في ٢٦ قسمًا",
+    "built": "2026-12-15",
+    "daily": {
+      "date": "2026-12-29",
+      "auto_checked": 1312,
+      "browser_verified": 4,
+      "down": 0,
+      "review": 1,
+      "relinked": 3
+    },
+    "last_check": "2026-12-29",
+    "last_check_ar": "٢٩ ديسمبر ٢٠٢٦",
+    "no_signup_no": 0,
+    "no_signup_yes": 0,
+    "no_signup_measured": 0,
+    "no_signup_unknown": 1343,
+    "license_present": 1296,
+    "license_present_unclassified": 4,
+    "license_unrecorded": 12,
+    "license_external_only": 1264,
+    "license_missing": 12,
+    "license_basis": "نسبة الترخيص بتتحسب على السجلات اللي ليها رابط خارجي (1308): 1296 ترخيصها واضح (مكتوب على السجل أو منصوص عليه عند الجهة) و12 ناقص.",
+    "license_ratio": 99
+  },
+  "lit": {
     "resources": 71,
-    "subcategories": 0,
-    "source": "laws/index.html"
-   },
-   {
-    "id": "opps",
-    "name_ar": "بوابة الفرص",
-    "libraries": 1,
-    "resources": 66,
-    "subcategories": 0,
-    "kinds": [
-     "course",
-     "fellowship",
-     "internship",
-     "job",
-     "scholarship"
+    "sections": 20,
+    "sections_with_records": 19,
+    "countries": 26,
+    "languages": 13,
+    "rights": {
+      "pd": 40,
+      "cc": 0,
+      "licensed": 23,
+      "read-only": 8
+    },
+    "downloadable": 39,
+    "last_check": "2026-12-23",
+    "last_check_ar": "٢٣ ديسمبر ٢٠٢٦",
+    "scope_ar": "مكتبة الأدب والفكر والثقافة والإبداع: أعمال ومصادر أدبية وثقافية بلغات العالم"
+  },
+  "reconcile": {
+    "library_resources": 790,
+    "catalog_records": 1343,
+    "catalog_distinct_links": 1323,
+    "exact_link_matches": 785,
+    "matched_by_name_only": 5,
+    "matched_by_name_names": [
+      "أوبس كليب",
+      "سمارت شيت للتقارير",
+      "سمارت شيت للتخطيط",
+      "سمارت شيت لإدارة المشروعات",
+      "قوالب تقييم الأداء"
     ],
-    "source": "opps/assets/data/opps-*.json"
-   }
-  ],
-  "method": "كل رقم بيتحسب من ملف بيانات المكتبة نفسها: المكتبات الأساسية من data/canonical.json، الإسلامية من data/islamic_sources.json، الخدمات من data/life_services.json، القانونية من عدّ نصوص laws/index.html، والفرص من opps/assets/data/opps-*.json. التصنيفات الفرعية بتُعدّ للمكتبات اللي بتعرّف تصنيفات فرعية في بياناتها."
- },
- "edu": {
-  "paths": 3,
-  "list": [
-   "ai",
-   "masters",
-   "scholarship"
-  ],
-  "source": "catalog/paths/*"
- }
+    "library_only": 0,
+    "catalog_only": 538,
+    "catalog_only_entries": 553,
+    "shared_link_groups": 3,
+    "note_ar": "المكتبة الرئيسية والفهرس مش رقمين متضاربين: كل مورد في المكتبة الرئيسية موجود في الفهرس، والفهرس بيزيد عليه مصادر التعليم والمنح والوظائف والقانون. المطابقة بتجمّع للعرض بس — مفيش سجل بيتحذف.",
+    "method": "مقارنة الروابط بعد توحيد http/https وwww والشرطة الأخيرة؛ عند اختلاف الرابط بنطابق بالاسم الرسمي ونعلّم إن المطابقة بالاسم؛ والتجميع للعرض فقط."
+  },
+  "pulse": {
+    "window_start": "2026-12-23",
+    "window_end": "2026-12-29",
+    "added_7d": 363,
+    "note_ar": "حالة الروابط ونشاط الإضافة في نافذة ٧ أيام، محسوبة من سجلات الفهرس نفسها"
+  },
+  "studies": {
+    "sources": 77,
+    "field_sources": 38,
+    "tools": 16,
+    "prompts": 71,
+    "fields": 5,
+    "index_sources": 23,
+    "scope_ar": "مكتبة الدراسات: كتب ورسائل ومجلات وأدوات بحث"
+  },
+  "laws": {
+    "texts": 71,
+    "articles": 5226,
+    "official_links": 51,
+    "scope_ar": "مكتبة القوانين: نصوص ولوائح وقرارات",
+    "derived_from": "laws/index.html"
+  },
+  "library_checks": {
+    "core": "٢٧ ديسمبر ٢٠٢٦",
+    "islamic": "٢٥ ديسمبر ٢٠٢٦",
+    "life": "٢٥ ديسمبر ٢٠٢٦",
+    "laws": "١٦ ديسمبر ٢٠٢٦",
+    "note_ar": "تاريخ آخر فحص للروابط، بصيغة موحّدة (أرقام عربية)."
+  },
+  "libraries": {
+    "count": 17,
+    "resources": 1106,
+    "subcategories": 154,
+    "note_ar": "١٧ مكتبة: ١٣ مكتبة من الفهرس الشامل + المكتبة الإسلامية ودليل الخدمات اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة.",
+    "breakdown": [
+      {
+        "id": "core",
+        "name_ar": "المكتبات الأساسية",
+        "libraries": 13,
+        "resources": 790,
+        "subcategories": 122,
+        "source": "data/canonical.json"
+      },
+      {
+        "id": "islamic",
+        "name_ar": "المكتبة الإسلامية",
+        "libraries": 1,
+        "resources": 128,
+        "subcategories": 20,
+        "source": "data/islamic_sources.json"
+      },
+      {
+        "id": "life",
+        "name_ar": "دليل الخدمات اليومية",
+        "libraries": 1,
+        "resources": 51,
+        "subcategories": 12,
+        "source": "data/life_services.json"
+      },
+      {
+        "id": "laws",
+        "name_ar": "المكتبة القانونية",
+        "libraries": 1,
+        "resources": 71,
+        "subcategories": 0,
+        "source": "laws/index.html"
+      },
+      {
+        "id": "opps",
+        "name_ar": "بوابة الفرص",
+        "libraries": 1,
+        "resources": 66,
+        "subcategories": 0,
+        "kinds": [
+          "course",
+          "fellowship",
+          "internship",
+          "job",
+          "scholarship"
+        ],
+        "source": "opps/assets/data/opps-*.json"
+      }
+    ],
+    "method": "كل رقم بيتحسب من ملف بيانات المكتبة نفسها: المكتبات الأساسية من data/canonical.json، الإسلامية من data/islamic_sources.json، الخدمات من data/life_services.json، القانونية من عدّ نصوص laws/index.html، والفرص من opps/assets/data/opps-*.json. التصنيفات الفرعية بتُعدّ للمكتبات اللي بتعرّف تصنيفات فرعية في بياناتها."
+  },
+  "edu": {
+    "paths": 3,
+    "list": [
+      "ai",
+      "masters",
+      "scholarship"
+    ],
+    "source": "catalog/paths/*"
+  }
 }
