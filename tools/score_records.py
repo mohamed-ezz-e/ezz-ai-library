@@ -78,8 +78,13 @@ def evaluate(rec):
         pts = {'A': 20, 'B': 20, 'E': 20, 'F': 20, 'C': 17, 'D': 14, 'G': 4, 'H': 0}[state]
         out['free'] = (pts, W['free'], '%s — %s' % (COST_STATES[state], why_state))
 
-    # ٢ جودة المحتوى — مالوش حقل في البيانات
-    out['content'] = (None, W['content'], 'مالهاش حقل في السجل (محتاج مراجعة بشرية للمحتوى)')
+    # ٢ جودة المحتوى — حكم تحريري بمراجع مسمّى (ممنوع رقم من غير مراجع)
+    cr = rec.get('content_review') or {}
+    if cr.get('score') is not None and cr.get('reviewer') and cr.get('at'):
+        out['content'] = (round(15 * float(cr['score']) / 100.0, 1), W['content'],
+                          'مراجعة تحريرية: %s (%s)' % (cr['reviewer'], cr['at']))
+    else:
+        out['content'] = (None, W['content'], 'مفيش مراجعة تحريرية مسجّلة')
 
     # ٣ الموثوقية
     st = rec.get('status3')
@@ -94,8 +99,21 @@ def evaluate(rec):
 
     # ٤ سهولة الاستخدام
     out['ease'] = (None, W['ease'], 'مالهاش دليل مسجّل')
-    # ٥ القيمة العملية
-    out['value'] = (None, W['value'], 'مالهاش دليل مسجّل')
+
+    # ٧ و٨: قياس فعلي (بيتعبّى من فحص، مش رأي)
+    m = rec.get('mobile_ok')
+    out['mobile'] = (None, W['mobile'], 'مالهاش قياس بعد') if m is None else (
+        5 if m else 0, W['mobile'], 'قياس ٣٩٠ بدون تمرير أفقي: %s' % ('سليم' if m else 'في تمرير'))
+    a = rec.get('a11y_score')
+    out['a11y'] = (None, W['a11y'], 'مالهاش فحص بعد') if a is None else (
+        round(5 * float(a) / 100.0, 1), W['a11y'], 'فحص إتاحة %s/١٠٠' % a)
+    # ٥ القيمة العملية — حكم تحريري بمراجع مسمّى
+    vr = rec.get('value_review') or {}
+    if vr.get('score') is not None and vr.get('reviewer') and vr.get('at'):
+        out['value'] = (round(10 * float(vr['score']) / 100.0, 1), W['value'],
+                        'مراجعة تحريرية: %s (%s)' % (vr['reviewer'], vr['at']))
+    else:
+        out['value'] = (None, W['value'], 'مفيش مراجعة تحريرية مسجّلة')
 
     # ٦ دعم العربية
     lang = (rec.get('lang') or '').strip()
@@ -105,19 +123,20 @@ def evaluate(rec):
         pts = {'ar': 10, 'multi': 8, 'en': 2}.get(lang, 1)
         out['arabic'] = (pts, W['arabic'], 'lang=%s' % lang)
 
-    # ٧ العمل على الهاتف
-    out['mobile'] = (None, W['mobile'], 'مالهاش دليل مسجّل')
-    # ٨ سهولة الوصول
-    out['a11y'] = (None, W['a11y'], 'مالهاش دليل مسجّل')
+    # ٧ و٨ اتحسبوا فوق من القياس
 
     # ٩ الاستمرارية (نسخة مؤرشفة = دليل إن المحتوى مش هيضيع)
+    # الاستمرارية = عمر الدومين (RDAP) + أثر تحديث حديث (نسخة مؤرشفة).
     evs = str(rec.get('evidence_status') or '')
-    if evs == '200':
-        out['longevity'] = (5, W['longevity'], 'نسخة مؤرشفة متاحة (evidence_status=200)')
-    elif evs in ('202', '204'):
-        out['longevity'] = (3, W['longevity'], 'نسخة مؤرشفة ضعيفة (evidence_status=%s)' % evs)
+    age = rec.get('domain_age_years')
+    if age is not None and age >= 5 and evs == '200':
+        out['longevity'] = (5, W['longevity'], 'دومين %s سنة + نسخة مؤرشفة' % age)
+    elif evs == '200' or (age is not None and age >= 5):
+        out['longevity'] = (3, W['longevity'], 'دليل واحد بس: %s' % ('نسخة مؤرشفة' if evs == '200' else 'عمر دومين %s سنة' % age))
+    elif evs in ('202', '204') or age is not None:
+        out['longevity'] = (2, W['longevity'], 'دليل ضعيف (evidence_status=%s · age=%s)' % (evs or '-', age))
     else:
-        out['longevity'] = (None, W['longevity'], 'مفيش نسخة مؤرشفة')
+        out['longevity'] = (None, W['longevity'], 'مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)')
 
     # ١٠ وضوح الشروط
     if rec.get('terms'):
@@ -142,6 +161,15 @@ def band(score):
     return 'أقل من ٦٠ — مايتضافش إلا بسبب'
 
 
+# عتبات العرض (قرار main ٢٩ ديسمبر): الوزن المتاح بيحدد شكل الرقم، مش قيمته.
+def tier_of(avail):
+    if avail >= 70:
+        return 'كامل'        # رقم عادي
+    if avail >= 50:
+        return 'مبدئي'       # رقم + تعليم واضح
+    return 'غير مقيّم بعد'   # مفيش رقم
+
+
 def card(eid, rec):
     state, why_state, rows = evaluate(rec)
     earned = sum(p for p, w, d in rows.values() if p is not None)
@@ -159,14 +187,17 @@ def card(eid, rec):
         'criteria': {k: {'points': p, 'weight': w, 'evidence': d} for k, (p, w, d) in rows.items()},
         'missing': missing,
     }
-    if avail < MIN_COVERAGE:
+    tier = tier_of(avail)
+    res['tier'] = tier
+    if tier == 'غير مقيّم بعد':
         res['score'] = None
-        res['band'] = 'غير مقيّم (الوزن المتاح %d من ١٠٠)' % avail
+        res['band'] = 'غير مقيّم بعد (الوزن المتاح %d من ١٠٠)' % avail
     else:
         score = round(earned * 100.0 / avail)
         res['score'] = score
         res['band'] = band(score)
-        res['partial'] = avail < 100
+        if tier == 'مبدئي':
+            res['label'] = 'مبدئي — مبني على %d٪ من المعايير' % avail
     return res
 
 
