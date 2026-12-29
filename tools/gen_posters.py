@@ -12,8 +12,9 @@ script; nobody types a number into a design again.
     python3 tools/gen_posters.py            # regenerate every poster
     python3 tools/gen_posters.py --check    # verify only (used by check_posters.py)
 
-data/post_images.json records what each poster should say and the sha256 of the
-image that says it, so check_posters.py can catch a poster edited by hand.
+data/post_images.json records what each poster should say (the numbers and the
+date). The images themselves are drawn at publish time and are not committed
+(docs/POSTER-PUBLISH.md, 29 December 2026).
 """
 import datetime
 import hashlib
@@ -411,7 +412,6 @@ def build(write=True):
             else:
                 add_date_strip(art).save('%s/%s' % (OUT, name), quality=93)
         entry = dict(meta)
-        entry['sha256'] = sha256(ROOT + '/' + path) if write else ''
         registry['images'][path] = entry
 
     for section, nums in sorted(table.items()):
@@ -429,7 +429,6 @@ def build(write=True):
         if write:
             render(section, nums, out)
         entry = dict(meta)
-        entry['sha256'] = sha256(out) if write else ''
         registry['images'][path] = entry
     if write:
         with open(REGISTRY, 'w', encoding='utf-8') as f:
