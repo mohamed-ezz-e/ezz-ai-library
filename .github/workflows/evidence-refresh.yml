@@ -76,6 +76,21 @@ jobs:
           python3 tools/archive_evidence.py . --report
           python3 tools/license_probe.py . --report
 
+      # Pillow/numpy: prepare_publish.sh سطر ٣٦ بيشغّل gen_posters.py، والـrunner
+      # مفيهوش Pillow → ModuleNotFoundError ويسقط البناء (حصل مرتين ٢٩ ديسمبر:
+      # #590 و#592). نفس النسخ اللي publish-check وcanonical-drift بيستخدموها،
+      # لأن نسخة تانية بترسم بايتس مختلفة والفحص يقول drift وهو سليم.
+      - name: تركيب مكتبات الرسم (Pillow + numpy)
+        timeout-minutes: 5
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --retries 5 --timeout 60 "pillow==12.3.0" "numpy==2.2.6"
+
+      - name: تأكيد إن مكتبات الرسم بتستورد
+        timeout-minutes: 3
+        run: |
+          python3 -c "import sys, PIL, numpy; from PIL import Image; assert Image.new('RGB', (4, 4)).size == (4, 4); print('python', sys.version.split()[0], '| Pillow', PIL.__version__, '| numpy', numpy.__version__, '| drawing libraries OK')"
+
       # البوابة أولًا: لو حمرا، مفيش كوميت — وبيتفتح issue بالسبب.
       - name: البوابة (prepare_publish.sh)
         id: gate

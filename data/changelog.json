@@ -3,6 +3,24 @@
  "note": "كل يوم وعدد اللي اتضاف فيه؛ المصدر: data/canonical.json (حقل added).",
  "days": [
   {
+   "date": "2026-12-29",
+   "count": 1,
+   "in_library": 0,
+   "items": [
+    {
+     "id": "BOOK-0135",
+     "name": "أبحاث كمية ونوعية في العلوم الاقتصادية والإدارية",
+     "en": "Journal of Quantitative and Qualitative Research in Economic and Administrative Sciences",
+     "url": "https://asjp.cerist.dz/en/PresentationRevue/756",
+     "sec": "BOOK",
+     "secn": 18,
+     "sub": "مصادر مكتبة الدراسات",
+     "cost": "مجاني",
+     "lib": false
+    }
+   ]
+  },
+  {
    "date": "2026-12-28",
    "count": 14,
    "in_library": 8,
@@ -1410,145 +1428,6 @@
      "sub": "مصادر مكتبة الدراسات",
      "cost": "",
      "lib": false
-    }
-   ]
-  },
-  {
-   "date": "2026-12-15",
-   "count": 737,
-   "in_library": 427,
-   "items": [
-    {
-     "id": "AI-0001",
-     "name": "بيربليكسيتي",
-     "en": "Perplexity",
-     "url": "https://www.perplexity.ai/",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "AI-0002",
-     "name": "جوجل جيميناي",
-     "en": "Gemini",
-     "url": "https://gemini.google.com/",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "AI-0003",
-     "name": "نوتبوك إل إم (جيميناي نوتبوك)",
-     "en": "NotebookLM (Gemini Notebook)",
-     "url": "https://notebooklm.google.com",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني",
-     "lib": true
-    },
-    {
-     "id": "AI-0004",
-     "name": "ChatGPT",
-     "en": "ChatGPT",
-     "url": "https://chatgpt.com/",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "AI-0005",
-     "name": "أوشيو",
-     "en": "Otio",
-     "url": "https://otio.ai",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "AI-0006",
-     "name": "بو",
-     "en": "Poe",
-     "url": "https://poe.com",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "AI-0007",
-     "name": "جوجل إيه آي ستوديو",
-     "en": "Google AI Studio",
-     "url": "https://aistudio.google.com",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "AI-0008",
-     "name": "جينسبارك",
-     "en": "Genspark",
-     "url": "https://www.genspark.ai/",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "AI-0009",
-     "name": "ديب سيك",
-     "en": "DeepSeek",
-     "url": "https://chat.deepseek.com/",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "AI-0010",
-     "name": "كلود",
-     "en": "Claude",
-     "url": "https://claude.ai",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "AI-0011",
-     "name": "مانوس",
-     "en": "Manus",
-     "url": "https://manus.im",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "AI-0012",
-     "name": "مايكروسوفت كوبايلوت",
-     "en": "Microsoft Copilot",
-     "url": "https://copilot.microsoft.com",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني جزئيًا",
-     "lib": true
     }
    ]
   }
