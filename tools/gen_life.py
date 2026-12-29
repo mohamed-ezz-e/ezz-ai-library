@@ -62,7 +62,11 @@ def page(title, desc, body, script='', path=''):
             '<link rel="stylesheet" href="../style.css">\n'
             '<link rel="stylesheet" href="life.css">\n</head><body>\n'
             '<a class="skip" href="#main" data-i18n="skip">تخطي إلى المحتوى</a>\n<main id="main">\n%s\n%s\n</main>\n%s\n'
-            '<script src="../a11y.js" defer></script>\n</body></html>\n'
+            # stats.js لازم: sync_numbers.py بيعتبر أي صفحة من غيرها «drift» والبوابة بتحمر
+            # (اتكشف ٢٩ ديسمبر ٢٠٢٦ — life/index.html كان بيوقف النشر).
+            '<script src="../a11y.js" defer></script>\n'
+            '<script src="../count.js" defer></script>\n'
+            '<script src="../stats.js" defer></script>\n</body></html>\n'
             % (CSP_META, esc(title), esc(desc), esc(title), esc(desc), canon, header(), body, FOOTER + script))
 
 CSS = """@import url("../tokens.css");

@@ -197,6 +197,10 @@ def main():
     header_src = home_header()
     print("توحيد هوية المكتبات على هوية الرئيسية" + (" (فحص)" if check else ""))
     for lib in data["libraries"]:
+        # صفحات ليها هيدرها الخاص (skip_shell) — متتلمسش
+        if lib.get('skip_shell'):
+            print('  - %-22s (مستثناة: skip_shell)' % lib['path'])
+            continue
         if only and lib["path"] != only:
             continue
         apply_one(lib, header_src, check)
