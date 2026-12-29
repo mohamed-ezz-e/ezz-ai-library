@@ -1,0 +1,51 @@
+name: Slot watch
+
+# فحص كل ١٥ دقيقة: هل فيه سلوت مستحق لسه ما نزلش؟
+#
+# السبب (٢٩ ديسمبر ٢٠٢٦): جدولة GitHub بتتأخر وبتتجمّع وبتفشل، وسلوت ١٤:٠٠ عدّى
+# من غير نشر ومحدش عرف. الفحص ده بيقارن `post_queue.json` بـ`post_log.jsonl`،
+# ولو لقى سلوت مستحق لسه ما نزلش بيدفع `data/post-now.txt` — والـpush ده بيشغّل
+# `telegram-post.yml` فورًا. يعني النظام بيلحق نفسه بدل ما يستنى حد يلاحظ.
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'   # إزاحة عن الكرون التاني عشان ما يتجمّعوش
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: slot-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: هل فيه سلوت فايت؟
+        run: python3 tools/check_post_slots.py --trigger
+
+      - name: حفظ سطر الترجّيغر
+        run: |
+          git config user.name 'ezz-bot'
+          git config user.email 'bot@ezz.local'
+          git add data/post-now.txt data/post_watch_state.json
+          git diff --cached --quiet && { echo "مفيش تغيير"; exit 0; }
+          git commit -q -m "slot-watch: ترجّيغر نشر لسلوت مستحق"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q origin main && git push -q origin HEAD:main; then
+              echo pushed
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::مش قادر أدفع ترجّيغر slot-watch"
+          exit 1

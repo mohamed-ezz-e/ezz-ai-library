@@ -1,0 +1,104 @@
+# -*- coding: utf-8 -*-
+"""فحص السلوتات المستحقة: بيقارن اللي المفروض ينزل باللي نزل فعلًا.
+
+المشكلة اللي بيحلها (٢٩ ديسمبر ٢٠٢٦): جدولة GitHub best-effort — بتتأخر
+وبتتجمّع وبتفشل. سلوt ١٤:٠٠ عدّى من غير نشر، ومحدش عرف غير لما بصّينا على
+القناة. الفحص ده بيشتغل كل ١٥ دقيقة من workflow مستقل، ولو لقى سلوت مستحق
+لسه ما نزلش، بيدفع `data/post-now.txt` — والـpush ده بيشغّل `telegram-post.yml`
+فورًا (الترجّيغر اللي اتضاف ٢٩ ديسمبر).
+
+  python3 tools/check_post_slots.py            # يقرا ويطبع
+  python3 tools/check_post_slots.py --trigger  # ويدفع ترجّيغر لو فيه سلوت فايت
+
+بيرجع 0 دايمًا إلا لو حصل خطأ حقيقي في القراءة — الفحص نفسه مش بوابة نشر.
+"""
+import datetime
+import json
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+QUEUE = os.path.join(ROOT, 'data/post_queue.json')
+LOG = os.path.join(ROOT, 'data/post_log.jsonl')
+TRIGGER = os.path.join(ROOT, 'data/post-now.txt')
+STATE = os.path.join(ROOT, 'data/post_watch_state.json')
+MIN_GAP_MINUTES = 10          # مفيش ترجّيغرين ورا بعض أقرب من كده
+
+
+def parse(slot):
+    return datetime.datetime.fromisoformat(slot)
+
+
+def main(argv):
+    now = datetime.datetime.now(datetime.timezone.utc)
+    if '--now' in argv:
+        now = datetime.datetime.fromisoformat(argv[argv.index('--now') + 1])
+        if now.tzinfo is None:
+            raise SystemExit('--now needs an offset')
+
+    queue = json.load(open(QUEUE, encoding='utf-8'))
+    tg_window = int(queue.get('telegram_late_window_minutes', 180))
+    fb_grace = int(queue.get('late_grace_minutes', 90))
+
+    posted = set()
+    missed = set()
+    if os.path.exists(LOG):
+        for line in open(LOG, encoding='utf-8'):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            if rec.get('event') == 'posted':
+                posted.add(rec.get('guid'))
+            elif rec.get('event') == 'missed':
+                missed.add(rec.get('guid'))
+
+    waiting = []
+    for s in queue['slots']:
+        guid = s.get('guid')
+        st = parse(s['slot'])
+        if st > now:
+            continue
+        if s.get('telegram_only'):
+            state = s.get('telegram_state', 'pending')
+            late = (now - st).total_seconds() / 60.0
+            if state == 'pending' and late <= tg_window and guid not in posted:
+                waiting.append((guid, s.get('slot'), 'telegram', int(late)))
+        else:
+            state = s.get('state', 'pending')
+            late = (now - st).total_seconds() / 60.0
+            if state == 'pending' and late <= fb_grace and guid not in posted:
+                waiting.append((guid, s.get('slot'), 'facebook', int(late)))
+
+    print('now %s · due-but-not-posted: %d' % (now.strftime('%Y-%m-%d %H:%M %z'), len(waiting)))
+    for guid, slot, chan, late in waiting:
+        print('  DUE %-28s %s %s (+%d min)' % (guid, slot, chan, late))
+
+    if '--trigger' in argv and waiting:
+        last = None
+        if os.path.exists(STATE):
+            try:
+                last = json.load(open(STATE, encoding='utf-8')).get('last_trigger_at')
+            except ValueError:
+                last = None
+        if last:
+            gap = (now - datetime.datetime.fromisoformat(last)).total_seconds() / 60.0
+            if gap < MIN_GAP_MINUTES:
+                print('SKIP trigger — آخر ترجّيغر قبل %.0f دقيقة' % gap)
+                return 0
+        stamp = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+        with open(TRIGGER, 'a', encoding='utf-8') as fh:
+            fh.write('slot-watch %s — %d due: %s\n'
+                     % (stamp, len(waiting), ','.join(w[0] for w in waiting)))
+        json.dump({'last_trigger_at': stamp, 'slots': [w[0] for w in waiting]},
+                  open(STATE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print('TRIGGERED — %d سلوت، اتدفع سطر في data/post-now.txt' % len(waiting))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
