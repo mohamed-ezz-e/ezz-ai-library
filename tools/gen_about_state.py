@@ -14,11 +14,19 @@ import html
 import io
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'catalog', 'data', 'catalog.json')
 PAGE = os.path.join(ROOT, 'catalog', 'about.html')
+STATS = os.path.join(ROOT, 'data', 'stats.json')
+MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+          'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+# «والعدد النهاردة ١٣٤٢ سجلًا (آخر تحديث ٢٨ ديسمبر ٢٠٢٦)» — كانت مكتوبة بإيد،
+# فالعدد اتحدّث والتاريخ بات (اتكشف ٢٩ ديسمبر). الرقم من كتالوج البيانات والتاريخ
+# من data/stats.json:as_of — نفس المصدر الواحد اللي /numbers بيقرا منه.
+SENT = re.compile(r'<b>والعدد النهاردة ([٠-٩]+) سجلًا</b> \(آخر تحديث ([^)]+)\)')
 
 AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 # «مكتمل» = ٢٠ مصدرًا فأكثر (هدف الطبقة أ)، وما دونه «قيد التعبئة». القرار من المالك
@@ -29,6 +37,12 @@ STATE = {'live': 'مكتمل', 'partial': 'قيد التعبئة', 'empty': 'ق�
 
 def ar(n):
     return str(n).translate(AR_DIGITS)
+
+
+def ar_date(iso):
+    """2026-12-29 → «٢٩ ديسمبر ٢٠٢٦» — نفس صيغة الموقع."""
+    y, m, d = iso.split('-')
+    return '%s %s %s' % (ar(int(d)), MONTHS[int(m) - 1], ar(int(y)))
 
 
 def rows(sections):
@@ -59,6 +73,16 @@ def main():
         return 1
     new_table = table[:tbody_start] + rows(data['sections'])
     new_page = page[:start] + new_table + page[end:]
+    # الجملة اللي جنب الجدول: العدد من البيانات والتاريخ من stats.json.
+    total = sum(s['count'] for s in data['sections'])
+    try:
+        as_of = json.load(io.open(STATS, encoding='utf-8')).get('as_of')
+    except Exception:
+        as_of = None
+    if as_of:
+        new_page = SENT.sub(
+            lambda m: '<b>والعدد النهاردة %s سجلًا</b> (آخر تحديث %s)' % (ar(total), ar_date(as_of)),
+            new_page, count=1)
     if new_page == page:
         print('about: state table is current (%d sections)' % len(data['sections']))
         return 0

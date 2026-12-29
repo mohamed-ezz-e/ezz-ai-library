@@ -414,12 +414,27 @@ def main(root):
         "license_ratio": (int(100.0 * lic_present / len(url_recs)) if url_recs else 0),
     })
 
-    # as_of is the date the site actually shows the reader: the newest verification
-    # date in the catalog (same rule as the life guide's checked date), not the day
-    # the data file happened to be built.
+    # as_of = تاريخ آخر تغيير فعلي في بيانات الموقع (قرار main ٢٩ ديسمبر).
+    # قبل كده كان = أحدث تاريخ فحص، فبعد ما الأرقام تتغير (٧٨٧→٧٩٠ موردًا،
+    # ١٣٣٤→١٣٤٢ سجلًا) و«آخر فحص» يفضل ٢٨ ديسمبر، الصفحة تقول للزائر
+    # «آخر تحديث ٢٨ ديسمبر» والنهاردة ٢٩ — نفس عيب /islamic بالظبط: تاريخ
+    # مكتوب مش متحسوب. المصدر بقى كوميت البيانات نفسه (git) + علامات الداتا،
+    # والأحدث بيفوز. لو الـcheckout بلا تاريخ (shallow) بنرجع لعلامات الداتا.
     dates = [d for d in (out['library'].get('updated'), out['catalog'].get('built')) if d]
     if checked:
         dates.append(checked[-1])
+    try:
+        import subprocess
+        r = subprocess.run(
+            ['git', 'log', '-1', '--format=%cs', '--',
+             'data/canonical.json', 'data/life_services.json', 'data/islamic_sources.json',
+             'data/post_images.json', 'resources.json', 'catalog/data/catalog.json'],
+            capture_output=True, text=True, timeout=15)
+        gd = (r.stdout or '').strip()
+        if re.match(r'^20\d{2}-\d{2}-\d{2}$', gd):
+            dates.append(gd)
+    except Exception:
+        pass
     out['as_of'] = max(dates) if dates else None
 
     with open('data/stats.json', 'w', encoding='utf-8') as f:
