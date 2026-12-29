@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""كارت قسم للتسويق (١٠٨٠×١٣٥٠) من البيانات، مش بأرقام مكتوبة بإيد.
+
+    python3 tools/gen_section_card.py templates fb/section-templates.png
+
+الأرقام كلها من resources.json (عدد الموارد، التكلفة، التصنيفات الفرعية)
+والتاريخ من data/stats.json:as_of. التصميم: كحلي + ذهبي زي هوية المكتبة.
+العربي بيتشكّل بـRaqm (direction='rtl') — من غير reshaper/bidi، لأن الاتنين
+مع بعض بيقلبوا النص (اتجرب ٢٩ ديسمبر وطلع معكوس).
+"""
+import json
+import os
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+          'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+NAVY_TOP, NAVY_BOT = (12, 24, 46), (22, 36, 62)
+GOLD, GOLD_LIGHT = (200, 164, 92), (232, 206, 148)
+WHITE, MUTED, GREEN = (240, 243, 250), (168, 180, 200), (86, 200, 140)
+W, H = 1080, 1350
+
+
+def f_ar(size):
+    return ImageFont.truetype(os.path.join(ROOT, 'fonts', 'NotoSansArabic-Bold.ttf'), size)
+
+
+def f_lat(size):
+    return ImageFont.truetype(os.path.join(ROOT, 'fonts', 'NotoSans-Bold.ttf'), size)
+
+
+LAT_TO_AR = {'Word': 'وورد', 'Excel': 'إكسل', 'PowerPoint': 'بوربوينت'}
+
+
+def arabize(text):
+    """أسماء فيها لاتيني (قوالب Word) بتطلع مربعات في خط العربي — بنسمّيها عربي."""
+    for k, v in LAT_TO_AR.items():
+        text = text.replace(k, v)
+    return text
+
+
+def ar_num(n):
+    return str(n).translate(AR)
+
+
+def ar_date(iso):
+    y, m, d = iso.split('-')
+    return '%s %s %s' % (ar_num(int(d)), MONTHS[int(m) - 1], ar_num(int(y)))
+
+
+def w_of(d, text, f, rtl=True):
+    kw = {'direction': 'rtl', 'language': 'ar'} if rtl else {}
+    return d.textbbox((0, 0), text, font=f, **kw)[2]
+
+
+def center_ar(d, y, text, f, fill, x0=0, x1=W):
+    w = w_of(d, text, f)
+    d.text(((x0 + x1 - w) / 2, y), text, font=f, fill=fill, direction='rtl', language='ar')
+
+
+def center_lat(d, y, text, f, fill, x0=0, x1=W):
+    w = d.textbbox((0, 0), text, font=f)[2]
+    d.text(((x0 + x1 - w) / 2, y), text, font=f, fill=fill)
+
+
+def main():
+    slug = sys.argv[1] if len(sys.argv) > 1 else 'templates'
+    out = sys.argv[2] if len(sys.argv) > 2 else 'fb/section-%s.png' % slug
+    res = json.load(open(os.path.join(ROOT, 'resources.json'), encoding='utf-8'))
+    sec = [s for s in res['sections'] if s.get('id') == slug][0]
+    items = [x for x in res['resources'] if x.get('s') == slug]
+    total = len(items)
+    full_free = sum(1 for x in items if (x.get('f') or '') == 'مجاني بالكامل')
+    tier_free = sum(1 for x in items if (x.get('f') or '') == 'خطة مجانية')
+    subs = [arabize(s['title']) for s in sec.get('subs') or []]
+    as_of = json.load(open(os.path.join(ROOT, 'data', 'stats.json'), encoding='utf-8')).get('as_of')
+
+    img = Image.new('RGB', (W, H), NAVY_TOP)
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        t = y / H
+        d.line([(0, y), (W, y)], fill=tuple(int(NAVY_TOP[i] + (NAVY_BOT[i] - NAVY_TOP[i]) * t) for i in range(3)))
+
+    d.rectangle([28, 28, W - 28, H - 28], outline=GOLD, width=3)
+
+    center_ar(d, 64, 'مكتبة عز', f_ar(72), GOLD_LIGHT)
+    center_ar(d, 158, 'للذكاء الاصطناعي', f_ar(32), WHITE)
+    d.line([(120, 226), (W - 120, 226)], fill=GOLD, width=2)
+
+    center_ar(d, 258, sec.get('title') or '', f_ar(54), GOLD)
+    # «·» مش موجود في خط العربي، بيطلع مربع. الفاصلة العربية آمنة.
+    center_ar(d, 348, '%s موردًا، %s تصنيفات' % (ar_num(total), ar_num(len(subs))), f_ar(38), WHITE)
+
+    for box, num, label, col in (
+            ((90, 432, 510, 596), full_free, 'مجاني بالكامل', GREEN),
+            ((570, 432, 990, 596), tier_free, 'بخطة مجانية', GOLD)):
+        d.rounded_rectangle(box, radius=22, outline=col, width=3)
+        cx0, cx1 = box[0], box[2]
+        center_lat(d, box[1] + 30, ar_num(num), f_ar(68), col, cx0, cx1)
+        center_ar(d, box[1] + 112, label, f_ar(28), WHITE, cx0, cx1)
+
+    center_ar(d, 636, 'التصنيفات', f_ar(32), MUTED)
+    y = 692
+    for i in range(0, len(subs), 2):
+        row = subs[i:i + 2]
+        for j, name in enumerate(row):
+            # جوّه الإطار: العمود اليمين ٥٦٠–٩٩٠، والشمال ٩٠–٥٢٠
+            x1 = 990 - j * 470
+            x0 = x1 - 430
+            d.rounded_rectangle([x0, y, x1, y + 62], radius=16, fill=(30, 48, 80), outline=GOLD, width=2)
+            center_ar(d, y + 14, name, f_ar(27), WHITE, x0, x1)
+        y += 76
+
+    d.line([(120, 1176), (W - 120, 1176)], fill=GOLD, width=2)
+    center_lat(d, 1198, 'ezz-library.pages.dev/templates', f_lat(42), GOLD_LIGHT)
+    center_ar(d, 1258, 'أرقام المكتبة بتاريخ %s' % ar_date(as_of), f_ar(26), MUTED)
+
+    os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
+    img.save(out)
+    print('wrote %s — %d موردًا · %d مجاني بالكامل · %d خطة مجانية · %d تصنيفًا · %s'
+          % (out, total, full_free, tier_free, len(subs), as_of))
+
+
+if __name__ == '__main__':
+    main()
