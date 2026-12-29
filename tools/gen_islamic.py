@@ -164,7 +164,7 @@ def page(title, desc, body, script='', path=''):
             '<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n'
             '<link rel="stylesheet" href="../fonts.css">\n'
             '<link rel="stylesheet" href="../style.css">\n'
-            '<link rel="stylesheet" href="islamic.css">\n</head><body>\n'
+            '<link rel="stylesheet" href="islamic.css">\n</head><body class=\"lib-islamic\">\n'
             '<a class="skip" href="#main" data-i18n="skip">تخطي إلى المحتوى</a>\n<main id="main">\n%s\n%s\n</main>\n%s\n'
             '<script src="../a11y.js" defer></script>\n%s</body></html>\n'
             % (CSP_META, esc(title), esc(desc), esc(title), esc(desc), canon, header(), body, FOOTER, script))
