@@ -14,6 +14,7 @@
 """
 import html
 import json
+import re
 import os
 import sys
 
@@ -81,6 +82,43 @@ def count_line():
             % (len(recs), ar_date(w['to'])))
 
 
+def itemlist_ld():
+    """JSON-LD الـItemList من نفس بيانات الكروت.
+
+    كان مكتوب بالإيد بـ٣٤ عنصر والصفحة بتعرض ١٨ — محرّك البحث كان بيقرا قائمة
+    مش اللي الزائر شايفها (٣٠ ديسمبر ٢٠٢٦). الرقم بقى من نفس المصدر.
+    """
+    d = json.load(open(DATA, encoding='utf-8'))
+    recs = d['records']
+    items = [{
+        '@type': 'ListItem',
+        'position': i + 1,
+        'name': r.get('name') or r.get('id'),
+        'description': r.get('description') or '',
+        'url': 'https://ezz-library.pages.dev/r/%s' % r.get('id') if r.get('has_page') else '',
+    } for i, r in enumerate(recs)]
+    return json.dumps({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        'name': 'أحدث الإضافات',
+        'url': 'https://ezz-library.pages.dev/latest.html',
+        'numberOfItems': len(recs),
+        'itemListOrder': 'https://schema.org/ItemListUnordered',
+        'itemListElement': items,
+    }, ensure_ascii=False)
+
+
+def replace_itemlist(h):
+    """يستبدل بلوك ItemList في الصفحة بالبلوك المولّد، ولو مفيش بيرجّع الصفحة زي ما هي."""
+    # لازم نمنع التطابق من يعدّي `</script>` — أول نسخة أكلت بلوكات
+    # CollectionPage وBreadcrumbList مع بعض (٣٠ ديسمبر ٢٠٢٦).
+    # الوسم نفسه بيشيل سمات (`data-ezz-jsonld="1"`) — بناخدها زي ما هي،
+    # وأي نسخة بتفترض وسم عريان مش بتلاقي حاجة وبتسيب الـ٣٤ مكانها (٣٠ ديسمبر ٢٠٢٦).
+    pat = re.compile(r'(<script[^>]*application/ld\+json[^>]*>)\s*\{(?:(?!</script>).)*?"@type":\s*"ItemList".*?</script>', re.S)
+    out, n = pat.subn(lambda m: m.group(1) + '\n' + itemlist_ld() + '\n</script>', h, count=1)
+    return out, n
+
+
 def main(argv):
     check = '--check' in argv
     h = open(PAGE, encoding='utf-8').read()
@@ -100,6 +138,8 @@ def main(argv):
     import re as _re
     out = _re.sub(r'(<p class="count-line" id="countLine">)(.*?)(</p>)',
                   lambda m: m.group(1) + count_line() + m.group(3), out, count=1)
+    # JSON-LD الـItemList من نفس بيانات الكروت (كان ٣٤ والصفحة ١٨).
+    out, _n = replace_itemlist(out)
     if check:
         if out != h:
             print('latest.html: البلوك الثابت مش محدّث — شغّل tools/gen_latest_static.py')
