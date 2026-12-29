@@ -19,4 +19,5 @@ lychee-retry.md
 # استثناء: صورة يدوية مش مولّدة، وdata/feed_manual.json بيشاور عليها بالمسار.
 # كانت مستثناة، فأي checkout نضيف كان بيكسر gen_feed.py («missing
 # fb/section-languages.png») وبالتالي السلسلة كلها تفشل في CI (٢٩ ديسمبر).
-!/fb/section-languages.png
+# صور الأقسام اليدوية اللي data/feed_manual.json بيشاور عليها — مش مولّدة.
+!/fb/section-*.png
