@@ -13431,18 +13431,18 @@
      "sub": "تطبيقات الإنتاجية",
      "name": "Microsoft SwiftKey",
      "url": "https://www.microsoft.com/en-us/swiftkey",
-     "desc": "كيبورد للموبايل (أندرويد وiOS) بيتعلّم أسلوب كتابتك وبيصحّح الأخطاء والمسافات والحروف الناقصة، وفيه مئات الثيمات المجانية. مجاني من مايكروسوفت.",
+     "desc": "كيبورد للموبايل (أندرويد وiOS) بيتعلّم أسلوب كتابتك وبيصحّح الأخطاء والمسافات والحروف الناقصة، وفيه مئات الثيمات المجانية. من مايكروسوفت.",
      "country": "global",
      "lang": "en",
      "type": "أداة",
-     "cost": "free_partial",
-     "checked": "2026-12-28",
+     "cost": "free",
+     "checked": "2026-12-29",
      "link": "carried",
      "tier": "verified",
      "en": "Microsoft SwiftKey",
      "id": "DEV-0048",
      "secn": 20,
-     "cost_ar": "مجاني جزئيًا",
+     "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
@@ -13460,8 +13460,12 @@
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "unknown",
      "card_required": "unknown",
-     "notes": "كيبورد موبايل بيتسطب، مالوش علاقة بالإنتاج. — كان مصنّف تحت «صيانة الأجهزة» في قسم البرمجة واتنقل لإنتاجية (٢٩ ديسمبر).",
-     "desc_source": "https://www.microsoft.com/en-us/swiftkey"
+     "notes": "كيبورد موبايل بيتسطب، مالوش علاقة بالإنتاج. — كان مصنّف تحت «صيانة الأجهزة» في قسم البرمجة واتنقل لإنتاجية (٢٩ ديسمبر). — ٢٩ ديسمبر: التصنيف كان «مجاني جزئيًا» وده كان تقليل؛ صفحة دعم مايكروسوفت بتقول إن كل الثيمات مجانية، ومفيش نسخة مدفوعة.",
+     "desc_source": "https://www.microsoft.com/en-us/swiftkey",
+     "terms": "مجاني بالكامل · بدون نسخة مدفوعة",
+     "cost_source": "https://support.microsoft.com/en-us/swiftkey-keyboard/which-themes-are-available-for-my-microsoft-swiftkey-keyboard",
+     "cost_evidence": "Microsoft SwiftKey has many themes available to download - all for free",
+     "cost_checked": "2026-12-29"
     },
     "library": {
      "id": "microsoft-com-en-us-swiftkey",
@@ -87113,9 +87117,9 @@
     "catalog": {
      "sec": "EDU",
      "sub": "أدوات المعلمين",
-     "name": "برومبت خطة جلسة تدريب للكبار بأهداف وتقويم واضح",
-     "en": "Training Session Plan Prompt (measurable objectives)",
-     "desc": "برومبت عربي لبناء خطة جلسة تدريب للكبار: أهداف قابلة للقياس، وتسلسل أنشطة، وتقويم قبلي وبعدي. المجال: تصميم التدريب وتعلّم الكبار. اللغة: العربية الفصحى. المصدر: مقال على promptak.blogspot.com كاتبه «أ. عبد الحميد». **تصنيف: مثال عملي، مش مرجع تربوي** — الكاتب بلا إحالات علمية، والهوية غير متحققة.",
+     "name": "برومبت لإعداد خطة درس كاملة بأهداف قابلة للقياس — للمعلمين",
+     "en": "Complete Lesson Plan Prompt (measurable objectives, for teachers)",
+     "desc": "برومبت عربي لإعداد خطة درس كاملة جاهزة للتنفيذ داخل الفصل: أهداف قابلة للقياس بأفعال سلوكية ومعيار إتقان، ومراحل زمنية مجموعها يساوي مدة الحصة، وتقويم قبلي وتكويني وختامي، ومصفوفة تربط كل هدف بأداة قياسه، وتمايز يراعي الفروق بين الطلاب. المدخلات المطلوبة: المادة والصف وعنوان الدرس ومدة الحصة والمعيار المستهدف. اللغة: العربية الفصحى. المصدر: مقال على promptak.blogspot.com كاتبه «أ. عبد الحميد». **تصنيف: مثال عملي، مش مرجع تربوي** — الكاتب بلا إحالات علمية، والهوية غير متحققة.",
      "country": "global",
      "lang": "ar",
      "type": "برومبت",
@@ -87150,7 +87154,11 @@
      "card_required": "unknown",
      "reviewed_by": "audit-agent 2026-12-29",
      "reviewed_at": "2026-12-29",
-     "cost_class": "open_access"
+     "cost_class": "open_access",
+     "review_checks": {
+      "source_opened": true,
+      "number_matched": true
+     }
     }
    },
    "links": [
