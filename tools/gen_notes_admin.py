@@ -15,6 +15,9 @@ import os
 import re
 import sys
 
+import hashlib as _hl, os as _os
+A11Y_V = _hl.md5(open(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "a11y.js"), "rb").read()).hexdigest()[:8]
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'catalog', 'data', 'catalog.json')
 OUT = os.path.join(ROOT, 'catalog', 'notes.html')
@@ -73,8 +76,8 @@ th{color:#c8a45c;font-weight:600}code{color:#9aa4b8}</style></head><body>
 <p class="muted">%d سجل عنده ملاحظة. الصفحة دي مش للزوار (noindex) ومش مربوطة من أي مكان.</p>
 <table><thead><tr><th>المعرّف</th><th>الاسم</th><th>القسم</th><th>القسم الفرعي</th><th>الملاحظة</th></tr></thead>
 <tbody>%s</tbody></table></main>
-<script src="/a11y.js" defer></script></body></html>
-""" % (len(rows), ''.join(rows))
+<script src="/a11y.js?v=%s" defer></script></body></html>
+""" % (len(rows), ''.join(rows), A11Y_V)
 
 
 def main():
