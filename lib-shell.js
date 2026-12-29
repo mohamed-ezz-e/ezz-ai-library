@@ -19,6 +19,35 @@
   var PORTAL = !grid;
   var LIB = (h1.textContent || '').trim();
 
+  /* ---------- وضع المكتبة المقيّدة (data-lib-scope) ----------
+     صفحات مفيهاش شبكة كروت (القانونية/الإسلامية/الخدمات/الكتب) فمفيش كروت
+     تتفلتر. بدل ما البحث يروح للفهرس العام ويرجّع موارد قسم تاني، بنقرا فهرس
+     واحد ونفلتره بالقسم. القسم من data-lib-scope، مش نص مكتوب في الصفحة. */
+  var SCOPE = (page.getAttribute('data-lib-scope') || '').trim();
+  var SCOPE_FILE = {
+    law: '/data/sa-index.json', book: '/data/sa-index.json', life: '/data/sa-index.json',
+    islamic: '/data/islamic-index.json'
+  };
+
+  function scopedPool(data) {
+    if (SCOPE === 'islamic') {
+      return (data.items || []).map(function (i) {
+        return { name: i.n || '', en: i.e || '', desc: i.d || '', tags: i.tags || [],
+                 url: i.u || '#', org: i.cat || '' };
+      });
+    }
+    if (SCOPE === 'life') {
+      return (data.services || []).map(function (s) {
+        return { name: s.n || '', en: '', desc: s.cat || '', tags: [], url: s.u || '#', org: s.ent || '' };
+      });
+    }
+    return (data.resources || []).filter(function (r) { return r.s === SCOPE; })
+      .map(function (r) {
+        return { name: r.n || '', en: r.e || '', desc: r.d || '', tags: r.tags || [],
+                 url: r.u || '#', org: r.c || '' };
+      });
+  }
+
   /* ---------- تطبيع عربي ---------- */
   var DIAC = /[\u064B-\u0652\u0670\u0640]/g;
   function norm(s) {
@@ -117,6 +146,13 @@
   function loadOpps() {
     if (oppState === 'loading' || oppState === 'ready' || oppState === 'failed') return;
     oppState = 'loading';
+    if (SCOPE && SCOPE_FILE[SCOPE]) {
+      fetch(SCOPE_FILE[SCOPE], { cache: 'force-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+        .then(function (d) { oppData = scopedPool(d); oppState = 'ready'; flush(); })
+        .catch(function () { oppState = 'failed'; flush(); });
+      return;
+    }
     fetch('assets/data/search-index.json', { cache: 'force-cache' })
       .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
       .then(function (d) { oppData = (d && d.items) || []; oppState = 'ready'; flush(); })
@@ -137,6 +173,7 @@
       out = oppPool().map(function (it) { return { it: it, s: score(it, ts) }; })
         .filter(function (x) { return x.s > 0; });
     }
+    if (SCOPE) return out.sort(function (a, b) { return b.s - a.s; });
     if (!out.length) {
       out = sections().map(function (it) { return { it: it, s: score(it, ts) }; })
         .filter(function (x) { return x.s > 0; });
@@ -235,9 +272,10 @@
       status.textContent = 'بحث الأقسام بس — بيانات الفرص مش متاحة دلوقتي' +
         (res.length ? '' : ' · مفيش نتائج عن «' + q + '»');
     } else {
+      var where = SCOPE ? ('داخل ' + LIB) : 'في الفرص';
       status.textContent = res.length
-        ? ('نتائج البحث في الفرص: ' + res.length + (res.length > 10 ? ' — بيظهر أول 10' : ''))
-        : ('مفيش نتائج في الفرص عن «' + q + '»');
+        ? ('نتائج البحث ' + where + ': ' + res.length + (res.length > 10 ? ' — بيظهر أول 10' : ''))
+        : ('مفيش نتائج ' + where + ' عن «' + q + '»');
     }
   }
 
