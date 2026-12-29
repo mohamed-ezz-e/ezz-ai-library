@@ -75,6 +75,9 @@ jobs:
       # Heartbeat: سطر في data/post_log.jsonl قبل أي شغل. من غيره مش بنعرف نفرّق
       # بين «الـworkflow فشل» و«الـworkflow ماشتغلش أصلًا» — والاتنين علاجهم مختلف.
       - name: Heartbeat — بداية التشغيل
+        # تشخيص مش نشر: لو الدفع فشل (تعارض مع push تاني) مايمنعش البوست.
+        # حصل ٢٩ ديسمبر: run فشل في ٢٠ ثانية قبل ما يوصل لخطوة النشر.
+        continue-on-error: true
         run: |
           python3 - <<'PY'
           import json, os, datetime
