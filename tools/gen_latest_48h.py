@@ -47,12 +47,19 @@ def build(root):
     for added, e, c, lr in rows:
         if added < start:
             continue
+        # has_page: صفحة /r/ بتتولد للسجلات اللي ليها عرض في المكتبة بس.
+        # السجلات اللي في الفهرس لوحده مالهاش صفحة، فلينك /r/<id> بيرجّع ٤٠٤
+        # (٧ كروت على /latest كانت كده — ٣٠ ديسمبر ٢٠٢٦). البطاقة لازم تعرف
+        # قبل ما ترسم، و`sec` عشان تقدر تشاور على مكانها في الفهرس.
+        eid = e.get('eid') or c.get('id') or lr.get('id')
         out.append({
-            'id': e.get('eid') or c.get('id') or lr.get('id'),
+            'id': eid,
             'name': c.get('name') or lr.get('n'),
             'description': c.get('desc') or lr.get('d'),
             'official_url': c.get('url') or lr.get('u') or c.get('source_url'),
             'added_at': added,
+            'has_page': bool(lr),
+            'sec': (c.get('sec') or '').lower(),
         })
     out.sort(key=lambda r: (r['added_at'], r['id'] or ''), reverse=True)
 

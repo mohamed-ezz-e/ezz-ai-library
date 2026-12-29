@@ -49,14 +49,19 @@ def card(rec):
     desc = esc(rec.get('description'))
     url = esc(rec.get('official_url'))
     host = (rec.get('official_url') or '').split('//')[-1].split('/')[0]
+    # السجل اللي مالوش صفحة /r/ (موجود في الفهرس بس) مايتحطّش له لينك داخلي —
+    # اللينك كان بيرجّع ٤٠٤ على ٧ كروت (٣٠ ديسمبر ٢٠٢٦).
+    has_page = bool(rec.get('has_page'))
+    title = ('<a href="/r/%s">%s</a>' % (rid, name)) if has_page else name
+    page_tag = ('<a class="tag" href="/r/%s">صفحة السجل</a>' % rid) if has_page else ''
     return (
         '<article class="rcard" data-id="%s" data-prerendered="1">'
-        '<div class="rcard-top"><h3><a href="/r/%s">%s</a></h3></div>'
+        '<div class="rcard-top"><h3>%s</h3></div>'
         '<p>%s</p>'
         '<div class="tags"><span class="tag">%s</span>'
         '<a class="tag" href="%s" target="_blank" rel="noopener nofollow">%s</a>'
-        '<a class="tag" href="/r/%s">صفحة السجل</a></div>'
-        '</article>' % (rid, rid, name, desc, esc(host), url, esc(host), rid)
+        '%s</div>'
+        '</article>' % (rid, title, desc, esc(host), url, esc(host), page_tag)
     )
 
 
@@ -72,7 +77,7 @@ def count_line():
     d = json.load(open(DATA, encoding='utf-8'))
     recs = d['records']
     w = d.get('window') or {}
-    return ('%d موردًا أُضيفوا في %s — كل واحد بلينك صفحة سجله وفحص رابطه.'
+    return ('%d موردًا أُضيفوا في %s — كل واحد بلينك مصدره وتاريخ آخر فحص لرابطه.'
             % (len(recs), ar_date(w['to'])))
 
 
