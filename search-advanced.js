@@ -73,7 +73,10 @@
         forms = SYN[PQ.words[w]] || [PQ.words[w]];
         ok = false;
         for (k = 0; k < forms.length; k++) {
-          if (AR.match(r._hay, forms[k])) { ok = true; break; }
+          // الصيغة اللاتينية بتطابق كلمة كاملة: «master» ما تطابقش «Toastmasters»
+          if (/^[a-z0-9 ]+$/.test(forms[k])) {
+            if (new RegExp('(^|[^a-z0-9])' + forms[k].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)').test(r._norm)) { ok = true; break; }
+          } else if (AR.match(r._hay, forms[k])) { ok = true; break; }
         }
         if (ok) hit++;
       }
