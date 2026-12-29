@@ -23,7 +23,7 @@
     LAB = { s: L.secs, sub: L.subs, field: L.fields, country: L.countries, lang: L.languages,
             kind: L.kinds, status: L.statuses, mode: L.modes, c: {}, t: {}, f: {}, l: {}, aud: {}, cat: {} };
     DATA.resources.forEach(function (r) {
-      r._hay = [r.n, r.e, r.s, r.c, r.t, r.f, r.l, lbl('s', r.s)].join(' ');
+      r._hay = [r.n, r.e, r.s, r.c, r.t, r.f, r.l, r.d || '', (r.tags || []).join(' '), lbl('s', r.s)].join(' ');
       r._norm = AR.normalize(r._hay);
     });
     DATA.opps.forEach(function (r) {

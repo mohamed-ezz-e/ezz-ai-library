@@ -24,10 +24,26 @@ def ar(o, k):
 
 def main():
     R = json.load(open('resources.json'))
+    # (٢٩ ديسمبر) الوصف والوسوم كانوا بره الفهرس، فبحث «بديل الفوتوشوب» كان بيرجع صفر
+    # حتى لو الوصف بيقول «بديل». بنجيب الوسوم من canonical بمطابقة الرابط، والوصف من
+    # resources.json نفسه.
+    tags_by_url = {}
+    try:
+        canon = json.load(open('data/canonical.json', encoding='utf-8'))
+        for e in canon.get('entries', []):
+            rec = e.get('views', {}).get('catalog') or {}
+            u = str(rec.get('source_url') or rec.get('url') or '').rstrip('/').lower()
+            if u and rec.get('tags'):
+                tags_by_url[u] = rec['tags']
+    except Exception:
+        pass
     res = [{'id': r['id'], 'n': r.get('n', ''), 'e': r.get('e', ''), 's': r.get('s', ''), 'c': r.get('c', ''),
             't': r.get('t', ''), 'l': lang3(r.get('l')), 'f': r.get('f', ''),
             'hot': '1' if r.get('hot') is True else '0', 'ar': '1' if r.get('arch') else '0',
-            'v': r.get('v', ''), 'u': r.get('u', '')} for r in R['resources']]
+            'v': r.get('v', ''), 'u': r.get('u', ''),
+            'd': (r.get('d') or '')[:400],
+            'tags': tags_by_url.get(str(r.get('u') or '').rstrip('/').lower(), [])}
+           for r in R['resources']]
     raw = []
     for f in sorted(glob.glob('opps/assets/data/opps-*.json')):
         try: j = json.load(open(f))
