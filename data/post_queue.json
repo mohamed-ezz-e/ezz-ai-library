@@ -566,7 +566,14 @@
    "state": "published",
    "attempts": 1,
    "last_attempt_at": "2026-12-29T06:15:55Z",
-   "published_at": "2026-12-29T06:15:55Z"
+   "published_at": "2026-12-29T06:15:55Z",
+   "telegram_state": "published",
+   "telegram_sent_at": "2026-12-29T06:22:13Z",
+   "telegram_message_id": 110,
+   "telegram_chat": "@Ezz_library",
+   "telegram_text_message_ids": [
+    111
+   ]
   },
   {
    "guid": "ezz-1200-2026-12-29",
