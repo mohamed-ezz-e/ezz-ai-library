@@ -38,6 +38,15 @@ jobs:
         run: |
           python3 -c "import sys, PIL, numpy; from PIL import Image, ImageDraw, ImageFont; assert Image.new('RGB', (4, 4)).size == (4, 4); print('python', sys.version.split()[0], '| Pillow', PIL.__version__, '| numpy', numpy.__version__, '| drawing libraries OK')"
 
+      # الصور المشتقة (بوسترات + كروت og) مش متكومّتة، فـcheckout نضيف مفيهاش
+      # fb/*.jpg — وcheck_posters بيفشل «الصورة مش موجودة» فالانحراف بيتقال
+      # غلط. التوليد الأول هو نفس اللي prepare_publish.sh بيعمله (٢٩ ديسمبر).
+      - name: Generate the derived images before the drift check
+        timeout-minutes: 5
+        run: |
+          python3 tools/gen_posters.py
+          python3 tools/gen_og.py .
+
       - name: Reject data drift
         timeout-minutes: 12
         run: |

@@ -16,3 +16,7 @@ lychee-retry.md
 # الأصل المصمم في fb/_base/ هو اللي متكومّت، والبوابة بتقارن البيانات مش بايتات الصور.
 /fb/*.jpg
 /fb/*.png
+# استثناء: صورة يدوية مش مولّدة، وdata/feed_manual.json بيشاور عليها بالمسار.
+# كانت مستثناة، فأي checkout نضيف كان بيكسر gen_feed.py («missing
+# fb/section-languages.png») وبالتالي السلسلة كلها تفشل في CI (٢٩ ديسمبر).
+!/fb/section-languages.png
