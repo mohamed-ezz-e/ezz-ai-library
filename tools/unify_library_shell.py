@@ -77,7 +77,9 @@ def ensure_css(h, p):
     if re.search(r'href="%sstyle\.css"' % re.escape(p), h):
         h = h
     else:
-        m = re.search(r'<link rel="stylesheet" href="%sfonts\.css">' % re.escape(p), h)
+        # version_assets.py بتحط ?v=<hash> على لينك fonts.css، والمقارنة الحرفية
+        # كانت بتوقّف الأداة (٢٩ ديسمبر ٢٠٢٦). بنقبل النسخة مع أو من غير ?v=.
+        m = re.search(r'<link rel="stylesheet" href="%sfonts\.css(?:\?v=[^"]*)?">' % re.escape(p), h)
         if not m:
             raise SystemExit("fonts.css link not found")
         h = h[:m.end()] + '\n<link rel="stylesheet" href="%sstyle.css">' % p + h[m.end():]
