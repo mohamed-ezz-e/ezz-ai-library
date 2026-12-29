@@ -306,8 +306,11 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     var s=secByKey(SECKEY); if(!s) return;
     if(el('secTitle')) el('secTitle').textContent=s.title;
     if(el('secDesc')) el('secDesc').textContent=s.desc;
-    var totSec=(DATA.sections||[]).length||25;
-    if(el('secNum')) el('secNum').textContent='القسم '+fmt(s.n)+' من '+fmt(totSec);
+    // إجمالي الأقسام من البيانات أو من الصفحة نفسها — مش رقم مكتوب في الكود.
+    // كان فيه رقم احتياطي ٢٥ مكتوب في الكود، فكان بيكدب على ٢٥ صفحة من ٢٦ (٢٩ ديسمبر ٢٠٢٦).
+    var secEl=el('secNum');
+    var totSec=(DATA.sections||[]).length || (secEl&&parseInt(secEl.getAttribute('data-total'),10)) || 0;
+    if(secEl) secEl.textContent='القسم '+fmt(s.n)+(totSec?(' من '+fmt(totSec)):'');
     if(el('secStats')){
       var tiles='<div class="stat"><b>'+fmt(s.count)+'</b><span>مصدرًا منشورًا</span></div>'
         +'<div class="stat"><b>'+fmt(s.verified)+'</b><span>متحقق في المكتبة</span></div>';

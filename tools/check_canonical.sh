@@ -143,3 +143,5 @@ if bad:
 print('PASS كل الـtiers معروفة ومتطابقة مع tier_ar، وكل قسم: منشور = متحقق + لسه ما اتحققش (%d سجل، %d قسم)'
       % (len(cat['records']), len(cat['sections'])))
 CHK
+# رقم القسم: «القسم X من Y» لازم يطابق عدد صفحات catalog/s (٢٩ ديسمبر ٢٠٢٦).
+python3 tools/check_section_numbers.py .
