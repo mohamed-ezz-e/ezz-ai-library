@@ -16,7 +16,8 @@
 سجل من غير قراءة مسجّلة مابيتكتبش له حكم — بيفضل unknown وبيتطبع في قائمة
 «محتاج فحص». الأرقام من غير مصدر ممنوعة.
 
-  لا يوجد سعر معلن — فُحص بتاريخ <التاريخ>     (الصفحة اتقرت ومفيش فيها سعر)
+  غير معلن — الصفحة اتقرت بتاريخ <التاريخ> ومفيش فيها سعر مكتوب
+  (قاعدة ٢٩ ديسمبر ٢٠٢٦: الحكم اعتراف مش ادعاء — ممنوع «لا يوجد سعر معلن»)
   ممنوع الفحص الآلي — مفيش تأكيد للسعر         (403/429/503/robots)
 
 الاستخدام: python3 tools/cost_verdicts.py . [--date YYYY-MM-DD] [--apply]
@@ -59,6 +60,13 @@ def read_of(eid, probe, verify):
 def verdict(read, date):
     """بيرجّع dict بالحكم كامل، أو None لو القراءة مش كفاية."""
     url, status, code, quote = read
+    verdict = _verdict(url, status, code, quote, date)
+    if verdict:
+        verdict['cost_reason'] = _guard(verdict['cost_reason'])
+    return verdict
+
+
+def _verdict(url, status, code, quote, date):
     if status == 'blocked':
         return {'cost_class': 'blocked_auto', 'cost_ar': PUBLIC_UNKNOWN,
                 'cost_reason': 'الصفحة ردت %s — مفيش تأكيد للسعر (فُحص %s)' % (code or '؟', date),
@@ -70,9 +78,18 @@ def verdict(read, date):
     if status in ('no_price', 'error'):
         ev = quote if quote and NO_PRICE_MARK not in quote else None
         return {'cost_class': 'no_price_listed', 'cost_ar': PUBLIC_UNKNOWN,
-                'cost_reason': 'لا يوجد سعر معلن — فُحص بتاريخ %s' % date,
+                'cost_reason': 'غير معلن — الصفحة اتقرت بتاريخ %s ومفيش فيها سعر مكتوب' % date,
                 'cost_source': url, 'cost_evidence': ev[:140] if ev else None, 'cost_checked': date}
     return None
+
+
+CLAIM = 'لا يوجد سعر معلن'
+
+
+def _guard(reason):
+    if CLAIM in (reason or ''):
+        raise SystemExit('ممنوع «%s»: الحكم لازم يكون اعتراف («غير معلن») مش ادعاء' % CLAIM)
+    return reason
 
 
 def main(argv):
