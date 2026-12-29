@@ -214,3 +214,15 @@ ul.plain li{margin:var(--sp-1) 0}
 .share-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .share-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:520px){.share{gap:8px}.share-btn{width:44px;height:44px}.share-btn svg{width:18px;height:18px}.share-h{font-size:13px;width:100%;margin-bottom:2px}}
+
+/* روابط طويلة في حقول النص: كسر عند أي مكان — /catalog/s/* عند 320px (٢٩ ديسمبر ٢٠٢٦)
+   الباتش الأول اتحط في style.css بالغلط: صفحات /catalog/ مش بتحمّله، بتحمّل الملف ده. */
+.rec-note,
+.rec-desc,
+.rec-meta,
+.rec-arch,
+.rec-arch a,
+.rec-arch small,
+.rec .more dd,
+.rec .more dt,
+.src-url { overflow-wrap: anywhere; }
