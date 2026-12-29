@@ -7406,7 +7406,12 @@
      "cost_checked": "2026-12-26",
      "card_required": "unknown",
      "cost_state": "D",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "free_facts": {
+      "free": "٢٠ ألف حرف أسبوعيًا (بعض الأصوات بلا حد) · الاستخدام التجاري مسموح مجانًا",
+      "src": "https://ttsmaker.com/",
+      "checked": "2026-12-29"
+     }
     },
     "library": {
      "id": "ttsmaker-com",
@@ -7948,7 +7953,12 @@
      "evidence_status": "200",
      "card_required": "unknown",
      "cost_state": "D",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "free_facts": {
+      "free": "١٠ آلاف حرف شهريًا بالحساب · ٣ آلاف للمرة الواحدة بلا تسجيل",
+      "src": "https://luvvoice.com/",
+      "checked": "2026-12-29"
+     }
     },
     "library": {
      "id": "luvvoice-com",
@@ -44946,7 +44956,12 @@
      "recheck_by": "2027-03-28",
      "cost_source": "https://www.mybib.com/",
      "cost_evidence": "mybib.com: «Free to get started. No ads or privacy trackers.»",
-     "cost_checked": "2026-12-29"
+     "cost_checked": "2026-12-29",
+     "free_facts": {
+      "free": "مجاني بلا إعلانات أو متتبعات · أكتر من ١٠ آلاف نمط · تصدير لوورد وجوجل دوكس",
+      "src": "https://www.mybib.com",
+      "checked": "2026-12-29"
+     }
     },
     "library": {
      "id": "mybib-com",
@@ -61317,7 +61332,12 @@
      "cost_state": "D",
      "recheck_by": "2027-03-28",
      "cost_source": "https://nabigaai.com/",
-     "cost_checked": "2026-12-29"
+     "cost_checked": "2026-12-29",
+     "free_facts": {
+      "free": "الاطلاع على الدليل ومختبر الأوامر والوصفات مجاني · بعض الأدوات الخارجية لها خطط مدفوعة",
+      "src": "https://nabigaai.com/",
+      "checked": "2026-12-29"
+     }
     },
     "library": {
      "id": "nabiga-ai",

@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""يبني `data/record_pages_priority.json` — قائمة أولويات صفحات `/r/` — من البيانات.
+
+الملف مشتق بالكامل: **كل سجل في المكتبة + كل صفحة `/r/` موجودة**. القسم واسمه
+العربي بيتأخدوا من صفحة `/r/` المنشورة نفسها (الـbreadcrumb)، ولو السجل جديد
+وملوش صفحة، من `catalog/data/catalog.json` (`sections[].slug/title`).
+
+قبل كده الملف كان مكتوب بإيد: أول دفعة بتضيف مورد في المكتبة كانت بتوقف
+`check_derived` («ناقص سجل من المكتبة») والسلسلة تستنى حد يفتكر يعدّل الملف.
+
+  python3 tools/sync_record_pages_priority.py            # يكتب الملف
+  python3 tools/sync_record_pages_priority.py --check     # 0 = مطابق · 1 = محتاج تحديث
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+CANON = 'data/canonical.json'
+CATALOG = 'catalog/data/catalog.json'
+OUT = 'data/record_pages_priority.json'
+BREADCRUMB = re.compile(r'catalog/s/([a-z0-9-]+)">([^<]+)</a> ›')
+# قيمة زي «24» مش اسم قسم — دي بقايا ملف مكتوب بإيد، وبتطلع في breadcrumb الزائر
+JUNK = re.compile(r'^[\s\d٠-٩]+$')
+
+
+def build():
+    # 1) الصفحات المنشورة: المعرّف + القسم + اسمه العربي
+    page_sec = {}
+    for f in glob.glob('r/*.html'):
+        rid = os.path.basename(f)[:-5]
+        page_sec[rid] = None
+        try:
+            t = open(f, encoding='utf-8', errors='ignore').read()
+        except OSError:
+            continue
+        m = BREADCRUMB.search(t)
+        if m and not JUNK.match(m.group(2)):
+            page_sec[rid] = (m.group(1), m.group(2))
+        elif m:
+            page_sec[rid] = (m.group(1), None)      # القسم مقروء والاسم تالف
+
+    # 2) أسماء الأقسام من الفهرس (للسجلات الجديدة اللي لسه ملهاش صفحة)
+    sec_title = {}
+    try:
+        cat = json.load(open(CATALOG, encoding='utf-8'))
+        for s in cat.get('sections') or []:
+            if s.get('slug') and s.get('title'):
+                sec_title[s['slug']] = s['title']
+    except OSError:
+        pass
+
+    # 2ب) اسم عربي لكل قسم: من صفحاته المنشورة الأول، وإلا من عنوان المكتبة
+    ar_votes = {}
+    for slug, ar in (v for v in page_sec.values() if v and v[1]):
+        ar_votes.setdefault(slug, {}).setdefault(ar, 0)
+        ar_votes[slug][ar] += 1
+    lib_title = {}
+    canon0 = json.load(open(CANON, encoding='utf-8'))
+    for s in canon0['views']['library'].get('sections') or []:
+        lib_title[s['id']] = re.sub(r'^مكتبة\s+', '', s.get('title') or '')
+
+    def ar_for(slug):
+        if slug in ar_votes:
+            return max(ar_votes[slug].items(), key=lambda kv: kv[1])[0]
+        return lib_title.get(slug) or sec_title.get(slug) or slug
+
+    # 3) سجلات المكتبة وترتيبها
+    canon = canon0
+    lib = {e['eid']: (e.get('views') or {}).get('library') for e in canon['entries']}
+    lib = {k: v for k, v in lib.items() if v}
+
+    records = []
+    for rid in sorted(set(lib) | set(page_sec)):
+        if page_sec.get(rid):
+            slug, ar = page_sec[rid]
+            ar = ar or ar_for(slug)
+        elif rid in lib:
+            slug = lib[rid].get('s') or ''
+            ar = ar_for(slug)
+        else:
+            continue                      # صفحة بقسم مش مقروء ومش في المكتبة — منلمسهاش
+        records.append({'id': rid, 'section': slug, 'section_ar': ar})
+    return {'records': records}
+
+
+def main(argv):
+    check = '--check' in argv
+    data = build()
+    text = json.dumps(data, ensure_ascii=False, indent=1)
+    old = None
+    if os.path.exists(OUT):
+        old = open(OUT, encoding='utf-8').read()
+    if check:
+        if old is None:
+            print('FAIL: %s مش موجود' % OUT)
+            return 1
+        if old != text:
+            try:
+                olds = {r['id'] for r in json.loads(old)['records']}
+            except Exception:
+                olds = set()
+            news = {r['id'] for r in data['records']}
+            print('FAIL: %s محتاج تحديث — ناقص %d (%s) · زايد %d (%s)'
+                  % (OUT, len(news - olds), ', '.join(sorted(news - olds)[:5]) or '—',
+                     len(olds - news), ', '.join(sorted(olds - news)[:5]) or '—'))
+            return 1
+        print('OK: %s مطابق للبيانات (%d سجل)' % (OUT, len(data['records'])))
+        return 0
+    if old != text:
+        open(OUT, 'w', encoding='utf-8').write(text)
+        print('اتكتب %s — %d سجل' % (OUT, len(data['records'])))
+    else:
+        print('OK: %s مطابق أصلًا (%d سجل)' % (OUT, len(data['records'])))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

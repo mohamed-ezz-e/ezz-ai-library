@@ -27,6 +27,9 @@ STEPS = [
     # صفحات /r/ كانت بتتولد بالإيد، فكل مورد جديد بيكسر النشر لحد ما حد
     # يفتحها. هنا بقى جزء من السلسلة: تتولد من البيانات الحالية قبل أي
     # زخرفة (CSP/og/PWA/preload) اللي بتتضاف بعد كده على كل الصفحات.
+    # قائمة الأولويات مشتقة — تتولّد من canonical + صفحات r/ قبل المولّد،
+    # عشان أي سجل جديد في المكتبة ياخد صفحته من غير تدخل يدوي.
+    ['python3', 'tools/sync_record_pages_priority.py'],
     ['python3', 'tools/record_page_generator.py', '--canon', 'data/canonical.json',
      '--pri', 'data/record_pages_priority.json', '--out', 'r', '--limit', '0'],
     ['python3', 'tools/sync_notes.py'],
