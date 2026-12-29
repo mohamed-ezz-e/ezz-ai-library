@@ -61,3 +61,11 @@ html[data-theme="dark"] .hdr .nav-more-panel a[aria-current="page"]{background:#
   .hdr .brand-t strong{font-size:.85rem}
   .hdr .brand-mark{width:30px;height:30px}
 }
+
+/* patch ٢٩ ديسمبر ٢٠٢٦ — تباين عنصرين مقيسين على اللايف:
+   ١) «شارك عبر» .share-h كان 2.66:1 على أبيض (AA محتاج ٤.٥) → 5.44:1.
+   ٢) زر الوضع الليلي .theme-btn كان 1.02:1 على شريط غامق (color:inherit
+      بياخد لون النص الغامق على خلفية كحلية) → 14.77:1. الرئيسية شريطها أبيض، فمستثناة. */
+.share-h{color:var(--muted-2)}
+
+body:not([data-page="home"]) .hdr .theme-btn{color:var(--c-ink-200)}
