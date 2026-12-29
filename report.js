@@ -159,24 +159,43 @@
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
-    if (!enabled) {
-      // Firebase اتشال بقرار ٢٧ ديسمبر — البلاغ بيروح بالبريد بدل قاعدة البيانات.
-      var t = (form.querySelector('input[name="type"]:checked') || {}).value || 'broken';
-      var u = normalizeUrl(urlEl ? urlEl.value : '') || '';
-      var n = String((noteEl && noteEl.value) || '').trim().slice(0, 500);
-      var subj = encodeURIComponent(t === 'suggestion' ? 'اقتراح مورد — مكتبة عز' : 'بلاغ رابط متوقف — مكتبة عز');
-      var body = encodeURIComponent((u ? 'الرابط: ' + u + '\n' : '') + (n ? 'ملاحظات: ' + n : ''));
-      /* عدّاد «فتح بريد»: بيتسجل لحظة فتح البريد، مش دليل إن الرسالة اتبعتت.
-         بيحترم ?nocount=1 زي باقي العدّادات (فحوصاتنا متتحسبش). */
-      try {
-        if (!/(?:^|[?&])nocount=1(?:&|$)/.test(location.search) && window.fetch) {
-          fetch('https://abacus.jasoncameron.dev/hit/ezz-ai-library/c-report-mail', { cache: 'no-store' });
-        }
-      } catch (e) {}
-      window.location.href = 'mailto:ezz.ailibrary@gmail.com?subject=' + subj + '&body=' + body;
-      say('فتحنا بريدك لإرسال البلاغ — ابعت الرسالة وهنراجعها.');
-      return;
+    // المسار الرسمي: POST على /api/report — بيتخزن على السيرفر وبيوصل إشعار
+    // تيليجرام. mailto اتشال لأنه كان بيفتح بريد الزائر (صفر بلاغات من ٢٧ ديسمبر).
+    var t = (form.querySelector('input[name="type"]:checked') || {}).value || 'broken';
+    var u0 = normalizeUrl(urlEl ? urlEl.value : '') || '';
+    var n0 = String((noteEl && noteEl.value) || '').trim().slice(0, 500);
+    var mail0 = String((mailEl && mailEl.value) || '').trim().slice(0, 120);
+    var hp = form.querySelector('input[name="company"]');
+    if (!u0 && !n0) { say('اكتب الرابط أو الملاحظة — واحد منهم على الأقل.'); return; }
+    if (btn) { btn.disabled = true; btn.textContent = 'جارٍ الإرسال…'; }
+    say('');
+    var okSent = false;
+    try {
+      var res = await fetch('/api/report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: t === 'suggestion' ? 'suggestion' : 'broken',
+          url: u0, note: n0, contact: mail0,
+          page: location.pathname, company: hp ? hp.value : ''
+        })
+      });
+      if (res.ok) {
+        okSent = true;
+        form.reset();
+        say('تم الإرسال — البلاغ وصلنا واتسجل. شكرًا.');
+      } else {
+        var why = '';
+        try { why = (await res.json()).error || ''; } catch (e) {}
+        if (why === 'rate_limited') say('وصلتنا بلاغات كتير من الجهاز ده في وقت قصير. جرّب بعد ساعة.');
+        else say('الإرسال ما نجحش دلوقتي. البلاغ ما وصلش — جرّب تاني، أو ابعت على بريد المكتبة.');
+      }
+    } catch (err) {
+      say('الإرسال ما نجحش (الشبكة). البلاغ ما وصلش — جرّب تاني.');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'إرسال'; }
     }
+    if (okSent) return;
 
     var type = (form.querySelector('input[name="type"]:checked') || {}).value || 'broken';
     if (type !== 'broken' && type !== 'suggestion') type = 'broken';
