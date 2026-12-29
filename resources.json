@@ -821,7 +821,9 @@
    "st": "تم التحقق",
    "hot": false,
    "arch": "https://web.archive.org/web/20261104040632/https://copilot.microsoft.com/",
-   "arch_at": "2026-11-04"
+   "arch_at": "2026-11-04",
+   "terms": "مجاني بحدود · خطط مدفوعة للاستخدام الأوسع",
+   "notes": "— ٢٩ ديسمبر: كان cost=free وcost_class=paid مع بعض؛ الصفحة بتقول استخدام مجاني بحدود وخطط مدفوعة، فالتصنيف free_partial."
   },
   {
    "id": "huggingface-co",
@@ -5641,7 +5643,9 @@
    "r": false,
    "v": "2026-12-15",
    "st": "تم التحقق",
-   "hot": false
+   "hot": false,
+   "terms": "إصدار مجاني للمؤسسات التعليمية + إصدارات مدفوعة",
+   "notes": "— ٢٩ ديسمبر: كان متصنّف «تجربة مؤقتة» والبرنامج مش تجربة؛ صفحة المقارنة بتوضّح إصدار مجاني دائم وإصدارات مدفوعة، فالتصنيف مجاني بحدود."
   },
   {
    "id": "classroom-google-com",
@@ -9305,7 +9309,9 @@
    "v": "2026-12-22",
    "st": "تم التحقق",
    "hot": false,
-   "id": "ruben-substack-com-p-claude-for-dummies"
+   "id": "ruben-substack-com-p-claude-for-dummies",
+   "terms": "مقال مجاني بالكامل · قراءة بدون اشتراك",
+   "notes": "— ٢٩ ديسمبر: كان cost_class=paid والاقتباس بيتكلم عن خطة مدفوعة *جوه* المقال مش عن المقال؛ الصفحة نفسها بتقول «This free guide»."
   },
   {
    "n": "فيفيكس ستوديو",

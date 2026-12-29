@@ -75,11 +75,21 @@ def ar_dates(text):
     return ISO_IN_TEXT.sub(_sub, text or '')
 
 
+COST_STATE_AR = {'A': 'مجاني بالكامل', 'B': 'مجاني بدون تسجيل', 'C': 'مجاني مع تسجيل',
+                'D': 'مجاني بحدود', 'E': 'مفتوح المصدر', 'F': 'مفتوح الوصول',
+                'G': 'تجربة مجانية مؤقتة', 'H': 'مدفوع',
+                'U': 'السعر غير مؤكد — راجع الموقع'}
+
 def cat_card(r):
     """A static catalog card: the same identity and the same facts as the
     scripted one, without the interactive parts."""
     link = r.get('url') or ''
     bits = []
+    # (٢٩ ديسمبر) الشارة بتطلع من cost_state — نفس الحقل اللي بيغذّي البيانات.
+    # قبل كده البطاقة كانت بتقول «مجاني جزئيًا» وسجل U، وده تناقض على نفس البطاقة.
+    _cs = r.get('cost_state')
+    if _cs and COST_STATE_AR.get(_cs):
+        bits.append('<span class="cost-chip" data-cost-state="%s">%s</span>' % (esc(_cs), esc(COST_STATE_AR[_cs])))
     for _k in ('provider', 'sub', 'country_ar', 'lang_ar'):
         _v = mng(r.get(_k))
         if _v:

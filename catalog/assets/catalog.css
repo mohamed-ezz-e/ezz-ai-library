@@ -226,3 +226,7 @@ ul.plain li{margin:var(--sp-1) 0}
 .rec .more dd,
 .rec .more dt,
 .src-url { overflow-wrap: anywhere; }
+
+/* شارة تصنيف المجانية (٢٩ ديسمبر) — من cost_state، مصدر واحد للحقيقة */
+.cost-chip{display:inline-block;padding:.12em .5em;border-radius:999px;background:rgba(29,78,137,.10);border:1px solid rgba(29,78,137,.25);font-weight:600;font-size:.86em}
+.cost-chip[data-cost-state="U"]{background:rgba(200,164,92,.14);border-color:rgba(200,164,92,.4)}

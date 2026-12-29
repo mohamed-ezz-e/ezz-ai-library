@@ -1,5 +1,8 @@
 /* الفهرس الشامل — catalog.js */
 (function(){
+  var COST_STATE_AR = {A:'مجاني بالكامل', B:'مجاني بدون تسجيل', C:'مجاني مع تسجيل',
+    D:'مجاني بحدود', E:'مفتوح المصدر', F:'مفتوح الوصول', G:'تجربة مجانية مؤقتة',
+    H:'مدفوع', U:'السعر غير مؤكد — راجع الموقع'};
 /* --- المشاركة: أزرار العلامات الرسمية (واتساب · تليجرام · إيميل) ---
    النسخة دي مكررة في app.js وcatalog/assets/catalog.js عن قصد: كل رينديرر بيشيل نسخته،
    زي باقي القوالب في المشروع، عشان أي أداة جديدة تاخد الأزرار أوتوماتيك من غير تعديل صفحات. */
@@ -131,7 +134,10 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     var meta=[];
     if(mng(r.provider)) meta.push('<b>'+esc(mng(r.provider))+'</b>');
     if(mng(r.type)) meta.push(esc(mng(r.type)));
-    if(r.cost && r.cost!=='unknown' && mng(r.cost_ar)) meta.push(esc(mng(r.cost_ar)));
+    // (٢٩ ديسمبر) الشارة بتطلع من cost_state — نفس الحقل اللي بيغذّي البيانات،
+    // مش من الحقل القديم. مصدرين للحقيقة على نفس البطاقة = تناقض.
+    if(r.cost_state && COST_STATE_AR[r.cost_state]) meta.push(esc(COST_STATE_AR[r.cost_state]));
+    else if(r.cost && r.cost!=='unknown' && mng(r.cost_ar)) meta.push(esc(mng(r.cost_ar)));
     if(mng(r.country_ar)) meta.push(esc(mng(r.country_ar)));
     if(mng(r.lang_ar)) meta.push(esc(mng(r.lang_ar)));
     if(sec) meta.push('<a href="'+ROOT+'/s/'+sec.slug+'.html">'+esc(sec.title)+'</a>');

@@ -164,7 +164,10 @@ def page(rid, v, sec_ar, sec_slug, related):
     desc=v.get('desc') or ''
     # لابل التكلفة بيتولّد من الكود بجدول واحد — مش من حقل مكتوب بالإيد.
     # قبل كده ١٦١ سجل كانوا بيقولوا حاجتين متضادتين: cost=free و cost_ar=«السعر غير معلن».
-    cost_ar=COST_AR.get((v.get('cost') or 'unknown'), '')
+    # (٢٩ ديسمبر) «غير محسوم» لوحدها بتقرأ كأننا مش عارفين. الصياغة بتقول للزائر
+    # إن ده احتياط مش جهل: «السعر غير مؤكد — راجع الموقع».
+    cost_ar=('السعر غير مؤكد — راجع الموقع' if v.get('cost_state') == 'U'
+             else COST_AR.get((v.get('cost') or 'unknown'), ''))
     cost=v.get('cost') or ''
     checked=v.get('checked') or ''
     url=v.get('url') or v.get('source_url') or ''
