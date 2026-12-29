@@ -17,7 +17,32 @@
   }
   var INDEX_URL = base.replace(/\/$/, '') + '/data/sa-index.json';
 
-  var NAME = 'مكتبة عز';
+  // (٢٩ ديسمبر) الاسم والفهرس بيتبعوا المكتبة اللي الزائر واقف فيها، مش اسم واحد
+  // لكل الموقع. البوت على /laws بيرد بموارد القانون، وعلى /ai بموارد الذكاء الاصطناعي.
+  var LIBS = [
+    ['/laws', 'المكتبة القانونية', ['law']],
+    ['/law', 'المكتبة القانونية', ['law']],
+    ['/islamic', 'المكتبة الإسلامية', ['islamic']],
+    ['/books', 'مكتبة الكتب', ['book']],
+    ['/opps', 'بوابة الفرص', ['opps']],
+    ['/catalog/paths/masters', 'مسارات الدراسات العليا', ['grad']],
+    ['/catalog/paths', 'مسارات التعلّم', ['edu', 'grad']],
+    ['/edu', 'مكتبة التعليم', ['edu']],
+    ['/ai', 'مكتبة الذكاء الاصطناعي', ['ai']],
+    ['/dev', 'مكتبة البرمجة', ['dev']],
+    ['/lit', 'مكتبة الأدب', ['lit']],
+    ['/numbers', 'صفحة الأرقام', null],
+    ['/about', 'صفحة عن المكتبة', null]
+  ];
+  var LIB = null;
+  (function () {
+    var path = location.pathname.replace(/index\.html$/, '');
+    for (var i = 0; i < LIBS.length; i++) {
+      if (path === LIBS[i][0] || path.indexOf(LIBS[i][0] + '/') === 0) { LIB = LIBS[i]; break; }
+    }
+  })();
+  var NAME = LIB ? LIB[1] : 'مكتبة عز';
+  var SCOPE = LIB && LIB[2] ? LIB[2] : null;
   var CHIPS = ['حاجة مجانية بالكامل', 'أبدأ منين؟', 'إيه أرخص بديل؟'];
   var idx = null, loading = false;
 
@@ -74,6 +99,8 @@
     var out = [];
     if (!idx) return out;
     (idx.resources || []).forEach(function (r) {
+      // البوت على مكتبة معيّنة بيرد من مواردها بس
+      if (SCOPE && SCOPE.indexOf(String(r.s || '').toLowerCase()) === -1) return;
       out.push({ n: r.n, o: r.e || r.c || '', u: '/r/' + r.id, hay: norm([r.n, r.e, r.s, r.c, r.t].join(' ')) });
     });
     (idx.services || []).forEach(function (s) {
@@ -97,7 +124,7 @@
   function greet() {
     if (greeted) return;
     greeted = true;
-    say('أهلًا بيك في ' + NAME + '. اسألني عن أي مورد أو خدمة في المكتبة، وكل إجابة معاها لينك.');
+    say('أهلًا بيك في ' + NAME + (SCOPE ? '. اسألني عن أي مورد في المكتبة دي، وكل إجابة معاها لينك.' : '. اسألني عن أي مورد أو خدمة في المكتبة، وكل إجابة معاها لينك.'));
     CHIPS.forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'ezzbot-chip'; b.textContent = c;
