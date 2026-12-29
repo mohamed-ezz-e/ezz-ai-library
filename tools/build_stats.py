@@ -360,7 +360,7 @@ def main(root):
         "count": len(lib_v['sections']) + 4,
         "resources": len(lib_recs) + isl_res + life_res + laws_res + opps_res,
         "subcategories": subs + isl_subs + life_subs,
-        "note_ar": ("%s مكتبة: %s مكتبة من الفهرس الموحد + المكتبة الإسلامية ودليل الخدمات "
+        "note_ar": ("%s مكتبة: %s مكتبة من الفهرس الشامل + المكتبة الإسلامية ودليل الخدمات "
                     "اليومية والمكتبة القانونية وبوابة الفرص، وكل واحدة بعدد سجلاتها الموثقة."
                     % (arn(len(lib_v['sections']) + 4), arn(len(lib_v['sections'])))),
         "breakdown": [
