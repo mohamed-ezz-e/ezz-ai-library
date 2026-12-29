@@ -71,6 +71,9 @@ python3 tools/gen_jsonld.py
 gate "بلوك /latest" python3 tools/gen_latest_static.py --check
 # رابط «مكتبة الأدب» في الشريط: صفحات بتتولّد من جديد بتحتاجه يتضاف تاني.
 python3 tools/add_lit_nav.py > /dev/null
+# والفحص بعده: الإصلاح الصامت بيخفي إن مولّد لسه مش عارف navLit، فالبوابة
+# بتفشل لو أي صفحة فيها شريط ومن غير اللينك (٢٩ ديسمبر).
+gate "لينك مكتبة الأدب" python3 tools/add_lit_nav.py --check
 python3 tools/gen_redirects.py
 gate "خريطة التحويلات" python3 tools/gen_redirects.py --check
 gate "أرقام بوابة الفرص" python3 tools/check_opps_tracking.py .
