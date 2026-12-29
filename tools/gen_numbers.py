@@ -48,11 +48,18 @@ MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', '�
           'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 
 
+AR = '٠١٢٣٤٥٦٧٨٩'
+
+
+def ar_digits(n):
+    return ''.join(AR[int(c)] if c.isdigit() else c for c in str(n))
+
+
 def ar_date(iso):
-    """2026-12-27 -> 27 ديسمبر 2026"""
+    """2026-12-27 -> ٢٧ ديسمبر ٢٠٢٦ (أرقام عربية — بوابة صيغة التاريخ بترفض اللاتينية)"""
     try:
         y, m, d = [int(x) for x in str(iso).split('-')]
-        return '%d %s %d' % (d, MONTHS[m - 1], y)
+        return '%s %s %s' % (ar_digits(d), MONTHS[m - 1], ar_digits(y))
     except (ValueError, IndexError):
         return str(iso)
 
@@ -85,7 +92,7 @@ def rows_for(st, key):
     ]))
 
     cat = st.get('catalog') or {}
-    out.append(('الفهرس الموحد', [
+    out.append(('الفهرس الشامل', [
         ('سجلًا في الفهرس', num(cat.get('records')), 'data/canonical.json'),
         ('قسمًا في الفهرس', num(cat.get('sections')), 'data/canonical.json'),
         ('رابطًا متحقق منه', num(cat.get('verified')), 'data/canonical.json'),
@@ -162,7 +169,7 @@ def explain(st):
          'الموارد المنشورة في الصفحة الرئيسية وصفحات المكتبات الـ13. '
          'كلها موجودة في الفهرس (سجلات المكتبة اللي برّه الفهرس: %s).'
          % num(rec.get('library_only', 0))),
-        ('الفهرس الموحد', num(cat.get('records')),
+        ('الفهرس الشامل', num(cat.get('records')),
          'كل سجلات المكتبة. فيه %s سجل زيادة على المكتبة الرئيسية '
          '(مصادر تعليم ومنح ووظائف وقانون)، و%s سجل مشترك معاها.'
          % (num(rec.get('catalog_only', 0)), num(rec.get('exact_link_matches', 0)))),
