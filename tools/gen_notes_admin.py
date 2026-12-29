@@ -59,6 +59,7 @@ def build(records):
             html.escape(r.get('sec') or ''), html.escape(r.get('sub') or ''), html.escape(ar_dates(n))))
     return """<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://abacus.jasoncameron.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://abacus.jasoncameron.dev https://api.quran.com https://dspace.id.com.eg https://cdn.jsdelivr.net; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>ملاحظات الفريق — مكتبة عز</title>
@@ -66,10 +67,13 @@ def build(records):
 h1{font-size:1.3rem;margin:0 0 4px}p.muted{color:#9aa4b8;margin:0 0 18px;font-size:.9rem}
 table{width:100%%;border-collapse:collapse;font-size:.9rem}th,td{border-bottom:1px solid #26304a;padding:8px;text-align:right;vertical-align:top}
 th{color:#c8a45c;font-weight:600}code{color:#9aa4b8}</style></head><body>
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
+<main id="main">
 <h1>ملاحظات الفريق الداخلية</h1>
 <p class="muted">%d سجل عنده ملاحظة. الصفحة دي مش للزوار (noindex) ومش مربوطة من أي مكان.</p>
 <table><thead><tr><th>المعرّف</th><th>الاسم</th><th>القسم</th><th>القسم الفرعي</th><th>الملاحظة</th></tr></thead>
-<tbody>%s</tbody></table></body></html>
+<tbody>%s</tbody></table></main>
+<script src="/a11y.js" defer></script></body></html>
 """ % (len(rows), ''.join(rows))
 
 
