@@ -75,6 +75,15 @@ jobs:
           echo "branch=$BR" >> "$GITHUB_OUTPUT"
           echo "دفع الفرع: $BR"
 
+      # الفروع بتتراكم: كل يوم فرع، والدمج بيحصل بعد المراجعة (مش في الـrun ده).
+      # الخطوة دي بتمسح الفروع اللي محتواها بقى في main، وتسيب اللي ما اتدمجش
+      # عشان السبب يفضل ظاهر (قرار main ٢٩ ديسمبر ٢٠٢٦).
+      - name: مسح فروع الاكتشاف المدموجة
+        continue-on-error: true
+        run: |
+          git fetch -q --prune origin '+refs/heads/*:refs/remotes/origin/*' || true
+          python3 tools/prune_discovery_branches.py --delete
+
       - name: ملخص الفرق اللي محتاج PR
         run: |
           set -euo pipefail
