@@ -40,6 +40,21 @@ SEC_SLUG={'AI':'ai','EDU':'edu','LAW':'law','MEDIA':'media','DEV':'dev','BOOK':'
 def esc(s): return html.escape(str(s or ''), quote=True)
 BOOK_TYPES={'كتاب','كتاب إلكتروني','كتاب مدرسي رسمي'}
 PLACEHOLDERS={'غير محدد','عالمي / غير محدد','unknown','—','-','غير معروف'}
+def word_cut(text, limit):
+    """يقصّ عند آخر مسافة قبل الحد، وبعدها يشيل أي ترقيم/مسافة زايدة.
+
+    أي وصف ظاهر (meta description / og:description) لازم ينتهي بكلمة كاملة.
+    """
+    text = ' '.join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    sp = cut.rfind(' ')
+    if sp > 0:
+        cut = cut[:sp]
+    return cut.rstrip(' ،,.;:·—-…')
+
+
 def meaningful(x):
     t=(x or '').strip()
     if not t: return ''
@@ -164,7 +179,10 @@ def page(rid, v, sec_ar, sec_slug, related):
     title_bits=[name]
     if cost_ar: title_bits.append(cost_ar)
     title=f"{name} — {cost_ar} | مكتبة عز" if cost_ar else f"{name} | مكتبة عز"
-    descr=' '.join(x for x in [desc, (cost_ar+'،') if cost_ar else '', (f"آخر فحص للرابط {ardate(checked)}." if checked else '')] if x)[:155]
+    full_descr=' '.join(x for x in [desc, (cost_ar+'،') if cost_ar else '', (f"آخر فحص للرابط {ardate(checked)}." if checked else '')] if x)
+    # القطع عند حد كلمة مش حرف: كان [:155] بيقصّ في نص الكلمة (٢٩ ديسمبر:
+    # /r/DEV-0048 خلص بـ«مج»). لو مفيش مسافة قبل الحد بناخد أول كلمة كاملة.
+    descr=word_cut(full_descr, 155)
     canonical=f"https://ezz-library.pages.dev/r/{rid}"
     badges=[]
     if meaningful(cost_ar): badges.append(f'<span class="badge free">{esc(meaningful(cost_ar))}</span>')

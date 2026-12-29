@@ -149,6 +149,9 @@ STEPS = [
     # الذاتي بيسبق الفحص، عشان بوابة مكسورة ما تعدّيش وهي ساكتة.
     ['python3', 'tools/check_visible_text.py', '--selftest'],
     ['python3', 'tools/check_visible_text.py', '.'],
+    # بوابة الوصف المنشور: أي meta description / og:description مقطوع في نص
+    # كلمة = فشل (٢٩ ديسمبر: /r/DEV-0048 خلص بـ«مج»).
+    ['python3', 'tools/check_meta_desc.py'],
     # حارس الصفات: أي صفة بتقول حاجة (مش unknown) بلا source+evidence+checked = فشل.
     # اتختبر على التلات حالات: سليم 0 · فاسد 1 · مش قادر يقيس 3.
     ['python3', 'tools/check_attrs.py'],
