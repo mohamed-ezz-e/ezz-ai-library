@@ -65,6 +65,12 @@ jobs:
         continue-on-error: true
         run: python3 tools/license_probe.py . --limit "${{ inputs.limit || '200' }}" --delay 0.6
 
+      # الملفات المشتقة من canonical لازم تتولّد قبل البوابة، وإلا بوابة «الملفات
+      # المشتقة» بتفشل: resources.json وcatalog.json بيفضلوا على الحالة القديمة.
+      # (اتكشف في dry run ٢٩ ديسمبر: البوابة رجعت rc=1 على DIFFERS.)
+      - name: توليد الملفات المشتقة من canonical
+        run: python3 tools/gen_views.py .
+
       - name: بعد — تغطية الدليل والترخيص
         run: |
           python3 tools/archive_evidence.py . --report
