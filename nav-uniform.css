@@ -10,6 +10,8 @@
     padding: 5.6px 9.6px;
     line-height: 22.96px;
     white-space: nowrap;
+    min-height: 38px;
+    box-sizing: border-box;
   }
   .nav .nav-more {
     position: relative;
@@ -24,6 +26,8 @@
     padding: 5.6px 9.6px;
     line-height: 22.96px;
     white-space: nowrap;
+    min-height: 38px;
+    box-sizing: border-box;
   }
   .nav .nav-more-panel {
     position: absolute;
