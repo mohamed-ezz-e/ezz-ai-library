@@ -23,6 +23,12 @@
 /* ---------- زر البوت ---------- */
 /* سطر الروابط الخاصة بالمكتبة (بحث القسم/المساعد/المنهجية) — بره شريط التنقل
    عشان الشريط يفضل واحد في الـ١٧ مكتبة. */
-.hero-links{margin:.35rem 0 .9rem;font-size:.92rem;opacity:.9}
-.hero-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.hero-links a:hover{opacity:.8}
+
+/* سطر روابط المكتبة (بحث القسم/المساعد/المنهجية) — مفصول بصريًا عن الوصف
+   عشان ميبانش تكملة له (ملاحظة main ٢٩ ديسمبر). */
+.hero-links{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center;
+  margin:.15rem 0 1rem;padding-top:.7rem;font-size:.9rem;
+  border-top:1px solid rgba(231,206,148,.28);max-width:32rem;margin-inline:auto}
+.hero-links::before{content:"روابط المكتبة";color:#E7CE94;font-size:.78rem;opacity:.85}
+.hero-links a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(231,206,148,.5);padding-bottom:1px}
+.hero-links a:hover{color:#E7CE94;border-bottom-color:currentColor}
