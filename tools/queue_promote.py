@@ -160,11 +160,23 @@ def main(argv):
                  int(queue.get('late_grace_minutes', 45)),
                  '' if not write else ' - marking it missed so it stops showing as pending'))
     if write:
+        # سجل دائم: البوست اللي بيضيع لازم يفضل مكتوب حتى لو post_queue.json
+        # اتعاد توليده. من غير السطر ده، بوست ضايع = بوست هيتكرر بكرة ومحدش عارف.
+        log_path = os.path.join(ROOT, 'data/post_log.jsonl')
         for s in stale:
             s['state'] = 'missed'
             s['missed_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
             s['missed_reason'] = ('the workflow did not run inside the %d-minute grace window'
                                   % int(queue.get('late_grace_minutes', 45)))
+            try:
+                with open(log_path, 'a', encoding='utf-8') as fh:
+                    fh.write(json.dumps({'event': 'missed', 'guid': s.get('guid'),
+                                         'slot': s.get('slot'), 'title': s.get('title'),
+                                         'missed_at': s['missed_at'],
+                                         'reason': s['missed_reason']},
+                                        ensure_ascii=False) + '\n')
+            except OSError:
+                pass
     if not due and not (write and stale):
         print('nothing due at %s (next: %s)' % (
             now.strftime('%Y-%m-%d %H:%M %z'),
