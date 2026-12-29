@@ -69,3 +69,13 @@ html[data-theme="dark"] .hdr .nav-more-panel a[aria-current="page"]{background:#
 .share-h{color:var(--muted-2)}
 
 body:not([data-page="home"]) .hdr .theme-btn{color:var(--c-ink-200)}
+
+/* patch ٢٩ ديسمبر — report honeypot: المصيدة كانت left:-9999px فتمدّ المستند
+   لـ10389px على 390 وتخلي /report فاضية. clip-path بيخفيها بدون أي مساحة. */
+form div[aria-hidden="true"][style*="9999px"]{
+  left:auto!important; right:auto!important; inset-inline-start:0!important; top:0!important;
+  clip-path:inset(50%)!important; position:absolute!important;
+}
+
+/* patch ٢٩ ديسمبر — حد اللمس: زر الوضع الليلي 34→44×44 بدون تكبير الشريط. */
+.hdr .theme-btn{min-width:44px;min-height:44px;margin-block:-4px}
