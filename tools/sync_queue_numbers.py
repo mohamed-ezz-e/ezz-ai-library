@@ -90,9 +90,14 @@ def rewrite_section(text, slug, counts):
     """Replace the per-section total for the section the post is about."""
     if not slug or slug not in counts:
         return text
-    return re.sub(r'✅ \d+ مورد(?:ًا)? موثقًا في مكتبة [^.\n]+\.',
+    # سطر القسم هو اللي بيتغيّر، وسطر إجمالي المكتبة («في مكتبة عز كلها»)
+    # لازم يفضل زي ما هو. قبل ٣٠ ديسمبر النمط كان بيمسك الاتنين: كابشن
+    # «تطوير الذات» بقى فيه سطر ٢٧ مرتين وإجمالي ١١٠٦ اختفى خالص — نفس
+    # الجملة «موردًا موثقًا في مكتبة» في السطرين. عشان كده: استثناء صريح
+    # لإجمالي المكتبة، وتغيير أول سطر بس.
+    return re.sub(r'✅ \d+ مورد(?:ًا)? موثقًا في مكتبة (?!عز كلها)[^.\n]+\.',
                   '✅ %d موردًا موثقًا في %s.' % (counts[slug], section_name(slug)),
-                  text)
+                  text, count=1)
 
 
 def section_name(slug):
