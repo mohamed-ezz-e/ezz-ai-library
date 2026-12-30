@@ -221,7 +221,17 @@
   function render() {
     parseQ(ST.q);
     computeIDF();
-    var list = sortRows(filtered());
+    // (٣٠ ديسمبر ٢٠٢٦) نفس الوجهة كانت بتظهر مرتين (منحة تركيا وزمالة كاوست
+    // كل واحد ظهر مرتين في «تأمين صحي»): السجلات مختلفة في الاسم ونفس الرابط.
+    // الترتيب بيحصل الأول، وبعدين بنشيل أي تكرار لنفس الـURL — فيفضل الأعلى ترتيبًا.
+    var seenU = {};
+    var list = sortRows(filtered()).filter(function (r) {
+      var k = (r.u || '').replace(/\/+$/, '').toLowerCase();
+      if (!k) return true;
+      if (seenU[k]) return false;
+      seenU[k] = 1;
+      return true;
+    });
     var html = list.slice(0, 60).map(function (r) {
       return ST.tab === 'res' ? cardRes(r) : ST.tab === 'opp' ? cardOpp(r) : cardSrv(r);
     }).join('');
