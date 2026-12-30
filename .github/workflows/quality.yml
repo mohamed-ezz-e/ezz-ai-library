@@ -1,0 +1,90 @@
+name: quality
+
+# (٣٠ ديسمبر ٢٠٢٦) تلات أدوات مجانية بلا حساب، كل واحدة خطوة لوحدها وبحد فشل واضح.
+# الأساس المقيس قبل التطبيق (مسح ٣٠ ديسمبر):
+#   Observatory B+ · ٨٠/١٠٠ (CSP فيها unsafe-inline · بلا SRI · بلا CORP)
+#   axe: الرئيسية ٩٣ · /catalog/s/ai ٩٨
+#   Lychee: أول تشغيل هو الأساس.
+# كل الخطوات محتاجة إنترنت بس؛ مفيش أسرار ومفيش حسابات.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  observatory:
+    name: MDN Observatory (رؤوس الأمن)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Analyze the live host
+        run: |
+          set -euo pipefail
+          # الـAPI القديم (developer.mozilla.org/observatory/api/v2) بيرجع 404؛ الشغال ده.
+          curl -sf "https://observatory-api.mdn.mozilla.net/api/v2/analyze?host=ezz-library.pages.dev" -o obs.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('obs.json'))
+          scan = d.get('scan') or {}
+          grade = scan.get('grade')
+          score = scan.get('score')
+          print('grade', grade, 'score', score)
+          order = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'E', 'F']
+          if grade not in order or order.index(grade) > order.index('B'):
+              raise SystemExit('Observatory grade dropped to %s (الحد الأدنى B)' % grade)
+          tests = scan.get('tests') or {}
+          for k, v in sorted(tests.items()):
+              print(k, v.get('pass'), v.get('score_modifier'))
+          PY
+
+  lychee:
+    name: Lychee (روابط مكسورة)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: Link check
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-concurrency 8 --timeout 20
+            --accept 200,206,429
+            --exclude-loopback
+            --exclude 'r/.*'
+            --exclude-path fb
+            '**/*.html'
+          fail: true
+
+  pa11y:
+    name: Pa11y (تقرير إتاحة)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      # تقرير فقط في الأول: الحد الأدنى للفشل يتحط بعد ما الأرقام تستقر.
+      - name: Run pa11y-ci on the home page and one section page
+        run: |
+          npx --yes pa11y-ci@3 --json \
+            https://ezz-library.pages.dev/ \
+            https://ezz-library.pages.dev/catalog/s/ai \
+            > pa11y.json || true
+          python3 - <<'PY'
+          import json
+          try:
+              d = json.load(open('pa11y.json'))
+          except Exception:
+              print('pa11y: مفيش JSON صالح — التقرير في الـartifact'); raise SystemExit(0)
+          for url, res in d.items():
+              errs = [r for r in res if r.get('type') == 'error']
+              print(url, 'errors', len(errs))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pa11y
+          path: pa11y.json
