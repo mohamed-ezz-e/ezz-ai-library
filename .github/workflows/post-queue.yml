@@ -86,17 +86,31 @@ jobs:
           git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json
           git commit -m "chore(queue): due slot and/or today 08:00 slot"
           for attempt in 1 2 3 4 5; do
+            # A rebase conflicts every time here: the telegram agent commits the
+            # same files (data/post_queue.json and fb/ posters) between this run's
+            # checkout and its push, and two edits to the same JSON lines and the
+            # same JPEG cannot merge. Retrying the rebase can never win, so start
+            # again from the newest main and recompute the slot on top of it. The
+            # reset is deliberate: forcing our own copy would erase the slots the
+            # telegram agent already recorded as published, and the queue would
+            # post them a second time.
             if ! git pull --rebase --autostash origin main; then
               git rebase --abort 2>/dev/null || true
-              echo "rebase onto main failed on attempt $attempt"
-              sleep $((attempt * 5))
-              continue
+              git reset --hard origin/main
+              python3 tools/gen_daily_slot.py
+              python3 tools/queue_promote.py --write
+              git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json
+              if git diff --cached --quiet; then
+                echo "nothing due after the resync onto main - no commit"
+                exit 0
+              fi
+              git commit -m "chore(queue): due slot and/or today 08:00 slot"
             fi
             if git push origin HEAD:main; then
               echo "pushed the promoted slot on attempt $attempt"
               exit 0
             fi
-            echo "push rejected on attempt $attempt - rebasing onto main and retrying"
+            echo "push rejected on attempt $attempt - resyncing onto main and retrying"
             sleep $((attempt * 5))
           done
           echo "::error::the slot was promoted but could not be pushed after 5 attempts - it is still pending, check the next run"
