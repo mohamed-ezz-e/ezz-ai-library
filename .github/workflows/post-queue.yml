@@ -126,7 +126,37 @@ jobs:
             echo "::warning::سر CLOUDFLARE_API_TOKEN مش متضاف — الموقع مش هينشر من الـworkflow. لو سلوت اتنشر، خطوة التحقق اللي بعدها هتفشل. Settings → Secrets and variables → Actions → New repository secret."
             exit 0
           fi
+          # build-id.txt بيتكتب في publish.sh بس، والـworkflow بينشر بـwrangler مباشرة،
+          # فمن غير السطر ده الملف المنشور بيفضل على بصمة قديمة وفحص البصمة اللي تحت
+          # هيفشل دايمًا. نفس الصيغة: <sha9>-<epoch>.
+          printf '%s-%s\n' "$(git rev-parse --short=9 HEAD)" "$(date +%s)" > build-id.txt
           npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=true
+
+      # (٣٠ ديسمبر ٢٠٢٦) النشر هنا كان بيرجع success والإنتاج بيفضل على نشرة قديمة:
+      # في تشغيل ٤:٢٣م الخطوة ١٣ نجحت والفيد المباشر فضل ٧٨,٤٤٥ بايت (عنصر ١٢:٤٥)
+      # بينما الريبو كان ٧٩,٨٥٢ (عنصر ١٦:٢٤) — يعني سلوت اتسجل published وبوسط ماطلعش.
+      # publish.sh بيتحقق من البصمة على الدومين؛ الـworkflow ماكانش بيعمل كده.
+      # بنقرا build-id.txt من الموقع ونقارنه ببصمة الكوميت، ونفشل لو مختلفين —
+      # الخطأ يبان في نفس التشغيل بدل ما يتكتشف بعد ساعات.
+      - name: Verify production serves this commit (build-id from the domain)
+        run: |
+          set -euo pipefail
+          want="$(git rev-parse --short=9 HEAD)"
+          code=000
+          for i in $(seq 1 10); do
+            live=$(curl -sS -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \
+              "https://ezz-library.pages.dev/build-id.txt?cb=$(date +%s%N)" | tr -d '\r\n' || true)
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Cache-Control: no-cache' \
+              "https://ezz-library.pages.dev/build-id.txt?cb=$(date +%s%N)" || true)
+            echo "attempt $i: live build-id = '${live:-<empty>}' (http $code), want prefix '$want'"
+            if [ -n "$live" ] && [ "${live#$want}" != "$live" ]; then
+              echo "OK: production serves $live"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::النشر رجع success بس الإنتاج مش بيخدم بصمة الكوميت $want (آخر قراءة: '${live:-<empty>}', http $code). الموقع على نشرة قديمة — الفيد اللي الزاب بيقراه مش هيتغير."
+          exit 1
 
       # الحالة النهائية هي الدليل: السلوت مش «published» غير لما الفيد المباشر
       # يحمله فعلًا. بنقرا الفيد من الموقع بـUser-Agent متصفح.
