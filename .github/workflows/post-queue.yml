@@ -130,7 +130,14 @@ jobs:
           # فمن غير السطر ده الملف المنشور بيفضل على بصمة قديمة وفحص البصمة اللي تحت
           # هيفشل دايمًا. نفس الصيغة: <sha9>-<epoch>.
           printf '%s-%s\n' "$(git rev-parse --short=9 HEAD)" "$(date +%s)" > build-id.txt
-          npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=true
+          # (٣٠ ديسمبر ٢٠٢٦) نفس قاعدة publish.sh: مفيش نشر من شجرة مش متكومتة.
+          # الملفات اللي بتتغيّر بطبيعتها في كل تشغيل مستثناة.
+          dirty=$(git status --porcelain | sed -E 's/^.{3}//' | grep -vxE 'build-id.txt|feed\.xml|facebook-feed\.xml|data/post_log\.jsonl' || true)
+          if [ -n "$dirty" ]; then
+            echo "::error::الشجرة مش نضيفة — مش هنشر تعديلات مش متكومتة:"; printf '%s\n' "$dirty" | head -15
+            exit 1
+          fi
+          npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=false
 
       # (٣٠ ديسمبر ٢٠٢٦) النشر هنا كان بيرجع success والإنتاج بيفضل على نشرة قديمة:
       # في تشغيل ٤:٢٣م الخطوة ١٣ نجحت والفيد المباشر فضل ٧٨,٤٤٥ بايت (عنصر ١٢:٤٥)

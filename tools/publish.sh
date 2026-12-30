@@ -27,12 +27,32 @@ if ! flock -n 9; then
   exit 1
 fi
 
+# (٣٠ ديسمبر ٢٠٢٦) النشر كان بيتم من شجرة مش متكومتة: wrangler بـ
+# --commit-dirty=false بيرفع المجلد زي ما هو، واللايف نزل ١٣٤٧ وسجلين متشالين
+# ومفيش كوميت محتواهم — يعني اللي الزائر بيشوفه مش مثبت في أي حتة، وأي استنساخ
+# نضيف بيرجّع القديم. القاعدة الجديدة: الشجرة نضيفة قبل البوابة وبعدها.
+# الملفات اللي بتتغيّر بطبيعتها في كل تشغيل (بصمة البيلد وتواريخ الفيد) مستثناة.
+VOLATILE_TREE='build-id.txt|feed\.xml|facebook-feed\.xml|data/post_log\.jsonl'
+check_tree() {
+  local phase="$1" dirty
+  dirty=$(git status --porcelain | sed -E 's/^.{3}//' | grep -vxE "$VOLATILE_TREE" || true)
+  if [ -n "$dirty" ]; then
+    echo "✗ الشجرة مش نضيفة $phase — النشر مرفوض. اللي اتغيّر:"
+    printf '%s\n' "$dirty" | head -15 | sed 's/^/    /'
+    echo "  كومّت التوليد الأول (git add -A && git commit)، وبعدها انشر."
+    exit 1
+  fi
+}
+check_tree "قبل البوابة"
+
 echo "== بوابة ما قبل النشر =="
 if ! bash tools/prepare_publish.sh; then
   echo
   echo "✗ البوابة حمرا — مفيش نشر. (الملفات اتولّدت في الشجرة، بس مفيش رفع.)"
   exit 1
 fi
+
+check_tree "بعد البوابة (التوليد اللي طلع مش متكومت)"
 
 if [ "${1:-}" = "--check" ]; then
   echo "✓ البوابة عدّت (وضع الفحص: مفيش نشر)"
@@ -60,7 +80,7 @@ echo "== بصمة البيلد: $BUILD_ID =="
 
 DEPLOY_LOG=$(mktemp)
 set +e
-npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=true 2>&1 | tee "$DEPLOY_LOG"
+npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=false 2>&1 | tee "$DEPLOY_LOG"
 WRANGLER_RC=${PIPESTATUS[0]}
 set -e
 if [ "$WRANGLER_RC" -ne 0 ]; then

@@ -3,7 +3,7 @@
   "title": "مكتبة عز للذكاء الاصطناعي",
   "version": "1.0",
   "updated": "2026-12-28",
-  "count": 790
+  "count": 788
  },
  "sections": [
   {
@@ -53,7 +53,7 @@
      "title": "هندسة الأوامر"
     }
    ],
-   "count": 186
+   "count": 184
   },
   {
    "id": "design",
@@ -842,43 +842,6 @@
    "hot": false,
    "arch": "https://web.archive.org/web/20261225093236/https://huggingface.co/",
    "arch_at": "2026-12-25"
-  },
-  {
-   "id": "assistant-google-com",
-   "n": "Google Assistant",
-   "e": "Google Assistant",
-   "s": "ai",
-   "c": "tools",
-   "d": "موجود جوه أندرويد عندك أصلًا، مش محتاج حساب ولا تسجيل، فمش هيتحسب أداة جديدة.",
-   "u": "https://assistant.google.com/",
-   "t": "أداة",
-   "l": "إنجليزي",
-   "f": "خطة مجانية",
-   "r": false,
-   "v": "2026-12-15",
-   "st": "تم التحقق",
-   "hot": false,
-   "arch": "https://web.archive.org/web/20261216222156/https://assistant.google.com/",
-   "arch_at": "2026-12-16",
-   "notes": "موجود جوه أندرويد عندك أصلًا، مش محتاج حساب ولا تسجيل، فمش هيتحسب أداة جديدة. — اتعلّم «متوقف» ٢٩ ديسمبر: المنتج اتشال من أندرويد واستبدل بـGemini."
-  },
-  {
-   "id": "notebook-google-com",
-   "n": "جيميناي نوتبوك",
-   "e": "Gemini Notebook",
-   "s": "ai",
-   "c": "tools",
-   "d": "المساعد البحثي من جوجل، والاسم الجديد لـNotebookLM: بيحوّل ملفاتك وفيديوهاتك وروابطك لعروض تقديمية وخرايط ذهنية وملخصات صوتية، ويرد على أسئلتك من المحتوى اللي ترفعه.",
-   "u": "https://notebook.google.com/",
-   "t": "أداة",
-   "l": "إنجليزي",
-   "f": "خطة مجانية",
-   "r": false,
-   "v": "2026-12-17",
-   "st": "تم التحقق",
-   "hot": false,
-   "arch": "https://web.archive.org/web/20261224122546/https://notebook.google.com/",
-   "arch_at": "2026-12-24"
   },
   {
    "id": "grammarly-com",
