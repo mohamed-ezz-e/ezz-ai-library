@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""عناوين الصفحات ووصفها من البيانات — مش مكتوبة باليد (قرار main ٣٠ ديسمبر ٢٠٢٦).
+
+    python3 tools/sync_page_meta.py           # يكتب
+    python3 tools/sync_page_meta.py --check   # يتأكد إنها مطابقة، من غير كتابة
+
+السبب: عنوان «مكتبة عز» لوحده بيتقاطع في البحث مع z-library ومراياها، فالعنوان
+لازم يبدأ بالفئة + الرقم + «مجاني»، والاسم في الآخر. والرقم في العنوان بيتولّد
+من data/stats.json وقت البناء — لو المكتبة كبرت، العنوان بيكبر معاها من غير
+حد ما يفتكر يعدّل رقم.
+
+الصفحات: الرئيسية · بوابة الفرص · الكتالوج. التغيير في الميتا بس.
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATS = os.path.join(ROOT, 'data', 'stats.json')
+
+TITLE = re.compile(r'<title>.*?</title>', re.S)
+DESC = re.compile(r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', re.S)
+OG_TITLE = re.compile(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', re.S)
+OG_DESC = re.compile(r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', re.S)
+TW_TITLE = re.compile(r'<meta\s+name="twitter:title"\s+content="[^"]*"\s*/?>', re.S)
+TW_DESC = re.compile(r'<meta\s+name="twitter:description"\s+content="[^"]*"\s*/?>', re.S)
+
+
+def figures():
+    s = json.load(open(STATS, encoding='utf-8'))
+    lib = s['libraries']
+    opps = 0
+    for b in lib.get('breakdown') or []:
+        if b.get('id') == 'opps':
+            opps = b.get('resources') or 0
+    return {'res': lib['resources'], 'libs': lib['count'],
+            'subs': lib['subcategories'], 'opps': opps}
+
+
+def pages(n):
+    home_title = ('مكتبة عز للذكاء الاصطناعي — %d موردًا مجانيًا موثقًا في %d مكتبة متخصصة'
+                  % (n['res'], n['libs']))
+    home_desc = ('مكتبة عربية مجانية بلا تسجيل: %d موردًا موثقًا في الذكاء الاصطناعي '
+                 'والبرمجة والتصميم والبحث العلمي، و%d فرصة تدريب ومنحة ووظيفة بروابط رسمية.'
+                 % (n['res'], n['opps']))
+    opps_title = 'بوابة عز للفرص — منح ودورات ووظائف موثقة بروابط رسمية'
+    cat_title = ('كتالوج مكتبة عز — %d موردًا مجانيًا مصنّفًا في %d تصنيفًا'
+                 % (n['res'], n['subs']))
+    return [
+        ('index.html', home_title, home_desc),
+        ('opps/index.html', opps_title, None),
+        ('catalog/index.html', cat_title, None),
+    ]
+
+
+def rewrite(html, title, desc):
+    """العنوان + الوصف + og + twitter. الوصف بيفضل زي ما هو لو مش محدد."""
+    m = DESC.search(html)
+    old_desc = m.group(0) if m else None
+    cur_desc = ''
+    if old_desc:
+        cur_desc = re.search(r'content="([^"]*)"', old_desc).group(1)
+    desc_text = desc if desc else cur_desc
+
+    html = TITLE.sub('<title>%s</title>' % title, html, count=1)
+    if old_desc:
+        html = DESC.sub('<meta name="description" content="%s">' % desc_text, html, count=1)
+    html = OG_TITLE.sub('<meta property="og:title" content="%s">' % title, html, count=1)
+    html = OG_DESC.sub('<meta property="og:description" content="%s">' % desc_text, html, count=1)
+
+    # twitter: العنوان بالإنجليزي جواه عشان البحث بالإنجليزي يلقط الصفحة.
+    tw_title = '%s | Ezz Library' % title
+    if TW_TITLE.search(html):
+        html = TW_TITLE.sub('<meta name="twitter:title" content="%s">' % tw_title, html, count=1)
+    else:
+        anchor = OG_DESC.search(html)
+        if anchor:
+            html = (html[:anchor.end()]
+                    + '\n<meta name="twitter:title" content="%s">' % tw_title
+                    + html[anchor.end():])
+    if TW_DESC.search(html):
+        html = TW_DESC.sub('<meta name="twitter:description" content="%s">' % desc_text, html, count=1)
+    else:
+        anchor = OG_DESC.search(html)
+        if anchor:
+            html = (html[:anchor.end()]
+                    + '\n<meta name="twitter:description" content="%s">' % desc_text
+                    + html[anchor.end():])
+    return html
+
+
+def main():
+    check = '--check' in sys.argv
+    n = figures()
+    bad = []
+    for rel, title, desc in pages(n):
+        p = os.path.join(ROOT, rel)
+        html = open(p, encoding='utf-8').read()
+        new = rewrite(html, title, desc)
+        if new != html:
+            bad.append(rel)
+            if not check:
+                open(p, 'w', encoding='utf-8').write(new)
+    print('figures: %d مورد · %d مكتبة · %d تصنيف · %d فرصة'
+          % (n['res'], n['libs'], n['subs'], n['opps']))
+    if check:
+        print('OK كل العناوين مطابقة للبيانات' if not bad
+              else 'FAIL عناوين مش مطابقة: ' + ', '.join(bad))
+        return 1 if bad else 0
+    print('اتحدّث: ' + (', '.join(bad) if bad else 'مفيش تغيير'))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

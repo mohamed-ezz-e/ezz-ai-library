@@ -38,6 +38,9 @@ python3 tools/gen_feed.py
 # captions quote the same numbers as the posters, so they are rebuilt from the
 # data here too: a caption can never go out with yesterday's totals.
 python3 tools/sync_queue_numbers.py
+# عناوين الصفحات ووصفها كمان من البيانات: الرقم في العنوان بيتولّد وقت
+# البناء، فمستحيل يفضل رقم قديم في <title> بعد ما المكتبة تكبر.
+python3 tools/sync_page_meta.py
 python3 tools/sync_free_basis.py .
 # بوابة صور هيرو المكتبات: مكتبة من غير صورة = FAIL، مش تحذير.
 python3 tools/check_hero_images.py .
