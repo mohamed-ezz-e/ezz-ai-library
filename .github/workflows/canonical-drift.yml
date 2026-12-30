@@ -61,6 +61,13 @@ jobs:
             while IFS= read -r line; do
               echo "::error title=Drift::${line}"
             done < <(grep -E '^(FAIL|STALE)' /tmp/drift.log | head -10)
+            # لو مفيش سطور FAIL/STALE، الفشل جايّ من انهيار مش من انحراف —
+            # فبنطلع آخر السطور زي ما هي عشان السبب يبان.
+            if ! grep -qE '^(FAIL|STALE)' /tmp/drift.log; then
+              while IFS= read -r line; do
+                echo "::error title=Drift-log::${line}"
+              done < <(tail -25 /tmp/drift.log)
+            fi
             echo "::error title=Drift::tools/check_canonical.sh reported drift - the FAIL/STALE lines are in the annotations above."
             exit 1
           fi
