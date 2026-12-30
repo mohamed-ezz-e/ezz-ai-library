@@ -454,21 +454,13 @@ def main(root):
     # «آخر تحديث ٢٨ ديسمبر» والنهاردة ٢٩ — نفس عيب /islamic بالظبط: تاريخ
     # مكتوب مش متحسوب. المصدر بقى كوميت البيانات نفسه (git) + علامات الداتا،
     # والأحدث بيفوز. لو الـcheckout بلا تاريخ (shallow) بنرجع لعلامات الداتا.
+    # (٣١ ديسمبر ٢٠٢٦) شيلنا قراءة تاريخ آخر كوميت من git: نفس البيانات كانت
+    # بتطلع as_of مختلف حسب عمق النسخة (shallow في Actions / كامل محليًا) وحسب
+    # توقيت الكوميت، فبوابة «stats.json reproducible» كانت بتفشل أو تنجح حسب
+    # البيئة. as_of بقى من البيانات نفسها بس: أحدث تاريخ في مصادرها.
     dates = [d for d in (out['library'].get('updated'), out['catalog'].get('built')) if d]
     if checked:
         dates.append(checked[-1])
-    try:
-        import subprocess
-        r = subprocess.run(
-            ['git', 'log', '-1', '--format=%cs', '--',
-             'data/canonical.json', 'data/life_services.json', 'data/islamic_sources.json',
-             'data/post_images.json', 'resources.json', 'catalog/data/catalog.json'],
-            capture_output=True, text=True, timeout=15)
-        gd = (r.stdout or '').strip()
-        if re.match(r'^20\d{2}-\d{2}-\d{2}$', gd):
-            dates.append(gd)
-    except Exception:
-        pass
     out['as_of'] = max(dates) if dates else None
 
     with open('data/stats.json', 'w', encoding='utf-8') as f:
