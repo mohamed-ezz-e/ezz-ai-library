@@ -37,8 +37,14 @@ jobs:
         run: |
           git config user.name 'ezz-bot'
           git config user.email 'bot@ezz.local'
-          git add data/post-now.txt data/post_watch_state.json
-          git diff --cached --quiet && { echo "مفيش تغيير"; exit 0; }
+          # (٣٠ ديسمبر ٢٠٢٦) السبب الحقيقي للـjob الأحمر كل ١٥ دقيقة مكانش
+          # الـrebase: `git add` لملف **مش موجود** (data/post_watch_state.json
+          # مش متعقّب في المستودع) بيفشل تحت `bash -e` قبل أي محاولة رفع.
+          # الملفين الاتنين اختياريين — بنضيف اللي موجود بس.
+          for f in data/post-now.txt data/post_watch_state.json; do
+            [ -e "$f" ] && git add -- "$f" || true
+          done
+          git diff --cached --quiet && { echo "مفيش تغيير — مفيش حاجة تتحفظ."; exit 0; }
           git commit -q -m "slot-watch: ترجّيغر نشر لسلوت مستحق"
           # (٣٠ ديسمبر ٢٠٢٦) الـjob ده كان بيقعد أحمر كل ١٥ دقيقة: الـruleset على
           # main بيمنع الـnon-fast-forward، والـrebase بيتعارض على
