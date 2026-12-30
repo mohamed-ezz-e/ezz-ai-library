@@ -54,8 +54,10 @@ jobs:
         timeout-minutes: 12
         run: |
           set -o pipefail
-          bash tools/check_canonical.sh 2>&1 | tee /tmp/drift.log
-          if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+          # لازم «if !» حوالين الـpipeline: مع `bash -e` وpipefail الفشل بيقتل
+          # الخطوة عند الـpipeline نفسه، فالـif اللي بعده ما بيتنفذش أبدًا —
+          # وده اللي خلّى الـannotation الأصلية ما تظهرش (٣١ ديسمبر).
+          if ! bash tools/check_canonical.sh 2>&1 | tee /tmp/drift.log; then
             # اللوج محتاج توكن، الـannotations لأ — فبنطلع سطور الفشل نفسها هنا
             # عشان أي حد يشوف السبب من غير ما يفتح اللوج (٣١ ديسمبر).
             while IFS= read -r line; do
