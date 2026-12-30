@@ -230,16 +230,38 @@ def page(rid, v, sec_ar, sec_slug, related):
     # على إنه تاريخ قراءة شروط، وده ادعاء مش مسنود (٢٩ ديسمبر ٢٠٢٦).
     # الصف مش بيظهر خالص لو مفيش تاريخ قراءة حقيقي؛ سطر فحص الرابط لوحده هو
     # الحقيقة الوحيدة اللي بنعرفها وقتها.
-    if cost in ('free','free_partial'):
-        _read = v.get('cost_checked') or v.get('evidence_checked') or ''
-        _src = v.get('cost_source') or v.get('source_url') or v.get('evidence_url') or ''
+    # صف دليل التكلفة: عنوانه يتبع حالة السجل (قرار main ٣٠ ديسمبر ٢٠٢٦، بصيغة
+    # وكيل التصميم):
+    #   free / free_partial / conditional → «شروط المجانية»
+    #   paid                              → «مصدر السعر»
+    #   غير مؤكد (unknown وأي حالة تانية)  → «مصدر التكلفة» بلا أي تاريخ
+    # القاعدة الحاكمة: مفيش سجل يخفي تاريخ حد راجعه، ومفيش سجل يدّعي فحص مش
+    # موجود. فالسجل اللي ليه تاريخ قراءة بيقول «اتقرأ في <التاريخ>»، واللي
+    # مفيش له تاريخ بيعرض مصدره بس من غير ما يدّعي تاريخ.
+    _read = v.get('cost_checked') or v.get('evidence_checked') or ''
+    _src = v.get('cost_source') or v.get('source_url') or v.get('evidence_url') or ''
+
+    def _with_src(prefix=''):
+        val = prefix
+        if _src.startswith('http'):
+            _dom = re.sub(r'^https?://', '', _src).rstrip('/')
+            if val:
+                val += ' — '
+            val += ('<a href="%s" target="_blank" rel="nofollow noopener">%s</a>'
+                    % (esc(_src), esc(_dom)))
+        return val
+
+    if cost in ('free', 'free_partial', 'conditional'):
         if _read:
-            _val = 'اتقرأت في %s' % ardate(_read)
-            if _src.startswith('http'):
-                _dom = re.sub(r'^https?://', '', _src).rstrip('/')
-                _val += (' — <a href="%s" target="_blank" rel="nofollow noopener">%s</a>'
-                         % (esc(_src), esc(_dom)))
-            rows.append(('شروط المجانية', _val))
+            rows.append(('شروط المجانية', _with_src('اتقرأت في %s' % ardate(_read))))
+    elif cost == 'paid':
+        if _read:
+            rows.append(('مصدر السعر', _with_src('اتقرأ في %s' % ardate(_read))))
+        elif _src.startswith('http'):
+            rows.append(('مصدر السعر', _with_src()))
+    else:
+        if _src.startswith('http'):
+            rows.append(('مصدر التكلفة', _with_src()))
     # حقول البطاقة الستة: بتظهر **بس** لما تكون مسنودة بجملة + لينك + تاريخ.
     # القيمة اللي بلا دليل بتختفي خالص، ومش بنكتب «غير معروف» — صف بلا معنى
     # بيعلّم الزائر يتجاهل باقي الصفوف (قرار main ٢٨ ديسمبر).
