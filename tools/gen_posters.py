@@ -390,7 +390,7 @@ def build(write=True):
         path = 'fb/%s' % name
         # «render» بيخلّي تغيير كود الرسم يعيد توليد الصورة: الأرقام لوحدها
         # مش كفاية، لأن إصلاح الشبكة مش بيلمس رقم ولا تاريخ.
-        meta = {'kind': 'cover', 'date': stamp, 'render': 'cover-official-4x4',
+        meta = {'kind': 'cover', 'date': stamp, 'render': 'cover-official-17',
                 'all': any_entry['all'], 'libraries': any_entry['libraries']}
         done = current(path, meta)
         if done:

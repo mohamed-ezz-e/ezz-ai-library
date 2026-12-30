@@ -958,6 +958,123 @@ def rebuild_grid(img):
     return out
 
 
+# ---- الشبكة السبعتاشر (٣٠ ديسمبر ٢٠٢٦) -------------------------------------
+# التصميم الأصلي شايل خمس صفوف (٥٥٨..٩١٠). الستاشر بلاطة كانوا واخدين أربع صفوف
+# بارتفاع التصميم نفسه (٧٥) وباقي من الشريط ٣٨ بكسل بس — مش كفاية لبلاطة
+# «مكتبة الأدب» اللي بقت المكتبة رقم ١٧. فالارتفاع بيتقسم على خمسة صفوف بدل
+# أربعة، بنفس عرض البلاطة ونفس الفواصل: ستاشر بلاطة ٤×٤، وتحتها بلاطة الأدب
+# بعرض الشبكة كله. الرقم في النص (١٧) والشبكة (١٧) بقوا من نفس المصدر.
+G17_TOP = SRC_Y[0]                                  # ٥٥٨ — أول صف في التصميم
+G17_BOTTOM = 910                                    # آخر صف في التصميم
+G17_GAP = NEW_GAP_Y                                 # ٨
+G17_ROWS = 5                                        # ٤ صفوف + بلاطة عريضة
+G17_H = (G17_BOTTOM - G17_TOP - (G17_ROWS - 1) * G17_GAP) // G17_ROWS   # ٦٤
+LIT_KEY = 'lit'
+LIT_NAME = 'مكتبة الأدب والفكر والثقافة والإبداع'
+LIT_NOTE = '٧١ مصدرًا'
+LIT_ICON = 'assets/tile-icons/lit.png'
+
+
+def _template_at(img, w, h):
+    """قالب البلاطة من التصميم نفسه، بمقاس الشبكة الجديدة (مش ٢٧٠×٧٥ بالثابت)."""
+    tpl = img.crop(TPL_SEARCH).convert('RGB').resize((w, h), Image.LANCZOS)
+    a = np.asarray(tpl).astype('float32')
+    return tpl, _row_fill(a, 6, w - 6)
+
+
+def _png_icon(path, size):
+    """أيقونة «مكتبة الأدب» من PNG الأبيض اللي بناه make_tile_icons.
+
+    باقي الأيقونات بتتقصّ من العمل الفني، ومفيش في العمل الفني بلاطة للأدب،
+    فالأيقونة دي بتيجي من ملف مستقل — أبيض على شفاف، زي باقي الأيقونات.
+    """
+    im = Image.open(path).convert('L').resize((size, size), Image.LANCZOS)
+    alpha = np.asarray(im).astype('float32') / 255.0
+    rgb = np.full((size, size, 3), 255, dtype='float32')
+    return Image.fromarray(rgb.astype('uint8')), alpha
+
+
+def rebuild_grid17(img):
+    """كل الشبكة من قالب واحد من التصميم: ستاشر بلاطة ٤×٤ + بلاطة الأدب.
+
+    نفس منطق rebuild_grid بالظبط، الفرق الوحيد إن الارتفاع محسوب على خمسة
+    صفوف بدل أربعة، وإن الصف الأخير بلاطة واحدة بعرض الشبكة.
+    """
+    a = np.asarray(img.convert('RGB')).astype('float32')
+    W = a.shape[1]
+    band = np.zeros((BAND_BOTTOM - BAND_TOP, W, 3), dtype='float32')
+    xs = np.arange(W, dtype='float32')
+    for y in range(BAND_TOP, BAND_BOTTOM):
+        row = a[y]
+        left = row[0:12].mean(axis=0)
+        right = row[W - 12:W].mean(axis=0)
+        t = (xs / (W - 1))[:, None]
+        band[y - BAND_TOP] = left[None, :] * (1 - t) + right[None, :] * t
+    out = img.copy()
+    out.paste(Image.fromarray(band.astype('uint8')), (0, BAND_TOP))
+
+    tpl, fill = _template_at(img, NEW_W, G17_H)
+    entries = TILES + [(EARN_KEY, EARN_NAME)]
+
+    # الأيقونات كلها الأول، عشان عمود الاسم يبدأ من نفس الـx في كل بلاطة
+    icons = {}
+    icon_h = int(round(G17_H * 0.75))
+    for idx, (key, name) in enumerate(entries):
+        if key == EARN_KEY:
+            icon, alpha = coin_icon(icon_h, fill[G17_H // 2])
+        else:
+            r, p = divmod(idx, 3)
+            x0, y0 = SRC_X[p], SRC_Y[r]
+            icon, alpha = lift_icon(img, (x0 + ICON_BOX[0], y0 + ICON_BOX[1],
+                                          x0 + ICON_BOX[2], y0 + ICON_BOX[3]))
+            ih = max(1, icon_h)
+            iw = max(1, int(round(icon.width * ih / float(icon.height))))
+            if iw > icon_h:
+                iw = icon_h
+                ih = max(1, int(round(icon.height * iw / float(icon.width))))
+            icon = icon.resize((iw, ih), Image.LANCZOS)
+            alpha = np.asarray(Image.fromarray((alpha * 255).astype('uint8'))
+                               .resize((iw, ih), Image.LANCZOS)).astype('float32') / 255.0
+        icons[key] = (icon, alpha)
+
+    lit_icon, lit_alpha = _png_icon(LIT_ICON, icon_h)
+
+    left_pad = ICON_PAD_X + max(i[0].width for i in icons.values()) + 8
+    size = LABEL_SIZE
+
+    for idx, (key, name) in enumerate(entries):
+        i, j = idx % COLS, idx // COLS
+        ta = np.asarray(tpl).astype('float32').copy()
+        ta[3:G17_H - 3, 4:NEW_W - 4] = fill[3:G17_H - 3, None, :]
+        tile = Image.fromarray(np.clip(ta, 0, 255).astype('uint8'))
+        icon, alpha = icons[key]
+        im = Image.fromarray((alpha * 255).astype('uint8'))
+        tile.paste(icon, (ICON_PAD_X, (G17_H - icon.height) // 2), im)
+        write_name(tile, name, size, left_pad, key in FORCE_TWO)
+        out.paste(tile, (col_x(i), G17_TOP + j * (G17_H + G17_GAP)))
+
+    # بلاطة الأدب: بعرض الشبكة كله، تحت الأربع صفوف
+    wide_w = GRID_X1 - GRID_X0
+    wt, wfill = _template_at(img, wide_w, G17_H)
+    wa = np.asarray(wt).astype('float32').copy()
+    wa[3:G17_H - 3, 4:wide_w - 4] = wfill[3:G17_H - 3, None, :]
+    wide = Image.fromarray(np.clip(wa, 0, 255).astype('uint8'))
+    wim = Image.fromarray((lit_alpha * 255).astype('uint8'))
+    wide.paste(lit_icon, (ICON_PAD_X, (G17_H - lit_icon.height) // 2), wim)
+    write_name(wide, LIT_NAME, size, left_pad)
+    d = ImageDraw.Draw(wide)
+    nf = ImageFont.truetype(ARABIC_BOLD, size - 2)
+    nb = d.textbbox((0, 0), LIT_NOTE, font=nf)
+    d.text((left_pad + 6 - nb[0], (G17_H - (nb[3] - nb[1])) / 2 - nb[1]),
+           LIT_NOTE, font=nf, fill=(247, 198, 63))
+    wide_y = G17_TOP + 4 * (G17_H + G17_GAP)
+    out.paste(wide, (GRID_X0, wide_y))
+
+    print('grid17: %d tiles in %dx%d + wide %dx%d at y=%d (tile %dx%d)'
+          % (len(entries), COLS, 4, wide_w, G17_H, wide_y, NEW_W, G17_H))
+    return out
+
+
 def build_art(src=None):
     """The whole cover artwork, with every figure read from the data files.
 
@@ -973,7 +1090,7 @@ def build_art(src=None):
     FB = (600, 380, 1010, 556)
     img = draw_number(img, (788, 384, 950, 470), (792, 390, 946, 462), n_res, fit_box=FB)
     img = draw_number(img, (826, 472, 934, 552), (830, 480, 926, 542), n_lib, fit_box=FB)
-    img = rebuild_grid(img)
+    img = rebuild_grid17(img)
     w, h = img.size
     return img.resize((1080, round(h * 1080 / w)), Image.LANCZOS)
 
