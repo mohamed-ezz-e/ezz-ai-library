@@ -75,8 +75,24 @@ def main():
     sec = [s for s in res['sections'] if s.get('id') == slug][0]
     items = [x for x in res['resources'] if x.get('s') == slug]
     total = len(items)
-    full_free = sum(1 for x in items if (x.get('f') or '') == 'مجاني بالكامل')
-    tier_free = sum(1 for x in items if (x.get('f') or '') == 'خطة مجانية')
+
+    # التكلفة من canonical.json مش من resources.json (٣٠ ديسمبر ٢٠٢٦).
+    # resources.json الـmeta بتاعته متأخرة (٢٨ ديسمبر)، فالكارت كان بيطبع أرقام
+    # قديمة: البحث العلمي ٣٧/١٦ والموقع بيقول ٣٩/١٨. الصورة أصعب مكان تتصلح
+    # فيه غلطة رقم، لأنها بتوصل للناس في الفيد وهي متولّدة.
+    # العضوية من views.library (s = الـslug) والتكلفة من views.catalog.cost —
+    # نفس اللي الموقع بيقرا منه.
+    can = json.load(open(os.path.join(ROOT, 'data', 'canonical.json'), encoding='utf-8'))
+    lib = [e for e in can['entries']
+           if ((e.get('views') or {}).get('library') or {}).get('s') == slug]
+    if lib:
+        costs = [(((e.get('views') or {}).get('catalog') or {}).get('cost') or '') for e in lib]
+        total = len(lib)
+        full_free = sum(1 for c_ in costs if c_ == 'free')
+        tier_free = sum(1 for c_ in costs if c_ == 'free_partial')
+    else:
+        full_free = sum(1 for x in items if (x.get('f') or '') == 'مجاني بالكامل')
+        tier_free = sum(1 for x in items if (x.get('f') or '') == 'خطة مجانية')
     subs = [arabize(s['title']) for s in sec.get('subs') or []]
     as_of = json.load(open(os.path.join(ROOT, 'data', 'stats.json'), encoding='utf-8')).get('as_of')
 
@@ -117,7 +133,9 @@ def main():
         y += 76
 
     d.line([(120, 1176), (W - 120, 1176)], fill=GOLD, width=2)
-    center_lat(d, 1198, 'ezz-library.pages.dev/templates', f_lat(42), GOLD_LIGHT)
+    # اللينك من القسم نفسه — قبل كده كان مكتوب /templates على كل كارت،
+    # فكارت البحث العلمي كان بيطبع لينك مكتبة القوالب.
+    center_lat(d, 1198, 'ezz-library.pages.dev/%s' % slug, f_lat(42), GOLD_LIGHT)
     center_ar(d, 1258, 'أرقام المكتبة بتاريخ %s' % ar_date(as_of), f_ar(26), MUTED)
 
     os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
