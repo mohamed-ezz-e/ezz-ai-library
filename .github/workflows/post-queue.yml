@@ -178,7 +178,12 @@ jobs:
           # الملفات اللي بتتغيّر بطبيعتها في كل تشغيل مستثناة.
           dirty=$(git status --porcelain | sed -E 's/^.{3}//' | grep -vxE 'build-id.txt|feed\.xml|facebook-feed\.xml|data/post_log\.jsonl' || true)
           if [ -n "$dirty" ]; then
-            echo "::error::الشجرة مش نضيفة — مش هنشر تعديلات مش متكومتة:"; printf '%s\n' "$dirty" | head -15
+            # الملفات نفسها بتطلع annotations — اللوج محتاج توكن، والسبب لازم يبان
+            # من غير ما حد يفتحه (٣١ ديسمبر: الخطوة ١٣ فشلت واللوج مقروءش).
+            while IFS= read -r f; do
+              [ -n "$f" ] && echo "::error title=Dirty::$f"
+            done < <(printf '%s\n' "$dirty" | head -15)
+            echo "::error::الشجرة مش نضيفة — مش هنشر تعديلات مش متكومتة (الأسماء فوق)."
             exit 1
           fi
           npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=false
