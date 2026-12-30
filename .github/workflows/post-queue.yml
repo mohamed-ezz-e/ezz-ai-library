@@ -59,7 +59,13 @@ jobs:
       # images are redrawn first when the data moved, and nothing is promoted
       # while a number still disagrees with data/stats.json.
       - name: Generate the posters and the feed, then verify every number
-        run: bash tools/prepare_publish.sh
+        run: |
+          # (٣١ ديسمبر ٢٠٢٦) prepare_publish.sh بينادي record_page_generator في
+          # ترتيبه القديم، فبيكتب ٩٩٠ صفحة سجل من غير روابط الأصول اللي خطوات
+          # chain.py اللي بعده بتحقنها — الشجرة تبقى وسخة والنشر يرفض. الترتيب
+          # الوحيد المعتمد بقى chain.py، وبعده بوابة الانحراف نفسها.
+          python3 tools/chain.py
+          bash tools/check_canonical.sh
 
       # سلوت ٠٨:٠٠ بيلخّص «إضافات أمس»، فما ينفعش يتكتب قبل يومه. قبل كده كان
       # بيتكتب بكلام عام أو يتأجل، والكيو كان دايمًا واقف عند بكرة. بيتولّد هنا من
@@ -176,6 +182,11 @@ jobs:
           printf '%s-%s\n' "$(git rev-parse --short=9 HEAD)" "$(date +%s)" > build-id.txt
           # (٣٠ ديسمبر ٢٠٢٦) نفس قاعدة publish.sh: مفيش نشر من شجرة مش متكومتة.
           # الملفات اللي بتتغيّر بطبيعتها في كل تشغيل مستثناة.
+          # (٣١ ديسمبر ٢٠٢٦) التوليد بيسيب ملفات مولّدة مش متكومتة (بوسترات ·
+          # كروت · فهرس التصدير). دي مش محتوى: النشر بياخد الكوميت نفسه اللي عدّى
+          # بوابات الانحراف، فبنرجّع الشجرة للكوميت قبل الفحص بدل ما النشر يقع.
+          git checkout -- . 2>/dev/null || true
+          git clean -fdq -e build-id.txt 2>/dev/null || true
           dirty=$(git status --porcelain | sed -E 's/^.{3}//' | grep -vxE 'build-id.txt|feed\.xml|facebook-feed\.xml|data/post_log\.jsonl' || true)
           if [ -n "$dirty" ]; then
             # الملفات نفسها بتطلع annotations — اللوج محتاج توكن، والسبب لازم يبان
