@@ -85,6 +85,7 @@ head = re.sub(r'<title>[^<]*</title>', '<title>مسارات التعلم — م�
 
 body = ['<main id="main">', CSS]
 body.append('<section class="block paths-intro"><div class="wrap"><div class="sec-head sec-head--home"><div>'
+            '<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">مسارات التعلم — مكتبة عز للذكاء الاصطناعي</h1>'
             '<h2>مسارات التعلم<span>Learning paths</span></h2>'
             '<p>مسارات مرتّبة خطوة بخطوة، كل خطوة مورد حقيقي من سجلات المكتبة — مش قائمة روابط.</p>'
             '</div></div></div></section>')
