@@ -73,6 +73,20 @@ def section_name(slug):
     return slug
 
 
+def changelog_counts():
+    """عدد الإضافات لكل يوم من data/changelog.json (مصدر كابشن «إضافات أمس»)."""
+    try:
+        d = load(ROOT + '/data/changelog.json')
+    except OSError:
+        return {}
+    days = d if isinstance(d, list) else (d.get('days') or d.get('entries') or [])
+    out = {}
+    for day in days:
+        if isinstance(day, dict) and day.get('date'):
+            out[day['date']] = day.get('count') or len(day.get('items') or [])
+    return out
+
+
 def opps_numbers():
     kinds = {}
     for path in sorted(glob.glob(ROOT + '/opps/assets/data/opps-*.json')):
@@ -112,8 +126,20 @@ def main():
         # one pass over every «N مورد» claim: the library total, a section, or a
         # bare «✅ N مورد.» line. A claim the tool cannot judge is a failure, not a
         # silent pass - a number that reaches a public post must be measured.
+        # «إضافات أمس (YYYY-MM-DD) — N مورد»: الرقم ده عدد إضافات اليوم، مش
+        # إجمالي المكتبة (٣٠ ديسمبر ٢٠٢٦ — الكابشن اليومي كان بيفشل البوابة).
+        add = re.search(r'إضافات أمس \((\d{4}-\d{2}-\d{2})\)\s*[—\-–]\s*' + NUM + r'\s*مورد', text)
+        if add:
+            day, num = add.group(1), add.group(2)
+            want = changelog_counts().get(day)
+            if want is None:
+                sp.append((title, 'إضافات يوم %s مش في changelog' % day, num, '-'))
+            elif ar2int(num) != want:
+                sp.append((title, 'إضافات %s' % day, num, want))
         for m in re.finditer(NUM + r'\s*مورد(?:ًا)?(?: موثقًا)?', text):
             num = m.group(1)
+            if 'إضافات أمس' in text[max(0, m.start() - 40):m.start()]:
+                continue          # اتحسب في القاعدة اللي فوق
             tail = text[m.end():m.end() + 60]
             if re.match(r'\s*في\s*[٠-٩0-9]+\s*تصنيف', tail):
                 # (٣٠ ديسمبر) الكابشن الإسلامي: «١٢٨ مورد في ٢٠ تصنيف». الرقم ده
@@ -132,6 +158,9 @@ def main():
                             sp.append((title, 'تصنيف (قسم غير معروف %s)' % (slug or '؟'), mm.group(1), '-'))
                         elif ar2int(mm.group(1)) != wsub:
                             sp.append((title, 'تصنيف في %s' % section_name(slug), mm.group(1), wsub))
+            elif re.match(r'\s*المكتبة كلها', tail):
+                if ar2int(num) != lib['resources']:
+                    sp.append((title, 'المكتبة كلها', num, lib['resources']))
             elif re.match(r'\s*في مكتبة عز كلها', tail):
                 if ar2int(num) != lib['resources']:
                     sp.append((title, 'مورد في المكتبة كلها', num, lib['resources']))
