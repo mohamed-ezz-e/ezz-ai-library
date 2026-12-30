@@ -388,7 +388,9 @@ def build(write=True):
         if not os.path.exists(src):
             continue
         path = 'fb/%s' % name
-        meta = {'kind': 'cover', 'date': stamp,
+        # «render» بيخلّي تغيير كود الرسم يعيد توليد الصورة: الأرقام لوحدها
+        # مش كفاية، لأن إصلاح الشبكة مش بيلمس رقم ولا تاريخ.
+        meta = {'kind': 'cover', 'date': stamp, 'render': 'cover-official-4x4',
                 'all': any_entry['all'], 'libraries': any_entry['libraries']}
         done = current(path, meta)
         if done:
@@ -403,6 +405,15 @@ def build(write=True):
             # the rebuilt cover: 4x4 grid and figures straight from the data
             import cover_official
             art = cover_official.build_art()
+        elif name == 'cover-655-2026-12-21.jpg':
+            # (٣٠ ديسمبر ٢٠٢٦) الغلاف ده نفس تصميم الغلاف الرسمي بالظبط
+            # (١١٧٠×١٢٨٠ · ٣ أعمدة × ٥ صفوف) — بس كان بيروح على
+            # poster_grid.compose المصمّم لبوستر ١٠٨٠×١٦٢٠، فالشبكة كانت
+            # بتتقطع من صف الأيقونات والكروت، والأرقام ٧٠٠/١٦ تفضل محروقة
+            # في الرسم. بقى يمشي على نفس مولّد الغلاف الرسمي: أرقام من
+            # data/stats.json وشبكة ٤×٤ مرسومة من قالب التصميم نفسه.
+            import cover_official
+            art = cover_official.build_art(src=src)
         else:
             art = poster_grid.compose(img)
         if write:

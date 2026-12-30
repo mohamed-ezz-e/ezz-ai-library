@@ -958,13 +958,18 @@ def rebuild_grid(img):
     return out
 
 
-def build_art():
-    """The whole cover artwork, with every figure read from the data files."""
+def build_art(src=None):
+    """The whole cover artwork, with every figure read from the data files.
+
+    `src` lets another base with the same design (cover-655) go through the same
+    builder: its geometry is identical (1170x1280, three pill columns by five
+    rows), only the baked figures differ.
+    """
     import json
     stats = json.load(open('data/stats.json', encoding='utf-8'))
     n_lib = str(stats['libraries']['count'])
     n_res = str(stats['libraries']['resources'])
-    img = Image.open(SRC).convert('RGB')
+    img = Image.open(src or SRC).convert('RGB')
     FB = (600, 380, 1010, 556)
     img = draw_number(img, (788, 384, 950, 470), (792, 390, 946, 462), n_res, fit_box=FB)
     img = draw_number(img, (826, 472, 934, 552), (830, 480, 926, 542), n_lib, fit_box=FB)
