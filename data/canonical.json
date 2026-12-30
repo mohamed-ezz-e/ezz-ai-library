@@ -3647,7 +3647,7 @@
      "source_url": "https://notebooklm.google.com",
      "license": "external-link",
      "reviewed_by": "legacy-batch",
-     "evidence_checked": "2026-12-27",
+     "evidence_checked": "2026-12-30",
      "tier_kind": "unknown",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "no_price_listed",
@@ -3955,7 +3955,7 @@
      "source_url": "https://aistudio.google.com",
      "license": "external-link",
      "reviewed_by": "legacy-batch",
-     "evidence_checked": "2026-12-27",
+     "evidence_checked": "2026-12-30",
      "tier_kind": "unknown",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "no_price_listed",
@@ -4181,7 +4181,7 @@
      "source_url": "https://claude.ai",
      "license": "external-link",
      "reviewed_by": "legacy-batch",
-     "evidence_checked": "2026-12-27",
+     "evidence_checked": "2026-12-30",
      "evidence_status": "204",
      "evidence_weak": "204",
      "tier_kind": "unknown",
@@ -4971,7 +4971,7 @@
      "license": "external-link",
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
-     "evidence_checked": "2026-12-27",
+     "evidence_checked": "2026-12-30",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "evidence_status": "204",
      "evidence_weak": "204",
@@ -7866,7 +7866,7 @@
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "evidence_checked": "2026-12-27",
+     "evidence_checked": "2026-12-30",
      "cost_class": "no_price_listed",
      "cost_source": "https://lahajati.ai/",
      "cost_checked": "2026-12-28",
@@ -8905,7 +8905,7 @@
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "evidence_checked": "2026-12-27",
+     "evidence_checked": "2026-12-30",
      "evidence_status": "202",
      "evidence_weak": "202",
      "cost_class": "no_price_listed",
@@ -9060,7 +9060,7 @@
      "reviewed_by": "legacy-batch",
      "tier_kind": "unknown",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "evidence_checked": "2026-12-27",
+     "evidence_checked": "2026-12-30",
      "evidence_status": "202",
      "evidence_weak": "202",
      "cost_class": "no_price_listed",
@@ -11248,7 +11248,7 @@
      "tier_kind": "unknown",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "unknown",
-     "evidence_checked": "2026-12-27",
+     "evidence_checked": "2026-12-30",
      "evidence_status": "204",
      "evidence_weak": "204",
      "card_required": "unknown",
@@ -11464,7 +11464,7 @@
      "tier_kind": "unknown",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "unknown",
-     "evidence_checked": "2026-12-27",
+     "evidence_checked": "2026-12-30",
      "evidence_status": "204",
      "evidence_weak": "204",
      "card_required": "unknown",
@@ -11534,10 +11534,13 @@
      "tier_kind": "unknown",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "unknown",
-     "evidence_checked": "2026-12-27",
+     "evidence_checked": "2026-12-30",
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "evidence_url": "https://web.archive.org/web/20261227095436/https://css-tricks.com/",
+     "evidence_date": "2026-12-27",
+     "evidence_status": "200"
     },
     "library": {
      "id": "css-tricks-com",
@@ -11553,7 +11556,9 @@
      "r": false,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "arch": "https://web.archive.org/web/20261227095436/https://css-tricks.com/",
+     "arch_at": "2026-12-27"
     }
    },
    "links": [
@@ -11748,10 +11753,12 @@
      "tier_kind": "unknown",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "unknown",
-     "evidence_checked": "2026-12-27",
+     "evidence_checked": "2026-12-30",
      "card_required": "unknown",
      "cost_state": "U",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "evidence_status": "204",
+     "evidence_weak": "204"
     },
     "library": {
      "id": "codepen-io",
@@ -11818,7 +11825,11 @@
      "cost_class": "unknown",
      "card_required": "unknown",
      "cost_state": "U",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "evidence_checked": "2026-12-30",
+     "evidence_url": "https://web.archive.org/web/20261228145822/https://www.netlify.com/",
+     "evidence_date": "2026-12-28",
+     "evidence_status": "200"
     },
     "library": {
      "id": "netlify-com",
@@ -11834,7 +11845,9 @@
      "r": true,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "arch": "https://web.archive.org/web/20261228145822/https://www.netlify.com/",
+     "arch_at": "2026-12-28"
     }
    },
    "links": [
@@ -11885,7 +11898,11 @@
      "cost_class": "unknown",
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "evidence_checked": "2026-12-30",
+     "evidence_url": "https://web.archive.org/web/20261224010529/https://web.dev/",
+     "evidence_date": "2026-12-24",
+     "evidence_status": "200"
     },
     "library": {
      "id": "web-dev",
@@ -11901,7 +11918,9 @@
      "r": false,
      "v": "2026-12-15",
      "st": "تم التحقق",
-     "hot": false
+     "hot": false,
+     "arch": "https://web.archive.org/web/20261224010529/https://web.dev/",
+     "arch_at": "2026-12-24"
     }
    },
    "links": [
@@ -46175,10 +46194,13 @@
      "cost_class": "no_price_listed",
      "cost_reason": "غير معلن — الصفحة اتقرت بتاريخ 2026-12-27 ومفيش فيها سعر مكتوب",
      "cost_checked": "2026-12-27",
-     "evidence_checked": "2026-12-28",
+     "evidence_checked": "2026-12-30",
      "card_required": "unknown",
      "cost_state": "U",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "evidence_url": "https://web.archive.org/web/20261229221737/https://link.springer.com/?",
+     "evidence_date": "2026-12-29",
+     "evidence_status": "200"
     }
    },
    "links": [
@@ -81065,7 +81087,7 @@
      "source_url": "https://github.com/greensock/GSAP",
      "license": "unrecorded",
      "reviewed_by": "legacy-batch",
-     "license_checked": "2026-12-25",
+     "license_checked": "2026-12-30",
      "tier_kind": "unknown",
      "license_note": "مستودع GitHub من غير ملف رخصة معلن — اتفحص من المصدر بتاريخ 2026-12-25",
      "cost_class": "unknown",
@@ -82191,7 +82213,7 @@
      "source_url": "https://github.com/remotion-dev/skills",
      "license": "unrecorded",
      "reviewed_by": "legacy-batch",
-     "license_checked": "2026-12-25",
+     "license_checked": "2026-12-30",
      "tier_kind": "unknown",
      "license_note": "مستودع GitHub من غير ملف رخصة معلن — اتفحص من المصدر بتاريخ 2026-12-25",
      "cost_class": "unknown",
