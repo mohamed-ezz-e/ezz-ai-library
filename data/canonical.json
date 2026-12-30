@@ -14400,7 +14400,10 @@
      "cost_class": "unknown",
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "cost_evidence": "DeepFilterNet is free and open source",
+     "cost_checked": "2026-12-30",
+     "cost_source": "https://github.com/Rikorose/DeepFilterNet"
     },
     "library": {
      "id": "github-com-Rikorose-DeepFilterNet",
@@ -15064,13 +15067,15 @@
      "tier_kind": "unknown",
      "cost_class": "open_source",
      "cost_class_evidence": null,
-     "cost_evidence": null,
+     "cost_evidence": "The free tier includes LangBot Models so you do not need your own API key",
      "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
      "license_url": "https://github.com/langbot-app/LangBot/blob/master/LICENSE",
      "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: Apache-2.0 — ملف الترخيص: https://github.com/langbot-app/LangBot/blob/master/LICENSE",
      "card_required": "unknown",
      "cost_state": "E",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "cost_checked": "2026-12-30",
+     "cost_source": "https://github.com/langbot-app/LangBot"
     },
     "library": {
      "id": "github-com-langbot-app-LangBot",
@@ -16071,7 +16076,9 @@
      "cost_class": "unknown",
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "cost_evidence": "Free to use, open to contribute.",
+     "cost_checked": "2026-12-30"
     },
     "library": {
      "id": "freecad-org",
@@ -17358,11 +17365,13 @@
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
      "cost_class": "free_signup",
      "cost_class_evidence": null,
-     "cost_evidence": null,
+     "cost_evidence": "It's also why the Academy is 100% free.",
      "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
      "card_required": "unknown",
      "cost_state": "C",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "cost_checked": "2026-12-30",
+     "cost_source": "https://portswigger.net/web-security"
     }
    },
    "links": [
@@ -19160,7 +19169,9 @@
      "cost_class": "unknown",
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "cost_evidence": "AnkiDroid for Android is free and developed by contributors.",
+     "cost_checked": "2026-12-30"
     },
     "library": {
      "id": "apps-ankiweb-net",
@@ -20056,7 +20067,10 @@
      "cost_class": "unknown",
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "cost_evidence": "رواق مجاني",
+     "cost_checked": "2026-12-30",
+     "cost_source": "https://www.rwaq.org"
     },
     "library": {
      "id": "rwaq-org",
@@ -20270,7 +20284,10 @@
      "cost_class": "unknown",
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28"
+     "recheck_by": "2027-03-28",
+     "cost_evidence": "Learn critical skills free of charge Including AI, digital skills, and core business concepts.",
+     "cost_checked": "2026-12-30",
+     "cost_source": "https://www.life-global.org"
     },
     "library": {
      "id": "life-global-org",
