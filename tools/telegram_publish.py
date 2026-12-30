@@ -132,8 +132,20 @@ def caption_for(slot):
 
 def full_text(slot):
     """The post text exactly as queued, which already carries the group line and
-    the site link. Never re-typed here."""
-    return (slot.get('description') or '').strip()
+    the site link. Never re-typed here.
+
+    (٣٠ ديسمبر ٢٠٢٦) لو النص بيبدأ بنفس عنوان البوست، العنوان بيتشال من أول
+    الرسالة التانية: البوست بيطلع رسالتين — صورة بكابشن (العنوان + اللينك)
+    وبعدها النص. قبل كده العنوان كان بيظهر مرتين ورا بعض بفارق ثانية، وده
+    اللي القارئ شافه على (١/٥) — مش إرسال مكرر، بس عنوان مكرر.
+    """
+    text = (slot.get('description') or '').strip()
+    title = (slot.get('title') or '').strip()
+    if title and text.startswith(title):
+        rest = text[len(title):].lstrip('\n').strip()
+        if rest:
+            return rest
+    return text
 
 
 def chunks(text, limit=MESSAGE_LIMIT):
