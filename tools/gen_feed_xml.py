@@ -91,8 +91,8 @@ def content_html(it):
 items.sort(key=lambda x: (x['date'], x['title']), reverse=True)
 items = items[:LIMIT]
 
-now = datetime.now(timezone.utc).strftime('%a, %d %b %Y %H:%M:%S +0000')
 latest = items[0]['date'] if items else '2026-12-15'
+now = iso_to_rfc(latest)  # ثابت: آخر تاريخ في البيانات، مش ساعة التشغيل
 
 parts = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
