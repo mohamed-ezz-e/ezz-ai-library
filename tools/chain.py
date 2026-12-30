@@ -21,6 +21,10 @@ STEPS = [
     ['python3', 'tools/link_archive_evidence.py', '.'],
     ['python3', 'tools/link_archive_evidence.py', '.', '--check'],
     ['python3', 'tools/gen_views.py', '.'],
+    # (٣٠ ديسمبر ٢٠٢٦) سطر «آخر فحص للروابط» كان مكتوب بالإيد في library_shell.json
+    # وبيقادم بصمت (/life كانت بتطبع ٢٥ ديسمبر والداتا ٢٩). بيتحسب من الداتا قبل
+    # build_stats (اللي بيقراه) وقبل unify_library_shell (اللي بيكتبه في الهيرو).
+    ['python3', 'tools/sync_library_check_dates.py'],
     ['python3', 'tools/build_stats.py', '.'],
     ['python3', 'tools/apply_stats.py', '.'],
     ['python3', 'tools/sync_numbers.py', '.'],
@@ -83,6 +87,7 @@ STEPS = [
     # توحيد هوية المكتبات لازم بعد كل مولّد (gen_life/gen_islamic بيعيدوا بناء
     # صفحاتهم من قوالب قديمة: هيرو مختلف، شريط ١١ عنصر بدل ١٤، ومفيش سطر تاريخ).
     ['python3', 'tools/unify_library_shell.py'],
+    ['python3', 'tools/sync_library_check_dates.py', '--check'],
     ['python3', 'tools/apply_hero_images.py', '.'],
     # طبقة الهوية ٣.٠: نفس سبب hero-images — المولّدات بتعيد بناء الصفحات من
     # غير الرابط، فمن غير الخطوة دي أي run للـchain بيرجّع الهوية القديمة.

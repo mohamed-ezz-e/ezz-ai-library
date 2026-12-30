@@ -25,6 +25,30 @@ def articles(html, cls='rec src'):
     return len(re.findall(r'<article[^>]*class="%s"' % cls, html))
 
 
+
+_AR_MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ابريل': 4, 'مايو': 5,
+              'يونيو': 6, 'يوليو': 7, 'أغسطس': 8, 'اغسطس': 8, 'سبتمبر': 9,
+              'أكتوبر': 10, 'اكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
+_TO_AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def _newest_check(values):
+    """أحدث تاريخ فحص بين قيم نصية زي «27 ديسمبر 2026» — بلا اعتماد على الترتيب."""
+    best, best_key = None, None
+    for v in values:
+        m = re.match(r'(\d{1,2})\s+(\S+)\s+(\d{4})', v or '')
+        if not m:
+            continue
+        mon = _AR_MONTHS.get(m.group(2))
+        if not mon:
+            continue
+        key = (int(m.group(3)), mon, int(m.group(1)))
+        if best_key is None or key > best_key:
+            best, best_key = v, key
+    if best is None:
+        return values[0] if values else ''
+    return best.translate(_TO_AR)
+
 def main(root):
     os.chdir(root)
     canon = json.load(open(CANON, encoding='utf-8'))
@@ -335,11 +359,14 @@ def main(root):
                     path = _dir + '/index.html'
             slug = 'core' if '/' not in path else path.split('/')[0]
             # أرقام عربية: «27 ديسمبر 2026» كانت تظهر «2026 ديسمبر 27» في الـbidi
-            _d = m.group(1).strip().translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
-            checks.setdefault(slug, _d)
+            _d = m.group(1).strip()
+            # (٣٠ ديسمبر ٢٠٢٦) `setdefault` كان بيخلّي **أول مكتبة** تكسب، فالقيمة
+            # كانت دالة على ترتيب الوصول مش على الداتا. بنجمع كل القيم لكل slug
+            # وبعدين ناخد الأحدث — دالة على مجموعة محددة، ومستقلة عن الترتيب.
+            checks.setdefault(slug, []).append(_d)
         if checks:
-            checks['note_ar'] = 'تاريخ آخر فحص للروابط، بصيغة موحّدة (أرقام عربية).'
-            out['library_checks'] = checks
+            out['library_checks'] = {k: _newest_check(v) for k, v in checks.items()}
+            out['library_checks']['note_ar'] = 'تاريخ آخر فحص للروابط، بصيغة موحّدة (أرقام عربية).'
     except FileNotFoundError:
         pass
 
