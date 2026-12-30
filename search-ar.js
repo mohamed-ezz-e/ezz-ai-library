@@ -43,7 +43,10 @@
     if (word === qt) return 4;
     if (word.indexOf(qt) === 0) return 3;
     if (word.indexOf(qt) > -1) return 2;
-    if (qt.length >= 4 && withinOneEdit(qt, word)) return 1;
+    // (٣٠ ديسمبر ٢٠٢٦) «معاش» كانت بتطابق «معاك» و«معاه»: فرق حرف واحد مسموح
+    // للكلمات ٤ حروف وأكتر، والكلمتين التلاتة ٤ حروف. القاعدة بقت: فرق الحرف
+    // للكلمات ٥ حروف وأكتر بس؛ الأقصر مطابقة وبادئة.
+    if (qt.length >= 5 && withinOneEdit(qt, word)) return 1;
     return 0;
   }
 
