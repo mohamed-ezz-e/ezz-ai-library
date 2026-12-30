@@ -43,8 +43,67 @@ MANUAL = [
           # مجلد /law/ القديم اتشال ٢٩ ديسمبر (كان بيدّي ٢٢ صفحة بلا JSON-LD و١٢ عنوان
           # مكرر «انتقلت الصفحة»). كل مساراته بتروح على /laws/ — بما فيها الروابط
           # القديمة اللي لسه في صفحات المصادر.
+          # (٣٠ ديسمبر ٢٠٢٦) القواعد دي كانت بتودّي كل /law/<slug> على /laws/
+          # العام — تحويل شغال بس الوجهة غلط. كل صفحة ليها نسخة في /laws/<slug>/
+          # بترد ٢٠٠، فالقاعدة المحددة بتودّي على صفحتها، والـwildcard يفضل
+          # آخر سطر كـfallback لأي مسار مش معروف.
           ('/law/', '/laws/'),
           ('/law/*', '/laws/')]
+
+# المسارات الـ٣٥ اللي المسؤول التقني أكدها من اللايف ٣٠ ديسمبر ٢٠٢٦
+# (كلها ٢٠٠ على صفحتها في /laws/<slug>/). القايمة دي هي المصدر،
+# وبتتقاطع مع المجلدات الموجودة فعلًا وقت البناء.
+LAW_DIR = os.path.join(ROOT, 'laws')
+LAW_SLUGS = [
+    'building',
+    'buildingreg',
+    'child',
+    'childreg',
+    'civil',
+    'civilreg',
+    'customs',
+    'customsreg',
+    'disability',
+    'disabilityreg',
+    'finance',
+    'financereg',
+    'incometax',
+    'incometaxreg',
+    'insurance',
+    'insurancereg',
+    'labour',
+    'labourdecrees',
+    'local',
+    'localreg',
+    'ngo',
+    'ngoreg',
+    'procurement',
+    'procurementreg',
+    'propertytax',
+    'propertytaxreg',
+    'publicshops',
+    'shopsreg',
+    'social',
+    'socialdecrees',
+    'socialer',
+    'taxproc',
+    'taxprocreg',
+    'vat',
+    'vatreg',
+]
+
+
+def law_specific():
+    """(المصدر، الوجهة) لكل صفحة قانون لها مجلد حقيقي في /laws/."""
+    if not os.path.isdir(LAW_DIR):
+        return []
+    out = []
+    for name in LAW_SLUGS:
+        if not os.path.isdir(os.path.join(LAW_DIR, name)):
+            continue
+        out.append(('/law/%s.html' % name, '/laws/%s/' % name))
+        out.append(('/law/%s' % name, '/laws/%s/' % name))
+    return out
 
 
 def build():
@@ -60,7 +119,7 @@ def build():
             continue
         seen.add(src)
         rules.append('%s %s 301' % (src, dst))
-    for src, dst in MANUAL:
+    for src, dst in law_specific() + MANUAL:
         if src not in seen:
             seen.add(src)
             rules.append('%s %s 301' % (src, dst))
