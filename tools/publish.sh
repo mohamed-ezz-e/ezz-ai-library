@@ -69,6 +69,20 @@ if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
     exit 1
   fi
 fi
+# (٣٠ ديسمبر ٢٠٢٦) التوكن الموجود مش معناه توكن شغّال: ملف الـvault ضاع مع إعادة
+# تشغيل الصندوق، وتوكن منتهي أو بلا صلاحية Pages بيرجع 401/403 بعد ما البوابة تاخد
+# ٥ دقايق. بنتحقق منه الأول — نداء واحد، ومفيش أي سر بيطلع في المخرجات.
+TOKEN_CODE=$(curl -s -o /tmp/cf-verify.json -w '%{http_code}' \
+  -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+  "https://api.cloudflare.com/client/v4/user/tokens/verify" || echo 000)
+if [ "$TOKEN_CODE" != "200" ]; then
+  echo "✗ توكن كلاودفلير مش صالح (HTTP $TOKEN_CODE) — مش هنشر."
+  head -c 300 /tmp/cf-verify.json 2>/dev/null || true
+  echo
+  exit 1
+fi
+echo "✓ توكن كلاودفلير صالح"
+
 export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-69ae85861091a430075bed630a3a551b}"
 
 echo "== نشر على ezz-library (branch main) =="
