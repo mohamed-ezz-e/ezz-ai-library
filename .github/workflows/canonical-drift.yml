@@ -56,7 +56,12 @@ jobs:
           set -o pipefail
           bash tools/check_canonical.sh 2>&1 | tee /tmp/drift.log
           if [ "${PIPESTATUS[0]}" -ne 0 ]; then
-            echo "::error title=Drift::tools/check_canonical.sh reported drift - see the FAIL/STALE lines above."
+            # اللوج محتاج توكن، الـannotations لأ — فبنطلع سطور الفشل نفسها هنا
+            # عشان أي حد يشوف السبب من غير ما يفتح اللوج (٣١ ديسمبر).
+            while IFS= read -r line; do
+              echo "::error title=Drift::${line}"
+            done < <(grep -E '^(FAIL|STALE)' /tmp/drift.log | head -10)
+            echo "::error title=Drift::tools/check_canonical.sh reported drift - the FAIL/STALE lines are in the annotations above."
             exit 1
           fi
 
