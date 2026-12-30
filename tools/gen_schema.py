@@ -44,7 +44,7 @@ EXPLICIT = {
     'catalog/': 'CollectionPage', 'laws/': 'CollectionPage',
     'management/leadership': 'CollectionPage', 'marketing/services': 'CollectionPage',
     'about': 'AboutPage', 'team': 'AboutPage',
-    'why': 'WebPage', 'numbers': 'WebPage', 'privacy': 'WebPage', 'terms': 'WebPage',
+    'why': 'WebPage', 'numbers': 'WebPage', 'status': 'WebPage', 'privacy': 'WebPage', 'terms': 'WebPage',
     'data-deletion': 'WebPage', 'report': 'WebPage',
     'guide': 'Article', 'team-work': 'Article', 'catalog/about': 'Article',
     'tasks': 'CollectionPage',

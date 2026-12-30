@@ -96,8 +96,17 @@ def build():
     head = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + URL + m.group(2), head, count=1)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + title + m.group(2), head, count=1)
     head = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), head, count=1)
-    # شيل أي JSON-LD قديم جاي من القالب؛ gen_schema بيضيف بلوك الصفحة الصح
+    # شيل أي JSON-LD قديم جاي من القالب، وبعدين اكتب بلوك الصفحة بنفسه بعد
+    # العلامة اللي gen_schema بيدور عليها، عشان الصفحة تفضل مفهومة لجوجل.
     head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
+    # بلوك الـJSON-LD بيتكتب بـgen_schema (المصدر الوحيد لأنواع الصفحات)، فلو
+    # الصفحة موجودة عندنا بننقل بلوكها زي ما هو بدل ما نولّد بلوك تاني بيختلف عنه
+    # ويخلّي بوابة gen_schema --check تفشل.
+    if os.path.exists(OUT):
+        cur = open(OUT, encoding='utf-8').read()
+        m = re.search(r'<!-- ezz-schema --><script type="application/ld\+json">.*?</script>', cur, flags=re.S)
+        if m:
+            head = head.replace('<!-- ezz-schema -->', m.group(0), 1)
 
     return head + main + tail
 
