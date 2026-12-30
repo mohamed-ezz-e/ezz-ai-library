@@ -1,0 +1,40 @@
+name: Commit trailer (Owner / Item)
+
+# مواصفة main المعتمدة ٣٠ ديسمبر ٢٠٢٦: كل كوميت على main لازم يقول مين مسؤوله
+# (`Owner:`) وأي بند في الخطة (`Item:`)، في جسم الرسالة.
+#
+# المرحلة ١ — تحذير من التطبيق لحد ١ يناير ٢٠٢٧.
+# المرحلة ٢ — فشل إجباري من ٢ يناير ٢٠٢٧.
+#
+# الفحص ده **مش** جزء من prepare_publish.sh: النشر مالوش علاقة بنظافة تاريخ
+# الكوميتات، وربطه بالبوابة كان هيوقف نشر سليم بسبب كوميت قديم بلا وسم.
+#
+# بيشتغل على اللي اتدفع فعلًا (github.event.before..sha)، ومش على فرع غير main.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: commit-trailer
+  cancel-in-progress: false
+
+jobs:
+  trailer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check Owner / Item on the pushed commits
+        run: |
+          before='${{ github.event.before }}'
+          sha='${{ github.sha }}'
+          if [ -z "${before}" ] || [ "${before}" = "0000000000000000000000000000000000000000" ]; then
+            echo "أول push على الفرع — بفحص آخر كوميت بس"
+            python3 tools/check_commit_trailer.py
+          else
+            python3 tools/check_commit_trailer.py --range "${before}..${sha}"
+          fi
