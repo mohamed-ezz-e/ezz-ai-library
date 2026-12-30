@@ -120,6 +120,40 @@ if [ "$LIVE_ID" != "$BUILD_ID" ]; then
   echo "✗ اللايف بيرجّع بصمة «$LIVE_ID» والمرفوع «$BUILD_ID» — الإنتاج مش على البيلد الجديد."
   exit 1
 fi
+# (٣٠ ديسمبر ٢٠٢٦) بصمة البيلد بتثبت إن النشرة اتسجلت، مش إن محتواها وصل: النشر
+# رجع success والدومين فضل بيخدم فيد ٢١ عنصر بينما الريبو ٢٢. البوابة دي تقارن
+# محتوى الملفات الحتمية على اللايف بالريبو، وتفشل على أي اختلاف.
+echo "== بوابة المطابقة: اللايف لازم يطابق الريبو =="
+MISMATCH=0
+for f in catalog/data/catalog.json data/stats.json data/sa-index.json; do
+  want=$(sha256sum "$f" | cut -d' ' -f1)
+  got=""
+  for i in $(seq 1 6); do
+    got=$(curl -s -H 'Cache-Control: no-cache' "https://ezz-library.pages.dev/$f?cb=$(date +%s%N)$RANDOM" | sha256sum | cut -d' ' -f1)
+    if [ "$got" = "$want" ]; then break; fi
+    sleep 5
+  done
+  if [ "$got" = "$want" ]; then
+    echo "  ✓ $f"
+  else
+    echo "  ✗ $f — الريبو $want · اللايف $got"
+    MISMATCH=1
+  fi
+done
+# الفيد فيه lastBuildDate فمقارنته بالهاش مستحيلة؛ بنقارن عدد العناصر.
+LIVE_ITEMS=$(curl -s -H 'Cache-Control: no-cache' "https://ezz-library.pages.dev/facebook-feed.xml?cb=$(date +%s%N)$RANDOM" | grep -c '<item>' || true)
+REPO_ITEMS=$(grep -c '<item>' facebook-feed.xml || true)
+if [ "$LIVE_ITEMS" != "$REPO_ITEMS" ]; then
+  echo "  ✗ facebook-feed.xml — الريبو $REPO_ITEMS عنصر · اللايف $LIVE_ITEMS"
+  MISMATCH=1
+else
+  echo "  ✓ facebook-feed.xml ($REPO_ITEMS عنصر)"
+fi
+if [ "$MISMATCH" != "0" ]; then
+  echo "✗ الإنتاج مش مطابق للريبو — النشر مش ناجح."
+  exit 1
+fi
+echo "✓ اللايف مطابق للريبو"
 VERIFIED=1
 echo "✓ الإنتاج بيخدم البصمة $BUILD_ID (deployment $NEW_ID)"
 

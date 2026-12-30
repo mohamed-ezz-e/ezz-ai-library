@@ -165,6 +165,37 @@ jobs:
           echo "::error::النشر رجع success بس الإنتاج مش بيخدم بصمة الكوميت $want (آخر قراءة: '${live:-<empty>}', http $code). الموقع على نشرة قديمة — الفيد اللي الزاب بيقراه مش هيتغير."
           exit 1
 
+      # (٣٠ ديسمبر ٢٠٢٦) بصمة البيلد بتثبت إن النشرة اتسجلت، مش إن محتواها وصل:
+      # النشر رجع success والدومين فضل بيخدم فيد ٢١ عنصر بينما الريبو ٢٢.
+      - name: Gate — the live files must match the repo
+        run: |
+          set -uo pipefail
+          MISMATCH=0
+          for f in catalog/data/catalog.json data/stats.json data/sa-index.json; do
+            want=$(sha256sum "$f" | cut -d' ' -f1)
+            got=""
+            for i in $(seq 1 6); do
+              got=$(curl -sS -H 'Cache-Control: no-cache' "https://ezz-library.pages.dev/$f?cb=$(date +%s%N)" | sha256sum | cut -d' ' -f1)
+              if [ "$got" = "$want" ]; then break; fi
+              sleep 10
+            done
+            if [ "$got" = "$want" ]; then
+              echo "OK $f"
+            else
+              echo "::error file=$f::الملف على اللايف مختلف عن الريبو (repo $want · live $got)"
+              MISMATCH=1
+            fi
+          done
+          LIVE_ITEMS=$(curl -sS -H 'Cache-Control: no-cache' "https://ezz-library.pages.dev/facebook-feed.xml?cb=$(date +%s%N)" | grep -c '<item>' || true)
+          REPO_ITEMS=$(grep -c '<item>' facebook-feed.xml || true)
+          if [ "$LIVE_ITEMS" != "$REPO_ITEMS" ]; then
+            echo "::error file=facebook-feed.xml::الريبو $REPO_ITEMS عنصر واللايف $LIVE_ITEMS"
+            MISMATCH=1
+          else
+            echo "OK facebook-feed.xml ($REPO_ITEMS عنصر)"
+          fi
+          exit $MISMATCH
+
       # الحالة النهائية هي الدليل: السلوت مش «published» غير لما الفيد المباشر
       # يحمله فعلًا. بنقرا الفيد من الموقع بـUser-Agent متصفح.
       - name: Verify the live feed carries the slot this run promoted
