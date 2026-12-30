@@ -135,3 +135,5 @@
 {"event": "run_start", "at": "2026-12-30T13:30:47Z", "run_id": "52760193195", "trigger": "schedule", "sha": "73fb170"}
 {"event": "run_end", "at": "2026-12-30T13:31:08Z", "run_id": "52760193195", "trigger": "schedule", "result": "success"}
 {"event": "run_start", "at": "2026-12-30T14:22:00Z", "run_id": "52768908560", "trigger": "schedule", "sha": "baabc4e"}
+{"event": "posted", "guid": "ezz-1600-2026-12-30", "slot": "2026-12-30T16:00:00+02:00", "title": "أداة اليوم: أبسامبلر", "minutes_late": 22, "at": "2026-12-30T14:22:21Z"}
+{"event": "run_end", "at": "2026-12-30T14:22:24Z", "run_id": "52768908560", "trigger": "schedule", "result": "success"}
