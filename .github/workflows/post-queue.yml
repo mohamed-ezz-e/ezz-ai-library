@@ -83,14 +83,21 @@ jobs:
       # onto the newest main and retry instead of failing the run.
       - name: Commit the feed change
         run: |
-          if git diff --quiet; then
-            echo "nothing due - no commit"
-            exit 0
-          fi
           git config user.name "ezz-post-queue"
           git config user.email "post-queue@users.noreply.github.com"
           git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json
-          git commit -m "chore(queue): due slot and/or today 08:00 slot"
+          # الفحص على اللي هنكومته مش على الشجرة كلها: بعد chain.py الشجرة فيها
+          # ملفات مولّدة مش من ضمن القايمة دي، فـ`git diff --quiet` كانت بترجع
+          # «فيه تغييرات» والكوميت يطلع فاضي ويفشل بلا أي رسالة (٣١ ديسمبر،
+          # تشغيل ٤٩٩: خطوة ١١ وقعت بعد ما كانت خضرا في ٤٩٨).
+          if git diff --cached --quiet; then
+            echo "nothing due - no commit"
+            exit 0
+          fi
+          if ! git commit -m "chore(queue): due slot and/or today 08:00 slot"; then
+            echo "::error::commit failed: $(git status --porcelain | head -3 | tr '\n' ' ')"
+            exit 1
+          fi
           for attempt in 1 2 3 4 5; do
             # A rebase conflicts every time here: the telegram agent commits the
             # same files (data/post_queue.json and fb/ posters) between this run's
