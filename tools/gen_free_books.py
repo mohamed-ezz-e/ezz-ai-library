@@ -164,7 +164,7 @@ def build(root):
 .badge.warn{background:rgba(138,91,0,.14);color:#8A5B00}
 </style>
 """
-    page = head + css + '</head>\n<body data-page="books">\n' + header + hero + \
+    page = head + css + '</head>\n<body data-page="books">\n<a class="skip" href="#main">تخطي إلى المحتوى</a>\n' + header + hero + \
         '<main id="main">' + body + '</main>\n' + footer
     return page
 
