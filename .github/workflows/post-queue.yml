@@ -126,6 +126,12 @@ jobs:
             echo "::warning::سر CLOUDFLARE_API_TOKEN مش متضاف — الموقع مش هينشر من الـworkflow. لو سلوت اتنشر، خطوة التحقق اللي بعدها هتفشل. Settings → Secrets and variables → Actions → New repository secret."
             exit 0
           fi
+          # (٣٠ ديسمبر ٢٠٢٦) نفس باج الـaccount id اللي في pages-secrets: لو السر
+          # فاضي، wrangler بياخد الحساب الافتراضي من التوكن. لو التوكن شغال على أكتر
+          # من حساب، النشرة بتروح مشروع تاني بنفس الاسم وترجع success والدومين ما
+          # بيتحركش. بنستخدم نفس الـfallback اللي في publish.sh، وبنطبع الطول بس.
+          export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-69ae85861091a430075bed630a3a551b}"
+          echo "account id length: ${#CLOUDFLARE_ACCOUNT_ID}"
           # build-id.txt بيتكتب في publish.sh بس، والـworkflow بينشر بـwrangler مباشرة،
           # فمن غير السطر ده الملف المنشور بيفضل على بصمة قديمة وفحص البصمة اللي تحت
           # هيفشل دايمًا. نفس الصيغة: <sha9>-<epoch>.
