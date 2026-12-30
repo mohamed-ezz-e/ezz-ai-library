@@ -3,6 +3,46 @@
  "note": "كل يوم وعدد اللي اتضاف فيه؛ المصدر: data/canonical.json (حقل added).",
  "days": [
   {
+   "date": "2026-12-30",
+   "count": 3,
+   "in_library": 0,
+   "items": [
+    {
+     "id": "CRS-22",
+     "name": "مبادرة رواد مصر الرقمية (DEPI)",
+     "en": "Digital Egypt Pioneers Initiative (DEPI)",
+     "url": "https://www.depi.gov.eg/",
+     "sec": "CRS",
+     "secn": 7,
+     "sub": "منصات دورات مجانية",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "CRS-23",
+     "name": "مهارات من Google",
+     "en": "Grow with Google — MENA",
+     "url": "https://grow.google/intl/mena/",
+     "sec": "CRS",
+     "secn": 7,
+     "sub": "منصات دورات مجانية",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "CRS-24",
+     "name": "أكاديمية مهارات المستقبل",
+     "en": "Future Skills Academy (Knowledge4All)",
+     "url": "https://www.knowledge4all.com/ar/FutureSkills4All/overview",
+     "sec": "CRS",
+     "secn": 7,
+     "sub": "منصات دورات مجانية",
+     "cost": "مجاني",
+     "lib": false
+    }
+   ]
+  },
+  {
    "date": "2026-12-29",
    "count": 4,
    "in_library": 0,
@@ -1321,145 +1361,6 @@
      "secn": 3,
      "sub": "مصادر مكتبة الدراسات",
      "cost": "مجاني",
-     "lib": false
-    }
-   ]
-  },
-  {
-   "date": "2026-12-16",
-   "count": 54,
-   "in_library": 5,
-   "items": [
-    {
-     "id": "AI-0099",
-     "name": "أكاديمية HalaGPT — دورات ذكاء اصطناعي بالعربي",
-     "en": "",
-     "url": "https://hala.academy/courses",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "دورات ومسارات تعلم",
-     "cost": "",
-     "lib": false
-    },
-    {
-     "id": "AI-0100",
-     "name": "JAIR — مجلة أبحاث الذكاء الاصطناعي",
-     "en": "Journal of Artificial Intelligence Research (JAIR)",
-     "url": "https://www.jair.org",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": true
-    },
-    {
-     "id": "AI-0101",
-     "name": "Frontiers in Artificial Intelligence",
-     "en": "",
-     "url": "https://www.frontiersin.org/journals/artificial-intelligence",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "AI-0102",
-     "name": "Artificial Intelligence: Foundations of Computational Agents",
-     "en": "",
-     "url": "https://artint.info",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "AI-0103",
-     "name": "Automation — مجلة محكّمة (MDPI)",
-     "en": "Automation (MDPI)",
-     "url": "https://www.mdpi.com/journal/automation",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": true
-    },
-    {
-     "id": "AI-0104",
-     "name": "Robotics — مجلة محكّمة (MDPI)",
-     "en": "Robotics (MDPI)",
-     "url": "https://www.mdpi.com/journal/robotics",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": true
-    },
-    {
-     "id": "AI-0105",
-     "name": "Hugging Face Papers — أوراق يومية",
-     "en": "",
-     "url": "https://huggingface.co/papers",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "",
-     "lib": false
-    },
-    {
-     "id": "AI-0106",
-     "name": "AI and Ethics — مجلة Springer",
-     "en": "",
-     "url": "https://link.springer.com/journal/43681/",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "دوريات علمية",
-     "cost": "",
-     "lib": false
-    },
-    {
-     "id": "BOOK-0061",
-     "name": "OAPEN — كتب أكاديمية مفتوحة",
-     "en": "",
-     "url": "https://www.oapen.org",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "",
-     "lib": false
-    },
-    {
-     "id": "BOOK-0062",
-     "name": "OATD — رسائل وأطروحات مفتوحة",
-     "en": "",
-     "url": "https://oatd.org",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "",
-     "lib": false
-    },
-    {
-     "id": "BOOK-0063",
-     "name": "Unpaywall — الوصول المفتوح للأبحاث",
-     "en": "",
-     "url": "https://unpaywall.org",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "",
-     "lib": false
-    },
-    {
-     "id": "BOOK-0064",
-     "name": "Free APC Journals — دوريات بلا رسوم نشر",
-     "en": "",
-     "url": "https://freeapcjournals.com",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "",
      "lib": false
     }
    ]

@@ -84,10 +84,23 @@ def card(s):
     }
 
 
+OPPS_PAGES = ('admin', 'alerts', 'careers', 'courses', 'finder', 'index',
+              'opportunity', 'scholarships', 'search', 'technical', 'tracking')
+
+
+def absolutize(s):
+    """قشرة الصفحة بتتنسخ من opps/index.html، فلازم أي لينك نسبي فيها يتحوّل مطلق
+    على /opps/ — وإلا بيتحل على /books/ ويرجع ٤٠٤ (٩ لينكات + ملف CSS، اتكشفوا ٣٠ ديسمبر)."""
+    s = re.sub(r'href="(%s)\.html((?:#[^"]*|\?[^"]*)?)"' % '|'.join(OPPS_PAGES),
+               r'href="/opps/\1.html\2"', s)
+    s = re.sub(r'(href|src)="assets/', r'\1="/opps/assets/', s)
+    return s
+
+
 def build(root):
     data = json.load(open(os.path.join(root, DATA), encoding='utf-8'))
     srcs = data['sources']
-    head, header, footer = shell(root)
+    head, header, footer = (absolutize(x) for x in shell(root))
 
     # العنوان والوصف والكانونيكال بتاعة الصفحة دي
     head = re.sub(r'<title>.*?</title>',

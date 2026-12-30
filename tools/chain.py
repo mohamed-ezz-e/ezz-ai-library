@@ -87,6 +87,9 @@ STEPS = [
     # توحيد هوية المكتبات لازم بعد كل مولّد (gen_life/gen_islamic بيعيدوا بناء
     # صفحاتهم من قوالب قديمة: هيرو مختلف، شريط ١١ عنصر بدل ١٤، ومفيش سطر تاريخ).
     ['python3', 'tools/unify_library_shell.py'],
+    # تطبيق تاني قبل الفحص: المولّدات اللي بعد السطر ٢٧ (زي gen_life) بتعيد
+    # بناء الصفحات، فالتاريخ المحسوب لازم يتحدّث بعدهم مش قبلهم.
+    ['python3', 'tools/sync_library_check_dates.py'],
     ['python3', 'tools/sync_library_check_dates.py', '--check'],
     ['python3', 'tools/apply_hero_images.py', '.'],
     # طبقة الهوية ٣.٠: نفس سبب hero-images — المولّدات بتعيد بناء الصفحات من

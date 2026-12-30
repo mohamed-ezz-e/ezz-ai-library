@@ -349,28 +349,28 @@ def page_sub(sub, recs, subs, geo_c, geo_l, stats):
 
 def page_countries(recs, geo, stats):
     blocks, per = build_countries(recs, geo, {}, stats)
-    body = nav('../', 'countries') + """<main id="main">
+    body = nav('', 'countries') + """<main id="main">
 <section class="hero small"><div class="wrap"><h1>خريطة الدول والثقافات</h1>
 <p class="sub">%s دولة في الخريطة، %s منها فيها مصدر متحقق. الخريطة تتوسع بإضافة صف في data/lit_geo.json — مفيش تعديل جذري في الكود.</p></div></section>
 %s</main>""" % (ar(sum(len(r['countries']) for r in geo['regions'])), ar(len(per)), ''.join(blocks))
-    return head('خريطة الدول والثقافات — مكتبة الأدب', 'الدول والثقافات الممثلة في مكتبة الأدب مع عدد المصادر المتحققة لكل دولة.', '../', SITE + '/lit/countries') + body + footer('../', stats)
+    return head('خريطة الدول والثقافات — مكتبة الأدب', 'الدول والثقافات الممثلة في مكتبة الأدب مع عدد المصادر المتحققة لكل دولة.', '', SITE + '/lit/countries', up='../') + body + footer('', stats)
 
 
 def page_languages(recs, geo, stats):
     rows, per = build_languages(recs, geo)
-    body = nav('../', 'languages') + """<main id="main">
+    body = nav('', 'languages') + """<main id="main">
 <section class="hero small"><div class="wrap"><h1>اللغات</h1>
 <p class="sub">%s لغة في الخريطة، %s منها فيها مصدر متحقق. اللغة قد تكون مشتركة بين دول، والدولة قد تضم لغات وثقافات — عشان كده الفلترة بالدولة واللغة مع بعض مش استبعاد لبعض.</p></div></section>
 <section class="sec"><div class="wrap"><ul class="clist wide">%s</ul></div></section></main>""" % (
         ar(len(geo['languages'])), ar(len(per)), ''.join(rows))
-    return head('اللغات — مكتبة الأدب', 'اللغات الممثلة في مكتبة الأدب وعدد المصادر المتحققة في كل لغة.', '../', SITE + '/lit/languages') + body + footer('../', stats)
+    return head('اللغات — مكتبة الأدب', 'اللغات الممثلة في مكتبة الأدب وعدد المصادر المتحققة في كل لغة.', '', SITE + '/lit/languages', up='../') + body + footer('', stats)
 
 
 def page_rights(recs, stats):
     from collections import Counter
     c = Counter(r['rights_code'] for r in recs)
     rows = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (RIGHTS_AR[k], ar(c[k])) for k in ('pd', 'cc', 'licensed', 'read-only') if c.get(k))
-    body = nav('../', 'rights') + """<main id="main">
+    body = nav('', 'rights') + """<main id="main">
 <section class="hero small"><div class="wrap"><h1>الحقوق والإبلاغ</h1>
 <p class="sub">كل عمل له سجل حقوق مكتوب على بطاقته، مبني على ما يصرّح به المصدر نفسه، ومعه تاريخ آخر مراجعة للرابط.</p></div></section>
 <section class="sec"><div class="wrap"><h2>أنواع الإتاحة المستخدمة</h2>
@@ -391,7 +391,7 @@ def page_rights(recs, stats):
 <li>مفيش رفع ملفات من الزوار، ومفيش جمع بيانات شخصية، ومفيش مفاتيح API في الواجهة.</li>
 <li>كل رابط خارجي بيفتح في تاب جديد بـ rel="noopener noreferrer".</li></ul>
 </div></section></main>""" % rows
-    return head('الحقوق والإبلاغ — مكتبة الأدب', 'سياسة الحقوق وأنواع الإتاحة وآلية الإبلاغ في مكتبة الأدب.', '../', SITE + '/lit/rights') + body + footer('../', stats)
+    return head('الحقوق والإبلاغ — مكتبة الأدب', 'سياسة الحقوق وأنواع الإتاحة وآلية الإبلاغ في مكتبة الأدب.', '', SITE + '/lit/rights', up='../') + body + footer('', stats)
 # -*- coding: utf-8 -*-
 """Appended to tools/gen_lit.py: the literary assistant page (phase 5)."""
 ASSIST_CSS = ""
