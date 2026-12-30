@@ -68,6 +68,13 @@
     + 'html[data-theme="dark"] .scard .scnt{border-color:rgba(255,255,255,.12);color:#A7B6CB}'
     + 'html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4,html[data-theme="dark"] strong,html[data-theme="dark"] .sec-title{color:#F3F6FB}'
     + 'html[data-theme="dark"] p,html[data-theme="dark"] li,html[data-theme="dark"] .muted{color:#C8D3E2}'
+    // (٣٠ ديسمبر ٢٠٢٦) عناصر ليها خلفية فاتحة **خاصة بيها**: قاعدة النص الفاتح
+    // العامة كانت بتمسها، فالكارت الأبيض بقى نصه فاتح (1.16:1) وشريط «مجانية
+    // بالكامل» الذهبي اختفى (1.06:1). القاعدة العامة متلمسش العناصر دي.
+    + 'html[data-theme="dark"] .path-card{background:#fff;color:#22334A}'
+    + 'html[data-theme="dark"] .path-desc{color:#4A5A73}'
+    + 'html[data-theme="dark"] .path-go{color:#7A611C}'
+    + 'html[data-theme="dark"] p.hero-free{color:#07182F}'
     + 'html[data-theme="dark"] .searchbox input{color:#E9EEF7}'
     + 'html[data-theme="dark"] .a11y-panel{background:#121C2E;border-color:rgba(255,255,255,.14);color:#E9EEF7}'
     + 'html[data-theme="dark"] .a11y-panel button{background:#1A2740;border-color:#243553;color:#E9EEF7}'
