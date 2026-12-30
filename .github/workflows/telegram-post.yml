@@ -226,12 +226,35 @@ jobs:
           # actions/checkout بيسيب الـHEAD detached، و«git pull» من غير remote/branch
           # بيفشل بـ«You are not currently on a branch» — فالحالة مااتحفظتش والنشر
           # اتعاد. لازم الريموت والبرانش صريحين، والدفع بـHEAD:main.
+          # قاعدة الملفات (main · ٣٠ ديسمبر ٢٠٢٦):
+          #   ملف مشتق (بوستر · فيد · صور · video/posted.json): عند التعارض
+          #   بيتاخد نسخة main، لأنه بيتحسب تاني من البيانات.
+          #   سجل لما حصل فعلًا (data/post_queue.json = «السلوت ده اتنشر») ما
+          #   بيتاخدش نسخة main: لو ضاع، التشغيل اللي بعده يبعت نفس السلوت تاني،
+          #   والبوست المكرر على قناة عامة أسوأ من سجل ناقص.
+          # عشان كده بنجيب نسخة main ونعيد تركيب تغييرنا الوحيد فوقها (تعليم
+          # السلوت اللي بعتناه). لو ده ما نجحش بنفشل بصوت عالي ومش بنحاول تاني:
+          # تشغيل واقف بيتشاف، وبوست مكرر ما بيتشالش.
+          # (متختصرش ده لـrebase عادي — ده اللي عمل ٧ بوستات مكررة ٢٩ ديسمبر.)
           for i in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+            if git push origin HEAD:main; then
               echo "state pushed"
               exit 0
             fi
-            sleep 10
+            echo "الرفع اترفض — بنجيب نسخة main ونعيد تركيب تعليم السلوت."
+            git fetch -q origin main || true
+            cp data/post_queue.json /tmp/ours-queue.json
+            if git pull --rebase --autostash -q origin main; then
+              continue
+            fi
+            git rebase --abort 2>/dev/null || true
+            git checkout origin/main -- data/post_queue.json || true
+            if ! python3 tools/telegram_reapply_marks.py /tmp/ours-queue.json data/post_queue.json; then
+              echo "::error::تعذّر تركيب تعليم السلوت على نسخة main — مش هنحاول تاني في التشغيل ده."
+              exit 1
+            fi
+            git add data/post_queue.json
+            git commit -q --amend --no-edit
           done
           echo "::error::the slot was posted but the state could not be pushed - check for a duplicate before the next run"
           exit 1
