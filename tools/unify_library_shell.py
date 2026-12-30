@@ -74,8 +74,23 @@ def hero(lib, p):
 
 
 def ensure_css(h, p):
-    if re.search(r'href="%sstyle\.css"' % re.escape(p), h):
-        h = h
+    # (٣٠ ديسمبر ٢٠٢٦) بوابة idempotency: version_assets.py بتحط ?v=<hash> على
+    # لينك style.css بعد أول تشغيل، والمقارنة الحرفية (href="style.css") مكانتش
+    # بتلاقيه، فكل تشغيل كان بيضيف لينك جديد — ٤ نسخ في ai.html وlaws/index.html
+    # والبوابة حمرا كل يوم. بنقبل النسخة مع أو من غير ?v=، وبنشيل أي تكرار
+    # (نفس سبب lib-shell.js تحت).
+    _css = re.compile(r'\n?<link rel="stylesheet" href="%sstyle\.css(?:\?v=[^"]*)?">' % re.escape(p))
+    _found = _css.findall(h)
+    if _found:
+        first = True
+
+        def _keep(m):
+            nonlocal first
+            if first:
+                first = False
+                return m.group(0)
+            return ''
+        h = _css.sub(_keep, h)
     else:
         # version_assets.py بتحط ?v=<hash> على لينك fonts.css، والمقارنة الحرفية
         # كانت بتوقّف الأداة (٢٩ ديسمبر ٢٠٢٦). بنقبل النسخة مع أو من غير ?v=.
@@ -85,7 +100,7 @@ def ensure_css(h, p):
         h = h[:m.end()] + '\n<link rel="stylesheet" href="%sstyle.css">' % p + h[m.end():]
     # ستايل وبحث/بوت المكتبة
     if not re.search(r'href="%slib-shell\.css"' % re.escape(p), h):
-        m = re.search(r'<link rel="stylesheet" href="%sstyle\.css">' % re.escape(p), h)
+        m = re.search(r'<link rel="stylesheet" href="%sstyle\.css(?:\?v=[^"]*)?">' % re.escape(p), h)
         h = h[:m.end()] + '\n<link rel="stylesheet" href="%slib-shell.css">' % p + h[m.end():]
     # ?v=... جزء من نفس الملف: المقارنة الحرفية كانت بتضيف سكربت تاني فوق
     # الموجود، وlib-shell.js بيحقن مربع بحث في كل تحميل → مربعين على الصفحة.
