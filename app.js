@@ -484,7 +484,18 @@ function shareBlock(name, url) {
   /* ---------- latest page ---------- */
   function initLatest(db) {
     var grid = $('#grid'); if (!grid) return;
-    var list = db.resources.slice().reverse();
+    // (٣٠ ديسمبر ٢٠٢٦) slice().reverse() كانت بتعكس ترتيب الملف مش ترتيب التاريخ،
+    // فسجل قديم زي ART-37 طلع في المقدمة. الترتيب بقى بتاريخ الإضافة تنازليًا،
+    // وبعديه ترتيب الملف (الأحدث آخر الملف) للسجلات اللي بلا تاريخ إضافة.
+    var list = db.resources.slice();
+    list.forEach(function (r, i) { r._i = i; });
+    list.sort(function (a, b) {
+      var da = a.added || '', db2 = b.added || '';
+      if (da && db2 && da !== db2) return da < db2 ? 1 : -1;
+      if (da && !db2) return -1;
+      if (!da && db2) return 1;
+      return b._i - a._i;
+    });
     renderCards(grid, list.slice(0, 60));
     var c = $('#countLine'); if (c) c.textContent = 'نعرض أحدث ' + Math.min(60, list.length) + ' من إجمالي ' + list.length + ' موردًا';
   }
