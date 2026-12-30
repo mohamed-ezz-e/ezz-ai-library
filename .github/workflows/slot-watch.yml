@@ -40,8 +40,26 @@ jobs:
           git add data/post-now.txt data/post_watch_state.json
           git diff --cached --quiet && { echo "مفيش تغيير"; exit 0; }
           git commit -q -m "slot-watch: ترجّيغر نشر لسلوت مستحق"
+          # (٣٠ ديسمبر ٢٠٢٦) الـjob ده كان بيقعد أحمر كل ١٥ دقيقة: الـruleset على
+          # main بيمنع الـnon-fast-forward، والـrebase بيتعارض على
+          # data/post_watch_state.json لأنه ملف **مشتق** بيتكتب كل تشغيل.
+          # القاعدة: الملف المشتق بيتاخد من main، والترجّيغر (data/post-now.txt)
+          # هو المصدر اللي لازم يوصل. خسارة نسخة الحالة مابتكلّفش حاجة، وخسارة
+          # الشبكة بتكلّف سلوت ما نزلش.
           for i in 1 2 3; do
-            if git pull --rebase --autostash -q origin main && git push -q origin HEAD:main; then
+            git fetch -q origin main
+            if ! git rebase -q origin/main; then
+              git rebase --abort || true
+              echo "تعارض — باخد نسخة main من ملف الحالة وأكمّل."
+              git checkout origin/main -- data/post_watch_state.json || true
+              git commit -q --amend --no-edit || true
+              if ! git rebase -q origin/main; then
+                git rebase --abort || true
+                sleep 5
+                continue
+              fi
+            fi
+            if git push -q origin HEAD:main; then
               echo pushed
               exit 0
             fi
