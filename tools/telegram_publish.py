@@ -30,6 +30,7 @@ Dry run by default; --write posts.
 Exit code 0 whether or not something was due; non-zero on a real error, so a
 broken run shows up in the workflow log instead of skipping a post in silence.
 """
+import re
 import json
 import os
 import sys
@@ -141,11 +142,38 @@ def full_text(slot):
     """
     text = (slot.get('description') or '').strip()
     title = (slot.get('title') or '').strip()
+
+    # سطر الأرقام: التاريخ اللي في الكابشن بيفضل، والأرقام تتولّد من stats.json.
+    m = NUMBERS_LINE.search(text)
+    if m:
+        line = numbers_line(m.group(1).strip())
+        if line:
+            text = NUMBERS_LINE.sub(line, text, count=1)
     if title and text.startswith(title):
         rest = text[len(title):].lstrip('\n').strip()
         if rest:
             return rest
     return text
+
+
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
+             'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+NUMBERS_LINE = re.compile(r'^أرقام المكتبة بتاريخ (.+)$', re.M)
+
+
+def numbers_line(date_ar):
+    """سطر الأرقام من data/stats.json — مش مكتوب باليد (قرار main ٣٠ ديسمبر).
+
+    الشكل: «المكتبة كلها: 1106 موردًا موثقًا في 17 مكتبة متخصصة، و154 تصنيفًا
+    فرعيًا — بتاريخ 30 ديسمبر 2026». لو الأرقام اتغيّرت، السطر يتغيّر معاها.
+    """
+    try:
+        st = json.load(open('data/stats.json', encoding='utf-8'))
+        lib = st['libraries']
+        return ('المكتبة كلها: %d موردًا موثقًا في %d مكتبة متخصصة، و%d تصنيفًا فرعيًا — بتاريخ %s'
+                % (lib['resources'], lib['count'], lib['subcategories'], date_ar))
+    except Exception:
+        return None
 
 
 def chunks(text, limit=MESSAGE_LIMIT):
