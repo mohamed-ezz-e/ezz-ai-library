@@ -17,6 +17,9 @@ import sys
 
 ALLOW = 'tools/css_hex_allowance.json'
 HEX = re.compile(r'#[0-9a-fA-F]{3,8}\b')
+# الهيكس اللي جوّه تعليق مش لون مستخدم: التعليقات بتشرح نسب التباين وبتذكر
+# الألوان نفسها، فعدّها كان بيفشل البوابة على ملف سليم (٣٠ ديسمبر).
+COMMENT = re.compile(r'/\*.*?\*/', re.S)
 
 
 def scan(root='.'):
@@ -28,6 +31,7 @@ def scan(root='.'):
                 continue
             p = os.path.relpath(os.path.join(base, f), root).replace(os.sep, '/')
             txt = open(os.path.join(base, f), encoding='utf-8', errors='ignore').read()
+            txt = COMMENT.sub('', txt)
             n = len(HEX.findall(txt))
             if n:
                 out[p] = n
