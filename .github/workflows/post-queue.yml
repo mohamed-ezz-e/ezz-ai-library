@@ -94,23 +94,44 @@ jobs:
             # reset is deliberate: forcing our own copy would erase the slots the
             # telegram agent already recorded as published, and the queue would
             # post them a second time.
+            #
+            # Every failing command reports its own error as an annotation: the run
+            # log needs a token to read, the annotations do not, so this is how the
+            # next failure says out loud what broke (30 December: the step failed
+            # five times and the log was unreadable).
             if ! git pull --rebase --autostash origin main; then
               git rebase --abort 2>/dev/null || true
-              git reset --hard origin/main
-              python3 tools/gen_daily_slot.py
-              python3 tools/queue_promote.py --write
+              if ! git fetch -q origin main; then
+                echo "::error::fetch origin main failed: $(git fetch origin main 2>&1 | tail -1)"
+                exit 1
+              fi
+              if ! git reset --hard FETCH_HEAD; then
+                echo "::error::reset --hard FETCH_HEAD failed at $(git rev-parse --short FETCH_HEAD 2>&1 | head -1)"
+                exit 1
+              fi
+              if ! python3 tools/gen_daily_slot.py; then
+                echo "::error::gen_daily_slot.py failed after the resync"
+                exit 1
+              fi
+              if ! python3 tools/queue_promote.py --write; then
+                echo "::error::queue_promote.py --write failed after the resync"
+                exit 1
+              fi
               git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json
               if git diff --cached --quiet; then
                 echo "nothing due after the resync onto main - no commit"
                 exit 0
               fi
-              git commit -m "chore(queue): due slot and/or today 08:00 slot"
+              if ! git commit -m "chore(queue): due slot and/or today 08:00 slot"; then
+                echo "::error::commit failed after the resync: $(git status --porcelain | head -3 | tr '\n' ' ')"
+                exit 1
+              fi
             fi
-            if git push origin HEAD:main; then
+            if push_out=$(git push origin HEAD:main 2>&1); then
               echo "pushed the promoted slot on attempt $attempt"
               exit 0
             fi
-            echo "push rejected on attempt $attempt - resyncing onto main and retrying"
+            echo "::warning::push rejected on attempt $attempt: $(echo "$push_out" | tail -1)"
             sleep $((attempt * 5))
           done
           echo "::error::the slot was promoted but could not be pushed after 5 attempts - it is still pending, check the next run"
