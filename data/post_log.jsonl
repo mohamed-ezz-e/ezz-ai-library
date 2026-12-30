@@ -116,3 +116,5 @@
 {"event": "run_start", "at": "2026-12-30T10:06:31Z", "run_id": "52727363181", "trigger": "schedule", "sha": "d8c1d36"}
 {"event": "run_end", "at": "2026-12-30T10:06:48Z", "run_id": "52727363181", "trigger": "schedule", "result": "failure"}
 {"event": "run_start", "at": "2026-12-30T10:14:01Z", "run_id": "52728550962", "trigger": "schedule", "sha": "cae9d83"}
+{"event": "posted", "guid": "ezz-1200-2026-12-30", "slot": "2026-12-30T12:00:00+02:00", "title": "مكتبة البحث العلمي", "minutes_late": 14, "at": "2026-12-30T10:14:50Z"}
+{"event": "run_end", "at": "2026-12-30T10:14:53Z", "run_id": "52728550962", "trigger": "schedule", "result": "success"}
