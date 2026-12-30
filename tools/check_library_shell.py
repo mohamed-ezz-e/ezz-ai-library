@@ -130,8 +130,11 @@ def main():
                 problems.append("%s: سطر الملاحظة (%s) مش في الهيرو" % (p, lib["note"]))
     # كل المكتبات بنفس الشريط: نفس العدد ونفس الترتيب ونفس النصوص.
     if navs:
-        base = max(set(navs.values()), key=list(navs.values()).count)
-        for p, sig in navs.items():
+        # (٣٠ ديسمبر ٢٠٢٦) الصفحات المؤجّلة (lit) مش داخلة في التوحيد أصلًا، فشريطها
+        # مختلف بطبيعته — مقارنتها بالباقي بتفشل البوابة على حاجة إحنا قاصدينها.
+        live_navs = {p: s for p, s in navs.items() if p not in DEFERRED}
+        base = max(set(live_navs.values()), key=list(live_navs.values()).count) if live_navs else None
+        for p, sig in live_navs.items():
             if sig is None:
                 problems.append("%s: مفيش شريط تنقل" % p)
             elif sig != base:
