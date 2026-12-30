@@ -135,7 +135,26 @@ jobs:
           fi
           git diff --cached --stat
           git commit -m "chore(evidence): دفعة دليل التحقق والترخيص — بوابة خضرا"
-          git push origin HEAD:main
+          # main بيتحرك تحت إيدينا: الوكلاء بينشروا على مدار اليوم، فـ«push rejected»
+          # مش عيب في الداتا. ٢٩ ديسمبر ٢٠٢٦ فشلت ٣ تشغيلات في الخطوة دي بالظبط
+          # والبوابة كانت خضرا قبلها. بنحاول تاني بعد rebase على main الجديد،
+          # ولو حصل تعارض بنوقف بهدوء (rc=0) والدفعة الجاية تكمّل من حيث وقفت —
+          # مفيش نص-دفعة بتتكومّت.
+          pushed=no
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then pushed=yes; break; fi
+            echo "المحاولة $attempt: الرفع اترفض — بجيب main الجديد وأعيد."
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "main اتحرك واتعارضت الدفعة — مفيش كوميت في التشغيل ده."
+              exit 0
+            fi
+          done
+          if [ "$pushed" != "yes" ]; then
+            echo "تعذّر الرفع بعد ٣ محاولات — الدفعة الجاية تكمّل."
+            exit 0
+          fi
           echo "changed=yes" >> "$GITHUB_ENV"
 
       - name: ملخص في اللوج
