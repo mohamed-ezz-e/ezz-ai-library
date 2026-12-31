@@ -224,6 +224,11 @@ def page(rid, v, sec_ar, sec_slug, related):
     if v.get('license_url') and v.get('license'):
         rows.append(('الترخيص', '<a href="%s" target="_blank" rel="nofollow noopener">%s</a>'
                      % (esc(v['license_url']), esc(v['license']))))
+    # إعادة الاستخدام ≠ المجانية: بوابة ممكن تكون مجانية القراءة وترخيصها
+    # يمنع النشر التجاري. الحقل ده بيقول مسموح إيه فعلًا، و«غير محقق» لما
+    # الترخيص ما اتقريش من صفحته (main ٣١ ديسمبر ٢٠٢٦).
+    if v.get('license_reuse'):
+        rows.append(('إعادة الاستخدام', esc(v['license_reuse'])))
     if is_book and v.get('source_url'):
         src_dom = re.sub(r'^https?://', '', v['source_url']).split('/')[0]
         rows.append(('المصدر', esc(src_dom)))
