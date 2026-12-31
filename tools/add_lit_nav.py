@@ -32,13 +32,15 @@ for p in sorted(ROOT.rglob('*.html')):
     # لينك مكرر = عيب ظاهر في الشريط (حصل ٢٩ ديسمبر: ٢١٢ صفحة بقى فيها ٣ لينكات).
     if inner.count('data-i18n="navLit"') > 1:
         dup.append(str(p)); continue
-    if re.search(r'href="[^"]*lit(?:/index\.html)?"', inner) or 'navLit' in inner:
+    # لينك `href="lit"` (من غير سلاش) بيعمل 308 لـ/lit/ — والبوابة بتحسبه مكسور.
+    # الشرط بقى يقبل بس `lit/` أو `lit/index.html`.
+    if re.search(r'href="[^"]*lit/(?:index\.html)?"', inner) or 'navLit' in inner:
         if 'lit/index.html' in inner:          # توحيد الرابط القديم على النظيف
             fixed = src.replace(m.group(0), m.group(1) + inner.replace('lit/index.html', 'lit') + m.group(3))
             p.write_text(fixed, encoding='utf-8')
         already.append(str(p)); continue
     rel = '../' * (len(p.parts) - 1)
-    new_a = '<a href="%slit" data-i18n="navLit">مكتبة الأدب</a>' % rel
+    new_a = '<a href="%slit/" data-i18n="navLit">مكتبة الأدب</a>' % rel
     # مش بنستخدم MORE_RE: \bnav-more\b بيطابق «nav-more-panel» كمان، فاللينك كان
     # بينزل جوّه لوحة «المزيد» المخفية (display:none) — قياس ٢٩ ديسمبر: عرض ٠×٠
     # على ٣٢٠ و٣٩٠ و١٢٨٠. الصح: بعد أول «المفضلة» في الشريط الظاهر.
