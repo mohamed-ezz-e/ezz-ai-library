@@ -125,6 +125,28 @@ def legacy_claims():
     return hits
 
 
+
+def link_claims():
+    """كل منشور لازم يودّي على صفحة محددة بلينك كامل — مش الرئيسية ومش بدون لينك.
+
+    (٣١ ديسمبر ٢٠٢٦) ٩ من ٥٩ كابشن كانوا بدون أي لينك، و٣٠ كانوا بيودّوا على
+    الرئيسية بس. الزائر اللي بيقرا بوست على القناة محتاج يوصل للصفحة اللي
+    الكلام عنها في دوسة واحدة.
+    """
+    bad = []
+    queue = load(ROOT + '/data/post_queue.json')
+    for slot in queue['slots']:
+        if slot.get('telegram_state') in ('published', 'missed'):
+            continue
+        text = slot.get('description') or ''
+        m = re.search(r'https://ezz-library\.pages\.dev/([^\s)]+)', text)
+        if not m or not m.group(1).strip('/'):
+            bad.append((slot.get('slot', '?')[:16], 'بدون لينك صفحة'))
+        elif m.group(1).endswith('.html'):
+            bad.append((slot.get('slot', '?')[:16], 'لينك .html مش مسار نظيف'))
+    return bad
+
+
 def main():
     verbose = '--verbose' in sys.argv
     stats = load(ROOT + '/data/stats.json')
@@ -273,6 +295,12 @@ def main():
               % len(historical))
         for t, what, got, want in historical[:5]:
             print('  %s · %s: كان %s والنهاردة %s' % (t, what, got, want))
+    links = link_claims()
+    if links:
+        print('FAIL: %d منشور مش بيودّي على صفحة محددة:' % len(links))
+        for a, b in links[:6]:
+            print('  %s: %s' % (a, b))
+        return 1
     legacy = legacy_claims()
     if legacy:
         print('FAIL: %d رقم قديم لسه في نصوص بتتبعت:' % len(legacy))
