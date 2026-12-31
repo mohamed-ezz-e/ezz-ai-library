@@ -22,7 +22,11 @@ import sys
 LAWS = 'laws'
 INDEX = LAWS + '/search-index.json'
 PAGE = LAWS + '/search.html'
-SCRIPT_TAG = '<script src="../assets/law-actions.js" defer></script>'
+# (٣١ ديسمبر ٢٠٢٦) كان فيه هنا وسم لـ`laws/assets/law-actions.js` — والملف ده
+# **مش موجود في الريبو ولا في تاريخه** (كل الكوميتات اللي فيها الاسم بتشيله
+# ومابتحطّوش). يعني ٧١ صفحة قوانين كانت بتحمّل ٤٠٤ على كل زيارة. الوسم اتشال؛
+# لو فيه سلوك مطلوب للسكربت ده، يتكتب الأول وبعدين يتربط.
+SCRIPT_TAG = ''
 CAP = 4000          # characters of each article kept in the index
 
 
@@ -94,7 +98,7 @@ def build(write=True):
         slug = path.split('/')[1]
         html = open(path, encoding='utf-8').read()
         new = add_ids(html)
-        if SCRIPT_TAG not in new:
+        if SCRIPT_TAG and SCRIPT_TAG not in new:
             new = new.replace('</body>', SCRIPT_TAG + '\n</body>')
         if new != html:
             changed += 1
