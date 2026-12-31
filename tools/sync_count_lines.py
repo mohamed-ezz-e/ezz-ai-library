@@ -16,7 +16,14 @@ PAGES = ["ai.html", "design.html", "dev.html", "marketing.html", "management.htm
 # (٣٠ ديسمبر ٢٠٢٦) lit.html اتشال من القائمة: صفحة مكتبة الأدب بقت
 # lit/index.html، وهي صفحة هبوط مكتبة (هيرو + أقسام) مش صفحة بطاقات،
 # فمفيش «عدد الموارد» بطاقات تتزامن معاه. العدّاد بيظهر في إحصاءات الهيرو.
-PAT = re.compile(r'(<p class="count-line" id="countLine">عدد الموارد: )([0-9]+)')
+# (٣١ ديسمبر) ar_digits_render بيحوّل الأرقام لعربية قبل prepare_publish،
+# فالنمط لازم يقبل المجموعتين — وإلا البوابة بتقول «مفيش سطر عدد الموارد»
+# على صفحة سليمة. المقارنة بتتم على القيمة بعد فك الترميز.
+PAT = re.compile(r'(<p class="count-line" id="countLine">عدد الموارد: )([0-9\u0660-\u0669]+)')
+
+
+def _int(txt):
+    return int(txt.translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')))
 
 
 def main():
