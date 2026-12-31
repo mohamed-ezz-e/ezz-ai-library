@@ -109,7 +109,11 @@ function shareBlock(name, url) {
     resTitle: 'Academic references', resSub: 'Open databases, citation and statistics tools.',
     popTitle: 'Most used', popSub: 'The tools you open most on this device.',
     ctaTitle: 'Help the library grow', ctaSub: 'Send us a useful free tool or a broken link and we will review it.',
-    ctaBtn: 'Suggest a resource'
+    ctaBtn: 'Suggest a resource',
+    backupTitle: 'Back up your favorites',
+    backupHint: 'Export your favorites to a small file and import it on another device or browser. The file holds the saved resource IDs only — no name, no email, no personal data.',
+    favExport: 'Export favorites file',
+    favImport: 'Import a file'
   };
   var PH = { searchPh: 'Search by tool, book or course…' };
   var lang = store(LANG_KEY) || 'ar';
@@ -481,6 +485,88 @@ function shareBlock(name, url) {
     });
   }
 
+  /* ---------- تصدير/استيراد المفضلة (٣١ ديسمبر ٢٠٢٦) ----------
+     المفضلة محفوظة في localStorage على المتصفح ده بس، فمسح بيانات المتصفح كان
+     بيضيّعها. الملف بيحمل أرقام الموارد المفضلة بس (زي اللي في localStorage)،
+     والاستيراد بيتحقق من كل رقم في المكتبة الحالية قبل ما يضيفه. */
+  var FAV_FILE_KIND = 'ezz-favorites', FAV_FILE_V = 1;
+  function favState(msg) { var el = $('#backupState'); if (el) el.textContent = msg || ''; }
+  /* عربي سليم للعدد: ١ مورد واحد · ٢ موردين · ٣ موارد · ١١ موردًا */
+  function favCount(n) {
+    if (n === 1) return 'مورد واحد';
+    if (n === 2) return 'موردين';
+    if (n >= 3 && n <= 10) return n + ' موارد';
+    return n + ' موردًا';
+  }
+  function favExport() {
+    if (!favs.length) {
+      favState('المفضلة فاضية — اضغط النجمة ★ بجوار أي مورد الأول.');
+      toast('مفيش مفضلة تتصدّر');
+      return;
+    }
+    var payload = {
+      app: 'ezz-library', kind: FAV_FILE_KIND, version: FAV_FILE_V,
+      exported: new Date().toISOString().slice(0, 10),
+      count: favs.length, ids: favs.slice()
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'ezz-favorites-' + payload.exported + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+    favState('تم تصدير ' + favCount(favs.length) + ' في ملف ' + a.download);
+  }
+  function favImportText(text) {
+    var data;
+    try { data = JSON.parse(text); } catch (e) {
+      favState('الملف مش مقروء — تأكد إنه ملف المفضلة اللي صدّرته المكتبة.');
+      return;
+    }
+    var ids = Array.isArray(data) ? data : (data && Array.isArray(data.ids) ? data.ids : null);
+    if (!ids) { favState('الملف مالوش قائمة مفضلة جواه.'); return; }
+    ids = ids.filter(function (x) { return typeof x === 'string' && x.length > 0 && x.length < 64; });
+    if (!ids.length) { favState('الملف فاضي — مفيش أرقام موارد جواه.'); return; }
+    loadDB().then(function (db) {
+      var known = {};
+      db.resources.forEach(function (r) { known[r.id] = 1; });
+      var added = 0, dup = 0, unknown = 0;
+      ids.forEach(function (id) {
+        if (!known[id]) { unknown++; return; }
+        if (isFav(id)) { dup++; return; }
+        favs.push(id); added++;
+      });
+      if (added) {
+        store(FAV_KEY, favs); syncFavButtons();
+        if (window.EzzSync) window.EzzSync.push(favs);
+        renderFavorites();
+      }
+      var msg = added ? ('تم استيراد ' + favCount(added) + ' — إجمالي المفضلة ' + favs.length)
+                      : 'مفيش جديد في الملف';
+      if (dup) msg += ' · ' + dup + ' موجود في المفضلة أصلًا';
+      if (unknown) msg += ' · ' + unknown + ' رقم مش في المكتبة';
+      favState(msg);
+      toast(added ? 'تم استيراد ' + favCount(added) + ' للمفضلة ★' : msg);
+    }).catch(function () {
+      favState('تعذر تحميل بيانات المكتبة — جرّب الاستيراد تاني بعد ما الصفحة تخلص تحميل.');
+    });
+  }
+  function initFavBackup() {
+    var ex = $('#favExport'), im = $('#favImportBtn'), fi = $('#favImportFile');
+    if (!ex || !im || !fi) return;
+    ex.addEventListener('click', favExport);
+    im.addEventListener('click', function () { fi.click(); });
+    fi.addEventListener('change', function () {
+      var f = fi.files && fi.files[0];
+      if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () { favImportText(String(fr.result)); fi.value = ''; };
+      fr.onerror = function () { favState('تعذر قراءة الملف.'); fi.value = ''; };
+      fr.readAsText(f);
+    });
+  }
+
   /* ---------- latest page ---------- */
   function initLatest(db) {
     var grid = $('#grid'); if (!grid) return;
@@ -675,7 +761,7 @@ function shareBlock(name, url) {
     applyLang(); syncFavButtons();
 
     var page = document.body.getAttribute('data-page');
-    if (page === 'favorites') { renderFavorites(); return; }
+    if (page === 'favorites') { renderFavorites(); initFavBackup(); return; }
     if (page === 'admin') return;
     loadDB().then(function (db) {
       if (page === 'home') initHome(db);
