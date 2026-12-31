@@ -215,3 +215,5 @@
 {"event": "run_start", "at": "2026-12-31T06:21:46Z", "run_id": "52915158613", "trigger": "schedule", "sha": "caf11b1"}
 {"event": "run_end", "at": "2026-12-31T06:21:52Z", "run_id": "52915158613", "trigger": "schedule", "result": "failure"}
 {"event": "run_start", "at": "2026-12-31T06:29:11Z", "run_id": "52916021105", "trigger": "push", "sha": "684ff98"}
+{"event": "posted", "guid": "ezz-0800-2026-12-31", "slot": "2026-12-31T08:00:00+02:00", "title": "إضافات المكتبة — 2026-12-31", "minutes_late": 29, "at": "2026-12-31T06:29:32Z"}
+{"event": "run_end", "at": "2026-12-31T06:29:34Z", "run_id": "52916021105", "trigger": "push", "result": "success"}
