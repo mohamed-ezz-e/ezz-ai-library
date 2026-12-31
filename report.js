@@ -27,6 +27,16 @@
 
   function say(msg) { if (stateEl) stateEl.textContent = msg; }
 
+  /* عدّادان لقياس المحاولة مش النتيجة: ضغط «إرسال» اللي عدّى التحقق، والرجوع للبريد.
+     بيحترموا ?nocount=1 زي باقي عدّادات الموقع (فحوصاتنا متتحسبش). */
+  function countHit(key) {
+    try {
+      if (!window.fetch) return;
+      if (/(?:^|[?&])nocount=1(?:&|$)/.test(location.search)) return;
+      fetch('https://abacus.jasoncameron.dev/hit/ezz-ai-library/' + key, { cache: 'no-store' });
+    } catch (e) {}
+  }
+
   function getClient() {
     if (!enabled) return Promise.reject(new Error('off'));
     if (ready) return ready;
@@ -167,6 +177,7 @@
     var mail0 = String((mailEl && mailEl.value) || '').trim().slice(0, 120);
     var hp = form.querySelector('input[name="company"]');
     if (!u0 && !n0) { say('اكتب الرابط أو الملاحظة — واحد منهم على الأقل.'); return; }
+    countHit('c-report-submit');
     if (btn) { btn.disabled = true; btn.textContent = 'جارٍ الإرسال…'; }
     say('');
     var okSent = false;
@@ -204,6 +215,7 @@
              الزائر في نص الطريق: بنفتح بريده برسالة جاهزة ونقول له الحقيقة. */
           var subj2 = encodeURIComponent(t === 'suggestion' ? 'اقتراح مورد — مكتبة عز' : 'بلاغ رابط متوقف — مكتبة عز');
           var body2 = encodeURIComponent((u0 ? 'الرابط: ' + u0 + '\n' : '') + (n0 ? 'ملاحظات: ' + n0 : ''));
+          countHit('c-report-fallback');
           say('الإرسال المباشر مش جاهز دلوقتي — فتحنا بريدك برسالة جاهزة، ابعت الرسالة وهنستقبلها.');
           window.location.href = 'mailto:ezz.ailibrary@gmail.com?subject=' + subj2 + '&body=' + body2;
         } else {
