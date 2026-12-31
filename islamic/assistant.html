@@ -107,6 +107,9 @@
       .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي')
       .replace(/ة/g,'ه').replace(/\s+/g,' ').trim().toLowerCase();
   }
+  // نفس تطبيع صفحة البحث: «للحديث» لازم توصل لـ«حديث».
+  var PREF = /^(ولل|بال|كال|فال|لل|ال)/;
+  function stem(t){ return t.replace(PREF,'') || t; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function block(title, inner){ return '<section class="ans-block"><h3>'+title+'</h3>'+inner+'</section>'; }
   function note(t){ return '<p class="reader-note">'+t+'</p>'; }
@@ -133,14 +136,18 @@
   }
 
   function findSources(tokens){
+    // مطابقة جزئية: كان الشرط `score >= tokens.length * 2` يعني كل كلمة لازم
+    // تطابق، فسؤال من ٤ كلمات (افضل · مصدر · حديث · شريف) كان بيرجع صفر
+    // والمكتبة فيها ٨ مصادر حديث متحققة.
     var hits = [];
+    var need = Math.max(1, Math.ceil(tokens.length / 3));
     SRC.forEach(function(s){
       var hay = norm([s.name, s.name_en, s.type, s.coverage, s.sub_ar].join(' '));
-      var score = 0;
+      var score = 0, got = 0;
       tokens.forEach(function(t){
-        if (hay.indexOf(t) >= 0) { score += 2; if (norm(s.name).indexOf(t) >= 0) score += 3; }
+        if (hay.indexOf(t) >= 0) { got += 1; score += 2; if (norm(s.name).indexOf(t) >= 0) score += 3; }
       });
-      if (score > 0 && score >= tokens.length * 2) hits.push({s: score, x: s});
+      if (got >= need) hits.push({s: score, x: s});
     });
     hits.sort(function(a,b){ return b.s - a.s; });
     return hits.slice(0, 6).map(function(h){ return h.x; });
@@ -159,9 +166,9 @@
   function run(){
     var raw = q.value.trim();
     if (raw.length < 3) { out.innerHTML = note('اكتب سؤالك أو موضوعك أولًا (٣ أحرف على الأقل).'); return; }
-    var STOP = {'عن':'1','في':'1','من':'1','على':'1','الى':'1','إلى':'1','ما':'1','هل':'1','ايات':'1','آيات':'1','ايه':'1','آية':'1','سوره':'1','سورة':'1','تفسير':'1','حديث':'1','احاديث':'1','أحاديث':'1','عن':'1','هو':'1','هي':'1','التي':'1','الذي':'1','مع':'1','او':'1','أو':'1','ثم':'1','قد':'1','لا':'1','كل':'1'};
-    var tokens = norm(raw).split(' ').filter(function(t){ return t.length > 1 && !STOP[t]; });
-    if (!tokens.length) tokens = norm(raw).split(' ').filter(function(t){ return t.length > 1; });
+    var STOP = {'عن':'1','في':'1','من':'1','على':'1','الى':'1','إلى':'1','ما':'1','هل':'1','ايات':'1','آيات':'1','ايه':'1','آية':'1','سوره':'1','سورة':'1','تفسير':'1','عن':'1','هو':'1','هي':'1','التي':'1','الذي':'1','مع':'1','او':'1','أو':'1','ثم':'1','قد':'1','لا':'1','كل':'1'};
+    var tokens = norm(raw).split(' ').filter(function(t){ return t.length > 1 && !STOP[t]; }).map(stem);
+    if (!tokens.length) tokens = norm(raw).split(' ').filter(function(t){ return t.length > 1; }).map(stem);
     var parts = [], V = [], H = [], S = [], CTX = [];
     out.innerHTML = note('جارٍ البحث في المصادر…');
     var jobs = [];
