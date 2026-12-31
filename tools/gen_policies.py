@@ -133,6 +133,16 @@ def main(root='.'):
         h = re.sub(r'<link rel="canonical" href="[^"]*">',
                    '<link rel="canonical" href="https://ezz-library.pages.dev/policies/%s">' % p['slug'],
                    h, count=1)
+        # (٣١ ديسمبر) الـJSON-LD كان بيتنسخ من صفحة الخصوصية زي ما هو، فالتلات
+        # صفحات طلعوا بنفس الاسم والوصف. القاعدة: العنوان والوصف من نفس المتغير
+        # اللي بيبني <title> — مش نسخة تانية مكتوبة بالإيد.
+        import json as _json
+        ld = _json.dumps({"@context": "https://schema.org", "@type": "WebPage",
+                          "name": p['h1'], "description": p['desc'],
+                          "url": "https://ezz-library.pages.dev/policies/%s" % p['slug']},
+                         ensure_ascii=False)
+        h = re.sub(r'<script type="application/ld\+json">.*?</script>',
+                   '<script type="application/ld+json">%s</script>' % ld, h, count=1, flags=re.S)
         # رأس الصفحة + المحتوى
         others = ''.join(
             '<li><a href="/policies/%s">%s</a></li>' % (s, n)
