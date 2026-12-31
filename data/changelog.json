@@ -4,7 +4,7 @@
  "days": [
   {
    "date": "2026-12-31",
-   "count": 2,
+   "count": 22,
    "in_library": 0,
    "items": [
     {
@@ -27,6 +27,116 @@
      "secn": 17,
      "sub": "المكتبات الرقمية",
      "cost": "غير محقق",
+     "lib": false
+    },
+    {
+     "id": "DATA-0001",
+     "name": "الجهاز المركزي للتعبئة العامة والإحصاء",
+     "en": "CAPMAS",
+     "url": "",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "غير محقق",
+     "lib": false
+    },
+    {
+     "id": "DATA-0002",
+     "name": "مركز المعلومات ودعم اتخاذ القرار",
+     "en": "IDSC",
+     "url": "",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "غير محقق",
+     "lib": false
+    },
+    {
+     "id": "DATA-0003",
+     "name": "البنك المركزي المصري",
+     "en": "Central Bank of Egypt",
+     "url": "",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "غير محقق",
+     "lib": false
+    },
+    {
+     "id": "DATA-0004",
+     "name": "وزارة التخطيط والتنمية الاقتصادية",
+     "en": "Ministry of Planning",
+     "url": "",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "غير محقق",
+     "lib": false
+    },
+    {
+     "id": "DATA-0005",
+     "name": "بيانات الأمم المتحدة — منصة بيانات المنظومة",
+     "en": "UN System Data Commons",
+     "url": "",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DATA-0006",
+     "name": "DataBank — بنك بيانات البنك الدولي",
+     "en": "World Bank DataBank",
+     "url": "",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DATA-0007",
+     "name": "البيانات الجزئية — البنك الدولي",
+     "en": "World Bank Microdata Library",
+     "url": "",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "غير محقق",
+     "lib": false
+    },
+    {
+     "id": "DATA-0008",
+     "name": "يوروستات — مكتب الإحصاء الأوروبي",
+     "en": "Eurostat",
+     "url": "",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DATA-0009",
+     "name": "بوابة البيانات الأوروبية",
+     "en": "European Data Portal",
+     "url": "",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DATA-0010",
+     "name": "Data.gov — بوابة الحكومة الأمريكية",
+     "en": "Data.gov",
+     "url": "",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "مجاني",
      "lib": false
     }
    ]

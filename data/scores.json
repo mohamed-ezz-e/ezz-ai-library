@@ -55,16 +55,16 @@
  ],
  "total_weight": 100,
  "summary": {
-  "count": 1378,
-  "measured_records": 1378,
-  "avg_earned": 26.4,
-  "avg_available": 36.1,
+  "count": 1398,
+  "measured_records": 1398,
+  "avg_earned": 26.2,
+  "avg_available": 36.0,
   "bands": {
    "استثنائي": 272,
-   "مميز": 588,
-   "جيد": 490,
+   "مميز": 592,
+   "جيد": 500,
    "مقبول": 26,
-   "ضعيف": 2
+   "ضعيف": 8
   },
   "by_section": {
    "AI": {
@@ -248,6 +248,13 @@
     "avail": 630.0,
     "avg_earned": 25.4,
     "avg_avail": 31.5
+   },
+   "DATA": {
+    "count": 20,
+    "earned": 356.0,
+    "avail": 580.0,
+    "avg_earned": 17.8,
+    "avg_avail": 29.0
    }
   }
  },
@@ -31214,6 +31221,342 @@
    "cost_state": "U",
    "cost_label": "غير محسوم",
    "cost_reason": "cost_class=unknown / cost=free_partial",
+   "earned": 29,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 10,
+     "weight": 10,
+     "evidence": "lang=ar"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 83,
+   "band": "مميز",
+   "display": "٢٩ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0001",
+   "name": "الجهاز المركزي للتعبئة العامة والإحصاء",
+   "sec": "DATA",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 29,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 10,
+     "weight": 10,
+     "evidence": "lang=ar"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 83,
+   "band": "مميز",
+   "display": "٢٩ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0002",
+   "name": "مركز المعلومات ودعم اتخاذ القرار",
+   "sec": "DATA",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 29,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 10,
+     "weight": 10,
+     "evidence": "lang=ar"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 83,
+   "band": "مميز",
+   "display": "٢٩ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0003",
+   "name": "البنك المركزي المصري",
+   "sec": "DATA",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 29,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 10,
+     "weight": 10,
+     "evidence": "lang=ar"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 83,
+   "band": "مميز",
+   "display": "٢٩ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0004",
+   "name": "وزارة التخطيط والتنمية الاقتصادية",
+   "sec": "DATA",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
    "earned": 29,
    "available_weight": 35,
    "missing": [
@@ -93387,6 +93730,846 @@
    "display": "٢١ من ٣٥ مقيمة"
   },
   {
+   "id": "DATA-0005",
+   "name": "بيانات الأمم المتحدة — منصة بيانات المنظومة",
+   "sec": "DATA",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 21,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 60,
+   "band": "جيد",
+   "display": "٢١ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0006",
+   "name": "DataBank — بنك بيانات البنك الدولي",
+   "sec": "DATA",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 21,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 60,
+   "band": "جيد",
+   "display": "٢١ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0007",
+   "name": "البيانات الجزئية — البنك الدولي",
+   "sec": "DATA",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 21,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 60,
+   "band": "جيد",
+   "display": "٢١ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0008",
+   "name": "يوروستات — مكتب الإحصاء الأوروبي",
+   "sec": "DATA",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 21,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 60,
+   "band": "جيد",
+   "display": "٢١ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0009",
+   "name": "بوابة البيانات الأوروبية",
+   "sec": "DATA",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 21,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 60,
+   "band": "جيد",
+   "display": "٢١ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0010",
+   "name": "Data.gov — بوابة الحكومة الأمريكية",
+   "sec": "DATA",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 21,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 60,
+   "band": "جيد",
+   "display": "٢١ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0011",
+   "name": "مكتب البيانات الوطني — المملكة المتحدة",
+   "sec": "DATA",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 21,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 60,
+   "band": "جيد",
+   "display": "٢١ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0012",
+   "name": "المرصد الصحي العالمي — منظمة الصحة العالمية",
+   "sec": "DATA",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 21,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 60,
+   "band": "جيد",
+   "display": "٢١ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0013",
+   "name": "معهد اليونسكو للإحصاء",
+   "sec": "DATA",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 21,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 60,
+   "band": "جيد",
+   "display": "٢١ من ٣٥ مقيمة"
+  },
+  {
+   "id": "DATA-0014",
+   "name": "Our World in Data",
+   "sec": "DATA",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 21,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 60,
+   "band": "جيد",
+   "display": "٢١ من ٣٥ مقيمة"
+  },
+  {
    "id": "DEV-0005",
    "name": "دبليو ثري سكولز",
    "sec": "DEV",
@@ -115637,6 +116820,516 @@
    "share_pct": 40,
    "band": "مقبول",
    "display": "١٦ من ٤٠ مقيمة"
+  },
+  {
+   "id": "DATA-0015",
+   "name": "البيانات المفتوحة — البنك الدولي",
+   "sec": "DATA",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 5,
+   "available_weight": 15,
+   "missing": [
+    "reliability",
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": null,
+     "weight": 20,
+     "evidence": "حالة الرابط مش معروفة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 33,
+   "band": "ضعيف",
+   "display": "٥ من ١٥ مقيمة"
+  },
+  {
+   "id": "DATA-0016",
+   "name": "إحصاءات العمل — منظمة العمل الدولية",
+   "sec": "DATA",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 5,
+   "available_weight": 15,
+   "missing": [
+    "reliability",
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": null,
+     "weight": 20,
+     "evidence": "حالة الرابط مش معروفة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 33,
+   "band": "ضعيف",
+   "display": "٥ من ١٥ مقيمة"
+  },
+  {
+   "id": "DATA-0017",
+   "name": "بيانات منظمة التعاون الاقتصادي",
+   "sec": "DATA",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 5,
+   "available_weight": 15,
+   "missing": [
+    "reliability",
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": null,
+     "weight": 20,
+     "evidence": "حالة الرابط مش معروفة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 33,
+   "band": "ضعيف",
+   "display": "٥ من ١٥ مقيمة"
+  },
+  {
+   "id": "DATA-0018",
+   "name": "البيانات المفتوحة الأفريقية",
+   "sec": "DATA",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 5,
+   "available_weight": 15,
+   "missing": [
+    "reliability",
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": null,
+     "weight": 20,
+     "evidence": "حالة الرابط مش معروفة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 33,
+   "band": "ضعيف",
+   "display": "٥ من ١٥ مقيمة"
+  },
+  {
+   "id": "DATA-0019",
+   "name": "بيانات صندوق النقد الدولي",
+   "sec": "DATA",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 5,
+   "available_weight": 15,
+   "missing": [
+    "reliability",
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": null,
+     "weight": 20,
+     "evidence": "حالة الرابط مش معروفة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 33,
+   "band": "ضعيف",
+   "display": "٥ من ١٥ مقيمة"
+  },
+  {
+   "id": "DATA-0020",
+   "name": "زينودو — مستودع بيانات وبحوث",
+   "sec": "DATA",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 5,
+   "available_weight": 15,
+   "missing": [
+    "reliability",
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": null,
+     "weight": 20,
+     "evidence": "حالة الرابط مش معروفة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 33,
+   "band": "ضعيف",
+   "display": "٥ من ١٥ مقيمة"
   },
   {
    "id": "AI-152",
