@@ -122,6 +122,11 @@ gate "لينك مكتبة الأدب" python3 tools/add_lit_nav.py --check
 python3 tools/gen_redirects.py
 gate "خريطة التحويلات" python3 tools/gen_redirects.py --check
 gate "أرقام بوابة الفرص" python3 tools/check_opps_tracking.py .
+# (٣١ ديسمبر، main) الحارسين دول كانوا في CI بس. البوابة اللي في مكان واحد
+# ومش في التاني بتدّي إشارة كدابة: ٣١ ديسمبر باتش lit-countries حط هيكس خام،
+# والدفعة عدّت محليًا وفشلت في CI.
+gate "هيكس CSS خام" python3 tools/check_css_hex.py .
+gate "أسماء غير معرّفة في بايثون" python3 tools/check_undefined_names.py .
 bash tools/check_canonical.sh
 
 if [ ${#UNMEASURED[@]} -gt 0 ]; then
