@@ -633,7 +633,9 @@ function shareBlock(name, url) {
           sub.textContent = label + ' — ' + day.count + ' موردًا جديدًا' +
             (d.days[1] ? ' · وأمس ' + d.days[1].count : '');
         }
-        el.innerHTML = day.items.map(function (it) {
+        // (٣١ ديسمبر) ٤ كروت بس + «كل الإضافات» في رأس القسم: ١٢ كارت كانوا بياخدوا
+        // ٢٥٦٣px لوحدهم، والزائر ما كانش يوصل «المجموعات» قبل الشاشة الرابعة.
+        el.innerHTML = day.items.slice(0, 4).map(function (it) {
           return '<article class="rcard" data-id="' + esc(it.id) + '">' +
             '<div class="rcard-top"><h3 data-ar="' + esc(it.name) + '" data-en="' + esc(it.en || it.name) + '">' +
             esc(it.name) + '<small>' + esc(it.en || '') + '</small></h3></div>' +
