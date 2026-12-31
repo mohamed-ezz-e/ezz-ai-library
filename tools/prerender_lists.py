@@ -119,6 +119,13 @@ def cat_card(r):
     elif r.get('card_required') == 'no':
         badge += ('<span class="pill badge-nocard" title="مش بيطلب كارت" '
                   'aria-label="بلا كارت">بلا كارت</span>')
+    # (٣١ ديسمبر) مستوى المراجعة بكلمات الزائر: «رابط متحقق» · «مصدر مفتوح» ·
+    # «مراجعة بشرية». الزائر بيفهم الفرق — أحسن من وسم «متحقق» المبهم.
+    _lvl = {'link_checked': 'رابط متحقق', 'source_opened': 'مصدر مفتوح',
+            'human_reviewed': 'مراجعة بشرية'}.get(r.get('review_level'))
+    if _lvl:
+        badge += ('<span class="pill badge-level" title="مستوى المراجعة: %s" '
+                  'aria-label="مستوى المراجعة: %s">%s</span>' % (_lvl, _lvl, _lvl))
     # «محكم مفتوح الوصول»: الوسم بيتحط بس للسجلات اللي موقعها نفسه قال الاتنين
     if r.get('peer_oa'):
         badge += ('<span class="pill" title="محكم ومفتوح الوصول — متحقق من موقع المجلة" '
