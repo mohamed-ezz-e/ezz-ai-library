@@ -27,6 +27,19 @@ jobs:
             echo "::error::TELEGRAM_BOT_TOKEN مش موجود في الأسرار"
             exit 1
           fi
+          # تشخيص: مين الشات اللي التوكن بيتعامل معاه فعلًا (للتعليق، مقروء من غير توكن)
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getChat" \
+            -H 'Content-Type: application/json' -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\"}" -o /tmp/chat.json || true
+          python3 - <<'PYCHAT' || true
+import json
+try:
+    d = json.load(open('/tmp/chat.json'))
+    r = d.get('result') or {}
+    print('::notice::chat_id=%s type=%s username=%s title=%s' % (
+        r.get('id'), r.get('type'), r.get('username'), r.get('title')))
+except Exception as e:
+    print('::warning::getChat فشل: %s' % e)
+PYCHAT
           while read -r id; do
             [ -z "$id" ] && continue
             case "$id" in \#*) continue;; esac
