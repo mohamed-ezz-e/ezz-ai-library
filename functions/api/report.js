@@ -1,4 +1,4 @@
-// استقبال بلاغات الزوار: تخزين في KV + إشعار تيليجرام.
+// استقبال بلاغات الزوار: تخزين في KV. مفيش إشعار على أي قناة عامة.
 //
 // ليه: الفورم القديم كان بيفتح mailto في بريد الزائر — اللي مش عنده بريد
 // مضبوط على جهازه مكانش بيبعت أصلاً (عدّاد c-report-mail = صفر). البلاغ
@@ -7,11 +7,9 @@
 //
 // متغيرات البيئة (سيرفر-سايد بس، مش في أي ملف في الريبو):
 //   REPORTS_KV          ربط KV لتخزين البلاغات
-//   TELEGRAM_BOT_TOKEN  توكن بوت Ezz AI Experts
-//   TELEGRAM_CHAT_ID    الشات اللي بيوصله الإشعار
 //
-// من غير REPORTS_KV ولا تيليجرام مضبوطين، الـendpoint بيرد 503 صريح
-// (مش 200 كداب) عشان الفورم يقول الحقيقة.
+// من غير REPORTS_KV، الـendpoint بيرد 503 صريح (مش 200 كداب) عشان الفورم
+// يقول الحقيقة.
 
 const MAX_BODY = 4096;
 const MAX_NOTE = 500;
@@ -58,10 +56,7 @@ export async function onRequestPost({ request, env }) {
 
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   const kv = env.REPORTS_KV;
-  const tgToken = env.TELEGRAM_BOT_TOKEN;
-  const tgChat = env.TELEGRAM_CHAT_ID;
-
-  if (!kv && !(tgToken && tgChat)) {
+  if (!kv) {
     return json({ error: 'not_configured' }, 503);
   }
 
@@ -83,29 +78,14 @@ export async function onRequestPost({ request, env }) {
     try {
       await kv.put('report:' + id, JSON.stringify(rec));
       stored = true;
-    } catch (e) { /* التخزين فشل: منكمل للإشعار ونقول الحقيقة */ }
+    } catch (e) { /* التخزين فشل: بنقول الحقيقة في الرد */ }
   }
 
-  let notified = false;
-  if (tgToken && tgChat) {
-    const lines = [
-      type === 'suggestion' ? 'اقتراح مورد — مكتبة عز' : 'بلاغ رابط متوقف — مكتبة عز',
-      url ? 'الرابط: ' + url : '',
-      note ? 'الملاحظات: ' + note : '',
-      rec.page ? 'من صفحة: ' + rec.page : '',
-      contact ? 'تواصل (اختياري): ' + contact : '',
-      'الوقت: ' + ts,
-      'رقم البلاغ: ' + id
-    ].filter(Boolean);
-    try {
-      const r = await fetch('https://api.telegram.org/bot' + tgToken + '/sendMessage', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: tgChat, text: lines.join('\n'), disable_web_page_preview: true })
-      });
-      notified = r.ok;
-    } catch (e) { /* الإشعار فشل: البلاغ متخزن على الأقل */ }
-  }
+  // الإشعار على تيليجرام اتشال (٣١ ديسمبر ٢٠٢٦): كان بيبعت نص البلاغ والرابط
+  // وأي بريد تواصل على قناة @Ezz_library العامة — يعني بيانات زائر على قناة
+  // مفتوحة، ومحدش طلب ده. البلاغ بيتخزن في KV وبس، والقراءة من صفحة إدارة
+  // محمية. لو رجع إشعار يومًا، لازم يكون لشات خاص، مش للقناة.
+  const notified = false;
 
   if (!stored && !notified) return json({ error: 'delivery_failed' }, 502);
   return json({ ok: true, stored, notified, id }, 200);
