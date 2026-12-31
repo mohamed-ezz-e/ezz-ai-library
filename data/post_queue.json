@@ -826,7 +826,7 @@
   {
    "guid": "ezz-1600-2026-12-31",
    "slot": "2026-12-31T16:00:00+02:00",
-   "state": "pending",
+   "state": "published",
    "title": "أداة اليوم: أونلاين دوك ترانسليتور",
    "link": "https://www.onlinedoctranslator.com/en/",
    "image": "fb/lib-languages.jpg",
@@ -837,7 +837,10 @@
    "telegram_chat": "@Ezz_library",
    "telegram_text_message_ids": [
     145
-   ]
+   ],
+   "attempts": 1,
+   "last_attempt_at": "2026-12-31T14:23:45Z",
+   "published_at": "2026-12-31T14:23:45Z"
   },
   {
    "guid": "ezz-2000-2026-12-31",
