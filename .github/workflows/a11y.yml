@@ -40,6 +40,20 @@ jobs:
       # توكن — يعني حارس أحمر من غير سبب ملوش قيمة. التقرير بيتحفظ JSON، وملف
       # tools/a11y_annotate.py بيطبع كل مخالفة كـannotation فيها الصفحة والقاعدة
       # والعنصر، ويعطي كود الخروج بنفسه.
+      # (٣١ ديسمبر ٢٠٢٦) السبب الحقيقي لفشل الحارس: axe CLI بيفتح المتصفح عن
+      # طريق chromedriver، ولو مش موجود بيرمي `spawn ... ENOENT` **قبل** ما
+      # يكتب أي تقرير. جرّبته محليًا وطلع نفس الخطأ بالحرف. الخطوة دي بتجهّزه
+      # على PATH، والخطوة اللي بعدها بقت تفشل بصوت عالي لو التقرير مش اتكتب.
+      - name: جهّز chromedriver (axe CLI محتاجه)
+        run: |
+          set -uo pipefail
+          npm i -g chromedriver >/dev/null 2>&1 || true
+          if command -v chromedriver >/dev/null 2>&1; then
+            echo "chromedriver: $(chromedriver --version | head -1)"
+          else
+            echo "::warning::chromedriver مش متاح — axe هيفشل قبل ما يكتب التقرير"
+          fi
+
       - name: axe-core على 4 صفحات
         run: |
           set -uo pipefail
