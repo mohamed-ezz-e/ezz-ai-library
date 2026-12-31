@@ -164,11 +164,26 @@ def apply_batch(batch_path):
         # (٣١ ديسمبر) بوابة المراجعة **قبل** الكتابة، مش بعدها: main قاس إن
         # الإدخال كان بيكبّر الدين (٣٤→٥٦ بلا مراجعة، ٢٦ منهم بلا reviewed_by
         # خالص). السجل اللي مش متحقق إنه اتراجع ميدخلش الفهرس أصلًا.
-        import daily_cap
-        _miss = daily_cap.check_record(item['cat'])
-        if _miss:
-            skipped_review.append((url, _miss))
-            continue
+        # (٣١ ديسمبر، قرار main) البوابة تسأل عن **مستوى** مش اسم شخص:
+        # link_checked (الرابط اتفتح) · source_opened (المصدر اتأكد) ·
+        # human_reviewed (شخص راجعه). الاسم اختياري، والمستوى إلزامي.
+        _lvl = (item['cat'].get('review_level') or '').strip()
+        _ok_lvl = {'link_checked', 'source_opened', 'human_reviewed'}
+        if _lvl:
+            if _lvl not in _ok_lvl:
+                skipped_review.append((url, ['review_level مش معروف: %s' % _lvl]))
+                continue
+            if _lvl == 'human_reviewed':
+                import daily_cap
+                if daily_cap.fake_reviewer((item['cat'].get('reviewed_by') or '').strip()):
+                    skipped_review.append((url, ['human_reviewed بلا اسم مراجع حقيقي']))
+                    continue
+        else:
+            import daily_cap
+            _miss = daily_cap.check_record(item['cat'])
+            if _miss:
+                skipped_review.append((url, _miss))
+                continue
         sec = item['cat']['sec']
         maxnum[sec] += 1
         eid = '%s-%d' % (sec, maxnum[sec])
@@ -226,7 +241,7 @@ def apply_batch(batch_path):
         print('\nمرفوض: %d سجل بلا إثبات مراجعة (ميدخلش الفهرس):' % len(skipped_review))
         for url, miss in skipped_review[:10]:
             print('  - %s → %s' % (url, ' · '.join(miss)))
-        print('  (كل سجل جديد لازم reviewed_by باسم شخص + reviewed_at + review_checks.source_opened/number_matched)')
+        print('  (كل سجل جديد لازم review_level: link_checked · source_opened · human_reviewed — والاسم مطلوب لمستوى human_reviewed بس)')
     print('added %d, skipped %d (already present), blocked %d (duplicate name), '
           'blocked %d (no source/license), queued for review %d'
           % (len(added), len(skipped), len(skipped_names), len(skipped_prov), len(queued)))
