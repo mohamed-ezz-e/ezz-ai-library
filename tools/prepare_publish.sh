@@ -56,6 +56,7 @@ python3 tools/record_page_generator.py
 # أول بوابة: أي سكربت بيستخدم اسم مش معرّف هيفشل وقت التشغيل. الدرس (٢٩ ديسمبر):
 # _log استخدم ROOT مش معرّف -> NameError بعد إرسال البوست وقبل حفظ الحالة ->
 # البوست نزل 8 مرات. الحارس ده بيكشف النمط قبل ما يوصل للworkflow.
+gate "فهرس البحث محدّث" python3 tools/check_pagefind_fresh.py .
 gate "أسماء معرّفة" python3 tools/check_undefined_names.py
 gate "هوية المكتبات" python3 tools/check_library_shell.py
 # بوابة ختم التحميل: أي مسار تحميل جديد من غير ختم = FAIL (الـQR استثناء مسجّل).
