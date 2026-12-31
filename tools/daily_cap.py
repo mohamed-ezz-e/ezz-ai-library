@@ -121,7 +121,20 @@ def browser_ok(rec, url, today=None):
     except ValueError:
         return False
     today = today or datetime.date.fromisoformat(today_cairo())
-    return 0 <= (today - day).days <= 14
+    if not (0 <= (today - day).days <= 14):
+        return False
+    # (٣١ ديسمبر، شرط main) التحقق بالمتصفح مش دائم: recheck_by إلزامي،
+    # وممنوع يبعد عن يوم القراءة أكتر من ١٤ يوم، ومنتهي = أحمر تاني.
+    rc = (rec.get("recheck_by") or "")[:10]
+    if len(rc) != 10:
+        return False
+    try:
+        rd = datetime.date.fromisoformat(rc)
+    except ValueError:
+        return False
+    if (rd - day).days > 14:
+        return False
+    return today <= rd
 
 
 def evidence_state(rec, checks, net=True):
@@ -155,6 +168,8 @@ def evidence_state(rec, checks, net=True):
             return True, "ok (مقروء بمتصفح — %s للروبوت)" % e.code
         return False, "الدليل رجع %s" % e.code
     except Exception as e:
+        if browser_ok(rec, url):
+            return True, "ok (مقروء بمتصفح — %s)" % type(e).__name__
         return False, "الدليل مش راجع (%s)" % type(e).__name__
     return True, "ok"
 
@@ -280,9 +295,12 @@ def main(root, argv):
     print("مضاف النهاردة: %d" % len(added_today))
     legacy = [u for u in unreviewed if u[3] == "legacy"]
     fresh = [u for u in unreviewed if u[3] == "new"]
-    browser = [e for e in canon.get("entries")
+    browser = [(e.get("eid"), (e.get("views", {}).get("catalog") or {}).get("recheck_by", ""))
+               for e in canon.get("entries")
                if (e.get("views", {}).get("catalog") or {}).get("evidence_browser") is True]
-    print("متحقق بمتصفح حقيقي (موقع بيحجب الروبوت): %d" % len(browser))
+    print("متحقق بمتصفح حقيقي — مش آليًا (موقع بيحجب الروبوت): %d" % len(browser))
+    for eid, rc in browser:
+        print("  👁 %s · إعادة فحص بحلول %s" % (eid, rc or "—"))
     print("سجلات من القطع %s بلا مراجعة كاملة: %d (منهم %d legacy — غير مراجعة، مش مقفولة، و%d جديدة)"
           % (CUTOFF, len(unreviewed), len(legacy), len(fresh)))
     for eid, name, miss, kind in unreviewed[:10]:
@@ -366,6 +384,7 @@ def selftest():
             "reviewed_by": "audit-agent", "reviewed_at": "2026-12-31",
             "evidence_url": "https://open.africa/", "evidence_title": "Welcome",
             "evidence_checked": "2026-12-31", "evidence_browser": True,
+            "recheck_by": "2027-01-14",
             "review_checks": {"source_opened": True, "number_matched": True,
                               "evidence_url": "https://open.africa/"}}
     assert browser_ok(brow, "https://open.africa/", today=datetime.date(2026, 12, 31))
@@ -376,6 +395,14 @@ def selftest():
                           today=datetime.date(2026, 12, 31))
     assert not browser_ok(dict(brow, evidence_browser=False), "https://open.africa/",
                           today=datetime.date(2026, 12, 31))
+    # (شرط main) recheck_by إلزامي على دليل المتصفح
+    no_rc = {k: v for k, v in brow.items() if k != "recheck_by"}
+    assert not browser_ok(no_rc, "https://open.africa/", today=datetime.date(2026, 12, 31)), "recheck_by ناقص"
+    fresh = dict(brow, recheck_by="2027-01-14")
+    assert browser_ok(fresh, "https://open.africa/", today=datetime.date(2026, 12, 31))
+    assert not browser_ok(fresh, "https://open.africa/", today=datetime.date(2027, 1, 15)), "recheck_by منتهي"
+    assert not browser_ok(dict(brow, recheck_by="2027-03-28"), "https://open.africa/",
+                          today=datetime.date(2026, 12, 31)), "recheck_by أبعد من ١٤ يوم"
     print("selftest OK — السقف %d، والمراجعة محتاجة إثبات رباعي، والـbackfill للقديم بس" % DAILY_CAP)
     return 0
 
