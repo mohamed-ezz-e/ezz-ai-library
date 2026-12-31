@@ -47,9 +47,20 @@ def header_for(path, src):
     return out
 
 
+AR = '٠١٢٣٤٥٦٧٨٩'
+
+
+def ar(n):
+    """أرقام عربية-هندية: الواجهة عربية، و«128 مصدرًا» جنب تاريخ عربي كانت
+    حاجة محمد لاحظها بنفسه (٣١ ديسمبر)."""
+    return ''.join(AR[int(c)] if c.isdigit() else c for c in str(n))
+
+
 def hero(lib, p):
+    # الإنجليزي تحت الرقم (verified sources · sections) اتشال: الصفحة عربية،
+    # والنص الإنجليزي كان بيتقرأ كأنه جزء من الرقم.
     stats = "\n        ".join(
-        '<div class="stat"><b>%s</b><span>%s<em>%s</em></span></div>' % (s["num"], s["label"], s["label_en"])
+        '<div class="stat"><b>%s</b><span>%s</span></div>' % (ar(s["num"]), s["label"])
         for s in lib["stats"])
     note = lib.get("note") or ""
     note_html = ""
