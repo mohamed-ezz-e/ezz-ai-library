@@ -167,3 +167,11 @@ jobs:
           python3 tools/archive_evidence.py . --report >> "$GITHUB_STEP_SUMMARY"
           python3 tools/license_probe.py . --report >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      # نبضة Healthchecks: بتسجل إن التشغيل حصل. لو الـscheduler ما شغّلش خالص
+      # (تأخير GitHub النهاردة ٢٨ و٨٦ دقيقة)، مفيش حاجة تتبعت — وHealthchecks
+      # هو اللي بيبلّغ بعد ساعة. `|| true` مقصودة: الحارس مايفشّلش الشغل.
+      - name: Ping Healthchecks
+        if: always()
+        run: |
+          curl -fsS -m 10 --retry 3 "${{ secrets.HC_EVIDENCE_REFRESH }}" || true
