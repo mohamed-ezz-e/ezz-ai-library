@@ -56,6 +56,13 @@
    "what": "تصدير JSON من لوحة إدارة الفرص",
    "stamped": true,
    "how": "library + url + generated في جسم التصدير"
+  },
+  {
+   "id": "favorites-json",
+   "file": "app.js",
+   "what": "ملف المفضلة المصدَّر (JSON) من صفحة المفضلة",
+   "stamped": true,
+   "how": "حقول publisher وsource جوه الملف: اسم المكتبة ورابطها (STAMP_URL في app.js)"
   }
  ]
 }

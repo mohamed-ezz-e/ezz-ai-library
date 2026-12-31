@@ -3,6 +3,10 @@
    النسخة دي مكررة في app.js وcatalog/assets/catalog.js عن قصد: كل رينديرر بيشيل نسخته،
    زي باقي القوالب في المشروع، عشان أي أداة جديدة تاخد الأزرار أوتوماتيك من غير تعديل صفحات. */
 var SHARE_BRAND = 'مكتبة عز للذكاء الاصطناعي';
+/* ختم المكتبة: بيتكتب جوه أي ملف بيطلع من الموقع (زي ملف المفضلة) — الاسم
+   والرابط، عشان الملف لما يتنقل يفضل معروف مصدره. بوابة check_download_stamps
+   بتقرا الرابط ده من الملف، فممنوع يتشال. */
+var STAMP_URL = 'https://ezz-library.pages.dev';
 function shareBlock(name, url) {
   var page; try { page = new URL(url || location.pathname, location.origin).href; } catch (e) { page = location.href; }
   var text = (name ? name + ' — ' : '') + SHARE_BRAND;
@@ -530,6 +534,7 @@ function shareBlock(name, url) {
     var payload = {
       app: 'ezz-library', kind: FAV_FILE_KIND, version: FAV_FILE_V,
       exported: new Date().toISOString().slice(0, 10),
+      publisher: SHARE_BRAND, source: STAMP_URL,
       count: favs.length, ids: favs.slice()
     };
     var blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
