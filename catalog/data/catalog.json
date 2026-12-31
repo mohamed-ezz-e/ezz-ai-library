@@ -814,7 +814,7 @@
    "source_url": "https://notebooklm.google.com",
    "license": "external-link",
    "reviewed_by": "legacy-batch",
-   "evidence_checked": "2026-12-30",
+   "evidence_checked": "2026-12-31",
    "tier_kind": "unknown",
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "no_price_listed",
@@ -996,7 +996,7 @@
    "source_url": "https://aistudio.google.com",
    "license": "external-link",
    "reviewed_by": "legacy-batch",
-   "evidence_checked": "2026-12-30",
+   "evidence_checked": "2026-12-31",
    "tier_kind": "unknown",
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "no_price_listed",
@@ -1128,7 +1128,7 @@
    "source_url": "https://claude.ai",
    "license": "external-link",
    "reviewed_by": "legacy-batch",
-   "evidence_checked": "2026-12-30",
+   "evidence_checked": "2026-12-31",
    "evidence_status": "204",
    "evidence_weak": "204",
    "tier_kind": "unknown",
@@ -1504,10 +1504,9 @@
    "license": "external-link",
    "reviewed_by": "legacy-batch",
    "tier_kind": "unknown",
-   "evidence_checked": "2026-12-30",
+   "evidence_checked": "2026-12-31",
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "evidence_status": "204",
-   "evidence_weak": "204",
+   "evidence_status": "200",
    "cost_class": "blocked_auto",
    "cost_reason": "الصفحة ردت 403 — مفيش تأكيد للسعر (فُحص 2026-12-28)",
    "cost_checked": "2026-12-28",
@@ -1515,7 +1514,9 @@
    "cost_evidence": null,
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_url": "https://web.archive.org/web/20261223142555/https://quillbot.com/",
+   "evidence_date": "2026-12-23"
   },
   {
    "sec": "AI",
@@ -3203,7 +3204,7 @@
    "reviewed_by": "legacy-batch",
    "tier_kind": "unknown",
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "evidence_checked": "2026-12-30",
+   "evidence_checked": "2026-12-31",
    "cost_class": "no_price_listed",
    "cost_source": "https://lahajati.ai/ar",
    "cost_checked": "2026-12-30",
@@ -3827,7 +3828,7 @@
    "reviewed_by": "legacy-batch",
    "tier_kind": "unknown",
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "evidence_checked": "2026-12-30",
+   "evidence_checked": "2026-12-31",
    "evidence_status": "202",
    "evidence_weak": "202",
    "cost_class": "no_price_listed",
@@ -3920,7 +3921,7 @@
    "reviewed_by": "legacy-batch",
    "tier_kind": "unknown",
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "evidence_checked": "2026-12-30",
+   "evidence_checked": "2026-12-31",
    "evidence_status": "202",
    "evidence_weak": "202",
    "cost_class": "no_price_listed",
@@ -5287,7 +5288,7 @@
    "tier_kind": "unknown",
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "unknown",
-   "evidence_checked": "2026-12-30",
+   "evidence_checked": "2026-12-31",
    "evidence_status": "204",
    "evidence_weak": "204",
    "card_required": "unknown",
@@ -5409,12 +5410,13 @@
    "tier_kind": "unknown",
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "unknown",
-   "evidence_checked": "2026-12-30",
-   "evidence_status": "204",
-   "evidence_weak": "204",
+   "evidence_checked": "2026-12-31",
+   "evidence_status": "200",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_url": "https://web.archive.org/web/20250205120008/https://stackoverflow.com/",
+   "evidence_date": "2025-02-05"
   },
   {
    "sec": "DEV",
@@ -5572,7 +5574,7 @@
    "tier_kind": "unknown",
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "unknown",
-   "evidence_checked": "2026-12-30",
+   "evidence_checked": "2026-12-31",
    "card_required": "unknown",
    "cost_state": "U",
    "recheck_by": "2027-03-30",
@@ -5696,7 +5698,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261211141413/https://www.htmldog.com/",
+   "evidence_date": "2026-12-11",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -5733,7 +5739,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261221223337/https://cssgridgarden.com/",
+   "evidence_date": "2026-12-21",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -5770,7 +5780,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261221223337/https://flexboxfroggy.com/",
+   "evidence_date": "2026-12-21",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -5809,7 +5823,11 @@
    "notes": "مش متحقق آليًا من بيئتنا (٢٦ ديسمبر ٢٠٢٦): الموقع مش بيرد من شبكتنا. الرابط مسجّل من مصدره، وبيتفحص كل مرور.",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261222071503/https://automatetheboringstuff.com/",
+   "evidence_date": "2026-12-22",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -5846,7 +5864,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261203204314/https://pythontutor.com/",
+   "evidence_date": "2026-12-03",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -5883,7 +5905,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261207205736/https://realpython.com/",
+   "evidence_date": "2026-12-07",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -5924,7 +5950,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261220044052/https://www.kaggle.com/learn",
+   "evidence_date": "2026-12-20",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -5962,7 +5992,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261229161930/https://docs.python.org/3/",
+   "evidence_date": "2026-12-29",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -5999,7 +6033,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261218112609/https://www.db-fiddle.com/",
+   "evidence_date": "2026-12-18",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6039,7 +6077,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261230225102/https://supabase.com/",
+   "evidence_date": "2026-12-30",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6076,7 +6118,8 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "DEV",
@@ -6113,7 +6156,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20230320130445/http://www.sqlzoo.net/",
+   "evidence_date": "2023-03-20",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6150,7 +6197,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20251104174952/https://mode.com/sql-tutorial/",
+   "evidence_date": "2025-11-04",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6187,7 +6238,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20241009000549/https://www.postgresqltutorial.com/",
+   "evidence_date": "2024-10-09",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6224,7 +6279,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261214075637/https://www.professormesser.com/",
+   "evidence_date": "2026-12-14",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6263,7 +6322,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261219184703/https://www.netacad.com/",
+   "evidence_date": "2026-12-19",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6300,7 +6363,10 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_status": "204",
+   "evidence_weak": "204"
   },
   {
    "sec": "DEV",
@@ -6338,7 +6404,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261224010423/https://www.wireshark.org/",
+   "evidence_date": "2026-12-24",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6380,7 +6450,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261226140229/https://tryhackme.com/",
+   "evidence_date": "2026-12-26",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6421,7 +6495,10 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_status": "204",
+   "evidence_weak": "204"
   },
   {
    "sec": "DEV",
@@ -6458,7 +6535,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20190529212240/https://www.virustotal.com/",
+   "evidence_date": "2019-05-29",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6495,7 +6576,10 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_status": "204",
+   "evidence_weak": "204"
   },
   {
    "sec": "DEV",
@@ -6532,7 +6616,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261226212955/https://www.hackthebox.com/",
+   "evidence_date": "2026-12-26",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6569,7 +6657,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261229052226/https://www.ifixit.com/",
+   "evidence_date": "2026-12-29",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6606,7 +6698,10 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_status": "204",
+   "evidence_weak": "204"
   },
   {
    "sec": "DEV",
@@ -6643,7 +6738,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20220427153002/https://support.microsoft.com/",
+   "evidence_date": "2022-04-27",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6680,7 +6779,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261229084620/https://www.howtogeek.com/",
+   "evidence_date": "2026-12-29",
+   "evidence_status": "200"
   },
   {
    "sec": "PROD",
@@ -6723,7 +6826,11 @@
    "cost_evidence": "Microsoft SwiftKey has many themes available to download - all for free",
    "cost_checked": "2026-12-29",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261220123928/https://www.microsoft.com/en-us/swiftkey",
+   "evidence_date": "2026-12-20",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6760,7 +6867,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261230192327/https://www.dropbox.com/",
+   "evidence_date": "2026-12-30",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6797,7 +6908,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20201117225230/https://drive.google.com#folders/%7BfolderId%7D%22,%22docs-isb%22:true,%22docs-enct%22:false,%22docs-agdc%22:false,%22docs-anddc%22:true,%22docs-adndldc%22:false,%22docs-text-efnma%22:false,%22docs-cide%22:true,%22docs-cn%22:%22%22,%22docs-depquafr%22:false,%22docs-elsr%22:true,%22docs-elmc%22:false,%22docs-frbanmc%22:false,%22docs-rldce%22:false,%22docs-dom%22:false,%22docs-ebidu%22:false,%22docs-edamc%22:false,%22docs-edomic%22:false,%22docs-eddm%22:false,%22docs-edme%22:false,%22kix-edrat%22:false,%22docs-fwd%22:false,%22docs-ehr%22:false,%22docs-elds%22:false,%22docs-eph%22:false,%22docs-epat%22:true,%22docs-eppd%22:false,%22docs-essph%22:false,%22docs-tdd%22:false,%22docs-mib%22:5242880,%22docs-mip%22:6250000,%22docs-rsc%22:%22%22,%22docs-rgifem%22:true,%22docs-ssi%22:false,%22docs-uoci%22:%22%22,%22docs-wia%22:%22%22,%22docs-gth%22:%22%22,%22docs-po%22:%22https://drive.google.com%22,%22docs-to%22:%22https://drive.google.com%22,%22projector_base_url%22:%22//drive.google.com%22,%22docs-seso%22:true,%22docs-eastdfm%22:true,%22docs-eastd%22:true,%22docs-emcml%22:false,%22docs-eoes%22:true,%22docs-eoespr%22:false,%22opendv%22:false,%22onePickImportDocumentUrl%22:%22%22,%22opmbs%22:5242880,%22opmpd%22:2500,%22opbu%22:%22https://docs.google.com/picker%22,%22opru%22:%22https://drive.google.com/relay.html%22,%22opdu%22:false,%22opccp%22:false,%22ophi%22:%22texmex%22,%22opst%22:%22000770F203BBA7DD55B6D103C99DAC99E6A5E817FF50361EF1::1605653547409%22,%22opuci%22:%22%22,%22docs-eopiiv2%22:true,%22docs-ndsom%22:%5B%5D,%22docs-dm%22:%22application/pdf%22,%22docs-sdsom%22:%5B%5D,%22docs-drk%22:%5B%5D,%22docs-erkfsu%22:false,%22jobset%22:%22prod%22,%22docs-eqam%22:false,%22docs-eua%22:false,%22docs-eal%22:false,%22docs-etbws%22:true,%22docs-ebpi%22:false,%22docs-eidib%22:false,%22docs-eebvt%22:true,%22docs-eebvf%22:true,%22docs-ehib%22:false,%22docs-emsib%22:false,%22docs-eiib%22:true,%22docs-etal%22:false,%22docs-esap%22:false,%22docs-eisdib%22:false,%22docs-se%22:false,%22docs-egf%22:false,%22docs-surfb%22:false,%22docs-uptuf%22:true,%22docs-eodpb%22:false,%22docs-eodp%22:false,%22docs-odpdu%22:%5Bnull,null,null,%22/placeholder-path-please-set-correctly?authuser%5Cu003d%22%5D,%22docs-odpu%22:%5Bnull,null,null,%22//drive.google.com/odp/embed?authuser%5Cu003d%22%5D,%22docs-spdy%22:false,%22xdbcfAllowHostNamePrefix%22:true,%22xdbcfAllowXpc%22:true,%22docs-iror%22:true,%22promo_url%22:%22%22,%22promo_second_url%22:%22%22,%22promo_title%22:%22%22,%22promo_title_prefix%22:%22%22,%22promo_content_html%22:%22%22,%22promo_more_element_text%22:%22%22,%22promo_second_more_element_text%22:%22%22,%22promo_element_id%22:%22%22,%22promo_orientation%22:1,%22promo_arrow_alignment%22:0,%22promo_show_on_click%22:false,%22promo_hide_arrow%22:false,%22promo_show_on_load%22:false,%22promo_mark_dismissed_on_show%22:false,%22promo_use_global_preference%22:false,%22promo_use_material_styling%22:false,%22promo_close_button_text%22:%22%22,%22promo_icon_url%22:%22%22,%22promo_action_id%22:%22%22,%22promo_impression_id%22:0,%22promo_is_contextual%22:false,%22docs-ccwt%22:0,%22docs-eccw%22:false,%22docs-epcc%22:false,%22docs_abuse_link%22:%22https://drive.google.com/abuse?id%5Cu003d0B14R6QNkmaXuX19qQ2lMd3ZvRVU%22,%22docs-msoil%22:%22docs_spanner%22,%22docs-gsoil%22:%22docs_gsabs%22,%22docs-fsd%22:false",
+   "evidence_date": "2020-11-17",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6834,7 +6949,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261224011601/https://koofr.eu/",
+   "evidence_date": "2026-12-24",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6871,7 +6990,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261222151250/https://mega.nz/",
+   "evidence_date": "2026-12-22",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6908,7 +7031,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261230225438/https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage",
+   "evidence_date": "2026-12-30",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6945,7 +7072,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223034543/https://www.pcloud.com/",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -6982,7 +7113,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261224131039/https://proton.me/drive",
+   "evidence_date": "2026-12-24",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7019,7 +7154,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261219200343/https://www.terabox.com/",
+   "evidence_date": "2026-12-19",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7056,7 +7195,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261215130309/https://auto-editor.com/",
+   "evidence_date": "2026-12-15",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7100,7 +7243,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: GPL-3.0 — ملف الترخيص: https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261229032907/https://github.com/comfy-org/comfyui",
+   "evidence_date": "2026-12-29",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7141,7 +7288,11 @@
    "recheck_by": "2027-03-30",
    "cost_evidence": "DeepFilterNet is free and open source",
    "cost_checked": "2026-12-30",
-   "cost_source": "https://github.com/Rikorose/DeepFilterNet"
+   "cost_source": "https://github.com/Rikorose/DeepFilterNet",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261216183834/https://github.com/rikorose/deepfilternet",
+   "evidence_date": "2026-12-16",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7185,7 +7336,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: MIT — ملف الترخيص: https://github.com/facebookresearch/demucs/blob/main/LICENSE",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261107061009/https://github.com/facebookresearch/demucs",
+   "evidence_date": "2026-11-07",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7229,7 +7384,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: MIT — ملف الترخيص: https://github.com/docling-project/docling/blob/main/LICENSE",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261225172256/https://github.com/docling-project/docling",
+   "evidence_date": "2026-12-25",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7267,7 +7426,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261224011514/https://github.com/rany2/edge-tts",
+   "evidence_date": "2026-12-24",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7311,7 +7474,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: MIT — ملف الترخيص: https://github.com/danielmiessler/Fabric/blob/main/LICENSE",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261206064556/https://github.com/danielmiessler/fabric/",
+   "evidence_date": "2026-12-06",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7355,7 +7522,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: MIT — ملف الترخيص: https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261229013127/https://github.com/SYSTRAN/faster-whisper",
+   "evidence_date": "2026-12-29",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7393,7 +7564,10 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_status": "204",
+   "evidence_weak": "204"
   },
   {
    "sec": "DEV",
@@ -7437,7 +7611,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: Apache-2.0 — ملف الترخيص: https://github.com/google-gemini/gemini-cli/blob/main/LICENSE",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261221090100/https://github.com/google-gemini/gemini-cli",
+   "evidence_date": "2026-12-21",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7481,7 +7659,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: Apache-2.0 — ملف الترخيص: https://github.com/hexgrad/kokoro/blob/main/LICENSE",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261119001814/https://github.com/hexgrad/kokoro",
+   "evidence_date": "2026-11-19",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7527,7 +7709,11 @@
    "cost_state": "E",
    "recheck_by": "2027-03-30",
    "cost_checked": "2026-12-30",
-   "cost_source": "https://github.com/langbot-app/LangBot"
+   "cost_source": "https://github.com/langbot-app/LangBot",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261211061144/https://github.com/langbot-app/LangBot",
+   "evidence_date": "2026-12-11",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7571,7 +7757,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: MIT — ملف الترخيص: https://github.com/Zulko/moviepy/blob/master/LICENCE.txt",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261118152058/https://github.com/Zulko/moviepy",
+   "evidence_date": "2026-11-18",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7612,7 +7802,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261230040638/https://ollama.com/",
+   "evidence_date": "2026-12-30",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7656,7 +7850,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: MIT — ملف الترخيص: https://github.com/rhasspy/piper/blob/master/LICENSE.md",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261217044856/https://github.com/rhasspy/piper",
+   "evidence_date": "2026-12-17",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7700,7 +7898,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: BSD-3-Clause — ملف الترخيص: https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261220180135/https://github.com/xinntao/Real-ESRGAN",
+   "evidence_date": "2026-12-20",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7744,7 +7946,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: MIT — ملف الترخيص: https://github.com/danielgatis/rembg/blob/main/LICENSE.txt",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261213111007/https://github.com/danielgatis/rembg",
+   "evidence_date": "2026-12-13",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7788,7 +7994,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: BSD-2-Clause — ملف الترخيص: https://github.com/m-bain/whisperX/blob/main/LICENSE",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261217030558/https://github.com/m-bain/whisperX",
+   "evidence_date": "2026-12-17",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7832,7 +8042,11 @@
    "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: Unlicense — ملف الترخيص: https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE",
    "card_required": "unknown",
    "cost_state": "E",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261230100755/https://github.com/yt-dlp/yt-dlp",
+   "evidence_date": "2026-12-30",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7869,7 +8083,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261215133535/https://www.engineeringtoolbox.com/",
+   "evidence_date": "2026-12-15",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7907,7 +8125,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223095451/https://nptel.ac.in/",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7944,7 +8166,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261216190436/https://skyciv.com/",
+   "evidence_date": "2026-12-16",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -7981,7 +8207,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20210824132729/https://www.autodesk.com/education/edu-software",
+   "evidence_date": "2021-08-24",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8018,7 +8248,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261230140546/https://www.archdaily.com/",
+   "evidence_date": "2026-12-30",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8055,7 +8289,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20240329121253/https://www.sketchup.com/plans-and-pricing/sketchup-free",
+   "evidence_date": "2024-03-29",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8095,7 +8333,11 @@
    "cost_state": "A",
    "recheck_by": "2027-03-30",
    "cost_evidence": "Free to use, open to contribute.",
-   "cost_checked": "2026-12-30"
+   "cost_checked": "2026-12-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261222195038/https://www.freecad.org/",
+   "evidence_date": "2026-12-22",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8133,7 +8375,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261215094502/https://www.electricaltechnology.org/",
+   "evidence_date": "2026-12-15",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8173,7 +8419,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223063134/https://www.tinkercad.com/",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8210,7 +8460,10 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_status": "204",
+   "evidence_weak": "204"
   },
   {
    "sec": "DEV",
@@ -8247,7 +8500,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261219203728/https://www.falstad.com/circuit/",
+   "evidence_date": "2026-12-19",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8284,7 +8541,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261224072228/https://www.wolframalpha.com/",
+   "evidence_date": "2026-12-24",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8325,7 +8586,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261220040351/https://phet.colorado.edu/",
+   "evidence_date": "2026-12-20",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8366,7 +8631,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261226072010/https://www.geogebra.org/",
+   "evidence_date": "2026-12-26",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8406,7 +8675,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261221215051/https://www.desmos.com/",
+   "evidence_date": "2026-12-21",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8443,7 +8716,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261221150108/https://www.symbolab.com/",
+   "evidence_date": "2026-12-21",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8480,7 +8757,10 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_status": "204",
+   "evidence_weak": "204"
   },
   {
    "sec": "DEV",
@@ -8518,7 +8798,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223032210/https://tutorial.math.lamar.edu/",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8555,7 +8839,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261224000238/https://www.sciencedaily.com/",
+   "evidence_date": "2026-12-24",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8593,7 +8881,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261230201515/https://www.nasa.gov/",
+   "evidence_date": "2026-12-30",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8631,7 +8923,11 @@
    "cost_checked": "2026-12-27",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20180826044854/https://cs50.harvard.edu/",
+   "evidence_date": "2018-08-26",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8668,7 +8964,11 @@
    "cost_checked": "2026-12-27",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261222191215/https://roadmap.sh/",
+   "evidence_date": "2026-12-22",
+   "evidence_status": "200"
   },
   {
    "sec": "DEV",
@@ -8712,7 +9012,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223090258/https://www.pluralsight.com/",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "SEC",
@@ -8754,7 +9058,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20240822181930/https://skillsforall.com/",
+   "evidence_date": "2024-08-22",
+   "evidence_status": "200"
   },
   {
    "sec": "SEC",
@@ -8803,7 +9111,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223081231/https://www.isc2.org/Certifications/CC",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "SEC",
@@ -8845,7 +9157,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20260901112345/https://cylabacademy.org/",
+   "evidence_date": "2026-09-01",
+   "evidence_status": "200"
   },
   {
    "sec": "SEC",
@@ -8890,7 +9206,11 @@
    "cost_state": "C",
    "recheck_by": "2027-03-30",
    "cost_checked": "2026-12-30",
-   "cost_source": "https://portswigger.net/web-security"
+   "cost_source": "https://portswigger.net/web-security",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261224114539/https://portswigger.net/web-security/",
+   "evidence_date": "2026-12-24",
+   "evidence_status": "200"
   },
   {
    "sec": "SEC",
@@ -8933,7 +9253,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "C",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261227131823/https://academy.hackthebox.com/",
+   "evidence_date": "2026-12-27",
+   "evidence_status": "200"
   },
   {
    "sec": "SEC",
@@ -8978,7 +9302,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261224070057/https://www.nist.gov/cyberframework",
+   "evidence_date": "2026-12-24",
+   "evidence_status": "200"
   },
   {
    "sec": "SEC",
@@ -9026,7 +9354,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20260924124147/https://www.comptia.org/",
+   "evidence_date": "2026-09-24",
+   "evidence_status": "200"
   },
   {
    "sec": "SEC",
@@ -9074,7 +9406,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261217130826/https://www.offsec.com/",
+   "evidence_date": "2026-12-17",
+   "evidence_status": "200"
   },
   {
    "sec": "SEC",
@@ -9117,7 +9453,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "C",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261218150604/https://www.sans.org/",
+   "evidence_date": "2026-12-18",
+   "evidence_status": "200"
   },
   {
    "sec": "SEC",
@@ -9160,7 +9500,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261220222750/https://www.isaca.org/",
+   "evidence_date": "2026-12-20",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9211,7 +9555,11 @@
     "src": "https://edu.google.com/intl/ALL_us/workspace-for-education/editions/compare-editions/",
     "checked": "2026-12-29"
    },
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261224071012/https://edu.google.com/",
+   "evidence_date": "2026-12-24",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9252,7 +9600,8 @@
    "cost_checked": "2026-12-28",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -9297,7 +9646,10 @@
    "cost_evidence": "الصفحة بتحوّل للتواصل بدل سعر معلن",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_status": "204",
+   "evidence_weak": "204"
   },
   {
    "sec": "EDU",
@@ -9339,7 +9691,11 @@
    "cost_evidence": null,
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223085658/https://moodle.org/",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9384,7 +9740,11 @@
    "cost_evidence": null,
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261219183748/https://padlet.com/",
+   "evidence_date": "2026-12-19",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9429,7 +9789,11 @@
    "cost_evidence": "الصفحة بتحوّل للتواصل بدل سعر معلن",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261221143903/https://www.slido.com/",
+   "evidence_date": "2026-12-21",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9474,7 +9838,11 @@
    "cost_evidence": "الصفحة بتحوّل للتواصل بدل سعر معلن",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261218184219/https://www.sessionlab.com/",
+   "evidence_date": "2026-12-18",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9519,7 +9887,11 @@
    "cost_evidence": "الصفحة بتحوّل للتواصل بدل سعر معلن",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261224151946/https://kahoot.com/",
+   "evidence_date": "2026-12-24",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9564,7 +9936,11 @@
    "cost_evidence": "الصفحة بتحوّل للتواصل بدل سعر معلن",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261222144542/https://www.mentimeter.com/",
+   "evidence_date": "2026-12-22",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9610,7 +9986,11 @@
    "cost_evidence": null,
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261126131403/https://agora.unicef.org/",
+   "evidence_date": "2026-11-26",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9656,7 +10036,11 @@
    "cost_evidence": "الصفحة بتحوّل للتواصل بدل سعر معلن",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261110142953/https://www.itcilo.org/",
+   "evidence_date": "2026-11-10",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9697,7 +10081,11 @@
    "cost_evidence": null,
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261221143906/https://edpuzzle.com/",
+   "evidence_date": "2026-12-21",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9742,7 +10130,11 @@
    "cost_evidence": null,
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261214113831/https://www.classdojo.com/",
+   "evidence_date": "2026-12-14",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9783,7 +10175,10 @@
    "cost_evidence": null,
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_status": "202",
+   "evidence_weak": "202"
   },
   {
    "sec": "EDU",
@@ -9825,7 +10220,11 @@
    "cost_evidence": null,
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261224001038/https://www.khanacademy.org/",
+   "evidence_date": "2026-12-24",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9865,7 +10264,11 @@
    "cost_checked": "2026-12-26",
    "card_required": "unknown",
    "cost_state": "G",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223090048/https://www.openculture.com/",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9906,7 +10309,11 @@
    "cost_evidence": null,
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261222231359/https://ed.ted.com/",
+   "evidence_date": "2026-12-22",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9948,7 +10355,11 @@
    "cost_evidence": null,
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261222012855/https://www.wikiversity.org/",
+   "evidence_date": "2026-12-22",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -9988,7 +10399,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261221161753/https://www.duolingo.com/",
+   "evidence_date": "2026-12-21",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10027,7 +10442,11 @@
    "cost_state": "A",
    "recheck_by": "2027-03-30",
    "cost_evidence": "AnkiDroid for Android is free and developed by contributors.",
-   "cost_checked": "2026-12-30"
+   "cost_checked": "2026-12-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261221221722/https://apps.ankiweb.net/",
+   "evidence_date": "2026-12-21",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10066,7 +10485,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261214152817/https://learnenglish.britishcouncil.org/",
+   "evidence_date": "2026-12-14",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10107,7 +10530,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261222042102/https://www.bbc.co.uk/learningenglish/",
+   "evidence_date": "2026-12-22",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10144,7 +10571,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261222114225/https://forvo.com/",
+   "evidence_date": "2026-12-22",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10182,7 +10613,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261224091839/https://scratch.mit.edu/",
+   "evidence_date": "2026-12-24",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10220,7 +10655,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261113113916/https://learn.khanacademy.org/khan-academy-kids",
+   "evidence_date": "2026-11-13",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10257,7 +10696,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261229132306/https://storyweaver.org.in/",
+   "evidence_date": "2026-12-29",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10299,7 +10742,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20250626220127/https://code.org/",
+   "evidence_date": "2025-06-26",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10338,7 +10785,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261001235016/https://maharatech.gov.eg/",
+   "evidence_date": "2026-10-01",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10376,7 +10827,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261205040840/https://www.edraak.org/",
+   "evidence_date": "2026-12-05",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10413,7 +10868,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261206095311/https://academy.hsoub.com/",
+   "evidence_date": "2026-12-06",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10453,7 +10912,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223031341/https://alison.com/",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10493,7 +10956,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223080750/https://grow.google/",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10535,7 +11002,11 @@
    "recheck_by": "2027-03-30",
    "cost_evidence": "رواق مجاني",
    "cost_checked": "2026-12-30",
-   "cost_source": "https://www.rwaq.org"
+   "cost_source": "https://www.rwaq.org",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261202084426/https://rwaq.org/",
+   "evidence_date": "2026-12-02",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10575,7 +11046,11 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20260106004059/https://learn.microsoft.com/",
+   "evidence_date": "2026-01-06",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10660,7 +11135,11 @@
    "recheck_by": "2027-03-30",
    "cost_evidence": "Learn critical skills free of charge Including AI, digital skills, and core business concepts.",
    "cost_checked": "2026-12-30",
-   "cost_source": "https://www.life-global.org"
+   "cost_source": "https://www.life-global.org",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261121130238/https://www.life-global.org/",
+   "evidence_date": "2026-11-21",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10712,7 +11191,11 @@
    },
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261220072623/https://skillsbuild.org/",
+   "evidence_date": "2026-12-20",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -10755,7 +11238,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -10798,7 +11282,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -10841,7 +11326,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -10884,7 +11370,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -10927,7 +11414,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -10970,7 +11458,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11013,7 +11502,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11056,7 +11546,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11099,7 +11590,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261002015523/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Arabic_language_prep2_t1.pdf",
+   "evidence_date": "2026-10-02",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -11142,7 +11637,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11185,7 +11681,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11228,7 +11725,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11271,7 +11769,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11314,7 +11813,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11357,7 +11857,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11400,7 +11901,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11443,7 +11945,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20260910025344/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/English_language_prep3_t1.pdf",
+   "evidence_date": "2026-09-10",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -11486,7 +11992,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20260911080933/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/ICT_ARABIC_Prp3_TR1.pdf",
+   "evidence_date": "2026-09-11",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -11529,7 +12039,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11572,7 +12083,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11615,7 +12127,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20260910025344/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Islamic_religion_prep3_t1.pdf",
+   "evidence_date": "2026-09-10",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -11658,7 +12174,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20260910025344/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Social_studies_prep3_t1.pdf",
+   "evidence_date": "2026-09-10",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -11701,7 +12221,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11744,7 +12265,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11787,7 +12309,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261010115708/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary2/Term1/StudentBook/Arabic_language_prim2_t1.pdf",
+   "evidence_date": "2026-10-10",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -11830,7 +12356,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11873,7 +12400,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261010142012/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary3/Term1/StudentBook/Arabic_language_prim3_t1.pdf",
+   "evidence_date": "2026-10-10",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -11916,7 +12447,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -11959,7 +12491,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261011014937/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/arabic_1sec_t1.pdf",
+   "evidence_date": "2026-10-11",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12002,7 +12538,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261011142920/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/naho_general_TR1_1sec.pdf",
+   "evidence_date": "2026-10-11",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12045,7 +12585,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261011013605/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_1sec_t1.pdf",
+   "evidence_date": "2026-10-11",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12088,7 +12632,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -12131,7 +12676,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -12174,7 +12720,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -12217,7 +12764,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -12260,7 +12808,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -12303,7 +12852,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261007190458/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary1/Term1/StudentBook/Arabic_language_prim1_t1.pdf",
+   "evidence_date": "2026-10-07",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12346,7 +12899,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261007204000/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary1/Term1/StudentBook/English_language_prim1_t1.pdf",
+   "evidence_date": "2026-10-07",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12389,7 +12946,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -12432,7 +12990,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261220024137/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Arabic_language_prim4_t1.pdf",
+   "evidence_date": "2026-12-20",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12475,7 +13037,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261007172847/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/English_language_prim4_t1.pdf",
+   "evidence_date": "2026-10-07",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12518,7 +13084,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261010033631/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Math_Ar_prim4_t1.pdf",
+   "evidence_date": "2026-10-10",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12561,7 +13131,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261010172332/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary2/Term1/StudentBook/English_language_prim2_t1.pdf",
+   "evidence_date": "2026-10-10",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12604,7 +13178,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261010194705/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary2/Term1/StudentBook/Islamic_religion_prim2_t1.pdf",
+   "evidence_date": "2026-10-10",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12647,7 +13225,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -12690,7 +13269,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261009020515/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Social_studies_prim4_t1.pdf",
+   "evidence_date": "2026-10-09",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12733,7 +13316,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -12776,7 +13360,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261010171423/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/English_language_prim5_t1.pdf",
+   "evidence_date": "2026-10-10",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12819,7 +13407,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -12862,7 +13451,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -12905,7 +13495,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -12948,7 +13539,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261010113333/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Social_studies_prim5_t1.pdf",
+   "evidence_date": "2026-10-10",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -12991,7 +13586,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -13034,7 +13630,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -13077,7 +13674,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20260910025344/https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Math_Ar_prep3_t1.pdf",
+   "evidence_date": "2026-09-10",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -13120,7 +13721,8 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31"
   },
   {
    "sec": "EDU",
@@ -13166,7 +13768,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20260416031915/https://moe.gov.eg/",
+   "evidence_date": "2026-04-16",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -13209,7 +13815,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261220184939/https://madrasa.org/",
+   "evidence_date": "2026-12-20",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -13252,7 +13862,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "C",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261215201504/https://3asafeer.com/",
+   "evidence_date": "2026-12-15",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -13295,7 +13909,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20240819164901/https://www.marefa.org//",
+   "evidence_date": "2024-08-19",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -13338,7 +13956,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20260719085827/https://ar.khanacademy.org/",
+   "evidence_date": "2026-07-19",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -13382,7 +14004,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20180307132703/https://www.ck12.org",
+   "evidence_date": "2018-03-07",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -13425,7 +14051,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223154423/https://openstax.org/",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -13468,7 +14098,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223154043/https://www.libretexts.org/",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -13511,7 +14145,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261230111801/https://oercommons.org/",
+   "evidence_date": "2026-12-30",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -13553,7 +14191,11 @@
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "D",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261223121227/https://www.futurelearn.com/",
+   "evidence_date": "2026-12-23",
+   "evidence_status": "200"
   },
   {
    "sec": "EDU",
@@ -26279,7 +26921,11 @@
    "notes": "",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20261121212604/http://bibalex.org/",
+   "evidence_date": "2026-11-21",
+   "evidence_status": "200"
   },
   {
    "sec": "LANG",
@@ -36380,7 +37026,11 @@
    "notes": "",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20260712054212/https://www.bibalex.org/ar/center/details/thesesanddissertations",
+   "evidence_date": "2026-07-12",
+   "evidence_status": "200"
   },
   {
    "id": "BOOK-0073",
@@ -51306,7 +51956,7 @@
    "source_url": "https://github.com/greensock/GSAP",
    "license": "unrecorded",
    "reviewed_by": "legacy-batch",
-   "license_checked": "2026-12-30",
+   "license_checked": "2026-12-31",
    "tier_kind": "unknown",
    "license_note": "مستودع GitHub من غير ملف رخصة معلن — اتفحص من المصدر بتاريخ 2026-12-25",
    "cost_class": "unknown",
@@ -51954,7 +52604,7 @@
    "source_url": "https://github.com/remotion-dev/skills",
    "license": "unrecorded",
    "reviewed_by": "legacy-batch",
-   "license_checked": "2026-12-30",
+   "license_checked": "2026-12-31",
    "tier_kind": "unknown",
    "license_note": "مستودع GitHub من غير ملف رخصة معلن — اتفحص من المصدر بتاريخ 2026-12-25",
    "cost_class": "unknown",
@@ -54333,7 +54983,11 @@
    "notes": "",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-30"
+   "recheck_by": "2027-03-30",
+   "evidence_checked": "2026-12-31",
+   "evidence_url": "https://web.archive.org/web/20260816192714/https://www.bibalex.org/ar/Project/Details?documentid=233",
+   "evidence_date": "2026-08-16",
+   "evidence_status": "200"
   },
   {
    "sec": "ART",
