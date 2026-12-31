@@ -182,13 +182,23 @@
     say('');
     var okSent = false;
     try {
+      // معرّف متصفح عشوائي: بيستخدم لتحديد عدد البلاغات في الساعة بس،
+      // ومفيهوش أي معلومة عن الزائر. مفيش IP بيتخزن (٣١ ديسمبر ٢٠٢٦).
+      var bid = '';
+      try {
+        bid = localStorage.getItem('ezz_bid') || '';
+        if (!bid) {
+          bid = 'b' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+          localStorage.setItem('ezz_bid', bid);
+        }
+      } catch (e) {}
       var res = await fetch('/api/report', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           type: t === 'suggestion' ? 'suggestion' : 'broken',
           url: u0, note: n0, contact: mail0,
-          page: location.pathname, company: hp ? hp.value : ''
+          page: location.pathname, company: hp ? hp.value : '', bid: bid
         })
       });
       if (res.ok) {

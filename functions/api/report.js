@@ -30,8 +30,11 @@ function clean(s, max) {
 }
 
 // ترتيب بسيط: مفتاح واحد لكل بلاغ بالوقت، ومفتاح عدّاد لكل IP في الساعة.
-function hourKey(ip) {
-  return 'rl:' + ip + ':' + new Date().toISOString().slice(0, 13);
+// مفتاح تحديد المعدّل بمعرّف المتصفح العشوائي اللي الصفحة بتعمله، مش بالـIP.
+// (٣١ ديسمبر ٢٠٢٦) كان بيستخدم `CF-Connecting-IP`، وصفحة البلاغ كانت بتقول
+// للزائر «مفيش بيانات تانية» — وده ماكانش صح. الـIP مش بيتقرأ ولا بيتخزن.
+function hourKey(bid) {
+  return 'rl:' + bid + ':' + new Date().toISOString().slice(0, 13);
 }
 
 export async function onRequestPost({ request, env }) {
@@ -54,7 +57,8 @@ export async function onRequestPost({ request, env }) {
   const contact = clean(body.contact, 120); // اختياري تمامًا
   if (!url && !note) return json({ error: 'empty' }, 400);
 
-  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  // معرّف المتصفح: عشوائي، بيتعمل على الجهاز، ومفيش فيه أي معلومة عن الزائر.
+  const bid = clean(body.bid, 64).replace(/[^A-Za-z0-9_-]/g, '');
   const kv = env.REPORTS_KV;
   if (!kv) {
     return json({ error: 'not_configured' }, 503);
@@ -63,8 +67,8 @@ export async function onRequestPost({ request, env }) {
   const ts = new Date().toISOString();
 
   // حد أقصى ١٠ بلاغات في الساعة من نفس الـIP.
-  if (kv) {
-    const k = hourKey(ip);
+  if (kv && bid) {
+    const k = hourKey(bid);
     const cur = parseInt((await kv.get(k)) || '0', 10);
     if (cur >= 10) return json({ error: 'rate_limited' }, 429);
     await kv.put(k, String(cur + 1), { expirationTtl: 7200 });
