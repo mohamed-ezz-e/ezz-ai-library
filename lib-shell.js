@@ -11,12 +11,15 @@
   if (!page.hasAttribute('data-lib-shell')) return;
 
   var grid = document.querySelector('.grid-cards');
+  /* صفحات زي `/laws/` مالهاش شبكة كروت: النصوص في `<ul class="idx">` كروابط.
+     البحث فيها لازم يفلتر اللي الزائر شايفه، مش يروح على فهرس تاني. */
+  var idxList = document.querySelector('ul.idx');
   var hero = document.querySelector('.hero .hero-in');
   var h1 = document.querySelector('.hero h1');
   if (!hero || !h1) return;
   /* PORTAL: صفحة أقسام (بوابة الفرص) — مفيش شبكة كروت، فالبحث بيقرا بيانات
      الفرص نفسها (ملف فهرس واحد) وبيرسم نتائج تحت الخانة. */
-  var PORTAL = !grid;
+  var PORTAL = !grid && !idxList;
   var LIB = (h1.textContent || '').trim();
 
   /* ---------- وضع المكتبة المقيّدة (data-lib-scope) ----------
@@ -32,7 +35,10 @@
   function scopedPool(data) {
     if (SCOPE === 'islamic') {
       return (data.items || []).map(function (i) {
-        return { name: i.n || '', en: i.e || '', desc: i.d || '', tags: i.tags || [],
+        // التصنيف جزء من نص البحث: «الصلاة» لازم تلاقي مصادر قسم الصلاة،
+        // مش بس اللي اسمها فيه الكلمة.
+        return { name: i.n || '', en: i.e || '', desc: i.d || '',
+                 tags: (i.tags || []).concat(i.cat ? [i.cat] : []),
                  url: i.u || '#', org: i.cat || '' };
       });
     }
@@ -69,6 +75,23 @@
   function index() {
     if (items) return items;
     items = [];
+    if (!grid) {
+      var lis = idxList ? idxList.querySelectorAll('li') : [];
+      for (var k = 0; k < lis.length; k++) {
+        var li = lis[k];
+        var a0 = li.querySelector('a[href]');
+        var cnt = li.querySelector('.cnt');
+        var bdg = li.querySelector('.badge');
+        var nm = a0 ? (a0.textContent || '').trim() : (li.textContent || '').trim();
+        var ds = [cnt ? cnt.textContent : '', bdg ? bdg.textContent : ''].join(' ').trim();
+        items.push({
+          el: li, name: nm, en: '', desc: ds, tags: [],
+          url: a0 ? a0.getAttribute('href') : '',
+          nName: norm(nm), nEn: '', nDesc: norm(ds), nTags: ''
+        });
+      }
+      return items;
+    }
     var cards = grid.querySelectorAll('.rcard');
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
@@ -243,7 +266,10 @@
     // (٣١ ديسمبر) صفحات زي `/laws/` فيها حقل بحث المكتبة بس مفيش شبكة كروت
     // `.rcard`، فـ`grid` بيبقى null و`allCards()` بترمي TypeError عند أول
     // حرف — البحث بيسكت والزائر فاكر إنه بيبحث. لو مفيش شبكة، مفيش كروت.
-    if (!grid) return [];
+    if (!grid) {
+      if (!cardsAll) cardsAll = idxList ? Array.prototype.slice.call(idxList.querySelectorAll('li')) : [];
+      return cardsAll;
+    }
     if (!cardsAll) cardsAll = Array.prototype.slice.call(grid.querySelectorAll('.rcard'));
     return cardsAll;
   }

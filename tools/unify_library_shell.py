@@ -11,6 +11,13 @@
 """
 import json, os, re, sys, html
 
+# صفحة → سكوب البحث (يقراه lib-shell.js من body[data-lib-scope])
+SCOPE_BY_PATH = {
+    'islamic/index.html': 'islamic',
+    'life/index.html': 'life',
+    'laws/index.html': 'law',
+}
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KICKER = "مكتبة متخصصة داخل مكتبة عز"
 SUGGEST = "اقترح موردًا أو أبلغ عن رابط"
@@ -176,6 +183,16 @@ def apply_one(lib, header_src, check):
     h = ensure_css(h, p)
     if "data-lib-shell" not in h:
         h = re.sub(r"<body([^>]*)>", lambda m: '<body%s data-lib-shell="1">' % m.group(1), h, count=1)
+    # السكوب بيقول لصندوق البحث يقرا فهرس القسم ده، مش فهرس الفرص/الأقسام.
+    # صفحة القسم الإسلامي كانت من غير سكوب، فالبحث كان بيروح على بيانات تانية
+    # و«الصلاة» بترجّع «لا نتائج» (٣١ ديسمبر ٢٠٢٦).
+    _scope_key = next((k for k in SCOPE_BY_PATH if path.endswith(k)), None)
+    if _scope_key:
+        want = SCOPE_BY_PATH[_scope_key]
+        if 'data-lib-scope="%s"' % want not in h:
+            h = re.sub(r'data-lib-scope="[^"]*"', 'data-lib-scope="%s"' % want, h, count=1)
+            if 'data-lib-scope="%s"' % want not in h:
+                h = re.sub(r"<body([^>]*)>", lambda m: '<body%s data-lib-scope="%s">' % (m.group(1), want), h, count=1)
     h = re.sub(re.escape(MARK_S) + r".*?" + re.escape(MARK_E) + r"\s*", "", h, flags=re.S)
     h, removed = strip_old_head(h, path)
     anchor = h.find("</header>")
