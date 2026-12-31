@@ -134,8 +134,6 @@ STEPS = [
     # الصفحات وقبل تواريخ الصفحات.
     ['python3', 'tools/gen_schema.py', '.'],
     ['python3', 'tools/localize_dates.py', '.'],
-    ['python3', 'tools/page_dates.py'],
-    ['python3', 'tools/gen_sitemap.py'],
     # بريد التواصل في الفوتر — آخر خطوة، بعد كل المولّدات اللي بتعيد كتابة الصفحات
     ['python3', 'tools/brand_meta.py'],
     ['python3', 'tools/add_contact.py', '.'],
@@ -205,6 +203,11 @@ STEPS = [
     # ففضل ٧٨١/٦٠ والصفحة بتعلن أرقام قديمة (اتكشف ٢٨ ديسمبر مع الهوية ٣.٠).
     ['python3', 'tools/gen_sa_index.py'],
     ['python3', 'tools/check_sa_index.py', '.'],
+    # (٣١ ديسمبر ٢٠٢٦) بصمة الصفحة وتاريخها لازم تتحسب **بعد** آخر مولّد.
+    # كانت قبل gen_notes_admin/gen_sa_index فبتسجل بصمة قديمة لصفحتين،
+    # والبوابة كانت بتفشل كل مرة لأن أول تشغيل بيختلف عن التاني.
+    ['python3', 'tools/page_dates.py'],
+    ['python3', 'tools/gen_sitemap.py'],
 ]
 
 
