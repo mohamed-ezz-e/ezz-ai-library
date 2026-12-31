@@ -134,6 +134,9 @@ gate "لينكات مواد التعليم" python3 tools/gen_edu_subjects_links
 python3 tools/gen_hub_links.py > /dev/null
 gate "لينكات صفحات المحطات" python3 tools/gen_hub_links.py --check
 gate "صفر صفحة يتيمة" python3 tools/check_orphans.py
+# (٣١ ديسمبر) قاعدة تباين ليلي اتحذفت من HEAD في كوميت اتبنى على شجرة أقدم،
+# واللايف نشر HEAD صح فرجعت صفحات لنص مش مقروء. البوابة بتمنع التكرار.
+gate "قواعد التباين الليلي" python3 tools/check_dark_rules.py
 bash tools/check_canonical.sh
 
 if [ ${#UNMEASURED[@]} -gt 0 ]; then
