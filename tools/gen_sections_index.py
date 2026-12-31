@@ -70,6 +70,11 @@ def build(root='.'):
     secs = (cat.get('views') or {}).get('catalog', {}).get('sections') or []
     total = sum(s.get('count') or 0 for s in secs)
     shell = io.open(os.path.join(root, SHELL), encoding='utf-8').read()
+    # الصفحة المانحة بتيجي من الـchain بعد `version_assets`، يعني لينكاتها شايلة
+    # `?v=<hash>`. لو نسخناها كده، أول تشغيل في الـchain (قبل version_assets)
+    # بيطلع ناتج مختلف عن التاني → بوابة الـidempotency بتحمرّ. بنشيل النسخة هنا
+    # وسايبين `version_assets` يحطها زي ما بيعمل في كل صفحة.
+    shell = re.sub(r'(\?v=[0-9a-f]{6,})', '', shell)
 
     body = ('<main class="secx-wrap" id="main">'
             '<h1>كل أقسام المكتبة</h1>'
