@@ -93,6 +93,16 @@ def build(root='.'):
     out = re.sub(r'<title>.*?</title>', '<title>%s</title>' % esc(title), out, count=1, flags=re.S)
     out = re.sub(r'<meta name="description" content="[^"]*">',
                  '<meta name="description" content="%s">' % esc(desc), out, count=1)
+    # وسوم المشاركة بتيجي من الصفحة المانحة كمان: أول تشغيل طلّع og:title بتاع
+    # numbers.html على sections.html، وبوابة `check_og_titles` مسكتها.
+    out = re.sub(r'<meta property="og:title" content="[^"]*">',
+                 '<meta property="og:title" content="%s">' % esc(title), out, count=1)
+    out = re.sub(r'<meta property="og:description" content="[^"]*">',
+                 '<meta property="og:description" content="%s">' % esc(desc), out, count=1)
+    out = re.sub(r'<meta name="twitter:title" content="[^"]*">',
+                 '<meta name="twitter:title" content="%s">' % esc(title), out, count=1)
+    out = re.sub(r'<meta name="twitter:description" content="[^"]*">',
+                 '<meta name="twitter:description" content="%s">' % esc(desc), out, count=1)
     out = re.sub(r'<link rel="canonical" href="[^"]*">',
                  '<link rel="canonical" href="%s/sections">' % SITE, out, count=1)
     out = re.sub(r'<body([^>]*)>', lambda m: '<body%s>' % re.sub(r'data-page="[^"]*"', 'data-page="sections"', m.group(1)), out, count=1)
