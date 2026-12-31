@@ -12,9 +12,11 @@ const MAX_BODY = 4096;
 
 // حد بسيط لكل IP داخل نفس النسخة (isolate). مش حد صلب على مستوى الحساب،
 // لكنه بيرفع كلفة أي سكريبت استنزاف بشكل حقيقي.
-const WINDOW_MS = 60000;
-const MAX_PER_WINDOW = 10;
-const hits = new Map();
+// (٣١ ديسمبر ٢٠٢٦) عدّاد الـIP اتشال: كان بيقرا CF-Connecting-IP ويستخدمه
+// مفتاح في Map في الذاكرة، والاختبار على اللايف ورّى إنه مش بيمنع حاجة —
+// ٣٠ طلب من نفس الـIP كلهم عدّوا (الطلبات بتتنفّذ على isolates مختلفة،
+// فالخريطة ما بتجمعش). يعني كنا بنلمس الـIP من غير أي فايدة، والصفحة
+// بتقول «مفيش تسجيل لعنوان IP». اللي فضل: فحص Origin (403) + حد الحجم (413).
 
 function json(obj, status) {
   return new Response(JSON.stringify(obj), {
@@ -42,28 +44,9 @@ function originAllowed(request) {
   return ALLOWED_HOSTS.includes(host);
 }
 
-function rateAllowed(ip) {
-  const now = Date.now();
-  const rec = hits.get(ip);
-  if (!rec || now - rec.t > WINDOW_MS) {
-    hits.set(ip, { n: 1, t: now });
-    if (hits.size > 5000) {
-      for (const [k, v] of hits) if (now - v.t > WINDOW_MS) hits.delete(k);
-    }
-    return true;
-  }
-  rec.n += 1;
-  return rec.n <= MAX_PER_WINDOW;
-}
-
 export async function onRequestPost({ request, env }) {
   if (!originAllowed(request)) {
     return json({ error: 'origin_not_allowed' }, 403);
-  }
-
-  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  if (!rateAllowed(ip)) {
-    return json({ error: 'rate_limited', limit: MAX_PER_WINDOW, window_seconds: 60 }, 429);
   }
 
   const declared = parseInt(request.headers.get('content-length') || '0', 10);
