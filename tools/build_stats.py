@@ -481,9 +481,19 @@ def main(root):
     # بتطلع as_of مختلف حسب عمق النسخة (shallow في Actions / كامل محليًا) وحسب
     # توقيت الكوميت، فبوابة «stats.json reproducible» كانت بتفشل أو تنجح حسب
     # البيئة. as_of بقى من البيانات نفسها بس: أحدث تاريخ في مصادرها.
-    dates = [d for d in (out['library'].get('updated'), out['catalog'].get('built')) if d]
-    if checked:
-        dates.append(checked[-1])
+    # (٣١ ديسمبر ٢٠٢٦) main: «as_of يتحسب من أحدث checked/added في البيانات نفسها».
+    # كان بياخد library.updated (تاريخ في meta) — فبعد ما سجلات نزلت النهاردة
+    # (BOOK-136/137) الصفحة فضلت تقول ٣٠ ديسمبر. دلوقتي بنقرا كل السجلات.
+    ISO = re.compile(r'^20\d\d-\d\d-\d\d$')
+    dates = []
+    for rec in list(lib_recs) + list(cat_recs):
+        for k in ('checked', 'added', 'last_checked'):
+            v = rec.get(k)
+            if isinstance(v, str) and ISO.match(v):
+                dates.append(v)
+    for extra in (out['library'].get('updated'), out['catalog'].get('built')):
+        if isinstance(extra, str) and ISO.match(extra):
+            dates.append(extra)
     out['as_of'] = max(dates) if dates else None
 
     with open('data/stats.json', 'w', encoding='utf-8') as f:
