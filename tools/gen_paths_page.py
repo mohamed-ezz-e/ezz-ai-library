@@ -60,6 +60,21 @@ def step_html(i, r):
                                  esc(r.get('u'))))
 
 
+def lib_href(section, root='.'):
+    """لينك صفحة القسم الحقيقي.
+
+    `lit` و`books` صفحاتهم أدلة (`lit/index.html` · `books/index.html`)، وباقي
+    الأقسام صفحات مسطّحة (`ai.html`). المولّد كان بيلزق `.html` على الاتنين،
+    فـ`/lit.html` بيرجع ٤٠٤ (main قاسها ٣١ ديسمبر). بنسأل القرص مش بنفترض.
+    """
+    sec = (section or '').strip()
+    if not sec:
+        return ''
+    if os.path.exists(os.path.join(root, sec, 'index.html')):
+        return sec + '/'
+    return sec + '.html'
+
+
 def path_html(p, records):
     steps, seen = [], set()
     for rule in p.get('steps') or []:
@@ -74,10 +89,10 @@ def path_html(p, records):
     lis = ''.join(step_html(i + 1, r) for i, r in enumerate(steps))
     return ('<section class="block path-block" id="%s"><div class="wrap">'
             '<div class="sec-head sec-head--home"><div><h2>%s<span>Learning path</span></h2>'
-            '<p>%s</p></div><a class="more" href="%s.html">كل مكتبة القسم · Library</a></div>'
+            '<p>%s</p></div><a class="more" href="%s">كل مكتبة القسم · Library</a></div>'
             '<ol class="path-list">%s</ol></div></section>'
             % (esc(p.get('id')), esc(p.get('title')), esc(p.get('intro')),
-               esc(p.get('section')), lis))
+               esc(lib_href(p.get('section'))), lis))
 
 
 def build(root):
