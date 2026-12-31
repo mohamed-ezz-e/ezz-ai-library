@@ -426,7 +426,11 @@ def main(root):
     # ---------- counters that say how much is measured, not what the answer is ----------
     # (٣١ ديسمبر ٢٠٢٦) العدّاد كان بيقرا card_required — وده unknown في كل الـ١٣٧٦
     # سجل، فالرقم كان دايمًا صفر مقيس. المصدر الصح للشارة هو signup_required.
-    card = collections.Counter(
+    # (٣١ ديسمبر ٢٠٢٦) المفاتيح كانت اسمها no_signup_* وهي بتقيس card_required —
+    # تسمية غلط بتخلي «unknown» تتقرا كأنها «التسجيل غير معروف». بقى فيه مجموعتين
+    # باسم صريح: card_required_* (البطاقة البنكية) وsignup_required_* (التسجيل).
+    card = collections.Counter(str(r.get('card_required') or 'unknown') for r in cat_recs)
+    signup = collections.Counter(
         'yes' if r.get('signup_required') is True else
         'no' if r.get('signup_required') is False else 'unknown'
         for r in cat_recs)
@@ -438,10 +442,14 @@ def main(root):
     lic_present = len(url_recs) - lic_missing
     out['catalog'].update({
         # بطاقة مطلوبة؟ free_terms.py بيمنع التخمين، فالـunknown هو الغالب — الرقم بيقيس التغطية.
-        "no_signup_no": card.get('no', 0),
-        "no_signup_yes": card.get('yes', 0),
-        "no_signup_measured": card.get('no', 0) + card.get('yes', 0),
-        "no_signup_unknown": card.get('unknown', 0),
+        "card_required_no": card.get('no', 0),
+        "card_required_yes": card.get('yes', 0),
+        "card_required_measured": card.get('no', 0) + card.get('yes', 0),
+        "card_required_unknown": card.get('unknown', 0),
+        "signup_required_no": signup.get('no', 0),
+        "signup_required_yes": signup.get('yes', 0),
+        "signup_required_measured": signup.get('no', 0) + signup.get('yes', 0),
+        "signup_required_unknown": signup.get('unknown', 0),
         # الترخيص: المسجّل فعليًا بس، والمقام هو السجلات اللي ليها رابط خارجي.
         "license_present": lic_present,
         "license_present_unclassified": lic.get('license-present-unclassified', 0),

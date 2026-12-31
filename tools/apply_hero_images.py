@@ -23,13 +23,26 @@ MANIFEST = 'data/lib_hero_images.json'
 CSS = '/hero-images.css'
 
 
-def preloads(slug):
-    return ('<link rel="preload" as="image" href="/img/lib-%s-hero-mobile.jpg" media="(max-width:640px)">\n'
-            '<link rel="preload" as="image" href="/img/lib-%s-hero.jpg" media="(min-width:641px)">\n'
-            '<link rel="stylesheet" href="%s">\n' % (slug, slug, CSS))
+def hero_ext(root, slug):
+    """الامتداد الحقيقي لصورة الهيرو على القرص (٣١ ديسمبر ٢٠٢٦).
+
+    ٢٣ قسم من ٢٩ صورتهم `.webp` بس، والوسم كان بيحط `.jpg` دايمًا → 404 على
+    ٦٥ صفحة. بنختار الموجود فعلًا، والافتراضي `.jpg` لو مفيش حاجة.
+    """
+    for ext in ('.webp', '.jpg', '.png'):
+        if os.path.exists(os.path.join(root, 'img', 'lib-%s-hero%s' % (slug, ext))):
+            return ext
+    return '.jpg'
 
 
-def discover(root):
+def preloads(slug, root='.'):
+    ext = hero_ext(root, slug)
+    return ('<link rel="preload" as="image" href="/img/lib-%s-hero-mobile%s" media="(max-width:640px)">\n'
+            '<link rel="preload" as="image" href="/img/lib-%s-hero%s" media="(min-width:641px)">\n'
+            '<link rel="stylesheet" href="%s">\n' % (slug, ext, slug, ext, CSS))
+
+
+def discover(root, check=False):
     """أي صفحة عليها كلاس lib-<slug> لازم تحمّل hero-images.css.
 
     الرابط في المانيفست بيغطي الـ١٧ مكتبة بس. صفحات الأقسام (/catalog/s/*.html)
@@ -37,6 +50,7 @@ def discover(root):
     فالصورة ما بتظهرش أبدًا. الاكتشاف هنا بيخلّي أي قسم جديد يتولّد صح من الأول.
     """
     found = []
+    repaired = []
     skip = {'.git', 'node_modules', 'functions', 'pagefind'}
     for dirpath, dirnames, files in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in skip and not d.startswith('.')]
@@ -50,9 +64,30 @@ def discover(root):
             m = re.search(r'<body[^>]*class="([^"]*)"', h)
             if not m:
                 continue
+            # إصلاح ذاتي للموجود: مسار مكرر lib-lib- أو امتداد مش موجود على القرص
+            h2 = h.replace('/img/lib-lib-', '/img/lib-')
+
+            def _fix_ext(mm):
+                slug_, mob = mm.group(1), mm.group(2) or ''
+                for ext in ('.webp', '.jpg', '.png'):
+                    if os.path.exists(os.path.join(root, 'img', 'lib-%s-hero%s%s' % (slug_, mob, ext))):
+                        return '/img/lib-%s-hero%s%s' % (slug_, mob, ext)
+                return mm.group(0)
+            h3 = re.sub(r'/img/lib-([a-z0-9-]+?)-hero(-mobile)?\.(?:jpg|webp|png)', _fix_ext, h2)
+            if h3 != h:
+                repaired.append(rel)
+                if not check:
+                    with open(p, 'w', encoding='utf-8') as w:
+                        w.write(h3)
+                h = h3
             slugs = [c for c in m.group(1).split() if c.startswith('lib-') and c != 'lib-shell']
             if slugs and rel != 'index.html':  # الرئيسية ليها نظام هيرو خاص (home-hero-v2.css)
-                found.append((rel, slugs[0]))
+                # (٣١ ديسمبر ٢٠٢٦) الكلاس جاي «lib-life»، وpreloads بيبني
+                # «/img/lib-%s-hero» فبيبقى «lib-lib-life-hero» → ٤٠٤ على ٦٥
+                # صفحة. البادئة بتتشال هنا مرة واحدة، والمانيفست بيفضل زي ما هو.
+                found.append((rel, slugs[0][4:]))
+    if repaired:
+        print('إصلاح مسارات/امتدادات صور: %d صفحة' % len(repaired))
     return found
 
 
@@ -67,7 +102,7 @@ def ensure_css_link(root, rel, slug, check):
     if check:
         return 'diff'
     with open(p, 'w', encoding='utf-8') as f:
-        f.write(h.replace('</head>', preloads(slug) + '</head>', 1))
+        f.write(h.replace('</head>', preloads(slug, root) + '</head>', 1))
     return 'fixed'
 
 
@@ -85,7 +120,7 @@ def apply_one(root, lib, check):
     if CSS not in h:
         if '</head>' not in h:
             return ('no-head', page)
-        h = h.replace('</head>', preloads(slug) + '</head>', 1)
+        h = h.replace('</head>', preloads(slug, root) + '</head>', 1)
 
     # ٢) كلاس المكتبة على الهيرو
     if 'lib-%s' % slug not in h:
@@ -121,7 +156,7 @@ def main(argv):
         if state in ('missing', 'no-head', 'no-hero', 'diff'):
             bad.append('%s (%s)' % (page, state))
     # ٢) أي صفحة عليها كلاس lib-<slug> لازم يكون معاها الرابط (صفحات الأقسام)
-    disc = discover(root)
+    disc = discover(root, check)
     for rel, slug in disc:
         state = ensure_css_link(root, rel, slug, check)
         counts['sec-' + state] = counts.get('sec-' + state, 0) + 1

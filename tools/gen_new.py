@@ -41,7 +41,10 @@ def esc(s):
 def card(r):
     free = 'free' if r.get('f') == 'مجاني بالكامل' else 'plan'
     tags = ['<span class="tag %s">%s</span>' % (free, esc(r.get('f')))]
-    if not r.get('r'):
+    # (٣١ ديسمبر ٢٠٢٦) `not r.get('r')` بتبقى True لو الحقل غايب زي ما بتبقى لو
+    # قيمته False — يعني شارة «بدون تسجيل» على سجل مش عارفين حاجة عنه. الشارة
+    # من signup_required المسجّلة بس، وغيابها = مفيش شارة.
+    if r.get('su') is False:
         tags.append('<span class="tag">بدون تسجيل</span>')
     tags.append('<span class="tag">%s</span>' % esc(r.get('t')))
     tags.append('<span class="tag">%s</span>' % esc(r.get('l')))
