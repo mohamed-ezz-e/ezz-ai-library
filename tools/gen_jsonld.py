@@ -65,7 +65,7 @@ def blocks_for(rel, title, cards):
     coll = {'@context': 'https://schema.org', '@type': 'CollectionPage',
             'name': title, 'url': url, 'inLanguage': 'ar',
             'isPartOf': {'@type': 'WebSite', 'name': 'مكتبة عز للذكاء الاصطناعي', 'url': SITE + '/'},
-            'about': 'قائمة مصادر مجانية متحققة'}
+            'about': 'قائمة مصادر مجانية'}
     items = {'@context': 'https://schema.org', '@type': 'ItemList',
              'name': title, 'url': url,
              'numberOfItems': len(cards),
