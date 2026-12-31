@@ -1417,8 +1417,8 @@
     "version": "1.0",
     "built": "2026-12-31",
     "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-    "total": 1398,
-    "verified": 1273,
+    "total": 1388,
+    "verified": 1263,
     "checked": 125,
     "sections_live": 27,
     "sections_partial": 0,
@@ -2110,8 +2110,8 @@
      "title": "البيانات المفتوحة",
      "desc": "بوابات بيانات مفتوحة وإحصاءات رسمية: مصر وأفريقيا والأمم المتحدة والاتحاد الأوروبي والبنك الدولي، بملفات قابلة للتحميل ومصادر موثقة.",
      "chapters": [],
-     "count": 10,
-     "verified": 10,
+     "count": 18,
+     "verified": 18,
      "checked": 0,
      "cert_warn": 0,
      "pending": 0,
@@ -3506,7 +3506,15 @@
     "DATA-0007",
     "DATA-0008",
     "DATA-0009",
-    "DATA-0010"
+    "DATA-0010",
+    "DATA-0011",
+    "DATA-0012",
+    "DATA-0013",
+    "DATA-0014",
+    "DATA-0015",
+    "DATA-0016",
+    "DATA-0017",
+    "DATA-0018"
    ]
   }
  },
@@ -94655,12 +94663,388 @@
    "order": {
     "catalog": 1387
    }
+  },
+  {
+   "eid": "DATA-0011",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "DATA",
+     "sub": "بوابات البيانات المفتوحة",
+     "name": "فهرس بيانات البنك الدولي",
+     "en": "World Bank Data Catalog",
+     "desc": "فهرس وصفي لمجموعات بيانات البنك الدولي: كل مجموعة بوصفها ومصدرها وشروط الوصول.",
+     "url": "https://datacatalog.worldbank.org/",
+     "country": "global",
+     "lang": "en",
+     "type": "فهرس بيانات",
+     "cost": "unknown",
+     "checked": "2026-12-31",
+     "link": "works",
+     "tier": "verified",
+     "cost_ar": "غير محقق",
+     "country_ar": "عالمي",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-31",
+     "source_url": "https://datacatalog.worldbank.org/",
+     "license": "external-link",
+     "license_note": "بنربط بالموقع ومش بنستضيف بياناته — اتفحص 2026-12-31",
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «World Bank Data Catalog». شروط التحميل مش منصوصة على الصفحة، فالمجانية **غير محققة**.",
+     "tags": [
+      "بوابات البيانات المفتوحة",
+      "فهرس بيانات",
+      "غير محقق"
+     ],
+     "added": "2026-12-31",
+     "id": "DATA-0011"
+    }
+   },
+   "links": [
+    "datacatalog.worldbank.org"
+   ],
+   "order": {
+    "catalog": 1388
+   }
+  },
+  {
+   "eid": "DATA-0012",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "DATA",
+     "sub": "بوابات البيانات المفتوحة",
+     "name": "متصفح بيانات بنك التنمية الأفريقي",
+     "en": "AfDB Data Browser",
+     "desc": "متصفح بيانات بنك التنمية الأفريقي: مؤشرات اقتصادية وتنموية للدول الأفريقية.",
+     "url": "https://data.afdb.org/",
+     "country": "global",
+     "lang": "en",
+     "type": "بوابة بيانات",
+     "cost": "unknown",
+     "checked": "2026-12-31",
+     "link": "works",
+     "tier": "verified",
+     "cost_ar": "غير محقق",
+     "country_ar": "عالمي",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-31",
+     "source_url": "https://data.afdb.org/",
+     "license": "external-link",
+     "license_note": "بنربط بالموقع ومش بنستضيف بياناته — اتفحص 2026-12-31",
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Data Browser».",
+     "tags": [
+      "بوابات البيانات المفتوحة",
+      "بوابة بيانات",
+      "غير محقق"
+     ],
+     "added": "2026-12-31",
+     "id": "DATA-0012"
+    }
+   },
+   "links": [
+    "data.afdb.org"
+   ],
+   "order": {
+    "catalog": 1389
+   }
+  },
+  {
+   "eid": "DATA-0013",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "DATA",
+     "sub": "بوابات البيانات المفتوحة",
+     "name": "بوابة التنمية العربية — الإسكوا",
+     "en": "Arab Development Portal (ESCWA)",
+     "desc": "بوابة التنمية العربية للجنة الأمم المتحدة الاقتصادية والاجتماعية لغربي آسيا: مؤشرات وبيانات تنموية للدول العربية.",
+     "url": "https://data.unescwa.org/",
+     "country": "global",
+     "lang": "en",
+     "type": "بوابة بيانات",
+     "cost": "unknown",
+     "checked": "2026-12-31",
+     "link": "works",
+     "tier": "verified",
+     "cost_ar": "غير محقق",
+     "country_ar": "عالمي",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-31",
+     "source_url": "https://data.unescwa.org/",
+     "license": "external-link",
+     "license_note": "بنربط بالموقع ومش بنستضيف بياناته — اتفحص 2026-12-31",
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Arab Development Portal».",
+     "tags": [
+      "بوابات البيانات المفتوحة",
+      "بوابة بيانات",
+      "غير محقق"
+     ],
+     "added": "2026-12-31",
+     "id": "DATA-0013"
+    }
+   },
+   "links": [
+    "data.unescwa.org"
+   ],
+   "order": {
+    "catalog": 1390
+   }
+  },
+  {
+   "eid": "DATA-0014",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "DATA",
+     "sub": "بوابات البيانات المفتوحة",
+     "name": "المكتب الإقليمي لشرق المتوسط — منظمة الصحة العالمية",
+     "en": "WHO EMRO",
+     "desc": "المكتب الإقليمي لمنظمة الصحة العالمية لشرق المتوسط: تقارير وبيانات صحية إقليمية.",
+     "url": "https://www.emro.who.int/",
+     "country": "global",
+     "lang": "en",
+     "type": "مصدر صحي إقليمي",
+     "cost": "unknown",
+     "checked": "2026-12-31",
+     "link": "works",
+     "tier": "verified",
+     "cost_ar": "غير محقق",
+     "country_ar": "عالمي",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-31",
+     "source_url": "https://www.emro.who.int/",
+     "license": "external-link",
+     "license_note": "بنربط بالموقع ومش بنستضيف بياناته — اتفحص 2026-12-31",
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «WHO EMRO - Home».",
+     "tags": [
+      "بوابات البيانات المفتوحة",
+      "مصدر صحي إقليمي",
+      "غير محقق"
+     ],
+     "added": "2026-12-31",
+     "id": "DATA-0014"
+    }
+   },
+   "links": [
+    "emro.who.int"
+   ],
+   "order": {
+    "catalog": 1391
+   }
+  },
+  {
+   "eid": "DATA-0015",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "DATA",
+     "sub": "بوابات البيانات المفتوحة",
+     "name": "مجموعات بيانات منسّقة على GitHub",
+     "en": "GitHub datasets",
+     "desc": "مجموعات بيانات مفتوحة منسّقة على GitHub بصيغ CSV وJSON، بمصادرها وتراخيصها.",
+     "url": "https://github.com/datasets",
+     "country": "global",
+     "lang": "en",
+     "type": "مستودع بيانات",
+     "cost": "free",
+     "checked": "2026-12-31",
+     "link": "works",
+     "tier": "verified",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-31",
+     "source_url": "https://github.com/datasets",
+     "license": "external-link",
+     "license_note": "بنربط بالموقع ومش بنستضيف بياناته — اتفحص 2026-12-31",
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Curated open data · GitHub» · التحميل من غير حساب.",
+     "tags": [
+      "بوابات البيانات المفتوحة",
+      "مستودع بيانات",
+      "مجاني"
+     ],
+     "added": "2026-12-31",
+     "id": "DATA-0015"
+    }
+   },
+   "links": [
+    "github.com/datasets"
+   ],
+   "order": {
+    "catalog": 1392
+   }
+  },
+  {
+   "eid": "DATA-0016",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "DATA",
+     "sub": "بوابات البيانات المفتوحة",
+     "name": "البوابة الفرنسية للبيانات المفتوحة",
+     "en": "data.gouv.fr",
+     "desc": "البوابة الرسمية للبيانات العامة المفتوحة في فرنسا: مجموعات بيانات من الإدارات والبلديات.",
+     "url": "https://www.data.gouv.fr/",
+     "country": "global",
+     "lang": "en",
+     "type": "بوابة بيانات مفتوحة",
+     "cost": "free",
+     "checked": "2026-12-31",
+     "link": "works",
+     "tier": "verified",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-31",
+     "source_url": "https://www.data.gouv.fr/",
+     "license": "external-link",
+     "license_note": "بنربط بالموقع ومش بنستضيف بياناته — اتفحص 2026-12-31",
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة نفسها: «Plateforme ouverte des données publiques françaises».",
+     "tags": [
+      "بوابات البيانات المفتوحة",
+      "بوابة بيانات مفتوحة",
+      "مجاني"
+     ],
+     "added": "2026-12-31",
+     "id": "DATA-0016"
+    }
+   },
+   "links": [
+    "data.gouv.fr"
+   ],
+   "order": {
+    "catalog": 1393
+   }
+  },
+  {
+   "eid": "DATA-0017",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "DATA",
+     "sub": "بوابات البيانات المفتوحة",
+     "name": "بوابة البيانات المفتوحة — الهند",
+     "en": "Open Government Data (India)",
+     "desc": "البوابة الرسمية للبيانات المفتوحة للحكومة الهندية: مجموعات بيانات من الوزارات والولايات.",
+     "url": "https://data.gov.in/",
+     "country": "global",
+     "lang": "en",
+     "type": "بوابة بيانات مفتوحة",
+     "cost": "unknown",
+     "checked": "2026-12-31",
+     "link": "works",
+     "tier": "verified",
+     "cost_ar": "غير محقق",
+     "country_ar": "عالمي",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-31",
+     "source_url": "https://data.gov.in/",
+     "license": "external-link",
+     "license_note": "بنربط بالموقع ومش بنستضيف بياناته — اتفحص 2026-12-31",
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Home | Open Government Data (OGD) Platform India».",
+     "tags": [
+      "بوابات البيانات المفتوحة",
+      "بوابة بيانات مفتوحة",
+      "غير محقق"
+     ],
+     "added": "2026-12-31",
+     "id": "DATA-0017"
+    }
+   },
+   "links": [
+    "data.gov.in"
+   ],
+   "order": {
+    "catalog": 1394
+   }
+  },
+  {
+   "eid": "DATA-0018",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "DATA",
+     "sub": "بوابات البيانات المفتوحة",
+     "name": "قاعدة المؤشرات الحضرية — الأمم المتحدة",
+     "en": "UN-Habitat Urban Indicators",
+     "desc": "قاعدة مؤشرات حضرية لبرنامج الأمم المتحدة للمستوطنات البشرية: بيانات المدن والإسكان والخدمات.",
+     "url": "https://data.unhabitat.org/",
+     "country": "global",
+     "lang": "en",
+     "type": "بوابة بيانات",
+     "cost": "unknown",
+     "checked": "2026-12-31",
+     "link": "works",
+     "tier": "verified",
+     "cost_ar": "غير محقق",
+     "country_ar": "عالمي",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-31",
+     "source_url": "https://data.unhabitat.org/",
+     "license": "external-link",
+     "license_note": "بنربط بالموقع ومش بنستضيف بياناته — اتفحص 2026-12-31",
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Urban Indicators Database».",
+     "tags": [
+      "بوابات البيانات المفتوحة",
+      "بوابة بيانات",
+      "غير محقق"
+     ],
+     "added": "2026-12-31",
+     "id": "DATA-0018"
+    }
+   },
+   "links": [
+    "data.unhabitat.org"
+   ],
+   "order": {
+    "catalog": 1395
+   }
   }
  ],
  "counts": {
-  "entries": 1388,
+  "entries": 1396,
   "library_records": 788,
-  "catalog_records": 1388,
+  "catalog_records": 1396,
   "matched_exact": 783,
   "matched_by_name": 5,
   "library_only": 0,

@@ -124,7 +124,11 @@ def main():
             if len(styles) > 1:
                 problems.append("%s: أرقام الهيرو بأسلوبين مختلفين (%s)" % (p, ", ".join(nums)))
             cards = len(re.findall(r'class="rcard"', h))
-            if cards and nums and nums[0].replace(",", "") != str(cards):
+            # (٣١ ديسمبر) الأرقام في الهيرو بقت عربية-هندية بعد توحيد الشكل،
+            # والمقارنة كانت بالنص اللاتيني — فـ«٣٦» ≠ «36» وكانت البوابة
+            # بتقول «رقم قديم» والرقم سليم. بنوحّد قبل المقارنة (نفس norm_digits
+            # اللي بتقارن بيها سطر الملاحظة فوق).
+            if cards and nums and norm_digits(nums[0]).replace(",", "") != str(cards):
                 problems.append("%s: رقم المصادر %s ≠ عدد الكروت %d" % (p, nums[0], cards))
             if lib.get("note") and norm_digits(lib["note"]) not in norm_digits(seg):
                 problems.append("%s: سطر الملاحظة (%s) مش في الهيرو" % (p, lib["note"]))
