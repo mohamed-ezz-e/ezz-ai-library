@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""إرسال كل روابط الموقع لمحركات البحث عبر IndexNow — بلا حساب ولا صلاحية.
+"""إرسال روابط الموقع لمحركات البحث عبر IndexNow — بلا حساب ولا صلاحية.
 
-ليه: الموقع مالوش Search Console، و`site:` بيرجّع صفر. IndexNow مسار مفتوح
-(Bing · Yandex · Seznam) بيقبل قائمة روابط طول ما فيه ملف مفتاح على الموقع
-نفسه. بياخد الروابط من خرائط الموقع المنشورة، مش من قائمة مكتوبة بالإيد.
+IndexNow بيبلّغ **Bing وYandex وSeznam** — **مش جوجل**. جوجل محتاجة Search
+Console، وده محتاج صاحب الموقع. السكربت ده بيغطي اللي نقدر نغطيه لوحدنا.
 
-  python3 tools/indexnow.py            # يبعت
-  python3 tools/indexnow.py --dry-run  # يطبع العدد وبس
+بياخد الروابط من خرائط الموقع المنشورة (مش قائمة مكتوبة بالإيد)، وبيبعت على
+دفعات (٥٠٠ رابط) ويسجّل كود كل دفعة في data/indexnow_log.json — عشان «اتبعت»
+تبقى رقم مش وعد.
+
+  python3 tools/indexnow.py              # يبعت على دفعات ويسجّل
+  python3 tools/indexnow.py --dry-run    # يطبع العدد وبس
+  python3 tools/indexnow.py --limit 50   # دفعة صغيرة للاختبار
 """
 import glob
 import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = 'ezz-library.pages.dev'
 ENDPOINT = 'https://api.indexnow.org/indexnow'
+BATCH = 500
+LOG = os.path.join(ROOT, 'data', 'indexnow_log.json')
 
 
 def key():
@@ -40,27 +48,62 @@ def urls():
     return uniq
 
 
+def post(k, batch):
+    body = json.dumps({'host': HOST, 'key': k,
+                       'keyLocation': 'https://%s/%s.txt' % (HOST, k),
+                       'urlList': batch}).encode()
+    req = urllib.request.Request(ENDPOINT, data=body, headers={
+        'Content-Type': 'application/json; charset=utf-8',
+        'User-Agent': 'ezz-library-indexnow/1.0'})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, ''
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, e.read().decode('utf-8', 'ignore')[:200]
+        except Exception:
+            return e.code, ''
+    except Exception as e:
+        return 0, str(e)[:200]
+
+
 def main(argv):
     k = key()
     if not k:
         print('FAIL: مفيش ملف مفتاح IndexNow في جذر الموقع')
         return 1
     all_urls = urls()
+    limit = None
+    if '--limit' in argv:
+        limit = int(argv[argv.index('--limit') + 1])
+        all_urls = all_urls[:limit]
     if '--dry-run' in argv:
-        print('مفتاح: %s · روابط: %d' % (k, len(all_urls)))
+        print('مفتاح: %s · روابط: %d · دفعات: %d'
+              % (k, len(all_urls), (len(all_urls) + BATCH - 1) // BATCH))
         return 0
-    # IndexNow بيقبل ١٠٠٠٠ رابط في الطلب الواحد
-    body = json.dumps({'host': HOST, 'key': k, 'keyLocation': 'https://%s/%s.txt' % (HOST, k),
-                       'urlList': all_urls[:10000]}).encode()
-    req = urllib.request.Request(ENDPOINT, data=body,
-                                 headers={'Content-Type': 'application/json; charset=utf-8'})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            print('IndexNow: HTTP %d · %d رابط' % (r.status, len(all_urls[:10000])))
-            return 0 if r.status in (200, 202) else 1
-    except Exception as e:
-        print('FAIL: IndexNow — %s' % e)
-        return 1
+    sent = accepted = rejected = 0
+    details = []
+    for i in range(0, len(all_urls), BATCH):
+        batch = all_urls[i:i + BATCH]
+        code, err = post(k, batch)
+        sent += len(batch)
+        if code in (200, 202):
+            accepted += len(batch)
+        else:
+            rejected += len(batch)
+        details.append({'batch': i // BATCH + 1, 'urls': len(batch), 'http': code, 'error': err})
+        print('دفعة %d: %d رابط → HTTP %s%s'
+              % (i // BATCH + 1, len(batch), code, (' — ' + err) if err else ''))
+        time.sleep(1)
+    log = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'key': k,
+           'sent': sent, 'accepted': accepted, 'rejected': rejected,
+           'note': 'IndexNow بيبلّغ Bing وYandex وSeznam — مش جوجل',
+           'batches': details}
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    with open(LOG, 'w', encoding='utf-8') as fh:
+        json.dump(log, fh, ensure_ascii=False, indent=1)
+    print('الإجمالي: %d رابط · اتقبل %d · اترفض %d' % (sent, accepted, rejected))
+    return 0 if rejected == 0 else 1
 
 
 if __name__ == '__main__':

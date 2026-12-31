@@ -1,0 +1,44 @@
+name: IndexNow on deploy
+
+# بعد كل نشرة ناجحة: إرسال روابط الموقع لـIndexNow (Bing · Yandex · Seznam).
+# IndexNow **مش بيبلّغ جوجل** — جوجل محتاجة Search Console وده محتاج صاحب
+# الموقع. ده اللي نقدر نعمله لوحدنا، وبيتكرر مع كل نشرة عشان الصفحات الجديدة
+# تتبعت بدل ما تستنى زحف طويل.
+on:
+  workflow_run:
+    workflows: ["Deploy to Pages"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Submit sitemap urls
+        run: python3 tools/indexnow.py
+      - name: Commit the submission log
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "ezz-indexnow"
+          git config user.email "indexnow@users.noreply.github.com"
+          git add data/indexnow_log.json
+          if git diff --cached --quiet; then
+            echo "no log change - no commit"
+            exit 0
+          fi
+          printf 'chore(seo): سجل إرسال IndexNow\n\nOwner: أتمتة\nItem: indexnow log\n' > /tmp/msg.txt
+          git commit -F /tmp/msg.txt
+          git push origin HEAD:main
