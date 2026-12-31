@@ -40,7 +40,7 @@ h1{font-size:28px;color:#fff;margin:0 0 8px}
 .tpl h2{font-size:19px;color:var(--gold);margin:0 0 6px}
 .tpl .n{color:var(--muted);font-size:13px}
 pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.35);border-radius:10px;padding:12px;font-size:14px;direction:ltr;text-align:left;margin:10px 0}
-button{background:var(--gold);color:#1A1206;border:0;border-radius:9px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}
+button{background:var(--gold);color:#1A1206;border:0;border-radius:9px;padding:8px 14px;min-height:44px;font-weight:800;cursor:pointer;font-family:inherit}
 button.done{background:#2F6B4F;color:#fff}
 .note{background:rgba(200,164,92,.1);border-right:3px solid var(--gold);border-radius:10px;padding:14px;margin:22px 0}
 .note b{color:var(--gold)}

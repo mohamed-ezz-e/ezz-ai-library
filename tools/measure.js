@@ -122,7 +122,12 @@ const MEASURE = `(() => {
 
   // منطقة اللمس الفعلية = مقاس العنصر + أي مستطيل مخفي بيكبّره (::after بـinset سالب).
   // ده بيخلّي الزرار الصغير شكليًا بس كبير فعليًا مايتحسبش مخالفة.
-  const hitBox = e => { const r = e.getBoundingClientRect(); let w = r.width, h = r.height;
+  const hitBox = e => {
+    // (٣١ ديسمبر) الشيك بوكس جوه <label> مساحة اللمس بتاعته هي الصف كله مش
+    // المربع ١٣px. بنقيس الصف، وإلا كل قايمة فلاتر تطلع «٤١٢ عنصر صغير» غلط.
+    let box = e;
+    if (e.tagName === 'INPUT') { const lab = e.closest('label'); if (lab) box = lab; }
+    const r = box.getBoundingClientRect(); let w = r.width, h = r.height;
     try { const af = getComputedStyle(e, '::after');
       if (af && af.content && af.content !== 'none' && af.position === 'absolute') {
         const t = parseFloat(af.top), b = parseFloat(af.bottom), l = parseFloat(af.left), rt = parseFloat(af.right);
