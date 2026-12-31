@@ -9,8 +9,12 @@ on:
   schedule:
     - cron: "15 4 * * *"     # يومي 04:15 UTC
   workflow_dispatch:
+  # (٣١ ديسمبر ٢٠٢٦) الترجّيغر ده كان مربوط بـworkflow اسمه «Deploy to GitHub
+  # Pages» — ومفيش workflow بالاسم ده في الريبو. النشر بقى عن طريق «Post queue»
+  # (Cloudflare Pages)، فالترجّيغر عمره ما اشتغل، والحارس كان بيقيس نسخة قديمة
+  # في المسحة اليومية بس. بقى بيقيس الـdeploy الحالي.
   workflow_run:
-    workflows: ["Deploy to GitHub Pages"]
+    workflows: ["Post queue"]
     types: [completed]
     branches: [main]
 
@@ -32,13 +36,21 @@ jobs:
         run: sleep 120
       - name: الفحص البنيوي (سريع)
         run: python3 tools/audit_a11y.py
+      # (٣١ ديسمبر ٢٠٢٦) الحارس كان بيفشل بـ«exit code 1» وبس، واللوجات محتاجة
+      # توكن — يعني حارس أحمر من غير سبب ملوش قيمة. التقرير بيتحفظ JSON، وملف
+      # tools/a11y_annotate.py بيطبع كل مخالفة كـannotation فيها الصفحة والقاعدة
+      # والعنصر، ويعطي كود الخروج بنفسه.
       - name: axe-core على 4 صفحات
         run: |
-          set -euo pipefail
+          set -uo pipefail
           npx --yes @axe-core/cli@4 \
-            --exit \
+            --save /tmp/axe-report.json \
             --tags wcag2a,wcag2aa \
             https://ezz-library.pages.dev/?nocount=1 \
             https://ezz-library.pages.dev/catalog/?nocount=1 \
             https://ezz-library.pages.dev/catalog/s/ai?nocount=1 \
-            https://ezz-library.pages.dev/team?nocount=1
+            https://ezz-library.pages.dev/team?nocount=1 \
+            || echo "axe CLI exit $? (التقرير هو الحكم)"
+
+      - name: اطبع المخالفات باسمها (مقروءة بدون توكن)
+        run: python3 tools/a11y_annotate.py /tmp/axe-report.json --limit 20
