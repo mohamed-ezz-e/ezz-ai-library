@@ -37,9 +37,15 @@ def card(sec):
     slug = sec.get('slug') or ''
     count = sec.get('count') or 0
     verified = sec.get('verified') or 0
+    # (٣١ ديسمبر، main) الأرقام مفصولة على تصنيف الدليل مش على التير:
+    # عدد السجلات الأول، وبعده «موثّق بالدليل» و«بانتظار التوثيق».
     meta = ['%s سجل' % ar(count)]
-    if verified and verified != count:
-        meta.append('%s متحقق' % ar(verified))
+    if verified:
+        meta.append('%s موثّق بالدليل' % ar(verified))
+    if sec.get('no_evidence'):
+        meta.append('%s بانتظار التوثيق' % ar(sec.get('no_evidence')))
+    if sec.get('shallow'):
+        meta.append('%s دليل شكلي' % ar(sec.get('shallow')))
     return ('<a class="secx-card" href="/catalog/s/{slug}">'
             '<span class="secx-n">{n}</span>'
             '<strong>{title}</strong>'
@@ -66,8 +72,11 @@ STYLE = '''<style>
 
 
 def build(root='.'):
-    cat = json.load(io.open(os.path.join(root, 'data/canonical.json'), encoding='utf-8'))
-    secs = (cat.get('views') or {}).get('catalog', {}).get('sections') or []
+    # (٣١ ديسمبر) الأرقام من العرض المولّد (catalog/data/catalog.json) مش من
+    # canonical: تصنيف الدليل (verified/shallow/no_evidence) بيتحسب في gen_views،
+    # وcanonical لسه شايل تير قديم كان بيطبع «متحقق» مضخوم على الصفحة دي.
+    cat = json.load(io.open(os.path.join(root, 'catalog/data/catalog.json'), encoding='utf-8'))
+    secs = cat.get('sections') or []
     total = sum(s.get('count') or 0 for s in secs)
     shell = io.open(os.path.join(root, SHELL), encoding='utf-8').read()
     # الصفحة المانحة بتيجي من الـchain بعد `version_assets`، يعني لينكاتها شايلة

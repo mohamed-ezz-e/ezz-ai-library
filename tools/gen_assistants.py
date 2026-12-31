@@ -79,7 +79,7 @@ def load_catalog(keys):
         if r.get('sec') not in keys:
             continue
         items.append({'name': r.get('name', ''), 'desc': r.get('desc', ''), 'url': r.get('url', ''),
-                      'tag': r.get('sub', ''), 'meta': 'متحقق في المكتبة: ' + str(r.get('checked', ''))})
+                      'tag': r.get('sub', ''), 'meta': 'آخر فحص للرابط: ' + str(r.get('checked', ''))})
     return items
 
 
