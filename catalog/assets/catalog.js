@@ -153,6 +153,13 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     }
     else if(r.cost_state && COST_STATE_AR[r.cost_state]) meta.push(esc(COST_STATE_AR[r.cost_state]));
     else if(r.cost && r.cost!=='unknown' && mng(r.cost_ar)) meta.push(esc(mng(r.cost_ar)));
+    // (٣١ ديسمبر، main) التقييم من ١٠٠: محسوب من حقول مسجّلة بس. السجل اللي
+    // معيار من الستة مالوش بيانات بيتعلّم «غير محسوب» — مفيش رقم ناقص.
+    if(r.score_state==='computed' && typeof r.score==='number'){
+      meta.push('<a href="'+ROOT+'/policies/score-100" title="طريقة التقييم">تقييم '+r.score+'/100'+(r.grade_ar? ' · '+esc(r.grade_ar):'')+'</a>');
+    } else {
+      meta.push('<a href="'+ROOT+'/policies/score-100" title="معيار من معايير التقييم مالوش بيانات لهذا السجل">غير محسوب</a>');
+    }
     if(mng(r.country_ar)) meta.push(esc(mng(r.country_ar)));
     if(mng(r.lang_ar)) meta.push(esc(mng(r.lang_ar)));
     if(sec) meta.push('<a href="'+ROOT+'/s/'+sec.slug+'.html">'+esc(sec.title)+'</a>');

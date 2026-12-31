@@ -20,6 +20,8 @@ STEPS = [
     # جسر دليل الأرشيف → زر «نسخة مؤرشفة» (قبل gen_views عشان البطاقة تطلع بيه)
     ['python3', 'tools/link_archive_evidence.py', '.'],
     ['python3', 'tools/link_archive_evidence.py', '.', '--check'],
+    # (٣١ ديسمبر) التقييم بيتحسب من canonical قبل gen_views عشان الـviews تشيله
+    ['python3', 'tools/score_items.py', '.'],
     ['python3', 'tools/gen_views.py', '.'],
     # (٣٠ ديسمبر ٢٠٢٦) سطر «آخر فحص للروابط» كان مكتوب بالإيد في library_shell.json
     # وبيقادم بصمت (/life كانت بتطبع ٢٥ ديسمبر والداتا ٢٩). بيتحسب من الداتا قبل

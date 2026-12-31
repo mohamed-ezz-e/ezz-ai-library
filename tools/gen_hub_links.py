@@ -22,6 +22,7 @@ LINKS = [
     ('/policies/no-hallucination', 'سياسة منع الهلوسة'),
     ('/policies/anti-misinformation', 'ميثاق مكافحة التضليل'),
     ('/policies/assistant-privacy', 'خصوصية المساعد'),
+    ('/policies/score-100', 'طريقة التقييم من ١٠٠'),
     ('/status', 'حالة الموقع'),
     ('/numbers', 'الأرقام'),
     ('/prompts/', 'قوالب البرومبت'),
