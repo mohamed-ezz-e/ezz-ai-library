@@ -8,6 +8,10 @@ name: canonical drift
 
 on:
   push:
+    paths-ignore:
+      - 'data/post_log.jsonl'
+      - 'video/posted.json'
+      - 'data/ci-probe.txt'
   pull_request:
 
 permissions:

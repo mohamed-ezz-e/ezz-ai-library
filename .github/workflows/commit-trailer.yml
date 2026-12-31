@@ -13,6 +13,10 @@ name: Commit trailer (Owner / Item)
 
 on:
   push:
+    paths-ignore:
+      - 'data/post_log.jsonl'
+      - 'video/posted.json'
+      - 'data/ci-probe.txt'
     branches: [main]
   workflow_dispatch:
 
