@@ -150,6 +150,13 @@ def head(title, desc, path, canon_url, up='../'):
     # site root; the canonical is set from canon_url explicitly so it cannot drift again.
     out = _re.sub(r'<link rel="canonical" href="[^"]*">',
                   '<link rel="canonical" href="%s">' % canon_url, out, count=1)
+    # (٣١ ديسمبر ٢٠٢٦) صورة المشاركة كانت `canon_url + '/og/lit.jpg'` — مسار
+    # مش موجود في الريبو، فـ٢٥ صفحة أدب كانت بتشارك بلا صورة (وكمان بشرطة
+    # مزدوجة لأن canon_url بينتهي بـ/). بنستخدم صورة الموقع الافتراضية
+    # (١٢٠٠×٦٣٠، نفس المقاس المعلن في الوسوم).
+    out = _re.sub(r'(<meta property="og:image" content=")[^"]*(")',
+                  lambda m: m.group(1) + 'https://ezz-library.pages.dev/og-image.png' + m.group(2),
+                  out, count=1)
     return out
 
 
