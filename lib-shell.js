@@ -157,13 +157,22 @@
       fetch(SCOPE_FILE[SCOPE], { cache: 'force-cache' })
         .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
         .then(function (d) { oppData = scopedPool(d); oppState = 'ready'; flush(); })
-        .catch(function () { oppState = 'failed'; flush(); });
+        .catch(function () { oppState = 'failed'; hideDeadSearch(); flush(); });
       return;
     }
     fetch('assets/data/search-index.json', { cache: 'force-cache' })
       .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
       .then(function (d) { oppData = (d && d.items) || []; oppState = 'ready'; flush(); })
-      .catch(function () { oppState = 'failed'; flush(); });
+      .catch(function () { oppState = 'failed'; hideDeadSearch(); flush(); });
+  }
+  function hideDeadSearch() {
+    // (٣١ ديسمبر) صفحة زي `/laws/` فيها خانة البحث بس مفيش شبكة كروت ولا فهرس
+    // فرص، فالبحث مابيلاقي حاجة ويعمل ولا حاجة — والزائر بيكتب ومايحصلش حاجة.
+    // خانة بحث بتوعد ومابتعملش حاجة = عيب. بنخفيها بدل ما نسيبها ميتة.
+    try {
+      var box = document.querySelector('.libsearch');
+      if (box) { box.hidden = true; box.style.display = 'none'; }
+    } catch (e) {}
   }
   function flush() {
     var w = waiting; waiting = [];
@@ -231,6 +240,10 @@
 
   var cardsAll = null;
   function allCards() {
+    // (٣١ ديسمبر) صفحات زي `/laws/` فيها حقل بحث المكتبة بس مفيش شبكة كروت
+    // `.rcard`، فـ`grid` بيبقى null و`allCards()` بترمي TypeError عند أول
+    // حرف — البحث بيسكت والزائر فاكر إنه بيبحث. لو مفيش شبكة، مفيش كروت.
+    if (!grid) return [];
     if (!cardsAll) cardsAll = Array.prototype.slice.call(grid.querySelectorAll('.rcard'));
     return cardsAll;
   }
