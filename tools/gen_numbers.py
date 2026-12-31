@@ -243,8 +243,10 @@ def score_section():
     out.append('</tbody></table>')
     b = d.get('bands', {})
     out.append('<div class="stats">')
-    for label, key in (('٩٠–١٠٠', '90-100'), ('٧٥–٨٩', '75-89'),
-                       ('٦٠–٧٤', '60-74'), ('أقل من ٦٠', '0-59')):
+    # النطاق بكلام مش بشرطة: «٩٠–١٠٠» في سياق RTL بيتقري «١٠٠–٩٠» أو بالمقلوب
+    # تمامًا (main ٣١ ديسمبر). «من ٩٠ إلى ١٠٠» ملهاش اتجاه.
+    for label, key in (('من ٩٠ إلى ١٠٠', '90-100'), ('من ٧٥ إلى ٨٩', '75-89'),
+                       ('من ٦٠ إلى ٧٤', '60-74'), ('أقل من ٦٠', '0-59')):
         out.append('<div class="stat"><b>%s</b><span>%s</span>'
                    '<small class="num-src">data/record_scores.json</small></div>'
                    % (num(b.get(key, 0)), label))
