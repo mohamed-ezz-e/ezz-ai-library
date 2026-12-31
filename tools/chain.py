@@ -36,6 +36,8 @@ STEPS = [
     ['python3', 'tools/sync_record_pages_priority.py'],
     ['python3', 'tools/record_page_generator.py', '--canon', 'data/canonical.json',
      '--pri', 'data/record_pages_priority.json', '--out', 'r', '--limit', '0'],
+    # ١:١ بين الفهرس وصفحات السجل: سجل بلا صفحة = ٤٠٤ للزائر (تكررت ٣ مرات)
+    ['python3', 'tools/check_record_pages.py', '.'],
     ['python3', 'tools/sync_notes.py'],
     ['python3', 'tools/add_batch.py', '--sync-expect'],
     ['python3', 'tools/gen_islamic.py'],  # before gen_og: نفس السبب — gen_og بيرجّع وسوم og

@@ -90,6 +90,27 @@ def build():
     except (OSError, ValueError):
         pass
 
+    # 2ج) سجلات الفهرس اللي مش في عرض المكتبة ومش في كتالوج المكتبة كمان:
+    # زي DATA-0011…0018 اللي دخلوا canonical وبس. من غير الخطوة دي المولّد
+    # مايشوفهمش، وصفحتهم تبقى ٤٠٤ (حصل ٣١ ديسمبر ٢٠٢٦). القسم بيتجاب من
+    # `views.catalog.sec` بعد ما نتعلمه من السجلات اللي ليها صفحة فعلًا.
+    sec_slug = {}
+    for e in canon['entries']:
+        cat_view = (e.get('views') or {}).get('catalog') or {}
+        sec_code = cat_view.get('sec')
+        page = page_sec.get(e['eid'])
+        if sec_code and page and page[0]:
+            sec_slug.setdefault(sec_code, page[0])
+    for e in canon['entries']:
+        rid = e['eid']
+        if rid in page_sec or rid in lib:
+            continue
+        cat_view = (e.get('views') or {}).get('catalog') or {}
+        slug = sec_slug.get(cat_view.get('sec'))
+        if not slug:
+            continue
+        page_sec[rid] = (slug, ar_for(slug))
+
     records = []
     for rid in sorted(set(lib) | set(page_sec)):
         if page_sec.get(rid):
