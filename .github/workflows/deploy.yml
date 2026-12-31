@@ -1,0 +1,64 @@
+# النشر بيحصل حاليًا جوّه "Post queue" بس، وPost queue بيشتغل على cron (~كل ساعة).
+# فمهما دفعنا، اللايف بيفضل ورا الـHEAD لحد الدورة الجاية — والقياس النهاردة:
+# كوميتات ٠٧:٠٩Z–٠٧:٥٤Z واللايف لسه على نشرة ٠٧:٠١Z.
+# الـworkflow ده بينشر على كل push بيغيّر الموقع، ويتحقق إن اللايف = الكوميت.
+# كوميتات الحالة (heartbeat · الفيديو · probe) مستثناة: مش بتغيّر صفحة.
+name: Deploy to Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'data/post_log.jsonl'
+      - 'video/posted.json'
+      - 'data/ci-probe.txt'
+  workflow_dispatch:
+
+# نشرة واحدة في المرة: نشرة جديدة بتلغي اللي قبلها بدل ما تتصافّ.
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build id for this commit
+        run: printf '%s-%s\n' "$(git rev-parse --short=9 HEAD)" "$(date +%s)" > build-id.txt
+
+      - name: Deploy with wrangler
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::سر CLOUDFLARE_API_TOKEN مش موجود — النشر مستحيل."
+            exit 1
+          fi
+          export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-69ae85861091a430075bed630a3a551b}"
+          npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=false
+
+      - name: Gate — the live build id must be this commit
+        run: |
+          want=$(cut -d- -f1 build-id.txt)
+          for i in $(seq 1 30); do
+            live=$(curl -sS -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \
+              "https://ezz-library.pages.dev/build-id.txt?cb=$(date +%s%N)" | tr -d '\r\n' || true)
+            echo "try $i: live=$live want=$want"
+            case "$live" in "$want"-*) echo "::notice::اللايف على $want"; exit 0;; esac
+            sleep 10
+          done
+          echo "::error::بعد ٥ دقايق اللايف لسه مش على $want (آخر بصمة: $live)"
+          exit 1
