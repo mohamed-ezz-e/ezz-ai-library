@@ -1,0 +1,40 @@
+name: Cleanup messages
+
+# أداة ضيقة: بتمسح الرسايل المذكورة بالمعرّف في data/cleanup-messages.txt من
+# قناة المكتبة. اتعملت (٣١ ديسمبر ٢٠٢٦) عشان تمسح بلاغات اختبار اتنشرت على
+# القناة العامة بالغلط. مش بتعمل أي حاجة تانية.
+on:
+  push:
+    paths:
+      - 'data/cleanup-messages.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Delete the listed messages
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then
+            echo "::error::TELEGRAM_BOT_TOKEN مش موجود في الأسرار"
+            exit 1
+          fi
+          while read -r id; do
+            [ -z "$id" ] && continue
+            case "$id" in \#*) continue;; esac
+            code=$(curl -s -o /tmp/out.json -w '%{http_code}' -X POST \
+              "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/deleteMessage" \
+              -H 'Content-Type: application/json' \
+              -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\",\"message_id\":${id}}")
+            echo "message ${id} -> HTTP ${code}"
+            cat /tmp/out.json || true
+            echo
+          done < data/cleanup-messages.txt
