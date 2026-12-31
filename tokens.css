@@ -101,6 +101,7 @@
   --text-strong: var(--c-ink-900);      /* عناوين ونص المتن */
   --text-body: var(--c-ink-800);
   --text-muted: var(--c-ink-500);       /* وصف ثانوي — لا تفتح منه */
+  --text-sec-desc: #3A4A66;              /* وصف كروت الأقسام /sections — 8.9:1 على أبيض (كان هيكس خام في sections.html) */
   --text-on-dark: var(--c-white);
   --text-on-dark-muted: var(--c-ink-300);
   /* (٣٠ ديسمبر ٢٠٢٦) كان var(--c-gold-600) = #A9862A: نسبة 3.42:1 على أبيض

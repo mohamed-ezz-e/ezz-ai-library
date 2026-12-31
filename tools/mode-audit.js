@@ -6,6 +6,24 @@ const BASE=(arg('base','https://ezz-library.pages.dev')).replace(/\/$/,'');
 const MODE=arg('mode','hc'), MIN=Number(arg('min',7));
 const WIDTHS=(arg('widths','390,1200')).split(',').map(Number);
 const PAGES=fs.readFileSync(arg('pages','/workspace/monitor-pages.txt'),'utf8').split('\n').map(s=>s.trim()).filter(Boolean);
+
+// ── صدق الرقم (١ يناير ٢٠٢٧، main): الجولة اللي بتقطع ما تطلعش نسبة.
+// ١) الصفحات اللي اتلمست في آخر ٢٤ ساعة تتفضّل، عشان لو الجولة قطعت تكون اتقاست.
+// ٢) أي جولة تنتهي قبل آخر صف بتكتب partial=true وبتخرج بكود ٣.
+// ٣) النتيجة بتتكتب في --out كاملة (overwrite)، مفيش ضمّ مع جولة أقدم.
+const OUT=arg('out','');
+const path=require('path');
+const REPO=path.resolve(__dirname,'..');
+function recentFiles(){try{const r=require('child_process').execSync("git log --since=24.hours --name-only --pretty=format: -- '*.html' '*.css'",{cwd:REPO,encoding:'utf8',stdio:['ignore','pipe','ignore']});return new Set(r.split('\n').map(x=>x.trim()).filter(Boolean))}catch(e){return new Set()}}
+const RECENT=recentFiles();
+const pgFile=pg=>pg.replace(/^\//,'').split('?')[0].split('#')[0];
+PAGES.sort((a,b)=>{const A=RECENT.has(pgFile(a))?0:1,B=RECENT.has(pgFile(b))?0:1;return A-B});
+const TOTAL=PAGES.length*WIDTHS.length;
+const results=[];const started=new Date().toISOString();let done=false;
+const measured=()=>results.filter(r=>typeof r.fails==='number').length;
+function flush(partial){if(!OUT)return;try{fs.writeFileSync(OUT,JSON.stringify({mode:MODE,base:BASE,started,finished:new Date().toISOString(),widths:WIDTHS,total:TOTAL,measured:measured(),partial,recent:[...RECENT].slice(0,40),rows:results}))}catch(e){console.error('out write fail '+e.message)}}
+function bail(sig){if(done)return;done=true;flush(true);console.log(`SUMMARY mode=${MODE} measured=${measured()}/${TOTAL} partial=yes (${sig}) recent_pages=${PAGES.filter(p=>RECENT.has(pgFile(p))).length}`);process.exit(3)}
+process.on('SIGTERM',()=>bail('SIGTERM'));process.on('SIGINT',()=>bail('SIGINT'));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const slug=u=>u.replace(/^https?:\/\//,'').replace(/[^a-z0-9]+/gi,'_');
 const JS=`(()=>{const rgb=s=>{const m=(s||'').match(/rgba?\\(([^)]+)\\)/);if(!m)return null;const p=m[1].split(',').map(Number);return{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}};
@@ -45,7 +63,11 @@ const JS=`(()=>{const rgb=s=>{const m=(s||'').match(/rgba?\\(([^)]+)\\)/);if(!m)
    let d={};try{d=JSON.parse(r.result.value)}catch(e){d={error:r.result.value}}
    console.log(`${pg} @${w} [${MODE}] fails=${d.fails} bg=${d.bodyBg}`+(d.items&&d.items.length?'\n   '+d.items.map(i=>`${i.cls||i.t} ${i.fs} ${i.fg}→${i.bg} ${i.r}:1`).join('\n   '):''));
    if(d.placeholders&&d.placeholders.length)console.log('   placeholder: '+d.placeholders.map(x=>`${x.t} ${x.fg}→${x.bg} ${x.r}:1`).join(' | '));
+   results.push({page:pg,width:w,mode:MODE,fails:(typeof d.fails==='number'?d.fails:null),bg:d.bodyBg||null,items:(d.items||[]).slice(0,6)});
    if(w===390){const shot=await S('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`/tmp/modeshots/${slug(url)}__${MODE}__${w}.png`,Buffer.from(shot.data,'base64'))}
   }}
- ws.close();ch.kill('SIGKILL');process.exit(0);
+ done=true;flush(false);
+ const partial=measured()<TOTAL;
+ console.log(`SUMMARY mode=${MODE} measured=${measured()}/${TOTAL} partial=${partial?'yes':'no'} recent_pages=${PAGES.filter(p=>RECENT.has(pgFile(p))).length}`);
+ ws.close();ch.kill('SIGKILL');process.exit(partial?3:0);
 })();
