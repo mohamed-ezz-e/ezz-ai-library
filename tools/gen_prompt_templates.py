@@ -70,11 +70,26 @@ document.querySelectorAll('button[data-copy]').forEach(function(b){
 """
 
 
+def ldjson(items):
+    """ItemList للصفحة: يقول لمحرك البحث إن دي قائمة قوالب، مش صفحة نص."""
+    els = []
+    for i, it in enumerate(items, 1):
+        if not it.get('prompt', '').lower().startswith(('build', 'create', 'design', 'after')):
+            continue
+        els.append('{"@type":"ListItem","position":%d,"name":%s}'
+                   % (len(els) + 1, json.dumps(it['title'], ensure_ascii=False)))
+    return ('<script type="application/ld+json">\n'
+            '{"@context":"https://schema.org","@type":"ItemList",'
+            '"name":"قوالب برومبت لبناء المواقع","inLanguage":"ar",'
+            '"url":"https://ezz-library.pages.dev/prompts","numberOfItems":%d,'
+            '"itemListElement":[%s]}\n</script>' % (len(els), ','.join(els)))
+
+
 def build():
     with open(SRC, encoding='utf-8') as fh:
         d = json.load(fh)
     items = d.get('items') or []
-    out = [HEAD]
+    out = [HEAD.replace('</head>', ldjson(items) + '\n</head>')]
     for i, it in enumerate(items):
         if not it.get('prompt', '').lower().startswith(('build', 'create', 'design', 'after')):
             out.append('<div class="note"><b>%s:</b> %s</div>'
