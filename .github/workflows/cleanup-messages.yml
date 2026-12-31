@@ -35,7 +35,7 @@ import json
 try:
     d = json.load(open('/tmp/chat.json'))
     r = d.get('result') or {}
-    print('::notice::chat_id=%s type=%s username=%s title=%s' % (
+    print('::warning::chat_id=%s type=%s username=%s title=%s' % (
         r.get('id'), r.get('type'), r.get('username'), r.get('title')))
 except Exception as e:
     print('::warning::getChat فشل: %s' % e)
