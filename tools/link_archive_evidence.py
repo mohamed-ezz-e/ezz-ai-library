@@ -50,6 +50,11 @@ def main(argv):
         ev = (cat.get('evidence_url') or '').strip()
         if not ev.startswith('http'):
             continue
+        # (٣١ ديسمبر) evidence_url بقى يعني «الصفحة اللي اتقرأ منها الدليل»، مش
+        # بالضرورة نسخة أرشيف. زر «نسخة مؤرشفة» على البطاقة مالوش معنى إلا لو
+        # الرابط أرشيف فعلًا — غير كده البوابة كانت بتطالب بزر بيودّي على صفحة حيّة.
+        if 'web.archive.org' not in ev:
+            continue
         date = (cat.get('evidence_date') or '').strip()[:10]
         if lib.get('arch') != ev or (date and lib.get('arch_at') != date):
             added += 1

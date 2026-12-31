@@ -397,10 +397,21 @@ def main(root, argv):
     rev = getattr(scan, "reviewed", [])
     real = [x for x in rev if x[2] in ("real", "human")]
     shallow = [x for x in rev if x[2] == "shallow"]
-    print("متحقق بدليل حقيقي: %d" % len(real))
-    print("دليل شكلي (مقبول مؤقتًا، لازم ينزل): %d" % len(shallow))
-    print("غير متحقق: %d (منهم %d legacy · %d جديد)"
-          % (len(unreviewed), len(legacy), len(fresh)))
+    none = [x for x in rev if x[2] == "none"]
+    none_legacy = [x for x in none if x[0] in {u[0] for u in legacy}]
+    none_new = [x for x in none if x[0] in {u[0] for u in fresh}]
+    # (٣١ ديسمبر، main) ٣ أرقام مفصولة — ممنوع رقم واحد مدموج:
+    # مراجعة بشرية (اسم إنسان) · تحقق آلي بدليل · بلا دليل.
+    human = 0
+    for e in canon.get("entries", []):
+        r0 = e.get("views", {}).get("catalog") or {}
+        by0 = (r0.get("reviewed_by") or "").strip()
+        if by0 and not fake_reviewer(by0):
+            human += 1
+    print("مراجعة بشرية (اسم إنسان): %d" % human)
+    print("تحقق آلي بدليل: %d" % len(real))
+    print("بلا دليل: %d (منهم %d legacy · %d جديد)" % (len(none), len(none_legacy), len(none_new)))
+    print("(دليل شكلي — معلّم، مهلة إعادة فحص: %d)" % len(shallow))
     for eid, name, miss, kind in unreviewed[:10]:
         print("  ✗ [%s]" % kind, eid, name, "— ناقص:", ", ".join(miss))
     over = len(added_today) > DAILY_CAP
