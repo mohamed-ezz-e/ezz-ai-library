@@ -71,6 +71,7 @@ python3 tools/brand_meta.py
 # الملف (md5)، فمستقر: نفس المحتوى = نفس البصمة، ومفيش تغيير كل تشغيل.
 python3 tools/version_assets.py
 python3 tools/add_csp.py .
+python3 tools/add_readmode.py .
 gate "ترخيص البيانات المفتوحة" python3 tools/check_opendata_license.py
 gate "قشرة السجلات" python3 tools/check_record_shell.py .
 # بوابة هوية المكتبات الـ١٧: شل + هيرو + هيدر + رقمين مطابقين للكروت.

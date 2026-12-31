@@ -1,0 +1,13 @@
+/* وضع القراءة المريح — بند ١٠ من البرومبت التنفيذي. مستقل عن a11y.js */
+html[data-read="1"]{font-size:18px}
+html[data-read="1"] p,
+html[data-read="1"] li,
+html[data-read="1"] .pwhy,
+html[data-read="1"] .sa-meta{line-height:1.95;letter-spacing:0}
+html[data-read="1"] p{max-width:68ch;margin-inline:auto}
+html[data-read="1"] .wrap{max-width:min(860px,94vw)}
+html[data-read="1"] .sec-head p{max-width:none}
+html[data-read="1"] .scard,
+html[data-read="1"] .rcard{box-shadow:none}
+html[data-read="1"] .sharebar,
+html[data-read="1"] .pmeta .tag{opacity:.75}

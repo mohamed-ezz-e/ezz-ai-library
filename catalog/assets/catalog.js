@@ -157,6 +157,12 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     if(mng(r.provider)) more.push('<div><dt>الجهة المقدمة</dt><dd>'+esc(mng(r.provider))+'</dd></div>');
     if(r.accr) more.push('<div><dt>الجهة والاعتماد</dt><dd>'+esc(r.accr)+'</dd></div>');
     more.push('<div><dt>الوسوم</dt><dd>'+((r.tags&&r.tags.length)?r.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join(' '):'—')+'</dd></div>');
+    // (٣١ ديسمبر) الترخيص وسبب تصنيف المجانية: يتعرضوا بس لما القيمة موجودة
+    // ومعناها للزائر. قيم تقنية زي external-link / unrecorded / legacy مش ترخيص،
+    // وعرضها سطر فاضي أو كود مش مفهوم — فالشارة تختفي والبطاقة تفضل متماسكة.
+    var LIC_RE=/^(MIT|Apache-2\.0|GPL-3\.0|LGPL|AGPL|BSD|MPL|CC[ -]|proprietary-free)/i;
+    if(r.license&&LIC_RE.test(String(r.license))) more.push('<div><dt>الترخيص</dt><dd>'+esc(r.license)+'</dd></div>');
+    if(mng(r.cost_reason)) more.push('<div><dt>سبب تصنيف المجانية</dt><dd>'+esc(mng(r.cost_reason))+'</dd></div>');
     if(r.terms) more.push('<div><dt>التقديم والشروط</dt><dd>'+esc(r.terms)+'</dd></div>');
     if(r.rights) more.push('<div><dt>حقوق الاستخدام</dt><dd>'+esc(r.rights)+'</dd></div>');
     if(r.notes) more.push('<div><dt>ملاحظات</dt><dd>'+esc(r.notes)+'</dd></div>');
