@@ -177,6 +177,9 @@ def build(root):
 .badge{font-size:.75rem;padding:.1rem .5rem;border-radius:999px;vertical-align:middle}
 .badge.ok{background:rgba(20,110,70,.12);color:#146e46}
 .badge.warn{background:rgba(138,91,0,.14);color:#8A5B00}
+
+html[data-theme="dark"] .badge.ok{background:rgba(46,190,120,.18);color:#7EE2AC}
+html[data-theme="dark"] .badge{color:#C3CEE0}
 </style>
 """
     page = head + css + '</head>\n<body data-page="books">\n<a class="skip" href="#main">تخطي إلى المحتوى</a>\n' + header + hero + \

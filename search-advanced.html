@@ -83,6 +83,25 @@
 }
 .page-head p{-webkit-line-clamp:2}
 @media (max-width:480px){.page-head p{-webkit-line-clamp:3;font-size:.82rem}}
+
+/* الوضع الليلي: لوحة الفلاتر والتابات والشرائح كانت ألوانها ثابتة فاتحة، والنص
+   بيقلب فاتح مع الثيم → نص فاتح على خلفية بيضا (1.35:1 في القياس).
+   الألوان هنا من نفس عيلة اللي في hdr3.css للوضع الليلي. */
+html[data-theme="dark"] .sa-q input,
+html[data-theme="dark"] .sa-tab,
+html[data-theme="dark"] .sa-clear,
+html[data-theme="dark"] .sa-facet,
+html[data-theme="dark"] .sa-bar select{background:#121C2E;border-color:rgba(255,255,255,.16);color:#E9EEF7}
+html[data-theme="dark"] .sa-q button{background:#E9C46A;color:#0B1220}
+html[data-theme="dark"] .sa-hint,
+html[data-theme="dark"] .sa-tab b,
+html[data-theme="dark"] .sa-opt i{color:#A9B6C9}
+html[data-theme="dark"] .sa-hint kbd{background:#1A2740;border-color:rgba(255,255,255,.16);color:#E9EEF7}
+html[data-theme="dark"] .sa-chip{background:#12294A;border-color:#1E3E6B;color:#CFE0F7}
+html[data-theme="dark"] .sa-facet summary b{color:#8FB8F2}
+html[data-theme="dark"] .sa-tab[aria-selected="true"]{background:#E9C46A;color:#0B1220;border-color:#E9C46A}
+html[data-theme="dark"] .sa-opts::-webkit-scrollbar-thumb{background:#2A3A55;border-color:#121C2E}
+html[data-theme="dark"] .sa-q input::placeholder{color:#8FA0B8}
 </style>
 
 <body data-page="search">

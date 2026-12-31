@@ -175,6 +175,11 @@ PREFIX = r'''<!doctype html>
 .dl-dc-list code{min-width:88px;text-align:left}
 .dl-dc-list span{font-size:12.5px;color:#5B6B80}
 .dl-elems code{background:#F3F5F9;border-radius:5px;padding:1px 5px;font-size:12.5px;direction:ltr;display:inline-block}
+
+html[data-theme="dark"] .dl-elems{background:#0F1A2C;border-color:rgba(255,255,255,.14);color:#C3CEE0}
+html[data-theme="dark"] .dl-elems code{background:#1A2740;color:#E9EEF7}
+html[data-theme="dark"] .dl-dc-list code{background:#1A2740;color:#E9EEF7}
+html[data-theme="dark"] .dl-dc-list span{color:#A9B6C9}
 </style>
 <link rel="stylesheet" href="/soc.css"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
