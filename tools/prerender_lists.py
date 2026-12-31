@@ -173,8 +173,10 @@ def cat_card(r):
 def lib_card(r):
     """A static library card: name, English name, description, the free tier and
     the link — everything the reader needs before any script runs."""
+    _LVL = {'link_checked': 'رابط متحقق', 'source_opened': 'مصدر مفتوح',
+            'human_reviewed': 'مراجعة بشرية'}
     tags = ''.join('<span class="tag">%s</span>' % esc(t) for t in
-                   [r.get('f'), r.get('t'), r.get('l')] if t)
+                   [r.get('f'), r.get('t'), r.get('l'), _LVL.get(r.get('rl'))] if t)
     return (
         '<article class="rcard" data-id="%s" data-sec="%s" data-prerendered="1">'
         '<div class="rcard-top"><h3>%s<small>%s</small></h3></div>'

@@ -42,6 +42,10 @@ def library_records(canon):
         # signup_required بينزل للبطاقة، والشارة تتحسب منه هو بس.
         if cat.get('signup_required') is not None:
             rec['su'] = bool(cat['signup_required'])
+        # (٣١ ديسمبر) مستوى المراجعة بينزل لبطاقة المكتبة كمان — «رابط متحقق» ·
+        # «مصدر مفتوح» · «مراجعة بشرية» بدل وسم «متحقق» المبهم.
+        if cat.get('review_level'):
+            rec['rl'] = cat['review_level']
         rev = cat.get('human_reviewed_at') or cat.get('reviewed_at')
         if rev and re.match(r'^\d{4}-\d{2}-\d{2}', str(rev)):
             rec['rev'] = rev

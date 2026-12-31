@@ -200,6 +200,8 @@ function shareBlock(name, url) {
     var host = hostOf(r.u);
     var parts = [];
     if (host) parts.push('<span>المصدر: ' + esc(host) + '</span>');
+    var LVL = {link_checked: 'رابط متحقق', source_opened: 'مصدر مفتوح', human_reviewed: 'مراجعة بشرية'};
+    if (r.rl && LVL[r.rl]) parts.push('<span class="tag tag-level">' + esc(LVL[r.rl]) + '</span>');
     if (r.chk) parts.push('<span>آخر فحص للرابط: <time datetime="' + esc(String(r.chk).slice(0, 10)) + '">' + esc(arDate(r.chk)) + '</time></span>');
     if (r.rev) parts.push('<span>مراجعة بشرية: <time datetime="' + esc(String(r.rev).slice(0, 10)) + '">' + esc(arDate(r.rev)) + '</time></span>');
     if (!parts.length) return '';
