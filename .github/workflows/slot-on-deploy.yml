@@ -41,7 +41,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
-        run: python3 tools/telegram_publish.py --write --dry-run
+        run: python3 tools/telegram_publish.py --write
       - name: Commit the queue state
         if: always()
         run: |
