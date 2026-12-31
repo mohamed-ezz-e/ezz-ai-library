@@ -261,6 +261,13 @@ def build():
                   lambda m: m.group(1) + DESC + m.group(2), html, count=1)
     html = re.sub(r'(<link rel="canonical" href=")[^"]*(")',
                   lambda m: m.group(1) + CANON + m.group(2), html, count=1)
+    # (٣١ ديسمبر ٢٠٢٦) القالب about.html بيحمل og:title/og:description بتوع
+    # «عن المكتبة»، والصفحة كانت بتورّثهم: أي مشاركة للينك /numbers على واتساب
+    # أو تليجرام كانت بتظهر بعنوان صفحة تانية. الوسمين بقوا جزء من التوليد.
+    html = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+                  lambda m: m.group(1) + TITLE + m.group(2), html, count=1)
+    html = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+                  lambda m: m.group(1) + DESC + m.group(2), html, count=1)
 
     start = html.index('<main id="main">') + len('<main id="main">')
     end = html.index('</main>')

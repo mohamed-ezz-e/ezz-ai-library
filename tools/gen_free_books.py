@@ -84,6 +84,10 @@ def card(s):
     }
 
 
+BOOK_TITLE = 'الكتب المجانية — مكتبات تفتح كتبها مجانًا | مكتبة عز'
+BOOK_DESC = ('ست مكتبات رقمية بتتيح كتبها مجانًا: المكتبة الوقفية، الشاملة، هنداوي، '
+             'جوتنبرج، Standard Ebooks، Open Library — بحدود استخدام كل واحدة مكتوبة من صفحتها.')
+
 OPPS_PAGES = ('admin', 'alerts', 'careers', 'courses', 'finder', 'index',
               'opportunity', 'scholarships', 'search', 'technical', 'tracking')
 
@@ -104,12 +108,23 @@ def build(root):
 
     # العنوان والوصف والكانونيكال بتاعة الصفحة دي
     head = re.sub(r'<title>.*?</title>',
-                  '<title>الكتب المجانية — مكتبات تفتح كتبها مجانًا | مكتبة عز</title>',
+                  '<title>' + BOOK_TITLE + '</title>',
                   head, count=1, flags=re.S)
     head = re.sub(r'<meta name="description" content="[^"]*">',
-                  '<meta name="description" content="ست مكتبات رقمية بتتيح كتبها مجانًا: '
-                  'المكتبة الوقفية، الشاملة، هنداوي، جوتنبرج، Standard Ebooks، Open Library — '
-                  'بحدود استخدام كل واحدة مكتوبة من صفحتها.">', head, count=1)
+                  '<meta name="description" content="' + BOOK_DESC + '">', head, count=1)
+    # (٣١ ديسمبر ٢٠٢٦) القشرة جاية من opps/index.html، فكانت /books بتورّث
+    # og:title وog:description وtwitter:* بتوع «بوابة الفرص» — يعني مشاركة
+    # صفحة الكتب كانت بتظهر باسم بوابة الفرص. الوسوم بتتكتب هنا مع العنوان.
+    head = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+                  lambda m: m.group(1) + BOOK_TITLE + m.group(2), head, count=1)
+    head = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+                  lambda m: m.group(1) + BOOK_DESC + m.group(2), head, count=1)
+    head = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")',
+                  lambda m: m.group(1) + BOOK_TITLE + ' | Ezz Library' + m.group(2), head, count=1)
+    head = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")',
+                  lambda m: m.group(1) + BOOK_DESC + m.group(2), head, count=1)
+    head = re.sub(r'(<meta property="og:url" content=")[^"]*(")',
+                  lambda m: m.group(1) + 'https://ezz-library.pages.dev/books/' + m.group(2), head, count=1)
     head = re.sub(r'<link rel="canonical" href="[^"]*">',
                   '<link rel="canonical" href="https://ezz-library.pages.dev/books/">',
                   head, count=1)

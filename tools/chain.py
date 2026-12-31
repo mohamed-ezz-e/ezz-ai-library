@@ -169,6 +169,12 @@ STEPS = [
     # بوابة الوصف المنشور: أي meta description / og:description مقطوع في نص
     # كلمة = فشل (٢٩ ديسمبر: /r/DEV-0048 خلص بـ«مج»).
     ['python3', 'tools/check_meta_desc.py'],
+    # بوابة عناوين المشاركة (٣١ ديسمبر ٢٠٢٦): og:title/og:description/twitter:*
+    # لازم تخص الصفحة نفسها. /paths و/numbers و/adawat و/search-all و/books و/new
+    # ورّثوا عنوان «عن المكتبة» أو «بوابة الفرص» من القوالب، فكان اللينك بيتشارك
+    # بعنوان صفحة تانية. الفحص بيمسك النسخ من قالب ومن غير ما يلمس العناوين
+    # القصيرة المقصودة (صفحات السجلات).
+    ['python3', 'tools/check_og_titles.py', '.'],
     # حارس الصفات: أي صفة بتقول حاجة (مش unknown) بلا source+evidence+checked = فشل.
     # اتختبر على التلات حالات: سليم 0 · فاسد 1 · مش قادر يقيس 3.
     ['python3', 'tools/check_attrs.py'],
