@@ -64,6 +64,7 @@ gate "١:١ الفهرس وصفحات السجل" python3 tools/check_record_pag
 python3 tools/apply_brand3.py .
 python3 tools/apply_i18n.py .
 python3 tools/apply_ezzbot.py .
+python3 tools/gen_policies.py .
 python3 tools/gen_og.py
 python3 tools/brand_meta.py
 # بصمة النسخة على كل رابط أصل: من غيرها المتصفح بيفضل على CSS/JS قديم
