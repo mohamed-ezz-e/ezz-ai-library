@@ -60,16 +60,16 @@
   "avg_earned": 26.3,
   "avg_available": 36.1,
   "bands": {
-   "استثنائي": 272,
-   "مميز": 590,
-   "جيد": 504,
-   "مقبول": 28,
+   "استثنائي": 271,
+   "مميز": 592,
+   "جيد": 505,
+   "مقبول": 26,
    "ضعيف": 2
   },
   "by_section": {
    "AI": {
     "count": 235,
-    "earned": 6452.0,
+    "earned": 6460.0,
     "avail": 9550.0,
     "avg_earned": 27.5,
     "avg_avail": 40.6
@@ -83,9 +83,9 @@
    },
    "BOOK": {
     "count": 124,
-    "earned": 3225.0,
+    "earned": 3241.0,
     "avail": 4320.0,
-    "avg_earned": 26.0,
+    "avg_earned": 26.1,
     "avg_avail": 34.8
    },
    "DEV": {
@@ -97,9 +97,9 @@
    },
    "LANG": {
     "count": 78,
-    "earned": 1980.0,
+    "earned": 1988.0,
     "avail": 2700.0,
-    "avg_earned": 25.4,
+    "avg_earned": 25.5,
     "avg_avail": 34.6
    },
    "MEDIA": {
@@ -139,16 +139,16 @@
    },
    "MKT": {
     "count": 40,
-    "earned": 940.0,
+    "earned": 932.0,
     "avail": 1330.0,
-    "avg_earned": 23.5,
+    "avg_earned": 23.3,
     "avg_avail": 33.2
    },
    "ART": {
     "count": 36,
-    "earned": 913.0,
+    "earned": 921.0,
     "avail": 1280.0,
-    "avg_earned": 25.4,
+    "avg_earned": 25.6,
     "avg_avail": 35.6
    },
    "GOV": {
@@ -174,16 +174,16 @@
    },
    "SEC": {
     "count": 23,
-    "earned": 588.0,
+    "earned": 596.0,
     "avail": 780.0,
-    "avg_earned": 25.6,
+    "avg_earned": 25.9,
     "avg_avail": 33.9
    },
    "CRS": {
     "count": 23,
-    "earned": 582.0,
+    "earned": 566.0,
     "avail": 775.0,
-    "avg_earned": 25.3,
+    "avg_earned": 24.6,
     "avg_avail": 33.7
    },
    "FIN": {
@@ -13205,6 +13205,89 @@
    "display": "٣٦ من ٤٠ مقيمة"
   },
   {
+   "id": "LANG-0025",
+   "name": "مكتبة الإسكندرية",
+   "sec": "LANG",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 36,
+   "available_weight": 40,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 20,
+     "weight": 20,
+     "evidence": "status3=works · جهة معروفة: منظمة غير هادئة الربح"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 10,
+     "weight": 10,
+     "evidence": "lang=ar"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": 3,
+     "weight": 5,
+     "evidence": "دليل واحد بس: نسخة مؤرشفة"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 90,
+   "band": "استثنائي",
+   "display": "٣٦ من ٤٠ مقيمة"
+  },
+  {
    "id": "DEV-0082",
    "name": "فري كاد",
    "sec": "DEV",
@@ -14604,90 +14687,6 @@
      "points": 5,
      "weight": 5,
      "evidence": "شروط معلنة: دورات مجانية · الشهادات المهنية باشتراك شهري بعد تجربة ٧ أيا"
-    },
-    "mobile": {
-     "label": "توافق الهاتف",
-     "points": null,
-     "weight": 5,
-     "evidence": "مالهاش قياس بعد"
-    },
-    "utility": {
-     "label": "القيمة العملية",
-     "points": null,
-     "weight": 5,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    }
-   },
-   "share_pct": 89,
-   "band": "استثنائي",
-   "display": "٣١ من ٣٥ مقيمة"
-  },
-  {
-   "id": "CRS-24",
-   "name": "أكاديمية مهارات المستقبل",
-   "sec": "CRS",
-   "cost_state": "A",
-   "cost_label": "مجاني بالكامل",
-   "cost_reason": "مجاني (التسجيل غير محسوم)",
-   "earned": 31,
-   "available_weight": 35,
-   "missing": [
-    "content",
-    "free_value",
-    "ease",
-    "privacy",
-    "continuity",
-    "mobile",
-    "utility"
-   ],
-   "criteria": {
-    "reliability": {
-     "label": "الموثوقية",
-     "points": 16,
-     "weight": 20,
-     "evidence": "status3=works · مفيش تصنيف جهة"
-    },
-    "content": {
-     "label": "جودة المحتوى",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    },
-    "free_value": {
-     "label": "القيمة المجانية",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
-    },
-    "ease": {
-     "label": "سهولة الاستخدام",
-     "points": null,
-     "weight": 10,
-     "evidence": "مالهاش دليل مسجّل"
-    },
-    "arabic": {
-     "label": "ملاءمة الجمهور العربي",
-     "points": 10,
-     "weight": 10,
-     "evidence": "lang=ar"
-    },
-    "privacy": {
-     "label": "الخصوصية والأمان",
-     "points": null,
-     "weight": 10,
-     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
-    },
-    "continuity": {
-     "label": "الاستمرارية",
-     "points": null,
-     "weight": 5,
-     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
-    },
-    "license": {
-     "label": "وضوح الترخيص",
-     "points": 5,
-     "weight": 5,
-     "evidence": "شروط معلنة: تعلم مجاني للمتدربين المؤهلين"
     },
     "mobile": {
      "label": "توافق الهاتف",
@@ -18930,90 +18929,6 @@
      "points": 20,
      "weight": 20,
      "evidence": "status3=works · جهة معروفة: منظمة غير هادئة الربح"
-    },
-    "content": {
-     "label": "جودة المحتوى",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    },
-    "free_value": {
-     "label": "القيمة المجانية",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
-    },
-    "ease": {
-     "label": "سهولة الاستخدام",
-     "points": null,
-     "weight": 10,
-     "evidence": "مالهاش دليل مسجّل"
-    },
-    "arabic": {
-     "label": "ملاءمة الجمهور العربي",
-     "points": 8,
-     "weight": 10,
-     "evidence": "lang=multi"
-    },
-    "privacy": {
-     "label": "الخصوصية والأمان",
-     "points": null,
-     "weight": 10,
-     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
-    },
-    "continuity": {
-     "label": "الاستمرارية",
-     "points": null,
-     "weight": 5,
-     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
-    },
-    "license": {
-     "label": "وضوح الترخيص",
-     "points": 3,
-     "weight": 5,
-     "evidence": "ملاحظة ترخيص بس"
-    },
-    "mobile": {
-     "label": "توافق الهاتف",
-     "points": null,
-     "weight": 5,
-     "evidence": "مالهاش قياس بعد"
-    },
-    "utility": {
-     "label": "القيمة العملية",
-     "points": null,
-     "weight": 5,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    }
-   },
-   "share_pct": 89,
-   "band": "استثنائي",
-   "display": "٣١ من ٣٥ مقيمة"
-  },
-  {
-   "id": "MKT-0025",
-   "name": "استثمر في مصر",
-   "sec": "MKT",
-   "cost_state": "A",
-   "cost_label": "مجاني بالكامل",
-   "cost_reason": "مجاني (التسجيل غير محسوم)",
-   "earned": 31,
-   "available_weight": 35,
-   "missing": [
-    "content",
-    "free_value",
-    "ease",
-    "privacy",
-    "continuity",
-    "mobile",
-    "utility"
-   ],
-   "criteria": {
-    "reliability": {
-     "label": "الموثوقية",
-     "points": 20,
-     "weight": 20,
-     "evidence": "status3=works · جهة معروفة: جهة حكومية"
     },
     "content": {
      "label": "جودة المحتوى",
@@ -37760,6 +37675,172 @@
    "id": "AI-0099",
    "name": "أكاديمية HalaGPT — دورات ذكاء اصطناعي بالعربي",
    "sec": "AI",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 32,
+   "available_weight": 40,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 10,
+     "weight": 10,
+     "evidence": "lang=ar"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": 3,
+     "weight": 5,
+     "evidence": "دليل واحد بس: نسخة مؤرشفة"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 80,
+   "band": "مميز",
+   "display": "٣٢ من ٤٠ مقيمة"
+  },
+  {
+   "id": "ART-28",
+   "name": "مستودع الأصول الرقمية — مكتبة الإسكندرية",
+   "sec": "ART",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 32,
+   "available_weight": 40,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 10,
+     "weight": 10,
+     "evidence": "lang=ar"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": 3,
+     "weight": 5,
+     "evidence": "دليل واحد بس: نسخة مؤرشفة"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 80,
+   "band": "مميز",
+   "display": "٣٢ من ٤٠ مقيمة"
+  },
+  {
+   "id": "BOOK-0072",
+   "name": "الرسائل العلمية والأطروحات — مكتبة الإسكندرية",
+   "sec": "BOOK",
    "cost_state": "A",
    "cost_label": "مجاني بالكامل",
    "cost_reason": "مجاني (التسجيل غير محسوم)",
@@ -59016,6 +59097,90 @@
    "display": "٢٢ من ٣٠ مقيمة"
   },
   {
+   "id": "BOOK-0046",
+   "name": "SpringerLink",
+   "sec": "BOOK",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=no_price_listed / cost=unknown",
+   "earned": 22,
+   "available_weight": 30,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "arabic",
+    "privacy",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": null,
+     "weight": 10,
+     "evidence": "اللغة غير مسجلة"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": 3,
+     "weight": 5,
+     "evidence": "دليل واحد بس: نسخة مؤرشفة"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 73,
+   "band": "مميز",
+   "display": "٢٢ من ٣٠ مقيمة"
+  },
+  {
    "id": "DEV-0097",
    "name": "Roadmap.sh",
    "sec": "DEV",
@@ -72461,89 +72626,6 @@
    "display": "٢١ من ٣٠ مقيمة"
   },
   {
-   "id": "LANG-0025",
-   "name": "مكتبة الإسكندرية",
-   "sec": "LANG",
-   "cost_state": "A",
-   "cost_label": "مجاني بالكامل",
-   "cost_reason": "مجاني (التسجيل غير محسوم)",
-   "earned": 28,
-   "available_weight": 40,
-   "missing": [
-    "content",
-    "free_value",
-    "ease",
-    "privacy",
-    "mobile",
-    "utility"
-   ],
-   "criteria": {
-    "reliability": {
-     "label": "الموثوقية",
-     "points": 12,
-     "weight": 20,
-     "evidence": "status3=recheck · جهة معروفة: منظمة غير هادئة الربح"
-    },
-    "content": {
-     "label": "جودة المحتوى",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    },
-    "free_value": {
-     "label": "القيمة المجانية",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
-    },
-    "ease": {
-     "label": "سهولة الاستخدام",
-     "points": null,
-     "weight": 10,
-     "evidence": "مالهاش دليل مسجّل"
-    },
-    "arabic": {
-     "label": "ملاءمة الجمهور العربي",
-     "points": 10,
-     "weight": 10,
-     "evidence": "lang=ar"
-    },
-    "privacy": {
-     "label": "الخصوصية والأمان",
-     "points": null,
-     "weight": 10,
-     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
-    },
-    "continuity": {
-     "label": "الاستمرارية",
-     "points": 3,
-     "weight": 5,
-     "evidence": "دليل واحد بس: نسخة مؤرشفة"
-    },
-    "license": {
-     "label": "وضوح الترخيص",
-     "points": 3,
-     "weight": 5,
-     "evidence": "ملاحظة ترخيص بس"
-    },
-    "mobile": {
-     "label": "توافق الهاتف",
-     "points": null,
-     "weight": 5,
-     "evidence": "مالهاش قياس بعد"
-    },
-    "utility": {
-     "label": "القيمة العملية",
-     "points": null,
-     "weight": 5,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    }
-   },
-   "share_pct": 70,
-   "band": "مميز",
-   "display": "٢٨ من ٤٠ مقيمة"
-  },
-  {
    "id": "MEDIA-57",
    "name": "هواشو موشن",
    "sec": "MEDIA",
@@ -83710,6 +83792,90 @@
    "display": "٢٣ من ٣٥ مقيمة"
   },
   {
+   "id": "MKT-0025",
+   "name": "استثمر في مصر",
+   "sec": "MKT",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 23,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 12,
+     "weight": 20,
+     "evidence": "status3=recheck · جهة معروفة: جهة حكومية"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 8,
+     "weight": 10,
+     "evidence": "lang=multi"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 66,
+   "band": "جيد",
+   "display": "٢٣ من ٣٥ مقيمة"
+  },
+  {
    "id": "PROD-47",
    "name": "تاسكيد",
    "sec": "PROD",
@@ -89280,6 +89446,89 @@
    "display": "٢٤ من ٤٠ مقيمة"
   },
   {
+   "id": "AI-0106",
+   "name": "AI and Ethics — مجلة Springer",
+   "sec": "AI",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=blocked_auto / cost=unknown",
+   "earned": 24,
+   "available_weight": 40,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": 3,
+     "weight": 5,
+     "evidence": "دليل واحد بس: نسخة مؤرشفة"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 60,
+   "band": "جيد",
+   "display": "٢٤ من ٤٠ مقيمة"
+  },
+  {
    "id": "AI-0108",
    "name": "كوبي موم",
    "sec": "AI",
@@ -90622,89 +90871,6 @@
    "share_pct": 60,
    "band": "جيد",
    "display": "٢١ من ٣٥ مقيمة"
-  },
-  {
-   "id": "ART-28",
-   "name": "مستودع الأصول الرقمية — مكتبة الإسكندرية",
-   "sec": "ART",
-   "cost_state": "A",
-   "cost_label": "مجاني بالكامل",
-   "cost_reason": "مجاني (التسجيل غير محسوم)",
-   "earned": 24,
-   "available_weight": 40,
-   "missing": [
-    "content",
-    "free_value",
-    "ease",
-    "privacy",
-    "mobile",
-    "utility"
-   ],
-   "criteria": {
-    "reliability": {
-     "label": "الموثوقية",
-     "points": 8,
-     "weight": 20,
-     "evidence": "status3=recheck · مفيش تصنيف جهة"
-    },
-    "content": {
-     "label": "جودة المحتوى",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    },
-    "free_value": {
-     "label": "القيمة المجانية",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
-    },
-    "ease": {
-     "label": "سهولة الاستخدام",
-     "points": null,
-     "weight": 10,
-     "evidence": "مالهاش دليل مسجّل"
-    },
-    "arabic": {
-     "label": "ملاءمة الجمهور العربي",
-     "points": 10,
-     "weight": 10,
-     "evidence": "lang=ar"
-    },
-    "privacy": {
-     "label": "الخصوصية والأمان",
-     "points": null,
-     "weight": 10,
-     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
-    },
-    "continuity": {
-     "label": "الاستمرارية",
-     "points": 3,
-     "weight": 5,
-     "evidence": "دليل واحد بس: نسخة مؤرشفة"
-    },
-    "license": {
-     "label": "وضوح الترخيص",
-     "points": 3,
-     "weight": 5,
-     "evidence": "ملاحظة ترخيص بس"
-    },
-    "mobile": {
-     "label": "توافق الهاتف",
-     "points": null,
-     "weight": 5,
-     "evidence": "مالهاش قياس بعد"
-    },
-    "utility": {
-     "label": "القيمة العملية",
-     "points": null,
-     "weight": 5,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    }
-   },
-   "share_pct": 60,
-   "band": "جيد",
-   "display": "٢٤ من ٤٠ مقيمة"
   },
   {
    "id": "ART-33",
@@ -92133,89 +92299,6 @@
    "share_pct": 60,
    "band": "جيد",
    "display": "٢١ من ٣٥ مقيمة"
-  },
-  {
-   "id": "BOOK-0072",
-   "name": "الرسائل العلمية والأطروحات — مكتبة الإسكندرية",
-   "sec": "BOOK",
-   "cost_state": "A",
-   "cost_label": "مجاني بالكامل",
-   "cost_reason": "مجاني (التسجيل غير محسوم)",
-   "earned": 24,
-   "available_weight": 40,
-   "missing": [
-    "content",
-    "free_value",
-    "ease",
-    "privacy",
-    "mobile",
-    "utility"
-   ],
-   "criteria": {
-    "reliability": {
-     "label": "الموثوقية",
-     "points": 8,
-     "weight": 20,
-     "evidence": "status3=recheck · مفيش تصنيف جهة"
-    },
-    "content": {
-     "label": "جودة المحتوى",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    },
-    "free_value": {
-     "label": "القيمة المجانية",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
-    },
-    "ease": {
-     "label": "سهولة الاستخدام",
-     "points": null,
-     "weight": 10,
-     "evidence": "مالهاش دليل مسجّل"
-    },
-    "arabic": {
-     "label": "ملاءمة الجمهور العربي",
-     "points": 10,
-     "weight": 10,
-     "evidence": "lang=ar"
-    },
-    "privacy": {
-     "label": "الخصوصية والأمان",
-     "points": null,
-     "weight": 10,
-     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
-    },
-    "continuity": {
-     "label": "الاستمرارية",
-     "points": 3,
-     "weight": 5,
-     "evidence": "دليل واحد بس: نسخة مؤرشفة"
-    },
-    "license": {
-     "label": "وضوح الترخيص",
-     "points": 3,
-     "weight": 5,
-     "evidence": "ملاحظة ترخيص بس"
-    },
-    "mobile": {
-     "label": "توافق الهاتف",
-     "points": null,
-     "weight": 5,
-     "evidence": "مالهاش قياس بعد"
-    },
-    "utility": {
-     "label": "القيمة العملية",
-     "points": null,
-     "weight": 5,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    }
-   },
-   "share_pct": 60,
-   "band": "جيد",
-   "display": "٢٤ من ٤٠ مقيمة"
   },
   {
    "id": "BOOK-0078",
@@ -111236,6 +111319,89 @@
    "display": "٢١ من ٣٥ مقيمة"
   },
   {
+   "id": "SEC-0013",
+   "name": "Cybersecurity — مجلة Springer",
+   "sec": "SEC",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 24,
+   "available_weight": 40,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 2,
+     "weight": 10,
+     "evidence": "lang=en"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": 3,
+     "weight": 5,
+     "evidence": "دليل واحد بس: نسخة مؤرشفة"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 60,
+   "band": "جيد",
+   "display": "٢٤ من ٤٠ مقيمة"
+  },
+  {
    "id": "SEC-0014",
    "name": "وكالة الأمن السيبراني الأوروبية",
    "sec": "SEC",
@@ -115587,90 +115753,6 @@
    "display": "١٩ من ٤٠ مقيمة"
   },
   {
-   "id": "BOOK-0046",
-   "name": "SpringerLink",
-   "sec": "BOOK",
-   "cost_state": "U",
-   "cost_label": "غير محسوم",
-   "cost_reason": "cost_class=no_price_listed / cost=unknown",
-   "earned": 14,
-   "available_weight": 30,
-   "missing": [
-    "content",
-    "free_value",
-    "ease",
-    "arabic",
-    "privacy",
-    "mobile",
-    "utility"
-   ],
-   "criteria": {
-    "reliability": {
-     "label": "الموثوقية",
-     "points": 8,
-     "weight": 20,
-     "evidence": "status3=recheck · مفيش تصنيف جهة"
-    },
-    "content": {
-     "label": "جودة المحتوى",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    },
-    "free_value": {
-     "label": "القيمة المجانية",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
-    },
-    "ease": {
-     "label": "سهولة الاستخدام",
-     "points": null,
-     "weight": 10,
-     "evidence": "مالهاش دليل مسجّل"
-    },
-    "arabic": {
-     "label": "ملاءمة الجمهور العربي",
-     "points": null,
-     "weight": 10,
-     "evidence": "اللغة غير مسجلة"
-    },
-    "privacy": {
-     "label": "الخصوصية والأمان",
-     "points": null,
-     "weight": 10,
-     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
-    },
-    "continuity": {
-     "label": "الاستمرارية",
-     "points": 3,
-     "weight": 5,
-     "evidence": "دليل واحد بس: نسخة مؤرشفة"
-    },
-    "license": {
-     "label": "وضوح الترخيص",
-     "points": 3,
-     "weight": 5,
-     "evidence": "ملاحظة ترخيص بس"
-    },
-    "mobile": {
-     "label": "توافق الهاتف",
-     "points": null,
-     "weight": 5,
-     "evidence": "مالهاش قياس بعد"
-    },
-    "utility": {
-     "label": "القيمة العملية",
-     "points": null,
-     "weight": 5,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    }
-   },
-   "share_pct": 47,
-   "band": "مقبول",
-   "display": "١٤ من ٣٠ مقيمة"
-  },
-  {
    "id": "AI-144",
    "name": "نوت جي بي تي — تلخيص فيديوهات ومحاضرات",
    "sec": "AI",
@@ -116575,6 +116657,90 @@
    "display": "٢٤ من ٥٥ مقيمة"
   },
   {
+   "id": "CRS-24",
+   "name": "أكاديمية مهارات المستقبل",
+   "sec": "CRS",
+   "cost_state": "A",
+   "cost_label": "مجاني بالكامل",
+   "cost_reason": "مجاني (التسجيل غير محسوم)",
+   "earned": 15,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 0,
+     "weight": 20,
+     "evidence": "status3=down · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 10,
+     "weight": 10,
+     "evidence": "lang=ar"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 5,
+     "weight": 5,
+     "evidence": "شروط معلنة: تعلم مجاني للمتدربين المؤهلين"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 43,
+   "band": "مقبول",
+   "display": "١٥ من ٣٥ مقيمة"
+  },
+  {
    "id": "DEV-0008",
    "name": "كود أكاديمي",
    "sec": "DEV",
@@ -116824,89 +116990,6 @@
    "display": "٢١ من ٥٠ مقيمة"
   },
   {
-   "id": "AI-0106",
-   "name": "AI and Ethics — مجلة Springer",
-   "sec": "AI",
-   "cost_state": "U",
-   "cost_label": "غير محسوم",
-   "cost_reason": "cost_class=blocked_auto / cost=unknown",
-   "earned": 16,
-   "available_weight": 40,
-   "missing": [
-    "content",
-    "free_value",
-    "ease",
-    "privacy",
-    "mobile",
-    "utility"
-   ],
-   "criteria": {
-    "reliability": {
-     "label": "الموثوقية",
-     "points": 8,
-     "weight": 20,
-     "evidence": "status3=recheck · مفيش تصنيف جهة"
-    },
-    "content": {
-     "label": "جودة المحتوى",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    },
-    "free_value": {
-     "label": "القيمة المجانية",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
-    },
-    "ease": {
-     "label": "سهولة الاستخدام",
-     "points": null,
-     "weight": 10,
-     "evidence": "مالهاش دليل مسجّل"
-    },
-    "arabic": {
-     "label": "ملاءمة الجمهور العربي",
-     "points": 2,
-     "weight": 10,
-     "evidence": "lang=en"
-    },
-    "privacy": {
-     "label": "الخصوصية والأمان",
-     "points": null,
-     "weight": 10,
-     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
-    },
-    "continuity": {
-     "label": "الاستمرارية",
-     "points": 3,
-     "weight": 5,
-     "evidence": "دليل واحد بس: نسخة مؤرشفة"
-    },
-    "license": {
-     "label": "وضوح الترخيص",
-     "points": 3,
-     "weight": 5,
-     "evidence": "ملاحظة ترخيص بس"
-    },
-    "mobile": {
-     "label": "توافق الهاتف",
-     "points": null,
-     "weight": 5,
-     "evidence": "مالهاش قياس بعد"
-    },
-    "utility": {
-     "label": "القيمة العملية",
-     "points": null,
-     "weight": 5,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    }
-   },
-   "share_pct": 40,
-   "band": "مقبول",
-   "display": "١٦ من ٤٠ مقيمة"
-  },
-  {
    "id": "DATA-0009",
    "name": "البيانات المفتوحة الأفريقية",
    "sec": "DATA",
@@ -117073,89 +117156,6 @@
    "share_pct": 40,
    "band": "مقبول",
    "display": "١٤ من ٣٥ مقيمة"
-  },
-  {
-   "id": "SEC-0013",
-   "name": "Cybersecurity — مجلة Springer",
-   "sec": "SEC",
-   "cost_state": "A",
-   "cost_label": "مجاني بالكامل",
-   "cost_reason": "مجاني (التسجيل غير محسوم)",
-   "earned": 16,
-   "available_weight": 40,
-   "missing": [
-    "content",
-    "free_value",
-    "ease",
-    "privacy",
-    "mobile",
-    "utility"
-   ],
-   "criteria": {
-    "reliability": {
-     "label": "الموثوقية",
-     "points": 8,
-     "weight": 20,
-     "evidence": "status3=recheck · مفيش تصنيف جهة"
-    },
-    "content": {
-     "label": "جودة المحتوى",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    },
-    "free_value": {
-     "label": "القيمة المجانية",
-     "points": null,
-     "weight": 15,
-     "evidence": "مفيش دليل تكلفة مقروء (state=A)"
-    },
-    "ease": {
-     "label": "سهولة الاستخدام",
-     "points": null,
-     "weight": 10,
-     "evidence": "مالهاش دليل مسجّل"
-    },
-    "arabic": {
-     "label": "ملاءمة الجمهور العربي",
-     "points": 2,
-     "weight": 10,
-     "evidence": "lang=en"
-    },
-    "privacy": {
-     "label": "الخصوصية والأمان",
-     "points": null,
-     "weight": 10,
-     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
-    },
-    "continuity": {
-     "label": "الاستمرارية",
-     "points": 3,
-     "weight": 5,
-     "evidence": "دليل واحد بس: نسخة مؤرشفة"
-    },
-    "license": {
-     "label": "وضوح الترخيص",
-     "points": 3,
-     "weight": 5,
-     "evidence": "ملاحظة ترخيص بس"
-    },
-    "mobile": {
-     "label": "توافق الهاتف",
-     "points": null,
-     "weight": 5,
-     "evidence": "مالهاش قياس بعد"
-    },
-    "utility": {
-     "label": "القيمة العملية",
-     "points": null,
-     "weight": 5,
-     "evidence": "مفيش مراجعة تحريرية مسجّلة"
-    }
-   },
-   "share_pct": 40,
-   "band": "مقبول",
-   "display": "١٦ من ٤٠ مقيمة"
   },
   {
    "id": "AI-152",
