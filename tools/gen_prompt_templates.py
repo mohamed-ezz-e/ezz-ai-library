@@ -29,6 +29,7 @@ HEAD = """<!doctype html>
 <link rel="canonical" href="https://ezz-library.pages.dev/prompts">
 <link rel="stylesheet" href="/soc.css">
 <link rel="manifest" href="/manifest.webmanifest">
+<script src="/a11y.js?v=6436c32b" defer></script>
 <style>
 :root{--gold:#C8A45C;--ink:#0A1A33;--muted:#9FB0C7}
 body{margin:0;background:#0A1A33;color:#E8EEF6;font-family:'Cairo',system-ui,sans-serif;line-height:1.9}
