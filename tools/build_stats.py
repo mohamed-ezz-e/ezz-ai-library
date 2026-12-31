@@ -424,7 +424,12 @@ def main(root):
     out['edu'] = {"paths": len(paths_pages), "list": paths_pages, "source": "catalog/paths/*"}
 
     # ---------- counters that say how much is measured, not what the answer is ----------
-    card = collections.Counter(str(r.get('card_required') or 'unknown') for r in cat_recs)
+    # (٣١ ديسمبر ٢٠٢٦) العدّاد كان بيقرا card_required — وده unknown في كل الـ١٣٧٦
+    # سجل، فالرقم كان دايمًا صفر مقيس. المصدر الصح للشارة هو signup_required.
+    card = collections.Counter(
+        'yes' if r.get('signup_required') is True else
+        'no' if r.get('signup_required') is False else 'unknown'
+        for r in cat_recs)
     lic = collections.Counter(str(r.get('license') or 'unrecorded') for r in cat_recs)
     # الترخيص «واضح» لو مكتوب على السجل أو منصوص عليه على صفحة المصدر نفسها
     # (external-link = الترخيص مذكور عند الجهة، مش ناقص). الناقص هو unrecorded/الفاضي بس.

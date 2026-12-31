@@ -37,6 +37,11 @@ def library_records(canon):
         # بتقول «متحقق» من غير تاريخ ولا مصدر. الحقلين بيتنقلوا من عرض الكتالوج.
         if cat.get('checked'):
             rec['chk'] = cat['checked']
+        # (٣١ ديسمبر ٢٠٢٦) شارة «بدون تسجيل» كانت بتتحسب من الحقل القديم r،
+        # و٤٤٤ من ٤٦١ سجل قيمتهم مش معروفة (و١٥ سجل بيتناقضوا مع البيانات).
+        # signup_required بينزل للبطاقة، والشارة تتحسب منه هو بس.
+        if cat.get('signup_required') is not None:
+            rec['su'] = bool(cat['signup_required'])
         rev = cat.get('human_reviewed_at') or cat.get('reviewed_at')
         if rev and re.match(r'^\d{4}-\d{2}-\d{2}', str(rev)):
             rec['rev'] = rev

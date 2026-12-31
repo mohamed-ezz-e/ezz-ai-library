@@ -156,7 +156,10 @@ function shareBlock(name, url) {
       '<p>' + esc(r.d) + '</p>' +
       srcLine(r) +
       '<div class="tags"><span class="tag ' + free + '">' + esc(r.f) + '</span>' +
-      (r.r ? '<span class="tag sign">يحتاج تسجيل</span>' : '<span class="tag">بدون تسجيل</span>') +
+      /* (٣١ ديسمبر ٢٠٢٦) الشارة من signup_required المسجّل بس: «بدون تسجيل» كانت
+         بتظهر على ٤٦١ سجل، ٤٤٤ منهم القيمة عندهم مش معروفة و١٥ بيتناقضوا معاها.
+         مفيش بيانات = مفيش شارة، مش وعد للزائر بحاجة مش متأكدين منها. */
+      (r.su === true ? '<span class="tag sign">يحتاج تسجيل</span>' : r.su === false ? '<span class="tag">بدون تسجيل</span>' : '') +
       '<span class="tag">' + esc(r.t) + '</span><span class="tag">' + esc(r.l) + '</span>' +
       (r.lic ? '<a class="tag" href="' + esc(r.licu) + '" target="_blank" rel="noopener noreferrer nofollow" title="الترخيص متحقق من مصدره">الترخيص: ' + esc(r.lic) + '</a>' : '') +
       (r.hot ? '<span class="tag hot">مميز</span>' : '') + '</div>' +
