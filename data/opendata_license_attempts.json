@@ -64,6 +64,56 @@
    "at": "2026-12-31",
    "result": "404 — المسار مش موجود",
    "license": null
+  },
+  {
+   "eid": [
+    "DATA-0001"
+   ],
+   "portal": "idsc.gov.eg",
+   "tried": "https://www.idsc.gov.eg/",
+   "at": "2026-12-31",
+   "result": "الصفحة الرئيسية اتقرأت — مفيش أي ذكر لترخيص البيانات",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0002"
+   ],
+   "portal": "cbe.org.eg",
+   "tried": "https://www.cbe.org.eg/ar",
+   "at": "2026-12-31",
+   "result": "الصفحة الرئيسية اتقرأت — مفيش أي ذكر لترخيص البيانات",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0008"
+   ],
+   "portal": "uis.unesco.org",
+   "tried": "https://uis.unesco.org/en/terms-use",
+   "at": "2026-12-31",
+   "result": "الصفحة مش متاحة للماسح (SOURCE_NOT_AVAILABLE)",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0010"
+   ],
+   "portal": "data.imf.org",
+   "tried": "https://data.imf.org/en/Data-Licensing",
+   "at": "2026-12-31",
+   "result": "404 — المسار مش موجود",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0009"
+   ],
+   "portal": "africaopendata.org",
+   "tried": "https://africaopendata.org/about",
+   "at": "2026-12-31",
+   "result": "نص الصفحة: «CfA content on this site is released under a Creative Commons 4.0 International License» — بيخص محتوى المنصة، مش بالضرورة كل مجموعة بيانات",
+   "license": "Creative Commons 4.0 International — لمحتوى المنصة (نص صفحة About)"
   }
  ]
 }
