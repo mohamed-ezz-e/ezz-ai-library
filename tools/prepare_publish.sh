@@ -98,6 +98,8 @@ gate "أرقام الصفحات" python3 tools/check_numbers.py .
 gate "جملة الروابط" python3 tools/check_link_sentence.py .
 # صفحة الأرقام الشفافة ملف مشتق من data/stats.json — تتولّد قبل الفحص،
 # وإلا البوابة بتفشل على نسخة قديمة حتى لو الأرقام نفسها صح.
+python3 tools/score_records.py
+gate "تقييم السجلات" python3 tools/score_records.py --check
 python3 tools/gen_numbers.py .
 # بلوك /latest الثابت: بيتولّد من data/latest-48h.json قبل الفحص، زي numbers.html.
 python3 tools/gen_latest_static.py

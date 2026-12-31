@@ -208,6 +208,53 @@ def src_label(x):
     return SRC_LABEL.get(x, 'بيانات المكتبة')
 
 
+def score_section():
+    """منهجية التقييم الداخلي وتوزيعه — الوزنات من برومبت المكتبة.
+
+    التقييم نفسه داخلي (data/record_scores.json) ومش بيتعرض على بطاقة المورد؛
+    اللي بيتعرض هنا: المنهجية، وتوزيع السجلات على النطاقات، وكام وزن اتقاس
+    فعلًا من ١٠٠. المعيار اللي مالهوش حقل بيانات مكتوب «غير مقيمة» ومش محسوب
+    بصفر (قرار main ٣١ ديسمبر).
+    """
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        'data', 'record_scores.json')
+    if not os.path.exists(path):
+        return ''
+    with open(path, encoding='utf-8') as fh:
+        d = json.load(fh)
+    out = ['<section class="block"><div class="wrap">']
+    out.append('<div class="sec-head"><h2>تقييم الموارد: المنهجية والتوزيع</h2></div>')
+    out.append('<p class="lede">كل مورد في المكتبة ليه تقييم داخلي من ١٠٠ نقطة '
+               'بالوزنات المنصوصة في برومبت المكتبة. التقييم داخلي — مش معروض '
+               'على بطاقة المورد — واللي هنا هو المنهجية وتوزيع النتائج.</p>')
+    out.append('<p class="muted">الوزن اللي اتقاس فعلًا: %s من ١٠٠. '
+               'المعايير اللي مالهاش حقل بيانات مكتوب عليها «غير مقيمة» '
+               'ومش محسوبة بصفر، والنتيجة متطبّعة على اللي اتقاس.</p>'
+               % num(d.get('max_possible_measured', 0)))
+    measured = set()
+    for r in d.get('rows', []):
+        measured.update(r.get('measured') or [])
+    out.append('<table class="num-table"><thead><tr><th>المعيار</th><th>الوزن</th>'
+               '<th>الحالة</th></tr></thead><tbody>')
+    for c in d.get('criteria', []):
+        state = 'مقيس' if c['key'] in measured else 'غير مقيمة'
+        out.append('<tr><td>%s</td><td>%s</td><td>%s</td></tr>'
+                   % (c['name'], num(c['weight']), state))
+    out.append('</tbody></table>')
+    b = d.get('bands', {})
+    out.append('<div class="stats">')
+    for label, key in (('٩٠–١٠٠', '90-100'), ('٧٥–٨٩', '75-89'),
+                       ('٦٠–٧٤', '60-74'), ('أقل من ٦٠', '0-59')):
+        out.append('<div class="stat"><b>%s</b><span>%s</span>'
+                   '<small class="num-src">data/record_scores.json</small></div>'
+                   % (num(b.get(key, 0)), label))
+    out.append('</div>')
+    out.append('<p class="muted">سجلات اتقيّمت: %s · بلا تقييم: %s</p>'
+               % (num(d.get('scored', 0)), num(d.get('unscored', 0))))
+    out.append('</div></section>')
+    return ''.join(out)
+
+
 def content(st):
     parts = []
     parts.append('<section class="block"><div class="wrap">')
@@ -226,6 +273,7 @@ def content(st):
     parts.append('<section class="block alt"><div class="wrap">')
     parts.append(explain(st))
     parts.append('</div></section>')
+    parts.append(score_section())
 
     for title, rows in rows_for(st, None):
         parts.append('<section class="block alt"><div class="wrap">')
