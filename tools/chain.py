@@ -187,6 +187,11 @@ STEPS = [
     # اتختبر على التلات حالات: سليم 0 · فاسد 1 · مش قادر يقيس 3.
     ['python3', 'tools/check_attrs.py'],
     # نسخ الأصول في الآخر خالص: أي مولّد بعدها بيمسح ?v= من الصفحات
+    # (٣١ ديسمبر ٢٠٢٦) /paths بقى بيتولد من data/learning_paths.json + موارد
+    # المكتبة الحقيقية: ١٧ مسار، كل خطوة سجل موجود. قبل version_assets عشان
+    # هاش الأصول يتكتب على الصفحة النهائية.
+    ['python3', 'tools/gen_paths_page.py', '.'],
+    ['python3', 'tools/gen_paths_page.py', '.', '--check'],
     ['python3', 'tools/version_assets.py', '.'],
     ['python3', 'tools/version_assets.py', '.', '--check'],
     ['python3', 'tools/check_date_formats.py', '.'],  # بوابة: أي تاريخ لاتيني ظاهر = فشل
