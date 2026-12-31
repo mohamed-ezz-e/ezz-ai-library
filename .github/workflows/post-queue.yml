@@ -295,10 +295,12 @@ jobs:
           fi
           gh issue create --title "post-queue: 3 failed runs in a row" --body "The Post queue workflow failed three times in a row, so posts are not going out. Read the failing step in the log before changing anything. Runs: https://github.com/${{ github.repository }}/actions/workflows/post-queue.yml"
 
-      # نبضة Healthchecks: بتسجل إن التشغيل حصل. لو الـscheduler ما شغّلش خالص
+      # نبضة Healthchecks: بتسجل إن التشغيل حصل. الرابط مش سر — أقصى اللي
+      # بيعرفه إنه يبعت نبضة مزيفة تسكّت تنبيه؛ مفيش بيانات بتتسرّب. والبديل
+      # (من غير مراقبة خالص) أسوأ بكتير (main ٣١ ديسمبر). لو الـscheduler ما شغّلش خالص
       # (تأخير GitHub النهاردة ٢٨ و٨٦ دقيقة)، مفيش حاجة تتبعت — وHealthchecks
       # هو اللي بيبلّغ بعد ساعة. `|| true` مقصودة: الحارس مايفشّلش الشغل.
       - name: Ping Healthchecks
         if: always()
         run: |
-          curl -fsS -m 10 --retry 3 "${{ secrets.HC_POST_QUEUE }}" || true
+          curl -fsS -m 10 --retry 3 "https://hc-ping.com/41f54a7b-a8db-4c3e-ba89-000b82ec9db8" || true

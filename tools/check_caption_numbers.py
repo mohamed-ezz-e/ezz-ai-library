@@ -10,6 +10,7 @@ published on a public Facebook page, so a stale number is a public claim.
     python3 tools/check_caption_numbers.py --verbose # also list numbers it did not judge
 """
 import glob
+import os
 import json
 import re
 import sys
@@ -96,6 +97,32 @@ def opps_numbers():
 
 
 NUM = r'([٠-٩]+|\d+)'
+
+
+
+# أرقام كانت منشورة في كابشنات الفيديو والخلاصات اليدوية، وكلها بقت قديمة.
+# البوابة دي بتشمل `video/*.txt` و`data/feed_manual.json` كمان، مش الكيو بس —
+# لأن اللي بيتبعت على فيسبوك/تليجرام مش الكيو لوحده (main ٣١ ديسمبر ٢٠٢٦).
+LEGACY = [
+    '5,040', '646 مورد', '15 مكتبة', '126 تصنيف', '14 خدمة', '740 مورد',
+]
+
+
+def legacy_claims():
+    """يرجّع [(ملف, عبارة)] لأي رقم قديم لسه مكتوب في نص بيتبعت."""
+    hits = []
+    paths = sorted(glob.glob(ROOT + '/video/*.txt'))
+    paths.append(ROOT + '/data/feed_manual.json')
+    paths.append(ROOT + '/post_queue.json')
+    for path in paths:
+        try:
+            text = open(path, encoding='utf-8').read()
+        except OSError:
+            continue
+        for needle in LEGACY:
+            if needle in text:
+                hits.append((os.path.basename(path), needle))
+    return hits
 
 
 def main():
@@ -246,6 +273,12 @@ def main():
               % len(historical))
         for t, what, got, want in historical[:5]:
             print('  %s · %s: كان %s والنهاردة %s' % (t, what, got, want))
+    legacy = legacy_claims()
+    if legacy:
+        print('FAIL: %d رقم قديم لسه في نصوص بتتبعت:' % len(legacy))
+        for f, n in legacy[:8]:
+            print('  %s: %s' % (f, n))
+        return 1
     print('OK كل أرقام الكابشنات مطابقة للبيانات (%d كابشن)' %
           len([s for s in queue['slots'] if s.get('description')]))
     return 0
