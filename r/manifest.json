@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-12-26T21:18:00+02:00",
  "source": "data/canonical.json (live, 1308 entries)",
- "count": 1376,
+ "count": 1378,
  "records": [
   {
    "id": "AI-0001",
@@ -5777,6 +5777,36 @@
    "has_en": true,
    "has_desc": true,
    "checked": "2026-12-30"
+  },
+  {
+   "id": "BOOK-136",
+   "file": "BOOK-136.html",
+   "url": "https://ezz-library.pages.dev/r/BOOK-136",
+   "section": "books",
+   "section_ar": "الكتب والمكتبات الرقمية والأبحاث العلمية",
+   "title": "مكتبة قطر الوطنية | مكتبة عز",
+   "descr": "الموقع العربي لمكتبة قطر الوطنية: فهرس المكتبة ومجموعاتها الرقمية وخدماتها، بواجهة عربية كاملة. آخر فحص للرابط ٣١ ديسمبر ٢٠٢٦.",
+   "ld_type": "CreativeWork",
+   "has_price": false,
+   "has_url": true,
+   "has_en": true,
+   "has_desc": true,
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "BOOK-137",
+   "file": "BOOK-137.html",
+   "url": "https://ezz-library.pages.dev/r/BOOK-137",
+   "section": "books",
+   "section_ar": "الكتب والمكتبات الرقمية والأبحاث العلمية",
+   "title": "مؤسسة عبد الحميد شومان | مكتبة عز",
+   "descr": "موقع مؤسسة عبد الحميد شومان: مكتبتها العامة التي وُصفت على الموقع بأنها أول مكتبة عامة متطورة في الأردن (١٩٨٦)، وبرامجها الثقافية.",
+   "ld_type": "CreativeWork",
+   "has_price": false,
+   "has_url": true,
+   "has_en": true,
+   "has_desc": true,
+   "checked": "2026-12-31"
   },
   {
    "id": "BOOK-88",

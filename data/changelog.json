@@ -3,6 +3,35 @@
  "note": "كل يوم وعدد اللي اتضاف فيه؛ المصدر: data/canonical.json (حقل added).",
  "days": [
   {
+   "date": "2026-12-31",
+   "count": 2,
+   "in_library": 0,
+   "items": [
+    {
+     "id": "BOOK-136",
+     "name": "مكتبة قطر الوطنية",
+     "en": "Qatar National Library",
+     "url": "https://www.qnl.qa/ar",
+     "sec": "BOOK",
+     "secn": 17,
+     "sub": "المكتبات الرقمية",
+     "cost": "غير محقق",
+     "lib": false
+    },
+    {
+     "id": "BOOK-137",
+     "name": "مؤسسة عبد الحميد شومان",
+     "en": "Abdul Hameed Shoman Foundation",
+     "url": "https://shoman.org",
+     "sec": "BOOK",
+     "secn": 17,
+     "sub": "المكتبات الرقمية",
+     "cost": "غير محقق",
+     "lib": false
+    }
+   ]
+  },
+  {
    "date": "2026-12-30",
    "count": 30,
    "in_library": 0,
@@ -1322,145 +1351,6 @@
      "sub": "الوظائف",
      "cost": "مجاني جزئيًا",
      "lib": true
-    }
-   ]
-  },
-  {
-   "date": "2026-12-17",
-   "count": 12,
-   "in_library": 6,
-   "items": [
-    {
-     "id": "AI-0107",
-     "name": "فوكسكرايب",
-     "en": "Voxcribe",
-     "url": "https://voxcribe.net/",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "تحويل النص إلى صوت",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "BOOK-0078",
-     "name": "نيوزيلندا للأعمال التطبيقية",
-     "en": "New Zealand Journal of Applied Business Research",
-     "url": "https://nzjabr.ac.nz/index.php/nzjabr",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "BOOK-0079",
-     "name": "مجلة ريادة الأعمال والإدارة والابتكار",
-     "en": "Journal of Entrepreneurship, Management and Innovation",
-     "url": "https://freeapcjournals.com/journals/journal-of-entrepreneurship-management-and-innovation",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "BOOK-0080",
-     "name": "منصة دوريات بنك المعرفة",
-     "en": "EKB Journals",
-     "url": "https://journals.ekb.eg",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني بشروط",
-     "lib": false
-    },
-    {
-     "id": "BOOK-0081",
-     "name": "منصة المجلات العربية",
-     "en": "Arab Journals Platform",
-     "url": "https://digitalcommons.aaru.edu.jo",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "BOOK-0083",
-     "name": "أوبن إير",
-     "en": "OpenAIRE",
-     "url": "https://explore.openaire.eu/",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "قواعد البيانات المفتوحة",
-     "cost": "مجاني",
-     "lib": true
-    },
-    {
-     "id": "DEV-0100",
-     "name": "وثائق نظام تشغيل الروبوتات",
-     "en": "ROS 2 Documentation",
-     "url": "https://docs.ros.org/en/rolling/",
-     "sec": "DEV",
-     "secn": 2,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "DEV-0101",
-     "name": "جوجل أنتيجرافيتي",
-     "en": "Google Antigravity",
-     "url": "https://antigravity.google/",
-     "sec": "DEV",
-     "secn": 2,
-     "sub": "تطوير المواقع والتطبيقات",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "DEV-0102",
-     "name": "بولت",
-     "en": "Bolt",
-     "url": "https://bolt.new/",
-     "sec": "DEV",
-     "secn": 2,
-     "sub": "تطوير المواقع والتطبيقات",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "MEDIA-0039",
-     "name": "كليب دروب",
-     "en": "Clipdrop",
-     "url": "https://clipdrop.co/",
-     "sec": "MEDIA",
-     "secn": 19,
-     "sub": "تحرير الصور وبدائل فوتوشوب",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "MEDIA-0040",
-     "name": "أبسكايل",
-     "en": "Upscayl",
-     "url": "https://upscayl.org/",
-     "sec": "MEDIA",
-     "secn": 19,
-     "sub": "تحرير الصور وبدائل فوتوشوب",
-     "cost": "مجاني",
-     "lib": true
-    },
-    {
-     "id": "SEC-0014",
-     "name": "وكالة الأمن السيبراني الأوروبية",
-     "en": "ENISA",
-     "url": "https://www.enisa.europa.eu",
-     "sec": "SEC",
-     "secn": 3,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": false
     }
    ]
   }

@@ -3476,6 +3476,8 @@
     "JOB-21",
     "JOB-22",
     "BOOK-0135",
+    "BOOK-136",
+    "BOOK-137",
     "SME-21",
     "STAT-21",
     "STAT-22",
@@ -91564,7 +91566,7 @@
     "np.eg"
    ],
    "order": {
-    "catalog": 1371
+    "catalog": 1373
    }
   },
   {
@@ -91616,7 +91618,7 @@
     "arabbarometer.org"
    ],
    "order": {
-    "catalog": 1372
+    "catalog": 1374
    }
   },
   {
@@ -91668,7 +91670,7 @@
     "worldvaluessurvey.org"
    ],
    "order": {
-    "catalog": 1373
+    "catalog": 1375
    }
   },
   {
@@ -93124,6 +93126,9 @@
      "card_required": "unknown",
      "tier_kind": "unknown"
     }
+   },
+   "order": {
+    "catalog": 1376
    }
   },
   {
@@ -93161,13 +93166,112 @@
      "card_required": "unknown",
      "tier_kind": "unknown"
     }
+   },
+   "order": {
+    "catalog": 1377
+   }
+  },
+  {
+   "eid": "BOOK-136",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "المكتبات الرقمية",
+     "name": "مكتبة قطر الوطنية",
+     "en": "Qatar National Library",
+     "desc": "الموقع العربي لمكتبة قطر الوطنية: فهرس المكتبة ومجموعاتها الرقمية وخدماتها، بواجهة عربية كاملة.",
+     "country": "qa",
+     "lang": "ar",
+     "type": "مكتبة رقمية",
+     "cost": "unknown",
+     "checked": "2026-12-31",
+     "link": "works",
+     "tier": "verified",
+     "cost_ar": "غير محقق",
+     "country_ar": "قطر",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-31",
+     "source_url": "https://www.qnl.qa/ar",
+     "license": "external-link",
+     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-31",
+     "notes": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · HTTPS · العنوان «Home | مكتبة قطر الوطنية» · الصفحة فيها كلام تسجيل دخول، فحدود المجانية والتسجيل **غير محققة** ومكتوبة كده.",
+     "url": "https://www.qnl.qa/ar",
+     "id": "BOOK-136",
+     "secn": 17,
+     "tags": [
+      "المكتبات الرقمية",
+      "مكتبة رقمية",
+      "غير محقق"
+     ],
+     "added": "2026-12-31"
+    }
+   },
+   "links": [
+    "qnl.qa"
+   ],
+   "order": {
+    "catalog": 1371
+   }
+  },
+  {
+   "eid": "BOOK-137",
+   "origin": "catalog",
+   "match": null,
+   "views": {
+    "catalog": {
+     "sec": "BOOK",
+     "sub": "المكتبات الرقمية",
+     "name": "مؤسسة عبد الحميد شومان",
+     "en": "Abdul Hameed Shoman Foundation",
+     "desc": "موقع مؤسسة عبد الحميد شومان: مكتبتها العامة التي وُصفت على الموقع بأنها أول مكتبة عامة متطورة في الأردن (١٩٨٦)، وبرامجها الثقافية.",
+     "country": "jo",
+     "lang": "ar",
+     "type": "مؤسسة ثقافية",
+     "cost": "unknown",
+     "checked": "2026-12-31",
+     "link": "works",
+     "tier": "verified",
+     "cost_ar": "غير محقق",
+     "country_ar": "الأردن",
+     "lang_ar": "العربية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "card_required": "unknown",
+     "tier_kind": "unknown",
+     "recheck_by": "2027-03-31",
+     "source_url": "https://shoman.org",
+     "license": "external-link",
+     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-31",
+     "notes": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «مؤسسة عبد الحميد شومان» · الموقع نفسه بيقول إن المكتبة العامة اتفتحت ١٩٨٦ كأول مكتبة عامة متطورة في الأردن — فالبلد من مصدره مش تخمين.",
+     "url": "https://shoman.org",
+     "id": "BOOK-137",
+     "secn": 17,
+     "tags": [
+      "المكتبات الرقمية",
+      "مؤسسة ثقافية",
+      "غير محقق"
+     ],
+     "added": "2026-12-31"
+    }
+   },
+   "links": [
+    "shoman.org"
+   ],
+   "order": {
+    "catalog": 1372
    }
   }
  ],
  "counts": {
-  "entries": 1376,
+  "entries": 1378,
   "library_records": 788,
-  "catalog_records": 1376,
+  "catalog_records": 1378,
   "matched_exact": 785,
   "matched_by_name": 5,
   "library_only": 0,

@@ -200,9 +200,15 @@ def apply_batch(batch_path):
             insert_after_block(canon['views']['library']['order'], eid, lib['s'], 'library')
         added.append((eid, item['cat']['en']))
 
+    # (٣١ ديسمبر ٢٠٢٦) السجل اللي في الفهرس بس (lib: null) مابيكونش عنده مفتاح
+    # 'library' في order، فالسطر ده كان بيوقع بـKeyError قبل أي كتابة — يعني
+    # إضافة سجل فهرسي كانت مستحيلة من الأداة. setdefault بيحل الحالتين.
     for view in ('catalog', 'library'):
         for i, eid in enumerate(canon['views'][view]['order']):
-            entries[eid]['order'][view] = i
+            e = entries.get(eid)
+            if not e:
+                continue
+            e.setdefault('order', {})[view] = i
 
     open(CANON, 'w', encoding='utf-8').write(json.dumps(canon, ensure_ascii=False, indent=1))
 

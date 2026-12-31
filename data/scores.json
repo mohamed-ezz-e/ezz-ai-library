@@ -55,13 +55,13 @@
  ],
  "total_weight": 100,
  "summary": {
-  "count": 1376,
-  "measured_records": 1376,
+  "count": 1378,
+  "measured_records": 1378,
   "avg_earned": 26.4,
   "avg_available": 36.1,
   "bands": {
    "استثنائي": 272,
-   "مميز": 586,
+   "مميز": 588,
    "جيد": 490,
    "مقبول": 26,
    "ضعيف": 2
@@ -81,19 +81,19 @@
     "avg_earned": 29.9,
     "avg_avail": 38.4
    },
+   "BOOK": {
+    "count": 124,
+    "earned": 3225.0,
+    "avail": 4320.0,
+    "avg_earned": 26.0,
+    "avg_avail": 34.8
+   },
    "DEV": {
     "count": 123,
     "earned": 3325.0,
     "avail": 5025.0,
     "avg_earned": 27.0,
     "avg_avail": 40.9
-   },
-   "BOOK": {
-    "count": 122,
-    "earned": 3167.0,
-    "avail": 4250.0,
-    "avg_earned": 26.0,
-    "avg_avail": 34.8
    },
    "LANG": {
     "count": 78,
@@ -30571,6 +30571,174 @@
      "points": null,
      "weight": 15,
      "evidence": "مفيش دليل تكلفة مقروء (state=F)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 10,
+     "weight": 10,
+     "evidence": "lang=ar"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 83,
+   "band": "مميز",
+   "display": "٢٩ من ٣٥ مقيمة"
+  },
+  {
+   "id": "BOOK-136",
+   "name": "مكتبة قطر الوطنية",
+   "sec": "BOOK",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 29,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
+    },
+    "ease": {
+     "label": "سهولة الاستخدام",
+     "points": null,
+     "weight": 10,
+     "evidence": "مالهاش دليل مسجّل"
+    },
+    "arabic": {
+     "label": "ملاءمة الجمهور العربي",
+     "points": 10,
+     "weight": 10,
+     "evidence": "lang=ar"
+    },
+    "privacy": {
+     "label": "الخصوصية والأمان",
+     "points": null,
+     "weight": 10,
+     "evidence": "مفيش فحص خصوصية/أمان مسجّل للموقع"
+    },
+    "continuity": {
+     "label": "الاستمرارية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)"
+    },
+    "license": {
+     "label": "وضوح الترخيص",
+     "points": 3,
+     "weight": 5,
+     "evidence": "ملاحظة ترخيص بس"
+    },
+    "mobile": {
+     "label": "توافق الهاتف",
+     "points": null,
+     "weight": 5,
+     "evidence": "مالهاش قياس بعد"
+    },
+    "utility": {
+     "label": "القيمة العملية",
+     "points": null,
+     "weight": 5,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    }
+   },
+   "share_pct": 83,
+   "band": "مميز",
+   "display": "٢٩ من ٣٥ مقيمة"
+  },
+  {
+   "id": "BOOK-137",
+   "name": "مؤسسة عبد الحميد شومان",
+   "sec": "BOOK",
+   "cost_state": "U",
+   "cost_label": "غير محسوم",
+   "cost_reason": "cost_class=- / cost=unknown",
+   "earned": 29,
+   "available_weight": 35,
+   "missing": [
+    "content",
+    "free_value",
+    "ease",
+    "privacy",
+    "continuity",
+    "mobile",
+    "utility"
+   ],
+   "criteria": {
+    "reliability": {
+     "label": "الموثوقية",
+     "points": 16,
+     "weight": 20,
+     "evidence": "status3=works · مفيش تصنيف جهة"
+    },
+    "content": {
+     "label": "جودة المحتوى",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش مراجعة تحريرية مسجّلة"
+    },
+    "free_value": {
+     "label": "القيمة المجانية",
+     "points": null,
+     "weight": 15,
+     "evidence": "مفيش دليل تكلفة مقروء (state=U)"
     },
     "ease": {
      "label": "سهولة الاستخدام",
