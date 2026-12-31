@@ -132,8 +132,9 @@ const MEASURE = `(() => {
     return { w, h }; };
   const ctrl = [...document.querySelectorAll('button,input,select,textarea,[role="button"],.btn,.icon-btn,.chip,a.soc-b')].filter(vis);
   const small = ctrl.filter(e => { const b = hitBox(e); return b.w < 44 || b.h < 44; });
+  const small24 = ctrl.filter(e => { const b = hitBox(e); return b.w < 24 || b.h < 24; });
   out.targets = {
-    controls: ctrl.length, small: small.length,
+    controls: ctrl.length, small: small.length, small24: small24.length,
     samples: small.slice(0, 6).map(e => { const b = hitBox(e);
       return { t: (e.textContent || e.value || '').trim().slice(0, 18), w: Math.round(b.w), h: Math.round(b.h), cls: (e.className || '').toString().slice(0, 30) }; }),
   };
@@ -228,6 +229,7 @@ const slug = (u) => u.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '_').r
         const flags = [];
         if (data.overflowX) flags.push('تمرير-أفقي');
         if (data.targets && data.targets.small > 0) flags.push(`أهداف<44:${data.targets.small}`);
+        if (data.targets && data.targets.small24 > 0) flags.push(`أهداف<24:${data.targets.small24}`);
         if (data.prose && data.prose.under16 > 0) flags.push(`متن-المقال<16:${data.prose.under16}`);
         if (data.bodyish && data.bodyish.under16 > 0) flags.push(`تحذير-نص<16:${data.bodyish.under16}`);
         if (data.offScale && data.offScale.length) flags.push(`خارج-السلّم:${data.offScale.length}`);
