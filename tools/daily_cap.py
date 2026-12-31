@@ -27,6 +27,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
@@ -355,8 +356,11 @@ def main(root, argv):
         rec["review_checks"] = {"source_opened": True, "number_matched": True}
         ev = argv[argv.index("--evidence-url") + 1] if "--evidence-url" in argv else ""
         if ev.strip():
-            ok, why = evidence_state(rec, {"evidence_url": ev.strip()})
-            if not ok:
+            # (٣١ ديسمبر) البوابة بقت تصنّف الدليل (real/shallow/none)، فمسار
+            # الختم اليدوي بيستخدم نفس الدالة — كان بينادي evidence_state اللي
+            # اتشالت، فالاسم كان هيرمي NameError وقت التشغيل.
+            kind, why = evidence_kind(rec, {"evidence_url": ev.strip()})
+            if kind == "none":
                 print("::error::الدليل مرفوض: %s — المراجعة ما اتختمتش." % why)
                 return 1
             rec["review_checks"]["evidence_url"] = ev.strip()
