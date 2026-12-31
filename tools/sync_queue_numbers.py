@@ -13,6 +13,12 @@ import sys
 ROOT = __file__.rsplit('/tools/', 1)[0]
 
 
+def ar_digits(n):
+    """الكابشن ده مكتوب بالأرقام العربية-الهندية؛ الأرقام اللي بندخلها منه لازم
+    تبقى بنفس الشكل، وإلا الجملة تبقى نص-نص."""
+    return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+
+
 def load(path):
     with open(path, encoding='utf-8') as f:
         return json.load(f)
@@ -24,7 +30,12 @@ def numbers():
     for path in sorted(glob.glob(ROOT + '/opps/assets/data/opps-*.json')):
         for o in load(path).get('opportunities', []):
             kinds[o.get('kind')] = kinds.get(o.get('kind'), 0) + 1
+    # القسم الإسلامي: نفس المصدر اللي بيقراه gen_islamic (islamic_sources.json)
+    # عشان الكابشن يقول الرقم اللي الصفحة بتقوله، مش رقم مكتوب بالإيد.
+    isl = load(ROOT + '/data/islamic_sources.json')
     return {
+        'isl_verified': isl['totals']['verified'],
+        'isl_subs': len(isl['subsections']),
         'libraries': stats['libraries']['count'],
         'resources': stats['libraries']['resources'],
         'subs': stats['libraries']['subcategories'],
@@ -54,6 +65,11 @@ def rewrite(text, n):
         r'المكتبة كلها:\s*\d+ مورد(?:ًا)?(?: موثقًا)? في \d+ مكتبة متخصصة،\s*و\d+ تصنيفًا فرعيًا',
         f"المكتبة كلها: {n['resources']} موردًا موثقًا في {n['libraries']} مكتبة متخصصة، و{n['subs']} تصنيفًا فرعيًا",
         t)
+    # القسم الإسلامي: الكابشن كان بيقول «١٢٨ مورد في ٢٠ تصنيف» — «مورد» مش
+    # «مصدر متحقق»، و«تصنيف» مش «قسم». الصفحة بتقول «١٢٨ مصدرًا متحققًا في ٢٠
+    # قسمًا»، فالكابشن بياخد نفس الصياغة ونفس الأرقام من الداتا (٣١ ديسمبر ٢٠٢٦).
+    t = re.sub(r'\d+ مورد في \d+ تصنيف',
+               f"{ar_digits(n['isl_verified'])} مصدرًا متحققًا في {ar_digits(n['isl_subs'])} قسمًا", t)
     # opportunities block
     t = re.sub(r'📖 \d+ أنواع من الفرص، \d+ فرصة موثقة:', f"📖 {n['opps_kinds']} أنواع من الفرص، {n['opps_total']} فرصة موثقة:", t)
     t = re.sub(r'✅ \d+ فرصة موثقة في بوابة الفرص\.', f"✅ {n['opps_total']} فرصة موثقة في بوابة الفرص.", t)
