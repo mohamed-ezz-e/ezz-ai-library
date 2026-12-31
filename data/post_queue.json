@@ -845,7 +845,7 @@
   {
    "guid": "ezz-2000-2026-12-31",
    "slot": "2026-12-31T20:00:00+02:00",
-   "state": "pending",
+   "state": "published",
    "title": "فرصة اليوم: بي إتش دي بورتال",
    "link": "https://www.phdportal.com/",
    "image": "fb/cover-655-2026-12-21.jpg",
@@ -856,7 +856,10 @@
    "telegram_chat": "@Ezz_library",
    "telegram_text_message_ids": [
     149
-   ]
+   ],
+   "attempts": 1,
+   "last_attempt_at": "2026-12-31T18:08:53Z",
+   "published_at": "2026-12-31T18:08:53Z"
   },
   {
    "guid": "ezz-tg-lib-3of5-2027-01-01",
