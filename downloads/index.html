@@ -28,6 +28,20 @@
 .dl-stamp b{display:block;font-size:16px;color:var(--text-strong)}
 .dl-stamp span{color:var(--text-muted);font-size:14px}
 .dl-note{color:var(--text-gold);font-size:13px;margin-top:5px}
+.dl-open{margin-top:34px}
+.dl-open h2{font-size:20px;margin:0 0 6px;color:var(--text-strong)}
+.dl-open .dl-intro{margin:0 0 16px}
+.dl-file{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--bg-surface);border:1px solid #E3E8EF;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.dl-file .dl-ic{width:46px;height:46px;border-radius:10px;font-size:12px}
+.dl-file .dl-t h3{margin:0;font-size:16px;color:var(--text-strong)}
+.dl-file .dl-desc{margin:6px 0 0;font-size:13.5px}
+.dl-file .dl-btn{margin-inline-start:auto;font-size:14px;padding:9px 15px}
+.dl-elems{margin:14px 0 0;padding:14px 16px;border:1px dashed #E3E8EF;border-radius:14px;color:#3A4A66;font-size:13.5px;line-height:1.9}
+.dl-dc-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.35rem .8rem}
+.dl-dc-list li{display:flex;gap:.45rem;align-items:baseline}
+.dl-dc-list code{min-width:88px;text-align:left}
+.dl-dc-list span{font-size:12.5px;color:#5B6B80}
+.dl-elems code{background:#F3F5F9;border-radius:5px;padding:1px 5px;font-size:12.5px;direction:ltr;display:inline-block}
 </style>
 <link rel="stylesheet" href="/soc.css?v=6f917fb3">
 <link rel="stylesheet" href="../brand3.css?v=a38e9d6c"><link rel="manifest" href="/manifest.webmanifest">
@@ -61,6 +75,60 @@
         <div class="dl-note">امسح الكود تفتح المكتبة على موبايلك · الملف من إنتاج المكتبة ومختوم باسمها في تذييل كل صفحة</div></div>
       </div>
     </article>
+  <section class="dl-open">
+    <h2>البيانات المفتوحة</h2>
+    <p class="dl-intro">فهرس المكتبة كله متاح للباحثين والمطورين كملفات JSON وCSV، بمعيار Dublin Core للفهرسة. الملفات بتتولّد آليًا من نفس بيانات الموقع، فالأرقام فيها هي أرقام المكتبة النهاردة.</p>
+    
+    <article class="dl-file">
+      <div class="dl-ic">JSON</div>
+      <div class="dl-t"><h3>فهرس المكتبة بمعيار Dublin Core — JSON</h3><div class="dl-meta">JSON · 1376 سجل · 1.6 ميجابايت</div>
+      <p class="dl-desc">كل سجل في المكتبة بـ١٥ عنصر Dublin Core، ومعاه مفتاح elements بيقول كل عنصر جاله من فين. العنصر اللي قيمته null مش عندنا في البيانات — مش صفر ومش "unknown".</p></div>
+      <a class="dl-btn" href="/data/dublin-core.json" download>نزّل الملف</a>
+    </article>
+    <article class="dl-file">
+      <div class="dl-ic">CSV</div>
+      <div class="dl-t"><h3>فهرس المكتبة بمعيار Dublin Core — CSV</h3><div class="dl-meta">CSV · 905 كيلوبايت</div>
+      <p class="dl-desc">نفس السجلات في جدول CSV يفتح في Excel أو Google Sheets. الأعمدة بنفس أسماء عناصر Dublin Core، والقيم المتعددة مفصولة بـ« ; ».</p></div>
+      <a class="dl-btn" href="/data/dublin-core.csv" download>نزّل الملف</a>
+    </article>
+    <article class="dl-file">
+      <div class="dl-ic">JSON</div>
+      <div class="dl-t"><h3>بطاقة المورد لكل سجل — JSON</h3><div class="dl-meta">JSON · 1376 سجل · 923 كيلوبايت</div>
+      <p class="dl-desc">٢٢ حقلًا لكل سجل: المعرّف والقسم والرابط والترخيص وتصنيف المجانية ودليلها وتاريخ آخر فحص للرابط. الحقل غير الموجود = null.</p></div>
+      <a class="dl-btn" href="/data/library-export.json" download>نزّل الملف</a>
+    </article>
+    <article class="dl-file">
+      <div class="dl-ic">CSV</div>
+      <div class="dl-t"><h3>بطاقة المورد لكل سجل — CSV</h3><div class="dl-meta">CSV · 319 كيلوبايت</div>
+      <p class="dl-desc">نفس بطاقة المورد في جدول CSV، عمود لكل حقل، صف لكل سجل.</p></div>
+      <a class="dl-btn" href="/data/library-export.csv" download>نزّل الملف</a>
+    </article>
+    <div class="dl-elems">
+      <b>الـ١٥ عنصر بتوع Dublin Core، كلهم موجودين في كل سجل:</b>
+      <ul class="dl-dc-list">
+        <li><code>title</code><span>اسم المورد</span></li>
+        <li><code>creator</code><span>المنشئ الأصلي</span></li>
+        <li><code>subject</code><span>القسم والتصنيف والوسوم</span></li>
+        <li><code>description</code><span>الوصف</span></li>
+        <li><code>publisher</code><span>ناشر السجل</span></li>
+        <li><code>contributor</code><span>مين راجعه</span></li>
+        <li><code>date</code><span>تاريخ الإضافة</span></li>
+        <li><code>type</code><span>نوع المورد</span></li>
+        <li><code>format</code><span>صيغة الملف</span></li>
+        <li><code>identifier</code><span>الرابط الرسمي</span></li>
+        <li><code>source</code><span>صفحة الدليل</span></li>
+        <li><code>language</code><span>اللغة</span></li>
+        <li><code>relation</code><span>علاقة بمورد تاني</span></li>
+        <li><code>coverage</code><span>النطاق الجغرافي</span></li>
+        <li><code>rights</code><span>حدود الاستخدام</span></li>
+      </ul>
+      <p style="margin:.7rem 0 0">العنصر اللي قيمته <code>null</code> معناها إن الحقل ده مش مسجّل عندنا
+      (زي <code>creator</code> و<code>format</code>) — مش صفر ومش قيمة مخترعة. مفتاح
+      <code>elements</code> جوه ملف JSON بيقول كل عنصر جاله من فين، وحقول حالة الرابط وتصنيف
+      المجانية مسبوقة بـ<code>ezz:</code> لأنها امتداد محلي مش عنصر قياسي.</p>
+    </div>
+  </section>
+
   <p class="dl-intro" style="margin-top:26px;font-size:13.5px">الملفات المستضافة على مواقع تانية (زي كتب الوزارة والمصادر الخارجية) مش بتتعدل — الاسم بيتحط على صفحتنا اللي بتوصفها، مش على الملف نفسه.</p>
   <section class="block" id="community" data-ezz-follow>
     <div class="wrap">

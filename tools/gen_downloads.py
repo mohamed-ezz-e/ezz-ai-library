@@ -63,6 +63,74 @@ def card(item):
                          file=item['file'], desc=item['desc'])
 
 
+
+
+def open_data():
+    """البيانات المفتوحة: ملفات JSON/CSV بتتولّد من الفهرس، مش مكتوبة بالإيد.
+
+    الحجم والعدد بيتقاسوا من الملف نفسه — لو الملف اتولّد في نفس الـchain قبل
+    الخطوة دي، الأرقام هنا هي أرقامه الحقيقية.
+    """
+    path = os.path.join('data', 'open-data.json')
+    if not os.path.exists(path):
+        return ''
+    data = json.load(io.open(path, encoding='utf-8'))
+    cards = []
+    for f in data.get('files') or []:
+        p = f['path']
+        size = human(os.path.getsize(p)) if os.path.exists(p) else ''
+        count = None
+        if p.endswith('.json'):
+            try:
+                count = json.load(io.open(p, encoding='utf-8')).get('count')
+            except (OSError, ValueError):
+                count = None
+        meta = [f.get('kind', 'ملف')]
+        if count:
+            meta.append('%d سجل' % count)
+        if size:
+            meta.append(size)
+        cards.append("""
+    <article class="dl-file">
+      <div class="dl-ic">{kind}</div>
+      <div class="dl-t"><h3>{name}</h3><div class="dl-meta">{meta}</div>
+      <p class="dl-desc">{desc}</p></div>
+      <a class="dl-btn" href="/{path}" download>نزّل الملف</a>
+    </article>""".format(kind=f.get('kind', 'ملف'), name=f['name'], meta=' · '.join(meta),
+                         desc=f['desc'], path=p))
+    return """
+  <section class="dl-open">
+    <h2>البيانات المفتوحة</h2>
+    <p class="dl-intro">فهرس المكتبة كله متاح للباحثين والمطورين كملفات JSON وCSV، بمعيار Dublin Core للفهرسة. الملفات بتتولّد آليًا من نفس بيانات الموقع، فالأرقام فيها هي أرقام المكتبة النهاردة.</p>
+    %s
+    <div class="dl-elems">
+      <b>الـ١٥ عنصر بتوع Dublin Core، كلهم موجودين في كل سجل:</b>
+      <ul class="dl-dc-list">
+        <li><code>title</code><span>اسم المورد</span></li>
+        <li><code>creator</code><span>المنشئ الأصلي</span></li>
+        <li><code>subject</code><span>القسم والتصنيف والوسوم</span></li>
+        <li><code>description</code><span>الوصف</span></li>
+        <li><code>publisher</code><span>ناشر السجل</span></li>
+        <li><code>contributor</code><span>مين راجعه</span></li>
+        <li><code>date</code><span>تاريخ الإضافة</span></li>
+        <li><code>type</code><span>نوع المورد</span></li>
+        <li><code>format</code><span>صيغة الملف</span></li>
+        <li><code>identifier</code><span>الرابط الرسمي</span></li>
+        <li><code>source</code><span>صفحة الدليل</span></li>
+        <li><code>language</code><span>اللغة</span></li>
+        <li><code>relation</code><span>علاقة بمورد تاني</span></li>
+        <li><code>coverage</code><span>النطاق الجغرافي</span></li>
+        <li><code>rights</code><span>حدود الاستخدام</span></li>
+      </ul>
+      <p style="margin:.7rem 0 0">العنصر اللي قيمته <code>null</code> معناها إن الحقل ده مش مسجّل عندنا
+      (زي <code>creator</code> و<code>format</code>) — مش صفر ومش قيمة مخترعة. مفتاح
+      <code>elements</code> جوه ملف JSON بيقول كل عنصر جاله من فين، وحقول حالة الرابط وتصنيف
+      المجانية مسبوقة بـ<code>ezz:</code> لأنها امتداد محلي مش عنصر قياسي.</p>
+    </div>
+  </section>
+""" % ''.join(cards)
+
+
 PREFIX = r'''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -93,6 +161,20 @@ PREFIX = r'''<!doctype html>
 .dl-stamp b{display:block;font-size:16px;color:var(--text-strong)}
 .dl-stamp span{color:var(--text-muted);font-size:14px}
 .dl-note{color:var(--text-gold);font-size:13px;margin-top:5px}
+.dl-open{margin-top:34px}
+.dl-open h2{font-size:20px;margin:0 0 6px;color:var(--text-strong)}
+.dl-open .dl-intro{margin:0 0 16px}
+.dl-file{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--bg-surface);border:1px solid #E3E8EF;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.dl-file .dl-ic{width:46px;height:46px;border-radius:10px;font-size:12px}
+.dl-file .dl-t h3{margin:0;font-size:16px;color:var(--text-strong)}
+.dl-file .dl-desc{margin:6px 0 0;font-size:13.5px}
+.dl-file .dl-btn{margin-inline-start:auto;font-size:14px;padding:9px 15px}
+.dl-elems{margin:14px 0 0;padding:14px 16px;border:1px dashed #E3E8EF;border-radius:14px;color:#3A4A66;font-size:13.5px;line-height:1.9}
+.dl-dc-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.35rem .8rem}
+.dl-dc-list li{display:flex;gap:.45rem;align-items:baseline}
+.dl-dc-list code{min-width:88px;text-align:left}
+.dl-dc-list span{font-size:12.5px;color:#5B6B80}
+.dl-elems code{background:#F3F5F9;border-radius:5px;padding:1px 5px;font-size:12.5px;direction:ltr;display:inline-block}
 </style>
 <link rel="stylesheet" href="/soc.css"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -132,7 +214,7 @@ def build():
     cards = ''.join(card(i) for i in data['files'])
     # القالب مأخوذ حرفيًا من الصفحة المنشورة: أي تغيير في الـhead/الستايل/شريط القنوات
     # أو التوكنز لازم يتعمل هنا كمان، وإلا تشغيل المولّد بيرجّع الصفحة لنسخة قديمة.
-    return PREFIX + cards + SUFFIX
+    return PREFIX + cards + open_data() + SUFFIX
 
 
 def main(argv):
@@ -153,6 +235,11 @@ def main(argv):
                     missing.append('%s: %s' % (item['file'], needle))
         if 'qr-library.png' not in old:
             missing.append('QR block')
+        op = os.path.join('data', 'open-data.json')
+        if os.path.exists(op):
+            for f in json.load(io.open(op, encoding='utf-8')).get('files') or []:
+                if '/' + f['path'] not in old:
+                    missing.append('open data: %s' % f['path'])
         if missing:
             print('FAIL downloads page is out of date: %s' % '; '.join(missing[:5]))
             return 1

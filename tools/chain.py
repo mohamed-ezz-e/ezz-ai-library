@@ -80,6 +80,10 @@ STEPS = [
     # الخطوة دي بتضيفه بعد المولّدات، والفحص بيفشل لو رجع ناقص في أي صفحة.
     ['python3', 'tools/add_lit_nav.py'],
     ['python3', 'tools/add_lit_nav.py', '--check'],
+    # تصدير Dublin Core (JSON + CSV) من canonical — لازم قبل gen_downloads
+    # لأن صفحة التحميلات بتقيس حجم الملفين وتعدد سجلاتهم من الملف نفسه.
+    ['python3', 'tools/gen_dublin_core.py', '.'],
+    ['python3', 'tools/gen_dublin_core.py', '.', '--check'],
     ['python3', 'tools/gen_downloads.py'],  # صفحة التحميلات من data/downloads.json
     # صور الهيرو بعد كل المولّدات: gen_islamic/gen_lit/gen_life بيعيدوا بناء
     # صفحاتهم من غير رابط hero-images.css ولا كلاس lib-<slug>، فمن غير الخطوة
