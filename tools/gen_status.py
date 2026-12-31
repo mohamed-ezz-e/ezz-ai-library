@@ -47,7 +47,11 @@ def build():
         # رقم بلا تعريف = ادعاء (main).
         (ar(cat['verified']), 'سجلًا اتفتح رابطه وردّ بمحتوى'),
         (ar(cat['link_works']), 'رابطًا يعمل من %s قياسًا' % ar(cat.get('links_measured', cat['link_works']))),
-        (ar(cat['cost_free']), 'سجلًا مجاني بالكامل'),
+        # (٣١ ديسمبر، main) النسبة جانب العدد، محسوبة من cost_free/records —
+        # مفيش رقم مكتوب بالإيد. لو المقام صفر بنكتب العدد بلا نسبة.
+        (ar(cat['cost_free']) + (' (%s٪)' % ar(int(round(cat['cost_free'] * 100.0 / cat['records'])))
+                                 if cat.get('records') else ''),
+         'سجلًا مجاني بالكامل'),
         (ar(pulse.get('added_7d', 0)), 'سجلًا جديدًا في آخر ٧ أيام'),
     ]
     stats_html = '\n'.join(
