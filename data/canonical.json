@@ -2110,8 +2110,8 @@
      "title": "البيانات المفتوحة",
      "desc": "بوابات بيانات مفتوحة وإحصاءات رسمية: مصر وأفريقيا والأمم المتحدة والاتحاد الأوروبي والبنك الدولي، بملفات قابلة للتحميل ومصادر موثقة.",
      "chapters": [],
-     "count": 20,
-     "verified": 20,
+     "count": 10,
+     "verified": 10,
      "checked": 0,
      "cert_warn": 0,
      "pending": 0,
@@ -3506,17 +3506,7 @@
     "DATA-0007",
     "DATA-0008",
     "DATA-0009",
-    "DATA-0010",
-    "DATA-0011",
-    "DATA-0012",
-    "DATA-0013",
-    "DATA-0014",
-    "DATA-0015",
-    "DATA-0016",
-    "DATA-0017",
-    "DATA-0018",
-    "DATA-0019",
-    "DATA-0020"
+    "DATA-0010"
    ]
   }
  },
@@ -8199,8 +8189,7 @@
    "order": {
     "catalog": 58,
     "library": 58
-   },
-   "group": "ourworldindata.org"
+   }
   },
   {
    "eid": "AI-0067",
@@ -36931,8 +36920,7 @@
    "order": {
     "catalog": 509,
     "library": 231
-   },
-   "group": "capmas.gov.eg"
+   }
   },
   {
    "eid": "MGT-0010",
@@ -37081,8 +37069,7 @@
    "order": {
     "catalog": 511,
     "library": 233
-   },
-   "group": "mped.gov.eg"
+   }
   },
   {
    "eid": "MGT-0012",
@@ -37989,8 +37976,7 @@
    "order": {
     "catalog": 524,
     "library": 246
-   },
-   "group": "data.oecd.org"
+   }
   },
   {
    "eid": "MGT-0025",
@@ -47460,8 +47446,7 @@
    ],
    "order": {
     "catalog": 669
-   },
-   "group": "zenodo.org"
+   }
   },
   {
    "eid": "BOOK-0046",
@@ -66970,8 +66955,7 @@
    ],
    "order": {
     "catalog": 994
-   },
-   "group": "data.worldbank.org"
+   }
   },
   {
    "eid": "STAT-0009",
@@ -67026,8 +67010,7 @@
    ],
    "order": {
     "catalog": 995
-   },
-   "group": "data.un.org"
+   }
   },
   {
    "eid": "TRAV-0008",
@@ -68364,8 +68347,7 @@
    ],
    "order": {
     "catalog": 1020
-   },
-   "group": "ilostat.ilo.org/data"
+   }
   },
   {
    "eid": "STAT-11",
@@ -68515,8 +68497,7 @@
    ],
    "order": {
     "catalog": 1023
-   },
-   "group": "ec.europa.eu/eurostat"
+   }
   },
   {
    "eid": "STAT-14",
@@ -68716,8 +68697,7 @@
    ],
    "order": {
     "catalog": 1027
-   },
-   "group": "data.gov"
+   }
   },
   {
    "eid": "STAT-18",
@@ -94204,55 +94184,6 @@
     "catalog": {
      "sec": "DATA",
      "sub": "بوابات البيانات المفتوحة",
-     "name": "الجهاز المركزي للتعبئة العامة والإحصاء",
-     "en": "CAPMAS",
-     "desc": "الجهاز الرسمي للإحصاء في مصر: نشرات وإحصاءات سكانية واقتصادية واجتماعية، وبوابة البيانات المفتوحة.",
-     "country": "eg",
-     "lang": "ar",
-     "type": "بوابة إحصاءات",
-     "cost": "unknown",
-     "checked": "2026-12-31",
-     "link": "works",
-     "tier": "verified",
-     "cost_ar": "غير محقق",
-     "country_ar": "مصر",
-     "lang_ar": "العربية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "card_required": "unknown",
-     "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "source_url": "https://www.capmas.gov.eg/",
-     "license": "external-link",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
-     "secn": 27,
-     "id": "DATA-0001",
-     "tags": [
-      "بوابات البيانات المفتوحة",
-      "بوابة إحصاءات",
-      "غير محقق"
-     ],
-     "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «الجهاز المركزي للتعبئة العامة والإحصاء» · وصف الصفحة نفسها بيقول إنه المصدر الرسمي للبيانات في مصر. تحميل مجموعات البيانات ممكن يتطلب تسجيل، فحدود المجانية **غير محققة**.",
-     "url": "https://www.capmas.gov.eg/"
-    }
-   },
-   "links": [
-    "capmas.gov.eg"
-   ],
-   "order": {
-    "catalog": 1378
-   },
-   "group": "capmas.gov.eg"
-  },
-  {
-   "eid": "DATA-0002",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "DATA",
-     "sub": "بوابات البيانات المفتوحة",
      "name": "مركز المعلومات ودعم اتخاذ القرار",
      "en": "IDSC",
      "desc": "مركز معلومات مجلس الوزراء المصري: تقارير وإحصاءات ومؤشرات عن الاقتصاد والمجتمع.",
@@ -94275,7 +94206,7 @@
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
      "secn": 27,
-     "id": "DATA-0002",
+     "id": "DATA-0001",
      "tags": [
       "بوابات البيانات المفتوحة",
       "مركز أبحاث حكومي",
@@ -94290,11 +94221,11 @@
     "idsc.gov.eg"
    ],
    "order": {
-    "catalog": 1379
+    "catalog": 1378
    }
   },
   {
-   "eid": "DATA-0003",
+   "eid": "DATA-0002",
    "origin": "catalog",
    "match": null,
    "views": {
@@ -94323,7 +94254,7 @@
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
      "secn": 27,
-     "id": "DATA-0003",
+     "id": "DATA-0002",
      "tags": [
       "بوابات البيانات المفتوحة",
       "بنك مركزي",
@@ -94338,109 +94269,11 @@
     "cbe.org.eg/ar"
    ],
    "order": {
-    "catalog": 1380
+    "catalog": 1379
    }
   },
   {
-   "eid": "DATA-0004",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "DATA",
-     "sub": "بوابات البيانات المفتوحة",
-     "name": "وزارة التخطيط والتنمية الاقتصادية",
-     "en": "Ministry of Planning",
-     "desc": "وزارة التخطيط المصرية: خطط التنمية ومؤشراتها وتقارير متابعة المشروعات القومية.",
-     "country": "eg",
-     "lang": "ar",
-     "type": "وزارة",
-     "cost": "unknown",
-     "checked": "2026-12-31",
-     "link": "works",
-     "tier": "verified",
-     "cost_ar": "غير محقق",
-     "country_ar": "مصر",
-     "lang_ar": "العربية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "card_required": "unknown",
-     "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "source_url": "https://www.mped.gov.eg/",
-     "license": "external-link",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
-     "secn": 27,
-     "id": "DATA-0004",
-     "tags": [
-      "بوابات البيانات المفتوحة",
-      "وزارة",
-      "غير محقق"
-     ],
-     "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · عنوان الصفحة «الرئيسية» (مكتوب بترميز HTML). مفيش نص عن ترخيص البيانات، فالمجانية **غير محققة**.",
-     "url": "https://www.mped.gov.eg/"
-    }
-   },
-   "links": [
-    "mped.gov.eg"
-   ],
-   "order": {
-    "catalog": 1381
-   },
-   "group": "mped.gov.eg"
-  },
-  {
-   "eid": "DATA-0005",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "DATA",
-     "sub": "بوابات البيانات المفتوحة",
-     "name": "بيانات الأمم المتحدة — منصة بيانات المنظومة",
-     "en": "UN System Data Commons",
-     "desc": "بوابة بيانات الأمم المتحدة: مؤشرات إحصائية من وكالات المنظومة في ملفات قابلة للتحميل.",
-     "country": "global",
-     "lang": "en",
-     "type": "بوابة بيانات",
-     "cost": "free",
-     "checked": "2026-12-31",
-     "link": "works",
-     "tier": "verified",
-     "cost_ar": "مجاني",
-     "country_ar": "عالمي",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "card_required": "unknown",
-     "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "source_url": "https://data.un.org/",
-     "license": "external-link",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
-     "secn": 27,
-     "id": "DATA-0005",
-     "tags": [
-      "بوابات البيانات المفتوحة",
-      "بوابة بيانات",
-      "مجاني"
-     ],
-     "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «UN — Welcome to UN System Data Commons». البيانات متاحة للتحميل من غير حساب.",
-     "url": "https://data.un.org/"
-    }
-   },
-   "links": [
-    "data.un.org"
-   ],
-   "order": {
-    "catalog": 1382
-   },
-   "group": "data.un.org"
-  },
-  {
-   "eid": "DATA-0006",
+   "eid": "DATA-0003",
    "origin": "catalog",
    "match": null,
    "views": {
@@ -94469,7 +94302,7 @@
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
      "secn": 27,
-     "id": "DATA-0006",
+     "id": "DATA-0003",
      "tags": [
       "بوابات البيانات المفتوحة",
       "بوابة بيانات",
@@ -94484,11 +94317,11 @@
     "databank.worldbank.org"
    ],
    "order": {
-    "catalog": 1383
+    "catalog": 1380
    }
   },
   {
-   "eid": "DATA-0007",
+   "eid": "DATA-0004",
    "origin": "catalog",
    "match": null,
    "views": {
@@ -94517,7 +94350,7 @@
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
      "secn": 27,
-     "id": "DATA-0007",
+     "id": "DATA-0004",
      "tags": [
       "بوابات البيانات المفتوحة",
       "فهرس بيانات",
@@ -94532,60 +94365,11 @@
     "microdata.worldbank.org"
    ],
    "order": {
-    "catalog": 1384
+    "catalog": 1381
    }
   },
   {
-   "eid": "DATA-0008",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "DATA",
-     "sub": "بوابات البيانات المفتوحة",
-     "name": "يوروستات — مكتب الإحصاء الأوروبي",
-     "en": "Eurostat",
-     "desc": "مكتب الإحصاء الرسمي للاتحاد الأوروبي: إحصاءات اقتصادية واجتماعية وبيئية قابلة للتحميل.",
-     "country": "eu",
-     "lang": "en",
-     "type": "بوابة إحصاءات",
-     "cost": "free",
-     "checked": "2026-12-31",
-     "link": "works",
-     "tier": "verified",
-     "cost_ar": "مجاني",
-     "country_ar": "الاتحاد الأوروبي",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "card_required": "unknown",
-     "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "source_url": "https://ec.europa.eu/eurostat",
-     "license": "external-link",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
-     "secn": 27,
-     "id": "DATA-0008",
-     "tags": [
-      "بوابات البيانات المفتوحة",
-      "بوابة إحصاءات",
-      "مجاني"
-     ],
-     "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Home - Eurostat». الإحصاءات منشورة للتحميل من غير حساب.",
-     "url": "https://ec.europa.eu/eurostat"
-    }
-   },
-   "links": [
-    "ec.europa.eu/eurostat"
-   ],
-   "order": {
-    "catalog": 1385
-   },
-   "group": "ec.europa.eu/eurostat"
-  },
-  {
-   "eid": "DATA-0009",
+   "eid": "DATA-0005",
    "origin": "catalog",
    "match": null,
    "views": {
@@ -94614,7 +94398,7 @@
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
      "secn": 27,
-     "id": "DATA-0009",
+     "id": "DATA-0005",
      "tags": [
       "بوابات البيانات المفتوحة",
       "بوابة بيانات مفتوحة",
@@ -94629,60 +94413,11 @@
     "data.europa.eu"
    ],
    "order": {
-    "catalog": 1386
+    "catalog": 1382
    }
   },
   {
-   "eid": "DATA-0010",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "DATA",
-     "sub": "بوابات البيانات المفتوحة",
-     "name": "Data.gov — بوابة الحكومة الأمريكية",
-     "en": "Data.gov",
-     "desc": "البوابة الرسمية للبيانات المفتوحة للحكومة الأمريكية: مجموعات بيانات من الوكالات الفيدرالية.",
-     "country": "us",
-     "lang": "en",
-     "type": "بوابة بيانات مفتوحة",
-     "cost": "free",
-     "checked": "2026-12-31",
-     "link": "works",
-     "tier": "verified",
-     "cost_ar": "مجاني",
-     "country_ar": "الولايات المتحدة",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "card_required": "unknown",
-     "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "source_url": "https://data.gov/",
-     "license": "external-link",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
-     "secn": 27,
-     "id": "DATA-0010",
-     "tags": [
-      "بوابات البيانات المفتوحة",
-      "بوابة بيانات مفتوحة",
-      "مجاني"
-     ],
-     "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Data.gov Home» · وصف الصفحة: «The home of the U.S. Government».",
-     "url": "https://data.gov/"
-    }
-   },
-   "links": [
-    "data.gov"
-   ],
-   "order": {
-    "catalog": 1387
-   },
-   "group": "data.gov"
-  },
-  {
-   "eid": "DATA-0011",
+   "eid": "DATA-0006",
    "origin": "catalog",
    "match": null,
    "views": {
@@ -94711,7 +94446,7 @@
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
      "secn": 27,
-     "id": "DATA-0011",
+     "id": "DATA-0006",
      "tags": [
       "بوابات البيانات المفتوحة",
       "بوابة بيانات مفتوحة",
@@ -94726,11 +94461,11 @@
     "data.gov.uk"
    ],
    "order": {
-    "catalog": 1388
+    "catalog": 1383
    }
   },
   {
-   "eid": "DATA-0012",
+   "eid": "DATA-0007",
    "origin": "catalog",
    "match": null,
    "views": {
@@ -94759,7 +94494,7 @@
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
      "secn": 27,
-     "id": "DATA-0012",
+     "id": "DATA-0007",
      "tags": [
       "بوابات البيانات المفتوحة",
       "بوابة إحصاءات صحية",
@@ -94774,11 +94509,11 @@
     "who.int/data/gho"
    ],
    "order": {
-    "catalog": 1389
+    "catalog": 1384
    }
   },
   {
-   "eid": "DATA-0013",
+   "eid": "DATA-0008",
    "origin": "catalog",
    "match": null,
    "views": {
@@ -94807,7 +94542,7 @@
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
      "secn": 27,
-     "id": "DATA-0013",
+     "id": "DATA-0008",
      "tags": [
       "بوابات البيانات المفتوحة",
       "بوابة إحصاءات",
@@ -94822,207 +94557,11 @@
     "uis.unesco.org"
    ],
    "order": {
-    "catalog": 1390
+    "catalog": 1385
    }
   },
   {
-   "eid": "DATA-0014",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "DATA",
-     "sub": "بوابات البيانات المفتوحة",
-     "name": "Our World in Data",
-     "en": "Our World in Data",
-     "desc": "أبحاث وبيانات ورسوم عن أكبر مشكلات العالم: الصحة والفقر والطاقة والمناخ والسكان، ببيانات قابلة للتحميل ومصادر مذكورة.",
-     "country": "global",
-     "lang": "en",
-     "type": "منصة بيانات وبحوث",
-     "cost": "free",
-     "checked": "2026-12-31",
-     "link": "works",
-     "tier": "verified",
-     "cost_ar": "مجاني",
-     "country_ar": "عالمي",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "works",
-     "card_required": "unknown",
-     "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "source_url": "https://ourworldindata.org/",
-     "license": "external-link",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
-     "secn": 27,
-     "id": "DATA-0014",
-     "tags": [
-      "بوابات البيانات المفتوحة",
-      "منصة بيانات وبحوث",
-      "مجاني"
-     ],
-     "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة: «Research and data to make progress against the world's largest problems».",
-     "url": "https://ourworldindata.org/"
-    }
-   },
-   "links": [
-    "ourworldindata.org"
-   ],
-   "order": {
-    "catalog": 1391
-   },
-   "group": "ourworldindata.org"
-  },
-  {
-   "eid": "DATA-0015",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "DATA",
-     "sub": "بوابات البيانات المفتوحة",
-     "name": "البيانات المفتوحة — البنك الدولي",
-     "en": "World Bank Open Data",
-     "desc": "بوابة البنك الدولي للبيانات المفتوحة: مؤشرات تنموية لكل الدول في ملفات قابلة للتحميل.",
-     "country": "global",
-     "lang": "en",
-     "type": "بوابة بيانات مفتوحة",
-     "cost": "unknown",
-     "checked": "2026-12-31",
-     "link": "blocked",
-     "tier": "verified",
-     "cost_ar": "غير محقق",
-     "country_ar": "عالمي",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "review",
-     "card_required": "unknown",
-     "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "source_url": "https://data.worldbank.org/",
-     "license": "external-link",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
-     "secn": 27,
-     "id": "DATA-0015",
-     "tags": [
-      "بوابات البيانات المفتوحة",
-      "بوابة بيانات مفتوحة",
-      "غير محقق"
-     ],
-     "added": "2026-12-31",
-     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** من curl ومن متصفح حقيقي — حجب حماية (WAF) مش موقع واقف. المحتوى مش مقروء عندنا، فالمجانية **غير محققة**.",
-     "url": "https://data.worldbank.org/"
-    }
-   },
-   "links": [
-    "data.worldbank.org"
-   ],
-   "order": {
-    "catalog": 1392
-   },
-   "group": "data.worldbank.org"
-  },
-  {
-   "eid": "DATA-0016",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "DATA",
-     "sub": "بوابات البيانات المفتوحة",
-     "name": "إحصاءات العمل — منظمة العمل الدولية",
-     "en": "ILOSTAT",
-     "desc": "قاعدة بيانات منظمة العمل الدولية: إحصاءات العمل والتوظيف والأجور عالميًا.",
-     "country": "global",
-     "lang": "en",
-     "type": "بوابة إحصاءات",
-     "cost": "unknown",
-     "checked": "2026-12-31",
-     "link": "blocked",
-     "tier": "verified",
-     "cost_ar": "غير محقق",
-     "country_ar": "عالمي",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "review",
-     "card_required": "unknown",
-     "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "source_url": "https://ilostat.ilo.org/data/",
-     "license": "external-link",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
-     "secn": 27,
-     "id": "DATA-0016",
-     "tags": [
-      "بوابات البيانات المفتوحة",
-      "بوابة إحصاءات",
-      "غير محقق"
-     ],
-     "added": "2026-12-31",
-     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية) من curl ومن متصفح. المحتوى مش مقروء عندنا.",
-     "url": "https://ilostat.ilo.org/data/"
-    }
-   },
-   "links": [
-    "ilostat.ilo.org/data"
-   ],
-   "order": {
-    "catalog": 1393
-   },
-   "group": "ilostat.ilo.org/data"
-  },
-  {
-   "eid": "DATA-0017",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "DATA",
-     "sub": "بوابات البيانات المفتوحة",
-     "name": "بيانات منظمة التعاون الاقتصادي",
-     "en": "OECD Data",
-     "desc": "بوابة بيانات منظمة التعاون الاقتصادي والتنمية: مؤشرات اقتصادية واجتماعية وبيئية.",
-     "country": "global",
-     "lang": "en",
-     "type": "بوابة بيانات",
-     "cost": "unknown",
-     "checked": "2026-12-31",
-     "link": "blocked",
-     "tier": "verified",
-     "cost_ar": "غير محقق",
-     "country_ar": "عالمي",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "review",
-     "card_required": "unknown",
-     "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "source_url": "https://data.oecd.org/",
-     "license": "external-link",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
-     "secn": 27,
-     "id": "DATA-0017",
-     "tags": [
-      "بوابات البيانات المفتوحة",
-      "بوابة بيانات",
-      "غير محقق"
-     ],
-     "added": "2026-12-31",
-     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية). المحتوى مش مقروء عندنا.",
-     "url": "https://data.oecd.org/"
-    }
-   },
-   "links": [
-    "data.oecd.org"
-   ],
-   "order": {
-    "catalog": 1394
-   },
-   "group": "data.oecd.org"
-  },
-  {
-   "eid": "DATA-0018",
+   "eid": "DATA-0009",
    "origin": "catalog",
    "match": null,
    "views": {
@@ -95051,7 +94590,7 @@
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
      "secn": 27,
-     "id": "DATA-0018",
+     "id": "DATA-0009",
      "tags": [
       "بوابات البيانات المفتوحة",
       "بوابة بيانات مفتوحة",
@@ -95066,11 +94605,11 @@
     "africaopendata.org"
    ],
    "order": {
-    "catalog": 1395
+    "catalog": 1386
    }
   },
   {
-   "eid": "DATA-0019",
+   "eid": "DATA-0010",
    "origin": "catalog",
    "match": null,
    "views": {
@@ -95099,7 +94638,7 @@
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
      "secn": 27,
-     "id": "DATA-0019",
+     "id": "DATA-0010",
      "tags": [
       "بوابات البيانات المفتوحة",
       "بوابة بيانات",
@@ -95114,66 +94653,17 @@
     "data.imf.org"
    ],
    "order": {
-    "catalog": 1396
+    "catalog": 1387
    }
-  },
-  {
-   "eid": "DATA-0020",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "DATA",
-     "sub": "بوابات البيانات المفتوحة",
-     "name": "زينودو — مستودع بيانات وبحوث",
-     "en": "Zenodo",
-     "desc": "مستودع مفتوح للبيانات والأبحاث من CERN: مجموعات بيانات وبرمجيات وأوراق بمعرّف DOI.",
-     "country": "global",
-     "lang": "en",
-     "type": "مستودع بيانات",
-     "cost": "unknown",
-     "checked": "2026-12-31",
-     "link": "blocked",
-     "tier": "verified",
-     "cost_ar": "غير محقق",
-     "country_ar": "عالمي",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
-     "status3": "review",
-     "card_required": "unknown",
-     "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "source_url": "https://zenodo.org/",
-     "license": "external-link",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
-     "secn": 27,
-     "id": "DATA-0020",
-     "tags": [
-      "بوابات البيانات المفتوحة",
-      "مستودع بيانات",
-      "غير محقق"
-     ],
-     "added": "2026-12-31",
-     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية). المحتوى مش مقروء عندنا.",
-     "url": "https://zenodo.org/"
-    }
-   },
-   "links": [
-    "zenodo.org"
-   ],
-   "order": {
-    "catalog": 1397
-   },
-   "group": "zenodo.org"
   }
  ],
  "counts": {
-  "entries": 1398,
+  "entries": 1388,
   "library_records": 788,
-  "catalog_records": 1398,
+  "catalog_records": 1388,
   "matched_exact": 783,
   "matched_by_name": 5,
   "library_only": 0,
-  "shared_link_groups": 12
+  "shared_link_groups": 2
  }
 }

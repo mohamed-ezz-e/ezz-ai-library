@@ -4,7 +4,7 @@
  "days": [
   {
    "date": "2026-12-31",
-   "count": 22,
+   "count": 12,
    "in_library": 0,
    "items": [
     {
@@ -31,17 +31,6 @@
     },
     {
      "id": "DATA-0001",
-     "name": "الجهاز المركزي للتعبئة العامة والإحصاء",
-     "en": "CAPMAS",
-     "url": "https://www.capmas.gov.eg/",
-     "sec": "DATA",
-     "secn": 27,
-     "sub": "بوابات البيانات المفتوحة",
-     "cost": "غير محقق",
-     "lib": false
-    },
-    {
-     "id": "DATA-0002",
      "name": "مركز المعلومات ودعم اتخاذ القرار",
      "en": "IDSC",
      "url": "https://www.idsc.gov.eg/",
@@ -52,7 +41,7 @@
      "lib": false
     },
     {
-     "id": "DATA-0003",
+     "id": "DATA-0002",
      "name": "البنك المركزي المصري",
      "en": "Central Bank of Egypt",
      "url": "https://www.cbe.org.eg/ar",
@@ -63,29 +52,7 @@
      "lib": false
     },
     {
-     "id": "DATA-0004",
-     "name": "وزارة التخطيط والتنمية الاقتصادية",
-     "en": "Ministry of Planning",
-     "url": "https://www.mped.gov.eg/",
-     "sec": "DATA",
-     "secn": 27,
-     "sub": "بوابات البيانات المفتوحة",
-     "cost": "غير محقق",
-     "lib": false
-    },
-    {
-     "id": "DATA-0005",
-     "name": "بيانات الأمم المتحدة — منصة بيانات المنظومة",
-     "en": "UN System Data Commons",
-     "url": "https://data.un.org/",
-     "sec": "DATA",
-     "secn": 27,
-     "sub": "بوابات البيانات المفتوحة",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "DATA-0006",
+     "id": "DATA-0003",
      "name": "DataBank — بنك بيانات البنك الدولي",
      "en": "World Bank DataBank",
      "url": "https://databank.worldbank.org/",
@@ -96,7 +63,7 @@
      "lib": false
     },
     {
-     "id": "DATA-0007",
+     "id": "DATA-0004",
      "name": "البيانات الجزئية — البنك الدولي",
      "en": "World Bank Microdata Library",
      "url": "https://microdata.worldbank.org/",
@@ -107,18 +74,7 @@
      "lib": false
     },
     {
-     "id": "DATA-0008",
-     "name": "يوروستات — مكتب الإحصاء الأوروبي",
-     "en": "Eurostat",
-     "url": "https://ec.europa.eu/eurostat",
-     "sec": "DATA",
-     "secn": 27,
-     "sub": "بوابات البيانات المفتوحة",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "DATA-0009",
+     "id": "DATA-0005",
      "name": "بوابة البيانات الأوروبية",
      "en": "European Data Portal",
      "url": "https://data.europa.eu/",
@@ -129,14 +85,58 @@
      "lib": false
     },
     {
-     "id": "DATA-0010",
-     "name": "Data.gov — بوابة الحكومة الأمريكية",
-     "en": "Data.gov",
-     "url": "https://data.gov/",
+     "id": "DATA-0006",
+     "name": "مكتب البيانات الوطني — المملكة المتحدة",
+     "en": "National Data Library (UK)",
+     "url": "https://data.gov.uk/",
      "sec": "DATA",
      "secn": 27,
      "sub": "بوابات البيانات المفتوحة",
      "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DATA-0007",
+     "name": "المرصد الصحي العالمي — منظمة الصحة العالمية",
+     "en": "WHO Global Health Observatory",
+     "url": "https://www.who.int/data/gho",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DATA-0008",
+     "name": "معهد اليونسكو للإحصاء",
+     "en": "UNESCO Institute for Statistics",
+     "url": "https://uis.unesco.org/",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "غير محقق",
+     "lib": false
+    },
+    {
+     "id": "DATA-0009",
+     "name": "البيانات المفتوحة الأفريقية",
+     "en": "Africa Open Data",
+     "url": "https://africaopendata.org/",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "غير محقق",
+     "lib": false
+    },
+    {
+     "id": "DATA-0010",
+     "name": "بيانات صندوق النقد الدولي",
+     "en": "IMF Data",
+     "url": "https://data.imf.org/",
+     "sec": "DATA",
+     "secn": 27,
+     "sub": "بوابات البيانات المفتوحة",
+     "cost": "غير محقق",
      "lib": false
     }
    ]
