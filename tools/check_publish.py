@@ -163,6 +163,19 @@ def check(root):
             if str(val) not in html:
                 fails.append("index.html: الرقم %s غير موجود في HTML الثابت (%s)" % (val, label))
 
+    # 5) وسم تحقق Google Search Console في <head> الصفحة الرئيسية.
+    #    (٣١ ديسمبر، main) جوجل بيفقد التحقق لو الوسم اتشال، فالبوابة بتمنعه
+    #    يتمسح في build جاي — الوسم في index.html والفحص هنا.
+    if os.path.exists(idx_p):
+        _home = read(idx_p)
+        _tag = 'content="yibfWne30Q5DrHbci09kdoV4YGWgtyWUZKUuuwLeujA"'
+        if 'name="google-site-verification"' not in _home or _tag not in _home:
+            fails.append("index.html: وسم google-site-verification ناقص أو بقيمة غلط")
+        else:
+            _head = _home.split('</head>', 1)[0]
+            if 'google-site-verification' not in _head:
+                fails.append("index.html: وسم google-site-verification بره <head>")
+
     notes.append("سجلات الفهرس: %d · أقسام: %d · sitemap: %d رابطًا"
                  % (len(recs), len(by_key(recs)), len(locs_of(sm))))
     return fails, notes
