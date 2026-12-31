@@ -461,7 +461,7 @@ def build_sub(d, sub):
     body = ('<section class="isl-hero" style="padding:38px 0 30px"><div class="wrap">'
             '<a class="isl-back" href="index.html" style="color:#C8A45C">→ رجوع إلى القسم الإسلامي</a>'
             '<h1 style="font-size:30px">%s<span>%s</span></h1>'
-            '<p>%s مصدرًا متحققًا · آخر فحص %s</p></div></section>'
+            '<p>%s مصدرًا متحققًا · آخر تحقق للمصادر %s</p></div></section>'
             '<section class="isl-sec"><div class="wrap">%s%s'
             '<h2 style="margin-top:26px">المصادر الموثقة</h2>'
             '<p class="lead">كل مصدر فُتح فعليًا وظهر بمحتواه: آليًا، أو يدويًا في متصفح مع وسم «متحقق يدويًا». الروابط التي لم تُفتح لم تُدرَج هنا.</p>'
