@@ -215,14 +215,21 @@ jobs:
       - name: Commit the queue state and any redrawn poster
         if: always()
         run: |
-          if git diff --quiet; then
-            echo "no state change - no commit"
-            exit 0
-          fi
           git config user.name "ezz-telegram-post"
           git config user.email "telegram-post@users.noreply.github.com"
           git add data/post_queue.json data/post_images.json facebook-feed.xml fb/ video/posted.json
-          git commit -m "chore(telegram): record the posted slot and redraw any poster whose numbers changed"
+          # القرار على اللي هنكومته مش على الشجرة كلها: بعد خطوة التوليد الشجرة
+          # فيها ملفات مش من ضمن القايمة دي، فـ`git diff --quiet` كانت بترجع «فيه
+          # تغييرات» والكوميت يطلع فاضي ويفشل بلا رسالة (نفس باج post-queue
+          # خطوة ١١ — ٣١ ديسمبر).
+          if git diff --cached --quiet; then
+            echo "no state change - no commit"
+            exit 0
+          fi
+          if ! git commit -m "chore(telegram): record the posted slot and redraw any poster whose numbers changed"; then
+            echo "::error::commit failed: $(git status --porcelain | head -3 | tr '\n' ' ')"
+            exit 1
+          fi
           # actions/checkout بيسيب الـHEAD detached، و«git pull» من غير remote/branch
           # بيفشل بـ«You are not currently on a branch» — فالحالة مااتحفظتش والنشر
           # اتعاد. لازم الريموت والبرانش صريحين، والدفع بـHEAD:main.
