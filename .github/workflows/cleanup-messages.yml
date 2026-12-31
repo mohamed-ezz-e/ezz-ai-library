@@ -34,7 +34,11 @@ jobs:
               "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/deleteMessage" \
               -H 'Content-Type: application/json' \
               -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\",\"message_id\":${id}}")
-            echo "message ${id} -> HTTP ${code}"
-            cat /tmp/out.json || true
-            echo
+            ok=$(python3 -c "import json;print(json.load(open('/tmp/out.json')).get('ok'))" 2>/dev/null || echo parse_error)
+            desc=$(python3 -c "import json;print(json.load(open('/tmp/out.json')).get('description',''))" 2>/dev/null || echo '')
+            echo "message ${id} -> HTTP ${code} ok=${ok} ${desc}"
+            if [ "$ok" != "True" ]; then
+              # التعليق مقروء من غير توكن، فالسبب بيوصل بدل ما يفضل في اللوج.
+              echo "::error::مسح الرسالة ${id} فشل: HTTP ${code} — ${desc}"
+            fi
           done < data/cleanup-messages.txt
