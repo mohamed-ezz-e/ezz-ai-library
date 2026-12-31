@@ -15,6 +15,7 @@ import collections
 import datetime
 import json
 import os
+import re
 import sys
 
 CANON = 'data/canonical.json'
@@ -31,6 +32,14 @@ def library_records(canon):
         for k in ('terms', 'notes'):
             if cat.get(k) and not rec.get(k):
                 rec[k] = cat[k]
+        # (٣١ ديسمبر ٢٠٢٦) المصدر وتاريخ آخر فحص للرابط على كل بطاقة: صفحة السجل
+        # والكتالوج كانوا بيعرضوهم، وبطاقات المكتبة (app.js) لأ — فالبطاقة كانت
+        # بتقول «متحقق» من غير تاريخ ولا مصدر. الحقلين بيتنقلوا من عرض الكتالوج.
+        if cat.get('checked'):
+            rec['chk'] = cat['checked']
+        rev = cat.get('human_reviewed_at') or cat.get('reviewed_at')
+        if rev and re.match(r'^\d{4}-\d{2}-\d{2}', str(rev)):
+            rec['rev'] = rev
         # الترخيص بينزل البطاقة بس لما يكون SPDX متحقق من مصدره — مش أي رمز حالة
         if cat.get('license') and cat.get('license_url'):
             rec['lic'] = cat['license']

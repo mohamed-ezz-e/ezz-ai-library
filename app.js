@@ -150,6 +150,7 @@ function shareBlock(name, url) {
       ' data-host="' + esc(hostOf(r.u)) + '">' +
       '<div class="rcard-top"><h3 data-ar="' + esc(r.n) + '" data-en="' + esc(r.e) + '">' + esc(n) + '<small>' + esc(sub) + '</small></h3></div>' +
       '<p>' + esc(r.d) + '</p>' +
+      srcLine(r) +
       '<div class="tags"><span class="tag ' + free + '">' + esc(r.f) + '</span>' +
       (r.r ? '<span class="tag sign">يحتاج تسجيل</span>' : '<span class="tag">بدون تسجيل</span>') +
       '<span class="tag">' + esc(r.t) + '</span><span class="tag">' + esc(r.l) + '</span>' +
@@ -174,6 +175,28 @@ function shareBlock(name, url) {
   /* «المصدر (النطاق)»: النطاق من رابط المورد نفسه. مش «ناشر» — إحنا مش بنعرف الناشر. */
   function hostOf(u) {
     try { return new URL(u, location.href).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+
+  /* تاريخ عربي-هندي للزائر، وISO في الوسم نفسه للآلة (٣١ ديسمبر ٢٠٢٦). */
+  function arDate(iso) {
+    if (!iso) return '';
+    var d = new Date(String(iso).slice(0, 10) + 'T12:00:00');
+    if (isNaN(d.getTime())) return '';
+    try {
+      return lang === 'en'
+        ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+        : d.toLocaleDateString('ar-EG-u-nu-arab', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) { return String(iso).slice(0, 10); }
+  }
+  /* سطر المصدر وتاريخ آخر فحص — على كل بطاقة، زي صفحة السجل والكتالوج. */
+  function srcLine(r) {
+    var host = hostOf(r.u);
+    var parts = [];
+    if (host) parts.push('<span>المصدر: ' + esc(host) + '</span>');
+    if (r.chk) parts.push('<span>آخر فحص للرابط: <time datetime="' + esc(String(r.chk).slice(0, 10)) + '">' + esc(arDate(r.chk)) + '</time></span>');
+    if (r.rev) parts.push('<span>مراجعة بشرية: <time datetime="' + esc(String(r.rev).slice(0, 10)) + '">' + esc(arDate(r.rev)) + '</time></span>');
+    if (!parts.length) return '';
+    return '<div class="rcard-src">' + parts.join('<span class="sep">·</span>') + '</div>';
   }
 
   function renderCards(el, list) {
