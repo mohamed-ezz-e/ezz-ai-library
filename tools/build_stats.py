@@ -16,6 +16,13 @@ from datetime import date, timedelta
 CANON = 'data/canonical.json'
 
 
+AR_DIGITS = "٠١٢٣٤٥٦٧٨٩"
+
+
+def arabic(n):
+    return "".join(AR_DIGITS[int(c)] if c.isdigit() else c for c in str(n))
+
+
 def read(p):
     with open(p, encoding='utf-8') as f:
         return f.read()
@@ -201,7 +208,10 @@ def main(root):
         "cost_unknown": cost.get('unknown', 0),
         "cost_class_unknown": cost_class.get('unknown', 0),
         "cost_raw_unknown": cost.get('unknown', 0),
-        "scope_ar": "الفهرس الشامل: تعليم وتدريب ومنح ووظائف وقانون واستثمار في ٢٦ قسمًا",
+        # الرقم بيتحسب من الأقسام نفسها: كان مكتوب بالإيد «٢٦ قسمًا»، وأول ما
+        # اتضاف قسم «بيانات مفتوحة» بقى الـscope في `stats.json` بيكدب، والكابشن
+        # المولّد منه بيكدب معاه (بوابة الكابشنات مسكتها ٣١ ديسمبر).
+        "scope_ar": "الفهرس الشامل: تعليم وتدريب ومنح ووظائف وقانون واستثمار في %s قسمًا" % arabic(len(cat_v["sections"])),
         "built": m.get('built'),
         "daily": m.get('daily'),
     }
