@@ -78,21 +78,6 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, datetime
-          # الإيقاع: لو آخر سطر مسجّل في اللوج أقل من ٣٠ دقيقة، مفيش كوميت heartbeat.
-          last = None
-          try:
-              for line in open('data/post_log.jsonl', encoding='utf-8'):
-                  line = line.strip()
-                  if line:
-                      last = json.loads(line).get('at')
-          except FileNotFoundError:
-              pass
-          throttled = False
-          if last:
-              prev = datetime.datetime.strptime(last, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
-              throttled = (datetime.datetime.now(datetime.timezone.utc) - prev).total_seconds() < 1800
-          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as fh:
-              fh.write('HEARTBEAT_THROTTLED=%d\n' % (1 if throttled else 0))
           rec = {'event': 'run_start',
                  'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
                  'run_id': os.environ.get('GITHUB_RUN_ID', ''),
@@ -105,8 +90,11 @@ jobs:
           git config user.name 'ezz-bot'
           git config user.email 'bot@ezz.local'
           # بوابة الإيقاع: كوميت heartbeat واحد كل ٣٠ دقيقة بالكتير (قرار main ٣١ ديسمبر).
-          if [ "${HEARTBEAT_THROTTLED:-0}" = "1" ]; then
-            echo "heartbeat throttled: آخر سطر مسجّل أقل من ٣٠ دقيقة"
+          # آخر heartbeat **متكوميت** (من HEAD نفسه، مش من تاريخ git — الـcheckout depth=1)
+          prev=$(git show HEAD:data/post_log.jsonl 2>/dev/null | tail -1 | python3 -c "import sys,json;l=sys.stdin.read().strip();print(json.loads(l)['at'] if l else '')")
+          age=$(( $(date +%s) - $(date -d "${prev:-1970-01-01T00:00:00Z}" +%s) ))
+          if [ "$age" -lt 1800 ]; then
+            echo "heartbeat throttled: آخر كوميت heartbeat قبل ${age}s (أقل من ٣٠ دقيقة)"
             git checkout -- data/post_log.jsonl 2>/dev/null || true
           else
             git add data/post_log.jsonl
@@ -349,8 +337,11 @@ jobs:
           git config user.name 'ezz-bot'
           git config user.email 'bot@ezz.local'
           # بوابة الإيقاع: كوميت heartbeat واحد كل ٣٠ دقيقة بالكتير (قرار main ٣١ ديسمبر).
-          if [ "${HEARTBEAT_THROTTLED:-0}" = "1" ]; then
-            echo "heartbeat throttled: آخر سطر مسجّل أقل من ٣٠ دقيقة"
+          # آخر heartbeat **متكوميت** (من HEAD نفسه، مش من تاريخ git — الـcheckout depth=1)
+          prev=$(git show HEAD:data/post_log.jsonl 2>/dev/null | tail -1 | python3 -c "import sys,json;l=sys.stdin.read().strip();print(json.loads(l)['at'] if l else '')")
+          age=$(( $(date +%s) - $(date -d "${prev:-1970-01-01T00:00:00Z}" +%s) ))
+          if [ "$age" -lt 1800 ]; then
+            echo "heartbeat throttled: آخر كوميت heartbeat قبل ${age}s (أقل من ٣٠ دقيقة)"
             git checkout -- data/post_log.jsonl 2>/dev/null || true
           else
             git add data/post_log.jsonl
