@@ -21,6 +21,15 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, '_redirects')
+
+# مسارات داخلية ممنوعة على الموقع المنشور (كود البناء · إعدادات CI · اختبارات)
+INTERNAL_DENY = [
+    '/tools/*',
+    '/.github/*',
+    '/tests/*',
+    '/opps/tools/*',
+    '/node_modules/*',
+]
 # سقف Pages للتحويلات الثابتة 2100؛ بنسيب هامش أمان.
 MAX_RULES = 2000
 SKIP = {'.git', 'node_modules', 'pagefind', 'data', 'tools', 'fb', 'img', 'fonts', 'assets'}
@@ -134,8 +143,17 @@ def build():
         '# سطر تحقق جوجل تحت محفوظ زي ما هو.',
         '',
     ]
+    # ملفات داخلية كانت منشورة فعليًا على الموقع: /tools/chain.py و
+    # /tools/ar_digits.py و/.github/workflows/deploy.yml كلهم بيردوا ٢٠٠
+    # (اتأكدت ٣١ ديسمبر ٢٠٢٦). دي كود البناء وإعدادات CI، مش محتوى للمكتبة.
+    # الرد 404 صريح، مش 301 — عشان مايبقاش فيه مسار بديل للملف.
+    deny = []
+    for pat in INTERNAL_DENY:
+        deny.append('%s /404.html 404' % pat)
+    deny.append('')
     keep = ['/googlea0a53bc22ed3a2c7.html /googlea0a53bc22ed3a2c7 200', '']
-    return '\n'.join(header + rules + keep) + '\n'
+    return '\n'.join(header + rules + deny + keep) + '\n'
+
 
 
 def main(argv):
