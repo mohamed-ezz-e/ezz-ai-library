@@ -66,6 +66,10 @@ python3 tools/apply_i18n.py .
 python3 tools/apply_ezzbot.py .
 python3 tools/gen_og.py
 python3 tools/brand_meta.py
+# بصمة النسخة على كل رابط أصل: من غيرها المتصفح بيفضل على CSS/JS قديم
+# بعد أي تعديل، لأن الرابط ما بيتغيرش (main ٣١ ديسمبر). الـhash من محتوى
+# الملف (md5)، فمستقر: نفس المحتوى = نفس البصمة، ومفيش تغيير كل تشغيل.
+python3 tools/version_assets.py
 python3 tools/add_csp.py .
 gate "قشرة السجلات" python3 tools/check_record_shell.py .
 # بوابة هوية المكتبات الـ١٧: شل + هيرو + هيدر + رقمين مطابقين للكروت.
