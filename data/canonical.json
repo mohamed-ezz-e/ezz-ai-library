@@ -3478,7 +3478,9 @@
     "BOOK-0135",
     "SME-21",
     "STAT-21",
-    "STAT-22"
+    "STAT-22",
+    "FIN-0021",
+    "FIN-0022"
    ]
   }
  },
@@ -93087,13 +93089,86 @@
    "order": {
     "catalog": 1162
    }
+  },
+  {
+   "eid": "FIN-0021",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "id": "FIN-0021",
+     "sec": "FIN",
+     "secn": 14,
+     "sub": "الشمول المالي",
+     "name": "الشمول المالي — مجموعة البنك الدولي",
+     "url": "https://www.worldbank.org/ext/en/topic/financial-sector/financial-inclusion",
+     "desc": "صفحة مجموعة البنك الدولي عن الشمول المالي: تعريفه وأهميته للفئات المستبعدة ماليًا، وبيانات ومؤشرات وتقارير عن حسابات البالغين والخدمات المالية الرقمية في الدول النامية.",
+     "country": "global",
+     "lang": "en",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-31",
+     "link": "works",
+     "tier": "verified",
+     "en": "Financial Inclusion — World Bank Group",
+     "cost_ar": "مجاني",
+     "country_ar": "عالمي / غير محدد",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "الشمول المالي",
+      "جهة دولية",
+      "مجاني"
+     ],
+     "card_required": "unknown",
+     "tier_kind": "unknown"
+    }
+   }
+  },
+  {
+   "eid": "FIN-0022",
+   "origin": "catalog",
+   "match": "exact",
+   "views": {
+    "catalog": {
+     "id": "FIN-0022",
+     "sec": "FIN",
+     "secn": 14,
+     "sub": "مصادر القسم",
+     "name": "مصر — مجموعة البنك الدولي",
+     "url": "https://www.worldbank.org/en/country/egypt",
+     "desc": "صفحة مجموعة البنك الدولي عن مصر: نظرة على الاقتصاد والمشروعات الممولة، ومؤشرات وتقارير قطرية عن التنمية والتمويل والبنية التحتية.",
+     "country": "eg",
+     "lang": "en",
+     "type": "جهة دولية",
+     "cost": "free",
+     "checked": "2026-12-31",
+     "link": "works",
+     "tier": "verified",
+     "en": "Egypt — World Bank Group",
+     "cost_ar": "مجاني",
+     "country_ar": "مصر",
+     "lang_ar": "الإنجليزية",
+     "tier_ar": "متحقق في المكتبة",
+     "status3": "works",
+     "tags": [
+      "مصادر القسم",
+      "جهة دولية",
+      "مجاني",
+      "مصر"
+     ],
+     "card_required": "unknown",
+     "tier_kind": "unknown"
+    }
+   }
   }
  ],
  "counts": {
-  "entries": 1374,
+  "entries": 1376,
   "library_records": 788,
-  "catalog_records": 1374,
-  "matched_exact": 783,
+  "catalog_records": 1376,
+  "matched_exact": 785,
   "matched_by_name": 5,
   "library_only": 0,
   "shared_link_groups": 5
