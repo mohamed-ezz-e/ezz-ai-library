@@ -146,7 +146,7 @@ html[data-theme="dark"] body .path-go{color:#6B5316}
     <div class="wrap">
       <div class="sec-head sec-head--home">
         <div>
-          <h2 data-i18n="todayTitle">أحدث الإضافات</h2>
+          <h2 data-i18n="todayTitle">جديد المكتبة</h2>
         <p class="today-new"><a href="studies/publishing.html">جديد: دليل النشر العلمي — 50 مجلة متحققة بلا رسوم، 12 منها في Scopus</a></p>
           <p id="todaySub" data-i18n="todaySub">كل اللي اتضاف للمكتبة، بتاريخه.</p>
         </div>
@@ -216,16 +216,6 @@ html[data-theme="dark"] body .path-go{color:#6B5316}
     </div>
   </section>
 
-<section class="block">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><h2 data-i18n="newTitle">أحدث الإضافات</h2><p data-i18n="newSub">آخر ما أُضيف ورُوجع رابطه في المكتبة.</p></div>
-        <a class="more" href="latest.html" data-i18n="seeAll">عرض الكل</a>
-      </div>
-      <div class="grid-cards" id="home-latest"></div>
-    </div>
-  </section>
-
 <section class="block" style="background:var(--bg-surface);border-block:1px solid var(--bg-surface-2)">
     <div class="wrap">
       <div class="sec-head">
@@ -255,7 +245,47 @@ html[data-theme="dark"] body .path-go{color:#6B5316}
     </div>
   </section>
 
-  <section class="block" id="opps">
+  <section class="block" id="paths" style="background:var(--bg-surface);border-block:1px solid var(--bg-surface-2)">
+    <div class="wrap">
+      <div class="sec-head sec-head--home">
+        <h2>مسارات التعلم الجاهزة<span>Ready-made learning paths</span></h2>
+        <p class="muted">ترتيب مقترح خطوة بخطوة من موارد المكتبة نفسها — ابدأ من أول خطوة وامشي بالترتيب، أو افتح المسار كامل.</p>
+        <a class="more" href="paths.html">كل المسارات ←</a>
+      </div>
+      <div class="path-grid">
+        <a class="path-card" href="paths.html#ai">
+          <span class="path-ico" aria-hidden="true">🤖</span>
+          <b>ابدأ مع الذكاء الاصطناعي</b>
+          <span class="path-desc">من أول حساب على ChatGPT لحد أدوات البحث والتلخيص — ٤ خطوات مرتبة.</span>
+          <span class="path-go">افتح المسار ←</span>
+        </a>
+        <a class="path-card" href="paths.html#dev">
+          <span class="path-ico" aria-hidden="true">💻</span>
+          <b>تعلّم البرمجة من الصفر</b>
+          <span class="path-desc">٣ خطوات من أول درس مجاني لحد أول مشروع صغير.</span>
+          <span class="path-go">افتح المسار ←</span>
+        </a>
+        <a class="path-card" href="paths.html#research">
+          <span class="path-ico" aria-hidden="true">📚</span>
+          <b>البحث العلمي وكتابة الرسالة</b>
+          <span class="path-desc">٤ خطوات: البحث عن المصادر، إدارة المراجع، الكتابة، والتحقق.</span>
+          <span class="path-go">افتح المسار ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+<section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2 data-i18n="newTitle">أحدث الإضافات</h2><p data-i18n="newSub">آخر ما أُضيف ورُوجع رابطه في المكتبة.</p></div>
+        <a class="more" href="latest.html" data-i18n="seeAll">عرض الكل</a>
+      </div>
+      <div class="grid-cards" id="home-latest"></div>
+    </div>
+  </section>
+
+<section class="block" id="opps">
     <div class="wrap">
       <div class="sec-head">
         <div><h2 data-i18n="oppTitle">المنح والفرص والتدريب</h2><p data-i18n="oppSub">منح ودورات ووظائف مفتوحة، مربوطة بمصدرها وتاريخ مراجعتها.</p></div>
@@ -296,37 +326,7 @@ html[data-theme="dark"] body .path-go{color:#6B5316}
     </div>
   </section>
 
-  <section class="block" id="paths" style="background:var(--bg-surface);border-block:1px solid var(--bg-surface-2)">
-    <div class="wrap">
-      <div class="sec-head sec-head--home">
-        <h2>مسارات التعلم الجاهزة<span>Ready-made learning paths</span></h2>
-        <p class="muted">ترتيب مقترح خطوة بخطوة من موارد المكتبة نفسها — ابدأ من أول خطوة وامشي بالترتيب، أو افتح المسار كامل.</p>
-        <a class="more" href="paths.html">كل المسارات ←</a>
-      </div>
-      <div class="path-grid">
-        <a class="path-card" href="paths.html#ai">
-          <span class="path-ico" aria-hidden="true">🤖</span>
-          <b>ابدأ مع الذكاء الاصطناعي</b>
-          <span class="path-desc">من أول حساب على ChatGPT لحد أدوات البحث والتلخيص — ٤ خطوات مرتبة.</span>
-          <span class="path-go">افتح المسار ←</span>
-        </a>
-        <a class="path-card" href="paths.html#dev">
-          <span class="path-ico" aria-hidden="true">💻</span>
-          <b>تعلّم البرمجة من الصفر</b>
-          <span class="path-desc">٣ خطوات من أول درس مجاني لحد أول مشروع صغير.</span>
-          <span class="path-go">افتح المسار ←</span>
-        </a>
-        <a class="path-card" href="paths.html#research">
-          <span class="path-ico" aria-hidden="true">📚</span>
-          <b>البحث العلمي وكتابة الرسالة</b>
-          <span class="path-desc">٤ خطوات: البحث عن المصادر، إدارة المراجع، الكتابة، والتحقق.</span>
-          <span class="path-go">افتح المسار ←</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-<section class="block" id="contribute" style="background:linear-gradient(160deg,var(--c-navy-850),var(--c-navy-700));color:var(--text-on-dark)">
+  <section class="block" id="contribute" style="background:linear-gradient(160deg,var(--c-navy-850),var(--c-navy-700));color:var(--text-on-dark)">
     <div class="wrap">
       <div class="sec-head sec-head--home" style="text-align:center;margin-bottom:1.1rem">
         <h2 style="color:var(--text-on-dark)" data-i18n="ctaTitle">ساهم في تطوير المكتبة</h2>

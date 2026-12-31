@@ -37,6 +37,11 @@ def main():
             _r = _e.get('views', {}).get('catalog') or {}
             _u = str(_r.get('source_url') or _r.get('url') or '').rstrip('/').lower()
             _nm = str(_r.get('name') or '').strip()
+            # (٣١ ديسمبر) السجل اللي رابط مصدره ميت ومعلّم unavailable مايدخلش
+            # البحث ولا الفهرس — بدل ما الزائر يفتحه ويلاقي 404. السجل نفسه بيفضل
+            # في canonical.json بسببه، عشان الـregeneration مايرجّعهوش.
+            if (_r.get('status') or '') == 'unavailable' or (_r.get('status_reason') or '') == 'dead-link':
+                continue
             if not _nm or _nm in _res_names or (_u and _u in _res_urls):
                 continue
             cat_records.append({

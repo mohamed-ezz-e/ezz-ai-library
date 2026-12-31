@@ -26,10 +26,38 @@ def to_int(s):
     return int(''.join(str(AR.index(c)) if c in AR else c for c in s))
 
 
+
+def sitewide(root, total):
+    """(٣١ ديسمبر) العدد المعلن في نص أي صفحة لازم يطابق العدد الحقيقي.
+
+    السبب: `about.html` و`catalog/index.html` كانوا بيقولوا «٢٦ قسمًا» بعد ما
+    اتضاف قسم DATA، والبوابة القديمة كانت بتفحص صفحات `catalog/s/*` بس.
+    """
+    import glob as _g
+    bad = []
+    pat = re.compile(r'([٠-٩]{1,3})\s*قسمًا')
+    files = ['about.html', 'catalog/index.html', 'index.html', 'why.html']
+    files += sorted(_g.glob('catalog/*.html'))
+    for f in files:
+        if not os.path.exists(f):
+            continue
+        h = open(f, encoding='utf-8').read()
+        for m in pat.finditer(h):
+            tail = h[m.end():m.end() + 40]
+            # الأرقام الجزئية مش عدّ كلي: «٢١ قسمًا من وثيقة ١٥ ديسمبر» تفضل صح
+            if any(w in tail for w in ('من وثيقة', 'من أصل', 'منها', 'من الـ')):
+                continue
+            n = to_int(m.group(1))
+            if n not in (total, 0) and 5 < n < 100:
+                bad.append('%s: بتقول «%s قسمًا» والصح %d' % (f, m.group(1), total))
+    return bad
+
+
 def main(root='.'):
     pages = sorted(glob.glob(os.path.join(root, 'catalog/s/*.html')))
     total = len(pages)
     fails = []
+    fails.extend(sitewide(root, total))
     for p in pages:
         h = open(p, encoding='utf-8').read()
         m = re.search(r'id="secNum"([^>]*)>([^<]*)<', h)
