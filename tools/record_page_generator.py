@@ -347,6 +347,18 @@ def page(rid, v, sec_ar, sec_slug, related):
 <meta property="og:description" content="{esc(descr)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="ar_EG">
+<meta name="DC.title" content="{esc(name)}">
+<meta name="DC.creator" content="{esc(dom)}">
+<meta name="DC.subject" content="{esc(sec_ar)} · {esc(sub)}">
+<meta name="DC.description" content="{esc(descr)}">
+<meta name="DC.publisher" content="مكتبة عز للذكاء الاصطناعي">
+<meta name="DC.date" content="{checked}">
+<meta name="DC.type" content="{esc(typ)}">
+<meta name="DC.format" content="text/html">
+<meta name="DC.identifier" content="{canonical}">
+<meta name="DC.source" content="{esc(url)}">
+<meta name="DC.language" content="{esc(lang)}">
+<meta name="DC.rights" content="{esc(cost_ar)}">
 <style>{CSS}</style>
 </head>
 <body>
