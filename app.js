@@ -492,6 +492,14 @@ function shareBlock(name, url) {
           if (r > 0) out.push({ it: it, s: r });
         });
         out.sort(function (a, b) { return b.s - a.s; });
+        /* نفس المصدر ممكن يظهر مرتين (المكتبة + الفهرس) — منعرضه مرة واحدة */
+        var seenKey = {}, dedup = [];
+        out.forEach(function (x) {
+          var k = (x.it.name || '').replace(/\s+/g, ' ').trim() + '|' + (x.it.url || '');
+          if (seenKey[k]) return;
+          seenKey[k] = 1; dedup.push(x);
+        });
+        out = dedup;
         if (out.length) {
           fallback = true;
           var seen = {};
