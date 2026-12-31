@@ -77,5 +77,46 @@
     return total;
   }
 
-  global.EzzAR = { normalize: normalize, words: words, match: match, score: score };
+  /* (٣١ ديسمبر ٢٠٢٦، main) البحث بالجملة الطبيعية كان بيرجّع صفر: `score` بيرجّع
+     صفر لو أي كلمة في الجملة مش موجودة، وده AND صارم. الزائر اللي بيكتب «عايز
+     أتعلم برمجة من الصفر» مش بيدوّر على كل كلمة، بيدوّر على أقرب حاجة.
+     `rank` بيحسب التغطية: كل كلمة بتلاقي حاجة بتزوّد النتيجة، والتغطية الكاملة
+     بتاخد مكافأة — فالنتيجة الكاملة بتسبق الجزئية دايمًا. */
+  var STOP = ('من في على عن الى إلى ما ماذا هل هو هي هم مع او أو ثم كل بعض اي أي ' +
+              'كيف اين أين لي ليه لماذا فيه فيها اللي الذي التي ده دي هذا هذه عند ' +
+              'عايز عاوز اتعلم اتعلمى عاوزة').split(/\s+/);
+  function content(qs) {
+    var out = qs.filter(function (w) { return STOP.indexOf(w) < 0 && w.length > 1; });
+    return out.length ? out : qs;   /* لو كله كلمات وظيفية، منفلترهاش */
+  }
+
+  function rank(name, hay, q) {
+    var qs = content(words(q));
+    if (!qs.length) return 0;
+    var nw = words(name), hw = words(hay), total = 0, hits = 0;
+    for (var i = 0; i < qs.length; i++) {
+      var best = 0;
+      nw.forEach(function (w) { var s = tokenHit(qs[i], w); if (s > best) best = s; });
+      if (best) { best += 2; } else {
+        hw.forEach(function (w) { var s = tokenHit(qs[i], w); if (s > best) best = s; });
+      }
+      if (best) { hits++; total += best; }
+    }
+    if (!hits) return 0;
+    /* التغطية الكاملة = ١٠٠ نقطة مكافأة، عشان النتيجة اللي فيها كل الكلمات
+       تفضل فوق أي نتيجة جزئية مهما كان مجموع أوزانها. */
+    return total + (hits === qs.length ? 100 : Math.round(100 * hits / qs.length));
+  }
+
+  /* الكلمات اللي اتطابقت فعلًا — عشان «قصدك؟» تقترح كلمات موجودة في المكتبة */
+  function matchedWords(hay, q) {
+    var qs = content(words(q)), hw = words(hay), out = [];
+    qs.forEach(function (qt) {
+      if (hw.some(function (w) { return tokenHit(qt, w) > 0; })) out.push(qt);
+    });
+    return out;
+  }
+
+  global.EzzAR = { normalize: normalize, words: words, match: match, score: score,
+                   rank: rank, matchedWords: matchedWords };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -480,15 +480,44 @@ function shareBlock(name, url) {
         } else { score = it.src === 'library' ? 2 : 1; }
         out.push({ it: it, s: score });
       });
+      /* (٣١ ديسمبر ٢٠٢٦) AND الصارم بيرجّع صفر على الجمل الطبيعية. لو صفر،
+         بنعمل تمريرة تانية بترتيب تغطية (EzzAR.rank) وبنعرض أقرب ٥ + «قصدك؟». */
+      var fallback = false, suggest = [];
+      if (qq && !out.length && window.EzzAR && window.EzzAR.rank) {
+        INDEX.forEach(function (it) {
+          if (scope === 'library' && it.src !== 'library') return;
+          if (scope === 'catalog' && it.src !== 'catalog' && !(it.src === 'library' && it.tags && it.tags.indexOf('في الفهرس كذلك') > -1)) return;
+          if (scope === 'opps' && it.src !== 'opps') return;
+          var r = window.EzzAR.rank(it.name + ' ' + (it.sub || ''), it.hay, q.value);
+          if (r > 0) out.push({ it: it, s: r });
+        });
+        out.sort(function (a, b) { return b.s - a.s; });
+        if (out.length) {
+          fallback = true;
+          var seen = {};
+          out.slice(0, 40).forEach(function (x) {
+            window.EzzAR.matchedWords(x.it.hay, q.value).forEach(function (w) {
+              if (w && !seen[w]) { seen[w] = 1; suggest.push(w); }
+            });
+          });
+          suggest = suggest.slice(0, 4);
+          out = out.slice(0, 5);
+        }
+      }
       out.sort(function (a, b) { return b.s - a.s || a.it.name.localeCompare(b.it.name, 'ar'); });
       var limit = 60, list = out.slice(0, limit);
       grid.innerHTML = list.map(function (x) { return x.it.src === 'library' ? cardHTML(x.it.r) : uniCard(x.it); }).join('');
       syncFavButtons();
       var filtered = qq || (scope === 'library' && (sec.value || sub.value || free.value || sign.value !== '')) ||
         (scope === 'catalog' && (cost.value || country.value || lang.value)) || (scope === 'opps' && kind.value);
-      count.textContent = filtered
-        ? 'نتائج البحث: ' + out.length + (out.length > limit ? ' (نعرض أول ' + limit + ')' : '')
-        : 'كل المصادر في النطاق: ' + out.length;
+      if (fallback) {
+        count.textContent = 'مفيش نتيجة فيها كل كلمات الجملة — دي أقرب ' + out.length +
+          ' نتيجة' + (suggest.length ? ' · قصدك: ' + suggest.join(' · ') : '');
+      } else {
+        count.textContent = filtered
+          ? 'نتائج البحث: ' + out.length + (out.length > limit ? ' (نعرض أول ' + limit + ')' : '')
+          : 'كل المصادر في النطاق: ' + out.length;
+      }
       empty.hidden = out.length !== 0;
     }
     if (row) row.addEventListener('click', function (e) {
