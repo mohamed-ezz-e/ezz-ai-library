@@ -72,6 +72,24 @@ def build():
     lib = {e['eid']: (e.get('views') or {}).get('library') for e in canon['entries']}
     lib = {k: v for k, v in lib.items() if v}
 
+    # (٣١ ديسمبر ٢٠٢٦) سجلات الفهرس اللي مش في عرض المكتبة (٥٨٨ سجل) كانت
+    # مابتدخلش القائمة خالص، فالمولّد عمره ما شافها — ٣٨٦ صفحة /r/ ناقصة
+    # (/r/AI-217 مثلًا). القسم بيتجاب من secn (رقم القسم) ← slug، والاسم من
+    # عنوان القسم. مكتبة السجلات دي فهرس مش مكتبة، فبناخد الاسم من الفهرس.
+    cat_sections = []
+    try:
+        cat = json.load(open(CATALOG, encoding='utf-8'))
+        cat_sections = cat.get('sections') or []
+        for r in cat.get('records') or []:
+            rid, n = r.get('id'), r.get('secn')
+            if not rid or rid in lib or rid in page_sec:
+                continue
+            if isinstance(n, int) and 1 <= n <= len(cat_sections):
+                s = cat_sections[n - 1]
+                page_sec[rid] = (s.get('slug') or '', s.get('title'))
+    except (OSError, ValueError):
+        pass
+
     records = []
     for rid in sorted(set(lib) | set(page_sec)):
         if page_sec.get(rid):
