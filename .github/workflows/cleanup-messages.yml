@@ -21,37 +21,4 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
-        run: |
-          set -euo pipefail
-          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then
-            echo "::error::TELEGRAM_BOT_TOKEN مش موجود في الأسرار"
-            exit 1
-          fi
-          # تشخيص: مين الشات اللي التوكن بيتعامل معاه فعلًا (للتعليق، مقروء من غير توكن)
-          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getChat" \
-            -H 'Content-Type: application/json' -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\"}" -o /tmp/chat.json || true
-          python3 - <<'PYCHAT' || true
-import json
-try:
-    d = json.load(open('/tmp/chat.json'))
-    r = d.get('result') or {}
-    print('::warning::chat_id=%s type=%s username=%s title=%s' % (
-        r.get('id'), r.get('type'), r.get('username'), r.get('title')))
-except Exception as e:
-    print('::warning::getChat فشل: %s' % e)
-PYCHAT
-          while read -r id; do
-            [ -z "$id" ] && continue
-            case "$id" in \#*) continue;; esac
-            code=$(curl -s -o /tmp/out.json -w '%{http_code}' -X POST \
-              "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/deleteMessage" \
-              -H 'Content-Type: application/json' \
-              -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\",\"message_id\":${id}}")
-            ok=$(python3 -c "import json;print(json.load(open('/tmp/out.json')).get('ok'))" 2>/dev/null || echo parse_error)
-            desc=$(python3 -c "import json;print(json.load(open('/tmp/out.json')).get('description',''))" 2>/dev/null || echo '')
-            echo "message ${id} -> HTTP ${code} ok=${ok} ${desc}"
-            if [ "$ok" != "True" ]; then
-              # التعليق مقروء من غير توكن، فالسبب بيوصل بدل ما يفضل في اللوج.
-              echo "::error::مسح الرسالة ${id} فشل: HTTP ${code} — ${desc}"
-            fi
-          done < data/cleanup-messages.txt
+        run: python3 tools/telegram_cleanup.py
