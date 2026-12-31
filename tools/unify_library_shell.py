@@ -60,7 +60,7 @@ def hero(lib, p):
     # الإنجليزي تحت الرقم (verified sources · sections) اتشال: الصفحة عربية،
     # والنص الإنجليزي كان بيتقرأ كأنه جزء من الرقم.
     stats = "\n        ".join(
-        '<div class="stat"><b>%s</b><span>%s</span></div>' % (ar(s["num"]), s["label"])
+        '<div class="stat"><b>%s</b><span>%s</span></div>' % (s["num"], s["label"])
         for s in lib["stats"])
     note = lib.get("note") or ""
     note_html = ""
