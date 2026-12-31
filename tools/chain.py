@@ -192,6 +192,10 @@ STEPS = [
     # هاش الأصول يتكتب على الصفحة النهائية.
     ['python3', 'tools/gen_paths_page.py', '.'],
     ['python3', 'tools/gen_paths_page.py', '.', '--check'],
+    # فهرس الأقسام: صفحة واحدة بتنادي صفحات `catalog/s/*.html` الـ٢٦ (قرار main
+    # ٣١ ديسمبر). قبل version_assets عشان البصمة تتكتب على النسخة النهائية.
+    ['python3', 'tools/gen_sections_index.py', '.'],
+    ['python3', 'tools/gen_sections_index.py', '.', '--check'],
     ['python3', 'tools/version_assets.py', '.'],
     ['python3', 'tools/version_assets.py', '.', '--check'],
     ['python3', 'tools/check_date_formats.py', '.'],  # بوابة: أي تاريخ لاتيني ظاهر = فشل
