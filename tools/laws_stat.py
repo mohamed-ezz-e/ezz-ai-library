@@ -48,7 +48,7 @@ def block(total, full, pending, articles, official):
             '<div class="stat">'
             '<div><b>%d</b><span>نصًا: %d كامل النص + %d بطاقة قيد الاستخراج</span></div>'
             '<div><b>%d</b><span>مادة</span></div>'
-            '<div><b>%d</b><span>نصًا برابط رسمي متحقق</span></div>'
+            '<div><b>%d</b><span>نصًا برابط رسمي</span></div>'
             '</div>' % (total, full, pending, articles, official) + END)
 
 

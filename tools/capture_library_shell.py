@@ -82,11 +82,11 @@ for path in ["ai.html", "design.html", "dev.html", "marketing.html", "management
         if n:
             stats.append({"num": latin(n), "label": "تصنيفًا فرعيًا", "label_en": "sub-categories"})
     elif path == "islamic/index.html":
-        stats = [{"num": "128", "label": "مصدرًا متحققًا", "label_en": "verified sources"},
+        stats = [{"num": "", "label": "مصدرًا متحققًا", "label_en": "verified sources"},
                  {"num": "20", "label": "قسمًا", "label_en": "sections"}]
         note = "آخر فحص للمصادر: 2026-12-25"
     elif path == "life/index.html":
-        stats = [{"num": "51", "label": "خدمة متحقق منها", "label_en": "verified services"},
+        stats = [{"num": "", "label": "خدمة متحقق منها", "label_en": "verified services"},
                  {"num": "12", "label": "مكتبة فرعية", "label_en": "sub-libraries"}]
         note = "آخر فحص للرابط من الخدمات: 25 ديسمبر 2026"
     elif path == "laws/index.html":

@@ -105,7 +105,7 @@ def main(root):
             S['sources'], S['prompts'], S['tools'])
     if W:
         new_block += """
-          <li><strong data-stat="laws.texts">%d</strong> نصًا قانونيًا في مكتبة القوانين، بإجمالي <strong data-stat="laws.articles">%d</strong> مادة، منها <strong data-stat="laws.official_links">%d</strong> برابط رسمي متحقق.</li>""" % (
+          <li><strong data-stat="laws.texts">%d</strong> نصًا قانونيًا في مكتبة القوانين، بإجمالي <strong data-stat="laws.articles">%d</strong> مادة، منها <strong data-stat="laws.official_links">%d</strong> برابط رسمي.</li>""" % (
             W['texts'], W['articles'], W['official_links'])
     new_block += """
           <li>آخر مراجعة جماعية للروابط: 15 ديسمبر 2026.</li>

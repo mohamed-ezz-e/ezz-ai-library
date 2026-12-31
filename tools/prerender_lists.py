@@ -121,7 +121,7 @@ def cat_card(r):
                   'aria-label="بلا كارت">بلا كارت</span>')
     # (٣١ ديسمبر) مستوى المراجعة بكلمات الزائر: «رابط متحقق» · «مصدر مفتوح» ·
     # «مراجعة بشرية». الزائر بيفهم الفرق — أحسن من وسم «متحقق» المبهم.
-    _lvl = {'link_checked': 'رابط متحقق', 'source_opened': 'مصدر مفتوح',
+    _lvl = {'link_checked': 'الرابط شغال', 'source_opened': 'مصدر مفتوح',
             'human_reviewed': 'مراجعة بشرية'}.get(r.get('review_level'))
     if _lvl:
         badge += ('<span class="pill badge-level" title="مستوى المراجعة: %s" '
@@ -173,7 +173,7 @@ def cat_card(r):
 def lib_card(r):
     """A static library card: name, English name, description, the free tier and
     the link — everything the reader needs before any script runs."""
-    _LVL = {'link_checked': 'رابط متحقق', 'source_opened': 'مصدر مفتوح',
+    _LVL = {'link_checked': 'الرابط شغال', 'source_opened': 'مصدر مفتوح',
             'human_reviewed': 'مراجعة بشرية'}
     tags = ''.join('<span class="tag">%s</span>' % esc(t) for t in
                    [r.get('f'), r.get('t'), r.get('l'), _LVL.get(r.get('rl'))] if t)

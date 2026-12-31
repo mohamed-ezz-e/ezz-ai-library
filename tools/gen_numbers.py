@@ -95,7 +95,7 @@ def rows_for(st, key):
     out.append(('الفهرس الشامل', [
         ('سجلًا في الفهرس', num(cat.get('records')), 'data/canonical.json'),
         ('قسمًا في الفهرس', num(cat.get('sections')), 'data/canonical.json'),
-        ('رابطًا متحقق منه', num(cat.get('verified')), 'data/canonical.json'),
+        ('رابطًا شغال', num(cat.get('link_works')), 'data/stats.json'),
         ('رابطًا شغّال', num(cat.get('link_works')), 'فحص الروابط'),
         ('رابطًا محتاج مراجعة', num(cat.get('link_review')), 'فحص الروابط'),
         ('رابطًا متوقف', num(cat.get('link_down')), 'فحص الروابط'),

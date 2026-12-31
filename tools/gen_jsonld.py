@@ -93,7 +93,7 @@ def home_blocks():
         {'@context': 'https://schema.org', '@type': 'Organization',
          'name': 'مكتبة عز للذكاء الاصطناعي', 'url': SITE + '/',
          'logo': SITE + '/logo.svg',
-         'description': 'مكتبة رقمية عربية لمصادر ومراجع وأدوات مجانية متحققة'},
+         'description': 'مكتبة رقمية عربية لمصادر ومراجع وأدوات مجانية'},
     ]
 
 
