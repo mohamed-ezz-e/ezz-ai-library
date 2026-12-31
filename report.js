@@ -183,7 +183,17 @@
       if (res.ok) {
         okSent = true;
         form.reset();
-        say('تم الإرسال — البلاغ وصلنا واتسجل. شكرًا.');
+        // «اتسجل» كلمة بتحكي عن التخزين، مش عن الرد ٢٠٠. الـAPI بيرجّع
+        // stored/notified كل واحدة لوحدها، وممكن ينجح في واحدة ويفشل في التانية.
+        var d = {};
+        try { d = await res.json(); } catch (e) {}
+        if (d && d.stored === true) {
+          say('تم الإرسال — البلاغ اتسجل عندنا. شكرًا.');
+        } else if (d && d.notified === true) {
+          say('البلاغ وصلنا، بس حصلت مشكلة في تسجيله في قاعدة البلاغات — هيوصلنا كإشعار. لو حابب تأكيد، ابعتلنا على ezz.ailibrary@gmail.com.');
+        } else {
+          say('البلاغ ما وصلش. جرّب تاني بعد شوية.');
+        }
       } else {
         var why = '';
         try { why = (await res.json()).error || ''; } catch (e) {}
