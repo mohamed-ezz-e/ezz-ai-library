@@ -8199,7 +8199,8 @@
    "order": {
     "catalog": 58,
     "library": 58
-   }
+   },
+   "group": "ourworldindata.org"
   },
   {
    "eid": "AI-0067",
@@ -36930,7 +36931,8 @@
    "order": {
     "catalog": 509,
     "library": 231
-   }
+   },
+   "group": "capmas.gov.eg"
   },
   {
    "eid": "MGT-0010",
@@ -37079,7 +37081,8 @@
    "order": {
     "catalog": 511,
     "library": 233
-   }
+   },
+   "group": "mped.gov.eg"
   },
   {
    "eid": "MGT-0012",
@@ -37986,7 +37989,8 @@
    "order": {
     "catalog": 524,
     "library": 246
-   }
+   },
+   "group": "data.oecd.org"
   },
   {
    "eid": "MGT-0025",
@@ -47456,7 +47460,8 @@
    ],
    "order": {
     "catalog": 669
-   }
+   },
+   "group": "zenodo.org"
   },
   {
    "eid": "BOOK-0046",
@@ -66965,7 +66970,8 @@
    ],
    "order": {
     "catalog": 994
-   }
+   },
+   "group": "data.worldbank.org"
   },
   {
    "eid": "STAT-0009",
@@ -67020,7 +67026,8 @@
    ],
    "order": {
     "catalog": 995
-   }
+   },
+   "group": "data.un.org"
   },
   {
    "eid": "TRAV-0008",
@@ -68357,7 +68364,8 @@
    ],
    "order": {
     "catalog": 1020
-   }
+   },
+   "group": "ilostat.ilo.org/data"
   },
   {
    "eid": "STAT-11",
@@ -68507,7 +68515,8 @@
    ],
    "order": {
     "catalog": 1023
-   }
+   },
+   "group": "ec.europa.eu/eurostat"
   },
   {
    "eid": "STAT-14",
@@ -68707,7 +68716,8 @@
    ],
    "order": {
     "catalog": 1027
-   }
+   },
+   "group": "data.gov"
   },
   {
    "eid": "STAT-18",
@@ -94223,13 +94233,17 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «الجهاز المركزي للتعبئة العامة والإحصاء» · وصف الصفحة نفسها بيقول إنه المصدر الرسمي للبيانات في مصر. تحميل مجموعات البيانات ممكن يتطلب تسجيل، فحدود المجانية **غير محققة**."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «الجهاز المركزي للتعبئة العامة والإحصاء» · وصف الصفحة نفسها بيقول إنه المصدر الرسمي للبيانات في مصر. تحميل مجموعات البيانات ممكن يتطلب تسجيل، فحدود المجانية **غير محققة**.",
+     "url": "https://www.capmas.gov.eg/"
     }
    },
-   "links": [],
+   "links": [
+    "capmas.gov.eg"
+   ],
    "order": {
     "catalog": 1378
-   }
+   },
+   "group": "capmas.gov.eg"
   },
   {
    "eid": "DATA-0002",
@@ -94268,10 +94282,13 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «مركز المعلومات ودعم اتخاذ القرار». مفيش نص على الصفحة بيقول إن كل البيانات متاحة للتحميل مجانًا، فالمجانية **غير محققة**."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «مركز المعلومات ودعم اتخاذ القرار». مفيش نص على الصفحة بيقول إن كل البيانات متاحة للتحميل مجانًا، فالمجانية **غير محققة**.",
+     "url": "https://www.idsc.gov.eg/"
     }
    },
-   "links": [],
+   "links": [
+    "idsc.gov.eg"
+   ],
    "order": {
     "catalog": 1379
    }
@@ -94313,10 +94330,13 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «الصفحة الرئيسية» على النسخة العربية. البيانات منشورة للاطلاع، ومفيش تصريح صريح بحدود إعادة الاستخدام، فالمجانية **غير محققة**."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «الصفحة الرئيسية» على النسخة العربية. البيانات منشورة للاطلاع، ومفيش تصريح صريح بحدود إعادة الاستخدام، فالمجانية **غير محققة**.",
+     "url": "https://www.cbe.org.eg/ar"
     }
    },
-   "links": [],
+   "links": [
+    "cbe.org.eg/ar"
+   ],
    "order": {
     "catalog": 1380
    }
@@ -94358,13 +94378,17 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · عنوان الصفحة «الرئيسية» (مكتوب بترميز HTML). مفيش نص عن ترخيص البيانات، فالمجانية **غير محققة**."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · عنوان الصفحة «الرئيسية» (مكتوب بترميز HTML). مفيش نص عن ترخيص البيانات، فالمجانية **غير محققة**.",
+     "url": "https://www.mped.gov.eg/"
     }
    },
-   "links": [],
+   "links": [
+    "mped.gov.eg"
+   ],
    "order": {
     "catalog": 1381
-   }
+   },
+   "group": "mped.gov.eg"
   },
   {
    "eid": "DATA-0005",
@@ -94403,13 +94427,17 @@
       "مجاني"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «UN — Welcome to UN System Data Commons». البيانات متاحة للتحميل من غير حساب."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «UN — Welcome to UN System Data Commons». البيانات متاحة للتحميل من غير حساب.",
+     "url": "https://data.un.org/"
     }
    },
-   "links": [],
+   "links": [
+    "data.un.org"
+   ],
    "order": {
     "catalog": 1382
-   }
+   },
+   "group": "data.un.org"
   },
   {
    "eid": "DATA-0006",
@@ -94448,10 +94476,13 @@
       "مجاني"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة نفسها: «an analysis and visualisation tool that contains collections of time series data». مفيش تسجيل مطلوب للعرض."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة نفسها: «an analysis and visualisation tool that contains collections of time series data». مفيش تسجيل مطلوب للعرض.",
+     "url": "https://databank.worldbank.org/"
     }
    },
-   "links": [],
+   "links": [
+    "databank.worldbank.org"
+   ],
    "order": {
     "catalog": 1383
    }
@@ -94493,10 +94524,13 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Home». تحميل بعض المسوح بيتطلب تصريح/تسجيل، فالمجانية **غير محققة**."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Home». تحميل بعض المسوح بيتطلب تصريح/تسجيل، فالمجانية **غير محققة**.",
+     "url": "https://microdata.worldbank.org/"
     }
    },
-   "links": [],
+   "links": [
+    "microdata.worldbank.org"
+   ],
    "order": {
     "catalog": 1384
    }
@@ -94538,13 +94572,17 @@
       "مجاني"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Home - Eurostat». الإحصاءات منشورة للتحميل من غير حساب."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Home - Eurostat». الإحصاءات منشورة للتحميل من غير حساب.",
+     "url": "https://ec.europa.eu/eurostat"
     }
    },
-   "links": [],
+   "links": [
+    "ec.europa.eu/eurostat"
+   ],
    "order": {
     "catalog": 1385
-   }
+   },
+   "group": "ec.europa.eu/eurostat"
   },
   {
    "eid": "DATA-0009",
@@ -94583,10 +94621,13 @@
       "مجاني"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة: «Discover the single point of access to open data from European countries, EU institutions»."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة: «Discover the single point of access to open data from European countries, EU institutions».",
+     "url": "https://data.europa.eu/"
     }
    },
-   "links": [],
+   "links": [
+    "data.europa.eu"
+   ],
    "order": {
     "catalog": 1386
    }
@@ -94628,13 +94669,17 @@
       "مجاني"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Data.gov Home» · وصف الصفحة: «The home of the U.S. Government»."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Data.gov Home» · وصف الصفحة: «The home of the U.S. Government».",
+     "url": "https://data.gov/"
     }
    },
-   "links": [],
+   "links": [
+    "data.gov"
+   ],
    "order": {
     "catalog": 1387
-   }
+   },
+   "group": "data.gov"
   },
   {
    "eid": "DATA-0011",
@@ -94673,10 +94718,13 @@
       "مجاني"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «National Data Library - The home of UK public data»."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «National Data Library - The home of UK public data».",
+     "url": "https://data.gov.uk/"
     }
    },
-   "links": [],
+   "links": [
+    "data.gov.uk"
+   ],
    "order": {
     "catalog": 1388
    }
@@ -94718,10 +94766,13 @@
       "مجاني"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة: «The GHO data repository is WHO's gateway to health-related statistics for its 194 Member States»."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة: «The GHO data repository is WHO's gateway to health-related statistics for its 194 Member States».",
+     "url": "https://www.who.int/data/gho"
     }
    },
-   "links": [],
+   "links": [
+    "who.int/data/gho"
+   ],
    "order": {
     "catalog": 1389
    }
@@ -94763,10 +94814,13 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 (صفحة JS، العنوان فاضي في المصدر). الوصول للبيانات متاح للعرض، ومفيش نص صريح عن شروط التحميل، فالمجانية **غير محققة**."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 (صفحة JS، العنوان فاضي في المصدر). الوصول للبيانات متاح للعرض، ومفيش نص صريح عن شروط التحميل، فالمجانية **غير محققة**.",
+     "url": "https://uis.unesco.org/"
     }
    },
-   "links": [],
+   "links": [
+    "uis.unesco.org"
+   ],
    "order": {
     "catalog": 1390
    }
@@ -94808,13 +94862,17 @@
       "مجاني"
      ],
      "added": "2026-12-31",
-     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة: «Research and data to make progress against the world's largest problems»."
+     "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة: «Research and data to make progress against the world's largest problems».",
+     "url": "https://ourworldindata.org/"
     }
    },
-   "links": [],
+   "links": [
+    "ourworldindata.org"
+   ],
    "order": {
     "catalog": 1391
-   }
+   },
+   "group": "ourworldindata.org"
   },
   {
    "eid": "DATA-0015",
@@ -94838,7 +94896,7 @@
      "country_ar": "عالمي",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "blocked",
+     "status3": "review",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-31",
@@ -94853,13 +94911,17 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** من curl ومن متصفح حقيقي — حجب حماية (WAF) مش موقع واقف. المحتوى مش مقروء عندنا، فالمجانية **غير محققة**."
+     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** من curl ومن متصفح حقيقي — حجب حماية (WAF) مش موقع واقف. المحتوى مش مقروء عندنا، فالمجانية **غير محققة**.",
+     "url": "https://data.worldbank.org/"
     }
    },
-   "links": [],
+   "links": [
+    "data.worldbank.org"
+   ],
    "order": {
     "catalog": 1392
-   }
+   },
+   "group": "data.worldbank.org"
   },
   {
    "eid": "DATA-0016",
@@ -94883,7 +94945,7 @@
      "country_ar": "عالمي",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "blocked",
+     "status3": "review",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-31",
@@ -94898,13 +94960,17 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية) من curl ومن متصفح. المحتوى مش مقروء عندنا."
+     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية) من curl ومن متصفح. المحتوى مش مقروء عندنا.",
+     "url": "https://ilostat.ilo.org/data/"
     }
    },
-   "links": [],
+   "links": [
+    "ilostat.ilo.org/data"
+   ],
    "order": {
     "catalog": 1393
-   }
+   },
+   "group": "ilostat.ilo.org/data"
   },
   {
    "eid": "DATA-0017",
@@ -94928,7 +94994,7 @@
      "country_ar": "عالمي",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "blocked",
+     "status3": "review",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-31",
@@ -94943,13 +95009,17 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية). المحتوى مش مقروء عندنا."
+     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية). المحتوى مش مقروء عندنا.",
+     "url": "https://data.oecd.org/"
     }
    },
-   "links": [],
+   "links": [
+    "data.oecd.org"
+   ],
    "order": {
     "catalog": 1394
-   }
+   },
+   "group": "data.oecd.org"
   },
   {
    "eid": "DATA-0018",
@@ -94973,7 +95043,7 @@
      "country_ar": "عالمي",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "blocked",
+     "status3": "review",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-31",
@@ -94988,10 +95058,13 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية). المحتوى مش مقروء عندنا."
+     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية). المحتوى مش مقروء عندنا.",
+     "url": "https://africaopendata.org/"
     }
    },
-   "links": [],
+   "links": [
+    "africaopendata.org"
+   ],
    "order": {
     "catalog": 1395
    }
@@ -95018,7 +95091,7 @@
      "country_ar": "عالمي",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "blocked",
+     "status3": "review",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-31",
@@ -95033,10 +95106,13 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية). المحتوى مش مقروء عندنا."
+     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية). المحتوى مش مقروء عندنا.",
+     "url": "https://data.imf.org/"
     }
    },
-   "links": [],
+   "links": [
+    "data.imf.org"
+   ],
    "order": {
     "catalog": 1396
    }
@@ -95063,7 +95139,7 @@
      "country_ar": "عالمي",
      "lang_ar": "الإنجليزية",
      "tier_ar": "متحقق في المكتبة",
-     "status3": "blocked",
+     "status3": "review",
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-03-31",
@@ -95078,13 +95154,17 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية). المحتوى مش مقروء عندنا."
+     "link_detail": "٣١ ديسمبر ٢٠٢٦: **403** (حماية). المحتوى مش مقروء عندنا.",
+     "url": "https://zenodo.org/"
     }
    },
-   "links": [],
+   "links": [
+    "zenodo.org"
+   ],
    "order": {
     "catalog": 1397
-   }
+   },
+   "group": "zenodo.org"
   }
  ],
  "counts": {
@@ -95094,6 +95174,6 @@
   "matched_exact": 783,
   "matched_by_name": 5,
   "library_only": 0,
-  "shared_link_groups": 2
+  "shared_link_groups": 12
  }
 }
