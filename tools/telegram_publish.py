@@ -33,6 +33,7 @@ broken run shows up in the workflow log instead of skipping a post in silence.
 import re
 import json
 import os
+import subprocess
 import sys
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -376,6 +377,26 @@ def main(argv):
     if slot.get('telegram_message_id') and not dry:
         print('SKIP %s — already sent as message %s' % (slot['guid'], slot['telegram_message_id']))
         return 0
+
+    # (٣١ ديسمبر) الحماية القديمة كانت بتقرا الحالة من نسخة الريبو وقت بدء
+    # التشغيل، فتشغيلين متوازيين (يدوي + cron) الاتنين شافوا «pending» وبعتوا
+    # مرتين (رسايل ١٤٦/١٤٧ على القناة). قبل أي إرسال بنقرا الحالة من origin/main
+    # دلوقتي: لو تشغيل تاني سجّل الإرسال، بنسكت.
+    try:
+        subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], timeout=45, check=False)
+        _out = subprocess.run(['git', 'show', 'origin/main:data/post_queue.json'],
+                              capture_output=True, text=True, timeout=30)
+        if _out.returncode == 0:
+            _q = json.loads(_out.stdout)
+            _fresh = next((x for x in _q.get('slots', []) if x.get('guid') == slot['guid']), None)
+            if _fresh and (_fresh.get('telegram_state') == 'published'
+                           or _fresh.get('telegram_message_id')) and not dry:
+                print('SKIP %s — تشغيل تاني بعته خلاص (%s · %s)'
+                      % (slot['guid'], _fresh.get('telegram_state'),
+                         _fresh.get('telegram_message_id')))
+                return 0
+    except Exception as _e:
+        print('تحذير: مقدرتش أقرا حالة origin/main (%s) — مكمل بالحالة المحلية' % type(_e).__name__)
 
     photo = send_photo(token, chat_id, slot['image'], cap, dry)
     # الحالة الأول، والحفظ فورًا: اللي بيبعت لازم يسجّل إنه بعت قبل أي حاجة
