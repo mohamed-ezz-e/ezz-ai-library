@@ -58,6 +58,9 @@ const withNocount = (u) => {
 const WIDTHS = (arg('widths', '390,1200')).split(',').map(Number);
 const GATE = flag('gate');
 const SCALE = [12, 14, 16, 18, 20, 24, 32, 40];
+// (٣١ ديسمبر) قياس الوضع الليلي: --theme dark بيحط data-theme قبل القياس،
+// عشان أي رقم تباين يبقى على الثيم المطلوب مش على الفاتح بالغلط.
+const THEME = arg('theme', '');
 
 const DEFAULT_PAGES = [
   '/', '/team.html', '/downloads/', '/about.html', '/earn.html', '/compare.html',
@@ -82,6 +85,8 @@ const MEASURE = `(() => {
 
   const out = { url: location.pathname, w: innerWidth };
   out.overflowX = document.documentElement.scrollWidth > innerWidth + 1;
+  out.scrollH = document.documentElement.scrollHeight;
+  out.theme = document.documentElement.getAttribute('data-theme') || 'light';
   out.scrollW = document.documentElement.scrollWidth;
   out.bodyFont = px(cs(document.body).fontSize);
   const hd = document.querySelector('.hdr');
@@ -196,6 +201,12 @@ const slug = (u) => u.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '_').r
       await S('Page.navigate', { url: withNocount(url) });
       await Promise.race([loaded, sleep(15000)]);
       await sleep(700);
+      if (THEME) {
+        await S('Runtime.evaluate', { expression:
+          `document.documentElement.setAttribute('data-theme','${THEME}');` +
+          `try{localStorage.setItem('ezz.theme','${THEME}')}catch(e){}` });
+        await sleep(400);
+      }
       try {
         const r = await S('Runtime.evaluate', { expression: MEASURE, returnByValue: true, awaitPromise: true });
         const data = r.result.value || { error: r.exceptionDetails };
@@ -211,7 +222,7 @@ const slug = (u) => u.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '_').r
         if (data.offScale && data.offScale.length) flags.push(`خارج-السلّم:${data.offScale.length}`);
         if (GATE && (data.overflowX || (data.targets && data.targets.small > 0) || (data.prose && data.prose.under16 > 0))) failures.push(`${url} @${w}`);
 
-        console.log(`${url} @${w}  hdr=${data.hdrH}  fonts=${Object.keys(data.fontSizes || {}).length}` +
+        console.log(`${url} @${w}${THEME ? ' [' + THEME + ']' : ''}  h=${data.scrollH}  hdr=${data.hdrH}  fonts=${Object.keys(data.fontSizes || {}).length}` +
           `  colors=${data.colorCount}  cfails=${data.contrast && data.contrast.fails}` +
           `  small=${data.targets && data.targets.small}` +
           (flags.length ? '  ⚠ ' + flags.join(' ') : ''));
