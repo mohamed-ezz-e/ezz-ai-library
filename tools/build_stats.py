@@ -178,7 +178,6 @@ def main(root):
         "verified": _ev['real'],
         "shallow": _ev['shallow'],
         "no_evidence": _ev['no-evidence'],
-        "tier_verified_legacy": tiers.get('verified', 0) + tiers.get('legal-library', 0),
         "checked": tiers.get('checked', 0),
         "pending_links": m.get('pending_links'),
         "link_works": link.get('works', 0),

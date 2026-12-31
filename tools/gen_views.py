@@ -89,7 +89,6 @@ def build_outputs(canon):
     cat_meta['verified'] = _ev['real']
     cat_meta['shallow'] = _ev['shallow']
     cat_meta['no_evidence'] = _ev['no-evidence']
-    cat_meta['tier_verified_legacy'] = tiers.get('verified', 0) + tiers.get('legal-library', 0)
     cat_meta['checked'] = tiers.get('checked', 0)
     statuses = collections.Counter(s.get('status') for s in cat_v['sections'])
     cat_meta['sections_live'] = statuses.get('live', 0)
