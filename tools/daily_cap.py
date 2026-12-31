@@ -12,7 +12,8 @@
 قاعدتان:
   1. السقف اليومي 25 سجلًا (DAILY_CAP). التجميع أخطر من النقص.
   2. كل سجل أُضيف من CUTOFF لازم يعدّي مراجعة حقيقية قبل النشر، وإثباتها ٤ حقول:
-       reviewed_by     اسم المراجع — ممنوع auto/bot/system/legacy-batch
+       reviewed_by     اسم شخص (≤٤ كلمات، حروف) — أي رقم أو agent/audit/batch/auto/bot
+                       أو كلمة دور (المنفّذ/مراجعة/إشراف) = مراجعة وهمية
        reviewed_at     تاريخ المراجعة (ISO) — مش قبل تاريخ الإضافة
        review_checks.source_opened    المراجع فتح المصدر نفسه
        review_checks.number_matched   الرقم/الاسم في المكتبة طابق اللي في المصدر
@@ -24,11 +25,41 @@
 import datetime
 import json
 import os
+import re
 import sys
 
 CUTOFF = "2026-12-25"
 DAILY_CAP = int(os.environ.get("DAILY_CAP", "25"))
 FAKE_NAMES = {"", "auto", "bot", "system", "legacy-batch", "n/a", "-", "unknown"}
+
+# (٣١ ديسمبر ٢٠٢٦) البوابة كانت بتقبل «androidworld9-27-2026-12-30» و
+# «daily-batch-2026-12-29» كأنهم مراجعين — فلترها كان بيمنع auto/bot/legacy-batch
+# بس. يعني ٧٥ سجل كانوا «مراجَعين» ومحدش فتح مصدرهم. القاعدة الجديدة (main):
+# أي اسم فيه رقم (تاريخ أو تسلسل)، أو agent/audit/batch/auto/bot، أو كلمة دور
+# زي «المنفّذ»/«مراجعة»/«إشراف» = مراجعة وهمية. والاسم المقبول: ≤٤ كلمات، حروف بس.
+BAD_WORDS = ('agent', 'audit', 'batch', 'auto', 'bot', 'system', 'script',
+             'import', 'legacy', 'daily', 'weekly', 'n/a', 'unknown')
+AR_ROLE = ('المنفّذ', 'مراجعة', 'إشراف', 'مشرف', 'آلي', 'تلقائي', 'دفعة', 'أتمتة')
+DIGIT = re.compile(r'[0-9\u0660-\u0669]')
+NAME_WORD = re.compile(r"^[A-Za-z\u0621-\u064A'\u2019-]+$")
+
+
+def fake_reviewer(by):
+    """اسم المراجع وهمي؟ (القاعدة مكتوبة فوق) — ترجّع True/False بس."""
+    s = (by or '').strip()
+    if not s or s.lower() in FAKE_NAMES:
+        return True
+    low = s.lower()
+    if any(w in low for w in BAD_WORDS):
+        return True
+    if any(w in s for w in AR_ROLE):
+        return True
+    if DIGIT.search(s):
+        return True
+    words = [w for w in re.split(r'\s+', s) if w]
+    if not words or len(words) > 4:
+        return True
+    return not all(NAME_WORD.match(w) for w in words)
 
 
 def today_cairo():
@@ -43,8 +74,8 @@ def check_record(rec):
     """يرجّع قائمة النواقص في إثبات المراجعة لسجل واحد."""
     miss = []
     by = (rec.get("reviewed_by") or "").strip()
-    if by.lower() in FAKE_NAMES:
-        miss.append("reviewed_by (اسم مراجع حقيقي)")
+    if fake_reviewer(by):
+        miss.append("reviewed_by (اسم مراجع حقيقي — «%s» مراجعة وهمية)" % (by or "فاضي"))
     at = (rec.get("reviewed_at") or "")[:10]
     if not at:
         miss.append("reviewed_at")
@@ -180,6 +211,13 @@ def selftest():
     assert any("number_matched" in m for m in bad["A-5"]), bad["A-5"]  # نص المراجعة مرفوض
     assert any("قبل" in m for m in bad["A-6"]), bad["A-6"]             # مراجعة قبل الإضافة مرفوضة
     assert "A-3" not in bad, bad                                       # القديم قبل القطع مش بيتحاسب
+    # (٣١ ديسمبر) المراجعين الوهميين اللي كانوا بيعدّوا
+    for fake in ('androidworld9-27-2026-12-30', 'daily-batch-2026-12-29',
+                 'audit-agent 2026-12-27', 'المنفّذ — مراجعة تحت إشراف المشرف العام',
+                 'محمد 2', 'محمد عمر خالد سيد حسن'):
+        assert fake_reviewer(fake), 'الفلتر قبِل مراجع وهمي: %s' % fake
+    for real in ('محمد', 'محمد عمر', 'Mohamed Omar', 'سارة'):
+        assert not fake_reviewer(real), 'الفلتر رفض اسم حقيقي: %s' % real
     # السقف
     many = {"entries": [{"eid": "C-%d" % i, "views": {"catalog": dict(ok)}} for i in range(DAILY_CAP + 1)]}
     added, _, _ = scan(many, today="2026-12-25")
