@@ -52,6 +52,17 @@ python3 tools/sync_lib_stats.py
 # شغّل المولّد، الصفحة تفضل بالنص القديم على اللايف (حصل ٢٩ ديسمبر مع
 # AI-0056/AI-0063: الداتا اتحدّثت والصفحة فضلت «مجانًا تمامًا»).
 python3 tools/record_page_generator.py
+# صفحات السجلات /r/ بتتولّد بقالب من غير القشرة (brand3 · i18n · ezzbot · CSP ·
+# og:image). الـchain بيلحق يضيفهم بعد المولّد، لكن مسار النشر كان بيشغّل
+# المولّد وبس — فالنشر كان بياخد نسخة المولّد ويرمي شغل الطبقات: ١٣٨٨ صفحة
+# سجل من غير هوية ولا CSP ولا صورة مشاركة (٣١ ديسمبر ٢٠٢٦).
+python3 tools/apply_brand3.py .
+python3 tools/apply_i18n.py .
+python3 tools/apply_ezzbot.py .
+python3 tools/gen_og.py
+python3 tools/brand_meta.py
+python3 tools/add_csp.py .
+gate "قشرة السجلات" python3 tools/check_record_shell.py .
 # بوابة هوية المكتبات الـ١٧: شل + هيرو + هيدر + رقمين مطابقين للكروت.
 # أول بوابة: أي سكربت بيستخدم اسم مش معرّف هيفشل وقت التشغيل. الدرس (٢٩ ديسمبر):
 # _log استخدم ROOT مش معرّف -> NameError بعد إرسال البوست وقبل حفظ الحالة ->
