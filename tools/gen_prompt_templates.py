@@ -44,6 +44,10 @@ button{background:var(--gold);color:#1A1206;border:0;border-radius:9px;padding:8
 button.done{background:#2F6B4F;color:#fff}
 .note{background:rgba(200,164,92,.1);border-right:3px solid var(--gold);border-radius:10px;padding:14px;margin:22px 0}
 .note b{color:var(--gold)}
+/* (٣١ ديسمبر) السكيب-لينك كان بلا تنسيق في الصفحة دي، فبياخد أزرق المتصفح
+   (rgb(0,0,238)) على خلفية #0A1A33 = تباين 1.85:1. نفس تنسيق style.css. */
+.skip{position:absolute;inset-inline-start:1rem;top:-60px;background:var(--gold);color:#0A1A33;padding:8px 16px;z-index:99;border-radius:0 0 8px 8px;font-weight:800;text-decoration:none}
+.skip:focus{top:0;outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>

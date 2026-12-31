@@ -89,9 +89,29 @@ export async function onRequestPost({ request, env }) {
   // وأي بريد تواصل على قناة @Ezz_library العامة — يعني بيانات زائر على قناة
   // مفتوحة، ومحدش طلب ده. البلاغ بيتخزن في KV وبس، والقراءة من صفحة إدارة
   // محمية. لو رجع إشعار يومًا، لازم يكون لشات خاص، مش للقناة.
-  const notified = false;
+  // (٣١ ديسمبر، main) الإشعار رجع — بشرطين أمان:
+  //   ١) شات **خاص** بس (`chat_id` رقمي). `@Ezz_library` قناة عامة، والإرسال
+  //      عليها كان بينشر بيانات زائر — ممنوع يرجع كده.
+  //   ٢) نص الإشعار = رقم البلاغ ونوعه والصفحة **بس**. مفيش `note` ولا `contact`
+  //      ولا بريد — بيانات الزائر ما تطلعش من KV.
+  let notified = false;
+  const chatId = String(env.TELEGRAM_CHAT_ID || '').trim();
+  const botToken = String(env.TELEGRAM_BOT_TOKEN || '').trim();
+  const isPrivateChat = /^-?[0-9]+$/.test(chatId);
+  if (botToken && isPrivateChat) {
+    try {
+      const msg = 'بلاغ جديد · ' + id + ' · ' + type + (rec.page ? ' · ' + rec.page : '');
+      const tg = await fetch('https://api.telegram.org/bot' + botToken + '/sendMessage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text: msg, disable_web_page_preview: true })
+      });
+      notified = tg.ok;
+    } catch (e) { notified = false; }
+  }
 
-  if (!stored && !notified) return json({ error: 'delivery_failed' }, 502);
+  // الحفظ شرط النجاح — الإشعار مش شرط. بلاغ محفوظ ومحدش عرف بيه أفضل من بلاغ ضايع.
+  if (!stored) return json({ error: 'delivery_failed' }, 502);
   return json({ ok: true, stored, notified, id }, 200);
 }
 

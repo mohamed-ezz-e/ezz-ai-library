@@ -202,7 +202,9 @@ def selftest():
         '<urlset><url><loc>%scatalog/s/law.html</loc></url></urlset>' % base)
     open(os.path.join(root, "catalog/s/law.html"), "w", encoding="utf-8").write(
         '<link rel="canonical" href="%scatalog/s/law.html"><article class="src">1</article><article class="src">2</article>' % base)
-    open(os.path.join(root, "index.html"), "w", encoding="utf-8").write("<b>16 مكتبة متخصصة 944 مورد</b>")
+    open(os.path.join(root, "index.html"), "w", encoding="utf-8").write(
+        "<head><meta name=\"google-site-verification\" content=\"yibfWne30Q5DrHbci09kdoV4YGWgtyWUZKUuuwLeujA\" /></head>"
+        "<b>16 مكتبة متخصصة 944 مورد</b>")
     fails, notes = check(root)
     assert not fails, "الاختبار الإيجابي فشل: %s" % fails
     # اختبار سلبي: canonical مختلف
