@@ -37,6 +37,14 @@ CUTOFF = "2026-12-25"
 # (رابط بيرجع 200 ونطاقه نطاق المصدر نفسه). والسجلات القديمة اللي بلا إثبات
 # بتتعلّم legacy — غير مراجعة، وبتفضل متعدودة. العدّاد ما بيكدبش.
 LEGACY_BEFORE = "2026-12-31"
+
+# (٣١ ديسمبر ٢٠٢٦) main: البوابة كانت بتقبل «الدليل» حتى لو هو نفس رابط
+# المصدر أو جذر الموقع — ٩٥ سجل عدّوا بدليل شكلي. القاعدة الجديدة:
+#   • سجل جديد (اتضاف من REAL_FROM): دليل حقيقي بس — لا نفس رابط المصدر، ولا جذر نطاق.
+#   • السجلات القديمة: تفضل متحسبة في عدّاد «دليل شكلي» لحد SHALLOW_GRACE_DAYS
+#     من تاريخ مراجعتها، وبعدها تتطلب دليل حقيقي وإلا ترجع غير متحققة.
+REAL_FROM = "2027-01-01"
+SHALLOW_GRACE_DAYS = 14
 AUTO_WORDS = ('agent', 'audit', 'batch', 'auto', 'bot', 'system', 'script',
               'import', 'legacy', 'daily', 'weekly')
 DAILY_CAP = int(os.environ.get("DAILY_CAP", "25"))
@@ -137,13 +145,53 @@ def browser_ok(rec, url, today=None):
     return today <= rd
 
 
-def evidence_state(rec, checks, net=True):
-    """(ok, reason) — دليل المراجعة: موجود، بيرجع 200، ونطاقه نطاق المصدر."""
+def _norm(u):
+    return (u or "").strip().rstrip("/")
+
+
+def _is_root(u):
+    """جذر نطاق؟ (مسار فاضي أو / وبلا استعلام) — دليل ضعيف."""
+    try:
+        p = urlsplit(u)
+    except Exception:
+        return False
+    return p.path in ("", "/") and not p.query
+
+
+def has_browser_trace(rec, checks):
+    """أثر متصفح كامل: علَم + عنوان + مقتطف نص. من غيره الدليل «شكلي»."""
+    return (rec.get("evidence_browser") is True
+            and bool((rec.get("evidence_title") or "").strip())
+            and bool((rec.get("evidence_excerpt") or checks.get("evidence_excerpt") or "").strip()))
+
+
+def _classify(rec, url, src, checks=None):
+    """real لو الدليل مختلف عن المصدر ومش جذر، أو = المصدر ومعاه أثر متصفح كامل."""
+    same = (_norm(url) == _norm(src)) or _is_root(url)
+    if not same:
+        return "real", "ok"
+    if has_browser_trace(rec, checks or {}):
+        return "real", "ok (نفس المصدر + أثر متصفح: عنوان ومقتطف)"
+    return "shallow", "دليل شكلي (نفس المصدر أو جذر النطاق، وبلا أثر متصفح كامل)"
+
+
+def evidence_kind(rec, checks, net=True):
+    """(kind, reason) — kind: real | shallow | none.
+
+    real    = صفحة محددة غير المصدر نفسه، أو نسخة أرشيف من نفس النطاق.
+    shallow = نفس رابط المصدر، أو جذر نطاق.
+    none    = مفيش دليل، أو نطاق غريب، أو مش راجع.
+    """
+    kind, reason = _evidence_base(rec, checks, net)
+    return kind, reason
+
+
+def _evidence_base(rec, checks, net=True):
     url = (checks.get("evidence_url") or "").strip()
     if not url:
-        return False, "مفيش evidence_url"
+        return "none", "مفيش evidence_url"
     if not url.startswith(("http://", "https://")):
-        return False, "evidence_url مش رابط http"
+        return "none", "evidence_url مش رابط http"
     src = rec.get("u") or rec.get("source_url") or ""
     # نسخة Wayback مقبولة كدليل **بس** لو الصفحة المؤرشفة نفس نطاق المصدر:
     # https://web.archive.org/web/<ts>/https://<source-host>/...
@@ -153,25 +201,57 @@ def evidence_state(rec, checks, net=True):
         if inner.startswith(("http://", "https://")) and _same_site(inner, src):
             pass  # دليل مؤرشف من نفس المصدر — مقبول
         else:
-            return False, "نسخة الأرشيف مش من نطاق المصدر (%s)" % _host(src)
+            return "none", "نسخة الأرشيف مش من نطاق المصدر (%s)" % _host(src)
     elif src and not _same_site(url, src):
-        return False, "نطاق الدليل (%s) مش نطاق المصدر (%s)" % (_host(url), _host(src))
+        return "none", "نطاق الدليل (%s) مش نطاق المصدر (%s)" % (_host(url), _host(src))
     if not net:
-        return True, "ok (بلا شبكة)"
+        k, why = _classify(rec, url, src, checks)
+        return k, why + " (بلا شبكة)"
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "ezz-library-daily-cap/1.0"})
         with urllib.request.urlopen(req, timeout=8) as r:
             if getattr(r, "status", 200) != 200:
-                return False, "الدليل رجع %s" % r.status
+                return "none", "الدليل رجع %s" % r.status
     except urllib.error.HTTPError as e:
         if e.code in BROWSER_CODES and browser_ok(rec, url):
-            return True, "ok (مقروء بمتصفح — %s للروبوت)" % e.code
-        return False, "الدليل رجع %s" % e.code
+            k, why = _classify(rec, url, src, checks)
+            return k, why + " · مقروء بمتصفح (%s للروبوت)" % e.code
+        return "none", "الدليل رجع %s" % e.code
     except Exception as e:
         if browser_ok(rec, url):
-            return True, "ok (مقروء بمتصفح — %s)" % type(e).__name__
-        return False, "الدليل مش راجع (%s)" % type(e).__name__
-    return True, "ok"
+            k, why = _classify(rec, url, src, checks)
+            return k, why + " · مقروء بمتصفح (%s)" % type(e).__name__
+        return "none", "الدليل مش راجع (%s)" % type(e).__name__
+    return _classify(rec, url, src, checks)
+
+
+def _d(iso):
+    try:
+        return datetime.date.fromisoformat((iso or "")[:10])
+    except Exception:
+        return None
+
+
+def shallow_allowed(rec, today=None):
+    """الدليل الشكلي مسموح للسجلات القديمة لحد SHALLOW_GRACE_DAYS من مراجعتها."""
+    today = _d(today) or _d(today_cairo())
+    added = _d(_added(rec))
+    if added and added >= _d(REAL_FROM):
+        return False
+    rev = _d((rec.get("reviewed_at") or "")[:10])
+    if not rev:
+        return False
+    return (today - rev).days <= SHALLOW_GRACE_DAYS
+
+
+def evidence_class(rec, net=True):
+    """'human' | 'real' | 'shallow' | 'none' — تصنيف إثبات المراجعة لسجل واحد."""
+    by = (rec.get("reviewed_by") or "").strip()
+    checks = rec.get("review_checks") or {}
+    if not fake_reviewer(by):
+        return "human"
+    kind, _ = evidence_kind(rec, checks, net=net)
+    return kind
 
 
 def check_record(rec, net=True):
@@ -180,10 +260,15 @@ def check_record(rec, net=True):
     checks0 = rec.get("review_checks") or {}
     by = (rec.get("reviewed_by") or "").strip()
     if fake_reviewer(by):
-        # مراجع آلي: مقبول **بس** بدليل مراجعة صالح. غير كده وهمي زي الأول.
-        ok, why = evidence_state(rec, checks0, net=net)
-        if not ok:
-            miss.append("reviewed_by (اسم مراجع حقيقي، أو مراجع آلي بدليل — «%s»: %s)"
+        # مراجع آلي: مقبول بدليل **حقيقي**، أو بدليل شكلي لو السجل قديم ولسه
+        # في مهلة إعادة الفحص. غير كده وهمي.
+        kind, why = evidence_kind(rec, checks0, net=net)
+        if kind == "real":
+            pass
+        elif kind == "shallow" and shallow_allowed(rec):
+            pass
+        else:
+            miss.append("reviewed_by (اسم مراجع حقيقي، أو مراجع آلي بدليل حقيقي — «%s»: %s)"
                         % (by or "فاضي", why))
     at = (rec.get("reviewed_at") or "")[:10]
     if not at:
@@ -200,7 +285,7 @@ def check_record(rec, net=True):
 
 def scan(canon, today=None):
     today = today or today_cairo()
-    added_today, unreviewed = [], []
+    added_today, unreviewed, reviewed = [], [], []
     for e in canon.get("entries", []):
         rec = e.get("views", {}).get("catalog")
         if not rec:
@@ -213,6 +298,10 @@ def scan(canon, today=None):
             if miss:
                 kind = "legacy" if (added and added < LEGACY_BEFORE) else "new"
                 unreviewed.append((e.get("eid"), rec.get("name") or rec.get("en"), miss, kind))
+            else:
+                cls = evidence_class(rec, net=False)
+                reviewed.append((e.get("eid"), rec.get("name") or rec.get("en"), cls))
+    scan.reviewed = reviewed
     return added_today, unreviewed, today
 
 
@@ -301,8 +390,13 @@ def main(root, argv):
     print("متحقق بمتصفح حقيقي — مش آليًا (موقع بيحجب الروبوت): %d" % len(browser))
     for eid, rc in browser:
         print("  👁 %s · إعادة فحص بحلول %s" % (eid, rc or "—"))
-    print("سجلات من القطع %s بلا مراجعة كاملة: %d (منهم %d legacy — غير مراجعة، مش مقفولة، و%d جديدة)"
-          % (CUTOFF, len(unreviewed), len(legacy), len(fresh)))
+    rev = getattr(scan, "reviewed", [])
+    real = [x for x in rev if x[2] in ("real", "human")]
+    shallow = [x for x in rev if x[2] == "shallow"]
+    print("متحقق بدليل حقيقي: %d" % len(real))
+    print("دليل شكلي (مقبول مؤقتًا، لازم ينزل): %d" % len(shallow))
+    print("غير متحقق: %d (منهم %d legacy · %d جديد)"
+          % (len(unreviewed), len(legacy), len(fresh)))
     for eid, name, miss, kind in unreviewed[:10]:
         print("  ✗ [%s]" % kind, eid, name, "— ناقص:", ", ".join(miss))
     over = len(added_today) > DAILY_CAP
