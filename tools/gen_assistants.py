@@ -237,7 +237,7 @@ def page(p, items):
     data = json.dumps(items, ensure_ascii=False).replace('</', '<\\/')
     greeting = GREETING.format(bot=esc(bot), sec=esc(sec))
     body = (
-        '<header class="hdr"><div class="wrap hdr-in"><a class="brand" href="../index.html" aria-label="مكتبة عز">'
+        '<header class="hdr"><div class="wrap hdr-in"><a class="brand" href="../index.html">'
         '<img src="../logo.svg" alt="" width="40" height="40"><span class="brand-t"><strong>مكتبة عز <span>الشاملة</span></strong>'
         '<small>%s</small></span></a></div></header>'
         '<section class="isl-hero" style="padding:38px 0 30px"><div class="wrap">'

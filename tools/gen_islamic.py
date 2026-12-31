@@ -128,7 +128,7 @@ def header(current='page'):
     links = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if c == 'page' and current == 'page' else '', t)
                     for h, t, c in NAV)
     return ('<header class="hdr"><div class="wrap hdr-in">'
-            '<a class="brand" href="../index.html" aria-label="مكتبة عز">'
+            '<a class="brand" href="../index.html">'
             '<img src="../logo.svg" alt="" width="40" height="40">'
             '<span class="brand-t"><strong>مكتبة عز <span>الشاملة</span></strong>'
             '<small>المكتبة الإسلامية</small></span></a>'

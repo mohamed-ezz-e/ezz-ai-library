@@ -29,7 +29,7 @@ NAV = [('../index.html','الرئيسية',''),('../latest.html','أحدث ال�
 def header():
     links = ''.join('<a href="%s">%s</a>' % (h, t) for h, t, _ in NAV)
     return ('<header class="hdr"><div class="wrap hdr-in">'
-            '<a class="brand" href="../index.html" aria-label="مكتبة عز">'
+            '<a class="brand" href="../index.html">'
             '<img src="../logo.svg" alt="" width="40" height="40">'
             '<span class="brand-t"><strong>مكتبة عز <span>الشاملة</span></strong>'
             '<small>دليل الخدمات اليومية</small></span></a>'

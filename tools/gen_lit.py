@@ -161,7 +161,7 @@ def nav(path, cur, up='../'):
     links = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if k == cur else '', t) for h, t, k in items)
     return """<a class="skip" href="#main">تخطي إلى المحتوى</a>
 <header class="hdr"><div class="wrap hdr-in">
-  <a class="brand" href="%sindex.html" aria-label="مكتبة عز"><img src="%slogo.svg" alt="" width="40" height="40">
+  <a class="brand" href="%sindex.html"><img src="%slogo.svg" alt="" width="40" height="40">
     <span class="brand-t"><strong>مكتبة عز <span>الشاملة</span></strong><small>مكتبة الأدب والفكر والثقافة والإبداع</small></span></a>
   <nav class="nav" aria-label="التنقل">%s</nav>
 </div></header>""" % (up, up, links)

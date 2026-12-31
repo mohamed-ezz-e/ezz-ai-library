@@ -74,7 +74,7 @@ html[data-hc="1"]{--tm-working:#8CFFBE;--tm-partial:#FFE08A;--tm-missing:#FFB3AD
 <a class="skip" href="#main">تخطي إلى المحتوى</a>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="index.html" aria-label="مكتبة عز للذكاء الاصطناعي">
+    <a class="brand" href="index.html">
       <img src="logo.svg" alt="" width="42" height="42">
       <span class="brand-t"><strong>مكتبة عز</strong><small>للذكاء الاصطناعي</small></span>
     </a>
