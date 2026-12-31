@@ -201,6 +201,17 @@ const slug = (u) => u.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '_').r
       await S('Page.navigate', { url: withNocount(url) });
       await Promise.race([loaded, sleep(15000)]);
       await sleep(700);
+      // (٣١ ديسمبر) القياس كان بيقيس قبل ما الـCSS يتحمّل: نفس الصفحة طلعت
+      // «٤١٢ عنصر <٤٤px و٦٢ فشل تباين» مرة، وصفر مرة تانية. بنستنى لحد ما
+      // الورقة الخارجية تتحمّل فعلًا + الخطوط، وبعدها بنقيس.
+      for (let i = 0; i < 25; i++) {
+        const ready = await S('Runtime.evaluate', { expression:
+          `(function(){var ok=false;try{for (var k=0;k<document.styleSheets.length;k++){var ss=document.styleSheets[k];if(ss.href&&ss.cssRules&&ss.cssRules.length>5){ok=true;break;}}}catch(e){}
+           var b=getComputedStyle(document.body);var styled=b.fontFamily&&b.fontFamily!=='Times New Roman'&&b.backgroundColor!=='rgba(0, 0, 0, 0)';
+           return (ok&&styled&&document.fonts.status==='loaded')?1:0;})()`, returnByValue: true });
+        if (ready && ready.result && ready.result.value === 1) break;
+        await sleep(200);
+      }
       if (THEME) {
         await S('Runtime.evaluate', { expression:
           `document.documentElement.setAttribute('data-theme','${THEME}');` +
