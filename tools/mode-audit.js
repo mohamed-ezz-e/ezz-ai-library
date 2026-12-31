@@ -4,6 +4,9 @@ const argv=process.argv.slice(2);const arg=(n,d)=>{const i=argv.indexOf('--'+n);
 const PORT=Number(process.env.CDP_PORT||9391);
 const BASE=(arg('base','https://ezz-library.pages.dev')).replace(/\/$/,'');
 const MODE=arg('mode','hc'), MIN=Number(arg('min',7));
+// (١ يناير ٢٠٢٧، main) سقف واحد كان بيخلط «فاشل حسب المعيار» بـ«ناجح بس مش مريح».
+// fail = أقل من AA (4.5) وده اللي يوقف · warn = 4.5 لحد السقف الأعلى · pass = فوقه.
+const FAIL_BELOW=Number(arg('fail-below',4.5));
 const WIDTHS=(arg('widths','390,1200')).split(',').map(Number);
 const PAGES=fs.readFileSync(arg('pages','/workspace/monitor-pages.txt'),'utf8').split('\n').map(s=>s.trim()).filter(Boolean);
 
@@ -31,9 +34,10 @@ const JS=`(()=>{const rgb=s=>{const m=(s||'').match(/rgba?\\(([^)]+)\\)/);if(!m)
  const cr=(a,b)=>{const L1=lum(a),L2=lum(b),hi=Math.max(L1,L2),lo=Math.min(L1,L2);return +((hi+0.05)/(lo+0.05)).toFixed(2)};
  const vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'};
  const bgOf=el=>{let n=el;while(n&&n!==document.documentElement){const st=getComputedStyle(n);if(st.backgroundImage&&st.backgroundImage!=='none')return null;const c=rgb(st.backgroundColor);if(c&&c.a>0.5)return c;n=n.parentElement}const b=rgb(getComputedStyle(document.body).backgroundColor);return b&&b.a>0.5?b:{r:255,g:255,b:255}};
- const out=[];document.querySelectorAll('body *').forEach(e=>{if(e.children.length)return;const t=(e.textContent||'').trim();if(!t)return;if(!vis(e))return;const s=getComputedStyle(e);const fg=rgb(s.color);const bg=bgOf(e);if(!fg||!bg)return;const v=cr(fg,bg);if(v<${MIN})out.push({t:t.slice(0,24),cls:(e.className||'').toString().slice(0,24),fs:s.fontSize,fg:s.color,bg:'rgb('+bg.r+','+bg.g+','+bg.b+')',r:v})});
- const ph=[];document.querySelectorAll('input,textarea').forEach(e=>{if(!vis(e))return;const st=getComputedStyle(e,'::placeholder');const fg=rgb(st.color);const bg=bgOf(e);if(!fg||!bg)return;const v=cr(fg,bg);if(v<${MIN})ph.push({ph:true,t:(e.placeholder||'').slice(0,20),fg:st.color,bg:'rgb('+bg.r+','+bg.g+','+bg.b+')',r:v})});
- return JSON.stringify({fails:out.length+ph.length,items:out.slice(0,6),placeholders:ph.slice(0,3),bodyBg:getComputedStyle(document.body).backgroundColor})})()`;
+ const out=[];document.querySelectorAll('body *').forEach(e=>{if(e.children.length)return;const t=(e.textContent||'').trim();if(!t)return;if(!vis(e))return;const s=getComputedStyle(e);const fg=rgb(s.color);const bg=bgOf(e);if(!fg||!bg)return;const v=cr(fg,bg);if(v<${MIN})out.push({t:t.slice(0,24),cls:(e.className||'').toString().slice(0,24),fs:s.fontSize,fg:s.color,bg:'rgb('+bg.r+','+bg.g+','+bg.b+')',r:v,level:v<${FAIL_BELOW}?'fail':'warn'})});
+ const ph=[];document.querySelectorAll('input,textarea').forEach(e=>{if(!vis(e))return;const st=getComputedStyle(e,'::placeholder');const fg=rgb(st.color);const bg=bgOf(e);if(!fg||!bg)return;const v=cr(fg,bg);if(v<${MIN})ph.push({ph:true,t:(e.placeholder||'').slice(0,20),fg:st.color,bg:'rgb('+bg.r+','+bg.g+','+bg.b+')',r:v,level:v<${FAIL_BELOW}?'fail':'warn'})});
+ const all=out.concat(ph);const f=all.filter(x=>x.level==='fail').length;
+ return JSON.stringify({fails:f,warns:all.length-f,items:out.slice(0,6),placeholders:ph.slice(0,3),bodyBg:getComputedStyle(document.body).backgroundColor})})()`;
 (async()=>{
  const ch=spawn('/usr/bin/google-chrome',['--headless=new',`--remote-debugging-port=${PORT}`,'--disable-gpu','--no-sandbox','--hide-scrollbars',`--user-data-dir=/tmp/m${PORT}-${Date.now()}`,'about:blank'],{stdio:'ignore'});
  let v=null;for(let i=0;i<60;i++){try{v=await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json();break}catch(e){await sleep(250)}}
@@ -63,11 +67,12 @@ const JS=`(()=>{const rgb=s=>{const m=(s||'').match(/rgba?\\(([^)]+)\\)/);if(!m)
    let d={};try{d=JSON.parse(r.result.value)}catch(e){d={error:r.result.value}}
    console.log(`${pg} @${w} [${MODE}] fails=${d.fails} bg=${d.bodyBg}`+(d.items&&d.items.length?'\n   '+d.items.map(i=>`${i.cls||i.t} ${i.fs} ${i.fg}→${i.bg} ${i.r}:1`).join('\n   '):''));
    if(d.placeholders&&d.placeholders.length)console.log('   placeholder: '+d.placeholders.map(x=>`${x.t} ${x.fg}→${x.bg} ${x.r}:1`).join(' | '));
-   results.push({page:pg,width:w,mode:MODE,fails:(typeof d.fails==='number'?d.fails:null),bg:d.bodyBg||null,items:(d.items||[]).slice(0,6)});
+   results.push({page:pg,width:w,mode:MODE,fails:(typeof d.fails==='number'?d.fails:null),warns:(typeof d.warns==='number'?d.warns:null),bg:d.bodyBg||null,items:(d.items||[]).slice(0,6)});
    if(w===390){const shot=await S('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`/tmp/modeshots/${slug(url)}__${MODE}__${w}.png`,Buffer.from(shot.data,'base64'))}
   }}
  done=true;flush(false);
  const partial=measured()<TOTAL;
- console.log(`SUMMARY mode=${MODE} measured=${measured()}/${TOTAL} partial=${partial?'yes':'no'} recent_pages=${PAGES.filter(p=>RECENT.has(pgFile(p))).length}`);
+ const fails=results.reduce((a,r)=>a+(r.fails||0),0), warns=results.reduce((a,r)=>a+(r.warns||0),0);
+ console.log(`SUMMARY mode=${MODE} measured=${measured()}/${TOTAL} partial=${partial?'yes':'no'} fail=${fails} warn=${warns} pass=${measured()-results.filter(r=>((r.fails||0)+(r.warns||0))>0).length} recent_pages=${PAGES.filter(p=>RECENT.has(pgFile(p))).length}`);
  ws.close();ch.kill('SIGKILL');process.exit(partial?3:0);
 })();
