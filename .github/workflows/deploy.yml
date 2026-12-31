@@ -62,3 +62,47 @@ jobs:
           done
           echo "::error::بعد ٥ دقايق اللايف لسه مش على $want (آخر بصمة: $live)"
           exit 1
+
+  # (٣١ ديسمبر ٢٠٢٦) الـcron هو المسار الوحيد اللي بيوقّت السلوت، وGitHub
+  # بيأخّره ٢٨–٨٦ دقيقة — يعني بوست المكتبة بينزل متأخر ساعة أحيانًا. النشر
+  # بيحصل على كل push، فأي نشرة بتسأل «فيه سلوت مستحق؟» كمان.
+  # التكرار ممنوع بطريقتين: مجموعة concurrency مشتركة مع telegram-post.yml
+  # (المجموعات مشتركة على مستوى الريبو)، و`telegram_state: published` في
+  # data/post_queue.json — السكربت بياخد أقدم سلوت مستحق وبيعلّمه منشور.
+  post-slot:
+    needs: deploy
+    concurrency:
+      group: post-queue
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Post the due slot (لو فيه سلوت مستحق)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
+        run: python3 tools/telegram_publish.py --write --dry-run
+      - name: Commit the queue state
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "ezz-deploy-slot"
+          git config user.email "deploy-slot@users.noreply.github.com"
+          git add data/post_queue.json data/post_images.json facebook-feed.xml fb/ video/posted.json
+          if git diff --cached --quiet; then
+            echo "no state change - no commit"
+            exit 0
+          fi
+          git commit -m "chore(telegram): record the posted slot
+
+Owner: أتمتة
+Item: deploy slot publish" 
+          git push origin HEAD:main
