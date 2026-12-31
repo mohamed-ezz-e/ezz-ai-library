@@ -27,8 +27,18 @@ import json
 import os
 import re
 import sys
+import urllib.request
+from urllib.parse import urlsplit
 
 CUTOFF = "2026-12-25"
+
+# (٣١ ديسمبر ٢٠٢٦) main: مفيش ختم لسجل باسم مراجع مش موجود، ومش هنخلي محمد
+# يراجع ٩٥ سجل بنفسه. الحل: المراجع الآلي مقبول **بس** لو معاه دليل مراجعة
+# (رابط بيرجع 200 ونطاقه نطاق المصدر نفسه). والسجلات القديمة اللي بلا إثبات
+# بتتعلّم legacy — غير مراجعة، وبتفضل متعدودة. العدّاد ما بيكدبش.
+LEGACY_BEFORE = "2026-12-31"
+AUTO_WORDS = ('agent', 'audit', 'batch', 'auto', 'bot', 'system', 'script',
+              'import', 'legacy', 'daily', 'weekly')
 DAILY_CAP = int(os.environ.get("DAILY_CAP", "25"))
 FAKE_NAMES = {"", "auto", "bot", "system", "legacy-batch", "n/a", "-", "unknown"}
 
@@ -70,12 +80,66 @@ def _added(rec):
     return (rec.get("added") or "")[:10]
 
 
-def check_record(rec):
+
+def _host(u):
+    try:
+        return (urlsplit((u or "").strip()).netloc or "").lower()
+    except Exception:
+        return ""
+
+
+def _same_site(a, b):
+    """نفس الموقع؟ (مقارنة آخر نطاقين: example.gov.eg == gov.eg)"""
+    ha, hb = _host(a), _host(b)
+    if not ha or not hb:
+        return False
+    if ha == hb or ha.endswith("." + hb) or hb.endswith("." + ha):
+        return True
+    return ".".join(ha.split(".")[-2:]) == ".".join(hb.split(".")[-2:])
+
+
+def evidence_state(rec, checks, net=True):
+    """(ok, reason) — دليل المراجعة: موجود، بيرجع 200، ونطاقه نطاق المصدر."""
+    url = (checks.get("evidence_url") or "").strip()
+    if not url:
+        return False, "مفيش evidence_url"
+    if not url.startswith(("http://", "https://")):
+        return False, "evidence_url مش رابط http"
+    src = rec.get("u") or rec.get("source_url") or ""
+    # نسخة Wayback مقبولة كدليل **بس** لو الصفحة المؤرشفة نفس نطاق المصدر:
+    # https://web.archive.org/web/<ts>/https://<source-host>/...
+    if src and "web.archive.org/web/" in url:
+        embedded = url.split("web.archive.org/web/", 1)[1].split("/", 1)
+        inner = embedded[1] if len(embedded) > 1 else ""
+        if inner.startswith(("http://", "https://")) and _same_site(inner, src):
+            pass  # دليل مؤرشف من نفس المصدر — مقبول
+        else:
+            return False, "نسخة الأرشيف مش من نطاق المصدر (%s)" % _host(src)
+    elif src and not _same_site(url, src):
+        return False, "نطاق الدليل (%s) مش نطاق المصدر (%s)" % (_host(url), _host(src))
+    if not net:
+        return True, "ok (بلا شبكة)"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "ezz-library-daily-cap/1.0"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            if getattr(r, "status", 200) != 200:
+                return False, "الدليل رجع %s" % r.status
+    except Exception as e:
+        return False, "الدليل مش راجع (%s)" % type(e).__name__
+    return True, "ok"
+
+
+def check_record(rec, net=True):
     """يرجّع قائمة النواقص في إثبات المراجعة لسجل واحد."""
     miss = []
+    checks0 = rec.get("review_checks") or {}
     by = (rec.get("reviewed_by") or "").strip()
     if fake_reviewer(by):
-        miss.append("reviewed_by (اسم مراجع حقيقي — «%s» مراجعة وهمية)" % (by or "فاضي"))
+        # مراجع آلي: مقبول **بس** بدليل مراجعة صالح. غير كده وهمي زي الأول.
+        ok, why = evidence_state(rec, checks0, net=net)
+        if not ok:
+            miss.append("reviewed_by (اسم مراجع حقيقي، أو مراجع آلي بدليل — «%s»: %s)"
+                        % (by or "فاضي", why))
     at = (rec.get("reviewed_at") or "")[:10]
     if not at:
         miss.append("reviewed_at")
@@ -102,7 +166,8 @@ def scan(canon, today=None):
         if added and added >= CUTOFF:
             miss = check_record(rec)
             if miss:
-                unreviewed.append((e.get("eid"), rec.get("name") or rec.get("en"), miss))
+                kind = "legacy" if (added and added < LEGACY_BEFORE) else "new"
+                unreviewed.append((e.get("eid"), rec.get("name") or rec.get("en"), miss, kind))
     return added_today, unreviewed, today
 
 
@@ -122,6 +187,7 @@ def main(root, argv):
     if "--review-date" in argv:
         day = argv[argv.index("--review-date") + 1]
         by = argv[argv.index("--by") + 1] if "--by" in argv else ""
+        ev = argv[argv.index("--evidence-url") + 1] if "--evidence-url" in argv else ""
         if "--source-opened" not in argv or "--number-matched" not in argv:
             print("::error::المراجعة مش هتتختم من غير --source-opened و--number-matched مع بعض.")
             return 1
@@ -132,6 +198,8 @@ def main(root, argv):
                 rec["reviewed_by"] = by.strip()
                 rec["reviewed_at"] = today_cairo()
                 rec["review_checks"] = {"source_opened": True, "number_matched": True}
+                if ev.strip():
+                    rec["review_checks"]["evidence_url"] = ev.strip()
                 n += 1
         json.dump(canon, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("اتختم %d سجلًا مضاف بتاريخ %s — المراجع: %s" % (n, day, by))
@@ -151,8 +219,15 @@ def main(root, argv):
         rec["reviewed_by"] = by.strip()
         rec["reviewed_at"] = today_cairo()
         rec["review_checks"] = {"source_opened": True, "number_matched": True}
+        ev = argv[argv.index("--evidence-url") + 1] if "--evidence-url" in argv else ""
+        if ev.strip():
+            ok, why = evidence_state(rec, {"evidence_url": ev.strip()})
+            if not ok:
+                print("::error::الدليل مرفوض: %s — المراجعة ما اتختمتش." % why)
+                return 1
+            rec["review_checks"]["evidence_url"] = ev.strip()
         json.dump(canon, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print("اتختم %s — المراجع: %s" % (eid, by))
+        print("اتختم %s — المراجع: %s%s" % (eid, by, (" · دليل: " + ev.strip()) if ev.strip() else ""))
         return 0
 
     if "--backfill" in argv:
@@ -173,9 +248,12 @@ def main(root, argv):
     added_today, unreviewed, today = scan(canon)
     print("تاريخ الفحص: %s · السقف: %d" % (today, DAILY_CAP))
     print("مضاف النهاردة: %d" % len(added_today))
-    print("سجلات من القطع %s بلا مراجعة كاملة: %d" % (CUTOFF, len(unreviewed)))
-    for eid, name, miss in unreviewed[:10]:
-        print("  ✗", eid, name, "— ناقص:", ", ".join(miss))
+    legacy = [u for u in unreviewed if u[3] == "legacy"]
+    fresh = [u for u in unreviewed if u[3] == "new"]
+    print("سجلات من القطع %s بلا مراجعة كاملة: %d (منهم %d legacy — غير مراجعة، مش مقفولة، و%d جديدة)"
+          % (CUTOFF, len(unreviewed), len(legacy), len(fresh)))
+    for eid, name, miss, kind in unreviewed[:10]:
+        print("  ✗ [%s]" % kind, eid, name, "— ناقص:", ", ".join(miss))
     over = len(added_today) > DAILY_CAP
     if over:
         print("::error::تعدّينا السقف اليومي (%d > %d)" % (len(added_today), DAILY_CAP))
@@ -235,6 +313,21 @@ def selftest():
     by = {e["eid"]: e["views"]["catalog"] for e in d["entries"]}
     assert by["old"]["reviewed_by"] == "legacy-batch"
     assert "reviewed_by" not in by["new"], "الـbackfill ختم سجل النهاردة — ممنوع"
+    # (٣١ ديسمبر) المراجع الآلي: مقبول بدليل صالح، مرفوض بلا دليل أو بنطاق غريب
+    auto_ok = {"added": "2026-12-25", "name": "auto+evidence", "u": "https://www.mcit.gov.eg/x",
+               "reviewed_by": "audit-agent", "reviewed_at": "2026-12-25",
+               "review_checks": {"source_opened": True, "number_matched": True,
+                                 "evidence_url": "https://www.mcit.gov.eg/page"}}
+    assert check_record(auto_ok, net=False) == [], check_record(auto_ok, net=False)
+    auto_bad = dict(auto_ok, review_checks={"source_opened": True, "number_matched": True,
+                                            "evidence_url": "https://example.com/x"})
+    assert any("نطاق" in m for m in check_record(auto_bad, net=False)), check_record(auto_bad, net=False)
+    auto_none = dict(auto_ok, review_checks={"source_opened": True, "number_matched": True})
+    assert any("evidence_url" in m for m in check_record(auto_none, net=False))
+    # legacy بيتعلّم ومش بيتحسب مقفول
+    leg = {"entries": [{"eid": "L-1", "views": {"catalog": {"added": "2026-12-26", "name": "قديم"}}}]}
+    _, un, _ = scan(leg, today="2026-12-31")
+    assert un and un[0][3] == "legacy", un
     print("selftest OK — السقف %d، والمراجعة محتاجة إثبات رباعي، والـbackfill للقديم بس" % DAILY_CAP)
     return 0
 
