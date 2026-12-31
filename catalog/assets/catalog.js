@@ -80,6 +80,11 @@ var ROOT = document.body.getAttribute('data-root') || '.';
       var up=function(){qi.placeholder=mm.matches?'ابحث في الأقسام…':'ابحث في كل الأقسام: أداة، منحة، تشريع، خدمة…';};
       up(); if(mm.addEventListener) mm.addEventListener('change',up);}
     var g=el('secgrid'); if(!g) return;
+    /* (٣١ ديسمبر ٢٠٢٦) الكروت بقت في الـHTML وقت البناء (tools/prerender_lists.py)،
+       فمش بنعيد رسمها هنا: إعادة الرسم بعد التحميل كانت بتزوّد CLS على /catalog/
+       لـ٠٫٣٣٣ (الميزانية ٠٫١) لأن المحتوى كله كان بينزلق. لو الحاوية فيها محتوى
+       أصلًا، اللي في الـHTML هو الصح — بنكمل للجزء اللي بيعمل jumpHash بس. */
+    var prerendered = g.children.length > 0;
     function secCard(x){
       var st=STATUS[x.status];
       var sub = x.count? ('<span class="cnt">'+fmt(x.count)+'</span> مصدرًا') : 'لا مصادر منشورة';
@@ -92,7 +97,9 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     }
     var P=(s.pillars||[]);
     var byNum={}; DATA.sections.forEach(function(x){byNum[x.n]=x;});
-    if(!P.length){ g.innerHTML=DATA.sections.map(secCard).join(''); return; }
+    if(prerendered){ /* مفيش رسم — الكروت موجودة */ }
+    else if(!P.length){ g.innerHTML=DATA.sections.map(secCard).join(''); return; }
+    if(!prerendered){
     g.className='pillarwrap';
     g.innerHTML=P.map(function(p){
       var tot=0, n=0;
@@ -102,6 +109,7 @@ var ROOT = document.body.getAttribute('data-root') || '.';
         +'<span class="pillar-meta">'+fmt(n)+' أقسام · '+fmt(tot)+' مصدرًا</span></div>'
         +'<div class="secgrid">'+cards+'</div></div>';
     }).join('');
+    }
     function jumpHash(){
       var h=(location.hash||'').slice(1); if(!h) return;
       var t=document.getElementById(h); if(t){t.scrollIntoView({block:'start',behavior:'instant'});}

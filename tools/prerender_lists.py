@@ -235,6 +235,50 @@ def scrub_meta_codes(text):
     return META_RE.sub(fix, text)
 
 
+STATUS = {'live': ('متاح', 'pill-live'),
+          'partial': ('روابط مفحوصة فقط', 'pill-partial'),
+          'empty': ('قيد التعبئة', 'pill-empty')}
+
+
+def sec_card(sec):
+    """نفس كارت القسم اللي catalog.js بيرسمه — بس في الـHTML وقت البناء.
+
+    السبب (٣١ ديسمبر ٢٠٢٦): /catalog/ كانت بتفتح بـ٢٦ قسم فاضي، والجافاسكريبت
+    بيرسمهم بعد التحميل، فكل حاجة تحتهم بتنزلق — CLS ٠٫٣٣٣ (الميزانية ٠٫١).
+    الكروت في الـHTML = مفيش إزاحة، والزائر اللي من غير JS يشوف الأقسام كمان.
+    """
+    st = STATUS.get(sec.get('status') or '', ('', 'pill-partial'))
+    count = sec.get('count') or 0
+    foot = ('<span class="cnt">%s</span> مصدرًا' % ar_num(count)) if count else 'لا مصادر منشورة'
+    return ('<a class="sec-card" href="s/%s.html"><span class="num">%s</span>'
+            '<h3>%s</h3><p>%s</p><div class="foot">%s<span class="sep">·</span>'
+            '<span class="pill %s">%s</span></div></a>'
+            % (esc(sec.get('slug') or ''), ar_num(sec.get('n') or 0), esc(sec.get('title') or ''),
+               esc(sec.get('desc') or ''), foot, st[1], esc(st[0])))
+
+
+def ar_num(n):
+    return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+
+
+def process_catalog_home(root, write=True):
+    """كروت الأقسام في /catalog/ نفسها، بدل ما تترسم بعد التحميل."""
+    page = os.path.join(root, 'catalog', 'index.html')
+    if not os.path.exists(page):
+        return 0
+    cat = load(os.path.join(root, CATALOG))
+    cards = ''.join(sec_card(s) for s in cat.get('sections') or [])
+    if not cards:
+        return 0
+    html_text = open(page, encoding='utf-8').read()
+    new = fill(html_text, r'<div class="secgrid" id="secgrid">', [cards])
+    if new is None or new == html_text:
+        return 0
+    if write:
+        open(page, 'w', encoding='utf-8').write(new)
+    return len(cat.get('sections') or [])
+
+
 def process_catalog(root):
     try:
         cat = load(os.path.join(root, CATALOG))
@@ -295,6 +339,8 @@ def main(argv):
     check = '--check' in argv
     root = next((a for a in argv[1:] if not a.startswith('--')), '.')
     os.chdir(root)
+    # كروت الأقسام في /catalog/ نفسها — نفس فكرة صفحات القوائم: المحتوى في الـHTML.
+    home = process_catalog_home('.', write=not check)
     if check:
         # a dry run: everything must already be in place
         before = {}
@@ -303,6 +349,8 @@ def main(argv):
         written_c, prob_c = process_catalog_dry()
         written_l, prob_l = process_library_dry()
         bad = written_c + written_l
+        if home:
+            bad = bad + ['catalog/index.html (كروت الأقسام مش في الـHTML)']
         if bad:
             print('FAIL  %d list page(s) carry no cards in their HTML: %s' % (len(bad), ', '.join(bad[:6])))
             return 1
@@ -311,6 +359,8 @@ def main(argv):
     wc, pc = process_catalog('.')
     wl, pl = process_library('.')
     print('prerendered %d catalog page(s) and %d library page(s)' % (wc, wl))
+    if home:
+        print('catalog home: %d بطاقة قسم اتكتبت في الـHTML' % home)
     for p in (pc + pl)[:8]:
         print('  no cards written for', p)
     return 0
