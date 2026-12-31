@@ -10,3 +10,4 @@ manual post trigger 10 — 14:32:10Z
 slot-watch 2026-12-31T06:26:02Z — 1 due: ezz-0800-2026-12-31
 manual post trigger 7 — 2026-12-31T08:28Z (slot 08:00 blocked by the download-stamp gate; fixed in 11152a8)
 slot-watch 2026-12-31T09:37:48Z — 1 due: ezz-tg-lib-2of5-2026-12-31
+slot-watch 2026-12-31T10:26:00Z — trigger for due telegram slot (cron not firing)
