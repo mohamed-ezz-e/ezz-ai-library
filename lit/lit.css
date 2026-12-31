@@ -107,6 +107,3 @@ html[data-theme="dark"] .ai-mode{background:var(--bg-surface);color:var(--c-ink-
 html[data-theme="dark"] .gloss dd,html[data-theme="dark"] .ai-rules{color:var(--c-ink-200)}
 
 body[data-page="lit"] .copy,body[data-page="lit"] .copy span{color:var(--c-ink-300)}
-
-/* === باتش 2026-12-31-lit-countries-10: أسماء الدول في الوضع الليلي === */
-html[data-theme="dark"] .clist li a{color:var(--text-on-dark)}

@@ -12,6 +12,7 @@ Usage (repo root):
   python3 tools/gen_views.py --check    # compare only, exit 1 on any difference
 """
 import collections
+import evidence_class
 import datetime
 import json
 import os
@@ -81,7 +82,14 @@ def build_outputs(canon):
     cat_meta['total'] = len(cat_v['order'])
     tiers = collections.Counter(r.get('tier') for r in
                                 (entries[e]['views']['catalog'] for e in cat_v['order']))
-    cat_meta['verified'] = tiers.get('verified', 0) + tiers.get('legal-library', 0)
+    # (٣١ ديسمبر، main) عدّاد «متحقق» بيعدّ `real` بس — تصنيف الدليل مش التير.
+    # التير `verified` كان بيعدّ ١٢٧١ سجل، و١٢٠١ منهم بلا مقتطف دليل خالص.
+    # التلاتة بيتطبعوا مفصولين: real / shallow / no-evidence.
+    _ev = evidence_class.counts(entries[e]['views']['catalog'] for e in cat_v['order'])
+    cat_meta['verified'] = _ev['real']
+    cat_meta['shallow'] = _ev['shallow']
+    cat_meta['no_evidence'] = _ev['no-evidence']
+    cat_meta['tier_verified_legacy'] = tiers.get('verified', 0) + tiers.get('legal-library', 0)
     cat_meta['checked'] = tiers.get('checked', 0)
     statuses = collections.Counter(s.get('status') for s in cat_v['sections'])
     cat_meta['sections_live'] = statuses.get('live', 0)
@@ -99,7 +107,10 @@ def build_outputs(canon):
         rs = [r for r in cat_recs if r.get('sec') == s.get('key')]
         s2 = dict(s)
         s2['count'] = len(rs)
-        s2['verified'] = sum(1 for r in rs if r.get('tier') in ('verified', 'legal-library'))
+        _ev = evidence_class.counts(rs)
+        s2['verified'] = _ev['real']
+        s2['shallow'] = _ev['shallow']
+        s2['no_evidence'] = _ev['no-evidence']
         s2['checked'] = sum(1 for r in rs if r.get('tier') == 'checked')
         s2['cert_warn'] = sum(1 for r in rs if r.get('link') == 'cert')
         sections.append(s2)

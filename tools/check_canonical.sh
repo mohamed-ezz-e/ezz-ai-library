@@ -135,12 +135,15 @@ for r in cat['records']:
     elif r.get('tier_ar') and r['tier_ar'] != LABEL[t]:
         bad.append('%s: tier=%s بس tier_ar=%s' % (r.get('id'), t, r['tier_ar']))
 for s in cat['sections']:
-    if s['verified'] + s['checked'] != s['count']:
-        bad.append('%s: منشور %d ≠ متحقق %d + لسه ما اتحققش %d'
-                   % (s['slug'], s['count'], s['verified'], s['checked']))
+    # (٣١ ديسمبر، main) التساوي بقى على تصنيف الدليل مش على التير:
+    # منشور = موثّق بالدليل + دليل شكلي + بانتظار التوثيق.
+    if s['verified'] + (s.get('shallow') or 0) + (s.get('no_evidence') or 0) != s['count']:
+        bad.append('%s: منشور %d ≠ موثّق %d + شكلي %d + بانتظار %d'
+                   % (s['slug'], s['count'], s['verified'], s.get('shallow') or 0,
+                      s.get('no_evidence') or 0))
 if bad:
     print('FAIL %d حالة مش متسقة: %s' % (len(bad), ' · '.join(bad[:4]))); sys.exit(1)
-print('PASS كل الـtiers معروفة ومتطابقة مع tier_ar، وكل قسم: منشور = متحقق + لسه ما اتحققش (%d سجل، %d قسم)'
+print('PASS كل الـtiers معروفة ومتطابقة مع tier_ar، وكل قسم: منشور = موثّق بالدليل + دليل شكلي + بانتظار التوثيق (%d سجل، %d قسم)'
       % (len(cat['records']), len(cat['sections'])))
 CHK
 # رقم القسم: «القسم X من Y» لازم يطابق عدد صفحات catalog/s (٢٩ ديسمبر ٢٠٢٦).

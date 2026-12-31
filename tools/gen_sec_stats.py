@@ -34,11 +34,15 @@ def ar(n):
 
 
 def tiles(s):
+    # (٣١ ديسمبر، main) الأرقام مفصولة: موثّق بالدليل / دليل شكلي / بانتظار
+    # التوثيق. ممنوع رقم واحد مدموج، وممنوع «متحقق» يعني التير.
     return ('\n      <div class="stat"><b>%s</b><span>مصدرًا منشورًا</span></div>'
-            '\n      <div class="stat"><b>%s</b><span>متحقق في المكتبة</span></div>'
-            '\n      <div class="stat"><b>%s</b><span>مصدر لم يُتحقق بعد</span></div>'
+            '\n      <div class="stat"><b>%s</b><span>موثّق بالدليل</span></div>'
+            '\n      <div class="stat"><b>%s</b><span>دليل شكلي</span></div>'
+            '\n      <div class="stat"><b>%s</b><span>بانتظار التوثيق</span></div>'
             '\n      <div class="stat"><b>%s</b><span>رابط لم يُنشر بعد</span></div>'
-            % (ar(s['count']), ar(s['verified']), ar(s['checked']), ar(s['pending'])))
+            % (ar(s['count']), ar(s['verified']), ar(s.get('shallow') or 0),
+               ar(s.get('no_evidence') or 0), ar(s['pending'])))
 
 
 def main():

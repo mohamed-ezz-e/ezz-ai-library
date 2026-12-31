@@ -6,7 +6,7 @@
   "built": "2026-12-31",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
   "total": 1396,
-  "verified": 1271,
+  "verified": 11,
   "checked": 125,
   "sections_live": 27,
   "sections_partial": 0,
@@ -279,7 +279,10 @@
     "url": "https://metapromptz.com",
     "reason": "الموقع ردّ 404 ومكتوب عليه «This app isn't live yet» — المنتج نفسه مش منشور؛ اتشال من الفهرس في ٢٠٢٦-١٢-٢١ بقرار المالك. لو رجع اشتغل يتضاف تاني بنفس المعرف."
    }
-  ]
+  ],
+  "shallow": 25,
+  "no_evidence": 1360,
+  "tier_verified_legacy": 1271
  },
  "sections": [
   {
@@ -292,11 +295,13 @@
     4
    ],
    "count": 235,
-   "verified": 216,
+   "verified": 0,
    "checked": 19,
    "cert_warn": 0,
    "pending": 1,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 235
   },
   {
    "n": 2,
@@ -308,11 +313,13 @@
     5
    ],
    "count": 123,
-   "verified": 118,
+   "verified": 0,
    "checked": 5,
    "cert_warn": 0,
    "pending": 2,
-   "status": "live"
+   "status": "live",
+   "shallow": 7,
+   "no_evidence": 116
   },
   {
    "n": 3,
@@ -324,11 +331,13 @@
     6
    ],
    "count": 23,
-   "verified": 23,
+   "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 2,
+   "no_evidence": 21
   },
   {
    "n": 4,
@@ -340,11 +349,13 @@
     7
    ],
    "count": 178,
-   "verified": 174,
+   "verified": 0,
    "checked": 4,
    "cert_warn": 1,
    "pending": 3,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 178
   },
   {
    "n": 5,
@@ -356,11 +367,13 @@
     8
    ],
    "count": 20,
-   "verified": 20,
+   "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 20
   },
   {
    "n": 6,
@@ -372,11 +385,13 @@
     9
    ],
    "count": 20,
-   "verified": 20,
+   "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 20
   },
   {
    "n": 7,
@@ -388,11 +403,13 @@
     10
    ],
    "count": 23,
-   "verified": 20,
+   "verified": 1,
    "checked": 3,
    "cert_warn": 0,
    "pending": 2,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 22
   },
   {
    "n": 8,
@@ -404,11 +421,13 @@
     11
    ],
    "count": 24,
-   "verified": 16,
+   "verified": 0,
    "checked": 8,
    "cert_warn": 0,
    "pending": 5,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 24
   },
   {
    "n": 9,
@@ -420,11 +439,13 @@
     12
    ],
    "count": 22,
-   "verified": 12,
+   "verified": 0,
    "checked": 10,
    "cert_warn": 1,
    "pending": 8,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 22
   },
   {
    "n": 10,
@@ -436,11 +457,13 @@
     13
    ],
    "count": 21,
-   "verified": 21,
+   "verified": 1,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 20
   },
   {
    "n": 11,
@@ -453,11 +476,13 @@
     35
    ],
    "count": 45,
-   "verified": 35,
+   "verified": 0,
    "checked": 10,
    "cert_warn": 4,
    "pending": 1,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 45
   },
   {
    "n": 12,
@@ -470,11 +495,13 @@
     16
    ],
    "count": 30,
-   "verified": 30,
+   "verified": 0,
    "checked": 0,
    "cert_warn": 2,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 30
   },
   {
    "n": 13,
@@ -486,11 +513,13 @@
     17
    ],
    "count": 41,
-   "verified": 37,
+   "verified": 0,
    "checked": 4,
    "cert_warn": 0,
    "pending": 3,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 41
   },
   {
    "n": 14,
@@ -502,11 +531,13 @@
     18
    ],
    "count": 22,
-   "verified": 22,
+   "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 22
   },
   {
    "n": 15,
@@ -518,11 +549,13 @@
     19
    ],
    "count": 40,
-   "verified": 33,
+   "verified": 0,
    "checked": 7,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 40
   },
   {
    "n": 16,
@@ -534,11 +567,13 @@
     20
    ],
    "count": 78,
-   "verified": 69,
+   "verified": 1,
    "checked": 9,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 77
   },
   {
    "n": 17,
@@ -550,11 +585,13 @@
     21
    ],
    "count": 124,
-   "verified": 98,
+   "verified": 0,
    "checked": 26,
    "cert_warn": 0,
    "pending": 3,
-   "status": "live"
+   "status": "live",
+   "shallow": 1,
+   "no_evidence": 123
   },
   {
    "n": 18,
@@ -566,11 +603,13 @@
     22
    ],
    "count": 21,
-   "verified": 21,
+   "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 1,
+   "no_evidence": 20
   },
   {
    "n": 19,
@@ -582,11 +621,13 @@
     23
    ],
    "count": 68,
-   "verified": 66,
+   "verified": 0,
    "checked": 2,
    "cert_warn": 0,
    "pending": 4,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 68
   },
   {
    "n": 20,
@@ -599,11 +640,13 @@
     26
    ],
    "count": 53,
-   "verified": 36,
+   "verified": 1,
    "checked": 17,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 52
   },
   {
    "n": 21,
@@ -615,11 +658,13 @@
     25
    ],
    "count": 22,
-   "verified": 21,
+   "verified": 2,
    "checked": 1,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 20
   },
   {
    "n": 22,
@@ -629,11 +674,13 @@
    "desc": "البيئة والطاقة والزراعة والاستدامة: جهات رسمية وبيانات وتمويل مناخي.",
    "chapters": [],
    "count": 24,
-   "verified": 24,
+   "verified": 4,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 20
   },
   {
    "n": 23,
@@ -643,11 +690,13 @@
    "desc": "السفر والهجرة والدراسة بالخارج والاعتراف بالمؤهلات: تأشيرات رسمية وتقييم شهادات.",
    "chapters": [],
    "count": 20,
-   "verified": 20,
+   "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 20
   },
   {
    "n": 24,
@@ -657,11 +706,13 @@
    "desc": "الثقافة والفنون والإبداع والمهارات الحياتية.",
    "chapters": [],
    "count": 36,
-   "verified": 36,
+   "verified": 1,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 35
   },
   {
    "n": 25,
@@ -671,11 +722,13 @@
    "desc": "مصادر رسمية مصرية وعربية وعالمية لخدمات الأشخاص ذوي الإعاقة، وقارئات الشاشة، والكتب الصوتية، ومعايير إتاحة الوصول الرقمي.",
    "chapters": [],
    "count": 22,
-   "verified": 22,
+   "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 22
   },
   {
    "n": 26,
@@ -685,11 +738,13 @@
    "desc": "طرق حقيقية للربح من الإنترنت: منصات عمل حر وبيع معرفة ومحتوى ووظائف عن بُعد، بشرح إزاي كل طريقة بتشتغل وروابط متحقَّقة — بلا وعود أرباح.",
    "chapters": [],
    "count": 43,
-   "verified": 43,
+   "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 43
   },
   {
    "n": 27,
@@ -699,11 +754,13 @@
    "desc": "بوابات بيانات مفتوحة وإحصاءات رسمية: مصر وأفريقيا والأمم المتحدة والاتحاد الأوروبي والبنك الدولي، بملفات قابلة للتحميل ومصادر موثقة.",
    "chapters": [],
    "count": 18,
-   "verified": 18,
+   "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
-   "status": "live"
+   "status": "live",
+   "shallow": 14,
+   "no_evidence": 4
   }
  ],
  "records": [

@@ -7,6 +7,7 @@ pages for the counts that live in their own HTML. No number is typed by hand.
 Usage (repo root): python3 tools/build_stats.py
 """
 import collections
+import evidence_class
 import json
 import os
 import re
@@ -163,6 +164,7 @@ def main(root):
     # التصنيف المشتق من الدليل (cost_class) منفصل عن الحقل الخام (cost).
     cost_class = collections.Counter(str(r.get('cost_class') or 'unknown') for r in cat_recs)
     tiers = collections.Counter(r.get('tier') for r in cat_recs)
+    _ev = evidence_class.counts(cat_recs)
     st = collections.Counter(s.get('status') for s in cat_v['sections'])
     m = cat_v['meta']
     out['catalog'] = {
@@ -171,7 +173,12 @@ def main(root):
         "sections_live": st.get('live', 0),
         "sections_partial": st.get('partial', 0),
         "sections_with_records": len({r.get('sec') for r in cat_recs}),
-        "verified": tiers.get('verified', 0) + tiers.get('legal-library', 0),
+        # (٣١ ديسمبر، main) «متحقق» = real بس (تصنيف الدليل)، والتير legacy
+        # بيتحفظ في مفتاح منفصل عشان محدش يجمعه بالغلط.
+        "verified": _ev['real'],
+        "shallow": _ev['shallow'],
+        "no_evidence": _ev['no-evidence'],
+        "tier_verified_legacy": tiers.get('verified', 0) + tiers.get('legal-library', 0),
         "checked": tiers.get('checked', 0),
         "pending_links": m.get('pending_links'),
         "link_works": link.get('works', 0),

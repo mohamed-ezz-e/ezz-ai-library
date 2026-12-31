@@ -98,10 +98,10 @@ def main(root):
         <p>كل رقم معروض في الموقع بيتقرأ من مصدر واحد: <a href="data/stats.json"><code>data/stats.json</code></a>، بيتولّد آليًا من ملفات البيانات مع كل دفعة. عشان كده ممكن تلاقي أرقام مختلفة في صفحات مختلفة وهي مش متضاربة: كل رقم ليه نطاق واضح.</p>
         <ul>
           <li><strong data-stat="library.resources">%d</strong> موردًا في المكتبة الرئيسية: <strong data-stat="library.sections">%d</strong> قسمًا، و<strong data-stat="library.subcategories">%d</strong> تصنيفًا فرعيًا. دي القائمة الأساسية، كلها أدوات ومراجع مجانية.</li>
-          <li><strong data-stat="catalog.records">%d</strong> سجلًا في الفهرس الشامل: <strong data-stat="catalog.sections">%d</strong> قسمًا، منها <strong data-stat="catalog.verified">%d</strong> بطاقة متحققة، و<strong data-stat="catalog.checked">%d</strong> لم يُتحقق منها بعد. الفهرس أوسع لأنه بيضم التعليم والمنح والوظائف والقانون والاستثمار، مش المكتبة الرئيسية بس.</li>
+          <li><strong data-stat="catalog.records">%d</strong> سجلًا في الفهرس الشامل: <strong data-stat="catalog.sections">%d</strong> قسمًا، منها <strong data-stat="catalog.verified">%d</strong> بطاقة موثّقة بالدليل، و<strong data-stat="catalog.no_evidence">%d</strong> بانتظار التوثيق، و<strong data-stat="catalog.checked">%d</strong> قيد التوثيق. الفهرس أوسع لأنه بيضم التعليم والمنح والوظائف والقانون والاستثمار، مش المكتبة الرئيسية بس.</li>
           <li><strong data-stat="studies.sources">%d</strong> مصدرًا في مكتبة الدراسات، و<strong data-stat="studies.prompts">%d</strong> برومبتًا جاهزًا، و<strong data-stat="studies.tools">%d</strong> أداة بحث.</li>""" % (
             L['resources'], L['sections'], L['subcategories'],
-            C['records'], C['sections'], C['verified'], C['checked'],
+            C['records'], C['sections'], C['verified'], C.get('no_evidence', 0), C['checked'],
             S['sources'], S['prompts'], S['tools'])
     if W:
         new_block += """
@@ -182,7 +182,7 @@ def main(root):
     edit('catalog/index.html', [
         ('<p>الأربعة والعشرون قسمًا كما وردت', '<p>الخمسة والعشرون قسمًا كما وردت'),
         ('وبُذرت بـ٥٧١ بطاقة متحققة',
-         'وبُذرت بـ<b data-stat="catalog.verified">%s</b> بطاقة متحققة' % ar(C['verified'])),
+         'وبُذرت بـ<b data-stat="catalog.verified">%s</b> بطاقة موثّقة بالدليل' % ar(C['verified'])),
         ('وأُضيفت ٢٣٦ بطاقة',
          'وأُضيفت <b data-stat="catalog.checked">%s</b> بطاقة' % ar(C['checked'])),
     ], must=False)
