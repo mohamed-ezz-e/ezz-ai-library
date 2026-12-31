@@ -151,6 +151,10 @@ STEPS = [
     ['python3', 'tools/gen_opps_index.py'],
     ['python3', 'tools/gen_opps_index.py', '--check'],
     # صفحة الأرقام الشفافة: كل رقم من data/stats.json ومعه ملفه
+    # التقييم الآلي بوزنات البرومبت (قرار main ٣١ ديسمبر) — قبل gen_numbers
+    # لأن صفحة الأرقام بتعرض منهجيته وتوزيعه من data/scores.json.
+    ['python3', 'tools/score_records.py', '.', '--all'],
+    ['python3', 'tools/score_records.py', '.', '--check'],
     ['python3', 'tools/gen_numbers.py'],
     ['python3', 'tools/gen_numbers.py', '--check'],
     # صفحة ملاحظات الفريق (noindex): الملاحظات التحريرية مكانها هنا مش في وصف

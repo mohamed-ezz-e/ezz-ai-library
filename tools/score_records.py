@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""تقييم الموارد: تصنيف مجانية بثمان حالات + درجة من ١٠٠ على عشرة معايير موزونة.
+"""تقييم الموارد: تصنيف مجانية بثمان حالات + درجة على عشرة معايير موزونة.
 
   python3 tools/score_records.py . --ids AI-0002,DEV-0048
   python3 tools/score_records.py . --ids AI-0002 --json
+  python3 tools/score_records.py . --all          # يكتب data/scores.json لكل السجلات
 
-القاعدة الحاكمة (قرار main ٢٩ ديسمبر): **ممنوع درجة مخترعة.** المعيار اللي مالوش
-دليل في السجل بيتسجّل «ناقص بيانات»، وبيتستثنى من المقام. الدرجة بتتحسب على
-الوزن المتاح بس، ولو الوزن المتاح أقل من ٥٠ من ١٠٠ السجل بيتعلّم «غير مقيّم»
-ومايتديش درجة خالص — لأن سجل من ١٠٠ مبني على ٤ معايير أسوأ من «غير مقيّم».
+القاعدة الحاكمة (قرار main ٢٩ ديسمبر، ومؤكَّدة ٣١ ديسمبر): **ممنوع درجة مخترعة.**
+المعيار اللي مالوش دليل في السجل بيتسجّل «غير مقيس»، وبيتستثنى من المقام. الرقم
+بيتعرض دايمًا كـ«س من ص مقيمة» — مثال: «٧٢ من ٨٥ مقيمة» — مش «٧٢ من ١٠٠»، لأن
+الـ١٠٠ اللي فيها ١٥ نقطة مش مقيسة رقم كدب.
+
+الوزنات (قرار main ٣١ ديسمبر): **وزنات البرومبت** — لأنه أحدث نص من محمد،
+ووزنات ٢٩ ديسمبر كنا كتبناها بنفسنا قبل ما نشوفه:
+
+  الموثوقية ٢٠ · جودة المحتوى ١٥ · القيمة المجانية ١٥ · سهولة الاستخدام ١٠ ·
+  ملاءمة الجمهور العربي ١٠ · الخصوصية والأمان ١٠ · الاستمرارية ٥ ·
+  وضوح الترخيص ٥ · توافق الهاتف ٥ · القيمة العملية ٥ = ١٠٠
 """
 import argparse
 import io
@@ -16,12 +24,23 @@ import json
 import os
 import sys
 
-# الأوزان (المجموع ١٠٠)
+# الأوزان (المجموع ١٠٠) — جدول البرومبت، وهو الحاكم (main ٣١ ديسمبر).
 W = {
-    'free': 20, 'content': 15, 'trust': 15, 'ease': 10, 'value': 10,
-    'arabic': 10, 'mobile': 5, 'a11y': 5, 'longevity': 5, 'terms': 5,
+    'reliability': 20, 'content': 15, 'free_value': 15, 'ease': 10, 'arabic': 10,
+    'privacy': 10, 'continuity': 5, 'license': 5, 'mobile': 5, 'utility': 5,
 }
-MIN_COVERAGE = 50
+LABEL = {
+    'reliability': 'الموثوقية',
+    'content': 'جودة المحتوى',
+    'free_value': 'القيمة المجانية',
+    'ease': 'سهولة الاستخدام',
+    'arabic': 'ملاءمة الجمهور العربي',
+    'privacy': 'الخصوصية والأمان',
+    'continuity': 'الاستمرارية',
+    'license': 'وضوح الترخيص',
+    'mobile': 'توافق الهاتف',
+    'utility': 'القيمة العملية',
+}
 
 # تصنيف المجانية: الحالة -> (اللابل، هل بتتحسب مورد مجاني)
 COST_STATES = {
@@ -68,17 +87,18 @@ def evaluate(rec):
     out = {}
     state, why_state = cost_state(rec)
 
-    # ١ المجانية الفعلية
-    osi = ('MIT', 'Apache-2.0', 'GPL-3.0', 'BSD-3-Clause')
-    has_cost_ev = bool(rec.get('cost_source') or rec.get('cost_evidence') or rec.get('cost_checked')
-                       or (state == 'E' and (rec.get('license') in osi)))
-    if state == 'U' or not has_cost_ev:
-        out['free'] = (None, W['free'], 'مفيش دليل تكلفة مقروء (state=%s)' % state)
+    # ١ الموثوقية (٢٠): حالة الرابط + تصنيف الجهة. مفيش حالة معروفة = غير مقيس.
+    st = rec.get('status3')
+    if st not in ('works', 'review', 'recheck', 'down'):
+        out['reliability'] = (None, W['reliability'], 'حالة الرابط مش معروفة')
     else:
-        pts = {'A': 20, 'B': 20, 'E': 20, 'F': 20, 'C': 17, 'D': 14, 'G': 4, 'H': 0}[state]
-        out['free'] = (pts, W['free'], '%s — %s' % (COST_STATES[state], why_state))
+        base = {'works': 16, 'review': 9, 'recheck': 8, 'down': 0}[st]
+        accr = rec.get('accr')
+        pts = min(20, base + (4 if accr else 0))
+        ev = 'status3=%s' % st + (' · جهة معروفة: %s' % accr if accr else ' · مفيش تصنيف جهة')
+        out['reliability'] = (pts, W['reliability'], ev)
 
-    # ٢ جودة المحتوى — حكم تحريري بمراجع مسمّى (ممنوع رقم من غير مراجع)
+    # ٢ جودة المحتوى (١٥) — حكم تحريري بمراجع مسمّى (ممنوع رقم من غير مراجع)
     cr = rec.get('content_review') or {}
     if cr.get('score') is not None and cr.get('reviewer') and cr.get('at'):
         out['content'] = (round(15 * float(cr['score']) / 100.0, 1), W['content'],
@@ -86,88 +106,80 @@ def evaluate(rec):
     else:
         out['content'] = (None, W['content'], 'مفيش مراجعة تحريرية مسجّلة')
 
-    # ٣ الموثوقية
-    st = rec.get('status3')
-    if st not in ('works', 'review', 'recheck', 'down'):
-        out['trust'] = (None, W['trust'], 'حالة الرابط مش معروفة')
+    # ٣ القيمة المجانية (١٥): من تصنيف المجانية المسجّل + دليله
+    osi = ('MIT', 'Apache-2.0', 'GPL-3.0', 'BSD-3-Clause')
+    has_cost_ev = bool(rec.get('cost_source') or rec.get('cost_evidence') or rec.get('cost_checked')
+                       or (state == 'E' and (rec.get('license') in osi)))
+    if state == 'U' or not has_cost_ev:
+        out['free_value'] = (None, W['free_value'], 'مفيش دليل تكلفة مقروء (state=%s)' % state)
     else:
-        base = {'works': 12, 'review': 7, 'recheck': 6, 'down': 0}[st]
-        accr = rec.get('accr')
-        pts = min(15, base + (3 if accr else 0))
-        ev = 'status3=%s' % st + (' · جهة معروفة: %s' % accr if accr else ' · مفيش تصنيف جهة')
-        out['trust'] = (pts, W['trust'], ev)
+        pts = {'A': 15, 'B': 15, 'E': 15, 'F': 15, 'C': 13, 'D': 11, 'G': 3, 'H': 0}[state]
+        out['free_value'] = (pts, W['free_value'], '%s — %s' % (COST_STATES[state], why_state))
 
-    # ٤ سهولة الاستخدام
+    # ٤ سهولة الاستخدام (١٠) — مالهاش حقل بيانات
     out['ease'] = (None, W['ease'], 'مالهاش دليل مسجّل')
 
-    # ٧ و٨: قياس فعلي (بيتعبّى من فحص، مش رأي)
-    m = rec.get('mobile_ok')
-    out['mobile'] = (None, W['mobile'], 'مالهاش قياس بعد') if m is None else (
-        5 if m else 0, W['mobile'], 'قياس ٣٩٠ بدون تمرير أفقي: %s' % ('سليم' if m else 'في تمرير'))
-    a = rec.get('a11y_score')
-    out['a11y'] = (None, W['a11y'], 'مالهاش فحص بعد') if a is None else (
-        round(5 * float(a) / 100.0, 1), W['a11y'], 'فحص إتاحة %s/١٠٠' % a)
-    # ٥ القيمة العملية — حكم تحريري بمراجع مسمّى
-    vr = rec.get('value_review') or {}
-    if vr.get('score') is not None and vr.get('reviewer') and vr.get('at'):
-        out['value'] = (round(10 * float(vr['score']) / 100.0, 1), W['value'],
-                        'مراجعة تحريرية: %s (%s)' % (vr['reviewer'], vr['at']))
-    else:
-        out['value'] = (None, W['value'], 'مفيش مراجعة تحريرية مسجّلة')
-
-    # ٦ دعم العربية
+    # ٥ ملاءمة الجمهور العربي (١٠) — من لغة المورد المسجّلة
     lang = (rec.get('lang') or '').strip()
-    if not lang:
+    if not lang or lang == 'unknown':
         out['arabic'] = (None, W['arabic'], 'اللغة غير مسجلة')
     else:
         pts = {'ar': 10, 'multi': 8, 'en': 2}.get(lang, 1)
         out['arabic'] = (pts, W['arabic'], 'lang=%s' % lang)
 
-    # ٧ و٨ اتحسبوا فوق من القياس
+    # ٦ الخصوصية والأمان (١٠) — مالهاش فحص مسجّل (a11y_score مش خصوصية، ومش بنخلطهم)
+    out['privacy'] = (None, W['privacy'], 'مفيش فحص خصوصية/أمان مسجّل للموقع')
 
-    # ٩ الاستمرارية (نسخة مؤرشفة = دليل إن المحتوى مش هيضيع)
-    # الاستمرارية = عمر الدومين (RDAP) + أثر تحديث حديث (نسخة مؤرشفة).
+    # ٧ الاستمرارية (٥): نسخة مؤرشفة + عمر الدومين (RDAP)
     evs = str(rec.get('evidence_status') or '')
     age = rec.get('domain_age_years')
     if age is not None and age >= 5 and evs == '200':
-        out['longevity'] = (5, W['longevity'], 'دومين %s سنة + نسخة مؤرشفة' % age)
+        out['continuity'] = (5, W['continuity'], 'دومين %s سنة + نسخة مؤرشفة' % age)
     elif evs == '200' or (age is not None and age >= 5):
-        out['longevity'] = (3, W['longevity'], 'دليل واحد بس: %s' % ('نسخة مؤرشفة' if evs == '200' else 'عمر دومين %s سنة' % age))
+        out['continuity'] = (3, W['continuity'], 'دليل واحد بس: %s'
+                             % ('نسخة مؤرشفة' if evs == '200' else 'عمر دومين %s سنة' % age))
     elif evs in ('202', '204') or age is not None:
-        out['longevity'] = (2, W['longevity'], 'دليل ضعيف (evidence_status=%s · age=%s)' % (evs or '-', age))
+        out['continuity'] = (2, W['continuity'], 'دليل ضعيف (evidence_status=%s · age=%s)'
+                             % (evs or '-', age))
     else:
-        out['longevity'] = (None, W['longevity'], 'مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)')
+        out['continuity'] = (None, W['continuity'], 'مفيش دليل استمرارية (لا أرشيف ولا عمر دومين)')
 
-    # ١٠ وضوح الشروط
+    # ٨ وضوح الترخيص (٥): شروط معلنة أو ترخيص متحقق
     if rec.get('terms'):
-        out['terms'] = (5, W['terms'], 'شروط معلنة: %s' % str(rec['terms'])[:60])
+        out['license'] = (5, W['license'], 'شروط معلنة: %s' % str(rec['terms'])[:60])
     elif rec.get('license_note'):
-        out['terms'] = (3, W['terms'], 'ملاحظة ترخيص بس')
+        out['license'] = (3, W['license'], 'ملاحظة ترخيص بس')
     else:
-        out['terms'] = (None, W['terms'], 'مفيش شروط معلنة')
+        out['license'] = (None, W['license'], 'مفيش شروط معلنة')
+
+    # ٩ توافق الهاتف (٥): قياس فعلي بيتعبّى من فحص، مش رأي
+    m = rec.get('mobile_ok')
+    out['mobile'] = ((None, W['mobile'], 'مالهاش قياس بعد') if m is None else
+                     (5 if m else 0, W['mobile'],
+                      'قياس ٣٩٠ بدون تمرير أفقي: %s' % ('سليم' if m else 'في تمرير')))
+
+    # ١٠ القيمة العملية (٥) — حكم تحريري بمراجع مسمّى
+    vr = rec.get('value_review') or {}
+    if vr.get('score') is not None and vr.get('reviewer') and vr.get('at'):
+        out['utility'] = (round(5 * float(vr['score']) / 100.0, 1), W['utility'],
+                          'مراجعة تحريرية: %s (%s)' % (vr['reviewer'], vr['at']))
+    else:
+        out['utility'] = (None, W['utility'], 'مفيش مراجعة تحريرية مسجّلة')
 
     return state, why_state, out
 
 
-def band(score):
-    if score >= 90:
+def band(share):
+    """الشريحة من نسبة المحصّل للوزن المقيس (مش من ١٠٠ مطلقة)."""
+    if share >= 85:
         return 'استثنائي'
-    if score >= 80:
+    if share >= 70:
         return 'مميز'
-    if score >= 70:
-        return 'جيد جدًا'
-    if score >= 60:
+    if share >= 55:
+        return 'جيد'
+    if share >= 40:
         return 'مقبول'
-    return 'أقل من ٦٠ — مايتضافش إلا بسبب'
-
-
-# عتبات العرض (قرار main ٢٩ ديسمبر): الوزن المتاح بيحدد شكل الرقم، مش قيمته.
-def tier_of(avail):
-    if avail >= 70:
-        return 'كامل'        # رقم عادي
-    if avail >= 50:
-        return 'مبدئي'       # رقم + تعليم واضح
-    return 'غير مقيّم بعد'   # مفيش رقم
+    return 'ضعيف'
 
 
 def card(eid, rec):
@@ -178,37 +190,122 @@ def card(eid, rec):
     res = {
         'id': eid,
         'name': rec.get('name'),
+        'sec': rec.get('sec'),
         'cost_state': state,
         'cost_label': COST_STATES[state],
         'cost_reason': why_state,
-        'earned': earned,
+        'earned': round(earned, 1),
         'available_weight': avail,
-        'coverage_pct': round(avail),
-        'criteria': {k: {'points': p, 'weight': w, 'evidence': d} for k, (p, w, d) in rows.items()},
         'missing': missing,
+        'criteria': {k: {'label': LABEL[k], 'points': p, 'weight': w, 'evidence': d}
+                     for k, (p, w, d) in rows.items()},
     }
-    tier = tier_of(avail)
-    res['tier'] = tier
-    if tier == 'غير مقيّم بعد':
+    # الرقم بيتعرض «س من ص مقيمة» — مش منسوب لـ١٠٠ فيها معايير مش مقيسة.
+    if avail == 0:
         res['score'] = None
-        res['band'] = 'غير مقيّم بعد (الوزن المتاح %d من ١٠٠)' % avail
+        res['band'] = 'غير مقيس'
+        res['display'] = 'غير مقيس'
     else:
-        score = round(earned * 100.0 / avail)
-        res['score'] = score
-        res['band'] = band(score)
-        if tier == 'مبدئي':
-            res['label'] = 'مبدئي — مبني على %d٪ من المعايير' % avail
+        share = 100.0 * earned / avail
+        res['share_pct'] = round(share)
+        res['band'] = band(share)
+        res['display'] = '%s من %s مقيمة' % (fmt(earned), fmt(avail))
     return res
+
+
+AR = '٠١٢٣٤٥٦٧٨٩'
+
+
+def fmt(n):
+    """أرقام عربية-هندية في النص الظاهر — زي باقي الموقع."""
+    if isinstance(n, float):
+        s = ('%.1f' % n).rstrip('0').rstrip('.')
+    else:
+        s = str(n)
+    return ''.join(AR[int(c)] if c.isdigit() else c for c in s)
+
+
+def summary(cards):
+    n = len(cards) or 1
+    bands = {}
+    by_sec = {}
+    tot_earned = tot_avail = 0.0
+    measured = [c for c in cards if c.get('score') is not None or c.get('available_weight')]
+    for c in cards:
+        bands[c['band']] = bands.get(c['band'], 0) + 1
+        s = by_sec.setdefault(c.get('sec') or '—', {'count': 0, 'earned': 0.0, 'avail': 0.0})
+        s['count'] += 1
+        s['earned'] += c['earned']
+        s['avail'] += c['available_weight']
+        tot_earned += c['earned']
+        tot_avail += c['available_weight']
+    for s in by_sec.values():
+        s['avg_earned'] = round(s['earned'] / s['count'], 1)
+        s['avg_avail'] = round(s['avail'] / s['count'], 1)
+    return {
+        'count': len(cards),
+        'measured_records': len(measured),
+        'avg_earned': round(tot_earned / n, 1),
+        'avg_available': round(tot_avail / n, 1),
+        'bands': bands,
+        'by_section': dict(sorted(by_sec.items(), key=lambda kv: -kv[1]['count'])),
+    }
+
+
+def write_all(root):
+    canon = json.load(io.open(os.path.join(root, 'data/canonical.json'), encoding='utf-8'))
+    cards = []
+    for e in canon['entries']:
+        c = (e.get('views') or {}).get('catalog')
+        if c:
+            cards.append(card(e['eid'], c))
+    cards.sort(key=lambda c: (c['available_weight'] and -(c['earned'] / c['available_weight']),
+                              c['id'] or ''))
+    try:
+        as_of = json.load(io.open(os.path.join(root, 'data/stats.json'), encoding='utf-8')).get('as_of')
+    except (OSError, ValueError):
+        as_of = None
+    payload = {
+        'generated': as_of,
+        'method': ('وزنات البرومبت العشرة (قرار main ٣١ ديسمبر). المعيار اللي مالوش دليل '
+                   'في السجل بيتسجّل غير مقيس وبيتشال من المقام — الرقم دايمًا '
+                   '«محصّل من وزن مقيس»، مش منسوب لـ١٠٠.'),
+        'weights': [{'key': k, 'label': LABEL[k], 'weight': w} for k, w in W.items()],
+        'total_weight': sum(W.values()),
+        'summary': summary(cards),
+        'items': cards,
+    }
+    js = json.dumps(payload, ensure_ascii=False, indent=1) + '\n'
+    p = os.path.join(root, 'data/scores.json')
+    if '--check' in sys.argv:
+        ok = os.path.exists(p) and io.open(p, encoding='utf-8').read() == js
+        print('PASS scores up to date (%d records)' % len(cards) if ok
+              else 'FAIL scores out of date — شغّل tools/score_records.py . --all')
+        return 0 if ok else 1
+    io.open(p, 'w', encoding='utf-8').write(js)
+    s = payload['summary']
+    print('wrote data/scores.json (%d records · متوسط %s من %s مقيمة · %s)'
+          % (s['count'], fmt(s['avg_earned']), fmt(s['avg_available']),
+             ' · '.join('%s %s' % (k, fmt(v)) for k, v in s['bands'].items())))
+    return 0
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('root', nargs='?', default='.')
-    ap.add_argument('--ids', required=True)
+    ap.add_argument('--ids', default='')
+    ap.add_argument('--all', action='store_true')
+    ap.add_argument('--check', action='store_true')
     ap.add_argument('--json', action='store_true')
     a = ap.parse_args()
+    if a.all or a.check:
+        return write_all(a.root)
+    if not a.ids:
+        print('محتاج --ids أو --all', file=sys.stderr)
+        return 2
     canon = json.load(io.open(os.path.join(a.root, 'data/canonical.json'), encoding='utf-8'))
-    recs = {e['eid']: e['views']['catalog'] for e in canon['entries'] if e.get('views', {}).get('catalog')}
+    recs = {e['eid']: e['views']['catalog'] for e in canon['entries']
+            if e.get('views', {}).get('catalog')}
     ids = [x.strip() for x in a.ids.split(',') if x.strip()]
     out = []
     for eid in ids:
@@ -223,11 +320,10 @@ def main():
         print('=' * 60)
         print('%s — %s' % (c['id'], c['name']))
         print('التصنيف: %s (%s) · السبب: %s' % (c['cost_state'], c['cost_label'], c['cost_reason']))
-        print('الدرجة: %s · %s' % (c['score'] if c['score'] is not None else '—', c['band']))
-        print('الوزن المتاح: %d/100 · المحصّل: %d' % (c['available_weight'], c['earned']))
+        print('الدرجة: %s · %s' % (c.get('display'), c['band']))
         for k, v in c['criteria'].items():
             pts = '—' if v['points'] is None else str(v['points'])
-            print('  %-10s %s/%d  %s' % (k, pts, v['weight'], v['evidence']))
+            print('  %-12s %s/%d  %s' % (v['label'], pts, v['weight'], v['evidence']))
     return 0
 
 
