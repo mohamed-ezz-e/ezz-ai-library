@@ -138,6 +138,7 @@ def apply_batch(batch_path):
 
     added, skipped, skipped_names, queued = [], [], [], []
     skipped_prov = []
+    skipped_review = []
     for item in batch['items']:
         url = item['url']
         if norm(url) in taken:
@@ -158,6 +159,15 @@ def apply_batch(batch_path):
         prov_errors = check_provenance.validate_item(item)
         if prov_errors:
             skipped_prov.append((url, prov_errors))
+            continue
+
+        # (٣١ ديسمبر) بوابة المراجعة **قبل** الكتابة، مش بعدها: main قاس إن
+        # الإدخال كان بيكبّر الدين (٣٤→٥٦ بلا مراجعة، ٢٦ منهم بلا reviewed_by
+        # خالص). السجل اللي مش متحقق إنه اتراجع ميدخلش الفهرس أصلًا.
+        import daily_cap
+        _miss = daily_cap.check_record(item['cat'])
+        if _miss:
+            skipped_review.append((url, _miss))
             continue
         sec = item['cat']['sec']
         maxnum[sec] += 1
@@ -212,6 +222,11 @@ def apply_batch(batch_path):
 
     open(CANON, 'w', encoding='utf-8').write(json.dumps(canon, ensure_ascii=False, indent=1))
 
+    if skipped_review:
+        print('\nمرفوض: %d سجل بلا إثبات مراجعة (ميدخلش الفهرس):' % len(skipped_review))
+        for url, miss in skipped_review[:10]:
+            print('  - %s → %s' % (url, ' · '.join(miss)))
+        print('  (كل سجل جديد لازم reviewed_by باسم شخص + reviewed_at + review_checks.source_opened/number_matched)')
     print('added %d, skipped %d (already present), blocked %d (duplicate name), '
           'blocked %d (no source/license), queued for review %d'
           % (len(added), len(skipped), len(skipped_names), len(skipped_prov), len(queued)))
