@@ -149,7 +149,7 @@ function shareBlock(name, url) {
     var n = lang === 'en' ? r.e : r.n, sub = lang === 'en' ? r.n : r.e;
     return '<article class="rcard" data-id="' + esc(r.id) + '"' +
       ' data-name="' + esc(norm(r.n + ' ' + r.e + ' ' + r.d)) + '"' +
-      ' data-sub="' + esc(r.c) + '" data-free="' + esc(r.f) + '" data-sign="' + (r.r ? 1 : 0) + '"' +
+      ' data-sub="' + esc(r.c) + '" data-free="' + esc(r.f) + '" data-sign="' + (r.su === true ? 1 : r.su === false ? 0 : '') + '"' +
       ' data-lang="' + esc(r.l) + '" data-type="' + esc(r.t) + '"' +
       ' data-host="' + esc(hostOf(r.u)) + '">' +
       '<div class="rcard-top"><h3 data-ar="' + esc(r.n) + '" data-en="' + esc(r.e) + '">' + esc(n) + '<small>' + esc(sub) + '</small></h3></div>' +
@@ -458,7 +458,9 @@ function shareBlock(name, url) {
           if (sec.value && r.s !== sec.value) return;
           if (sub.value && r.c !== sub.value) return;
           if (free.value && r.f !== free.value) return;
-          if (sign.value !== '' && String(r.r ? 1 : 0) !== sign.value) return;
+          // (٣١ ديسمبر) كان بيقرا الحقل القديم r — و٤٦١ سجل قيمتهم مش معروفة
+          // فكانوا بيرجعوا في فلتر «بدون تسجيل». دلوقتي su بس، والمجهول ما يظهرش.
+          if (sign.value !== '' && String(r.su === true ? 1 : r.su === false ? 0 : '') !== sign.value) return;
         }
         if (scope === 'catalog') {
           if (cost.value && it.cost !== cost.value) return;
@@ -741,7 +743,7 @@ function shareBlock(name, url) {
     if (beg) {
       var AR = { 'عربي': 1, 'العربية': 1, 'العربية (ترجمة)': 1 };
       var arabicFree = db.resources.filter(function (r) {
-        return AR[r.l] && r.f === 'مجاني بالكامل' && !r.r;
+        return AR[r.l] && r.f === 'مجاني بالكامل' && r.su === false;
       }).length;
       var cards = [
         { t: 'مسار «ابدأ مع الذكاء الاصطناعي»', s: 'أربع خطوات مرتبة على موارد موجودة في المكتبة', u: 'paths.html', b: 'مسار' },
@@ -784,7 +786,21 @@ function shareBlock(name, url) {
     initHomeStart(db);
     var hot = db.resources.filter(function (r) { return r.hot; });
     renderCards($('#home-latest'), db.resources.slice().reverse().slice(0, 4));
-    renderCards($('#home-free'), db.resources.filter(function (r) { return r.f === 'مجاني بالكامل' && !r.r; }).slice(0, 6));
+    // (٣١ ديسمبر، main) قسم «مجاني بالكامل» بيتشال أوتوماتيك لو السجلات
+    // المسنودة (su === false) أقل من ٣ — قسم بكارت واحد أو اتنين أسوأ من
+    // مفيش قسم، ويرجع لوحده أول ما الداتا تتعبأ.
+    var freeBox = $('#home-free');
+    var freeList = db.resources.filter(function (r) { return r.f === 'مجاني بالكامل' && r.su === false; });
+    if (freeBox) {
+      var freeSec = freeBox.closest('section');
+      if (freeList.length < 3) {
+        if (freeSec) freeSec.hidden = true;
+        freeBox.innerHTML = '';
+      } else {
+        if (freeSec) freeSec.hidden = false;
+        renderCards(freeBox, freeList.slice(0, 6));
+      }
+    }
     renderCards($('#home-ai'), hot.filter(function (r) { return r.s === 'ai'; }).slice(0, 8));
     renderCards($('#home-research'), db.resources.filter(function (r) { return r.s === 'research'; }).slice(0, 4));
 
