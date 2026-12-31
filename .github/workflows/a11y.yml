@@ -43,6 +43,7 @@ jobs:
       - name: axe-core على 4 صفحات
         run: |
           set -uo pipefail
+          rm -f /tmp/axe-report.json
           npx --yes @axe-core/cli@4 \
             --save /tmp/axe-report.json \
             --tags wcag2a,wcag2aa \
@@ -51,6 +52,15 @@ jobs:
             https://ezz-library.pages.dev/catalog/s/ai?nocount=1 \
             https://ezz-library.pages.dev/team?nocount=1 \
             || echo "axe CLI exit $? (التقرير هو الحكم)"
+          # (٣١ ديسمبر ٢٠٢٦) الحارس كان بيقول «فشل» والسبب الحقيقي إن axe
+          # ماكتبش تقرير أصلًا — الخطوة كانت بتبلع الخطأ بـ`|| echo` وتعدّي
+          # «نجاح»، واللي بعدها بيفشل على ملف مش موجود. الفشل ده فشل أداة،
+          # مش مخالفة وصول، ولازم يتقال بالنص بدل ما يتلبس على المخالفات.
+          if [ ! -s /tmp/axe-report.json ]; then
+            echo "::error::axe ماقدرش يكتب /tmp/axe-report.json — ده فشل أداة (متصفح/شبكة) مش مخالفة وصول. مفيش تقييم اتعمل."
+            exit 1
+          fi
+          echo "تقرير axe: $(wc -c < /tmp/axe-report.json) بايت"
 
       - name: اطبع المخالفات باسمها (مقروءة بدون توكن)
         run: python3 tools/a11y_annotate.py /tmp/axe-report.json --limit 20
