@@ -144,7 +144,14 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     if(mng(r.type)) meta.push(esc(mng(r.type)));
     // (٢٩ ديسمبر) الشارة بتطلع من cost_state — نفس الحقل اللي بيغذّي البيانات،
     // مش من الحقل القديم. مصدرين للحقيقة على نفس البطاقة = تناقض.
-    if(r.cost_state && COST_STATE_AR[r.cost_state]) meta.push(esc(COST_STATE_AR[r.cost_state]));
+    // (٣١ ديسمبر، main) قاعدة المخطط: ممنوع اعتبار مورد مجاني بدون تحقق.
+    // ٦٩٤ سجل cost_state=A (مجاني بالكامل) بلا cost_evidence → البادج بيقول
+    // «مجاني حسب المصدر» ولينك المصدر ظاهر في تفاصيل البطاقة. اللي عنده دليل
+    // بيفضل «مجاني بالكامل».
+    if(r.cost_state==='A' && !(r.cost_evidence||'').trim()){
+      meta.push('مجاني حسب المصدر');
+    }
+    else if(r.cost_state && COST_STATE_AR[r.cost_state]) meta.push(esc(COST_STATE_AR[r.cost_state]));
     else if(r.cost && r.cost!=='unknown' && mng(r.cost_ar)) meta.push(esc(mng(r.cost_ar)));
     if(mng(r.country_ar)) meta.push(esc(mng(r.country_ar)));
     if(mng(r.lang_ar)) meta.push(esc(mng(r.lang_ar)));
