@@ -127,6 +127,13 @@ gate "أرقام بوابة الفرص" python3 tools/check_opps_tracking.py .
 # والدفعة عدّت محليًا وفشلت في CI.
 gate "هيكس CSS خام" python3 tools/check_css_hex.py .
 gate "أسماء غير معرّفة في بايثون" python3 tools/check_undefined_names.py .
+# (٣١ ديسمبر، main) ١٧١ صفحة كانت بترد ٢٠٠ ومحدش بيوصلها. اللينكات بتتولّد،
+# والبوابة بتزحف من / وتفشل لو أي صفحة في الـsitemap مالهاش لينك.
+python3 tools/gen_edu_subjects_links.py > /dev/null
+gate "لينكات مواد التعليم" python3 tools/gen_edu_subjects_links.py --check
+python3 tools/gen_hub_links.py > /dev/null
+gate "لينكات صفحات المحطات" python3 tools/gen_hub_links.py --check
+gate "صفر صفحة يتيمة" python3 tools/check_orphans.py
 bash tools/check_canonical.sh
 
 if [ ${#UNMEASURED[@]} -gt 0 ]; then
