@@ -30,7 +30,18 @@ def main():
         registry = json.load(f)['images']
 
     for path, entry in sorted(registry.items()):
-        if entry.get('kind') == 'cover':
+        if entry.get('kind') in ('cover', 'supplied'):
+            # (١ يناير ٢٠٢٧) الصور المسلَّمة (زي تهنئة رأس السنة) مش بلاكات أقسام،
+            # فمالهاش قسم ولا أرقام في البيانات. اللي بيتحقق منها: إنها موجودة
+            # وبصمتها مطابقة — مش إن أرقامها تطابق جدول الأقسام.
+            if entry.get('kind') == 'supplied':
+                fp = ROOT + '/' + path
+                if not os.path.exists(fp):
+                    bad.append('%s: الصورة المسلَّمة مش موجودة' % path)
+                else:
+                    h = __import__('hashlib').sha1(open(fp, 'rb').read()).hexdigest()[:12]
+                    if entry.get('sha1') and h != entry['sha1']:
+                        bad.append('%s: بصمة الصورة اتغيرت (الملف اتعدّل بلا تسجيل)' % path)
             continue
         section = path.split('lib-')[1].split('.jpg')[0]
         want = table.get(section)

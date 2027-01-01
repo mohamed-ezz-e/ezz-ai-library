@@ -25,8 +25,8 @@ PAGE = os.path.join(ROOT, 'index.html')
 BLOCK = (MARK_S +
          '<figure class="ny-greet">'
          '<picture>'
-         '<source media="(max-width:600px)" srcset="img/ny-2027-m.webp" width="800" height="1422">'
-         '<img src="img/ny-2027-w.webp" width="1600" height="900" loading="lazy" decoding="async" '
+         '<source media="(max-width:600px)" srcset="img/ny-2027-m.webp" width="600" height="1067">'
+         '<img src="img/ny-2027-w.webp" width="1280" height="720" loading="lazy" decoding="async" '
          'fetchpriority="low" alt="كل سنة وأنت بخير — مكتبة عز">'
          '</picture>'
          '</figure>'

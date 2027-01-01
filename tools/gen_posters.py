@@ -49,6 +49,7 @@ DATE_SIZE = 28
 BASE = ROOT + '/fb/_base'
 OUT = ROOT + '/fb'
 REGISTRY = ROOT + '/data/post_images.json'
+SUPPLIED = ['fb/ny2027-greeting.jpg']
 COVERS = ('cover-2026-12-21.jpg', 'cover-655-2026-12-21.jpg', 'cover-2026-12-22.jpg')
 
 CARDS = [(48, 352), (386, 694), (720, 1032)]   # the three number cards, x0..x1
@@ -441,6 +442,15 @@ def build(write=True):
             render(section, nums, out)
         entry = dict(meta)
         registry['images'][path] = entry
+    # (١ يناير ٢٠٢٧) صور مسلَّمة جاهزة (مش مرسومة بالمولّد): بتتسجّل ببصمتها
+    # عشان بوابة check_posters تقبلها كأصل معروف بدل ملف خارج السجل.
+    for sp in SUPPLIED:
+        fp = os.path.join(ROOT, sp)
+        if not os.path.exists(fp):
+            continue
+        h = hashlib.sha1(open(fp, 'rb').read()).hexdigest()[:12]
+        registry['images'][sp] = {'kind': 'supplied', 'sha1': h,
+                                  'date': datetime.date.today().isoformat()}
     if write:
         with open(REGISTRY, 'w', encoding='utf-8') as f:
             json.dump(registry, f, ensure_ascii=False, indent=1)

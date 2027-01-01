@@ -76,6 +76,18 @@ jobs:
       - name: Generate today's 08:00 slot from yesterday's additions
         run: python3 tools/gen_daily_slot.py
 
+      # (١ يناير ٢٠٢٧) تيك توك ويوتيوب شورتس قناتين كاملتين: كل سلوت في النافذة
+      # بياخد فيديو عمودي ١٠٨٠×١٩٢٠ مبني من بوستر السلوت نفسه (media/tiktok/<guid>.mp4)
+      # وكابشن مقصوص من الوصف المعتمد. ffmpeg موجود على ubuntu-latest.
+      # الملفات بتتكومّت لأن الناشر بيقرا الطابور من الدومين ويجيب الأصل بالرابط،
+      # ومن غير كوميت الملف مش موجود على الموقع خالص.
+      # continue-on-error: توليد أصل تيك توك ماينفعش يوقف تليجرام وفيسبوك. لو
+      # الرسم فشل (خط عربي ناقص في الرنر، صورة مفقودة)، السلوت التاني يكمل،
+      # والبوابة في آخر الـjob هي اللي تفشل التشغيل بصوت عالي.
+      - name: Build the vertical video for the slots in the window
+        continue-on-error: true
+        run: python3 tools/gen_tiktok.py --write --prune 4
+
       - name: Promote the due slot
         run: python3 tools/queue_promote.py --write
 
@@ -87,7 +99,7 @@ jobs:
         run: |
           git config user.name "ezz-post-queue"
           git config user.email "post-queue@users.noreply.github.com"
-          git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json
+          git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json media/tiktok
           # الفحص على اللي هنكومته مش على الشجرة كلها: بعد chain.py الشجرة فيها
           # ملفات مولّدة مش من ضمن القايمة دي، فـ`git diff --quiet` كانت بترجع
           # «فيه تغييرات» والكوميت يطلع فاضي ويفشل بلا أي رسالة (٣١ ديسمبر،
@@ -132,7 +144,7 @@ jobs:
                 echo "::error::queue_promote.py --write failed after the resync"
                 exit 1
               fi
-              git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json
+              git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json media/tiktok
               if git diff --cached --quiet; then
                 echo "nothing due after the resync onto main - no commit"
                 exit 0
@@ -269,6 +281,12 @@ jobs:
       # يحمله فعلًا. بنقرا الفيد من الموقع بـUser-Agent متصفح.
       - name: Verify the live feed carries the slot this run promoted
         run: python3 tools/verify_live_feed.py
+
+      # (١ يناير ٢٠٢٧) البوابة في آخر الـjob مش في أوله عن قصد: سلوت ناقص الفيديو
+      # لازم يبان بصوت عالي، بس مايوقفش تليجرام وفيسبوك — القناتين دول ليهم
+      # مسارهم المستقل، والناشر بيمنع سلوت تيك توك لوحده لو الأصل ناقص.
+      - name: Gate — every slot in the window has its video asset
+        run: python3 tools/gen_tiktok.py --check
 
       # نبضة Healthchecks: بتسجل إن التشغيل حصل. الرابط مش سر — أقصى اللي
       # بيعرفه إنه يبعت نبضة مزيفة تسكّت تنبيه؛ مفيش بيانات بتتسرّب.
