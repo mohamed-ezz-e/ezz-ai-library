@@ -124,7 +124,9 @@ python3 tools/gen_schema.py . --check
 python3 - <<'CHK'
 import io, json, sys
 cat = json.load(io.open('catalog/data/catalog.json', encoding='utf-8'))
-LABEL = {'verified': 'متحقق في المكتبة',
+# (١ يناير ٢٠٢٧، main) التير `verified` معناه الرابط بيفتح، مش إن حد راجع السجل.
+# الاسم القديم «متحقق في المكتبة» كان بيوعد بأكتر من اللي في البيانات.
+LABEL = {'verified': 'رابط شغال',
          'checked': 'مصدر لم يُتحقق بعد',
          'legal-library': 'نص كامل في المكتبة القانونية'}
 bad = []

@@ -42,10 +42,13 @@ def main(root):
     sys.path.insert(0, 'tools')
     from gen_views import library_records
     lib_proj = library_records(canon)
-    # recheck_by is derived at view-generation time, so it is not in the canonical
-    cat_proj = [{k: v for k, v in entries[e]['views']['catalog'].items() if k != 'recheck_by'}
+    # recheck_by is derived at view-generation time, so it is not in the canonical.
+    # (١ يناير ٢٠٢٧) ev_class/ev_reason كمان: بيحسبهم gen_views من evidence_class
+    # عشان بادج «بلا دليل» على البطاقة يطابق العدّاد بالظبط، فمش في canonical.
+    DERIVED = ('recheck_by', 'ev_class', 'ev_reason')
+    cat_proj = [{k: v for k, v in entries[e]['views']['catalog'].items() if k not in DERIVED}
                 for e in cat_v['order']]
-    cat_recs_cmp = [{k: v for k, v in r.items() if k != 'recheck_by'} for r in cat['records']]
+    cat_recs_cmp = [{k: v for k, v in r.items() if k not in DERIVED} for r in cat['records']]
     check('library records identical and in order', lib_proj == lib['resources'], '%d' % len(lib_proj))
     check('catalog records identical and in order', cat_proj == cat_recs_cmp, '%d' % len(cat_proj))
     check('library ids unique', len({r['id'] for r in lib_proj}) == len(lib_proj))
