@@ -179,6 +179,54 @@ jobs:
       # لو السر لسه ما اتضافش، الخطوة بتتخطى بتحذير بدل ما تفشل كل ١٥ دقيقة:
       # فشل متكرر بلا سبب بيعلم الناس يتجاهلوا التنبيهات. الحماية الحقيقية في
       # خطوة التحقق اللي بعدها — بتفشل لما سلوت فعلاً اتنشر ومش لاقيه في الفيد.
+      # (١ يناير ٢٠٢٧) فيسبوك بقى بينشر من الطابور مباشرة بدل الزاب اللي كان
+      # بيقرا facebook-feed.xml من الدومين. الزاب قعد ساكت والصفحة معاه أيام
+      # وكل تشغيل بيرجع success — نفس علة «السجل بيقول تم والحقيقة لأ».
+      # الخطوة دي بعد النشر عن قصد: البوسترز بيتولّدوا في نفس الـjob، فالصورة
+      # موجودة على القرص. والسلوت بيتحوّل published بعد ما البوست يتقرا من
+      # الـAPI، مش بعد رد ٢٠٠.
+      - name: Publish the due slot to Facebook (native, no Zap)
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          set -uo pipefail
+          rc=0
+          python3 tools/fb_publish.py --write || rc=$?
+          if git diff --quiet -- data/post_queue.json data/post_log.jsonl; then
+            echo "nothing to record"
+            exit $rc
+          fi
+          # الحالة لازم تتكومّت: من غيرها التشغيل اللي بعده يبعت نفس السلوت تاني.
+          cp data/post_queue.json /tmp/ours-queue.json
+          git config user.name 'ezz-bot'
+          git config user.email 'bot@ezz.local'
+          git add data/post_queue.json data/post_log.jsonl
+          git commit -q -m "chore(facebook): record the published slot" || true
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then
+              echo "facebook state pushed"
+              exit $rc
+            fi
+            echo "::warning::push rejected on attempt $i"
+            if ! git fetch -q origin main; then
+              echo "::error::fetch origin main failed"
+              exit 1
+            fi
+            if ! git reset --soft FETCH_HEAD; then
+              echo "::error::reset --soft FETCH_HEAD failed"
+              exit 1
+            fi
+            git checkout FETCH_HEAD -- data/post_queue.json data/post_log.jsonl 2>/dev/null || true
+            if ! python3 tools/fb_reapply_marks.py /tmp/ours-queue.json data/post_queue.json; then
+              echo "::error::تعذّر تركيب تعليم فيسبوك على نسخة main — مش هنحاول تاني في التشغيل ده"
+              exit 1
+            fi
+            git add -A
+            git commit -q -m "chore(facebook): record the published slot" || true
+          done
+          echo "::error::فيسبوك اتنشر بس الحالة ماتدفعتش — اتأكد مفيش بوست مكرر قبل التشغيل اللي بعده"
+          exit 1
+
       - name: Deploy the site so the feed the Zap reads actually changes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -200,7 +248,31 @@ jobs:
           # build-id.txt بيتكتب في publish.sh بس، والـworkflow بينشر بـwrangler مباشرة،
           # فمن غير السطر ده الملف المنشور بيفضل على بصمة قديمة وفحص البصمة اللي تحت
           # هيفشل دايمًا. نفس الصيغة: <sha9>-<epoch>.
-          printf '%s-%s\n' "$(git rev-parse --short=9 HEAD)" "$(date +%s)" > build-id.txt
+          # (١ يناير ٢٠٢٧) سباق مسارين: deploy.yml بينشر على الدفع، والخطوة دي
+          # بتنشر بـwrangler. تشغيل بدأ قبل كوميت أحدث كان بينشر شجرته القديمة
+          # فوق الأحدث ويرجّع الفيد (اللايف بقى 6d9ecbff0 والكوميت 8b3eed7d9).
+          # الحل: بننشر **أحدث main** مش نسخة التشغيل، وبوابة تمنع النشر فوق
+          # لايف مش من نسل اللي بننشره.
+          if ! git fetch -q origin main; then
+            echo "::error::تعذّر جلب main قبل النشر"
+            exit 1
+          fi
+          git reset -q --hard FETCH_HEAD
+          head_sha=$(git rev-parse --short=9 HEAD)
+          live_id=$(curl -sS -H 'Cache-Control: no-cache' \
+            "https://ezz-library.pages.dev/build-id.txt?cb=$(date +%s%N)" | tr -d '\r\n' || true)
+          live_sha=${live_id%%-*}
+          if [ -n "$live_sha" ] && [ "$live_sha" != "$head_sha" ]; then
+            if git cat-file -e "${live_sha}^{commit}" 2>/dev/null; then
+              if git merge-base --is-ancestor "$live_sha" "$head_sha"; then
+                echo "OK: اللايف $live_sha أقدم من $head_sha — النشر للأمام"
+              else
+                echo "::error::اللايف على $live_sha وهو مش من نسل $head_sha — فيه مسار نشر تاني بيبعت كوميت قديم. مش هننشر فوقه."
+                exit 1
+              fi
+            fi
+          fi
+          printf '%s-%s\n' "$head_sha" "$(date +%s)" > build-id.txt
           # (٣٠ ديسمبر ٢٠٢٦) نفس قاعدة publish.sh: مفيش نشر من شجرة مش متكومتة.
           # الملفات اللي بتتغيّر بطبيعتها في كل تشغيل مستثناة.
           # (٣١ ديسمبر ٢٠٢٦) التوليد بيسيب ملفات مولّدة مش متكومتة (بوسترات ·
@@ -281,54 +353,6 @@ jobs:
       # يحمله فعلًا. بنقرا الفيد من الموقع بـUser-Agent متصفح.
       - name: Verify the live feed carries the slot this run promoted
         run: python3 tools/verify_live_feed.py
-
-      # (١ يناير ٢٠٢٧) فيسبوك بقى بينشر من الطابور مباشرة بدل الزاب اللي كان
-      # بيقرا facebook-feed.xml من الدومين. الزاب قعد ساكت والصفحة معاه أيام
-      # وكل تشغيل بيرجع success — نفس علة «السجل بيقول تم والحقيقة لأ».
-      # الخطوة دي بعد النشر عن قصد: البوسترز بيتولّدوا في نفس الـjob، فالصورة
-      # موجودة على القرص. والسلوت بيتحوّل published بعد ما البوست يتقرا من
-      # الـAPI، مش بعد رد ٢٠٠.
-      - name: Publish the due slot to Facebook (native, no Zap)
-        env:
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-        run: |
-          set -uo pipefail
-          rc=0
-          python3 tools/fb_publish.py --write || rc=$?
-          if git diff --quiet -- data/post_queue.json data/post_log.jsonl; then
-            echo "nothing to record"
-            exit $rc
-          fi
-          # الحالة لازم تتكومّت: من غيرها التشغيل اللي بعده يبعت نفس السلوت تاني.
-          cp data/post_queue.json /tmp/ours-queue.json
-          git config user.name 'ezz-bot'
-          git config user.email 'bot@ezz.local'
-          git add data/post_queue.json data/post_log.jsonl
-          git commit -q -m "chore(facebook): record the published slot" || true
-          for i in 1 2 3; do
-            if git push -q origin HEAD:main; then
-              echo "facebook state pushed"
-              exit $rc
-            fi
-            echo "::warning::push rejected on attempt $i"
-            if ! git fetch -q origin main; then
-              echo "::error::fetch origin main failed"
-              exit 1
-            fi
-            if ! git reset --soft FETCH_HEAD; then
-              echo "::error::reset --soft FETCH_HEAD failed"
-              exit 1
-            fi
-            git checkout FETCH_HEAD -- data/post_queue.json data/post_log.jsonl 2>/dev/null || true
-            if ! python3 tools/fb_reapply_marks.py /tmp/ours-queue.json data/post_queue.json; then
-              echo "::error::تعذّر تركيب تعليم فيسبوك على نسخة main — مش هنحاول تاني في التشغيل ده"
-              exit 1
-            fi
-            git add -A
-            git commit -q -m "chore(facebook): record the published slot" || true
-          done
-          echo "::error::فيسبوك اتنشر بس الحالة ماتدفعتش — اتأكد مفيش بوست مكرر قبل التشغيل اللي بعده"
-          exit 1
 
       # (١ يناير ٢٠٢٧) سجل القنوات فيه إيميلات وحسابات: الموقع بينشر جذر الريبو،
       # فالملف بيبقى متاح لأي حد على /data/channels.json إلا لو الـmiddleware
