@@ -5,7 +5,7 @@
   "version": "1.0",
   "built": "2027-01-01",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-  "total": 1428,
+  "total": 1430,
   "verified": 48,
   "checked": 144,
   "sections_live": 27,
@@ -281,7 +281,7 @@
    }
   ],
   "shallow": 77,
-  "no_evidence": 1303
+  "no_evidence": 1305
  },
  "sections": [
   {
@@ -583,14 +583,14 @@
    "chapters": [
     21
    ],
-   "count": 126,
+   "count": 128,
    "verified": 3,
    "checked": 26,
    "cert_warn": 0,
    "pending": 3,
    "status": "live",
    "shallow": 3,
-   "no_evidence": 120
+   "no_evidence": 122
   },
   {
    "n": 18,
@@ -116313,6 +116313,110 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ]
+  },
+  {
+   "sec": "BOOK",
+   "sub": "مصادر مكتبة الدراسات",
+   "type": "مرجع",
+   "cost": "free",
+   "link": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "status3": "works",
+   "tier_kind": "unknown",
+   "license": "external-link",
+   "cost_class": "unknown",
+   "card_required": "unknown",
+   "cost_state": "A",
+   "cost_ar": "مجاني",
+   "review_level": "source_opened",
+   "review_method": "automated",
+   "studies_page": "business",
+   "studies_title": "مكتبة الدراسات — إدارة الأعمال",
+   "recheck_by": "2027-03-30",
+   "added": "2027-01-01",
+   "id": "BOOK-0136",
+   "name": "ريدبك — أبحاث الاقتصاد والإدارة",
+   "en": "RePEc / IDEAS",
+   "url": "https://ideas.repec.org/",
+   "desc": "ريدبك (RePEc) أكبر أرشيف ببليوغرافي مفتوح في الاقتصاد والإدارة: أكثر من ٥٫٦ مليون ورقة عمل ومقال وكتاب وفصل، بفهرس IDEAS للبحث والتصفح. الوصول المجاني: بحث كامل بدون حساب، وتحميل النصوص الكاملة من الأرشيفات الأصلية بلا رسوم ولا تسجيل. ملاحظة: ريدبك فهرس مش ناشر — النص الكامل بيتحمّل من أرشيف الجهة اللي نشرته، والتوفّر بيتوقف على سياستها.",
+   "country": "global",
+   "country_ar": "عالمي",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "checked": "2026-12-30",
+   "source_url": "https://ideas.repec.org/",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-30",
+   "tags": [
+    "مصادر مكتبة الدراسات",
+    "مرجع",
+    "مجاني"
+   ],
+   "reviewed_at": "2026-12-30",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://ideas.repec.org/",
+    "evidence_excerpt": "IDEAS/RePEc is a central index of economics research, including working papers, articles, books, book chapters, and software components."
+   },
+   "evidence_url": "https://ideas.repec.org/",
+   "evidence_title": "IDEAS/RePEc",
+   "evidence_http": 200,
+   "evidence_checked": "2026-12-30",
+   "evidence_verdict": "متحقق",
+   "secn": 17
+  },
+  {
+   "sec": "BOOK",
+   "sub": "مصادر مكتبة الدراسات",
+   "type": "مرجع",
+   "cost": "free",
+   "link": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "status3": "works",
+   "tier_kind": "unknown",
+   "license": "external-link",
+   "cost_class": "unknown",
+   "card_required": "unknown",
+   "cost_state": "A",
+   "cost_ar": "مجاني",
+   "review_level": "source_opened",
+   "review_method": "automated",
+   "studies_page": "business",
+   "studies_title": "مكتبة الدراسات — إدارة الأعمال",
+   "recheck_by": "2027-04-01",
+   "added": "2027-01-01",
+   "id": "BOOK-0137",
+   "name": "المنصة الجزائرية للمجلات العلمية (ASJP)",
+   "en": "Algerian Scientific Journal Platform (ASJP)",
+   "url": "https://asjp.cerist.dz/en",
+   "desc": "المنصة الوطنية الجزائرية للمجلات العلمية (ASJP) التابعة لمركز CERIST: ٩٣٧ مجلة محكمة و٣٠٥٧٩١ مقال، بالعربي والفرنسي والإنجليزي، بواجهة عربية. الوصول المجاني: تصفح وبحث وتحميل PDF مباشرة بدون حساب ولا رسوم. مصدر قوي للمجلات العربية المحكمة في الاقتصاد والإدارة والعلوم الاجتماعية.",
+   "country": "dz",
+   "country_ar": "الجزائر",
+   "lang": "ar",
+   "lang_ar": "العربية",
+   "checked": "2027-01-01",
+   "source_url": "https://asjp.cerist.dz/en",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-01",
+   "tags": [
+    "مصادر مكتبة الدراسات",
+    "مرجع",
+    "مجاني"
+   ],
+   "reviewed_at": "2027-01-01",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://asjp.cerist.dz/en",
+    "evidence_excerpt": "ASJP is the Algerian national platform for scientific journals, hosting peer-reviewed journals and their articles with direct PDF access."
+   },
+   "evidence_url": "https://asjp.cerist.dz/en",
+   "evidence_title": "Algerian Scientific Journal Platform",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "secn": 17
   },
   {
    "country": "global",
