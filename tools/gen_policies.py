@@ -206,6 +206,51 @@ def main(root='.'):
         out = os.path.join(root, 'policies', p['slug'] + '.html')
         open(out, 'w', encoding='utf-8').write(h2)
         print('wrote', out, len(h2), 'bytes')
+
+    # (١ يناير ٢٠٢٧) صفحة فهرس /policies/ — كانت ٤٠٤: الصفحات الأربعة موجودة
+    # ومفيش صفحة بتجمعهم، فأي حد بيدخل /policies/ بياخد ٤٠٤.
+    idx = tpl
+    idx = re.sub(r'<title>.*?</title>', '<title>السياسات والمنهجية — مكتبة عز للذكاء الاصطناعي</title>',
+                 idx, count=1, flags=re.S)
+    idx_desc = ('سياسات مكتبة عز: منع الهالوسة، مكافحة التضليل، خصوصية المساعد، '
+                'وطريقة تقييم السجل من ١٠٠ — كل سياسة بصفحتها.')
+    idx = re.sub(r'<meta name="description" content="[^"]*">',
+                 '<meta name="description" content="%s">' % idx_desc, idx, count=1)
+    idx = re.sub(r'<meta property="og:title" content="[^"]*">',
+                 '<meta property="og:title" content="السياسات والمنهجية — مكتبة عز">', idx, count=1)
+    idx = re.sub(r'<meta property="og:description" content="[^"]*">',
+                 '<meta property="og:description" content="%s">' % idx_desc, idx, count=1)
+    idx = re.sub(r'<link rel="canonical" href="[^"]*">',
+                 '<link rel="canonical" href="https://ezz-library.pages.dev/policies/">', idx, count=1)
+    import json as _json2
+    ld2 = _json2.dumps({"@context": "https://schema.org", "@type": "CollectionPage",
+                        "name": "السياسات والمنهجية", "description": idx_desc,
+                        "url": "https://ezz-library.pages.dev/policies/"}, ensure_ascii=False)
+    idx = re.sub(r'<script type="application/ld\+json">.*?</script>',
+                 '<script type="application/ld+json">%s</script>' % ld2, idx, count=1, flags=re.S)
+    items = ''.join('<li><a href="/policies/%s">%s</a> — %s</li>\n' % (q['slug'], q['nav'], q['desc'])
+                    for q in PAGES)
+    inner2 = ('  <section class="page-head">\n    <div class="wrap">\n'
+              '      <div class="crumb"><a href="/">الرئيسية</a> / السياسات</div>\n'
+              '      <h1>السياسات والمنهجية</h1>\n'
+              '      <p class="muted">القواعد اللي المكتبة بتمشي عليها، كل واحدة بصفحتها.</p>\n'
+              '    </div>\n  </section>\n'
+              '  <section class="block">\n    <div class="wrap">\n      <div class="prose">\n'
+              '        <ul>\n          <li><a href="/privacy">سياسة الخصوصية</a> — بياناتك مش بتتجمّع ولا بتتباع.</li>\n'
+              '          %s        </ul>\n      </div>\n    </div>\n  </section>\n') % items
+    idx2, n2 = re.subn(r'<main id="main">.*?</main>', '<main id="main">\n%s</main>' % inner2,
+                       idx, count=1, flags=re.S)
+    if not n2:
+        raise SystemExit('مفيش <main> في القالب (index)')
+    def absify2(m):
+        attr, val = m.group(1), m.group(2)
+        if val.startswith(('/', 'http://', 'https://', '#', 'mailto:', 'tel:', 'data:')):
+            return m.group(0)
+        return '%s="/%s"' % (attr, val)
+    idx2 = re.sub(r'(href|src)="([^"]+)"', absify2, idx2)
+    out_idx = os.path.join(root, 'policies', 'index.html')
+    open(out_idx, 'w', encoding='utf-8').write(idx2)
+    print('wrote', out_idx, len(idx2), 'bytes')
     return 0
 
 

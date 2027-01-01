@@ -19,6 +19,7 @@ END = '<!-- HUB-LINKS:END -->'
 HUBS = ['index.html', 'about.html', 'privacy.html', 'catalog/index.html',
         'sections.html', 'edu/index.html', 'studies/index.html']
 LINKS = [
+    ('/policies/', 'كل السياسات'),
     ('/policies/no-hallucination', 'سياسة منع الهلوسة'),
     ('/policies/anti-misinformation', 'ميثاق مكافحة التضليل'),
     ('/policies/assistant-privacy', 'خصوصية المساعد'),
