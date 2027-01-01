@@ -56,12 +56,12 @@ def title_of(path, fallback):
 def block(title, lead, more, items, aria):
     lis = ''.join('<li><a href="%s">%s</a></li>' % (h, html.escape(t)) for h, t in items)
     more_html = ('<a class="more" href="%s">%s ←</a>' % (more[0], html.escape(more[1]))) if more else ''
-    return ('%s\n<section class="block" id="static-index">\n  <div class="wrap">\n'
+    return ('<section class="block" id="static-index">\n  <div class="wrap">\n'
             '    <div class="sec-head sec-head--home">\n      <div>\n'
             '        <h2>%s</h2>\n        <p class="muted">%s</p>\n      </div>\n      %s\n'
             '    </div>\n    <nav aria-label="%s"><ul style="%s">%s</ul></nav>\n'
-            '  </div>\n</section>\n%s'
-            % (START, html.escape(title), html.escape(lead), more_html, html.escape(aria), UL_STYLE, lis, END))
+            '  </div>\n</section>'
+            % (html.escape(title), html.escape(lead), more_html, html.escape(aria), UL_STYLE, lis))
 
 
 def sections_block():
@@ -90,16 +90,32 @@ def dir_block(page_dir, label, lead, skip=()):
     return block('%s (%s)' % (label, ar(len(items))), lead, None, items, label)
 
 
+SECTION = re.compile(r'<section class="block" id="static-index">.*?</section>\n?', re.S)
+
+
+def strip_markers(h):
+    """يشيل علامات المولّد القديمة بس — المحتوى اللي حواليها مايتلمسش."""
+    return h.replace(START + '\n', '').replace(START, '').replace(END + '\n', '').replace(END, '')
+
+
 def upsert(path, new, anchor):
-    h = io.open(path, encoding='utf-8').read()
-    if START in h and END in h:
-        out = re.sub(re.escape(START) + r'.*?' + re.escape(END), lambda m: new, h, flags=re.S)
+    """البلوك بيتستبدل في مكانه لو موجود، وإلا بيتحط جوه <main> في أول المحتوى.
+
+    (١ يناير ٢٠٢٧) البلوك كان بيتحط قبل </body> أو </main> بعلامات، و
+    `unify_library_shell` بيحط هيرو المكتبة على نفس النقطة — فكان بيقع جوه
+    العلامات ويتشال في التشغيل اللي بعده (laws/index.html فقد الـh1 والهيرو
+    وبوابة هوية المكتبات وقعت). دلوقتي مفيش علامات بتلف محتوى حد تاني:
+    السكشن بيتعرف بالـid، والاستبدال على نفسه بس.
+    """
+    h = strip_markers(io.open(path, encoding='utf-8').read())
+    if SECTION.search(h):
+        out = SECTION.sub(lambda _: new + '\n', h, count=1)
     else:
         m = re.search(anchor, h)
         if not m:
             raise SystemExit('FAIL: مش لاقي نقطة الإدراج في %s' % path)
         out = h[:m.end()] + '\n' + new + h[m.end():]
-    return out, out != h
+    return out, out != io.open(path, encoding='utf-8').read()
 
 
 def main():
@@ -108,10 +124,10 @@ def main():
     jobs.append(('index.html', sections_block(), r'<span id="sections"[^>]*></span>'))
     b = dir_block('laws', 'كل القوانين', 'كل صفحة قانون بصفحتها، بلا وسيط.', skip=('assets',))
     if b:
-        jobs.append(('laws/index.html', b, r'</main>'))
+        jobs.append(('laws/index.html', b, r'<main[^>]*>'))
     b = dir_block('edu', 'كل صفحات التعليم', 'كل صفحة تعليم بصفحتها، بلا وسيط.', skip=('assets',))
     if b:
-        jobs.append(('edu/index.html', b, r'</main>'))
+        jobs.append(('edu/index.html', b, r'<main[^>]*>'))
     bad = 0
     for path, blk, anchor in jobs:
         if not os.path.exists(path):
