@@ -501,6 +501,11 @@ def main(root):
         if isinstance(extra, str) and ISO.match(extra):
             dates.append(extra)
     out['as_of'] = max(dates) if dates else None
+    # (١ يناير ٢٠٢٧، main) library.updated كان تاريخ مكتوب في meta الملف
+    # (2026-12-28) بينما as_of محسوب من أحدث checked — فالصفحة كانت بتقول
+    # تاريخين مختلفين لنفس المكتبة. بقى مشتق من نفس المصدر.
+    if out['as_of']:
+        out['library']['updated'] = out['as_of']
 
     with open('data/stats.json', 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
