@@ -23,7 +23,40 @@ permissions:
   contents: read
 
 jobs:
+  # (١ يناير ٢٠٢٧، main) البوابة والنشر كانوا workflows منفصلين: بوابة تفشل
+  # والنشر يعدّي في نفس الدقيقة (٠٤:١٥). البوابة اللي مش بتمنع مالهاش قيمة.
+  # دلوقتي النشر معتمد على البوابة: أي فشل هنا = مفيش نشر.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: تثبيت الاعتماديات
+        run: python3 -m pip install --quiet pytest "pillow==12.3.0" "numpy==2.2.6" "pypdf==7.3.1"
+      - name: الفحص الذاتي لأداة الفحص
+        run: python3 tools/check_publish.py --selftest
+      - name: بوابة النشر
+        run: python3 tools/check_publish.py
+      - name: بوابة الهيكس الخام
+        run: python3 tools/check_css_hex.py
+      - name: بوابة الكانونيكال
+        run: bash tools/check_canonical.sh
+      - name: بوابة قواعد التباين الليلي
+        run: python3 tools/check_dark_rules.py
+      - name: بوابة الصفحات اليتيمة
+        run: python3 tools/check_orphans.py
+      - name: اختبارات الانحدار
+        run: python3 -m pytest -q
+      - name: بوابة idempotency — تشغيلين من chain.py لازم يطلعوا نفس الشجر
+        run: python3 tools/check_chain_idempotent.py
+
   deploy:
+    needs: gate
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
