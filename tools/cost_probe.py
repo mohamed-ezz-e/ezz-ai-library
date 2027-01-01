@@ -179,6 +179,16 @@ def main(argv):
     # مش للتكلفة. الهدف = أي سجل ناقصه حقل من الستة، بغض النظر عن cost_class.
     # القاعدة زي ما هي: الجملة + اللينك + التاريخ، وإلا الحقل يفضل null.
     attr_mode = '--attrs' in argv
+    # --recheck-no-price: إعادة فحص السجلات اللي حكمها «غير معلن» وفيها cost_source.
+    # --recheck-unsourced: السجلات اللي ليها حكم تكلفة وبلا مصدر مسجّل، بالأولوية
+    # اللي اتفقنا عليها (paid وfree_limits الأول لأن الخطأ فيهم بيكلّف فلوس،
+    # وبعدهم free_signup وfree_students/free_egypt، وأخيرًا open_access وopen_source).
+    # الاتنين بيقروا من الصفحة نفسها ويسجّلوا الجملة + المصدر + التاريخ، أو
+    # «غير معلن» بتاريخ الفحص لو مفيش جملة — عشان السجل ما يتزارش مرتين على الفاضي.
+    recheck_np = '--recheck-no-price' in argv
+    recheck_un = '--recheck-unsourced' in argv
+    UN_PRIORITY = ['paid', 'free_limits', 'free_signup', 'free_students', 'free_egypt',
+                   'open_access', 'open_source']
     targets = []
     for e in can['entries']:
         c = (e.get('views') or {}).get('catalog')
@@ -188,9 +198,15 @@ def main(argv):
             if all(c.get(f) is not None for f, _v, _p in ATTR_RULES if f in
                    ('works_in_egypt', 'commercial_use', 'needs_vpn', 'card_required', 'signup_required')):
                 continue
+        elif recheck_np:
+            if c.get('cost_class') != 'no_price_listed' or not c.get('cost_source'):
+                continue
+        elif recheck_un:
+            if c.get('cost_class') not in UN_PRIORITY or c.get('cost_source'):
+                continue
         elif c.get('cost_class') not in (None, '', 'unknown'):
             continue
-        url = norm_url(c.get('url'))
+        url = norm_url(c.get('cost_source') if recheck_np else c.get('url'))
         if not url:
             continue
         host = urllib.parse.urlparse(url).netloc
@@ -206,11 +222,12 @@ def main(argv):
         sec = c.get('sec')
         if only_secs and (sec or '').upper() not in only_secs:
             continue
-        targets.append((0 if sec in SEC_ORDER else 1, SEC_ORDER.index(sec) if sec in SEC_ORDER else 9, e['eid'], c, url, host))
+        prio = UN_PRIORITY.index(c.get('cost_class')) if recheck_un else 0
+        targets.append((prio, 0 if sec in SEC_ORDER else 1, SEC_ORDER.index(sec) if sec in SEC_ORDER else 9, e['eid'], c, url, host))
     targets.sort()
     done = 0
     touched = []
-    for _, __, eid, c, url, host in targets[:limit]:
+    for _p, _, __, eid, c, url, host in targets[:limit]:
         touched.append(eid)
         st['visits'][host] = today
         rec = {'date': today, 'url': url}
@@ -249,7 +266,8 @@ def main(argv):
                     c['cost_checked'] = today
                     rec.update(status='no_price', reason=quote[:140])
                 else:
-                    c['cost_reason'] = 'مفيش جملة تسعير في الصفحة'
+                    c['cost_reason'] = ('غير معلن — الصفحة اتقرت ومفيش فيها جملة تسعير'
+                                        if (recheck_np or recheck_un) else 'مفيش جملة تسعير في الصفحة')
                     c['cost_source'] = final
                     c['cost_checked'] = today
                     rec.update(status='no_price', reason='مفيش جملة تسعير في الصفحة')

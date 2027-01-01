@@ -6171,7 +6171,7 @@
      "cost_class": "paid",
      "cost_class_evidence": null,
      "cost_evidence": null,
-     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
      "card_required": "unknown",
      "cost_state": "H",
      "recheck_by": "2027-03-31",
@@ -6212,7 +6212,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "cost_source": "https://www.copy.ai",
+     "cost_checked": "2027-01-01"
     },
     "library": {
      "id": "copy-ai",
@@ -17390,7 +17392,7 @@
      "cost_class": "paid",
      "cost_class_evidence": null,
      "cost_evidence": null,
-     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
+     "cost_reason": "غير معلن — الصفحة اتقرت ومفيش فيها جملة تسعير",
      "evidence_checked": "2026-12-27",
      "evidence_url": "https://web.archive.org/web/20261223072439/https://www.udacity.com/",
      "evidence_date": "2026-12-23",
@@ -17435,7 +17437,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "cost_source": "https://www.udacity.com/",
+     "cost_checked": "2027-01-01"
     }
    },
    "links": [
@@ -32577,7 +32581,7 @@
      "cost_class": "paid",
      "cost_class_evidence": null,
      "cost_evidence": null,
-     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
      "card_required": "unknown",
      "cost_state": "H",
      "recheck_by": "2027-03-31",
@@ -32622,7 +32626,13 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "signup_required": true,
+     "signup_required_evidence": "ndustry news, career resources, offers, and more. Sign up now &lt;span class=\\&#34;ss-text-size-extrasmall\\",
+     "signup_required_source": "https://www.pluralsight.com/",
+     "signup_required_checked": "2027-01-01",
+     "cost_source": "https://www.pluralsight.com/",
+     "cost_checked": "2027-01-01"
     }
    },
    "links": [
@@ -36649,7 +36659,10 @@
      "score_state": "not_computed",
      "score_missing": [
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.duolingo.com",
+     "cost_checked": "2027-01-01"
     },
     "library": {
      "id": "duolingo-com",
@@ -36763,7 +36776,7 @@
      "cost_state": "A",
      "recheck_by": "2027-03-31",
      "cost_evidence": "AnkiDroid for Android is free and developed by contributors.",
-     "cost_checked": "2026-12-30",
+     "cost_checked": "2027-01-01",
      "evidence_checked": "2026-12-31",
      "evidence_url": "https://web.archive.org/web/20261221221722/https://apps.ankiweb.net/",
      "evidence_date": "2026-12-21",
@@ -36807,7 +36820,9 @@
      "score_state": "not_computed",
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل"
-     ]
+     ],
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://apps.ankiweb.net"
     },
     "library": {
      "id": "apps-ankiweb-net",
@@ -36965,7 +36980,14 @@
      "score_state": "not_computed",
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل"
-     ]
+     ],
+     "signup_required": true,
+     "signup_required_evidence": " Join us for exclusive benefits Get more when you sign up! Create a free LearnEnglish account to receive ou",
+     "signup_required_source": "https://learnenglish.britishcouncil.org",
+     "signup_required_checked": "2027-01-01",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
+     "cost_source": "https://learnenglish.britishcouncil.org",
+     "cost_checked": "2027-01-01"
     },
     "library": {
      "id": "learnenglish-britishcouncil-org",
@@ -37125,7 +37147,10 @@
      "score_state": "not_computed",
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل"
-     ]
+     ],
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.bbc.co.uk/learningenglish",
+     "cost_checked": "2027-01-01"
     },
     "library": {
      "id": "bbc-co-uk-learningenglish",
@@ -37279,7 +37304,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "cost_reason": "الصفحة ردت 403 — غير متحقق",
+     "cost_checked": "2027-01-01"
     },
     "library": {
      "id": "forvo-com",
@@ -48475,7 +48502,7 @@
      "cost_class": "paid",
      "cost_class_evidence": null,
      "cost_evidence": null,
-     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
      "card_required": "unknown",
      "cost_state": "H",
      "recheck_by": "2027-03-31",
@@ -48522,7 +48549,9 @@
      "evidence_checked": "2027-01-01",
      "evidence_url": "https://web.archive.org/web/20261224045904/https://www.ixl.com/",
      "evidence_date": "2026-12-24",
-     "evidence_status": "200"
+     "evidence_status": "200",
+     "cost_source": "https://www.ixl.com/",
+     "cost_checked": "2027-01-01"
     }
    },
    "links": [
@@ -114415,7 +114444,14 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
-     ]
+     ],
+     "signup_required": true,
+     "signup_required_evidence": "viders Inference Endpoints Storage Buckets Log In Sign Up new Get trending papers in your email inbox once ",
+     "signup_required_source": "https://huggingface.co/papers",
+     "signup_required_checked": "2027-01-01",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://huggingface.co/papers",
+     "cost_checked": "2027-01-01"
     }
    },
    "links": [
@@ -125555,7 +125591,7 @@
      "cost_class": "paid",
      "cost_class_evidence": null,
      "cost_evidence": null,
-     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
+     "cost_reason": "الصفحة بتحوّل للتواصل بدل سعر معلن",
      "card_required": "unknown",
      "cost_state": "H",
      "recheck_by": "2027-03-31",
@@ -125598,7 +125634,13 @@
      "score_state": "not_computed",
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل"
-     ]
+     ],
+     "signup_required": true,
+     "signup_required_evidence": "mote Jobs How FlexJobs Works Career Advice Log In Sign Up The #1 Job Site to Find Work From Home Jobs. No A",
+     "signup_required_source": "https://www.flexjobs.com/",
+     "signup_required_checked": "2027-01-01",
+     "cost_source": "https://www.flexjobs.com/",
+     "cost_checked": "2027-01-01"
     },
     "library": {
      "id": "flexjobs",
@@ -147320,7 +147362,10 @@
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
      ],
      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » نصائح Google لاستخدام Gemini والذكاء الاصطناعي:",
-     "evidence_browser": false
+     "evidence_browser": false,
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.androidworld9.com/95830/",
+     "cost_checked": "2027-01-01"
     }
    },
    "links": [
@@ -147422,7 +147467,10 @@
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
      ],
      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Android » كشف رسائل الاحتيال على أندرويد: طريقة فحص أي رس",
-     "evidence_browser": false
+     "evidence_browser": false,
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.androidworld9.com/95820/",
+     "cost_checked": "2027-01-01"
     }
    },
    "links": [
@@ -147524,7 +147572,10 @@
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
      ],
      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » تأمين حساب Google: فحص الأمان ومفاتيح المرور وجه",
-     "evidence_browser": false
+     "evidence_browser": false,
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.androidworld9.com/95821/",
+     "cost_checked": "2027-01-01"
     }
    },
    "links": [
@@ -147626,7 +147677,14 @@
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
      ],
      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Android » الرقابة الأبوية في أندرويد 17: وقت الشاشة وقفل",
-     "evidence_browser": false
+     "evidence_browser": false,
+     "works_in_egypt": true,
+     "works_in_egypt_evidence": "على المشتريات وتنبيهات الموقع. هل Ask Family Link متاح في مصر؟ ليس بعد. الإطلاق بدأ في الولايات المتحدة بالإنجل",
+     "works_in_egypt_source": "https://www.androidworld9.com/95822/",
+     "works_in_egypt_checked": "2027-01-01",
+     "cost_reason": "مفيش جملة تسعير في الصفحة",
+     "cost_source": "https://www.androidworld9.com/95822/",
+     "cost_checked": "2027-01-01"
     }
    },
    "links": [

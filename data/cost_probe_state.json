@@ -12,7 +12,7 @@
   "claude.ai": "2026-12-26",
   "manus.im": "2026-12-30",
   "copilot.microsoft.com": "2026-12-26",
-  "huggingface.co": "2026-12-30",
+  "huggingface.co": "2027-01-01",
   "assistant.google.com": "2026-12-30",
   "notebook.google.com": "2026-12-30",
   "www.grammarly.com": "2026-12-30",
@@ -161,7 +161,18 @@
   "www.khanacademy.org": "2026-12-26",
   "www.openculture.com": "2026-12-26",
   "ed.ted.com": "2026-12-26",
-  "www.wikiversity.org": "2026-12-26"
+  "www.wikiversity.org": "2026-12-26",
+  "www.androidworld9.com": "2027-01-01",
+  "www.duolingo.com": "2027-01-01",
+  "apps.ankiweb.net": "2027-01-01",
+  "learnenglish.britishcouncil.org": "2027-01-01",
+  "www.bbc.co.uk": "2027-01-01",
+  "forvo.com": "2027-01-01",
+  "www.copy.ai": "2027-01-01",
+  "www.udacity.com": "2027-01-01",
+  "www.ixl.com": "2027-01-01",
+  "www.pluralsight.com": "2027-01-01",
+  "www.flexjobs.com": "2027-01-01"
  },
  "results": {
   "AI-0001": {
@@ -1273,6 +1284,98 @@
    "url": "https://play.google.com/store/apps/details?id=com.larksuite.suite",
    "status": "no_price",
    "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-0105": {
+   "date": "2027-01-01",
+   "url": "https://huggingface.co/papers",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-217": {
+   "date": "2027-01-01",
+   "url": "https://www.androidworld9.com/95830/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-218": {
+   "date": "2027-01-01",
+   "url": "https://www.androidworld9.com/95820/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-219": {
+   "date": "2027-01-01",
+   "url": "https://www.androidworld9.com/95821/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "AI-220": {
+   "date": "2027-01-01",
+   "url": "https://www.androidworld9.com/95822/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0019": {
+   "date": "2027-01-01",
+   "url": "https://www.duolingo.com",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0020": {
+   "date": "2027-01-01",
+   "url": "https://apps.ankiweb.net",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0021": {
+   "date": "2027-01-01",
+   "url": "https://learnenglish.britishcouncil.org",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "EDU-0022": {
+   "date": "2027-01-01",
+   "url": "https://www.bbc.co.uk/learningenglish",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0023": {
+   "date": "2027-01-01",
+   "url": "https://forvo.com",
+   "status": "blocked",
+   "code": 403,
+   "reason": "HTTP 403",
+   "retry_after": "2027-01-04"
+  },
+  "AI-0019": {
+   "date": "2027-01-01",
+   "url": "https://www.copy.ai",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "AI-0098": {
+   "date": "2027-01-01",
+   "url": "https://www.udacity.com/",
+   "status": "no_price",
+   "reason": "مفيش جملة تسعير في الصفحة"
+  },
+  "EDU-0128": {
+   "date": "2027-01-01",
+   "url": "https://www.ixl.com/",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "DEV-0098": {
+   "date": "2027-01-01",
+   "url": "https://www.pluralsight.com/",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
+  },
+  "EARN-0036": {
+   "date": "2027-01-01",
+   "url": "https://www.flexjobs.com/",
+   "status": "no_price",
+   "reason": "الصفحة بتحوّل للتواصل بدل سعر معلن"
   }
  },
  "cycles": [
@@ -1355,6 +1458,33 @@
    "blocked": 0,
    "robots": 0,
    "no_price": 22,
+   "error": 0
+  },
+  {
+   "ts": "2027-01-01T13:51",
+   "probed": 5,
+   "evidence": 0,
+   "blocked": 0,
+   "robots": 0,
+   "no_price": 5,
+   "error": 0
+  },
+  {
+   "ts": "2027-01-01T13:53",
+   "probed": 5,
+   "evidence": 0,
+   "blocked": 1,
+   "robots": 0,
+   "no_price": 4,
+   "error": 0
+  },
+  {
+   "ts": "2027-01-01T13:54",
+   "probed": 5,
+   "evidence": 0,
+   "blocked": 0,
+   "robots": 0,
+   "no_price": 5,
    "error": 0
   }
  ]

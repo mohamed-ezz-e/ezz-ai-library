@@ -13,6 +13,14 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--font);background:var(--white);color:var(--ink);line-height:1.75;-webkit-text-size-adjust:100%}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
+/* (١ يناير ٢٠٢٧) أداء: Style & Layout كان ٢١٧٩ms في الرئيسية و١٩٩٢ms في
+   /catalog/s/ai — أكتر من حساب الجافاسكريبت نفسه. الكروت اللي بره الشاشة
+   مش محتاجة layout/paint. contain-intrinsic-size بيمنع الإزاحة اللي
+   content-visibility ممكن يعملها لوحده. */
+.grid-cards > *, #home-latest > *, #home-free > *, #home-ai > *, .cards > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
 /* (٣١ ديسمبر) نص placeholder كان تباينه ضعيف (pa11y: color-contrast على textarea#aiQ). */
 ::placeholder{color:var(--c-ink-500);opacity:1}
 /* (٣١ ديسمبر) الروابط جوه النص تتسطّر: اللون لوحده مش تمييز (WCAG 1.4.1). */

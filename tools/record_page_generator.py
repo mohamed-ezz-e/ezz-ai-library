@@ -194,6 +194,16 @@ def page(rid, v, sec_ar, sec_slug, related):
     _has_cost = bool(cost_ar) and bool(_re.search(r'(?<![\w])%s(?![\w])' % _re.escape(cost_ar), desc or ''))
     _tail_cost = (cost_ar + '،') if (cost_ar and not _has_cost) else ''
     _checked_tail = (f"آخر فحص للرابط {ardate(checked)}." if checked else '')
+    # (١ يناير ٢٠٢٧، main) أوصاف متطابقة = جوجل يختار وصفه هو بدل وصفنا.
+    # لو الوصف مش بيذكر اسم السجل، بنقدّمه باسمه + نوعه + جهته — كلها حقول
+    # حقيقية من السجل. القالب واحد، والمدخلات مختلفة، فالوصف بيختلف.
+    if name and (not desc or name not in desc):
+        _lead = name
+        if typ:
+            _lead += ' — ' + typ
+        if dom:
+            _lead += ' · ' + dom
+        desc = (_lead + ': ' + desc) if desc else _lead
     full_descr = ' '.join(x for x in [desc, _tail_cost, _checked_tail] if x)
     # لو النص الكامل أطول من الحد، بنقصّ الوصف نفسه عند كلمة كاملة وبنسيب
     # ذيل التكلفة/التاريخ بره — أحسن من «مجاني جزئيًا» تتقصّ لـ«مجاني».
