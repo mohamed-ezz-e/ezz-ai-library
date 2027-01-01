@@ -246,8 +246,7 @@ jobs:
           # فبيرجّع tools/ وdata/ مكشوفين بعد ما deploy.yml بقى ينشر مجلد مجهّز.
           # النشر بقى من نفس المجلد المجهّز — مسار واحد للاتنين.
           bash tools/stage_public.sh
-          cd _public
-          npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=false
+          npx --yes wrangler@3 pages deploy _public --project-name ezz-library --branch main --commit-dirty=false
 
       # (٣٠ ديسمبر ٢٠٢٦) النشر هنا كان بيرجع success والإنتاج بيفضل على نشرة قديمة:
       # في تشغيل ٤:٢٣م الخطوة ١٣ نجحت والفيد المباشر فضل ٧٨,٤٤٥ بايت (عنصر ١٢:٤٥)
@@ -308,6 +307,9 @@ jobs:
 
       # الحالة النهائية هي الدليل: السلوت مش «published» غير لما الفيد المباشر
       # يحمله فعلًا. بنقرا الفيد من الموقع بـUser-Agent متصفح.
+      - name: Gate — the assistant functions must be live
+        run: python3 tools/check_api_live.py
+
       - name: Verify the live feed carries the slot this run promoted
         run: python3 tools/verify_live_feed.py
 

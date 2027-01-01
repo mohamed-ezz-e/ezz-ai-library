@@ -63,12 +63,9 @@ if bad:
 print('OK: مفيش ملف data/ خارج القايمة في مجلد النشر')
 PY
 
-# (١ يناير ٢٠٢٧) wrangler@3 مابيبنيش Functions من غير `pages_build_output_dir`
-# في wrangler.toml — والنشرة كانت بترفع أصول بس (GET /api/ask = ٤٠٤).
-cat > "$OUT/wrangler.toml" <<'TOML'
-name = "ezz-library"
-compatibility_date = "2027-01-01"
-pages_build_output_dir = "."
-TOML
-echo "wrangler.toml مكتوب في مجلد النشر"
+# (١ يناير ٢٠٢٧) مفيش wrangler.toml هنا. السبب مقاس: wrangler بيبني الـFunctions
+# من `join(cwd, "functions")` — يعني لازم النشر يتنفّذ من **جذر الريبو** وهو
+# بيدّي `_public` كمجرد أصول. لما كنا بننشر من جوه _public مع wrangler.toml،
+# النشرة طلعت بأصول بس: GET /api/ask = ٤٠٤ وPOST = ٤٠٥، يعني الـFunctions
+# ماتبنيتش. فالمجلد هنا أصول خالص، والنشر من الجذر.
 echo "staged: $(find "$OUT" -type f | wc -l) ملف · $(du -sh "$OUT" | cut -f1)"

@@ -6,7 +6,8 @@
 /tools/chain.py و/data/channels.json لـ٢٠٠. القاعدة دي بتخلي المسار الغلط
 مستحيل يتضاف من غير ما البناء يوقف.
 
-القاعدة: كل سطر فيه `pages deploy` لازم يكون قبله في نفس الـstep `cd _public`.
+القاعدة: كل سطر فيه `pages deploy` لازم يسمّي `_public` كمجرد أصول (النشر من
+جذر الريبو، عشان wrangler يلاقي functions/ جنب الـcwd ويبنيها).
 """
 import glob
 import os
@@ -23,14 +24,10 @@ for path in sorted(glob.glob('.github/workflows/*.yml')):
         if not DEPLOY.search(line) or line.lstrip().startswith('#'):
             continue
         checked += 1
-        # الـstep = لحد آخر "- name:" أو "- uses:" فوق
-        start = 0
-        for j in range(i - 1, -1, -1):
-            if re.match(r'^\s{6,}-\s', lines[j]):
-                start = j
-                break
-        block = '\n'.join(lines[start:i + 1])
-        if 'cd _public' not in block:
+        # القاعدة: أمر النشر بيسمّي _public كأصول. من غيرها معناه إنه بينشر
+        # جذر الريبو (اللي رجّع tools/ وdata/ مكشوفين)، أو بينشر من جوه المجلد
+        # (اللي خلّى الـFunctions ماتتبنيش).
+        if '_public' not in line:
             fails.append('%s:%d  %s' % (path, i + 1, line.strip()))
 
 if checked == 0:
@@ -40,7 +37,7 @@ if checked == 0:
 for f in fails:
     print('FAIL: بينشر جذر الريبو بدل _public →', f)
 if fails:
-    print('النشر لازم: bash tools/stage_public.sh ثم cd _public ثم wrangler pages deploy .')
+    print('النشر لازم: bash tools/stage_public.sh ثم wrangler pages deploy _public (من جذر الريبو)')
     sys.exit(1)
 
-print('PASS: %d أمر نشر، كلهم من _public' % checked)
+print('PASS: %d أمر نشر، كلهم بياخدوا _public كأصول' % checked)

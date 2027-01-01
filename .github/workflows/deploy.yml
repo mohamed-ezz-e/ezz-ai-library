@@ -91,8 +91,7 @@ jobs:
           # **مجلد التشغيل** (CWD) مش من اللي جنب المجلد المنشور. النشرة اللي
           # كانت على `_public` طلعت من غير Functions: GET /api/ask = 404.
           # الحل: ننشر من جوه _public نفسها — الموقع وfunctions/ في نفس الجذر.
-          cd _public
-          npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=false
+          npx --yes wrangler@3 pages deploy _public --project-name ezz-library --branch main --commit-dirty=false
 
       - name: Gate — the live build id must be this commit
         run: |
@@ -106,6 +105,9 @@ jobs:
           done
           echo "::error::بعد ٥ دقايق اللايف لسه مش على $want (آخر بصمة: $live)"
           exit 1
+
+      - name: Gate — the assistant functions must be live
+        run: python3 tools/check_api_live.py
 
       - name: بوابة تعرية /data/ — كل مسار مسموح ٢٠٠ وكل ملف داخلي ٤٠٤
         run: python3 tools/check_data_public.py
