@@ -54,11 +54,11 @@
    "weight": 5
   }
  ],
- "records": 1422,
- "scored": 1420,
+ "records": 1428,
+ "scored": 1426,
  "unscored": 2,
  "bands": {
-  "90-100": 765,
+  "90-100": 771,
   "75-89": 549,
   "60-74": 105,
   "0-59": 1
@@ -1146,6 +1146,26 @@
    ]
   },
   {
+   "id": "AI-246",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
    "id": "ART-25",
    "score": 100,
    "points": 5,
@@ -1182,6 +1202,26 @@
     "mobile",
     "practical",
     "privacy",
+    "usability"
+   ]
+  },
+  {
+   "id": "ART-38",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
     "usability"
    ]
   },
@@ -2907,6 +2947,26 @@
   },
   {
    "id": "DEV-132",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "DEV-135",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -5747,6 +5807,46 @@
   },
   {
    "id": "EDU-180",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "EDU-181",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "EDU-182",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -9927,6 +10027,26 @@
   },
   {
    "id": "MEDIA-68",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MEDIA-69",
    "score": 100,
    "points": 5,
    "possible": 5,

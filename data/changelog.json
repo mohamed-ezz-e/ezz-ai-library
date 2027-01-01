@@ -4,7 +4,7 @@
  "days": [
   {
    "date": "2027-01-01",
-   "count": 26,
+   "count": 32,
    "in_library": 0,
    "items": [
     {
@@ -27,6 +27,28 @@
      "secn": 1,
      "sub": "أدوات ومساعدات عامة",
      "cost": "مجاني بحدود",
+     "lib": false
+    },
+    {
+     "id": "AI-246",
+     "name": "توليفاي",
+     "en": "Toolify",
+     "url": "https://www.toolify.ai/",
+     "sec": "AI",
+     "secn": 1,
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "ART-38",
+     "name": "موسوعة تاريخ العالم",
+     "en": "World History Encyclopedia",
+     "url": "https://www.worldhistory.org/",
+     "sec": "ART",
+     "secn": 24,
+     "sub": "الثقافة والحضارة",
+     "cost": "مجاني",
      "lib": false
     },
     {
@@ -114,28 +136,6 @@
      "sec": "DEV",
      "secn": 2,
      "sub": "أدوات مفتوحة المصدر",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "DEV-132",
-     "name": "كادو",
-     "en": "Kado",
-     "url": "https://kado.so/",
-     "sec": "DEV",
-     "secn": 2,
-     "sub": "تطوير المواقع والتطبيقات",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "EDU-180",
-     "name": "سبارك سكول",
-     "en": "SparkSkool",
-     "url": "https://sparkskool.com/",
-     "sec": "EDU",
-     "secn": 4,
-     "sub": "أدوات المعلمين",
      "cost": "مجاني",
      "lib": false
     }
