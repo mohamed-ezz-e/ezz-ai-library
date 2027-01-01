@@ -58,12 +58,33 @@ def current_photo_id(token, chat):
     return photo.get('file_unique_id'), ''
 
 
+def record(payload):
+    """تشخيص دائم في data/telegram_channel_photo.json — بيتكومّت مع حالة النشر.
+
+    السبب (٢ يناير ٢٠٢٧): لوج الـActions مش مقروء من غير توكن، فلو الخطوة فشلت
+    من غير أثر في الريبو يبقى معندناش أي فكرة ليه فشلت.
+    """
+    import time
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    payload = dict(payload)
+    payload.setdefault('at', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+    with open(STATE, 'w', encoding='utf-8') as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=1)
+        fh.write('\n')
+
+
 def saved():
     try:
         with open(STATE, encoding='utf-8') as fh:
             return (json.load(fh) or {}).get('file_unique_id')
     except (OSError, ValueError):
         return None
+
+
+def fail(stage, msg):
+    print('FAIL %s: %s' % (stage, msg))
+    record({'ok': False, 'stage': stage, 'error': str(msg)[:400]})
+    return 1
 
 
 def main():
@@ -73,12 +94,10 @@ def main():
         print('SKIP: مفيش توكن أو chat id في البيئة')
         return 0
     if not os.path.exists(PHOTO):
-        print('FAIL: مفيش ملف الصورة %s' % PHOTO)
-        return 1
+        return fail('photo-missing', 'مفيش ملف الصورة %s' % PHOTO)
     before, err = current_photo_id(token, chat)
     if err:
-        print('FAIL: %s' % err)
-        return 1
+        return fail('getChat', err)
     print('صورة القناة الحالية: %s' % (before or '(بدون)'))
     if before and before == saved():
         print('OK: القناة على صورة البانر بالفعل — مفيش نداء')
@@ -88,23 +107,15 @@ def main():
     res = call(token, 'setChatPhoto', files={'photo': ('channel.png', payload, 'image/png')},
                chat_id=chat)
     if not res.get('ok'):
-        print('FAIL: setChatPhoto — %s' % res.get('description'))
-        return 1
+        return fail('setChatPhoto', res.get('description'))
     after, err = current_photo_id(token, chat)
     if err or not after:
-        print('FAIL: مقدرتش أقرا الصورة بعد النداء (%s)' % err)
-        return 1
+        return fail('getChat-after', err or 'مفيش صورة في الرد')
     print('صورة القناة بعد النداء: %s' % after)
     if after == before:
-        print('FAIL: الصورة ما اتغيّرتش فعلًا')
-        return 1
-    os.makedirs(os.path.dirname(STATE), exist_ok=True)
-    with open(STATE, 'w', encoding='utf-8') as fh:
-        json.dump({'file_unique_id': after, 'source': 'img/telegram-channel-photo-512.png',
-                   'set_at': __import__('time').strftime('%Y-%m-%dT%H:%M:%SZ',
-                                                         __import__('time').gmtime())},
-                  fh, ensure_ascii=False, indent=1)
-        fh.write('\n')
+        return fail('unchanged', 'file_unique_id زي ما هو: %s' % after)
+    record({'ok': True, 'file_unique_id': after, 'previous': before,
+            'source': 'img/telegram-channel-photo-512.png'})
     print('OK: الصورة اتغيّرت واتأكدت بالقراءة')
     return 0
 
