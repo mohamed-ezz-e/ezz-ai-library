@@ -927,7 +927,16 @@
    "youtube_state": "staged",
    "attempts": 1,
    "last_attempt_at": "2027-01-01T10:01:19Z",
-   "published_at": "2027-01-01T10:01:19Z"
+   "published_at": "2027-01-01T10:01:19Z",
+   "fb_diag": {
+    "accounts_call": "failed",
+    "error": "facebook me/accounts failed: HTTP 400 · error code 100 · {\"error\":{\"message\":\"(#100) The parameter name is required\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace",
+    "at": "2027-01-01T10:01:23Z"
+   },
+   "fb_state": "failed",
+   "fb_claim_at": "2027-01-01T10:01:23Z",
+   "fb_claim_run": "53122681926",
+   "fb_error": "facebook 61597504927658/photos failed: HTTP 403 · error code 200 · {\"error\":{\"message\":\"(#200) This app is not allowed to publish to other users' timelines.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"A7XuLDy5ANSa5wFCCirCJ1R\"}}"
   },
   {
    "guid": "ezz-1600-2027-01-01",
