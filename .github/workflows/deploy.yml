@@ -98,3 +98,6 @@ jobs:
 
       - name: بوابة تعرية /data/ — كل مسار مسموح ٢٠٠ وكل ملف داخلي ٤٠٤
         run: python3 tools/check_data_public.py
+
+      - name: بوابة أرقام الميتا — كل عنوان مطابق لـstats.json بنفس الصيغة
+        run: python3 tools/sync_page_meta.py --check

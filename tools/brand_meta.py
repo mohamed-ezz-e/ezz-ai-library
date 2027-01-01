@@ -16,7 +16,10 @@ import re
 import sys
 
 BASE = 'https://ezz-library.pages.dev'
-OG = BASE + '/og-image.png'
+COVER = BASE + '/assets/poster/cover-17-libraries-square-2027-01-01.png'
+# (١ يناير ٢٠٢٧) صورة المشاركة = غلاف ١٧ مكتبة المربع (١٠٨٠×١٠٨٠) — قرار main:
+# الغلاف مش بلوك مرئي على الصفحة، وظيفته صورة المشاركة في واتساب/تليجرام/فيسبوك.
+OG = COVER
 LOGO = BASE + '/logo-512.png'
 SKIP_DIRS = ('.git', 'node_modules', 'pagefind', 'data', 'tools', 'tests')
 
@@ -62,10 +65,19 @@ def main(argv):
             continue
         h = io.open(path, encoding='utf-8').read()
         new = h
+        # (١ يناير ٢٠٢٧) الصفحات اللي معاها الصورة الافتراضية القديمة بتتغيّر للغلاف
+        # المربع. كروت الأقسام (og/<section>.jpg) بتفضل زي ما هي — دي صورة القسم نفسه.
+        # قبل كده كان الشرط «لو الوسم مش موجود» بس، فـ٤٤٤ صفحة فضلت على og-image.png
+        # والتغيير كان بيأثر على الصفحات اللي مفيهاش وسم خالص — نتيجة متضاربة.
+        new = new.replace('content="%s/og-image.png"' % BASE, 'content="%s"' % OG)
+        new = new.replace('property="og:image:width" content="1200"',
+                          'property="og:image:width" content="1080"')
+        new = new.replace('property="og:image:height" content="630"',
+                          'property="og:image:height" content="1080"')
         if 'property="og:image"' not in new:
             tag = ('<meta property="og:image" content="%s">\n'
-                   '<meta property="og:image:width" content="1200">\n'
-                   '<meta property="og:image:height" content="630">\n'
+                   '<meta property="og:image:width" content="1080">\n'
+                   '<meta property="og:image:height" content="1080">\n'
                    '<meta name="twitter:card" content="summary_large_image">\n' % OG)
             i = new.find('</head>')
             if i != -1:
