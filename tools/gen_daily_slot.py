@@ -73,6 +73,10 @@ def main():
         print('السلوت موجود بالفعل (%s) — مفيش تغيير.' % guid)
         return 0
 
+    # (١ يناير ٢٠٢٧) الكابشن كان بيودّي على الرئيسية، وبوابة check_caption_numbers
+    # بترفض ده: «كل منشور لازم يودّي على صفحة محددة» — الزائر اللي بيقرا بوست عن
+    # إضافات المكتبة محتاج يوصل للكتالوج في دوسة واحدة، مش للصفحة الرئيسية.
+    # الكتالوج هو الصفحة اللي بتعرض الإضافات نفسها (وبيفلتر بالأحدث).
     shown = items[:3]
     lines = []
     for it in shown:
@@ -89,7 +93,7 @@ def main():
         'المكتبة كلها: %s موردًا موثقًا في %s مكتبة متخصصة، و%s تصنيفًا فرعيًا.\n'
         '🆓 مجانية بالكامل وبدون تسجيل.\n'
         'أرقام المكتبة بتاريخ %s %s %s\n\n'
-        '🌐 https://ezz-library.pages.dev\n\n'
+        '🌐 https://ezz-library.pages.dev/catalog/\n\n'
         '#مكتبة_عز #إضافات_جديدة\n'
     ) % (yesterday, ar(total), '\n'.join(lines),
          ar(libs['resources']), ar(libs['count']), ar(libs['subcategories']),
@@ -99,7 +103,7 @@ def main():
         'guid': guid,
         'slot': '%sT08:00:00+02:00' % today_s,
         'title': 'إضافات المكتبة — %s' % today_s,
-        'link': 'https://ezz-library.pages.dev/',
+        'link': 'https://ezz-library.pages.dev/catalog/',
         'image': DEFAULT_IMAGE,
         'description': desc,
         'state': 'pending',
