@@ -1020,7 +1020,7 @@
    "link": "https://ezz-library.pages.dev",
    "image": "fb/ny2027-greeting.jpg",
    "description": "كل عام وانتم بخير\nسنة 2027 تبدأ ومعانا نفس الشغف: نوصّل المعرفة لكل حد.\nمع تحيات فريق مكتبة عز للذكاء الاصطناعي",
-   "state": "pending",
+   "state": "published",
    "greeting": true,
    "note": "تهنئة رأس السنة — منشور مستقل مش جوّه سلوت (طلب محمد ١ يناير ٢٠٢٧). الكابشن نصه بالحرف. الصورة في media/ مش fb/: fb/*.jpg مستثنى في .gitignore، فمسار تحت fb/ بيطلع ٤٠٤ وتليجرام بيفشل في رفع الصورة.",
    "telegram_state": "published",
@@ -1030,7 +1030,10 @@
    "telegram_chat": "@Ezz_library",
    "telegram_text_message_ids": [
     155
-   ]
+   ],
+   "attempts": 1,
+   "last_attempt_at": "2027-01-01T08:51:47Z",
+   "published_at": "2027-01-01T08:51:47Z"
   }
  ],
  "retired_guids": [
