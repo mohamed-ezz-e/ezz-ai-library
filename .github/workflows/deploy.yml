@@ -112,3 +112,8 @@ jobs:
 
       - name: بوابة أرقام الميتا — كل عنوان مطابق لـstats.json بنفس الصيغة
         run: python3 tools/sync_page_meta.py --check
+      - name: بوابة تطابق التصديرين مع canonical — رقم واحد لكل سطح
+        run: |
+          python3 tools/gen_dublin_core.py . --check
+          python3 tools/gen_library_export.py . --check
+
