@@ -14,6 +14,7 @@ link every item back to its source; they never store or rewrite revealed text.
 """
 import html
 import json
+import re
 import os
 import sys
 
@@ -886,8 +887,23 @@ def arabic(n):
     return str(n).translate(AR)
 
 
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
+             'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+
 def ar_date(d):
-    return (d or '').translate(AR)
+    """تاريخ بصيغة الموقع (١٨ ديسمبر ٢٠٢٦) مش ISO بأرقام عربية.
+
+    (١ يناير ٢٠٢٧) كانت بترجم الأرقام بس، فبتطلع «٢٠٢٦-١٢-١٨». و
+    normalize_dates بيعرف ISO اللاتيني بس، فالعربي بيعدّي منه، وبوابة
+    check_date_formats بترجّع الأرقام وتلاقي ISO → FAIL على ٨ صفحات.
+    """
+    s = (d or '').strip()
+    m = re.match(r'^(\d{4})-(\d{1,2})-(\d{1,2})$', s)
+    if m and 1 <= int(m.group(2)) <= 12:
+        return ('%d %s %d' % (int(m.group(3)), AR_MONTHS[int(m.group(2)) - 1],
+                              int(m.group(1)))).translate(AR)
+    return s.translate(AR)
 
 
 def main(argv):
@@ -899,6 +915,17 @@ def main(argv):
     for sub in d['subsections']:
         files['%s.html' % sub['key']] = build_sub(d, sub)
     check = '--check' in argv
+    # (١ يناير ٢٠٢٧) المقارنة كانت بين ناتج المولّد (بلا قشرة) والملف على الديسك
+    # (بقشرة) → STALE دايمًا على ٢٤ صفحة، فمفيش حالة خضرا ممكنة. المطلوب فعلاً:
+    # «هل الداتا اتغيّرت من غير ما الصفحات تتولّد؟» — فبنقارن بصمة ناتج المولّد
+    # نفسه، والقشرة بتتضاف بعد كده في chain.py ومش جزء من المقارنة.
+    import hashlib
+    _sig = hashlib.sha256()
+    for _n in sorted(files):
+        _sig.update(_n.encode('utf-8'))
+        _sig.update(files[_n].encode('utf-8'))
+    _sig = _sig.hexdigest()
+    HASH = os.path.join(os.path.dirname(DATA), 'islamic_gen_hash.txt')
     # الـchain بيضيف preload الخط والعدّاد بعد التوليد، فلازم المقارنة والكتابة
     # تكون على الشكل النهائي — وإلا الفحص بينذر كذب بعد كل chain حقيقي.
     from chain_post import post, norm
@@ -916,8 +943,17 @@ def main(argv):
                 from chain_post import preserve_og
                 open(path, 'w', encoding='utf-8').write(preserve_og(content, old))
     if check:
-        print('STALE: %s' % ', '.join(stale) if stale else 'PASS islamic pages are up to date')
-        return 1 if stale else 0
+        try:
+            prev = open(HASH, encoding='utf-8').read().strip()
+        except OSError:
+            prev = ''
+        if prev == _sig:
+            print('PASS islamic pages are up to date (بصمة ناتج المولّد مطابقة)')
+            return 0
+        print('STALE: الداتا اتغيّرت من آخر توليد (%s)' % (', '.join(stale) or 'بصمة مختلفة'))
+        return 1
+    with open(HASH, 'w', encoding='utf-8') as fh:
+        fh.write(_sig + '\n')
     print('wrote %d files in %s/ (%s stale before this run)'
           % (len(files), OUT, len(stale)))
     return 0

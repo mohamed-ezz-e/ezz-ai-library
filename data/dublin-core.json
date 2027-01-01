@@ -3,7 +3,7 @@
  "standard": "Dublin Core — 15 Core Elements (DCMI) + ezz:* local extension",
  "license_note": "الميتاداتا دي من إنتاج مكتبة عز للذكاء الاصطناعي، ومتاحة للاستخدام مع الإشارة للمصدر. المكتبة بتفهرس وبتدل على موارد غيرها ومش بتملك حقوقها؛ حقوق كل مورد عند صاحبه.",
  "note": "العنصر اللي قيمته null مش عندنا في البيانات — مش صفر ومش \"unknown\". مفتاح elements بيقول كل عنصر جاله من فين.",
- "count": 1422,
+ "count": 1428,
  "elements": {
   "dc:title": "اسم المورد بالعربي — catalog.name",
   "dc:creator": "المُنشئ الأصلي للمورد — مش مسجّل عندنا، فبيطلع null دايمًا",
@@ -7338,6 +7338,37 @@
    "ezz:recheck_by": "2027-01-15"
   },
   {
+   "dc:title": "توليفاي",
+   "dc:creator": null,
+   "dc:subject": [
+    "مكتبة الذكاء الاصطناعي",
+    "أدوات ومساعدات عامة",
+    "دليل",
+    "مجاني"
+   ],
+   "dc:description": "دليل لأدوات الذكاء الاصطناعي مع تصنيفات وتقييمات وتحديث مستمر.",
+   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
+   "dc:contributor": null,
+   "dc:date": "2027-01-01",
+   "dc:type": "دليل",
+   "dc:format": null,
+   "dc:identifier": "https://www.toolify.ai/",
+   "dc:source": "https://www.toolify.ai/",
+   "dc:language": "en",
+   "dc:relation": null,
+   "dc:coverage": "global",
+   "dc:rights": "الرابط بيحوّل لـwww.toolify.ai — سجلت الوجهة النهائية؛ الموقع بيرد ٤٠٣ على الفحص الآلي واتأكد بمتصفح",
+   "ezz:record_id": "AI-246",
+   "ezz:library": "مكتبة الذكاء الاصطناعي",
+   "ezz:license_code": "external-link",
+   "ezz:cost_class": "free",
+   "ezz:cost_ar": "مجاني",
+   "ezz:link_status": "works",
+   "ezz:last_checked": "2027-01-01",
+   "ezz:evidence_date": null,
+   "ezz:recheck_by": "2027-01-15"
+  },
+  {
    "dc:title": "ديل كارنيجي",
    "dc:creator": null,
    "dc:subject": [
@@ -8416,6 +8447,36 @@
    "ezz:last_checked": "2026-12-31",
    "ezz:evidence_date": null,
    "ezz:recheck_by": "2027-01-14"
+  },
+  {
+   "dc:title": "موسوعة تاريخ العالم",
+   "dc:creator": null,
+   "dc:subject": [
+    "الثقافة والحضارة",
+    "موسوعة",
+    "مجاني"
+   ],
+   "dc:description": "موسوعة تاريخ عالمية مجانية بمقالات وأطالس ووسائط تعليمية.",
+   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
+   "dc:contributor": null,
+   "dc:date": "2027-01-01",
+   "dc:type": "موسوعة",
+   "dc:format": null,
+   "dc:identifier": "https://www.worldhistory.org/",
+   "dc:source": "https://www.worldhistory.org/",
+   "dc:language": "en",
+   "dc:relation": null,
+   "dc:coverage": "global",
+   "dc:rights": "الموقع بيرد ٤٠٣ على الفحص الآلي — اتأكد بفتحه في متصفح حقيقي ١ يناير ٢٠٢٧؛ بنربط ومش بنستضيف",
+   "ezz:record_id": "ART-38",
+   "ezz:library": null,
+   "ezz:license_code": "external-link",
+   "ezz:cost_class": "free",
+   "ezz:cost_ar": "مجاني",
+   "ezz:link_status": "works",
+   "ezz:last_checked": "2027-01-01",
+   "ezz:evidence_date": null,
+   "ezz:recheck_by": "2027-01-15"
   },
   {
    "dc:title": "قاعدة مناهج البحث",
@@ -12216,7 +12277,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-06",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12246,7 +12307,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-08-14",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12276,7 +12337,7 @@
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-12",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12306,7 +12367,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-07",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12364,7 +12425,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2014-07-26",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12393,7 +12454,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2023-04-13",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12422,7 +12483,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-22",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12452,7 +12513,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-10-04",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12482,7 +12543,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12512,7 +12573,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-08-16",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12542,7 +12603,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-20",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12572,7 +12633,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-18",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12602,7 +12663,7 @@
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2024-01-03",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12632,7 +12693,7 @@
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-11",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12662,7 +12723,7 @@
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12692,7 +12753,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-10-28",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12722,7 +12783,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-26",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12752,7 +12813,7 @@
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-30",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -12782,7 +12843,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-02",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -14373,7 +14434,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-21",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -14714,7 +14775,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-31",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -17465,6 +17526,37 @@
    "dc:coverage": "global",
    "dc:rights": "خدمة مستضافة بشروط استخدام على موقعها (kado.so) — مفيش ترخيص مفتوح معلن للواجهة.",
    "ezz:record_id": "DEV-132",
+   "ezz:library": "مكتبة البرمجة والتكنولوجيا",
+   "ezz:license_code": "external-link",
+   "ezz:cost_class": "free",
+   "ezz:cost_ar": "مجاني",
+   "ezz:link_status": "works",
+   "ezz:last_checked": "2027-01-01",
+   "ezz:evidence_date": null,
+   "ezz:recheck_by": "2027-01-15"
+  },
+  {
+   "dc:title": "ألترناتيف تو",
+   "dc:creator": null,
+   "dc:subject": [
+    "مكتبة البرمجة والتكنولوجيا",
+    "أدوات مفتوحة المصدر",
+    "دليل",
+    "مجاني"
+   ],
+   "dc:description": "دليل جماعي لبدائل البرامج: لكل برنامج بدائله المجانية ومفتوحة المصدر بتصويت المستخدمين.",
+   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
+   "dc:contributor": null,
+   "dc:date": "2027-01-01",
+   "dc:type": "دليل",
+   "dc:format": null,
+   "dc:identifier": "https://alternativeto.net/",
+   "dc:source": "https://alternativeto.net/",
+   "dc:language": "en",
+   "dc:relation": null,
+   "dc:coverage": "global",
+   "dc:rights": "الموقع بيرد ٤٠٣ على الفحص الآلي — اتأكد بفتحه في متصفح حقيقي ١ يناير ٢٠٢٧؛ بنربط ومش بنستضيف",
+   "ezz:record_id": "DEV-135",
    "ezz:library": "مكتبة البرمجة والتكنولوجيا",
    "ezz:license_code": "external-link",
    "ezz:cost_class": "free",
@@ -22857,7 +22949,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-31",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -22887,7 +22979,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -22917,7 +23009,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-18",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -22947,7 +23039,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -22977,7 +23069,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-20",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23007,7 +23099,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-24",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23037,7 +23129,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-15",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23067,7 +23159,7 @@
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2018-12-14",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23097,7 +23189,7 @@
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23127,7 +23219,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-05",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23157,7 +23249,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-24",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23187,7 +23279,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-21",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23217,7 +23309,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23247,7 +23339,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-24",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23277,7 +23369,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-24",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23307,7 +23399,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-14",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23337,7 +23429,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-20",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23367,7 +23459,7 @@
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-20",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23397,7 +23489,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-15",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23427,7 +23519,7 @@
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-09",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23457,7 +23549,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-15",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23487,7 +23579,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-05",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23516,7 +23608,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-10-17",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23545,7 +23637,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-08-17",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -23575,7 +23667,7 @@
    "ezz:cost_ar": "مدفوع",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-24",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -25116,6 +25208,66 @@
    "ezz:recheck_by": "2027-01-15"
   },
   {
+   "dc:title": "منصة سطر التعليمية",
+   "dc:creator": null,
+   "dc:subject": [
+    "الدورات المجانية والشهادات",
+    "منصة تعليمية",
+    "مجاني"
+   ],
+   "dc:description": "منصة تعليم برمجة عربية مجانية (بقت تحت أكاديمية طويق) بمسارات ودورات ومشاريع.",
+   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
+   "dc:contributor": null,
+   "dc:date": "2027-01-01",
+   "dc:type": "منصة تعليمية",
+   "dc:format": null,
+   "dc:identifier": "https://satr.tuwaiq.edu.sa/",
+   "dc:source": "https://satr.tuwaiq.edu.sa/",
+   "dc:language": "ar",
+   "dc:relation": null,
+   "dc:coverage": "global",
+   "dc:rights": "الرابط القديم satr.codes بيحوّل لمنصة سطر على نطاق طويق — سجلت الرابط الحالي؛ الموقع بيرد ٤٠٣ على الفحص الآلي واتأكد بمتصفح",
+   "ezz:record_id": "EDU-181",
+   "ezz:library": null,
+   "ezz:license_code": "external-link",
+   "ezz:cost_class": "free",
+   "ezz:cost_ar": "مجاني",
+   "ezz:link_status": "works",
+   "ezz:last_checked": "2027-01-01",
+   "ezz:evidence_date": null,
+   "ezz:recheck_by": "2027-01-15"
+  },
+  {
+   "dc:title": "أكاديمية الزيرو",
+   "dc:creator": null,
+   "dc:subject": [
+    "الدورات المجانية والشهادات",
+    "منصة تعليمية",
+    "مجاني"
+   ],
+   "dc:description": "أكاديمية عربية مجانية لتعليم البرمجة بالكورسات والمقالات والأسئلة.",
+   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
+   "dc:contributor": null,
+   "dc:date": "2027-01-01",
+   "dc:type": "منصة تعليمية",
+   "dc:format": null,
+   "dc:identifier": "https://elzero.org/",
+   "dc:source": "https://elzero.org/",
+   "dc:language": "ar",
+   "dc:relation": null,
+   "dc:coverage": "global",
+   "dc:rights": "الموقع بيرد ٤٠٣ على الفحص الآلي — اتأكد بفتحه في متصفح حقيقي ١ يناير ٢٠٢٧؛ بنربط ومش بنستضيف",
+   "ezz:record_id": "EDU-182",
+   "ezz:library": null,
+   "ezz:license_code": "external-link",
+   "ezz:cost_class": "free",
+   "ezz:cost_ar": "مجاني",
+   "ezz:link_status": "works",
+   "ezz:last_checked": "2027-01-01",
+   "ezz:evidence_date": null,
+   "ezz:recheck_by": "2027-01-15"
+  },
+  {
    "dc:title": "هيئة الطاقة الجديدة والمتجددة — مصر",
    "dc:creator": null,
    "dc:subject": [
@@ -26527,7 +26679,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-27",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -26558,7 +26710,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-20",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -26588,7 +26740,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-10-17",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -26618,7 +26770,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-04",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -26649,7 +26801,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-15",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -26680,7 +26832,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-19",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -26711,7 +26863,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2024-07-29",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -26741,7 +26893,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-10-17",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -26772,7 +26924,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-30",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -26803,7 +26955,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-10-17",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -26834,7 +26986,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-16",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -27442,7 +27594,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-16",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -27471,7 +27623,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-22",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -27500,7 +27652,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-20",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -27530,7 +27682,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-20",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -27590,7 +27742,7 @@
    "ezz:cost_ar": "مدفوع",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-21",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -28667,7 +28819,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-03",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -28697,7 +28849,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-10-20",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -28757,7 +28909,7 @@
    "ezz:cost_ar": "مدفوع",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-20",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -28786,7 +28938,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -28815,7 +28967,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -28874,7 +29026,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2007-02-19",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -28903,7 +29055,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-18",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -28961,7 +29113,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-03",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -28990,7 +29142,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -32827,7 +32979,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-07",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -32857,7 +33009,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-08",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -32917,7 +33069,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-15",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -33036,7 +33188,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-14",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -33066,7 +33218,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-22",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -33096,7 +33248,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-06",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -35199,6 +35351,36 @@
    "ezz:recheck_by": "2027-01-15"
   },
   {
+   "dc:title": "أوبن فيرس",
+   "dc:creator": null,
+   "dc:subject": [
+    "التصوير والصور المجانية",
+    "مكتبة أصول",
+    "مجاني"
+   ],
+   "dc:description": "محرك بحث لصور وصوت وفيديو بتراخيص مفتوحة أو ملك عام، من مشروع وردبريس.",
+   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
+   "dc:contributor": null,
+   "dc:date": "2027-01-01",
+   "dc:type": "مكتبة أصول",
+   "dc:format": null,
+   "dc:identifier": "https://openverse.org/",
+   "dc:source": "https://openverse.org/",
+   "dc:language": "en",
+   "dc:relation": null,
+   "dc:coverage": "global",
+   "dc:rights": "الموقع بيرد ٤٠٣ على الفحص الآلي — اتأكد بفتحه في متصفح حقيقي ١ يناير ٢٠٢٧؛ بنربط ومش بنستضيف",
+   "ezz:record_id": "MEDIA-69",
+   "ezz:library": null,
+   "ezz:license_code": "external-link",
+   "ezz:cost_class": "free",
+   "ezz:cost_ar": "مجاني",
+   "ezz:link_status": "works",
+   "ezz:last_checked": "2027-01-01",
+   "ezz:evidence_date": null,
+   "ezz:recheck_by": "2027-01-15"
+  },
+  {
    "dc:title": "كورسيرا",
    "dc:creator": null,
    "dc:subject": [
@@ -37000,7 +37182,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "recheck",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-07-17",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39264,7 +39446,7 @@
    "ezz:cost_ar": "مجاني بشروط",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2024-08-30",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39294,7 +39476,7 @@
    "ezz:cost_ar": "مجاني بشروط",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-02",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39325,7 +39507,7 @@
    "ezz:cost_ar": "مجاني بشروط",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39356,7 +39538,7 @@
    "ezz:cost_ar": "مجاني بشروط",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-30",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39387,7 +39569,7 @@
    "ezz:cost_ar": "مجاني بشروط",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-06-16",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39418,7 +39600,7 @@
    "ezz:cost_ar": "مجاني بشروط",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-20",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39448,7 +39630,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-10-17",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39506,7 +39688,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-22",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39536,7 +39718,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-22",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39566,7 +39748,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-18",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39596,7 +39778,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2025-10-27",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39626,7 +39808,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-17",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39686,7 +39868,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-15",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39716,7 +39898,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2025-02-22",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39746,7 +39928,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-02",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39776,7 +39958,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-28",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39806,7 +39988,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-03",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39836,7 +40018,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-21",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39896,7 +40078,7 @@
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-06-16",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -39926,7 +40108,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-02",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -40679,7 +40861,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2025-12-11",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -40710,7 +40892,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2024-03-24",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -40742,7 +40924,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -40773,7 +40955,7 @@
    "ezz:cost_ar": "مجاني بشروط",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-24",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -40803,7 +40985,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2011-02-02",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -40833,7 +41015,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-21",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -40863,7 +41045,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-09",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -40894,7 +41076,7 @@
    "ezz:cost_ar": "مجاني بشروط",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-28",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -40925,7 +41107,7 @@
    "ezz:cost_ar": "مجاني بشروط",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -40985,7 +41167,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-21",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -41015,7 +41197,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2023-06-22",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -41045,7 +41227,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2021-02-10",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -41105,7 +41287,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-18",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -41135,7 +41317,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -41165,7 +41347,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-05",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -41195,7 +41377,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-31",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -41225,7 +41407,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-21",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -41255,7 +41437,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2027-01-01",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42580,7 +42762,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-13",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42611,7 +42793,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2025-08-04",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42641,7 +42823,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-03",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42671,7 +42853,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-17",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42700,7 +42882,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-31",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42759,7 +42941,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42789,7 +42971,7 @@
    "ezz:cost_ar": "مدفوع",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-18",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42818,7 +43000,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2024-01-31",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42848,7 +43030,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-04",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42878,7 +43060,7 @@
    "ezz:cost_ar": null,
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-10-21",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42908,7 +43090,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2025-05-02",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42938,7 +43120,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-21",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42968,7 +43150,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -42998,7 +43180,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-05-19",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -43028,7 +43210,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-23",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -43058,7 +43240,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-20",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -43088,7 +43270,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-11-18",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -43118,7 +43300,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-15",
    "ezz:recheck_by": "2027-03-31"
   },
   {
@@ -43148,7 +43330,7 @@
    "ezz:cost_ar": "مجاني",
    "ezz:link_status": "works",
    "ezz:last_checked": "2026-12-31",
-   "ezz:evidence_date": null,
+   "ezz:evidence_date": "2026-12-18",
    "ezz:recheck_by": "2027-03-31"
   }
  ]
