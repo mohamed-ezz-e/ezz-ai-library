@@ -138,11 +138,6 @@ def link_claims():
     for slot in queue['slots']:
         if slot.get('telegram_state') in ('published', 'missed'):
             continue
-        # (١ يناير ٢٠٢٧) التهنئة منشور بلا صفحة يدعو لها: كابشنها نص محمد بالحرف
-        # وبينتهي بالرئيسية. الوسم صريح (`greeting: true`) — القاعدة نفسها
-        # مابتتوسّعش، والسلوت اللي مش موسوم بيتفحص زي ما هو.
-        if slot.get('greeting'):
-            continue
         text = slot.get('description') or ''
         m = re.search(r'https://ezz-library\.pages\.dev/([^\s)]+)', text)
         if not m or not m.group(1).strip('/'):
