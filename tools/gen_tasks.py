@@ -38,6 +38,9 @@ a{color:inherit;text-decoration:none}
 .tool span{display:block;color:var(--muted);font-size:.8rem;margin:.2rem 0 .5rem}
 .tool a{display:inline-block;background:var(--navy);color:#fff;font-size:.8rem;font-weight:700;padding:.4rem .7rem;border-radius:9px}
 .tool a.arch{background:var(--bg-surface-2);color:var(--navy);margin-inline-start:.3rem}
+/* (١ يناير ٢٠٢٧) القاعدة الليلية كانت في tasks.html بس (2680a3f)، فأول
+   تشغيل للـchain مسحها من المخرج. المولّد هو اللي لازم يكتبها. */
+html[data-theme="dark"] .tool a.arch{color:var(--text-on-dark-muted-2)}
 """
 
 

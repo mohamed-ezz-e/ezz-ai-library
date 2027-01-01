@@ -51,11 +51,19 @@ def translate_text(txt):
 
     def rep(m):
         nonlocal n
-        y = int(m.group(1).translate(LAT))
-        if not (1900 <= y <= 2026):
+        # (١ يناير ٢٠٢٧) كان هنا سقف سنة مكتوب بالحرف: `1900 <= y <= 2026`.
+        # أول يوم في ٢٠٢٧ كل تاريخ بقى 2027-01-01، فالسقف رفضه، فالتاريخ فضل
+        # لاتيني في team.html، فـcheck_visible_text فشل، فـchain.py خرج ١،
+        # فـ«Post queue» فشل في كل تشغيل من ٠٤:٢٢، فـaxe اتخطّى لأن شرطه
+        # نجاح Post queue. سقف سنة ثابت في أداة نص متكرر = فشل مضمون في أول
+        # يوم من السنة الجديدة. الفحص الصح هو صحة الشهر واليوم، مش السنة.
+        y = m.group(1).translate(LAT)
+        mo = int(m.group(2).translate(LAT))
+        d = int(m.group(3).translate(LAT))
+        if not (1900 <= int(y) <= 2999 and 1 <= mo <= 12 and 1 <= d <= 31):
             return m.group(0)
         n += 1
-        return human(m.group(1).translate(LAT), m.group(2).translate(LAT), m.group(3).translate(LAT))
+        return human(y, str(mo), str(d))
 
     txt, n = ISO.sub(rep, txt), n
     m = DMY.search(txt)
