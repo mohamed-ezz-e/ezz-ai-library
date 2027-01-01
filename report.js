@@ -118,7 +118,7 @@
           var subj2 = encodeURIComponent(t === 'suggestion' ? 'اقتراح مورد — مكتبة عز' : 'بلاغ رابط متوقف — مكتبة عز');
           var body2 = encodeURIComponent((u0 ? 'الرابط: ' + u0 + '\n' : '') + (n0 ? 'ملاحظات: ' + n0 : ''));
           countHit('c-report-fallback');
-          say('الإرسال المباشر مش جاهز دلوقتي — فتحنا بريدك برسالة جاهزة، ابعت الرسالة وهنستقبلها.');
+          say('هنتابع بلاغك على بريد المكتبة: فتحنا بريدك برسالة جاهزة — ابعت الرسالة وهنستقبلها ونرد عليك.');
           window.location.href = 'mailto:ezz.ailibrary@gmail.com?subject=' + subj2 + '&body=' + body2;
         } else {
           say('الإرسال ما نجحش دلوقتي. البلاغ ما وصلش — جرّب تاني بعد شوية.');
