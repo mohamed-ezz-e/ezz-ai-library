@@ -16,8 +16,7 @@ import re
 import sys
 
 BASE = 'https://ezz-library.pages.dev'
-COVER = BASE + '/assets/poster/cover-17-libraries-square-2027-01-01.png'
-OG = COVER  # (١ يناير ٢٠٢٧) صورة المشاركة = غلاف ١٧ مكتبة المربع، مش اللوجو
+OG = BASE + '/og-image.png'
 LOGO = BASE + '/logo-512.png'
 SKIP_DIRS = ('.git', 'node_modules', 'pagefind', 'data', 'tools', 'tests')
 
@@ -72,17 +71,6 @@ def main(argv):
             if i != -1:
                 new = new[:i] + tag + new[i:]
         new = re.sub(r'"logo":"[^"]*"', '"logo":"%s"' % LOGO, new)
-        # صورة المشاركة: غلاف ١٧ مكتبة المربع، وog وtwitter الاتنين عليها.
-        new = re.sub(r'(<meta property="og:image" content=")[^"]*(")', lambda m: m.group(1) + COVER + m.group(2), new)
-        new = re.sub(r'(<meta property="og:image:width" content=")[^"]*(")', lambda m: m.group(1) + '1080' + m.group(2), new)
-        new = re.sub(r'(<meta property="og:image:height" content=")[^"]*(")', lambda m: m.group(1) + '1080' + m.group(2), new)
-        if 'name="twitter:image"' in new:
-            new = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")', lambda m: m.group(1) + COVER + m.group(2), new)
-        else:
-            k = new.find('<meta property="og:image"')
-            if k != -1:
-                e = new.find('>', k)
-                new = new[:e+1] + '<meta name="twitter:image" content="%s">' % COVER + new[e+1:]
         vt = verification_tags()
         if vt and 'google-site-verification' not in new and 'msvalidate.01' not in new:
             j = new.find('</head>')
