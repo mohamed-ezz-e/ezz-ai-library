@@ -6,7 +6,7 @@
   "built": "2027-01-01",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
   "total": 1430,
-  "verified": 49,
+  "verified": 50,
   "checked": 144,
   "sections_live": 27,
   "sections_partial": 0,
@@ -280,7 +280,7 @@
     "reason": "الموقع ردّ 404 ومكتوب عليه «This app isn't live yet» — المنتج نفسه مش منشور؛ اتشال من الفهرس في ٢٠٢٦-١٢-٢١ بقرار المالك. لو رجع اشتغل يتضاف تاني بنفس المعرف."
    }
   ],
-  "shallow": 78,
+  "shallow": 77,
   "no_evidence": 1303
  },
  "sections": [
@@ -584,12 +584,12 @@
     21
    ],
    "count": 128,
-   "verified": 4,
+   "verified": 5,
    "checked": 26,
    "cert_warn": 0,
    "pending": 3,
    "status": "live",
-   "shallow": 4,
+   "shallow": 3,
    "no_evidence": 120
   },
   {
@@ -116388,8 +116388,8 @@
     "evidence_url": "https://ideas.repec.org/",
     "evidence_excerpt": "IDEAS/RePEc is a central index of economics research, including working papers, articles, books, book chapters, and software components."
    },
-   "evidence_url": "https://ideas.repec.org/",
-   "evidence_title": "IDEAS/RePEc",
+   "evidence_url": "http://repec.org/",
+   "evidence_title": "RePEc: Research Papers in Economics",
    "evidence_http": 200,
    "evidence_checked": "2027-01-01",
    "evidence_verdict": "متحقق",
@@ -116430,7 +116430,7 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "evidence_excerpt": "IDEAS is the largest bibliographic database dedicated to Economics and available freely on the Internet. Based on RePEc, it indexes over 5,600,000 items of research, including over 5,000,000 that can be downloaded in full text.",
+   "evidence_excerpt": "RePEc (Research Papers in Economics) is an initiative that seeks to enhance the dissemination of research in Economics and related areas. We want to make research more accessible both for the authors and the readers.",
    "cost_source": "https://ideas.repec.org/",
    "cost_reason": "قسم «What is IDEAS?» على الصفحة نفسها بيقول إنها أكبر قاعدة ببليوغرافية في الاقتصاد ومتاحة مجانًا على الإنترنت، وفيها أكتر من ٥٫٦ مليون مادة منهم أكتر من ٥ مليون بتتحمّل بنص كامل — اتقرت ١ يناير ٢٠٢٧.",
    "cost_checked": "2027-01-01"
@@ -116477,11 +116477,11 @@
    "review_checks": {
     "source_opened": true,
     "number_matched": true,
-    "evidence_url": "https://asjp.cerist.dz/en",
+    "evidence_url": "https://asjp.cerist.dz/en/downSomaitepdf/756/8/2/313338",
     "evidence_excerpt": "ASJP is the Algerian national platform for scientific journals, hosting peer-reviewed journals and their articles with direct PDF access."
    },
-   "evidence_url": "https://asjp.cerist.dz/en",
-   "evidence_title": "Algerian Scientific Journal Platform",
+   "evidence_url": "https://asjp.cerist.dz/en/downSomaitepdf/756/8/2/313338",
+   "evidence_title": "ASJP — تحميل ملخص العدد (PDF)",
    "evidence_http": 200,
    "evidence_checked": "2027-01-01",
    "evidence_verdict": "متحقق",
@@ -116522,7 +116522,7 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "evidence_excerpt": "ASJP is the Algerian national platform for scientific journals; the journal page declares open-access and no fees for evaluation, publishing or download.",
+   "evidence_excerpt": "HTTP 200 · Content-Type: application/pdf · 1053883 bytes · %PDF-1.7 · Content-Disposition: attachment; filename=\"Sommaire.pdf\" — من غير كوكيز ولا تسجيل (1 يناير 2027)",
    "cost_source": "https://asjp.cerist.dz/en/PresentationRevue/756",
    "cost_reason": "صفحة المجلة على المنصة بتعلن open-access ومفيش رسوم على التقييم أو النشر أو التحميل. ودليل سلوكي: طلب تحميل ملف PDF (https://asjp.cerist.dz/en/downSomaitepdf/756/8/2/313338) رجع 200 · application/pdf · ١٠٥٣٨٨٣ بايت · %PDF-1.7 · من غير كوكيز ولا تسجيل — ١ يناير ٢٠٢٧.",
    "cost_checked": "2027-01-01"
