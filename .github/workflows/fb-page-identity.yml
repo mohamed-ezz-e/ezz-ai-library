@@ -17,49 +17,58 @@ permissions:
 jobs:
   identity:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
+
       - name: Ask Graph API about both ids
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request, urllib.error
-          tok = os.environ.get('FB_PAGE_TOKEN') or ''
-          if not tok:
-              open('data/fb_identity.json','w').write(json.dumps({'error':'FB_PAGE_TOKEN missing'},ensure_ascii=False))
-              raise SystemExit(0)
-          def get(path):
-              sep = '&' if '?' in path else '?'
-              url = 'https://graph.facebook.com/v21.0/' + path + sep + 'access_token=' + tok
-              try:
-                  with urllib.request.urlopen(url, timeout=30) as r:
-                      return r.status, json.load(r)
-              except urllib.error.HTTPError as e:
-                  body = e.read()
-                  try:
-                      return e.code, json.loads(body)
-                  except Exception:
-                      return e.code, {'raw': body[:300].decode('utf-8','ignore')}
-              except Exception as e:
-                  return 0, {'exception': type(e).__name__}
-          targets = {
-              'me': 'me?fields=id,name,fan_count,followers_count,link',
-              'accounts': 'me/accounts?fields=id,name,fan_count,followers_count,link',
-              'page_61597504927658': '61597504927658?fields=id,name,fan_count,followers_count,link',
-              'page_1478003895401790': '1478003895401790?fields=id,name,fan_count,followers_count,link',
-              'posts_61597504927658': '61597504927658/posts?limit=1&fields=created_time,message',
-              'posts_1478003895401790': '1478003895401790/posts?limit=1&fields=created_time,message',
-          }
-          out = {}
-          for k, p in targets.items():
-              st, body = get(p)
-              out[k] = {'status': st, 'body': body}
-          open('data/fb_identity.json','w',encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
-          print('written', {k: v['status'] for k, v in out.items()})
+          import json, os, traceback
+          out = {"started": True}
+          try:
+              import urllib.request, urllib.error
+              tok = os.environ.get('FB_PAGE_TOKEN') or ''
+              out['token_present'] = bool(tok)
+              if not tok:
+                  out['error'] = 'FB_PAGE_TOKEN missing'
+              else:
+                  def get(path):
+                      sep = '&' if '?' in path else '?'
+                      url = 'https://graph.facebook.com/v21.0/' + path + sep + 'access_token=' + tok
+                      try:
+                          with urllib.request.urlopen(url, timeout=30) as r:
+                              return r.status, json.load(r)
+                      except urllib.error.HTTPError as e:
+                          body = e.read()
+                          try:
+                              return e.code, json.loads(body)
+                          except Exception:
+                              return e.code, {'raw': body[:300].decode('utf-8', 'ignore')}
+                      except Exception as e:
+                          return 0, {'exception': type(e).__name__}
+                  targets = {
+                      'me': 'me?fields=id,name,fan_count,followers_count,link',
+                      'accounts': 'me/accounts?fields=id,name,fan_count,followers_count,link',
+                      'page_61597504927658': '61597504927658?fields=id,name,fan_count,followers_count,link',
+                      'page_1478003895401790': '1478003895401790?fields=id,name,fan_count,followers_count,link',
+                      'posts_61597504927658': '61597504927658/posts?limit=1&fields=created_time,message',
+                      'posts_1478003895401790': '1478003895401790/posts?limit=1&fields=created_time,message',
+                  }
+                  for k, p in targets.items():
+                      st, body = get(p)
+                      out[k] = {'status': st, 'body': body}
+          except Exception:
+              out['error'] = traceback.format_exc()[-800:]
+          with open('data/fb_identity.json', 'w', encoding='utf-8') as f:
+              json.dump(out, f, ensure_ascii=False, indent=1)
+          print('written', list(out.keys()))
           PY
+
       - name: Publish the answer as a commit
+        if: always()
         run: |
           git config user.name "بناء مكتبة عز"
           git config user.email "ezz.ailibrary@gmail.com"
