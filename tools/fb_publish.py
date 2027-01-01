@@ -132,10 +132,33 @@ def _multipart(fields, files):
     return b''.join(parts), 'multipart/form-data; boundary=%s' % boundary
 
 
-def _graph(token, method, fields=None, files=None):
-    """نداء واحد على Graph API. التوكن في الـURL بس ومش بيتطبع ولا بيتسجل."""
-    url = API % method
+def _graph(token, method, fields=None, files=None, get=False):
+    """نداء واحد على Graph API. التوكن في الـURL بس ومش بيتطبع ولا بيتسجل.
+
+    (١ يناير ٢٠٢٧) القراءة لازم تكون GET بباراميترات في الـURL: إرسال الحقول
+    كـJSON body على `me/accounts` رجّع `(#100) The parameter name is required`
+    — يعني التشخيص نفسه كان بيغلط مش التوكن.
+    """
     fields = dict(fields or {})
+    if get:
+        from urllib.parse import urlencode
+        q = dict(fields, access_token=token)
+        req = Request((API % method) + '?' + urlencode(q), headers={'Accept': 'application/json'})
+        try:
+            with urlopen(req, timeout=60) as resp:
+                return json.loads(resp.read().decode('utf-8'))
+        except HTTPError as e:
+            raw = e.read().decode('utf-8', 'replace')
+            code = ''
+            try:
+                code = str(json.loads(raw).get('error', {}).get('code', ''))
+            except Exception:       # noqa: BLE001
+                pass
+            raise SystemExit('facebook %s failed: HTTP %s · error code %s · %s'
+                             % (method, e.code, code or 'none', raw[:400]))
+        except URLError as e:
+            raise SystemExit('facebook %s failed: %s' % (method, e.reason))
+    url = API % method
     fields['access_token'] = token
     if files:
         body, ctype = _multipart(fields, files)
@@ -165,7 +188,7 @@ def page_token(token):
     بيتطبع ولا بيتسجل — بس «آه/لأ».
     """
     try:
-        out = _graph(token, 'me/accounts', {'fields': 'id,name,access_token'})
+        out = _graph(token, 'me/accounts', {'fields': 'id,name,access_token'}, get=True)
     except SystemExit as e:
         print('me/accounts failed: %s' % e)
         return token, False, '', {'accounts_call': 'failed', 'error': str(e)[:160]}
@@ -238,7 +261,7 @@ def verify(token, post_id):
     if not post_id:
         return None
     try:
-        return _graph(token, str(post_id), {'fields': 'id,created_time,permalink_url'})
+        return _graph(token, str(post_id), {'fields': 'id,created_time,permalink_url'}, get=True)
     except SystemExit as e:
         print('verification failed: %s' % e)
         return None
