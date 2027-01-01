@@ -196,15 +196,29 @@ def _load_scores():
 
 
 def rating_html(rid):
+    """سطر التقييم على صفحة السجل — الصيغة النهائية (قرار main ١ يناير ٢٠٢٧).
+
+    - كل المعايير مقاسة → «التقييم: س من ١٠٠».
+    - بعضها مقاس      → «تقييم جزئي: س٪ على ٤ معايير من ١٠» (نسبة مئوية، **بلا /١٠٠**).
+    - مفيش معيار مقاس → «لم يُقيَّم بعد».
+
+    السبب: «١٠٠ من ١٠٠ — على ٤ معايير من ١٠» بيقراها الزائر «السجل مثالي»، وهو
+    مش كذلك؛ ستة معايير ما اتقاستش. المقام ١٠٠ ممنوع مع تغطية جزئية.
+    """
     got = SCORES.get(rid)
     if not got or not got[1]:
         return ('<div class="rate rate-none">لم يُقيَّم بعد'
                 '<span class="rate-note">التقييم بيتحسب من معايير ليها دليل في البيانات؛ '
                 'السجل ده لسه من غير معايير مقاسة.</span></div>')
     score, measured, total = got
-    return ('<div class="rate">تقييم جزئي: <b>%s</b> من ١٠٠ — على <b>%s</b> معايير من %s'
-            '<span class="rate-note">الدرجة محسوبة على المعايير اللي ليها دليل بس، '
-            'مش على العشرة.</span></div>' % (ar(score), ar(measured), ar(total)))
+    if measured >= total:
+        return ('<div class="rate">التقييم: <b>%s</b> من ١٠٠'
+                '<span class="rate-note">كل المعايير العشرة اتقاست.</span></div>'
+                % ar(score))
+    return ('<div class="rate">تقييم جزئي: <b>%s٪</b> على <b>%s</b> معايير من %s'
+            '<span class="rate-note">النسبة محسوبة على المعايير اللي ليها دليل بس — '
+            '%s معايير ما اتقاستش.</span></div>'
+            % (ar(score), ar(measured), ar(total), ar(total - measured)))
 
 
 def page(rid, v, sec_ar, sec_slug, related):
