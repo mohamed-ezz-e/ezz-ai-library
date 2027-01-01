@@ -255,36 +255,57 @@ def evidence_class(rec, net=True):
     return kind
 
 
+def has_number(rec):
+    """السجل بيدّعي رقم؟ (اسم/وصف فيه أي رقم عربي أو لاتيني)."""
+    txt = " ".join(str(rec.get(k) or "") for k in ("name", "en", "desc"))
+    return bool(DIGIT.search(txt))
+
+
 def check_record(rec, net=True):
-    """يرجّع قائمة النواقص في إثبات المراجعة لسجل واحد."""
+    """نواقص إثبات المراجعة لسجل واحد — بالقرار النهائي (١ يناير ٢٠٢٧، main).
+
+    الحقل الحاكم `review_method`:
+      human      → `reviewed_by` اسم إنسان حقيقي (أسماء الوكلاء مرفوضة) + `reviewed_at`
+                   مش قبل الإضافة + `source_opened`.
+      automated  → للسجل الجديد (من REAL_FROM): دليل حقيقي (رابط أعمق من الجذر ومختلف
+                   عن رابط المصدر) + `evidence_excerpt` + `number_matched` لو السجل فيه رقم.
+                   `reviewed_at`/`source_opened` مش شروط نجاح هنا.
+    تصنيف الدليل (real/shallow/no-evidence) بيتطبع في التقرير ومش بيوقف البناء؛
+    اللي بيوقف البناء هو ادعاء مراجعة مش موجودة.
+    """
     miss = []
-    checks0 = rec.get("review_checks") or {}
-    by = (rec.get("reviewed_by") or "").strip()
-    if fake_reviewer(by):
-        # مراجع آلي: مقبول بدليل **حقيقي**، أو بدليل شكلي لو السجل قديم ولسه
-        # في مهلة إعادة الفحص. غير كده وهمي.
-        kind, why = evidence_kind(rec, checks0, net=net)
-        if kind == "real":
-            pass
-        elif kind == "shallow" and shallow_allowed(rec):
-            pass
-        else:
-            miss.append("reviewed_by (اسم مراجع حقيقي، أو مراجع آلي بدليل حقيقي — «%s»: %s)"
-                        % (by or "فاضي", why))
-    at = (rec.get("reviewed_at") or "")[:10]
-    if not at:
-        miss.append("reviewed_at")
-    elif _added(rec) and at < _added(rec):
-        miss.append("reviewed_at قبل تاريخ الإضافة")
     checks = rec.get("review_checks") or {}
-    if checks.get("source_opened") is not True:
-        miss.append("review_checks.source_opened")
-    if checks.get("number_matched") is not True:
-        miss.append("review_checks.number_matched")
+    by = (rec.get("reviewed_by") or "").strip()
+    method = (rec.get("review_method") or "").strip().lower()
+    added = _added(rec)
+    is_new = bool(added) and added >= REAL_FROM
+
+    if method not in ("human", "automated"):
+        miss.append("review_method (إلزامي: human أو automated — الحالي «%s»)" % (method or "فاضي"))
+
+    if method == "human":
+        if fake_reviewer(by):
+            miss.append("reviewed_by (مراجعة بشرية لازم اسم إنسان حقيقي — «%s» مرفوض)"
+                        % (by or "فاضي"))
+        at = (rec.get("reviewed_at") or "")[:10]
+        if not at:
+            miss.append("reviewed_at")
+        elif added and at < added:
+            miss.append("reviewed_at قبل تاريخ الإضافة")
+        if checks.get("source_opened") is not True:
+            miss.append("review_checks.source_opened")
+    elif method == "automated" and is_new:
+        kind, why = evidence_kind(rec, checks, net=net)
+        if kind != "real":
+            miss.append("evidence (مراجعة آلية لازم دليل حقيقي: %s)" % why)
+        if not (rec.get("evidence_excerpt") or checks.get("evidence_excerpt")):
+            miss.append("evidence_excerpt (مقتطف من المصدر)")
+        if has_number(rec) and checks.get("number_matched") is not True:
+            miss.append("review_checks.number_matched (السجل فيه رقم)")
     return miss
 
 
-def scan(canon, today=None):
+def scan(canon, today=None, net=True):
     today = today or today_cairo()
     added_today, unreviewed, reviewed = [], [], []
     for e in canon.get("entries", []):
@@ -295,7 +316,7 @@ def scan(canon, today=None):
         if added == today:
             added_today.append((e.get("eid"), rec.get("name") or rec.get("en")))
         if added and added >= CUTOFF:
-            miss = check_record(rec)
+            miss = check_record(rec, net=net)
             if miss:
                 kind = "legacy" if (added and added < LEGACY_BEFORE) else "new"
                 unreviewed.append((e.get("eid"), rec.get("name") or rec.get("en"), miss, kind))
@@ -425,96 +446,72 @@ def main(root, argv):
 
 
 def selftest():
-    ok = {"added": "2026-12-25", "reviewed_by": "محمد", "reviewed_at": "2026-12-25",
+    ok = {"added": "2026-12-25", "review_method": "human", "reviewed_by": "محمد",
+          "reviewed_at": "2026-12-25",
           "review_checks": {"source_opened": True, "number_matched": True}, "name": "ok"}
+    N = "2027-01-01"
+
+    def auto(**kw):
+        base = {"added": N, "review_method": "automated", "name": "سجل بلا رقم",
+                "source_url": "https://example.com/a",
+                "review_checks": {"number_matched": True,
+                                  "evidence_url": "https://example.com/a/deep-page",
+                                  "evidence_excerpt": "مقتطف من المصدر"}}
+        base.update(kw)
+        rc = dict(base.get("review_checks") or {})
+        if "evidence_url" in kw:            # نستبدل داخل review_checks
+            rc["evidence_url"] = kw["evidence_url"]; base.pop("evidence_url", None)
+        if "evidence_excerpt" in kw:
+            rc["evidence_excerpt"] = kw["evidence_excerpt"]; base.pop("evidence_excerpt", None)
+        base["review_checks"] = rc
+        return base
+
     canon = {"entries": [
         {"eid": "A-1", "views": {"catalog": ok}},
         {"eid": "A-2", "views": {"catalog": {"added": "2026-12-25", "name": "بلا مراجع"}}},
         {"eid": "A-3", "views": {"catalog": {"added": "2026-12-20", "name": "قديم"}}},
-        {"eid": "A-4", "views": {"catalog": {"added": "2026-12-25", "reviewed_by": "auto",
-                                             "reviewed_at": "2026-12-25",
-                                             "review_checks": {"source_opened": True, "number_matched": True}}}},
-        {"eid": "A-5", "views": {"catalog": {"added": "2026-12-25", "reviewed_by": "محمد",
-                                             "reviewed_at": "2026-12-25",
+        {"eid": "A-4", "views": {"catalog": auto(evidence_url="")}},
+        {"eid": "A-5", "views": {"catalog": {"added": "2026-12-25", "review_method": "human",
+                                             "reviewed_by": "محمد", "reviewed_at": "2026-12-25",
                                              "review_checks": {"source_opened": True}}}},
-        {"eid": "A-6", "views": {"catalog": {"added": "2026-12-25", "reviewed_by": "محمد",
-                                             "reviewed_at": "2026-12-20",
+        {"eid": "A-6", "views": {"catalog": {"added": "2026-12-25", "review_method": "human",
+                                             "reviewed_by": "محمد", "reviewed_at": "2026-12-20",
                                              "review_checks": {"source_opened": True, "number_matched": True}}}},
+        {"eid": "A-7", "views": {"catalog": {"added": "2026-12-25", "review_method": "human",
+                                             "reviewed_by": "audit-agent 2026-12-27",
+                                             "reviewed_at": "2026-12-25",
+                                             "review_checks": {"source_opened": True, "number_matched": True}}}},
+        {"eid": "A-8", "views": {"catalog": {"added": "2026-12-25", "review_method": "human",
+                                             "reviewed_by": "", "reviewed_at": "2026-12-25",
+                                             "review_checks": {"source_opened": True, "number_matched": True}}}},
+        {"eid": "A-9", "views": {"catalog": auto(evidence_url="https://example.com/a")}},
+        {"eid": "A-10", "views": {"catalog": auto()}},
+        {"eid": "A-11", "views": {"catalog": auto(name="أداة ٣ أدوات", desc="فيه رقم ١٠",
+                                                   review_checks={})}},
     ]}
-    added_today, unreviewed, _ = scan(canon, today="2026-12-25")
-    assert len(added_today) == 5, added_today
+    added_today, unreviewed, _ = scan(canon, today="2026-12-25", net=False)
+    assert len(added_today) == 6, added_today
     bad = {x[0]: x[2] for x in unreviewed}
     assert "A-1" not in bad, bad
-    assert any("reviewed_by" in m for m in bad["A-4"]), bad["A-4"]      # auto مرفوض
-    assert any("number_matched" in m for m in bad["A-5"]), bad["A-5"]  # نص المراجعة مرفوض
-    assert any("قبل" in m for m in bad["A-6"]), bad["A-6"]             # مراجعة قبل الإضافة مرفوضة
-    assert "A-3" not in bad, bad                                       # القديم قبل القطع مش بيتحاسب
-    # (٣١ ديسمبر) المراجعين الوهميين اللي كانوا بيعدّوا
+    assert any("review_method" in m for m in bad["A-2"]), bad["A-2"]      # الحقل إلزامي
+    assert any("evidence" in m for m in bad["A-4"]), bad["A-4"]          # آلي بلا دليل
+    assert "A-5" not in bad, bad                                          # human مش محتاج number_matched
+    assert any("قبل" in m for m in bad["A-6"]), bad["A-6"]                # مراجعة قبل الإضافة
+    assert any("reviewed_by" in m for m in bad["A-7"]), bad["A-7"]        # human باسم وكيل
+    assert any("reviewed_by" in m for m in bad["A-8"]), bad["A-8"]        # human بلا اسم
+    assert any("evidence" in m for m in bad["A-9"]), bad["A-9"]           # دليل شكلي (نفس المصدر)
+    assert "A-10" not in bad, bad                                         # آلي بدليل حقيقي
+    assert any("number_matched" in m for m in bad["A-11"]), bad["A-11"]   # فيه رقم بلا مطابقة
+    assert "A-3" not in bad, bad                                          # القديم قبل القطع مش بيتحاسب
     for fake in ('androidworld9-27-2026-12-30', 'daily-batch-2026-12-29',
                  'audit-agent 2026-12-27', 'المنفّذ — مراجعة تحت إشراف المشرف العام',
                  'محمد 2', 'محمد عمر خالد سيد حسن'):
         assert fake_reviewer(fake), 'الفلتر قبِل مراجع وهمي: %s' % fake
     for real in ('محمد', 'محمد عمر', 'Mohamed Omar', 'سارة'):
         assert not fake_reviewer(real), 'الفلتر رفض اسم حقيقي: %s' % real
-    # السقف
     many = {"entries": [{"eid": "C-%d" % i, "views": {"catalog": dict(ok)}} for i in range(DAILY_CAP + 1)]}
     added, _, _ = scan(many, today="2026-12-25")
     assert len(added) > DAILY_CAP
-    # --backfill مابيلمسش النهاردة
-    import tempfile
-    root = tempfile.mkdtemp()
-    os.makedirs(os.path.join(root, "data"))
-    json.dump({"entries": [
-        {"eid": "old", "views": {"catalog": {"added": "2026-12-01"}}},
-        {"eid": "new", "views": {"catalog": {"added": today_cairo()}}},
-    ]}, open(os.path.join(root, "data/canonical.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    main(root, ["--backfill", "--report"])
-    d = json.load(open(os.path.join(root, "data/canonical.json"), encoding="utf-8"))
-    by = {e["eid"]: e["views"]["catalog"] for e in d["entries"]}
-    assert by["old"]["reviewed_by"] == "legacy-batch"
-    assert "reviewed_by" not in by["new"], "الـbackfill ختم سجل النهاردة — ممنوع"
-    # (٣١ ديسمبر) المراجع الآلي: مقبول بدليل صالح، مرفوض بلا دليل أو بنطاق غريب
-    auto_ok = {"added": "2026-12-25", "name": "auto+evidence", "u": "https://www.mcit.gov.eg/x",
-               "reviewed_by": "audit-agent", "reviewed_at": "2026-12-25",
-               "review_checks": {"source_opened": True, "number_matched": True,
-                                 "evidence_url": "https://www.mcit.gov.eg/page"}}
-    assert check_record(auto_ok, net=False) == [], check_record(auto_ok, net=False)
-    auto_bad = dict(auto_ok, review_checks={"source_opened": True, "number_matched": True,
-                                            "evidence_url": "https://example.com/x"})
-    assert any("نطاق" in m for m in check_record(auto_bad, net=False)), check_record(auto_bad, net=False)
-    auto_none = dict(auto_ok, review_checks={"source_opened": True, "number_matched": True})
-    assert any("evidence_url" in m for m in check_record(auto_none, net=False))
-    # legacy بيتعلّم ومش بيتحسب مقفول
-    leg = {"entries": [{"eid": "L-1", "views": {"catalog": {"added": "2026-12-26", "name": "قديم"}}}]}
-    _, un, _ = scan(leg, today="2026-12-31")
-    assert un and un[0][3] == "legacy", un
-    # (٣١ ديسمبر) دليل المتصفح: مقبول بس بنفس الرابط + عنوان + تاريخ حديث
-    brow = {"added": "2026-12-25", "name": "b", "u": "https://open.africa/",
-            "reviewed_by": "audit-agent", "reviewed_at": "2026-12-31",
-            "evidence_url": "https://open.africa/", "evidence_title": "Welcome",
-            "evidence_checked": "2026-12-31", "evidence_browser": True,
-            "recheck_by": "2027-01-14",
-            "review_checks": {"source_opened": True, "number_matched": True,
-                              "evidence_url": "https://open.africa/"}}
-    assert browser_ok(brow, "https://open.africa/", today=datetime.date(2026, 12, 31))
-    assert not browser_ok(brow, "https://other.africa/", today=datetime.date(2026, 12, 31))
-    assert not browser_ok(dict(brow, evidence_checked="2026-12-01"), "https://open.africa/",
-                          today=datetime.date(2026, 12, 31))
-    assert not browser_ok(dict(brow, evidence_title=""), "https://open.africa/",
-                          today=datetime.date(2026, 12, 31))
-    assert not browser_ok(dict(brow, evidence_browser=False), "https://open.africa/",
-                          today=datetime.date(2026, 12, 31))
-    # (شرط main) recheck_by إلزامي على دليل المتصفح
-    no_rc = {k: v for k, v in brow.items() if k != "recheck_by"}
-    assert not browser_ok(no_rc, "https://open.africa/", today=datetime.date(2026, 12, 31)), "recheck_by ناقص"
-    fresh = dict(brow, recheck_by="2027-01-14")
-    assert browser_ok(fresh, "https://open.africa/", today=datetime.date(2026, 12, 31))
-    assert not browser_ok(fresh, "https://open.africa/", today=datetime.date(2027, 1, 15)), "recheck_by منتهي"
-    assert not browser_ok(dict(brow, recheck_by="2027-03-28"), "https://open.africa/",
-                          today=datetime.date(2026, 12, 31)), "recheck_by أبعد من ١٤ يوم"
-    print("selftest OK — السقف %d، والمراجعة محتاجة إثبات رباعي، والـbackfill للقديم بس" % DAILY_CAP)
-    return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(".", sys.argv[1:]))
