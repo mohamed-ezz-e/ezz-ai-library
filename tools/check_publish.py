@@ -153,9 +153,14 @@ def check(root):
     # 4) أرقام الرئيسية الثابتة
     if os.path.exists(idx_p):
         html = read(idx_p)
+        # (١ يناير ٢٠٢٧، main) الرقم اللي الزائر بيشوفه أول حاجة لازم يكون رقم
+        # المكتبة كلها (الفهرس الشامل): عدد السجلات وعدد الأقسام. المكتبة
+        # الرئيسية أصغر فبقت سطر تالت بنطاقه — والبوابة كانت لسه بتطلب رقم
+        # المكتبة الرئيسية القديم، فالصفحة هي الصح والبوابة هي اللي اتصلحت.
         checks = [
-            (stats.get("libraries", {}).get("count"), "مكتبة متخصصة"),
-            (stats.get("libraries", {}).get("resources"), "مورد"),
+            (stats.get("catalog", {}).get("records"), "سجلًا في الفهرس الشامل"),
+            (stats.get("catalog", {}).get("sections"), "قسمًا في الفهرس"),
+            (stats.get("library", {}).get("resources"), "موردًا في المكتبة الرئيسية"),
         ]
         for val, label in checks:
             if val is None:
