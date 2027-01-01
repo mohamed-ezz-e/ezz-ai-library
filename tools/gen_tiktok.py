@@ -171,6 +171,7 @@ def caption_for(slot):
     for t in TAG_RE.findall(desc):
         if t not in tags:
             tags.append(t)
+    hook = '\n'.join(no_numbers(l) for l in hook.split('\n')) if hook else hook
     out = [hook] if hook else []
     if links:
         out.append('\n'.join(links[:2]))
@@ -243,6 +244,26 @@ def _bg(canvas, poster_path):
     canvas.paste(Image.composite(navy, canvas, mask), (0, 0))
 
 
+DIGITS = re.compile(r'[0-9\u0660-\u0669\u06F0-\u06F9]')
+
+
+def no_numbers(line):
+    """(١ يناير ٢٠٢٧، main) الفيديو بيفضل على المنصة شهور، فأي رقم فيه بيبقى غلط
+    ومفيش طريقة تصحّحه. القاعدة الميكانيكية: لو الجزء اللي قبل النقطتين فيه رقم،
+    ناخد اللي بعده (المحتوى نفسه)؛ ولو الرقم في سطر مالوش نقطتين، السطر يتشال.
+    """
+    if not DIGITS.search(line):
+        return line
+    if ':' in line:
+        head, tail = line.split(':', 1)
+        if DIGITS.search(head) and not DIGITS.search(tail):
+            return tail.strip()
+        if DIGITS.search(head):
+            return ''
+        return line
+    return ''
+
+
 def body_for(slot):
     """نص الفيديو من وصف السلوت المعتمد — مفيش جملة من عندي.
 
@@ -267,7 +288,8 @@ def body_for(slot):
         nxt = plain(clean[i + len(out)])
         if nxt not in ' '.join(out):
             out.append(nxt)
-    return '\n'.join(x for x in out if x)
+    out = [no_numbers(x) for x in out]
+    return '\n'.join(x for x in out if x.strip())
 
 
 def compose(poster_path, title, out_png, hook=''):
