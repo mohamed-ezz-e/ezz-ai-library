@@ -1,7 +1,7 @@
 {
  "_meta": {
   "purpose": "سجل واحد لكل قنوات مكتبة عز: الحساب، الإيميل المربوط، الأداة اللي بتنشر، مين بينشر، الحالة، وآخر نشر ناجح. أي وكيل يقرا من هنا بدل ما يسأل أو يخمّن.",
-  "updated_at": "2027-01-02T01:55:00+02:00",
+  "updated_at": "2027-01-02T02:00:00+02:00",
   "updated_by": "وكيل البناء",
   "private": true,
   "privacy": "الملف ده فيه إيميلات وحسابات. ممنوع يظهر على الموقع: functions/_middleware.js بيرد 404 على /data/channels.json، وأي إضافة إيميل جديدة لازم تتأكد إن المسار لسه 404 على الدومين. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة، وبريد المكتبة الرسمي بس هو اللي بنصه لأنه منشور أصلًا في صفحات الموقع. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة. الاستثناء: بريد المكتبة الرسمي (منشور في الموقع) وعناوين إشعارات Meta/Cloudflare.",
@@ -132,8 +132,8 @@
   {
    "slug": "instagram",
    "name_ar": "إنستجرام مكتبة عز",
-   "handle": "ezz.ailibrary",
-   "url": "https://www.instagram.com/ezz.ailibrary",
+   "handle": "ezzailibrary",
+   "url": "https://www.instagram.com/ezzailibrary",
    "id": null,
    "email": "m***@gmail.com",
    "tool": {
@@ -172,7 +172,8 @@
     "مفيش توكن ولا IG_USER_ID في الأسرار"
    ],
    "needs": [
-    "تأكيد الهاندل الصحيح: ezz.ailibrary ولا ezzailibrary (محمد) — عليه بيتوقف ١٩٦٤ لينك على الموقع وأي إعلان"
+    "فتح استئناف الحساب الجديد @ezz.ailibrary (محمد)",
+    "بعد الفتح: توحيد ١٩٦٤ لينك على الموقع من ezzailibrary لـezz.ailibrary + تحديث السجل"
    ],
    "verification": {
     "phone_ref": "vault:verification-phone-sms-012",
@@ -186,8 +187,15 @@
    ],
    "email_status": "مؤكد",
    "broken_since": null,
-   "verified_at": "2027-01-02T01:10:00+02:00",
-   "handle_note": "(٢ يناير ٢٠٢٧) في تعارض مفتوح: محمد قال @ezz.ailibrary، والموقع نفسه بيحط instagram.com/ezzailibrary في ١٩٦٤ صفحة (من tools/sync_social_links.py وrecord_page_generator.py وadd_follow_block.py). الطلبين مش واحد، وواحد منهم غلط — لازم تأكيد قبل أي إعلان أو أي تعديل على الموقع."
+   "verified_at": "2027-01-02T02:00:00+02:00",
+   "handle_note": "(٢ يناير ٢٠٢٧) في تعارض مفتوح: محمد قال @ezz.ailibrary، والموقع نفسه بيحط instagram.com/ezzailibrary في ١٩٦٤ صفحة (من tools/sync_social_links.py وrecord_page_generator.py وadd_follow_block.py). الطلبين مش واحد، وواحد منهم غلط — لازم تأكيد قبل أي إعلان أو أي تعديل على الموقع.",
+   "handles": {
+    "current": "ezzailibrary",
+    "current_note": "الحساب القديم — عليه ٦ بوستات، والموقع بيشاور عليه في ١٩٦٤ صفحة (tools/sync_social_links.py · record_page_generator.py · add_follow_block.py). النشر اليدوي عليه لحد إشعار آخر.",
+    "new": "ezz.ailibrary",
+    "new_note": "حساب جديد اتعمل ٢ يناير ٢٠٢٧ على بريد المكتبة، ومعلّق على مراجعة استئناف. مش مربوط بأي نشر.",
+    "switch_rule": "أول ما الحساب الجديد يفتح: كل لينكات إنستجرام على الموقع تتوحّد على @ezz.ailibrary (المولّدات مش الصفحات)، والسجل يتحدّث، والتوكن يتحط على الحساب الجديد. لحد ساعتها الموقع يفضل على القديم."
+   }
   },
   {
    "slug": "threads",
@@ -585,7 +593,7 @@
    {
     "name_ar": "إنستجرام",
     "url": "https://www.instagram.com/ezz.ailibrary",
-    "why": "الحساب معلّق على مراجعة استئناف — وأصلًا الهاندل نفسه فيه تعارض (ezz.ailibrary ولا ezzailibrary) لازم يتأكد قبل أي إعلان"
+    "why": "الحساب الجديد معلّق على مراجعة استئناف. لحد ما يفتح، لينك إنستجرام في أي إعلان يفضل القديم @ezzailibrary (٦ بوستات) — وبعد الفتح يتوحّد على الجديد."
    }
   ]
  }
