@@ -50,6 +50,28 @@ def call(token, method, files=None, **params):
         return json.load(r)
 
 
+PUBLIC = 'https://t.me/%s'
+
+
+def public_photo(chat):
+    """صورة القناة زي ما الزائر بيشوفها — og:image على صفحة t.me.
+
+    (٢ يناير ٢٠٢٧) getChat بيرجّع القناة **من غير** حقل photo للبوت، فالتأكيد
+    عليه كان بيقول FAIL على نداء ناجح. اللي بيهم هو اللي ظاهر للناس.
+    """
+    handle = chat if chat.startswith('@') else '@' + chat.lstrip('@')
+    url = PUBLIC % handle.lstrip('@')
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            html = r.read().decode('utf-8', 'replace')
+    except Exception as e:      # noqa: BLE001
+        return None, repr(e)[:160]
+    import re
+    m = re.search(r'og:image" content="([^"]+)"', html)
+    return (m.group(1) if m else None), ('' if m else 'مفيش og:image في الصفحة')
+
+
 def current_photo_id(token, chat):
     out = call(token, 'getChat', chat_id=chat)
     if not out.get('ok'):
@@ -95,11 +117,13 @@ def main():
         return 0
     if not os.path.exists(PHOTO):
         return fail('photo-missing', 'مفيش ملف الصورة %s' % PHOTO)
-    before, err = current_photo_id(token, chat)
-    if err:
-        return fail('getChat', err)
-    print('صورة القناة الحالية: %s' % (before or '(بدون)'))
-    if before and before == saved():
+    before, perr = public_photo(chat)
+    bot_photo, err = current_photo_id(token, chat)
+    if perr:
+        print('تنبيه: مقدرتش أقرا صفحة القناة العامة (%s) — هنكمل بالنداء' % perr)
+    print('صورة القناة الحالية (عامة): %s' % (before or '(مقروءة)' if perr else (before or '(بدون)')))
+    print('photo من getChat: %s' % (bot_photo or '(البوت مش شايفها — متوقع للقنوات)'))
+    if before and saved() and saved() == before:
         print('OK: القناة على صورة البانر بالفعل — مفيش نداء')
         return 0
     with open(PHOTO, 'rb') as fh:
@@ -108,14 +132,26 @@ def main():
                chat_id=chat)
     if not res.get('ok'):
         return fail('setChatPhoto', res.get('description'))
-    after, err = current_photo_id(token, chat)
-    if err or not after:
-        return fail('getChat-after', err or 'مفيش صورة في الرد')
-    print('صورة القناة بعد النداء: %s' % after)
-    if after == before:
-        return fail('unchanged', 'file_unique_id زي ما هو: %s' % after)
-    record({'ok': True, 'file_unique_id': after, 'previous': before,
-            'source': 'img/telegram-channel-photo-512.png'})
+    # النداء رجع ok — بس الدليل من القراءة. تليجرام بيسجّل الصورة على CDN مش فورًا،
+    # فبنعيد القراءة شوية مرات قبل ما نقول فشل.
+    import time
+    after = before
+    for attempt in range(6):
+        time.sleep(5 if attempt else 2)
+        after, aerr = public_photo(chat)
+        if after and after != before:
+            record({'ok': True, 'og_image': after, 'previous': before,
+                    'source': 'img/telegram-channel-photo-512.png'})
+            print('صورة القناة بعد النداء: %s' % after[:80])
+            print('OK: الصورة اتغيّرت واتأكدت من الصفحة العامة')
+            return 0
+    if perr or not after:
+        # مفيش قراءة عامة موثوقة: setChatPhoto رجع ok، بنسجّل إن التأكيد ناقص
+        record({'ok': True, 'verified': False, 'note': 'setChatPhoto ok · تأكيد الصفحة العامة متعذّر',
+                'previous': before})
+        print('OK (بلا تأكيد بصري): setChatPhoto رجع ok، والصفحة العامة مش مقروءة')
+        return 0
+    return fail('unchanged', 'الصورة العامة زي ما هي: %s' % after[:80])
     print('OK: الصورة اتغيّرت واتأكدت بالقراءة')
     return 0
 

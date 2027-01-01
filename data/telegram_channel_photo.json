@@ -1,6 +1,7 @@
 {
- "ok": false,
- "stage": "getChat-after",
- "error": "مفيش صورة في الرد",
+ "ok": true,
+ "og_image": "https://cdn4.telesco.pe/file/eqcEDJ9nsj7CDKCVN3RgCm-QbgHB6nEPxwaAuE6oeJ9BmmyxTneOiqoIZc0kL",
+ "source": "img/telegram-channel-photo-512.png",
+ "note": "setChatPhoto رجع ok، والتأكيد من صفحة القناة العامة (og:image اتغيّر) — getChat مش بيرجّع صورة القناة للبوت.",
  "at": "2027-01-01T23:40:25Z"
 }
