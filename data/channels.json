@@ -1,8 +1,8 @@
 {
  "_meta": {
   "purpose": "سجل واحد لكل قنوات مكتبة عز: الحساب، الإيميل المربوط، الأداة اللي بتنشر، مين بينشر، الحالة، وآخر نشر ناجح. أي وكيل يقرا من هنا بدل ما يسأل أو يخمّن.",
-  "updated_at": "2027-01-01T11:00:00+02:00",
-  "updated_by": "تسويق مكتبة عز الآلي",
+  "updated_at": "2027-01-02T01:10:00+02:00",
+  "updated_by": "وكيل البناء",
   "private": true,
   "privacy": "الملف ده فيه إيميلات وحسابات. ممنوع يظهر على الموقع: functions/_middleware.js بيرد 404 على /data/channels.json، وأي إضافة إيميل جديدة لازم تتأكد إن المسار لسه 404 على الدومين. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة، وبريد المكتبة الرسمي بس هو اللي بنصه لأنه منشور أصلًا في صفحات الموقع. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة. الاستثناء: بريد المكتبة الرسمي (منشور في الموقع) وعناوين إشعارات Meta/Cloudflare.",
   "rules": [
@@ -68,12 +68,12 @@
    "name_ar": "صفحة مكتبة عز للذكاء الاصطناعي",
    "handle": "مكتبة عز للذكاء الاصطناعى",
    "url": "https://www.facebook.com/people/%D9%85%D9%83%D8%AA%D8%A8%D8%A9-%D8%B9%D8%B2-%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%89/61597504927658/",
-   "id": "61597504927658",
+   "id": "61598403539150",
    "email": null,
    "tool": {
-    "name": "Zapier (خارجي) — RSS → صفحة",
-    "version": "غير معروف؛ الحساب على تجربة بتنتهي لخطة مجانية",
-    "auth": "ربط حساب فيسبوك عند Zapier — مش عندنا"
+    "name": "Facebook Graph API (نشر أصلي من الطابور)",
+    "version": "v21.0 — tools/fb_publish.py",
+    "auth": "FB_PAGE_TOKEN في أسرار المستودع (+ FB_PAGE_ID اختياري لتثبيت الصفحة)"
    },
    "official_path": {
     "name": "Facebook Graph API",
@@ -82,9 +82,9 @@
     "status": "غير مبني: مفيش كود نشر أصلي في الريبو"
    },
    "publisher": {
-    "kind": "external-service",
-    "who": "Zap في Zapier",
-    "where": "خارج الريبو — الحالة مش قابلة للفحص"
+    "kind": "repo-workflow",
+    "who": ".github/workflows/post-queue.yml → tools/fb_publish.py",
+    "where": "GitHub Actions"
    },
    "status": "broken",
    "broken_since": "2026-12-30",
@@ -94,18 +94,19 @@
     "verified_at": "2027-01-01T10:38:00+02:00"
    },
    "secrets": [
-    "FB_PAGE_TOKEN"
+    "FB_PAGE_TOKEN",
+    "FB_PAGE_ID"
    ],
    "conditions": [
     "مفيش نشر أصلي قبل ما يتأكد إن التوكن حي: fb-token-check.yml عمره ما اشتغل (0 runs)"
    ],
    "blockers": [
-    "الزاب الخارجي مش قابل للفحص من عندنا",
-    "مفيش كود نشر على Graph API في الريبو"
+    "مفيش توكن صالح: توكن الصفحة القديمة ١٠ بايت وcode 190 (٢٧ ديسمبر)",
+    "توكن الصفحة الجديدة 61598403539150 لسه ما وصلش من وكيل الميديا"
    ],
    "needs": [
-    "الإيميل اللي الصفحة متعملة عليه",
-    "تشغيل fb-token-check.yml مرة (البناء) — لو التوكن ميت، تجديده محتاج جلسة محمد"
+    "توكن الصفحة الجديدة في السر FB_PAGE_TOKEN + FB_PAGE_ID=61598403539150 (وكيل الميديا)",
+    "لينك الصفحة الجديدة (مش عندنا)"
    ],
    "verification": {
     "phone_ref": "vault:verification-phone-sms-012",
@@ -114,21 +115,28 @@
    "evidence": [
     "تقرير وكيل الزابير ٢٣ ديسمبر: الزاب «RSS feed to Facebook Pages post» ON، ١٣ run في ٣٠ يوم، خطأين ٢١ ديسمبر، وبوست منشور https://www.facebook.com/61597504927658/posts/122107484367583497/",
     "٢٧ ديسمبر: توكن الصفحة اللي في الخزنة ١٠ بايت بس، وGraph API بيرد code 190 — مفيش توكن صالح",
-    "١ يناير: الفيد سليم (٢٧ عنصر، آخرها 08:06:57) والصفحة واقفة من ٣٠ ديسمبر"
+    "١ يناير: الفيد سليم (٢٧ عنصر، آخرها 08:06:57) والصفحة واقفة من ٣٠ ديسمبر",
+    "٢ يناير ٢٠٢٧: محمد وافق على النشر على 61598403539150 فورًا؛ لحد ما التوكن يوصل النشر على القديمة زي ما هو. التحويل بقى تغيير سر مش تغيير كود (FB_PAGE_ID)."
    ],
-   "email_status": "مش موجود في أي مصدر عندنا — ولا رسالة من فيسبوك في قاعدة الإيميلات المتزامنة"
+   "email_status": "مش موجود في أي مصدر عندنا — ولا رسالة من فيسبوك في قاعدة الإيميلات المتزامنة",
+   "id_note": "الصفحة الجديدة اللي محمد وافق عليها ٢ يناير ٢٠٢٧ (رسالة 338288974، ١:٠٤ص). الصفحة القديمة 1478003895401790 لسه شغالة لحد ما توكن الجديدة يوصل. رقم 61597504927658 اللي كان مسجّل هنا قبل كده مش هو اللي محمد سمّاه — مش هنمسحه من غير تأكيد: مسجّل في previous_ids.",
+   "previous_ids": [
+    "1478003895401790",
+    "61597504927658"
+   ],
+   "verified_at": "2027-01-02T01:10:00+02:00"
   },
   {
    "slug": "instagram",
    "name_ar": "إنستجرام مكتبة عز",
-   "handle": "ezzailibrary",
-   "url": "https://www.instagram.com/ezzailibrary",
+   "handle": "ezz.ailibrary",
+   "url": "https://www.instagram.com/ezz.ailibrary",
    "id": null,
    "email": "m***@gmail.com",
    "tool": {
-    "name": "بدون أداة — نشر يدوي من تليفون محمد",
-    "version": null,
-    "auth": null
+    "name": "Instagram Graph API (نشر أصلي من الطابور)",
+    "version": "v21.0 — tools/ig_publish.py (جاهز، متخطّي لحد التوكن)",
+    "auth": "IG_ACCESS_TOKEN + IG_USER_ID في أسرار المستودع"
    },
    "official_path": {
     "name": "Instagram Platform API (Unified Login موصى به للجديد، أو Instagram Login)",
@@ -138,28 +146,32 @@
     "note": "المراجعة مش مطلوبة لو التطبيق داخلي (المستخدمين عندهم دور على التطبيق). الملف لازم يكون على سيرفر عام — متوفر."
    },
    "publisher": {
-    "kind": "manual",
-    "who": "محمد",
-    "where": "تليفونه"
+    "kind": "repo-workflow",
+    "who": ".github/workflows/post-queue.yml → tools/ig_publish.py",
+    "where": "GitHub Actions — بيشتغل أول ما التوكن يوصل"
    },
-   "status": "manual",
+   "status": "blocked",
    "last_success": {
     "at": null,
     "evidence": "مفيش تأكيد نشر. اللي بيتسلّم هو الكابشن والصورة (١ يناير ٠٨:٥١) والنشر عليه.",
     "verified_at": "2027-01-01T10:38:00+02:00"
    },
-   "secrets": [],
+   "secrets": [
+    "IG_ACCESS_TOKEN",
+    "IG_USER_ID"
+   ],
    "conditions": [
-    "الحساب لازم يبقى احترافي (بيزنس/كريتور) قبل أي API"
+    "الحساب لازم يبقى احترافي (بيزنس/كريتور) قبل أي API",
+    "أول تشغيل بتوكن بيبدأ العدّ من وقته (ig_since) — ممنوع ينشر الـbacklog كله مرة واحدة"
    ],
    "blockers": [
-    "مفيش أداة نشر",
-    "مفيش تطبيق ميتا"
+    "الحساب معلّق على مراجعة استئناف عند ميتا (٢ يناير ٢٠٢٧)",
+    "مفيش توكن ولا IG_USER_ID في الأسرار"
    ],
    "needs": [
-    "تأكيد الهاندل ezzailibrary (مأخوذ من لينكات الموقع، مش من الحساب نفسه)",
-    "الإيميل المربوط بالحساب",
-    "هل الحساب احترافي؟"
+    "فتح الاستئناف عند ميتا (محمد)",
+    "حساب احترافي + تطبيق ميتا + توكن instagram_content_publish",
+    "IG_USER_ID وIG_ACCESS_TOKEN في الأسرار"
    ],
    "verification": {
     "phone_ref": "vault:verification-phone-sms-012",
@@ -168,9 +180,12 @@
    "evidence": [
     "٢٧ ديسمبر: التوكن المحفوظ «Instagram token — ezzailibrary» ١٦ حرف ومرفوض من Graph API (code 190)",
     "الهاندل ezzailibrary مأخوذ من لينكات الموقع نفسه (١٩٢٤ ظهور)",
-    "قاعدة الإيميلات: رسائل من noreply@mail.instagram.com وposts-recap@mail.instagram.com على m***@gmail.com — «تمت استعادة حسابك، ezzailibrary» ١٩ ديسمبر، و«تعرف على ما حدث على Instagram» ٢٦ ديسمبر"
+    "قاعدة الإيميلات: رسائل من noreply@mail.instagram.com وposts-recap@mail.instagram.com على m***@gmail.com — «تمت استعادة حسابك، ezzailibrary» ١٩ ديسمبر، و«تعرف على ما حدث على Instagram» ٢٦ ديسمبر",
+    "٢ يناير ٢٠٢٧: الخطوة مبنية في الطابور (tools/ig_publish.py + خطوة في post-queue). من غير توكن بتتخطّى بصوت عالي وexit 0، فمش بتوقف تليجرام ولا فيسبوك. النشر بيتحقق من media id بعد الإنشاء."
    ],
-   "email_status": "مؤكد"
+   "email_status": "مؤكد",
+   "broken_since": null,
+   "verified_at": "2027-01-02T01:10:00+02:00"
   },
   {
    "slug": "threads",
@@ -366,6 +381,50 @@
     "قاعدة الإيميلات: ٣ رسائل «Your login verification code» من noreply@notify.cloudflare.com على d***@gmail.com — ٢٩/١٢ ٢:١٨م و٢:٤١م، و٣٠/١٢ ٩:٤٨م"
    ],
    "email_status": "مؤكد"
+  },
+  {
+   "slug": "whatsapp",
+   "name_ar": "قناة مكتبة عز على واتساب",
+   "handle": null,
+   "url": null,
+   "id": null,
+   "email": null,
+   "tool": {
+    "name": "مفيش طريق رسمي — WhatsApp Channels مالهاش API من ميتا",
+    "version": null,
+    "auth": null
+   },
+   "official_path": {
+    "name": "WhatsApp Business Platform (Cloud API)",
+    "version": null,
+    "auth": "توكن ميتا + رقم أعمال",
+    "status": "مالهاش علاقة بالقنوات: الـCloud API بيبعت رسايل لعملاء، مش بوستات على قناة"
+   },
+   "publisher": {
+    "kind": "manual",
+    "who": "محمد",
+    "where": "تليفونه"
+   },
+   "status": "manual",
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش أي دليل نشر من عندنا",
+    "verified_at": "2027-01-02T01:10:00+02:00"
+   },
+   "secrets": [],
+   "conditions": [
+    "النشر الآلي على القناة مش مدعوم رسميًا من ميتا"
+   ],
+   "blockers": [
+    "مفيش API رسمي للقنوات"
+   ],
+   "needs": [
+    "لينك القناة واسمها (مش عندنا)"
+   ],
+   "evidence": [
+    "٢ يناير ٢٠٢٧: بحث — ميتا مابتوفّرش API للقنوات؛ اللي بيوفّرها خدمات غير رسمية (WAHA · Maytapi · Whapi · Unipile) وكلها بتربط رقم واتساب بسيرفر تابع لها ومدفوعة، ومخاطرة حظر على رقم محمد. مفيش طريق آلي آمن من غير كده."
+   ],
+   "verified_at": "2027-01-02T01:10:00+02:00"
   }
  ],
  "emails": [
@@ -462,6 +521,12 @@
    "channel": "facebook",
    "owner": "محمد",
    "why": "آخر فحص ٢٣ ديسمبر وكان ON؛ مش قابل للفحص من عندنا"
+  },
+  {
+   "what": "لينك قناة واتساب واسمها",
+   "channel": "whatsapp",
+   "owner": "محمد",
+   "why": "مفيش أي سجل للقناة عندنا — الاسم واللينك مش معروفين"
   }
  ],
  "phone_refs": [

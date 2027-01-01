@@ -314,6 +314,9 @@ jobs:
       - name: Publish the due slot to Facebook (native, no Zap)
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          # (٢ يناير ٢٠٢٧) الصفحة الجديدة 61598403539150 بقت هي الهدف. التحويل
+          # سر مش كود: لو السر فاضي، الصفحة بتتحدد من /me/accounts زي الأول.
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
         run: |
           set -uo pipefail
           rc=0
@@ -351,6 +354,49 @@ jobs:
             git commit -q -m "chore(facebook): record the published slot" || true
           done
           echo "::error::فيسبوك اتنشر بس الحالة ماتدفعتش — اتأكد مفيش بوست مكرر قبل التشغيل اللي بعده"
+          exit 1
+
+      # (٢ يناير ٢٠٢٧، محمد) إنستجرام بقى في الطابور: الخطوة جاهزة، وبتتخطّى
+      # بصوت عالي (exit 0) لحد ما الحساب يفتح والتوكن يوصل — قناة مش مربوطة
+      # مايصحّش توقف تليجرام وفيسبوك. أول تشغيل بتوكن بيبدأ العدّ من وقته.
+      - name: Publish the due slot to Instagram (ready, skips until the token lands)
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          set -uo pipefail
+          rc=0
+          python3 tools/ig_publish.py --write || rc=$?
+          if git diff --quiet -- data/post_queue.json data/post_log.jsonl; then
+            echo "nothing to record"
+            exit $rc
+          fi
+          cp data/post_queue.json /tmp/ours-ig-queue.json
+          git config user.name 'ezz-bot'
+          git config user.email 'bot@ezz.local'
+          git add data/post_queue.json data/post_log.jsonl
+          git commit -q -m "chore(instagram): record the published slot" || true
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then
+              echo "instagram state pushed"
+              exit $rc
+            fi
+            echo "::warning::push rejected on attempt $i"
+            if ! git fetch -q origin main; then
+              echo "::error::fetch origin main failed"
+              exit 1
+            fi
+            git reset --soft FETCH_HEAD
+            git checkout FETCH_HEAD -- data/post_queue.json data/post_log.jsonl 2>/dev/null || true
+            if ! python3 tools/ig_reapply_marks.py /tmp/ours-ig-queue.json data/post_queue.json; then
+              echo "::error::تعذّر تركيب تعليم إنستجرام على نسخة main"
+              exit 1
+            fi
+            git add -A
+            git commit -q -m "chore(instagram): record the published slot" || true
+          done
+          echo "::error::إنستجرام اتنشر بس الحالة ماتدفعتش — اتأكد مفيش بوست مكرر قبل التشغيل اللي بعده"
           exit 1
 
       # (١ يناير ٢٠٢٧) سجل القنوات فيه إيميلات وحسابات: الموقع بينشر جذر الريبو،

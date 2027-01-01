@@ -208,7 +208,22 @@ def resolve_page(token):
             'page_ids': ids, 'page_names': names}
     if not data:
         raise SystemExit('التوكن مش شايف أي صفحة في /me/accounts — مفيش صفحة ننشر عليها')
-    if len(data) == 1:
+    # (٢ يناير ٢٠٢٧، main) `FB_PAGE_ID` بتثبّت الصفحة من غير كود: محمد فتح صفحة
+    # جديدة (٦١٥٩٨٤٠٣٥٣٩١٥٠) والنشر هيتحوّل عليها لما توكنها يوصل. من غير التثبيت،
+    # توكن مستخدم شايف أكتر من صفحة بيوقّف النشر بـ«مش هنخمّن» — وده مقصود، بس
+    # التثبيت بيخلي التحويل صريح ومتحقق منه بدل ما يكون تخمين.
+    want = os.environ.get('FB_PAGE_ID', '').strip()
+    if want:
+        match = [p for p in data if str(p.get('id')) == want]
+        if not match:
+            # ممكن التوكن يكون توكن صفحة: بنقرا الصفحة نفسها بدل ما نفشل
+            try:
+                match = [_graph(token, want, {'fields': 'id,name,access_token,link'}, get=True)]
+            except SystemExit as e:
+                raise SystemExit('FB_PAGE_ID=%s مش متاح للتوكن (%s)' % (want, e))
+        page, diag['source'] = match[0], 'pinned'
+        diag['pinned_page_id'] = want
+    elif len(data) == 1:
         page, diag['source'] = data[0], 'single'
     else:
         raise SystemExit('التوكن شايف %d صفحات — مش هنخمّن أنهي واحدة: %s'
