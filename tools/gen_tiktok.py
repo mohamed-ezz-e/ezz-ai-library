@@ -526,7 +526,7 @@ def main(argv):
     if '--check' in args:
         missing = []
         for s in slots:
-            if s.get('tiktok_state') == 'skipped':
+            if s.get('tiktok_state') == 'skipped' or s.get('greeting'):
                 continue
             v = s.get('tiktok_video')
             c = s.get('tiktok_caption')
@@ -545,15 +545,19 @@ def main(argv):
         return 0
 
     changed = 0
+    status = {'at': now.isoformat(timespec='seconds'), 'slots': []}
     for s in slots:
         try:
             res = build_one(s, force=force, dry=dry)
         except Exception as exc:      # سلوت واحد واقع مايوقفش الباقي
             print('::error::%s: %s' % (s.get('guid'), exc))
+            status['slots'].append({'guid': s.get('guid'), 'error': '%s: %s' % (type(exc).__name__, exc)})
             continue
         if 'error' in res:
             print('::error::%s: %s' % (res['guid'], res['error']))
             continue
+        status['slots'].append({'guid': s.get('guid'), 'result': res.get('video') or 'exists',
+                                'error': res.get('error')})
         if res.get('skipped'):
             if not s.get('tiktok_video') or not s.get('youtube_video'):
                 write_fields(s, {'video': asset_paths(s['guid'])[0],
@@ -565,6 +569,13 @@ def main(argv):
         if not dry:
             write_fields(s, res)
             changed += 1
+    if not dry:
+        try:
+            os.makedirs(os.path.join(ROOT, OUTDIR), exist_ok=True)
+            with open(os.path.join(ROOT, OUTDIR, '_status.json'), 'w', encoding='utf-8') as fh:
+                json.dump(status, fh, ensure_ascii=False, indent=1)
+        except OSError:
+            pass
     if changed and not dry and '--write' in args:
         save_queue(q)
         print('اتكتبت حقول %d سلوت في data/post_queue.json' % changed)
