@@ -156,7 +156,11 @@
     document.body.appendChild(strip);
     // مساحة محجوزة تحت = الشريط مايغطيش آخر المحتوى
     var reserve = function () {
-      document.body.style.paddingBottom = (strip && strip.parentNode && strip.style.display !== 'none')
+      var shown = strip && strip.parentNode && strip.style.display !== 'none';
+      // (١ يناير ٢٠٢٧، main) ارتفاع الشريط بيتنشر للـCSS عشان زرار البوت يقعد
+      // فوقه بدل ما يختفي وراه.
+      document.documentElement.style.setProperty('--pwa-h', shown ? Math.round(strip.getBoundingClientRect().height) + 'px' : '0px');
+      document.body.style.paddingBottom = shown
         ? (strip.getBoundingClientRect().height + 20) + 'px' : '';
     };
     window.addEventListener('resize', reserve);

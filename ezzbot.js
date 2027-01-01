@@ -215,14 +215,10 @@
     wire();
   }
 
-  // على الموبايل: اخفِ الزر وهو فوق أزرار الـCTA — كان بيغطي «ابدأ رحلتك المعرفية».
-  function guardCta() {
-    var btn = document.querySelector('.ezzbot-btn'), cta = document.querySelector('.hero-cta');
-    if (!btn || !cta || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (es) {
-      btn.classList.toggle('is-hidden', es[0].isIntersecting && window.innerWidth <= 480);
-    }, {rootMargin: '0px 0px -10px 0px'}).observe(cta);
-  }
+  // (١ يناير ٢٠٢٧، main) الزر ما يختفيش أبدًا: كان بيختفي وهو فوق أزرار الـCTA
+  // وفوق شريط التثبيت على الموبايل — والبوت أهم من إنه يغطي زر. المكان بيتظبط
+  // بالـCSS (فوق شريط التثبيت)، والزر يفضل ظاهر.
+  function guardCta() {}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){mount();guardCta();});
   else { mount(); guardCta(); }

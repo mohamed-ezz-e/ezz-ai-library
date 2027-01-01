@@ -1,6 +1,6 @@
 /* ezzbot.css — زر ونافذة بوت المكتبة (مستقل عن lib-shell) */
 .ezzbot-btn{position:fixed;inset-inline-end:12px;bottom:24px;width:56px;height:56px;border-radius:50%;
-  border:0;cursor:grab;z-index:90;display:flex;align-items:center;justify-content:center;
+  border:0;cursor:grab;z-index:9999;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(135deg,var(--c-gold-400),var(--c-gold-500));color:var(--c-navy-800);
   box-shadow:0 10px 24px rgba(10,26,51,.45);touch-action:none}
 .ezzbot-btn:active{cursor:grabbing}
@@ -12,7 +12,9 @@
 .ezzbot-btn img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;border-radius:50%;display:block}
 .ezzbot-hd img.ezzbot-av{width:28px;height:28px;border-radius:50%;object-fit:cover;display:block;flex:0 0 auto}
 .ezzbot-btn[hidden]{display:none}
-@media(max-width:480px){.ezzbot-btn{inset-inline-end:16px;bottom:calc(3.7rem + 20px + env(safe-area-inset-bottom,0px))}}
+/* (١ يناير ٢٠٢٧، main) فوق شريط التثبيت: pwa.js بيحط ارتفاع الشريط في
+   --pwa-h، والزر بيقعد فوقه. لو الشريط مش موجود الارتفاع صفر. */
+@media(max-width:480px){.ezzbot-btn{inset-inline-end:16px;bottom:calc(var(--pwa-h,0px) + 3.7rem + 12px + env(safe-area-inset-bottom,0px))}}
 @media(min-width:481px){.ezzbot-btn{inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 
 /* ---------- لوحة البوت ---------- */
