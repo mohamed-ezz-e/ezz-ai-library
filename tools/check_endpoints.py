@@ -40,6 +40,11 @@ def main(root="."):
             p = os.path.join(base, f)
             if os.path.relpath(p, root) == FUNC:
                 continue
+            # (١ يناير ٢٠٢٧) كود الوركر المستقل سيرفر-سايد زي الـFunction بالظبط،
+            # ومش بيتقدّم للزائر كصفحة. القاعدة دي على **الصفحات المنشورة**،
+            # فالاستثناء هنا مش فتح باب: أي صفحة HTML فيها الرابط لسه بتفشل.
+            if os.path.relpath(p, root).startswith(os.path.join("workers", "")):
+                continue
             t = io.open(p, encoding="utf-8", errors="ignore").read()
             if BANNED.search(t):
                 fails.append("%s: فيه رابط worker مباشر — لازم يمر على /api/ask" % p)
