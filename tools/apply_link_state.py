@@ -14,7 +14,7 @@
 import json
 import sys
 
-STATES = ('works', 'down', 'blocked', 'recheck')
+STATES = ('works', 'down', 'blocked', 'recheck', 'manual')
 CAT = 'catalog/data/catalog.json'
 
 

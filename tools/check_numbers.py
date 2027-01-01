@@ -67,6 +67,7 @@ def check_internal(stats, problems):
     cat = stats.get('catalog') or {}
     if cat.get('records'):
         s2 = (cat.get('link_works', 0) + cat.get('link_review', 0) + cat.get('link_recheck', 0)
+              + cat.get('link_manual', 0)
               + cat.get('link_down', 0) + cat.get('link_no_url', 0))
         if s2 != cat['records']:
             problems.append('stats.json: مساحات الروابط مش مقفولة: %d ≠ records %d'

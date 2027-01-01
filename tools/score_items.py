@@ -42,7 +42,7 @@ AUTH_HIGH = ('جهة رسمية', 'جهة حكومية', 'جهة دولية', '�
 AUTH_MID = ('جامعة', 'مؤسسة', 'منظمة', 'مبادرة', 'مرجع', 'صحافة', 'بيانات')
 AUTH_LOW = ('منصة', 'أداة', 'دليل', 'مقرر', 'مكتبة', 'خدمة')
 COST_STATE_PTS = {'A': 20, 'B': 14, 'C': 10, 'D': 6, 'E': 4, 'F': 2, 'H': 0, 'U': None}
-LINK_PTS = {'works': 5, 'cert': 4, 'recheck': 3, 'review': 2, 'down': 0}
+LINK_PTS = {'works': 5, 'manual': 4, 'cert': 4, 'recheck': 3, 'review': 2, 'down': 0}
 
 
 def _days_since(date_str):

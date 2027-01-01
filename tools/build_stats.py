@@ -183,11 +183,13 @@ def main(root):
         "link_works": link.get('works', 0),
         "link_review": link.get('review', 0),
         "link_recheck": link.get('recheck', 0),
+        "link_manual": link.get('manual', 0),
         "link_down": link.get('down', 0),
         "links_measured": len(url_recs),
         "links_ok": link.get('works', 0),
         "links_cert": link.get('cert', 0),
         "links_recheck": link.get('recheck', 0),
+        "links_manual": link.get('manual', 0),
         "links_down": link.get('down', 0),
         "link_ok_ratio": (int(100.0 * link.get('works', 0) / len(url_recs)) if url_recs else 0),
         "link_no_url": len(cat_recs) - len(url_recs),
@@ -202,6 +204,7 @@ def main(root):
         "review_badges_basis": "كل السجلات (%d) — بادج على البطاقة" % len(cat_recs),
         "link_review_basis": "السجلات اللي ليها رابط خارجي (%d) — نتيجة فحص" % len(url_recs),
         "recheck_badges": link_all.get('recheck', 0),
+        "manual_badges": link_all.get('manual', 0),
         "down_badges": link_all.get('down', 0),
         "link_basis": ("الروابط الخارجية بس: %d سجل من %d رابطهم يبدأ بـhttp؛ و%d سجل رابطه داخلي أو بلا رابط، "
                        "فمش داخلين في أي نسبة روابط. "
@@ -271,11 +274,11 @@ def main(root):
     # رابط خارجي. لو ماقفلش، رقمين هيتناقضوا على الصفحة ومحدش هيعرف ليه.
     _c = out['catalog']
     _sum = (_c['link_works'] + _c['link_review'] + _c['link_recheck']
-            + _c['link_down'] + _c['link_no_url'])
+            + _c['link_manual'] + _c['link_down'] + _c['link_no_url'])
     if _sum != _c['records']:
-        sys.exit('ERROR: link buckets do not close: %d + %d + %d + %d + %d = %d, records = %d'
+        sys.exit('ERROR: link buckets do not close: %d + %d + %d + %d + %d + %d = %d, records = %d'
                  % (_c['link_works'], _c['link_review'], _c['link_recheck'],
-                    _c['link_down'], _c['link_no_url'], _sum, _c['records']))
+                    _c['link_manual'], _c['link_down'], _c['link_no_url'], _sum, _c['records']))
 
     out['reconcile'] = {
         "library_resources": len(lib_recs),

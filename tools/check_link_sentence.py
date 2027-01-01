@@ -18,11 +18,11 @@ import os
 import re
 import sys
 
-SHORT = ('works', 'review', 'recheck', 'down', 'no_url')
+SHORT = ('works', 'review', 'recheck', 'manual', 'down', 'no_url')
 BLOCK = re.compile(r'</(?:li|p|div)>', re.I)
 SKIP_DIRS = {'.git', 'node_modules', 'pagefind', 'tools'}
 KEYS = ('catalog.link_works', 'catalog.link_review', 'catalog.link_recheck',
-        'catalog.link_down', 'catalog.link_no_url')
+        'catalog.link_manual', 'catalog.link_down', 'catalog.link_no_url')
 
 
 def main(argv):
