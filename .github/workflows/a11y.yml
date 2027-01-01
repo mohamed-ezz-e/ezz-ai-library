@@ -44,37 +44,45 @@ jobs:
       # طريق chromedriver، ولو مش موجود بيرمي `spawn ... ENOENT` **قبل** ما
       # يكتب أي تقرير. جرّبته محليًا وطلع نفس الخطأ بالحرف. الخطوة دي بتجهّزه
       # على PATH، والخطوة اللي بعدها بقت تفشل بصوت عالي لو التقرير مش اتكتب.
-      - name: جهّز chromedriver (axe CLI محتاجه)
+      # (١ يناير ٢٠٢٧) سببين اتكشفوا بالتشغيل الحقيقي، والاتنين مش مخالفات وصول:
+      # ١) تعارض نسخة: `npm i -g chromedriver` جاب درايفر لكروم ١٥٤ والرنر شغال
+      #    كروم ١٥٩ → «session not created» قبل أي قياس.
+      # ٢) `--save /tmp/axe-report.json` بيتحل نسبة لمجلد الشغل، فبيدوّر على
+      #    `<repo>/tmp/axe-report.json` ويقول «Unable to save file!» — فالتقرير
+      #    عمره ما اتكتب، والحارس كان بيقول «فشل» من غير سبب.
+      # الحل: browser-driver-manager بيجيب الدرايفر المطابق للمتصفح اللي على
+      # الرنر، والتقرير بيتكتب في جذر المستودع بمسار نسبي.
+      - name: جهّز chromedriver المطابق للمتصفح
         run: |
           set -uo pipefail
-          npm i -g chromedriver >/dev/null 2>&1 || true
-          if command -v chromedriver >/dev/null 2>&1; then
-            echo "chromedriver: $(chromedriver --version | head -1)"
-          else
-            echo "::warning::chromedriver مش متاح — axe هيفشل قبل ما يكتب التقرير"
+          npx --yes browser-driver-manager install chrome || true
+          CD=$(ls -d "$HOME"/.browser-driver-manager/chromedriver/*/chromedriver-linux64/chromedriver 2>/dev/null | tail -1)
+          if [ -z "$CD" ]; then
+            echo "::error::مفيش chromedriver مطابق — axe هيفشل قبل ما يكتب التقرير"
+            exit 1
           fi
+          echo "CHROMEDRIVER=$CD" >> "$GITHUB_ENV"
+          echo "chromedriver: $("$CD" --version)"
 
       - name: axe-core على 4 صفحات
         run: |
           set -uo pipefail
-          rm -f /tmp/axe-report.json
+          rm -f axe-report.json
           npx --yes @axe-core/cli@4 \
-            --save /tmp/axe-report.json \
+            --chromedriver-path "$CHROMEDRIVER" \
+            --save axe-report.json \
             --tags wcag2a,wcag2aa \
             https://ezz-library.pages.dev/?nocount=1 \
             https://ezz-library.pages.dev/catalog/?nocount=1 \
             https://ezz-library.pages.dev/catalog/s/ai?nocount=1 \
             https://ezz-library.pages.dev/team?nocount=1 \
             || echo "axe CLI exit $? (التقرير هو الحكم)"
-          # (٣١ ديسمبر ٢٠٢٦) الحارس كان بيقول «فشل» والسبب الحقيقي إن axe
-          # ماكتبش تقرير أصلًا — الخطوة كانت بتبلع الخطأ بـ`|| echo` وتعدّي
-          # «نجاح»، واللي بعدها بيفشل على ملف مش موجود. الفشل ده فشل أداة،
-          # مش مخالفة وصول، ولازم يتقال بالنص بدل ما يتلبس على المخالفات.
-          if [ ! -s /tmp/axe-report.json ]; then
-            echo "::error::axe ماقدرش يكتب /tmp/axe-report.json — ده فشل أداة (متصفح/شبكة) مش مخالفة وصول. مفيش تقييم اتعمل."
+          # الفشل هنا لازم يتقال بالنص: فشل أداة (متصفح/شبكة) مش مخالفة وصول.
+          if [ ! -s axe-report.json ]; then
+            echo "::error::axe ماقدرش يكتب axe-report.json — ده فشل أداة (متصفح/شبكة) مش مخالفة وصول. مفيش تقييم اتعمل."
             exit 1
           fi
-          echo "تقرير axe: $(wc -c < /tmp/axe-report.json) بايت"
+          echo "تقرير axe: $(wc -c < axe-report.json) بايت"
 
       - name: اطبع المخالفات باسمها (مقروءة بدون توكن)
-        run: python3 tools/a11y_annotate.py /tmp/axe-report.json --limit 20
+        run: python3 tools/a11y_annotate.py axe-report.json --limit 20
