@@ -36,3 +36,6 @@ build-id.txt
 # متكومّتة، زي ما عملنا مع section-*.png.
 !/fb/cover-*.jpg
 !/fb/lib-*.jpg
+# (١ يناير ٢٠٢٧) صورة مسلَّمة يدويًا (تهنئة رأس السنة) — مسجّلة في
+# data/post_images.json كـsupplied، ولازم تكون في الريبو وإلا الصفحة والتليجرام ٤٠٤.
+!/fb/ny2027-greeting.jpg
