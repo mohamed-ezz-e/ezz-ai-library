@@ -335,8 +335,10 @@ def page(rid, v, sec_ar, sec_slug, related):
             _dom = re.sub(r'^https?://', '', _src).rstrip('/')
             if val:
                 val += ' — '
-            val += ('<a href="%s" target="_blank" rel="nofollow noopener">%s</a>'
-                    % (esc(_src), esc(_dom)))
+            # (١ يناير ٢٠٢٧) الرابط الطويل بيتقص في العرض، فالعنوان الكامل لازم
+            # يبقى في title كمان — القصّاصة لوحدها بتخفي آخر العنوان للأبد.
+            val += ('<a href="%s" title="%s" target="_blank" rel="nofollow noopener">%s</a>'
+                    % (esc(_src), esc(_src), esc(_dom)))
         return val
 
     if cost in ('free', 'free_partial', 'conditional'):

@@ -25,7 +25,7 @@
 <script src="../i18n.js?v=5d7b9332" defer></script>
 <link rel="stylesheet" href="../ezzbot.css?v=1c30d9a2">
 <script src="../ezzbot.js?v=15abc463" defer></script>
-<link rel="stylesheet" href="/soc.css?v=5eabb6e2"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/soc.css?v=04068ab3"><link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0A1A33">
 <!-- ezz-schema --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"البحث في خدمات الدليل Search & filters","description":"بحث وتصفية في خدمات دليل الخدمات اليومية.","url":"https://ezz-library.pages.dev/life/search","inLanguage":"ar","learningResourceType":"مورد تعليمي","publisher":{"@type":"Organization","name":"مكتبة عز للذكاء الاصطناعي","url":"https://ezz-library.pages.dev/"}}</script>
 <link rel="stylesheet" href="/readmode.css?v=863cae15"></head><body class="lib-life">
@@ -98,7 +98,7 @@ var q=document.getElementById("q"),fs=document.getElementById("fs"),fa=document.
 function render(){var t=(q.value||"").trim(),s=fs.value,a=fa.value;var r=S.filter(function(x){if(s&&x.sub!==s)return false;if(a&&x.aud.indexOf(a)<0)return false;if(!t)return true;var h=(x.n+" "+x.e+" "+x.d+" "+x.subar+" "+x.cat+" "+x.k+" "+x.aud.join(" ")).toLowerCase();var tk=t.toLowerCase().split(/\s+/).filter(Boolean);return tk.every(function(w){return h.indexOf(w)>=0;});});res.textContent="عدد النتائج: "+r.length;out.innerHTML=r.length?r.map(function(x){return '<article class="svc"><div class="svc-h"><h3>'+x.n+'</h3><span class="badge">'+x.subar+'</span></div><div class="ent">'+x.e+'</div><p class="dsc">'+x.d+'</p><a class="go" href="'+x.u+'" target="_blank" rel="noopener nofollow">فتح الموقع الرسمي</a></article>';}).join(""):'<div class="note">لا نتائج مطابقة. جرّب كلمة أعم، أو راجع المكتبات الفرعية من صفحة الدليل.</div>';}
 q.addEventListener("input",render);fs.addEventListener("change",render);fa.addEventListener("change",render);render();
 </script>
-<script src="../a11y.js?v=6436c32b" defer></script>
+<script src="../a11y.js?v=6a4d0721" defer></script>
 <script src="../count.js?v=d734c5bd" defer></script>
 <script src="../stats.js" defer></script>
 <script src="/pwa.js?v=6d990de2" defer></script>

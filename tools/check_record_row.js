@@ -25,6 +25,7 @@ const arg = (n, d) => { const i = argv.indexOf('--' + n); return i > -1 ? argv[i
 const BASE = (arg('base', 'https://ezz-library.pages.dev')).replace(/\/$/, '');
 const WIDTH = Number(arg('width', 390));
 const MAX_ROW = Number(arg('max-row', 31));       // السقف الحالي المقيس ٣٠٫٤px (الهدف ٢٨ — مش موصلين له)
+const SCROLL = Number(arg('scroll', 140));      // ننزل قبل ما نقيس التغطية
 const ALLOW_UNMEASURED = argv.includes('--allow-unmeasured');
 const MIN_COVER = Number(arg('min-cover', 2));   // أقل من كده تقريب بكسل مش تغطية
 const PAGES = (arg('pages', '/r/AI-0001.html,/r/AI-0002.html,/r/DEV-0048.html')).split(',').map(s => s.trim()).filter(Boolean);
@@ -119,7 +120,12 @@ const JS = `(() => {
       await S('Page.navigate', { url: url + (url.includes('?') ? '&' : '?') + 'nocount=1' });
       await Promise.race([loaded, sleep(15000)]);
     } catch (e) { unmeasured.push(`${pg} — فشل التحميل`); continue; }
-    await sleep(700);
+    // a11y.js بيحقن الشريط ومستمع التمرير بعد الـload — لو سكرولنا قبل كده
+    // الشريط ما بيختفيش، فنقيس تغطية مش موجودة وقت القراءة.
+    await sleep(2500);
+    // التغطية بتتقاس في الحالة اللي القارئ فيها فعلًا: بعد ما ينزل شوية.
+    await S('Runtime.evaluate', { expression: 'window.scrollTo(0,' + SCROLL + ')' });
+    await sleep(600);
     const r = await S('Runtime.evaluate', { expression: JS, returnByValue: true });
     let d = {};
     try { d = JSON.parse(r.result.value); } catch (e) { unmeasured.push(`${pg} — مفيش نتيجة`); continue; }

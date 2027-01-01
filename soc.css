@@ -164,6 +164,14 @@ body h3{font-size:var(--fs-16,1rem);line-height:var(--lh-snug,1.45)}
 body .lib .src,body .lib .note,body .lib .off,body .lib p,body .lib li,
 body .art p,body .art .txt,body .art li,
 body dl.facts,body dl.facts dd{font-size:var(--fs-16,1rem);line-height:var(--soc-lh-body,1.75)}
+/* (١ يناير ٢٠٢٧، main) رابط المصدر الطويل كان بيلفّ ٥ سطور وياكل الكارت.
+   سطر واحد بقصّاصة. min-width:0 ضروري: من غيره عمود الـgrid مش بيقدر يصغر
+   فالمحتوى بيدفع العمود ويخرج بره الكارت (اتشاف بالعين مش بالقياس).
+   unicode-bidi:plaintext بيخلي العنوان اللاتيني يتقص من آخره مش من أوله. */
+body dl.facts dd{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
+body dl.facts dd:has(a){white-space:normal;overflow:visible;text-overflow:clip}
+body dl.facts dd a{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .desc{overflow-wrap:anywhere}
 body .lib h1{font-size:var(--fs-24,1.5rem)}
 @media (min-width:900px){body .lib h1{font-size:var(--fs-32,2rem)}}
 body .lib h2{font-size:var(--fs-20,1.25rem);line-height:var(--lh-snug,1.45)}

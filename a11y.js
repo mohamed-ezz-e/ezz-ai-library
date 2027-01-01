@@ -22,6 +22,11 @@
     + '.a11y-panel[hidden]{display:none}'
     + '.a11y-panel button{min-height:44px;display:flex;align-items:center;background:#F3F5F9;border:1px solid #E1E6EE;border-radius:9px;padding:.5rem .7rem;font-size:.85rem;font-weight:700;color:#0F1C2E;cursor:pointer;text-align:start}'
     + '.a11y-panel button:hover{background:#E9EEF6}'
+    // (١ يناير ٢٠٢٧، main) الشريط الثابت كان قاعد على المحتوى اللي بيتقرأ. بيختفي
+    // مع النزول ويرجع مع الطلوع — نفس مكانه، بس مش فوق السطر اللي بتقراه.
+    + '.a11y{transition:transform .22s ease,opacity .22s ease}'
+    + '.a11y[data-hide="1"]{transform:translateY(130%);opacity:0;pointer-events:none}'
+    + '@media (prefers-reduced-motion:reduce){.a11y{transition:none}}'
     // على الشاشات الصغيرة الزر العايم كان بيغطي سطر من النص. بقى شريط رفيع
     // بعرض الشاشة في آخرها، والصفحة بتحجز مساحته فمفيش نص بيتخبى تحته.
     + '@media (max-width:480px){'
@@ -191,8 +196,25 @@
     toggle.addEventListener('click', function () {
       var open = panel.hasAttribute('hidden');
       if (open) { panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden', ''); }
+      box.removeAttribute('data-hide');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+
+    // (١ يناير ٢٠٢٧، main) يختفي مع النزول ويرجع مع الطلوع، ويفضل ظاهر عند أول
+    // الصفحة. لو اللوحة مفتوحة ما بيختفيش أبدًا.
+    var lastY = window.pageYOffset || 0, ticking = false;
+    function onScroll() {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.pageYOffset || 0, d = y - lastY;
+        if (!panel.hasAttribute('hidden')) { box.removeAttribute('data-hide'); }
+        else if (y < 80) { box.removeAttribute('data-hide'); }
+        else if (d > 6) { box.setAttribute('data-hide', '1'); }
+        else if (d < -6) { box.removeAttribute('data-hide'); }
+        lastY = y; ticking = false;
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
     box.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !panel.hasAttribute('hidden')) {
         panel.setAttribute('hidden', '');

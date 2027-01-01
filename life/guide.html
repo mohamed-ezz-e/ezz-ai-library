@@ -25,7 +25,7 @@
 <script src="../i18n.js?v=5d7b9332" defer></script>
 <link rel="stylesheet" href="../ezzbot.css?v=1c30d9a2">
 <script src="../ezzbot.js?v=15abc463" defer></script>
-<link rel="stylesheet" href="/soc.css?v=5eabb6e2"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/soc.css?v=04068ab3"><link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0A1A33">
 <!-- ezz-schema --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"المساعد الإرشادي Service guide","description":"مساعد إرشادي يوصلك للخدمة الرسمية المناسبة داخل دليل الخدمات.","url":"https://ezz-library.pages.dev/life/guide","inLanguage":"ar","learningResourceType":"مورد تعليمي","publisher":{"@type":"Organization","name":"مكتبة عز للذكاء الاصطناعي","url":"https://ezz-library.pages.dev/"}}</script>
 <link rel="stylesheet" href="/readmode.css?v=863cae15"></head><body class="lib-life">
@@ -98,7 +98,7 @@ var q=document.getElementById("q"),out=document.getElementById("out");
 function run(){var t=(q.value||"").trim();if(!t){out.innerHTML='<div class="note">اكتب كلمة أولًا.</div>';return;}var tk=t.toLowerCase().split(/\s+/).filter(Boolean);var r=G.filter(function(x){var h=(x.n+" "+x.e+" "+x.sub+" "+x.d+" "+x.k).toLowerCase();return tk.every(function(w){return h.indexOf(w)>=0;});});if(!r.length){out.innerHTML='<div class="note">مفيش خدمة متحقق منها في الدليل تطابق «'+t+'» لحد دلوقتي. ده مش معناه إن الخدمة مش موجودة — معناه إننا لسه ما تحققناش من مصدرها الرسمي. راجع المكتبات الفرعية أو ابحث باسم الجهة.</div>';return;}out.innerHTML=r.map(function(x){return '<article class="svc"><div class="svc-h"><h3>'+x.n+'</h3><span class="badge">'+x.sub+'</span></div><div class="ent">'+x.e+'</div><p class="dsc">'+x.d+'</p><div class="note">الخطوات والمستندات والرسوم تُقرأ من صفحة الجهة الرسمية؛ استخدم الرابط أدناه وتأكد من التفاصيل الحالية قبل أي إجراء.</div><a class="go" href="'+x.u+'" target="_blank" rel="noopener nofollow">فتح موقع الجهة الرسمية</a></article>';}).join("");}
 document.getElementById("go").addEventListener("click",run);q.addEventListener("keydown",function(e){if(e.key==="Enter")run();});
 </script>
-<script src="../a11y.js?v=6436c32b" defer></script>
+<script src="../a11y.js?v=6a4d0721" defer></script>
 <script src="../count.js?v=d734c5bd" defer></script>
 <script src="../stats.js" defer></script>
 <script src="/pwa.js?v=6d990de2" defer></script>

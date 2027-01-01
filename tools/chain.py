@@ -197,7 +197,7 @@ STEPS = [
     # الرابط مع الشريط على ٣ صفحات /r/ حقيقية. محتاجة كروم + node.
     # مشغّلة الآن على السقف ٣١px (الوضع الحالي ٣٠٫٤ — الهدف ٢٨).
     # مقفولة لحد ما /r/AI-0001 يتصلح: نص «الرابط الرسمي» لسه مغطي ٢٠٫٩px.
-    # شيل التعليق بعد الإصلاح: ['node', 'tools/check_record_row.js', '--allow-unmeasured'],
+    ['node', 'tools/check_record_row.js', '--allow-unmeasured'],
     # حارس الصفات: أي صفة بتقول حاجة (مش unknown) بلا source+evidence+checked = فشل.
     # اتختبر على التلات حالات: سليم 0 · فاسد 1 · مش قادر يقيس 3.
     ['python3', 'tools/check_attrs.py'],
