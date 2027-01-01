@@ -160783,8 +160783,8 @@
      "recheck_by": "2027-03-31",
      "review_level": "source_opened",
      "review_method": "automated",
-     "score": null,
-     "grade_ar": null,
+     "score": 73,
+     "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
        "earned": 22,
@@ -160792,14 +160792,14 @@
        "state": "scored"
       },
       "content": {
-       "earned": 16,
+       "earned": 20,
        "weight": 20,
        "state": "scored"
       },
       "free": {
-       "earned": 0,
+       "earned": 6,
        "weight": 20,
-       "state": "missing"
+       "state": "scored"
       },
       "arabic": {
        "earned": 10,
@@ -160817,10 +160817,8 @@
        "state": "scored"
       }
      },
-     "score_state": "not_computed",
-     "score_missing": [
-      "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ],
+     "score_state": "computed",
+     "score_missing": [],
      "reviewed_at": "2027-01-01",
      "evidence_checked": "2027-01-01",
      "evidence_url": "https://jenni.ai/pricing",
@@ -187879,7 +187877,43 @@
      "evidence_http": 200,
      "evidence_checked": "2026-12-30",
      "evidence_verdict": "متحقق",
-     "secn": 17
+     "secn": 17,
+     "score": 85,
+     "grade_ar": "جيد جدًا",
+     "score_parts": {
+      "reliability": {
+       "earned": 20,
+       "weight": 30,
+       "state": "scored"
+      },
+      "content": {
+       "earned": 20,
+       "weight": 20,
+       "state": "scored"
+      },
+      "free": {
+       "earned": 20,
+       "weight": 20,
+       "state": "scored"
+      },
+      "arabic": {
+       "earned": 10,
+       "weight": 15,
+       "state": "scored"
+      },
+      "license": {
+       "earned": 10,
+       "weight": 10,
+       "state": "scored"
+      },
+      "link_continuity": {
+       "earned": 5,
+       "weight": 5,
+       "state": "scored"
+      }
+     },
+     "score_state": "computed",
+     "score_missing": []
     }
    },
    "order": {
@@ -187944,7 +187978,43 @@
      "evidence_http": 200,
      "evidence_checked": "2027-01-01",
      "evidence_verdict": "متحقق",
-     "secn": 17
+     "secn": 17,
+     "score": 90,
+     "grade_ar": "ممتاز",
+     "score_parts": {
+      "reliability": {
+       "earned": 20,
+       "weight": 30,
+       "state": "scored"
+      },
+      "content": {
+       "earned": 20,
+       "weight": 20,
+       "state": "scored"
+      },
+      "free": {
+       "earned": 20,
+       "weight": 20,
+       "state": "scored"
+      },
+      "arabic": {
+       "earned": 15,
+       "weight": 15,
+       "state": "scored"
+      },
+      "license": {
+       "earned": 10,
+       "weight": 10,
+       "state": "scored"
+      },
+      "link_continuity": {
+       "earned": 5,
+       "weight": 5,
+       "state": "scored"
+      }
+     },
+     "score_state": "computed",
+     "score_missing": []
     }
    },
    "order": {

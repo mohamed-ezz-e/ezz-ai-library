@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-12-26T21:18:00+02:00",
  "source": "data/canonical.json (live, 1308 entries)",
- "count": 1428,
+ "count": 1430,
  "records": [
   {
    "id": "AI-0001",
@@ -5329,6 +5329,36 @@
    "checked": "2027-01-01"
   },
   {
+   "id": "BOOK-0136",
+   "file": "BOOK-0136.html",
+   "url": "https://ezz-library.pages.dev/r/BOOK-0136",
+   "section": "books",
+   "section_ar": "الكتب والمكتبات الرقمية والأبحاث العلمية",
+   "title": "ريدبك — أبحاث الاقتصاد والإدارة — مجاني بالكامل | مكتبة عز",
+   "descr": "ريدبك (RePEc) أكبر أرشيف ببليوغرافي مفتوح في الاقتصاد والإدارة: أكثر من ٥٫٦ مليون ورقة عمل ومقال وكتاب وفصل، بفهرس IDEAS للبحث والتصفح. الوصول المجاني",
+   "ld_type": "CreativeWork",
+   "has_price": true,
+   "has_url": true,
+   "has_en": true,
+   "has_desc": true,
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "BOOK-0137",
+   "file": "BOOK-0137.html",
+   "url": "https://ezz-library.pages.dev/r/BOOK-0137",
+   "section": "books",
+   "section_ar": "الكتب والمكتبات الرقمية والأبحاث العلمية",
+   "title": "المنصة الجزائرية للمجلات العلمية (ASJP) — مجاني بالكامل | مكتبة عز",
+   "descr": "المنصة الوطنية الجزائرية للمجلات العلمية (ASJP) التابعة لمركز CERIST: ٩٣٧ مجلة محكمة و٣٠٥٧٩١ مقال، بالعربي والفرنسي والإنجليزي، بواجهة عربية. الوصول",
+   "ld_type": "CreativeWork",
+   "has_price": true,
+   "has_url": true,
+   "has_en": true,
+   "has_desc": true,
+   "checked": "2027-01-01"
+  },
+  {
    "id": "BOOK-085",
    "file": "BOOK-085.html",
    "url": "https://ezz-library.pages.dev/r/BOOK-085",
@@ -5934,8 +5964,8 @@
    "url": "https://ezz-library.pages.dev/r/BOOK-90",
    "section": "books",
    "section_ar": "الكتب والمكتبات الرقمية والأبحاث العلمية",
-   "title": "جيني إيه آي — السعر غير مؤكد — راجع الموقع | مكتبة عز",
-   "descr": "كاتب أكاديمي ومساعد بحث للطلاب والباحثين: بيكتب ويراجع ويوثّق، وكل ادعاء مربوط بمصدره. السعر غير مؤكد — راجع الموقع، آخر فحص للرابط ١ يناير ٢٠٢٧.",
+   "title": "جيني إيه آي — مجاني بحدود | مكتبة عز",
+   "descr": "أداة كتابة أكاديمية: بتقترح صياغة وتراجع النص وتضيف الاقتباس والمرجع تلقائيًا لما الجملة تيجي من مصدر على الويب، وفيها رفع PDF ومراجعات وتشغيلات سير عمل",
    "ld_type": "SoftwareApplication",
    "has_price": false,
    "has_url": true,

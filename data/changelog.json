@@ -4,7 +4,7 @@
  "days": [
   {
    "date": "2027-01-01",
-   "count": 32,
+   "count": 34,
    "in_library": 0,
    "items": [
     {
@@ -48,6 +48,28 @@
      "sec": "ART",
      "secn": 24,
      "sub": "الثقافة والحضارة",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "BOOK-0136",
+     "name": "ريدبك — أبحاث الاقتصاد والإدارة",
+     "en": "RePEc / IDEAS",
+     "url": "https://ideas.repec.org/",
+     "sec": "BOOK",
+     "secn": 17,
+     "sub": "مصادر مكتبة الدراسات",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "BOOK-0137",
+     "name": "المنصة الجزائرية للمجلات العلمية (ASJP)",
+     "en": "Algerian Scientific Journal Platform (ASJP)",
+     "url": "https://asjp.cerist.dz/en",
+     "sec": "BOOK",
+     "secn": 17,
+     "sub": "مصادر مكتبة الدراسات",
      "cost": "مجاني",
      "lib": false
     },
@@ -114,28 +136,6 @@
      "sec": "DEV",
      "secn": 2,
      "sub": "هندسة وعلوم تطبيقية",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "DEV-130",
-     "name": "بدائل مفتوحة المصدر",
-     "en": "OpenSourceAlternative.to",
-     "url": "https://opensourcealternative.to/",
-     "sec": "DEV",
-     "secn": 2,
-     "sub": "أدوات مفتوحة المصدر",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "DEV-131",
-     "name": "فريش آر إس إس",
-     "en": "FreshRSS",
-     "url": "https://freshrss.org/",
-     "sec": "DEV",
-     "secn": 2,
-     "sub": "أدوات مفتوحة المصدر",
      "cost": "مجاني",
      "lib": false
     }

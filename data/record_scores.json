@@ -54,11 +54,11 @@
    "weight": 5
   }
  ],
- "records": 1428,
- "scored": 1426,
+ "records": 1430,
+ "scored": 1428,
  "unscored": 2,
  "bands": {
-  "90-100": 771,
+  "90-100": 773,
   "75-89": 549,
   "60-74": 105,
   "0-59": 1
@@ -1827,6 +1827,46 @@
   },
   {
    "id": "BOOK-0135",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "BOOK-0136",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "BOOK-0137",
    "score": 100,
    "points": 5,
    "possible": 5,
