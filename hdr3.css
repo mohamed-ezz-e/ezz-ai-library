@@ -79,3 +79,8 @@ form div[aria-hidden="true"][style*="9999px"]{
 
 /* patch ٢٩ ديسمبر — حد اللمس: زر الوضع الليلي 34→44×44 بدون تكبير الشريط. */
 .hdr .theme-btn{min-width:44px;min-height:44px;margin-block:-4px}
+
+/* patch ١ يناير ٢٠٢٧ — زر «المزيد» كان color:inherit فبياخد لون النص الغامق
+   على الشريط الكحلي: 1:1 على /catalog/index و/about و/search و/studies/ai.
+   نفس علاج .theme-btn. */
+body:not([data-page="home"]) .hdr .nav-more-btn{color:var(--c-ink-200)}

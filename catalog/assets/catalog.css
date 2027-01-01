@@ -203,7 +203,7 @@ ul.plain li{margin:var(--sp-1) 0}
 .rec-arch a{color:var(--c-info-700);font-weight:700}
 
 /* الترخيص غير المسجّل: وسم صريح، مش لون لوحده */
-.badge-license{border-color:var(--c-gold-600);color:var(--c-gold-600);margin-inline-start:var(--sp-2)}
+.badge-license{border-color:var(--c-gold-600);color:var(--text-gold);margin-inline-start:var(--sp-2)}
 
 /* المشاركة — أزرار العلامات الرسمية (44px) */
 .share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}

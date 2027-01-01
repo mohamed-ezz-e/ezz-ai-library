@@ -17,6 +17,7 @@
   navWhy: 'Why Ezz',
   navCompare: 'Compare',
   navOpps: 'Opportunities',
+  navClosing: 'Closing soon',
   navCatalog: 'Full catalog',
   navLaws: 'Laws',
   navEdu: 'Educational library',
@@ -125,7 +126,14 @@
     };
     _a11y(); setTimeout(_a11y, 300); setTimeout(_a11y, 1200);
     var btn = document.getElementById('langBtn');
-    if (btn) btn.textContent = en ? 'ع' : 'EN';
+    if (btn) {
+      // (١ يناير ٢٠٢٧) كان «ع» لوحده — بيطلع نقطة مش مقروءة على الموبايل.
+      // دلوقتي النص بيقول اللغة اللي هتروح لها بالنص الكامل.
+      btn.textContent = en ? 'عربي' : 'EN';
+      btn.setAttribute('aria-label', en ? 'التبديل إلى العربية' : 'Switch to English');
+      btn.setAttribute('title', en ? 'التبديل إلى العربية' : 'Switch to English');
+      btn.setAttribute('lang', en ? 'ar' : 'en');
+    }
   }
   function wire() {
     var btn = document.getElementById('langBtn');
