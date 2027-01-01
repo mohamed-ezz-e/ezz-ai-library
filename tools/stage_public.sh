@@ -55,4 +55,13 @@ if bad:
     print('FAIL: ملفات data/ مش في القايمة اتنسخت: %s' % bad[:5]); sys.exit(1)
 print('OK: مفيش ملف data/ خارج القايمة في مجلد النشر')
 PY
+
+# (١ يناير ٢٠٢٧) wrangler@3 مابيبنيش Functions من غير `pages_build_output_dir`
+# في wrangler.toml — والنشرة كانت بترفع أصول بس (GET /api/ask = ٤٠٤).
+cat > "$OUT/wrangler.toml" <<'TOML'
+name = "ezz-library"
+compatibility_date = "2027-01-01"
+pages_build_output_dir = "."
+TOML
+echo "wrangler.toml مكتوب في مجلد النشر"
 echo "staged: $(find "$OUT" -type f | wc -l) ملف · $(du -sh "$OUT" | cut -f1)"
