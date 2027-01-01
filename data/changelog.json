@@ -3,6 +3,145 @@
  "note": "كل يوم وعدد اللي اتضاف فيه؛ المصدر: data/canonical.json (حقل added).",
  "days": [
   {
+   "date": "2027-01-01",
+   "count": 17,
+   "in_library": 0,
+   "items": [
+    {
+     "id": "AI-244",
+     "name": "أي آي توب ميكس",
+     "en": "AiTopMix",
+     "url": "https://aitopmix.com/",
+     "sec": "AI",
+     "secn": 1,
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "BOOK-138",
+     "name": "مكتبة الكونجرس",
+     "en": "Library of Congress",
+     "url": "https://www.loc.gov/",
+     "sec": "BOOK",
+     "secn": 17,
+     "sub": "قواعد البيانات المفتوحة",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "BOOK-139",
+     "name": "الشبكة العالمية للرسائل الجامعية",
+     "en": "NDLTD",
+     "url": "https://ndltd.org/",
+     "sec": "BOOK",
+     "secn": 17,
+     "sub": "قواعد البيانات المفتوحة",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DEV-126",
+     "name": "أكتيف بيسز",
+     "en": "Activepieces",
+     "url": "https://www.activepieces.com/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "أدوات مفتوحة المصدر",
+     "cost": "مجاني جزئيًا",
+     "lib": false
+    },
+    {
+     "id": "DEV-127",
+     "name": "إس كيو لايت",
+     "en": "SQLite",
+     "url": "https://www.sqlite.org/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "قواعد البيانات وSQL",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DEV-128",
+     "name": "كيو جي آي إس",
+     "en": "QGIS",
+     "url": "https://qgis.org/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "هندسة وعلوم تطبيقية",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DEV-129",
+     "name": "أردوينو",
+     "en": "Arduino",
+     "url": "https://www.arduino.cc/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "هندسة وعلوم تطبيقية",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DEV-130",
+     "name": "بدائل مفتوحة المصدر",
+     "en": "OpenSourceAlternative.to",
+     "url": "https://opensourcealternative.to/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "أدوات مفتوحة المصدر",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "DEV-131",
+     "name": "فريش آر إس إس",
+     "en": "FreshRSS",
+     "url": "https://freshrss.org/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "أدوات مفتوحة المصدر",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "MEDIA-63",
+     "name": "كريتا",
+     "en": "Krita",
+     "url": "https://krita.org/en/",
+     "sec": "MEDIA",
+     "secn": 19,
+     "sub": "تحرير الصور وبدائل فوتوشوب",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "MEDIA-64",
+     "name": "إنكسكيب",
+     "en": "Inkscape",
+     "url": "https://inkscape.org/",
+     "sec": "MEDIA",
+     "secn": 19,
+     "sub": "تحرير الصور وبدائل فوتوشوب",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "MEDIA-65",
+     "name": "ويكيميديا كومنز",
+     "en": "Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/Main_Page",
+     "sec": "MEDIA",
+     "secn": 19,
+     "sub": "التصوير والصور المجانية",
+     "cost": "مجاني",
+     "lib": false
+    }
+   ]
+  },
+  {
    "date": "2026-12-31",
    "count": 20,
    "in_library": 0,
@@ -1398,68 +1537,6 @@
      "secn": 3,
      "sub": "مصادر مكتبة الدراسات",
      "cost": "مجاني",
-     "lib": true
-    }
-   ]
-  },
-  {
-   "date": "2026-12-18",
-   "count": 5,
-   "in_library": 4,
-   "items": [
-    {
-     "id": "AI-0108",
-     "name": "كوبي موم",
-     "en": "copy.mom",
-     "url": "https://copy.mom/",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "هندسة الأوامر",
-     "cost": "مجاني جزئيًا",
-     "lib": true
-    },
-    {
-     "id": "AI-0109",
-     "name": "فوكال ريموفر",
-     "en": "Vocal Remover",
-     "url": "https://vocalremover.org/",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "تحويل النص إلى صوت",
-     "cost": "مجاني",
-     "lib": true
-    },
-    {
-     "id": "BOOK-0084",
-     "name": "مستودع الرسائل الهندية",
-     "en": "Shodhganga (INFLIBNET)",
-     "url": "https://shodhganga.inflibnet.ac.in",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "DEV-0103",
-     "name": "كاد كرافت",
-     "en": "CADCraft",
-     "url": "https://cadcraft.org/",
-     "sec": "DEV",
-     "secn": 2,
-     "sub": "هندسة وعلوم تطبيقية",
-     "cost": "مجاني",
-     "lib": true
-    },
-    {
-     "id": "JOB-0013",
-     "name": "لوب سي في",
-     "en": "LoopCV",
-     "url": "https://www.loopcv.pro/",
-     "sec": "JOB",
-     "secn": 9,
-     "sub": "الوظائف",
-     "cost": "مجاني جزئيًا",
      "lib": true
     }
    ]

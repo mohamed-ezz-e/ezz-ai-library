@@ -3,10 +3,10 @@
   "title": "المكتبة الإلكترونية الشاملة — الفهرس الشامل",
   "subtitle": "المعرفة · التعليم · التدريب · المنح · الوظائف · القانون · الاستثمار",
   "version": "1.0",
-  "built": "2026-12-31",
+  "built": "2027-01-01",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-  "total": 1396,
-  "verified": 11,
+  "total": 1413,
+  "verified": 28,
   "checked": 125,
   "sections_live": 27,
   "sections_partial": 0,
@@ -293,8 +293,8 @@
    "chapters": [
     4
    ],
-   "count": 235,
-   "verified": 0,
+   "count": 236,
+   "verified": 1,
    "checked": 19,
    "cert_warn": 0,
    "pending": 1,
@@ -311,8 +311,8 @@
    "chapters": [
     5
    ],
-   "count": 123,
-   "verified": 0,
+   "count": 129,
+   "verified": 6,
    "checked": 5,
    "cert_warn": 0,
    "pending": 2,
@@ -583,8 +583,8 @@
    "chapters": [
     21
    ],
-   "count": 124,
-   "verified": 0,
+   "count": 126,
+   "verified": 2,
    "checked": 26,
    "cert_warn": 0,
    "pending": 3,
@@ -619,8 +619,8 @@
    "chapters": [
     23
    ],
-   "count": 68,
-   "verified": 0,
+   "count": 74,
+   "verified": 6,
    "checked": 2,
    "cert_warn": 0,
    "pending": 4,
@@ -638,8 +638,8 @@
     24,
     26
    ],
-   "count": 53,
-   "verified": 1,
+   "count": 55,
+   "verified": 3,
    "checked": 17,
    "cert_warn": 0,
    "pending": 0,
@@ -113561,6 +113561,1617 @@
    },
    "score_state": "not_computed",
    "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "MEDIA",
+   "sub": "تحرير الصور وبدائل فوتوشوب",
+   "name": "كريتا",
+   "en": "Krita",
+   "desc": "برنامج رسم وتحرير صور رقمي مجاني ومفتوح المصدر، بديل فوتوشوب للرسم والرسوم التوضيحية.",
+   "url": "https://krita.org/en/",
+   "type": "برنامج",
+   "license": "GPL",
+   "license_note": "GPL v3 حسب صفحة ترخيص كريتا — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Krita | Digital Painting. Creative Freedom.»",
+   "evidence_url": "https://krita.org/en/about/license/",
+   "evidence_title": "License | Krita",
+   "evidence_excerpt": "Krita is licensed under the GNU General Public License (GPL), version 3 … You are free to use Krita for any purpose, including the creation of commercial work.",
+   "cost_source": "https://krita.org/en/about/license/",
+   "cost_reason": "صفحة الترخيص الرسمية: البرنامج مجاني بالكامل تحت GPL",
+   "cost_evidence": "Krita is licensed under the GNU General Public License (GPL), version 3 — free to use for any purpose",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://krita.org/en/about/license/",
+    "evidence_excerpt": "Krita is licensed under the GNU General Public License (GPL), version 3 … You are free to use Krita for any purpose, including the creation of commercial work."
+   },
+   "source_url": "https://krita.org/en/",
+   "id": "MEDIA-63",
+   "secn": 19,
+   "tags": [
+    "تحرير الصور وبدائل فوتوشوب",
+    "برنامج",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "MEDIA",
+   "sub": "تحرير الصور وبدائل فوتوشوب",
+   "name": "إنكسكيب",
+   "en": "Inkscape",
+   "desc": "محرر رسوم متجهة SVG مجاني ومفتوح المصدر للشعارات والرسوم التوضيحية والمخططات.",
+   "url": "https://inkscape.org/",
+   "type": "برنامج",
+   "license": "external-link",
+   "license_note": "مفتوح المصدر (الترخيص على صفحة المشروع) — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Inkscape - Draw Freely.»",
+   "evidence_url": "https://inkscape.org/about/",
+   "evidence_title": "About | Inkscape",
+   "evidence_excerpt": "Inkscape is a Free and open source vector graphics editor for GNU/Linux, Windows and macOS.",
+   "cost_source": "https://inkscape.org/about/",
+   "cost_reason": "صفحة التعريف الرسمية: محرر مجاني ومفتوح المصدر",
+   "cost_evidence": "Inkscape is a Free and open source vector graphics editor for GNU/Linux, Windows and macOS",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://inkscape.org/about/",
+    "evidence_excerpt": "Inkscape is a Free and open source vector graphics editor for GNU/Linux, Windows and macOS."
+   },
+   "source_url": "https://inkscape.org/",
+   "id": "MEDIA-64",
+   "secn": 19,
+   "tags": [
+    "تحرير الصور وبدائل فوتوشوب",
+    "برنامج",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "MEDIA",
+   "sub": "التصوير والصور المجانية",
+   "name": "ويكيميديا كومنز",
+   "en": "Wikimedia Commons",
+   "desc": "مستودع صور ومقاطع صوت وفيديو بالملايين بتراخيص حرة أو ملك عام، للاستخدام في التصميم والمحتوى.",
+   "url": "https://commons.wikimedia.org/wiki/Main_Page",
+   "type": "مكتبة أصول",
+   "license": "cc",
+   "license_note": "كل ملف برخصته الحرة (مشاع إبداعي/ملك عام) حسب صفحة الملف — بنربط ومش بنستضيف",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Wikimedia Commons»",
+   "evidence_url": "https://commons.wikimedia.org/wiki/Commons:Welcome",
+   "evidence_title": "Commons:Welcome - Wikimedia Commons",
+   "evidence_excerpt": "Wikimedia Commons is a media file repository making available public domain and freely licensed educational media content (images, sound and video clips) to everyone.",
+   "cost_source": "https://commons.wikimedia.org/wiki/Commons:Welcome",
+   "cost_reason": "صفحة الترحيب الرسمية: المحتوى ملك عام أو بتراخيص حرة",
+   "cost_evidence": "media file repository making available public domain and freely licensed educational media content",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://commons.wikimedia.org/wiki/Commons:Welcome",
+    "evidence_excerpt": "Wikimedia Commons is a media file repository making available public domain and freely licensed educational media content (images, sound and video clips) to everyone."
+   },
+   "source_url": "https://commons.wikimedia.org/wiki/Main_Page",
+   "id": "MEDIA-65",
+   "secn": 19,
+   "tags": [
+    "التصوير والصور المجانية",
+    "مكتبة أصول",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "MEDIA",
+   "sub": "الشعارات والهوية البصرية",
+   "name": "مستودع SVG",
+   "en": "SVG Repo",
+   "desc": "فهرس أيقونات ورسوم SVG بتراخيص مفتوحة، للبحث والتحميل والتحرير.",
+   "url": "https://www.svgrepo.com/",
+   "type": "مكتبة أصول",
+   "license": "mixed",
+   "license_note": "أيقونات بتراخيص مفتوحة متنوعة (CC0/MIT وغيرها) حسب صفحة الترخيص — بنربط ومش بنستضيف",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «SVG Repo - Free SVG Vectors and Icons»",
+   "evidence_url": "https://www.svgrepo.com/page/licensing/",
+   "evidence_title": "Licensing - SVG Repo",
+   "evidence_excerpt": "SVG Repo is an open catalogue of icons, vectors, and clip art. Our bots collect and index SVG icons from various known sources of openly licensed content.",
+   "cost_source": "https://www.svgrepo.com/page/licensing/",
+   "cost_reason": "صفحة الترخيص الرسمية: الفهرس مفتوح ومحتواه بتراخيص مفتوحة",
+   "cost_evidence": "open catalogue of icons, vectors, and clip art … from various known sources of openly licensed content",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://www.svgrepo.com/page/licensing/",
+    "evidence_excerpt": "SVG Repo is an open catalogue of icons, vectors, and clip art. Our bots collect and index SVG icons from various known sources of openly licensed content."
+   },
+   "source_url": "https://www.svgrepo.com/",
+   "id": "MEDIA-66",
+   "secn": 19,
+   "tags": [
+    "الشعارات والهوية البصرية",
+    "مكتبة أصول",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "MEDIA",
+   "sub": "الشعارات والهوية البصرية",
+   "name": "لوسيد",
+   "en": "Lucide",
+   "desc": "مكتبة أيقونات مفتوحة المصدر للواجهات والمواقع، قابلة للتخصيص والتلوين.",
+   "url": "https://lucide.dev/",
+   "type": "مكتبة أصول",
+   "license": "ISC",
+   "license_note": "رخصة ISC حسب صفحة الرخصة — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Lucide»",
+   "evidence_url": "https://lucide.dev/license",
+   "evidence_title": "License – Lucide",
+   "evidence_excerpt": "ISC License … Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.",
+   "cost_source": "https://lucide.dev/license",
+   "cost_reason": "صفحة الرخصة الرسمية: استخدام وتوزيع مجاني بلا رسوم",
+   "cost_evidence": "Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://lucide.dev/license",
+    "evidence_excerpt": "ISC License … Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted."
+   },
+   "source_url": "https://lucide.dev/",
+   "id": "MEDIA-67",
+   "secn": 19,
+   "tags": [
+    "الشعارات والهوية البصرية",
+    "مكتبة أصول",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "PROD",
+   "sub": "أدوات PDF وتحويل الملفات",
+   "name": "أدوات PDF24",
+   "en": "PDF24 Tools",
+   "desc": "أدوات PDF مجانية عبر المتصفح والبرنامج المكتبي: تحويل وضغط ودمج وتوقيع.",
+   "url": "https://www.pdf24.org/en/",
+   "type": "أدوات",
+   "license": "proprietary-free",
+   "license_note": "أدوات مجانية مغلقة المصدر من geek software GmbH — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Solutions for all PDF problems - Free - PDF24»",
+   "evidence_url": "https://www.pdf24.org/en/faq/",
+   "evidence_title": "Questions and answers about the PDF24 Tools - PDF24",
+   "evidence_excerpt": "Find out how PDF24 protects your files, why the tools are free, how to use them on Mac, Linux or a smartphone and how to work offline with PDF24 Creator.",
+   "cost_source": "https://www.pdf24.org/en/faq/",
+   "cost_reason": "صفحة الأسئلة الرسمية تشرح إن الأدوات مجانية",
+   "cost_evidence": "why the tools are free, how to use them on Mac, Linux or a smartphone",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://www.pdf24.org/en/faq/",
+    "evidence_excerpt": "Find out how PDF24 protects your files, why the tools are free, how to use them on Mac, Linux or a smartphone and how to work offline with PDF24 Creator."
+   },
+   "source_url": "https://www.pdf24.org/en/",
+   "id": "PROD-53",
+   "secn": 20,
+   "tags": [
+    "أدوات PDF وتحويل الملفات",
+    "أدوات",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "PROD",
+   "sub": "أدوات PDF وتحويل الملفات",
+   "name": "بي دي إف سام بيسك",
+   "en": "PDFsam Basic",
+   "desc": "برنامج مجاني ومفتوح المصدر لتقسيم ودمج ملفات PDF على ويندوز وماك ولينكس.",
+   "url": "https://pdfsam.org/",
+   "type": "برنامج",
+   "license": "external-link",
+   "license_note": "مفتوح المصدر (الترخيص على صفحة المشروع) — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Split and merge PDF files. Free and open source - PDFsam»",
+   "evidence_url": "https://pdfsam.org/download-pdfsam-basic/",
+   "evidence_title": "Download the free and open source PDFsam Basic - PDFsam",
+   "evidence_excerpt": "The open source software to split, merge and rotate PDF files … free and open source, at home or at work.",
+   "cost_source": "https://pdfsam.org/download-pdfsam-basic/",
+   "cost_reason": "صفحة التحميل الرسمية: النسخة الأساسية مجانية ومفتوحة المصدر",
+   "cost_evidence": "Download the free and open source PDFsam Basic",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://pdfsam.org/download-pdfsam-basic/",
+    "evidence_excerpt": "The open source software to split, merge and rotate PDF files … free and open source, at home or at work."
+   },
+   "source_url": "https://pdfsam.org/",
+   "id": "PROD-54",
+   "secn": 20,
+   "tags": [
+    "أدوات PDF وتحويل الملفات",
+    "برنامج",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "MEDIA",
+   "sub": "المونتاج",
+   "name": "فري ساوند",
+   "en": "Freesound",
+   "desc": "مكتبة مؤثرات صوتية ومقاطع مجانية بتراخيص مشاع إبداعي، للفيديو والبودكاست.",
+   "url": "https://freesound.org/",
+   "type": "مكتبة أصول",
+   "license": "cc",
+   "license_note": "كل مقطع برخصته من مشاع إبداعي حسب صفحة المقطع — بنربط ومش بنستضيف",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Freesound»",
+   "evidence_url": "https://freesound.org/help/faq/",
+   "evidence_title": "Freesound - Help - Frequently Asked Questions",
+   "evidence_excerpt": "Freesound aims to create a huge collaborative database of audio … released under Creative Commons licenses that allow their reuse.",
+   "cost_source": "https://freesound.org/help/faq/",
+   "cost_reason": "صفحة الأسئلة الرسمية: قاعدة أصوات بمشاع إبداعي والتحميل مجاني",
+   "cost_evidence": "collaborative database of Creative Commons Licensed sounds. Browse, download and share sounds",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://freesound.org/help/faq/",
+    "evidence_excerpt": "Freesound aims to create a huge collaborative database of audio … released under Creative Commons licenses that allow their reuse."
+   },
+   "source_url": "https://freesound.org/",
+   "id": "MEDIA-68",
+   "secn": 19,
+   "tags": [
+    "المونتاج",
+    "مكتبة أصول",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free_partial",
+   "cost_ar": "مجاني جزئيًا",
+   "cost_class": "free_partial",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "DEV",
+   "sub": "أدوات مفتوحة المصدر",
+   "name": "أكتيف بيسز",
+   "en": "Activepieces",
+   "desc": "منصة أتمتة مفتوحة المصدر بخطة مجانية دائمة: ألف كريديت شهريًا و٥ مستخدمين.",
+   "url": "https://www.activepieces.com/",
+   "type": "منصة أتمتة",
+   "license": "external-link",
+   "license_note": "نسخة مفتوحة المصدر بخطة سحابية مجانية — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Activepieces»",
+   "evidence_url": "https://www.activepieces.com/pricing",
+   "evidence_title": "Pricing | Activepieces",
+   "evidence_excerpt": "Free — For getting started — $0 — Free forever, no card. 1,000 credits a month, unlimited flows, up to 5 users.",
+   "cost_source": "https://www.activepieces.com/pricing",
+   "cost_reason": "صفحة الأسعار الرسمية: خطة مجانية دائمة بألف كريديت شهريًا",
+   "cost_evidence": "Free forever, no card. 1,000 credits a month, unlimited flows, up to 5 users",
+   "free_facts": {
+    "free": "١٠٠٠ كريديت شهريًا · ٥ مستخدمين",
+    "comm": true,
+    "src": "https://www.activepieces.com/pricing",
+    "checked": "2027-01-01"
+   },
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://www.activepieces.com/pricing",
+    "evidence_excerpt": "Free — For getting started — $0 — Free forever, no card. 1,000 credits a month, unlimited flows, up to 5 users."
+   },
+   "source_url": "https://www.activepieces.com/",
+   "id": "DEV-126",
+   "secn": 2,
+   "tags": [
+    "أدوات مفتوحة المصدر",
+    "منصة أتمتة",
+    "مجاني جزئيًا"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "DEV",
+   "sub": "قواعد البيانات وSQL",
+   "name": "إس كيو لايت",
+   "en": "SQLite",
+   "desc": "قاعدة بيانات خفيفة في الملك العام، تُدمج في التطبيقات وتعمل بلا خادم.",
+   "url": "https://www.sqlite.org/",
+   "type": "برنامج",
+   "license": "public-domain",
+   "license_note": "الكود والتوثيق في الملك العام حسب صفحة حقوق النشر — بنربط ومش بنستضيف",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «SQLite Home Page»",
+   "evidence_url": "https://www.sqlite.org/copyright.html",
+   "evidence_title": "SQLite Copyright",
+   "evidence_excerpt": "SQLite Is Public Domain — All of the code and documentation in SQLite has been dedicated to the public domain by the authors.",
+   "cost_source": "https://www.sqlite.org/copyright.html",
+   "cost_reason": "صفحة حقوق النشر الرسمية: الكود والتوثيق ملك عام",
+   "cost_evidence": "SQLite is in the Public Domain — all of the code and documentation dedicated to the public domain",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://www.sqlite.org/copyright.html",
+    "evidence_excerpt": "SQLite Is Public Domain — All of the code and documentation in SQLite has been dedicated to the public domain by the authors."
+   },
+   "source_url": "https://www.sqlite.org/",
+   "id": "DEV-127",
+   "secn": 2,
+   "tags": [
+    "قواعد البيانات وSQL",
+    "برنامج",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "DEV",
+   "sub": "هندسة وعلوم تطبيقية",
+   "name": "كيو جي آي إس",
+   "en": "QGIS",
+   "desc": "نظام معلومات جغرافي مجاني ومفتوح المصدر لإنشاء الخرائط وتحليل البيانات المكانية.",
+   "url": "https://qgis.org/",
+   "type": "برنامج",
+   "license": "external-link",
+   "license_note": "مفتوح المصدر (الترخيص على صفحة المشروع) — بنربط ومش بنستضيف",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Spatial without Compromise · QGIS»",
+   "evidence_url": "https://qgis.org/en/site/about/index.html",
+   "evidence_title": "Spatial without Compromise · QGIS",
+   "evidence_excerpt": "Free and Open Source — Spatial visualization and decision-making tools for everyone. Available on Windows, Mac, Linux.",
+   "cost_source": "https://qgis.org/en/site/about/index.html",
+   "cost_reason": "صفحة التعريف الرسمية: مجاني ومفتوح المصدر",
+   "cost_evidence": "Free and Open Source — Spatial visualization and decision-making tools for everyone",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://qgis.org/en/site/about/index.html",
+    "evidence_excerpt": "Free and Open Source — Spatial visualization and decision-making tools for everyone. Available on Windows, Mac, Linux."
+   },
+   "source_url": "https://qgis.org/",
+   "id": "DEV-128",
+   "secn": 2,
+   "tags": [
+    "هندسة وعلوم تطبيقية",
+    "برنامج",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "DEV",
+   "sub": "هندسة وعلوم تطبيقية",
+   "name": "أردوينو",
+   "en": "Arduino",
+   "desc": "منصة إلكترونيات مفتوحة المصدر: لوحات وبيئة تطوير مجانية لتعلم البرمجة والروبوتات.",
+   "url": "https://www.arduino.cc/",
+   "type": "منصة تعلم",
+   "license": "external-link",
+   "license_note": "بيئة التطوير والأكواد مفتوحة المصدر — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Arduino: Open-Source Boards, Software and Kits for Makers»",
+   "evidence_url": "https://www.arduino.cc/en/about",
+   "evidence_title": "About Arduino: Open-Source Mission, Team and History",
+   "evidence_excerpt": "Arduino designs, manufactures, and supports electronic devices and software, allowing people around the world to easily access advanced technologies.",
+   "cost_source": "https://www.arduino.cc/en/about",
+   "cost_reason": "صفحة التعريف الرسمية: منصة مفتوحة المصدر وبيئة التطوير مجانية",
+   "cost_evidence": "Arduino is an open-source electronics platform based on easy-to-use hardware and software",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://www.arduino.cc/en/about",
+    "evidence_excerpt": "Arduino designs, manufactures, and supports electronic devices and software, allowing people around the world to easily access advanced technologies."
+   },
+   "source_url": "https://www.arduino.cc/",
+   "id": "DEV-129",
+   "secn": 2,
+   "tags": [
+    "هندسة وعلوم تطبيقية",
+    "منصة تعلم",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "us",
+   "country_ar": "الولايات المتحدة",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "BOOK",
+   "sub": "قواعد البيانات المفتوحة",
+   "name": "مكتبة الكونجرس",
+   "en": "Library of Congress",
+   "desc": "أكبر مكتبة في العالم: ملايين الكتب والصور والخرائط والتسجيلات، وكثير منها متاح رقميًا مجانًا.",
+   "url": "https://www.loc.gov/",
+   "type": "مكتبة رقمية",
+   "license": "external-link",
+   "license_note": "مواد بلا قيود حقوق في معظم المجموعات الرقمية، وكل مادة بشروطها — بنربط ومش بنستضيف",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Home | Library of Congress»",
+   "evidence_url": "https://www.loc.gov/about/",
+   "evidence_title": "About the Library of Congress | Library of Congress",
+   "evidence_excerpt": "The Library of Congress is the largest library in the world, with millions of books, films and video, audio recordings, photographs, newspapers, maps and manuscripts in its collections.",
+   "cost_source": "https://www.loc.gov/about/",
+   "cost_reason": "صفحة التعريف الرسمية: مكتبة عامة ومجموعاتها الرقمية متاحة للجمهور",
+   "cost_evidence": "largest library in the world, with millions of books, films and video, audio recordings, photographs, maps and manuscripts",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://www.loc.gov/about/",
+    "evidence_excerpt": "The Library of Congress is the largest library in the world, with millions of books, films and video, audio recordings, photographs, newspapers, maps and manuscripts in its collections."
+   },
+   "source_url": "https://www.loc.gov/",
+   "id": "BOOK-138",
+   "secn": 17,
+   "tags": [
+    "قواعد البيانات المفتوحة",
+    "مكتبة رقمية",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "BOOK",
+   "sub": "قواعد البيانات المفتوحة",
+   "name": "الشبكة العالمية للرسائل الجامعية",
+   "en": "NDLTD",
+   "desc": "شبكة عالمية للرسائل الجامعية: بحث موحد في ملايين الأطروحات مفتوحة الوصول.",
+   "url": "https://ndltd.org/",
+   "type": "قاعدة بيانات",
+   "license": "external-link",
+   "license_note": "فهرس يعيد التوجيه لصفحات الجامعات المصدر — بنربط ومش بنستضيف",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Networked Digital Library of Theses and Dissertations»",
+   "evidence_url": "https://ndltd.org/thesis-resources/faqs/",
+   "evidence_title": "FAQs - Networked Digital Library of Theses and Dissertations",
+   "evidence_excerpt": "NDLTD is an open-access organization dedicated to the free dissemination of research.",
+   "cost_source": "https://ndltd.org/thesis-resources/faqs/",
+   "cost_reason": "محرك البحث الرسمي للشبكة: بحث مجاني في الرسائل الجامعية",
+   "cost_evidence": "NDLTD is an open-access organization dedicated to the free dissemination of research",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://ndltd.org/thesis-resources/faqs/",
+    "evidence_excerpt": "NDLTD is an open-access organization dedicated to the free dissemination of research."
+   },
+   "source_url": "https://ndltd.org/",
+   "id": "BOOK-139",
+   "secn": 17,
+   "tags": [
+    "قواعد البيانات المفتوحة",
+    "قاعدة بيانات",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 26,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "DEV",
+   "sub": "أدوات مفتوحة المصدر",
+   "name": "بدائل مفتوحة المصدر",
+   "en": "OpenSourceAlternative.to",
+   "desc": "دليل بدائل مفتوحة المصدر للبرامج المدفوعة، بمقارنة وتصنيف.",
+   "url": "https://opensourcealternative.to/",
+   "type": "دليل",
+   "license": "external-link",
+   "license_note": "دليل روابط لمواقع المشروعات — بنربط ومش بنستضيف",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Open Source Alternatives To Proprietary Software»",
+   "evidence_url": "https://opensourcealternative.to/about",
+   "evidence_title": "About Us - OpenSourceAlternativeTo",
+   "evidence_excerpt": "Our directory is built to help individuals and businesses discover high-quality open-source software that meets their needs without the constraints of vendor lock-ins, costly licenses, or hidden features.",
+   "cost_source": "https://opensourcealternative.to/about",
+   "cost_reason": "صفحة التعريف الرسمية: دليل مجاني للبرامج مفتوحة المصدر",
+   "cost_evidence": "discover high-quality open-source software without the constraints of vendor lock-ins, costly licenses",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://opensourcealternative.to/about",
+    "evidence_excerpt": "Our directory is built to help individuals and businesses discover high-quality open-source software that meets their needs without the constraints of vendor lock-ins, costly licenses, or hidden features."
+   },
+   "source_url": "https://opensourcealternative.to/",
+   "id": "DEV-130",
+   "secn": 2,
+   "tags": [
+    "أدوات مفتوحة المصدر",
+    "دليل",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 12,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "AI",
+   "sub": "أدوات ومساعدات عامة",
+   "name": "أي آي توب ميكس",
+   "en": "AiTopMix",
+   "desc": "دليل مستقل لأدوات الذكاء الاصطناعي مع مراجعة الأسعار وحدود الخطة المجانية لكل أداة.",
+   "url": "https://aitopmix.com/",
+   "type": "دليل",
+   "license": "external-link",
+   "license_note": "دليل مستقل يراجع أدوات غيره — بنربط ومش بنستضيف",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Best AI Tools 2026 — Free Tools, Reviews & Real Pricing»",
+   "evidence_url": "https://aitopmix.com/about/",
+   "evidence_title": "About AiTopMix",
+   "evidence_excerpt": "AiTopMix is an independent directory of 614 AI tools in 10 categories. Every price and free-tier limit is checked against the tool’s own pricing page.",
+   "cost_source": "https://aitopmix.com/about",
+   "cost_reason": "صفحة التعريف الرسمية: الدليل مجاني ويراجع حدود المجاني لكل أداة",
+   "cost_evidence": "independent directory of 614 AI tools — every price and free-tier limit is checked against the tool’s own pricing page",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://aitopmix.com/about/",
+    "evidence_excerpt": "AiTopMix is an independent directory of 614 AI tools in 10 categories. Every price and free-tier limit is checked against the tool’s own pricing page."
+   },
+   "source_url": "https://aitopmix.com/",
+   "id": "AI-244",
+   "secn": 1,
+   "tags": [
+    "أدوات ومساعدات عامة",
+    "دليل",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "sec": "DEV",
+   "sub": "أدوات مفتوحة المصدر",
+   "name": "فريش آر إس إس",
+   "en": "FreshRSS",
+   "desc": "قارئ تغذيات RSS/Atom مجاني ومفتوح المصدر تستضيفه على خادمك، خفيف وقابل للتخصيص.",
+   "url": "https://freshrss.org/",
+   "type": "برنامج",
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_url": "https://freshrss.org/index.html",
+   "evidence_title": "FreshRSS, a free, self-hostable feeds aggregator",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "evidence_excerpt": "A free, self-hostable feed aggregator. FreshRSS is a self-hosted RSS and Atom feed aggregator. It is lightweight, easy to work with, powerful, and customizable.",
+   "source_url": "https://freshrss.org/",
+   "license": "external-link",
+   "license_note": "مفتوح المصدر (الترخيص على صفحة المشروع) — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «FreshRSS, a free, self-hostable feeds aggregator»",
+   "cost_source": "https://freshrss.org/index.html",
+   "cost_checked": "2027-01-01",
+   "cost_reason": "صفحة المشروع الرسمية: مجاني وقابل للاستضافة الذاتية",
+   "cost_evidence": "A free, self-hostable feed aggregator",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://freshrss.org/index.html",
+    "evidence_excerpt": "A free, self-hostable feed aggregator."
+   },
+   "id": "DEV-131",
+   "secn": 2,
+   "tags": [
+    "أدوات مفتوحة المصدر",
+    "برنامج",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ]
   }
