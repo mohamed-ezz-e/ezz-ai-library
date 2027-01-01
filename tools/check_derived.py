@@ -74,6 +74,29 @@ def main():
     else:
         ok('resources.json = عرض المكتبة (%d)' % len(res))
 
+    # ---- 2b. (١ يناير ٢٠٢٧) تصنيفات كل قسم = اللي السجلات بتستخدمه فعلًا ----
+    # main لقى كارت إنستجرام بيقول ١٠ تصنيف والكابشن بيقول ١١: قسم البرمجة كان
+    # فيه ٦ سجلات بتستخدم تصنيف `tools` مش معلن في `sections[].subs`. البوابة دي
+    # بتمنع أي تصنيف مستخدم إنه يفضل غير معلن، وبتنبّه على المعلن الفاضي.
+    secs = load('resources.json')['sections']
+    used = {}
+    for x in res:
+        used.setdefault(x.get('s'), set()).add(x.get('c'))
+    undeclared, empty = [], []
+    for sec in secs:
+        declared = {y.get('id') for y in (sec.get('subs') or [])}
+        u = used.get(sec.get('id'), set())
+        if u - declared:
+            undeclared.append((sec.get('id'), sorted(u - declared)))
+        if declared - u:
+            empty.append((sec.get('id'), sorted(declared - u)))
+    if undeclared:
+        fail('resources.json: تصنيفات مستخدمة ومش معلنة في قسمها — %s' % undeclared[:5])
+    else:
+        ok('كل تصنيف مستخدم في resources.json معلن في قسمه')
+    if empty:
+        print('تحذير: تصنيفات معلنة وبلا سجلات (بتظهر فاضية) — %s' % empty[:5])
+
     # ---- 3. stats.json بيوصف نفس الداتا ----
     st = load('data/stats.json')
     if st['library']['resources'] != len(lib_set):
