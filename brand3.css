@@ -210,6 +210,10 @@ html[lang="en"] .h1en{display:none}
 /* اسم المكتبة جوّه كارت المجموعة: نفس عائلة الخط، أصغر بدرجة، ووزن أقل */
 .scard h3,.scard li a{font-family:var(--font-ar)}
 .scard li a{font-family:inherit;font-weight:var(--grp-item-weight);font-size:var(--grp-item-fs)}
+/* (١ يناير ٢٠٢٧، محمد) أسماء المكتبات جوه «المجموعات المعرفية الست»: نفس عائلة خط
+   عنوان القسم (--font) وبحجم أصغر شوية، بدل --font-ar اللي كان بيطلّع شكل سيريف
+   مختلف عن العنوان. الترتيب والعداد في flex baseline فمش بيتأثروا. */
+#families .scard li a{font-family:var(--font);font-size:calc(var(--grp-item-fs) * .94);font-weight:600}
 .scard ul{line-height:1.5}
 .scard li{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}
 
