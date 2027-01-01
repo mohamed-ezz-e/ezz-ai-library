@@ -6,6 +6,11 @@
 .ezzbot-btn:active{cursor:grabbing}
 .ezzbot-btn:focus-visible{outline:3px solid var(--c-gold-300);outline-offset:3px}
 .ezzbot-btn svg{width:26px;height:26px;display:block}
+/* (١ يناير ٢٠٢٧) الصورة تملأ الدايرة بقص متساوي (object-fit) — مفيش ضغط ولا
+   تمديد، ومفيش مربع باين حوالين الدايرة. */
+.ezzbot-btn{overflow:hidden;padding:0}
+.ezzbot-btn img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;border-radius:50%;display:block}
+.ezzbot-hd img.ezzbot-av{width:28px;height:28px;border-radius:50%;object-fit:cover;display:block;flex:0 0 auto}
 .ezzbot-btn[hidden]{display:none}
 @media(max-width:480px){.ezzbot-btn{inset-inline-end:16px;bottom:calc(3.7rem + 20px + env(safe-area-inset-bottom,0px))}}
 @media(min-width:481px){.ezzbot-btn{inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}

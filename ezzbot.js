@@ -58,14 +58,15 @@
   btn.type = 'button';
   btn.className = 'ezzbot-btn';
   btn.setAttribute('aria-label', 'بوت ' + NAME);
-  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><circle cx="9" cy="14" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1.4" fill="currentColor" stroke="none"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1.6"/></svg>';
+  /* (١ يناير ٢٠٢٧) صورة البوت الرسمية بدل أيقونة الروبوت المرسومة. */
+  btn.innerHTML = '<img src="/img/bot-avatar-192.png" alt="" width="56" height="56" decoding="async">';
 
   var panel = document.createElement('section');
   panel.className = 'ezzbot';
   panel.hidden = true;
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', 'بوت ' + NAME);
-  panel.innerHTML = '<div class="ezzbot-hd"><b>بوت ' + NAME + '</b>' +
+  panel.innerHTML = '<div class="ezzbot-hd"><img class="ezzbot-av" src="/img/bot-avatar-192.png" alt="" width="28" height="28" decoding="async"><b>بوت ' + NAME + '</b>' +
     '<button class="ezzbot-x" type="button" aria-label="إغلاق">×</button></div>' +
     '<div class="ezzbot-body" aria-live="polite"></div>' +
     '<div class="ezzbot-chips"></div>' +
