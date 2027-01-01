@@ -6,7 +6,7 @@
   "built": "2027-01-01",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
   "total": 1430,
-  "verified": 48,
+  "verified": 49,
   "checked": 144,
   "sections_live": 27,
   "sections_partial": 0,
@@ -280,7 +280,7 @@
     "reason": "الموقع ردّ 404 ومكتوب عليه «This app isn't live yet» — المنتج نفسه مش منشور؛ اتشال من الفهرس في ٢٠٢٦-١٢-٢١ بقرار المالك. لو رجع اشتغل يتضاف تاني بنفس المعرف."
    }
   ],
-  "shallow": 77,
+  "shallow": 76,
   "no_evidence": 1305
  },
  "sections": [
@@ -584,12 +584,12 @@
     21
    ],
    "count": 128,
-   "verified": 3,
+   "verified": 4,
    "checked": 26,
    "cert_warn": 0,
    "pending": 3,
    "status": "live",
-   "shallow": 3,
+   "shallow": 2,
    "no_evidence": 122
   },
   {
@@ -100247,7 +100247,7 @@
    "sub": "إعداد الرسائل",
    "name": "جيني إيه آي",
    "url": "https://jenni.ai/",
-   "desc": "كاتب أكاديمي ومساعد بحث للطلاب والباحثين: بيكتب ويراجع ويوثّق، وكل ادعاء مربوط بمصدره.",
+   "desc": "أداة كتابة أكاديمية: بتقترح صياغة وتراجع النص وتضيف الاقتباس والمرجع تلقائيًا لما الجملة تيجي من مصدر على الويب، وفيها رفع PDF ومراجعات وتشغيلات سير عمل. الخطة المجانية: ١٥ إكمال تلقائي في اليوم، ٥ طلبات ذكاء اصطناعي، ١٠ رفع PDF، ٣ مراجعات، ٣ تشغيلات، اقتباسات بلا حد، وأكثر من ١٠٠٠٠ نمط اقتباس — بلا كارت بنكي. تنبيه: دي أداة للمراجع والاستشهادات وتنظيم البحث، مش بديل عن كتابة الرسالة. الاستخدام في توليد نص أكاديمي يعرّضك لسرقة أدبية على رسالتك — اكتب بنفسك واستخدمها في التوثيق والتنظيم.",
    "country": "global",
    "lang": "en",
    "type": "أداة",
@@ -100271,13 +100271,13 @@
    ],
    "source_url": "https://jenni.ai/",
    "license": "external-link",
-   "tier_kind": "unknown",
+   "tier_kind": "permanent",
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "unknown",
-   "card_required": "unknown",
-   "cost_state": "U",
+   "card_required": "no",
+   "cost_state": "D",
    "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
+   "review_level": "source_opened",
    "review_method": "automated",
    "score": null,
    "grade_ar": null,
@@ -100319,16 +100319,22 @@
    ],
    "reviewed_at": "2027-01-01",
    "evidence_checked": "2027-01-01",
-   "evidence_url": "https://jenni.ai/",
-   "evidence_title": "Jenni | AI Academic Writer & Research Tool for Students & Academics",
-   "evidence_excerpt": "Jenni is the AI workspace where researchers read, write, and cite — with every claim traceable to the source.",
+   "evidence_url": "https://jenni.ai/pricing",
+   "evidence_title": "Jenni AI Pricing & Plans | Find the Right Plan for Your Writing",
+   "evidence_excerpt": "Free $0/month — No credit card required: 15 AI Autocompletes per day · 5 AI requests (AI Chat, AI Edit and Ask Jenni) · 10 PDF uploads · 3 Reviews · 3 Workflow runs · Unlimited citations · Editor content export · 10,000+ citation styles",
    "review_checks": {
     "source_opened": true,
     "number_matched": true,
-    "evidence_url": "https://jenni.ai/",
-    "evidence_excerpt": "Jenni is the AI workspace where researchers read, write, and cite — with every claim traceable to the source."
+    "evidence_url": "https://jenni.ai/pricing",
+    "evidence_excerpt": "Free $0/month — No credit card required: 15 AI Autocompletes per day · 5 AI requests (AI Chat, AI Edit and Ask Jenni) · 10 PDF uploads · 3 Reviews · 3 Workflow runs · Unlimited citations · Editor content export · 10,000+ citation styles"
    },
-   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Jenni | AI Academic Writer & Research Tool for Students & Academics»"
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Jenni | AI Academic Writer & Research Tool for Students & Academics»",
+   "free_limits": "١٥ إكمال/يوم · ٥ طلبات AI · ١٠ رفع PDF · ٣ مراجعات · ٣ تشغيلات · اقتباسات بلا حد · ١٠٠٠٠+ نمط اقتباس",
+   "cost_checked": "2027-01-01",
+   "evidence_http": 200,
+   "evidence_verdict": "متحقق",
+   "lang_note": "بيقول في صفحة الأسعار إنه بيولّد نص بأي لغة مطلوبة وفيه ترجمة — العربية مش مذكورة بالاسم، فالتقييم بيحسبها إنجليزي أساسًا.",
+   "cost_note": "خطة مجانية دائمة بحدود معلنة على صفحة الأسعار (مش تجربة) — اتفحصت ١ يناير ٢٠٢٧."
   },
   {
    "sec": "BOOK",
