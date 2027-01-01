@@ -1,0 +1,42 @@
+name: Telegram edit (one post)
+# (١ يناير ٢٠٢٧) تعديل بوست منشور على القناة: التوكن في secrets ومابيخرجش من هنا.
+# النص الجديد بيتاخد من الطابور (data/post_queue.json) — نفس المصدر اللي نشر
+# البوست أصلًا — عشان مانكتبش نص من دماغنا على قناة محمد.
+on:
+  workflow_dispatch:
+    inputs:
+      message_id:
+        description: 'message_id على القناة'
+        required: true
+      slot:
+        description: 'slot في الطابور (زي 2027-01-01T18:00:00+02:00)'
+        required: true
+      caption:
+        description: 'البوست فيه ميديا؟ (editMessageCaption)'
+        type: boolean
+        default: true
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the caption from the queue
+        run: |
+          python3 - "${{ inputs.slot }}" <<'PY' > /tmp/new.txt
+          import json, sys
+          slot = sys.argv[1]
+          q = json.load(open('data/post_queue.json', encoding='utf-8'))
+          hit = [s for s in q['slots'] if s.get('slot') == slot]
+          if not hit:
+              raise SystemExit('FAIL: مفيش سلوت بالوقت ده')
+          sys.stdout.write(hit[0].get('description') or '')
+          PY
+          echo "::warning::النص الجديد: $(head -c 160 /tmp/new.txt)"
+      - name: Edit the message
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
+        run: |
+          flag=""
+          if [ "${{ inputs.caption }}" = "true" ]; then flag="--caption"; fi
+          python3 tools/telegram_edit.py --message-id "${{ inputs.message_id }}" --text-file /tmp/new.txt $flag
