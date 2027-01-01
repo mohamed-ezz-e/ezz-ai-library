@@ -101,6 +101,9 @@ gate "دليل الحقول" python3 tools/check_attr_evidence.py .
 # بوابة التمرير الأفقي: بتشيل overflow-x:clip مؤقتًا وتقيس الحقيقة على ٣٢٠ و٣٩٠.
 # الـclip للزائر، والبوابة تشوف اللي وراه (قرار main ٢٨ ديسمبر).
 gate "التمرير الأفقي" python3 tools/check_overflow.py .
+# (١ يناير ٢٠٢٧) الأرقام المكتوبة في HTML بتتزامن مع stats.json قبل الفحص،
+# مش بعده: الرقم كان بيفضل من النشرة اللي قبلها (٢٧ قسمًا بعد ما بقوا ٣٤).
+python3 tools/sync_numbers.py .
 gate "أرقام الصفحات" python3 tools/check_numbers.py .
 gate "جملة الروابط" python3 tools/check_link_sentence.py .
 # صفحة الأرقام الشفافة ملف مشتق من data/stats.json — تتولّد قبل الفحص،

@@ -63,6 +63,22 @@ def fix_page(path, stats, cards):
 
     out = STAT_ATTR.sub(rep, out)
 
+    # (١ يناير ٢٠٢٧) العناصر اللي جواها وسوم مش بتتمسك بالـregex فوق: عدّاد
+    # الأقسام في catalog/index.html جواه سبانين، فالرقم كان بيفضل ٢٧ بعد ما
+    # الأقسام بقوا ٣٤ — والزائر اللي من غير JS (وجوجل) بيشوف الرقم القديم.
+    def sections_rep(m):
+        tag, attrs = m.group(1), m.group(2)
+        live = pick(stats, 'catalog.sections_live')
+        total = pick(stats, 'catalog.sections')
+        if live is None or total is None:
+            return m.group(0)
+        return ('<%s%s><span data-stat="catalog.sections_live">%s</span> / '
+                '<span data-stat="catalog.sections">%s</span></%s>'
+                % (tag, attrs, str(live).translate(AR), str(total).translate(AR), tag))
+
+    NESTED = re.compile(r'<(b|strong)([^>]*\bid="statSections"[^>]*)>.*?</\1>', re.S)
+    out = NESTED.sub(sections_rep, out)
+
     if 'data-stat=' in out and 'stats.js' not in out:
         out = out.replace('</body>', script_tag(path) + '\n</body>', 1)
 

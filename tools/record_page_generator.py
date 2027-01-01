@@ -40,7 +40,17 @@ TYPE_MAP={'أداة':'SoftwareApplication','منصة':'SoftwareApplication','د�
           'كتاب مدرسي رسمي':'Book','عمل أدبي':'Book','مرجع':'CreativeWork','مكتبة':'CreativeWork'}
 STATUS={'works':('الرابط يعمل',''),'review':('يحتاج مراجعة','warn'),'down':('الرابط متوقف','bad'),
         'recheck':('إعادة فحص','warn'),'manual':('متحقق يدويًا','')}
-SEC_SLUG={'AI':'ai','EDU':'edu','LAW':'law','MEDIA':'media','DEV':'dev','BOOK':'books','LANG':'languages','ISLAMIC':'islamic','LIT':'lit','LIFE':'life'}
+# (١ يناير ٢٠٢٧) الأقسام الجديدة (٢٨-٣٤) كانت من غير صفحة /r/ لأن الخريطة دي
+# مكتوبة بالإيد: ٦٨ سجل دخلوا الفهرس وبوابتهم فشلت. الخريطة بقت من بيانات
+# الأقسام نفسها مش من قايمة ثابتة.
+SEC_SLUG={'AI':'ai','EDU':'edu','LAW':'law','MEDIA':'media','DEV':'dev','BOOK':'books','LANG':'languages','ISLAMIC':'islamic','LIT':'lit','LIFE':'life',
+          'MUS':'museums',
+          'FLT':'financial-literacy',
+          'CIV':'civil-society',
+          'CHD':'children',
+          'ELD':'elderly',
+          'HIST':'history',
+          'GAME':'games'}
 def esc(s): return html.escape(str(s or ''), quote=True)
 BOOK_TYPES={'كتاب','كتاب إلكتروني','كتاب مدرسي رسمي'}
 PLACEHOLDERS={'غير محدد','عالمي / غير محدد','unknown','—','-','غير معروف'}

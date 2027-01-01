@@ -4,7 +4,7 @@
  "days": [
   {
    "date": "2027-01-01",
-   "count": 41,
+   "count": 122,
    "in_library": 0,
    "items": [
     {
@@ -96,6 +96,28 @@
      "lib": false
     },
     {
+     "id": "ART-39",
+     "name": "مجموعة متحف المتروبوليتان",
+     "en": "The Met Collection",
+     "url": "https://www.metmuseum.org/art/collection",
+     "sec": "ART",
+     "secn": 24,
+     "sub": "الثقافة والحضارة",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "ART-40",
+     "name": "بيانات متحف ريكس",
+     "en": "Rijksmuseum Data",
+     "url": "https://www.rijksmuseum.nl/en/research/conduct-research/data",
+     "sec": "ART",
+     "secn": 24,
+     "sub": "المخطوطات والتراث",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
      "id": "BOOK-0136",
      "name": "ريدبك — أبحاث الاقتصاد والإدارة",
      "en": "RePEc / IDEAS",
@@ -114,28 +136,6 @@
      "sec": "BOOK",
      "secn": 17,
      "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "BOOK-138",
-     "name": "مكتبة الكونجرس",
-     "en": "Library of Congress",
-     "url": "https://www.loc.gov/",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "قواعد البيانات المفتوحة",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "BOOK-139",
-     "name": "الشبكة العالمية للرسائل الجامعية",
-     "en": "NDLTD",
-     "url": "https://ndltd.org/",
-     "sec": "BOOK",
-     "secn": 17,
-     "sub": "قواعد البيانات المفتوحة",
      "cost": "مجاني",
      "lib": false
     }

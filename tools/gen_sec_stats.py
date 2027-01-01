@@ -42,7 +42,7 @@ def tiles(s):
             '\n      <div class="stat"><b>%s</b><span>دليل شكلي</span></div>'
             '\n      <div class="stat"><b>%s</b><span>رابط لم يُنشر بعد</span></div>'
             % (ar(s['count']), ar(s['verified']), ar(s.get('no_evidence') or 0),
-               ar(s.get('shallow') or 0), ar(s['pending'])))
+               ar(s.get('shallow') or 0), ar(s.get('pending') or 0)))
 
 
 def main():
@@ -60,6 +60,12 @@ def main():
             continue
         new = STATS_RE.sub(lambda m: m.group(1) + tiles(s) + m.group(3), page, count=1)
         new = STATE_RE.sub('', new, count=1)
+        # (١ يناير ٢٠٢٧) «القسم N من 27» كان مكتوب في كل صفحة قسم من أيام ما كانوا
+        # ٢٧. الأقسام بقت ٣٤، فالكيكر وdata-total بيتكتبوا من عدد الأقسام الفعلي.
+        total = len(data['sections'])
+        new = re.sub(r'(<span class="kicker" id="secNum" data-total=")[^"]*(">)القسم [^<]*<',
+                     lambda m: m.group(1) + str(total) + m.group(2) + 'القسم %s من %s<' % (ar(s.get('n') or 0), ar(total)),
+                     new, count=1)
         if new != page:
             stale.append(s['slug'])
             if not check:

@@ -82,11 +82,25 @@ def build():
         cat_sections = cat.get('sections') or []
         for r in cat.get('records') or []:
             rid, n = r.get('id'), r.get('secn')
-            if not rid or rid in lib or rid in page_sec:
+            # (١ يناير ٢٠٢٧) الشرط كان بيتخطّى أي معرّف موجود في page_sec حتى لو
+            # قسمه مقروء فاضي (صفحة /r/ اتعملت قبل ما صفحة القسم تتولد، فالـcrumb
+            # بيشاور على /catalog/ مش /catalog/s/<slug>). النتيجة: ٦٨ سجل من
+            # الأقسام الجديدة عمرهم ما دخلوا القائمة، والمزامنة بتقارن الملف
+            # بنفسه فبتقول «مطابق». الشرط بقى: نتخطّى بس لو فيه slug فعلي.
+            have_slug = bool((page_sec.get(rid) or (None,))[0]) if page_sec.get(rid) else False
+            if not rid or rid in lib or have_slug:
                 continue
             if isinstance(n, int) and 1 <= n <= len(cat_sections):
                 s = cat_sections[n - 1]
                 page_sec[rid] = (s.get('slug') or '', s.get('title'))
+            else:
+                # (١ يناير ٢٠٢٧) السجلات الجديدة بتيجي بـ`sec` (المفتاح) من غير
+                # `secn`، فكانت بتتخطّي هنا: ٦٨ سجل مالهمش أولوية، وبوابة
+                # «صفحة /r/ مش في قائمة الأولويات» وقفت النشر. المفتاح بديل كافٍ.
+                key = r.get('sec')
+                hit = next((x for x in cat_sections if x.get('key') == key), None)
+                if hit:
+                    page_sec[rid] = (hit.get('slug') or '', hit.get('title'))
     except (OSError, ValueError):
         pass
 

@@ -54,11 +54,11 @@
    "weight": 5
   }
  ],
- "records": 1437,
- "scored": 1435,
+ "records": 1518,
+ "scored": 1516,
  "unscored": 2,
  "bands": {
-  "90-100": 780,
+  "90-100": 861,
   "75-89": 549,
   "60-74": 105,
   "0-59": 1
@@ -1306,6 +1306,46 @@
    ]
   },
   {
+   "id": "ART-39",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "ART-40",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
    "id": "BOOK-0045",
    "score": 100,
    "points": 5,
@@ -2066,6 +2106,46 @@
    ]
   },
   {
+   "id": "BOOK-140",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "BOOK-141",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
    "id": "BOOK-92",
    "score": 100,
    "points": 50,
@@ -2082,6 +2162,426 @@
     "mobile",
     "practical",
     "privacy",
+    "usability"
+   ]
+  },
+  {
+   "id": "CHD-1",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CHD-2",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CHD-3",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CHD-4",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CHD-5",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CHD-6",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CHD-7",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CHD-8",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-1",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-10",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-11",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-12",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-13",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-2",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-3",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-4",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-5",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-6",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-7",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-8",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "CIV-9",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
     "usability"
    ]
   },
@@ -2806,6 +3306,66 @@
    ]
   },
   {
+   "id": "DATA-19",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "DATA-20",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "DATA-21",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
    "id": "DEV-0096",
    "score": 100,
    "points": 5,
@@ -3087,6 +3647,26 @@
   },
   {
    "id": "DEV-135",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "DEV-136",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -5986,6 +6566,166 @@
    ]
   },
   {
+   "id": "ELD-1",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "ELD-2",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "ELD-3",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "ELD-4",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "ELD-5",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "ELD-6",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "ELD-7",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "ELD-8",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
    "id": "ENV-0001",
    "score": 100,
    "points": 5,
@@ -6847,6 +7587,306 @@
   },
   {
    "id": "FIN-9",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "FLT-1",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "FLT-2",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "FLT-3",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "FLT-4",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "FLT-5",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "GAME-1",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "GAME-10",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "GAME-2",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "GAME-3",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "GAME-4",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "GAME-5",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "GAME-6",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "GAME-7",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "GAME-8",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "GAME-9",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -7847,6 +8887,166 @@
   },
   {
    "id": "GRAD-9",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "HIST-1",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "HIST-2",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "HIST-3",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "HIST-4",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "HIST-5",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "HIST-6",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "HIST-7",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "HIST-8",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -10466,6 +11666,346 @@
    ]
   },
   {
+   "id": "MKT-47",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-1",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-10",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-11",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-12",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-13",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-14",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-15",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-16",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-2",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-3",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-4",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-5",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-6",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-7",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-8",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "MUS-9",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
    "id": "PROD-0023",
    "score": 100,
    "points": 5,
@@ -10927,6 +12467,66 @@
   },
   {
    "id": "PROD-56",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "PROD-57",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "PROD-58",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "PROD-59",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -12667,6 +14267,26 @@
   },
   {
    "id": "STAT-22",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "STAT-23",
    "score": 100,
    "points": 5,
    "possible": 5,

@@ -53,7 +53,7 @@ def rows(sections):
             '<tr><td>%s</td><td><a href="s/%s.html">%s</a></td><td>%s</td><td>%s</td>'
             '<td>%s</td><td>%s</td><td>%s</td></tr>'
             % (ar(s['n']), s['slug'], html.escape(s['title']), ar(s['count']),
-               ar(s['verified']), ar(s['checked']), ar(s['pending']), state))
+               ar(s.get('verified') or 0), ar(s.get('checked') or 0), ar(s.get('pending') or 0), state))
     return '<tbody>' + ''.join(out) + '</tbody>'
 
 
