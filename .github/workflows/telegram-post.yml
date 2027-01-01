@@ -123,6 +123,14 @@ jobs:
 
       # فيديو الإعلان: بينزل من الموقع نفسه (الرابط العام اللي فيسبوك كمان بياخده)
       # وبيروح بـsendVideo بالنص المعتمد في الملف. مابيلمسش طابور المنشورات.
+      # (٢ يناير ٢٠٢٧، main) عنوان القناة على الاسم الكامل — idempotent،
+      # وبيتحقق بالقراءة بعد النداء. الـ@ ما بيتغيّرش.
+      - name: عنوان القناة — الاسم الكامل
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
+        run: python3 tools/telegram_set_title.py
+
       - name: Post the video ad
         if: inputs.video_url != ''
         env:

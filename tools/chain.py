@@ -239,6 +239,10 @@ STEPS = [
     # (١ يناير ٢٠٢٧) روابط ثابتة للزاحف: ٣٤ قسم على الرئيسية + كل صفحة قانون
     # وتعليم من صفحة أبوها. لازم بعد gen_laws_index/gen_assistants (بيعيدوا
     # بناء الصفحات) وقبل page_dates/gen_sitemap عشان البصمة والخريطة تلحق.
+    # (٢ يناير ٢٠٢٧، main) اسم المكتبة الكامل في عنوان كل صفحة وog:site_name —
+    # «ezz-library» بتتلخبط مع Z-Library. قبل page_dates عشان البصمة تلحق.
+    ['python3', 'tools/brand_titles.py'],
+    ['python3', 'tools/brand_titles.py', '--check'],
     ['python3', 'tools/page_dates.py'],
     ['python3', 'tools/gen_sitemap.py'],
 ]

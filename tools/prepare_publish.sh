@@ -148,6 +148,10 @@ gate "روابط ثابتة للأقسام والقوانين والتعليم" 
 python3 tools/version_sw.py .
 # تهنئة رأس السنة — بتنتهي لوحدها بتاريخ في الأداة
 python3 tools/ny_greeting.py .
+# (٢ يناير ٢٠٢٧، main) اسم المكتبة الكامل في كل عنوان — بعد كل المولّدات
+# (record_page_generator وgen_og بيعيدوا كتابة العنوان)، وقبل بوابات النهاية.
+python3 tools/brand_titles.py > /dev/null
+gate "اسم المكتبة الكامل في العناوين" python3 tools/brand_titles.py --check
 gate "صفر صفحة يتيمة" python3 tools/check_orphans.py
 # (٣١ ديسمبر) قاعدة تباين ليلي اتحذفت من HEAD في كوميت اتبنى على شجرة أقدم،
 # واللايف نشر HEAD صح فرجعت صفحات لنص مش مقروء. البوابة بتمنع التكرار.
