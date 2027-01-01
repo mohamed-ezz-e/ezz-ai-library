@@ -18,6 +18,9 @@ from urllib.parse import urlparse
 
 ROOT = '.'
 HREF = re.compile(r'href="([^"#]+)"')
+# (١ يناير ٢٠٢٧) الزاحف بيقرا HTML مش جافاسكريبت: أي href جوه <script> أو
+# <style> مش لينك للزائر ولا لجوجل. البوابة كانت بتعدّي ٧٢ صفحة يتيمة كده.
+NOJS = re.compile(r'<(script|style)\b.*?</\1>', re.I | re.S)
 SKIP_PREFIX = ('http://', 'https://', 'mailto:', 'tel:', 'javascript:', 'data:')
 
 
@@ -73,7 +76,7 @@ def main():
             h = io.open(cur, encoding='utf-8', errors='ignore').read()
         except Exception:
             continue
-        for link in HREF.findall(h):
+        for link in HREF.findall(NOJS.sub(' ', h)):
             if link.startswith(SKIP_PREFIX):
                 continue
             nxt = resolve(cur, link)

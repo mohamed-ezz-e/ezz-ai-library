@@ -140,6 +140,10 @@ python3 tools/gen_edu_subjects_links.py > /dev/null
 gate "لينكات مواد التعليم" python3 tools/gen_edu_subjects_links.py --check
 python3 tools/gen_hub_links.py > /dev/null
 gate "لينكات صفحات المحطات" python3 tools/gen_hub_links.py --check
+# (١ يناير ٢٠٢٧) روابط ثابتة في HTML: ٣٤ قسم على الرئيسية + كل صفحة قانون
+# وتعليم مربوطة من صفحة أبوها — الزاحف بيقرا HTML مش جافاسكريبت.
+python3 tools/gen_static_index_links.py > /dev/null
+gate "روابط ثابتة للأقسام والقوانين والتعليم" python3 tools/gen_static_index_links.py --check
 # (١ يناير ٢٠٢٧) نسخة كاش الـSW من محتوى الموقع، مش رقم ثابت.
 python3 tools/version_sw.py .
 # تهنئة رأس السنة — بتنتهي لوحدها بتاريخ في الأداة
