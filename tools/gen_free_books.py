@@ -69,7 +69,6 @@ def card(s):
     note = ('<p class="fb-note">%s</p>' % s['note_ar']) if s.get('note_ar') else ''
     return """      <article class="fb-card">
         <h3><a href="%(url)s" target="_blank" rel="noopener">%(name)s</a> %(badge)s</h3>
-        <p class="fb-en">%(en)s</p>
         <p><b>إيه اللي بيقدمه:</b> %(offers)s</p>
         <p><b>إزاي توصله مجانًا:</b> %(access)s</p>
         <p class="fb-limits"><b>حدود الاستخدام:</b> %(limits)s</p>

@@ -109,9 +109,10 @@ def main(root, argv):
     check = '--check' in argv
     ar_text = build(root)
     en_text = build_en(root)
-    # الوضع الإنجليزي ممنوع يبان فيه حرف عربي: نفس السطر بنسختين، والـCSS بيختار
-    # واحدة حسب <html lang>. النسخة العربية هي الافتراضية.
-    text = '<span class="fb-ar">%s</span><span class="fb-en" lang="en">%s</span>' % (ar_text, en_text)
+    # (١ يناير ٢٠٢٧، قرار محمد) وضع الإنجليزي اتشال بالكامل: قاموس بيترجم القشرة
+    # بس، والمحتوى ١٤٠٠+ سجل عربي — فالناتج كان صفحة نصها إنجليزي ونصها عربي.
+    # السطر بقى عربي بس، ومفيش نسخة إنجليزية تظهر في أي حالة.
+    text = '<span class="fb-ar">%s</span>' % ar_text
     pages = ['index.html']  # numbers.html بيتولّد من gen_numbers.py — سطر المجاني عليه ملك المولّد
     bad = []
     for page in pages:
