@@ -37,7 +37,14 @@ API = 'https://graph.facebook.com/v21.0/%s'
 # (١ يناير ٢٠٢٧) صفحة المكتبة. النداء على me/photos بتوكن **مستخدم** بيرجع
 # `(#200) publish_actions is deprecated` لأن me = حساب محمد مش الصفحة. الصح
 # النداء على /{page-id}/…، والتوكن إما توكن صفحة أو توكن مستخدم عنده وصول.
-PAGE_ID = os.environ.get('FB_PAGE_ID', '61597504927658')
+#
+# (١ يناير ٢٠٢٧، بعد التحقيق) الرقم الثابت ده كان غلط: /me/accounts بيرجّع
+# صفحة واحدة اسمها «مكتبة عز للذكاء الاصطناعى» برقم 1478003895401790، والكود
+# كان بيدوّر على 61597504927658، مش بيلاقيه، فبينشر كتوكن مستخدم → 403 (#200).
+# القاعدة دلوقتي: الرقم بيتحدد من /me/accounts وقت التشغيل. صفحة واحدة =
+# نستخدمها؛ أكتر من واحدة = نفشل بصوت عالي بالأسماء والأرقام بدل ما نخمّن.
+# FB_PAGE_ID باقي مدعوم كتثبيت صريح لما الأكاونت فيه أكتر من صفحة.
+PAGE_ID = os.environ.get('FB_PAGE_ID', '').strip()  # فاضي = يتحدد من /me/accounts
 MESSAGE_LIMIT = 60000  # حد فيسبوك للرسالة طويلة جدًا؛ بنقصم قبله بمساحة
 
 
@@ -45,7 +52,7 @@ def _log(rec):
     """سجل دائم في data/post_log.jsonl — تشخيص، ممنوع يوقف النشر."""
     try:
         rec = dict(rec)
-        rec.setdefault('at', datetime.datetime.now(timezone.utc)
+        rec.setdefault('at', datetime.now(timezone.utc)
                        .strftime('%Y-%m-%dT%H:%M:%SZ'))
         with open(os.path.join(ROOT, 'data', 'post_log.jsonl'), 'a', encoding='utf-8') as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + '\n')
@@ -181,28 +188,46 @@ def _graph(token, method, fields=None, files=None, get=False):
         raise SystemExit('facebook %s failed: %s' % (method, e.reason))
 
 
-def page_token(token):
-    """توكن الصفحة من /me/accounts لو التوكن الحالي توكن مستخدم.
+def resolve_page(token):
+    """الصفحة اللي هننشر عليها، من /me/accounts — مش رقم ثابت في الكود.
 
-    بيرجّع (التوكن اللي نستخدمه، هل هو توكن صفحة، اسم الصفحة). التوكن عمره ما
-    بيتطبع ولا بيتسجل — بس «آه/لأ».
+    بيرجّع (توكن النشر، اسم الصفحة، تشخيص بلا أسرار) وبيثبّت PAGE_ID.
+    صفحة واحدة = نستخدمها. أكتر من واحدة = لازم FB_PAGE_ID يطابق واحدة منها،
+    وإلا بنفشل بصوت عالي بالأسماء والأرقام. صفر صفحات = فشل صريح، مش تخمين.
+    التوكن عمره ما بيتطبع ولا بيتسجل — بس الأسماء والأرقام.
     """
+    global PAGE_ID
     try:
-        out = _graph(token, 'me/accounts', {'fields': 'id,name,access_token'}, get=True)
+        out = _graph(token, 'me/accounts',
+                     {'fields': 'id,name,access_token,link'}, get=True)
     except SystemExit as e:
-        print('me/accounts failed: %s' % e)
-        return token, False, '', {'accounts_call': 'failed', 'error': str(e)[:160]}
-    data = out.get('data', []) or []
-    for page in data:
-        if str(page.get('id')) == str(PAGE_ID) and page.get('access_token'):
-            return page['access_token'], True, page.get('name') or '', {
-                'accounts_call': 'ok', 'pages': len(data), 'page_found': True}
-    # تشخيص بلا أسرار: عدد الصفحات اللي التوكن شايفها وأسماؤها (مفيش توكنات).
-    return token, False, '', {
-        'accounts_call': 'ok', 'pages': len(data),
-        'page_found': False,
-        'page_ids': [str(x.get('id')) for x in data][:10],
-        'page_names': [(x.get('name') or '')[:40] for x in data][:10]}
+        raise SystemExit('مقدرتش أقرا /me/accounts (%s) — مش هننشر على رقم مخمّن' % e)
+    data = [p for p in (out.get('data') or []) if p.get('id')]
+    ids = [str(p.get('id')) for p in data][:10]
+    names = [(p.get('name') or '')[:40] for p in data][:10]
+    listing = ', '.join('%s (%s)' % (n, i) for i, n in zip(ids, names))
+    diag = {'accounts_call': 'ok', 'pages': len(data),
+            'page_ids': ids, 'page_names': names}
+    if not data:
+        raise SystemExit('التوكن مش شايف أي صفحة في /me/accounts — مفيش صفحة ننشر عليها')
+    if PAGE_ID:
+        pinned = [p for p in data if str(p.get('id')) == PAGE_ID]
+        if not pinned:
+            raise SystemExit('FB_PAGE_ID=%s مش من ضمن الصفحات اللي التوكن شايفها: %s'
+                             % (PAGE_ID, listing))
+        page, diag['source'] = pinned[0], 'pinned'
+    elif len(data) == 1:
+        page, diag['source'] = data[0], 'single'
+    else:
+        raise SystemExit('التوكن شايف %d صفحات — محتاج FB_PAGE_ID يحدد واحدة: %s'
+                         % (len(data), listing))
+    if not page.get('access_token'):
+        raise SystemExit('صفحة %s (%s) من غير access_token — التوكن مش عنده صلاحية نشر'
+                         % (page.get('name') or '?', page.get('id')))
+    PAGE_ID = str(page.get('id'))
+    diag['page_found'] = True
+    diag['page_link'] = (page.get('link') or '')[:120]
+    return page['access_token'], (page.get('name') or ''), diag
 
 
 def message_for(slot):
@@ -400,12 +425,12 @@ def main(argv):
                   % type(e).__name__)
 
     if not dry:
-        token, is_page, page_name, diag = page_token(token)
-        print('page token: %s%s' % ('yes' if is_page else 'no (falling back to the supplied token)',
-                                    (' · ' + page_name) if page_name else ''))
+        token, page_name, diag = resolve_page(token)
+        print('facebook page: %s (%s) · source %s'
+              % (page_name or '?', PAGE_ID, diag.get('source')))
         slot['fb_diag'] = dict(diag, at=now.strftime('%Y-%m-%dT%H:%M:%SZ'))
-        if not is_page:
-            _log({'event': 'fb_no_page_token', 'guid': slot.get('guid'), 'diag': diag})
+        if diag.get('source') != 'pinned':
+            _log({'event': 'fb_page_resolved', 'guid': slot.get('guid'), 'diag': diag})
 
     message = message_for(slot)
     if not message:
