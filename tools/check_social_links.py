@@ -9,6 +9,7 @@
     python3 tools/check_social_links.py          # يفحص
     python3 tools/check_social_links.py --check  # نفس الحاجة (للاستخدام في البوابات)
 """
+import json
 import os
 import sys
 
@@ -18,6 +19,7 @@ SKIP_DIRS = {'.git', 'node_modules', '_public', '.wrangler'}
 # القديم = فشل لو ظهر. الجديد = لازم يظهر في نفس الملف اللي فيه البلوك.
 OLD = {
     'facebook-old': '61597504927658',
+    'facebook-old-url': 'facebook.com/people/',
     'instagram-old': 'instagram.com/ezzailibrary',
     'youtube-old': 'youtube.com/@ezzlibrary',
 }
@@ -36,18 +38,55 @@ def pages():
         for f in fn:
             if f.endswith('.html'):
                 yield os.path.join(dp, f)
+            elif f.endswith('.json') and ('post_queue' in f or 'feed_manual' in f
+                                          or 'channels' in f):
+                # نصوص النشر بتتحوّل لبوستات على قنوات عامة — نفس القاعدة
+                yield os.path.join(dp, f)
+
+
+LINK_KEYS = ('description', 'link', 'caption', 'text', 'url', 'note')
+
+
+def json_texts(path):
+    """نصوص النشر من ملفات البيانات — مش سجلات الأخطاء التاريخية."""
+    try:
+        d = json.load(open(path, encoding='utf-8'))
+    except (ValueError, OSError, UnicodeDecodeError):
+        return []
+    out = []
+
+    def walk(node, key=''):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                walk(v, k)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v, key)
+        elif isinstance(node, str) and key in LINK_KEYS:
+            out.append(node)
+    walk(d)
+    return out
 
 
 def main():
     bad, checked = [], 0
     for p in pages():
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
-        try:
-            t = open(p, encoding='utf-8').read()
-        except (UnicodeDecodeError, OSError):
-            continue
+        if rel == 'data/channels.json':
+            continue      # السجل بيحتفظ بالمعرّفات القديمة بقصد (تاريخ القناة)
+        if p.endswith('.json'):
+            t = '\n'.join(json_texts(p))
+            if not t:
+                continue
+        else:
+            try:
+                t = open(p, encoding='utf-8').read()
+            except (UnicodeDecodeError, OSError):
+                continue
         checked += 1
         for name, needle in OLD.items():
+            if name == 'facebook-old-url':
+                continue   # مغطّى بالرقم فوق
             if name == 'youtube-old':
                 # @ezzlibraryai بيبدأ بـ@ezzlibrary — الحد ده بيمنع القراءة الغلط
                 i = t.find('youtube.com/@ezzlibrary')
@@ -63,7 +102,7 @@ def main():
         for rel, name in bad[:8]:
             print('  %s | %s' % (rel, name))
         return 1
-    print('OK: %d صفحة · صفر رابط قديم (فيسبوك · إنستجرام · يوتيوب) · المجموعة زي ما هي' % checked)
+    print('OK: %d ملف (HTML + نصوص النشر) · صفر رابط قديم (فيسبوك · إنستجرام · يوتيوب) · المجموعة زي ما هي' % checked)
     return 0
 
 
