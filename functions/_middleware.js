@@ -47,7 +47,6 @@ const DATA_ALLOWED = new Set([
   // اتفحصوا: صفر إيميل شخصي وصفر رقم تليفون. كانوا ٤٠٤ بسبب القايمة دي مش النشر.
   '/data/canonical.json',       // الفهرس المفتوح (٥٫٦ ميجا) — المكتبة بتوعد بيه
   '/data/open-data.json',       // إعلان البيانات المفتوحة نفسه
-  '/data/record_scores.json',   // بتقراه الصفحات
   '/data/team_roles.json',      // أدوار الفريق
   '/data/discovery_sources.json',
 ]);
