@@ -17,7 +17,11 @@ import sys
 START = '<!-- HUB-LINKS:START -->'
 END = '<!-- HUB-LINKS:END -->'
 HUBS = ['index.html', 'about.html', 'privacy.html', 'catalog/index.html',
-        'sections.html', 'edu/index.html', 'studies/index.html']
+        'sections.html', 'edu/index.html', 'studies/index.html',
+        # (١ يناير ٢٠٢٧) numbers.html بيتولّد من gen_numbers اللي بياخد بلوك
+        # الفوتر من نسخة قديمة، وgen_numbers بيسبق gen_hub_links — فالبلوك
+        # كان بيبقى ناقص فيه والـcanonical drift بيمسكه.
+        'numbers.html']
 LINKS = [
     ('/policies/', 'كل السياسات'),
     ('/policies/no-hallucination', 'سياسة منع الهلوسة'),
