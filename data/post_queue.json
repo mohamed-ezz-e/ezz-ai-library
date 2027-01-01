@@ -881,6 +881,53 @@
    ]
   },
   {
+   "guid": "ezz-ny2027-2027-01-01",
+   "slot": "2027-01-01T10:45:00+02:00",
+   "title": "تهنئة رأس السنة ٢٠٢٧",
+   "link": "https://ezz-library.pages.dev",
+   "image": "fb/ny2027-greeting.jpg",
+   "description": "كل عام وانتم بخير\nسنة 2027 تبدأ ومعانا نفس الشغف: نوصّل المعرفة لكل حد.\nمع تحيات فريق مكتبة عز للذكاء الاصطناعي",
+   "state": "published",
+   "greeting": true,
+   "note": "تهنئة رأس السنة — منشور مستقل مش جوّه سلوت (طلب محمد ١ يناير ٢٠٢٧). الكابشن نصه بالحرف. الصورة في media/ مش fb/: fb/*.jpg مستثنى في .gitignore، فمسار تحت fb/ بيطلع ٤٠٤ وتليجرام بيفشل في رفع الصورة. تيك توك للتهنئة بيتنشر من main مباشرة — مفيش أصل في الطابور.",
+   "telegram_state": "published",
+   "telegram_claim_at": "2027-01-01T08:48:23Z",
+   "telegram_sent_at": "2027-01-01T08:48:23Z",
+   "telegram_message_id": 154,
+   "telegram_chat": "@Ezz_library",
+   "telegram_text_message_ids": [
+    155
+   ],
+   "attempts": 1,
+   "last_attempt_at": "2027-01-01T08:51:47Z",
+   "published_at": "2027-01-01T08:51:47Z",
+   "tiktok_state": "skipped",
+   "fb_backfill": true,
+   "fb_state": "failed",
+   "fb_backfill_note": "(١ يناير ٢٠٢٧، main) التهنئة ما اتبعتتش لفيسبوك خالص — الزاب كان واقف. الاستثناء الوحيد المسموح للنشر بأثر رجعي.",
+   "fb_claim_at": "2027-01-01T11:19:49Z",
+   "fb_claim_run": "53130968940",
+   "tiktok_video": "media/tiktok/ezz-ny2027-2027-01-01.mp4",
+   "tiktok_caption": "media/tiktok/ezz-ny2027-2027-01-01.caption.txt",
+   "youtube_video": "media/tiktok/ezz-ny2027-2027-01-01.mp4",
+   "youtube_title": "تهنئة رأس السنة ٢٠٢٧",
+   "youtube_description": "كل عام وانتم بخير\nسنة 2027 تبدأ ومعانا نفس الشغف: نوصّل المعرفة لكل حد.\nمع تحيات فريق مكتبة عز للذكاء الاصطناعي",
+   "youtube_state": "staged",
+   "fb_diag": {
+    "accounts_call": "ok",
+    "pages": 1,
+    "page_found": false,
+    "page_ids": [
+     "1478003895401790"
+    ],
+    "page_names": [
+     "مكتبة عز للذكاء الاصطناعى"
+    ],
+    "at": "2027-01-01T11:19:49Z"
+   },
+   "fb_error": "facebook 61597504927658/photos failed: HTTP 403 · error code 200 · {\"error\":{\"message\":\"(#200) This app is not allowed to publish to other users' timelines.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AW4YLI1cAnxSwHps37DLrqJ\"}}"
+  },
+  {
    "guid": "ezz-tg-lib-3of5-2027-01-01",
    "slot": "2027-01-01T11:00:00+02:00",
    "title": "📚 من المكتبة (٣/٥)",
@@ -1039,6 +1086,15 @@
    "fb_created_time": "2027-01-01T19:57:47+0000"
   },
   {
+   "guid": "ezz-0800-2027-01-02",
+   "slot": "2027-01-02T08:00:00+02:00",
+   "title": "إضافات المكتبة — 2027-01-02",
+   "link": "https://ezz-library.pages.dev/catalog/",
+   "image": "fb/cover-655-2026-12-21.jpg",
+   "description": "🆕 إضافات جديدة في مكتبة عز\n\nإضافات أمس (2027-01-01) — ١٢٢ مورد:\n\n🔹 أي آي توب ميكس — AiTopMix\n🔹 ريفلكس — Reflex AI\n🔹 توليفاي — Toolify\n\nالمكتبة كلها: ١١٠٤ موردًا موثقًا في ١٧ مكتبة متخصصة، و١٥٣ تصنيفًا فرعيًا.\n🆓 مجانية بالكامل وبدون تسجيل.\nأرقام المكتبة بتاريخ ٢ يناير ٢٠٢٧\n\n🌐 https://ezz-library.pages.dev/catalog/\n\n#مكتبة_عز #إضافات_جديدة\n",
+   "state": "pending"
+  },
+  {
    "guid": "ezz-tg-lib-4of5-2027-01-02",
    "slot": "2027-01-02T11:00:00+02:00",
    "title": "📚 من المكتبة (٤/٥)",
@@ -1167,53 +1223,6 @@
    "youtube_title": "فرصة اليوم: بروفيلو",
    "youtube_description": "🎓 بروفيلو\n\nدليل منح وزمالات وبرامج دكتوراه وماجستير ممولة بالكامل، مع تصنيف حسب المجال والموعد والجنسية. التصفح والبحث مجانيان بلا حساب، وفيه مقالات عن كتابة طلب المنحة والخطة البحثية.\n\nالنوع: جهة رسمية · التكلفة: مجاني\n\nالتفاصيل والتقديم: https://www.profellow.com/\nكل الفرص الموثقة: https://ezz-library.pages.dev/opps/\n\nالمكتبة كلها: 1105 موردًا موثقًا في 17 مكتبة متخصصة، و153 تصنيفًا فرعيًا.\n🆓 مجانية بالكامل وبدون تسجيل.\nأرقام المكتبة بتاريخ 3 يناير 2027\n\n🌐 https://ezz-library.pages.dev\n\n#مكتبة_عز #فرص #منح",
    "youtube_state": "staged"
-  },
-  {
-   "guid": "ezz-ny2027-2027-01-01",
-   "slot": "2027-01-01T10:45:00+02:00",
-   "title": "تهنئة رأس السنة ٢٠٢٧",
-   "link": "https://ezz-library.pages.dev",
-   "image": "fb/ny2027-greeting.jpg",
-   "description": "كل عام وانتم بخير\nسنة 2027 تبدأ ومعانا نفس الشغف: نوصّل المعرفة لكل حد.\nمع تحيات فريق مكتبة عز للذكاء الاصطناعي",
-   "state": "published",
-   "greeting": true,
-   "note": "تهنئة رأس السنة — منشور مستقل مش جوّه سلوت (طلب محمد ١ يناير ٢٠٢٧). الكابشن نصه بالحرف. الصورة في media/ مش fb/: fb/*.jpg مستثنى في .gitignore، فمسار تحت fb/ بيطلع ٤٠٤ وتليجرام بيفشل في رفع الصورة. تيك توك للتهنئة بيتنشر من main مباشرة — مفيش أصل في الطابور.",
-   "telegram_state": "published",
-   "telegram_claim_at": "2027-01-01T08:48:23Z",
-   "telegram_sent_at": "2027-01-01T08:48:23Z",
-   "telegram_message_id": 154,
-   "telegram_chat": "@Ezz_library",
-   "telegram_text_message_ids": [
-    155
-   ],
-   "attempts": 1,
-   "last_attempt_at": "2027-01-01T08:51:47Z",
-   "published_at": "2027-01-01T08:51:47Z",
-   "tiktok_state": "skipped",
-   "fb_backfill": true,
-   "fb_state": "failed",
-   "fb_backfill_note": "(١ يناير ٢٠٢٧، main) التهنئة ما اتبعتتش لفيسبوك خالص — الزاب كان واقف. الاستثناء الوحيد المسموح للنشر بأثر رجعي.",
-   "fb_claim_at": "2027-01-01T11:19:49Z",
-   "fb_claim_run": "53130968940",
-   "tiktok_video": "media/tiktok/ezz-ny2027-2027-01-01.mp4",
-   "tiktok_caption": "media/tiktok/ezz-ny2027-2027-01-01.caption.txt",
-   "youtube_video": "media/tiktok/ezz-ny2027-2027-01-01.mp4",
-   "youtube_title": "تهنئة رأس السنة ٢٠٢٧",
-   "youtube_description": "كل عام وانتم بخير\nسنة 2027 تبدأ ومعانا نفس الشغف: نوصّل المعرفة لكل حد.\nمع تحيات فريق مكتبة عز للذكاء الاصطناعي",
-   "youtube_state": "staged",
-   "fb_diag": {
-    "accounts_call": "ok",
-    "pages": 1,
-    "page_found": false,
-    "page_ids": [
-     "1478003895401790"
-    ],
-    "page_names": [
-     "مكتبة عز للذكاء الاصطناعى"
-    ],
-    "at": "2027-01-01T11:19:49Z"
-   },
-   "fb_error": "facebook 61597504927658/photos failed: HTTP 403 · error code 200 · {\"error\":{\"message\":\"(#200) This app is not allowed to publish to other users' timelines.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AW4YLI1cAnxSwHps37DLrqJ\"}}"
   },
   {
    "slot": "2027-01-04T08:00:00+02:00",
