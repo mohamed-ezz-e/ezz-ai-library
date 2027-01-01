@@ -102,6 +102,22 @@ jobs:
           sed -e 's/\x1b\[[0-9;]*[a-zA-Z]//g' -e 's/^[^A-Za-z0-9]*//' /tmp/deploy.log | grep -v '^$' | tail -25 | while IFS= read -r l; do echo "::warning::dep| $l"; done
           exit $rc
 
+      # (١ يناير ٢٠٢٧) وركر مستقل للـAPI: Pages Functions مش بتتنفّذ على المشروع
+      # ده خالص (دالة جديدة /api/ping ردّت ٤٠٤)، فالبوت والفورم واقعين. الوركر
+      # مش بيعتمد على plumbing المشروع. النشر هنا عشان الـtoken موجود في الـCI بس.
+      - name: Deploy the API worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -o pipefail
+          export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-69ae85861091a430075bed630a3a551b}"
+          cd workers/api
+          npx --yes wrangler@3 deploy 2>&1 | tee /tmp/wr.log
+          rc=$?
+          sed -e 's/\x1b\[[0-9;]*[a-zA-Z]//g' /tmp/wr.log | grep -v '^$' | tail -12 | while IFS= read -r l; do echo "::warning::wr| $l"; done
+          exit $rc
+
       - name: Gate — the live build id must be this commit
         run: |
           want=$(cut -d- -f1 build-id.txt)
