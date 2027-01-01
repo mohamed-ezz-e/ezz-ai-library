@@ -1083,8 +1083,11 @@
    "published_at": "2027-01-01T08:51:47Z",
    "tiktok_state": "skipped",
    "fb_backfill": true,
-   "fb_state": "pending",
-   "fb_backfill_note": "(١ يناير ٢٠٢٧، main) التهنئة ما اتبعتتش لفيسبوك خالص — الزاب كان واقف. الاستثناء الوحيد المسموح للنشر بأثر رجعي."
+   "fb_state": "failed",
+   "fb_backfill_note": "(١ يناير ٢٠٢٧، main) التهنئة ما اتبعتتش لفيسبوك خالص — الزاب كان واقف. الاستثناء الوحيد المسموح للنشر بأثر رجعي.",
+   "fb_claim_at": "2027-01-01T09:38:52Z",
+   "fb_claim_run": "53120395834",
+   "fb_error": "facebook 61597504927658/photos failed: HTTP 403 · error code 200 · {\"error\":{\"message\":\"(#200) This app is not allowed to publish to other users' timelines.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AdOBYPohRtrJKHP5Et_QnR0\"}}"
   }
  ],
  "retired_guids": [
