@@ -1,0 +1,513 @@
+{
+ "_meta": {
+  "purpose": "سجل واحد لكل قنوات مكتبة عز: الحساب، الإيميل المربوط، الأداة اللي بتنشر، مين بينشر، الحالة، وآخر نشر ناجح. أي وكيل يقرا من هنا بدل ما يسأل أو يخمّن.",
+  "updated_at": "2027-01-01T10:55:00+02:00",
+  "updated_by": "تسويق مكتبة عز الآلي",
+  "private": true,
+  "privacy": "الملف ده فيه إيميلات وحسابات. ممنوع يظهر على الموقع: functions/_middleware.js بيرد 404 على /data/channels.json، وأي إضافة إيميل جديدة لازم تتأكد إن المسار لسه 404 على الدومين. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة. الاستثناء الوحيد بريد المكتبة الرسمي لأنه منشور في صفحات الموقع.",
+  "rules": [
+   "أي تغيير في حساب أو إيميل أو أداة نشر يتكتب هنا في نفس الدفعة اللي فيها التغيير.",
+   "ممنوع أي مفتاح أو توكن أو كلمة سر في الملف — أسماء الأسرار بس (زي TELEGRAM_BOT_TOKEN).",
+   "الحقل اللي مش متأكد منه = null مع سبب في needs. ممنوع التخمين: قيمة غلط أسوأ من فراغ.",
+   "أرقام التليفون ممنوعة في أي ملف متكومّت: لا القيمة ولا أي جزء منها. السجل بيشاور على الخزنة بالاسم (phone_ref) بس، والبوابة بتفشل لو ظهر أي رقم.",
+   "الإيميل الشخصي زي التليفون: ممنوع العنوان الكامل في أي ملف متكومّت ولا في رسالة كوميت (الريبو عام). masked + address_ref، والقيمة في الخزنة."
+  ],
+  "vault_limits": "الخزنة بتحفظ الباسورد/التوكن ومابت رجّعش اليوزر ولا الإيميل: vault.list بيرجّع «populated or not» بس، ومفيش إجراء قراءة في الـvault. الطريق الوحيد لمعرفة الإيميل: صفحة الخزنة عند محمد (https://app.instinct.com/vault) — اسم الإدخال واليوزر ظاهرين له — أو سؤاله."
+ },
+ "channels": [
+  {
+   "slug": "telegram",
+   "name_ar": "قناة مكتبة عز على تليجرام",
+   "handle": "@Ezz_library",
+   "url": "https://t.me/Ezz_library",
+   "id": null,
+   "email": null,
+   "tool": {
+    "name": "Telegram Bot API",
+    "version": "HTTP API بدون SDK — tools/telegram_publish.py",
+    "auth": "بوت + توكن في أسرار المستودع"
+   },
+   "publisher": {
+    "kind": "repo-workflow",
+    "who": ".github/workflows/telegram-post.yml",
+    "where": "GitHub Actions"
+   },
+   "status": "working",
+   "last_success": {
+    "at": "2027-01-01T08:27:20+02:00",
+    "evidence": "https://t.me/Ezz_library/153 (+ /152) — الصورة والنص، datetime 2027-01-01T06:27:20Z",
+    "verified_at": "2027-01-01T10:43:00+02:00"
+   },
+   "secrets": [
+    "TELEGRAM_BOT_TOKEN",
+    "TELEGRAM_CHAT_ID"
+   ],
+   "conditions": [
+    "الحالة بتتكتب في الطابور بعد الإرسال — البوت بيبعت الأول، فإعادة التشغيل بتبعت تاني"
+   ],
+   "blockers": [
+    "تكرار منشور: /150+/151 و/152+/153 نزلوا مرتين ١ يناير بسبب إرسال قبل تسجيل الحالة. المسح يدوي."
+   ],
+   "needs": [
+    "الإيميل اللي البوت متعمل عليه (مش مسجّل عندي)"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-sms-012",
+    "receives_sms": true
+   },
+   "evidence": [
+    "تقرير وكيل فتح البوت ٢١ ديسمبر — التوكن في الخزنة باسم «Telegram bot @EzzLibrary_bot API token»؛ محضر BotFather مش مسجّل",
+    "آخر نشر: https://t.me/Ezz_library/153 (2027-01-01T06:27:20Z)"
+   ],
+   "email_status": "مش موجود في أي مصدر عندنا — الخزنة مابت رجّعش اليوزر",
+   "notes": [
+    "الخزنة بتحفظ الباسورد/التوكن ومابت رجّعش اليوزر ولا الإيميل: vault.list بيرجّع «populated or not» بس، ومفيش إجراء قراءة في الـvault. الطريق الوحيد لمعرفة الإيميل: صفحة الخزنة عند محمد (https://app.instinct.com/vault) — اسم الإدخال واليوزر ظاهرين له — أو سؤاله."
+   ]
+  },
+  {
+   "slug": "facebook",
+   "name_ar": "صفحة مكتبة عز للذكاء الاصطناعي",
+   "handle": "مكتبة عز للذكاء الاصطناعى",
+   "url": "https://www.facebook.com/people/%D9%85%D9%83%D8%AA%D8%A8%D8%A9-%D8%B9%D8%B2-%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%89/61597504927658/",
+   "id": "61597504927658",
+   "email": null,
+   "tool": {
+    "name": "Zapier (خارجي) — RSS → صفحة",
+    "version": "غير معروف؛ الحساب على تجربة بتنتهي لخطة مجانية",
+    "auth": "ربط حساب فيسبوك عند Zapier — مش عندنا"
+   },
+   "official_path": {
+    "name": "Facebook Graph API",
+    "version": "v21.0 (فحص التوكن) — النشر المستهدف v27.0",
+    "auth": "FB_PAGE_TOKEN موجود في الأسرار ومحدش بيقراه",
+    "status": "غير مبني: مفيش كود نشر أصلي في الريبو"
+   },
+   "publisher": {
+    "kind": "external-service",
+    "who": "Zap في Zapier",
+    "where": "خارج الريبو — الحالة مش قابلة للفحص"
+   },
+   "status": "broken",
+   "broken_since": "2026-12-30",
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش دليل على مستوى البوست. الفيد سليم (٢٧ عنصر، آخرها 2027-01-01T08:06:57+02:00) فالعطل بعد الفيد، في الزاب.",
+    "verified_at": "2027-01-01T10:38:00+02:00"
+   },
+   "secrets": [
+    "FB_PAGE_TOKEN"
+   ],
+   "conditions": [
+    "مفيش نشر أصلي قبل ما يتأكد إن التوكن حي: fb-token-check.yml عمره ما اشتغل (0 runs)"
+   ],
+   "blockers": [
+    "الزاب الخارجي مش قابل للفحص من عندنا",
+    "مفيش كود نشر على Graph API في الريبو"
+   ],
+   "needs": [
+    "الإيميل اللي الصفحة متعملة عليه",
+    "تشغيل fb-token-check.yml مرة (البناء) — لو التوكن ميت، تجديده محتاج جلسة محمد"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-sms-012",
+    "receives_sms": true
+   },
+   "evidence": [
+    "تقرير وكيل الزابير ٢٣ ديسمبر: الزاب «RSS feed to Facebook Pages post» ON، ١٣ run في ٣٠ يوم، خطأين ٢١ ديسمبر، وبوست منشور https://www.facebook.com/61597504927658/posts/122107484367583497/",
+    "٢٧ ديسمبر: توكن الصفحة اللي في الخزنة ١٠ بايت بس، وGraph API بيرد code 190 — مفيش توكن صالح",
+    "١ يناير: الفيد سليم (٢٧ عنصر، آخرها 08:06:57) والصفحة واقفة من ٣٠ ديسمبر"
+   ],
+   "email_status": "مش موجود في أي مصدر عندنا — الخزنة مابت رجّعش اليوزر",
+   "notes": [
+    "الخزنة بتحفظ الباسورد/التوكن ومابت رجّعش اليوزر ولا الإيميل: vault.list بيرجّع «populated or not» بس، ومفيش إجراء قراءة في الـvault. الطريق الوحيد لمعرفة الإيميل: صفحة الخزنة عند محمد (https://app.instinct.com/vault) — اسم الإدخال واليوزر ظاهرين له — أو سؤاله."
+   ]
+  },
+  {
+   "slug": "instagram",
+   "name_ar": "إنستجرام مكتبة عز",
+   "handle": "ezzailibrary",
+   "url": "https://www.instagram.com/ezzailibrary",
+   "id": null,
+   "email": null,
+   "tool": {
+    "name": "بدون أداة — نشر يدوي من تليفون محمد",
+    "version": null,
+    "auth": null
+   },
+   "official_path": {
+    "name": "Instagram Platform API (Unified Login موصى به للجديد، أو Instagram Login)",
+    "version": "Graph API — الصلاحيات instagram_basic + instagram_content_publish",
+    "auth": "تطبيق ميتا + حساب إنستجرام احترافي + توكن",
+    "status": "غير مبني",
+    "note": "المراجعة مش مطلوبة لو التطبيق داخلي (المستخدمين عندهم دور على التطبيق). الملف لازم يكون على سيرفر عام — متوفر."
+   },
+   "publisher": {
+    "kind": "manual",
+    "who": "محمد",
+    "where": "تليفونه"
+   },
+   "status": "manual",
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش تأكيد نشر. اللي بيتسلّم هو الكابشن والصورة (١ يناير ٠٨:٥١) والنشر عليه.",
+    "verified_at": "2027-01-01T10:38:00+02:00"
+   },
+   "secrets": [],
+   "conditions": [
+    "الحساب لازم يبقى احترافي (بيزنس/كريتور) قبل أي API"
+   ],
+   "blockers": [
+    "مفيش أداة نشر",
+    "مفيش تطبيق ميتا"
+   ],
+   "needs": [
+    "تأكيد الهاندل ezzailibrary (مأخوذ من لينكات الموقع، مش من الحساب نفسه)",
+    "الإيميل المربوط بالحساب",
+    "هل الحساب احترافي؟"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-sms-012",
+    "receives_sms": true
+   },
+   "evidence": [
+    "٢٧ ديسمبر: التوكن المحفوظ «Instagram token — ezzailibrary» ١٦ حرف ومرفوض من Graph API (code 190)",
+    "الهاندل ezzailibrary مأخوذ من لينكات الموقع نفسه (١٩٢٤ ظهور)"
+   ],
+   "email_status": "مش موجود في أي مصدر عندنا — الخزنة مابت رجّعش اليوزر",
+   "notes": [
+    "الخزنة بتحفظ الباسورد/التوكن ومابت رجّعش اليوزر ولا الإيميل: vault.list بيرجّع «populated or not» بس، ومفيش إجراء قراءة في الـvault. الطريق الوحيد لمعرفة الإيميل: صفحة الخزنة عند محمد (https://app.instinct.com/vault) — اسم الإدخال واليوزر ظاهرين له — أو سؤاله."
+   ]
+  },
+  {
+   "slug": "threads",
+   "name_ar": "ثريدز مكتبة عز",
+   "handle": null,
+   "url": null,
+   "id": null,
+   "email": null,
+   "tool": {
+    "name": "بدون أداة — نشر يدوي",
+    "version": null,
+    "auth": null
+   },
+   "official_path": {
+    "name": "Threads API",
+    "version": "threads_basic + threads_content_publish",
+    "auth": "نفس تطبيق ميتا بمسار Threads + توكن مستخدم (٩٠ يوم، بيتجدد)",
+    "status": "غير مبني",
+    "note": "نفس استثناء المراجعة لو الحساب متضاف كـThreads tester على التطبيق."
+   },
+   "publisher": {
+    "kind": "manual",
+    "who": "محمد",
+    "where": "تليفونه"
+   },
+   "status": "manual",
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش سجل نشر.",
+    "verified_at": "2027-01-01T10:38:00+02:00"
+   },
+   "secrets": [],
+   "conditions": [],
+   "blockers": [
+    "مفيش أداة نشر",
+    "الهاندل نفسه مش معروف"
+   ],
+   "needs": [
+    "اسم الحساب/الهاندل على ثريدز",
+    "الإيميل المربوط"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-sms-012",
+    "receives_sms": true
+   },
+   "evidence": [
+    "٢٧ ديسمبر: مفيش توكن Threads أصلاً — محتاج Threads App Secret + تفويض"
+   ],
+   "email_status": "مش موجود في أي مصدر عندنا — الخزنة مابت رجّعش اليوزر",
+   "notes": [
+    "الخزنة بتحفظ الباسورد/التوكن ومابت رجّعش اليوزر ولا الإيميل: vault.list بيرجّع «populated or not» بس، ومفيش إجراء قراءة في الـvault. الطريق الوحيد لمعرفة الإيميل: صفحة الخزنة عند محمد (https://app.instinct.com/vault) — اسم الإدخال واليوزر ظاهرين له — أو سؤاله."
+   ]
+  },
+  {
+   "slug": "tiktok",
+   "name_ar": "تيك توك مكتبة عز",
+   "handle": "@ezzlibrary",
+   "url": "https://www.tiktok.com/@ezzlibrary",
+   "id": null,
+   "email": "m***@gmail.com",
+   "tool": {
+    "name": "متصفح سحابي (جلسة محفوظة) عبر وكيل النشر",
+    "version": "config-c — جلسة واحدة، ماسك واحد",
+    "auth": "تسجيل دخول محفوظ في المتصفح"
+   },
+   "official_path": {
+    "name": "TikTok Content Posting API (Direct Post)",
+    "version": "video.publish + open ID",
+    "auth": "تطبيق مطوّر تيك توك + توكن مستخدم + نطاق متحقَّق للملف",
+    "status": "غير مبني",
+    "note": "لحد ما التطبيق يعدّي تدقيق Content Posting API، كل نشر مباشر بيطلع خاص (private) — يعني الـAPI مش بديل عملي قبل التدقيق."
+   },
+   "publisher": {
+    "kind": "agent",
+    "who": "وكيل النشر (يوتيوب + تيك توك)",
+    "where": "المتصفح السحابي"
+   },
+   "status": "working-fragile",
+   "last_success": {
+    "at": "2026-12-29",
+    "evidence": "https://www.tiktok.com/@ezzlibrary/video/7723545285976149266 (٢١ ثانية) — مذكور في وصف سلوت ٢٩ ديسمبر",
+    "verified_at": "2027-01-01T10:43:00+02:00"
+   },
+   "secrets": [],
+   "conditions": [
+    "جلسة واحدة لكل الحساب — حجز متعارض بيأجل سلوت (حصل ١ يناير: سلوت ٢ يناير ١٠:٠٠)"
+   ],
+   "blockers": [
+    "مفيش كتابة حالة: tiktok_state بيفضل pending بعد النشر",
+    "النشر مش أوتوماتيك من الريبو"
+   ],
+   "needs": [
+    "الإيميل المربوط بحساب تيك توك"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-sms-012",
+    "receives_sms": true
+   },
+   "evidence": [
+    "٢٥ ديسمبر: تسجيل الويب اترفض («Continue on the TikTok app»)، والحساب لازم يتعمل من تطبيق موبايله — تقرير وكيل فتح الحساب",
+    "نفس المحاولة استخدمت m***@gmail.com لقراءة كود التحقق؛ الباسورد محفوظ في الخزنة «TikTok - Ezz AI Library (ezzlibrary)»",
+    "آخر فيديو: https://www.tiktok.com/@ezzlibrary/video/7723545285976149266 (٢٩ ديسمبر)"
+   ],
+   "email_status": "مرجّح — التسجيل بدأ بـmohamedshat.eg والإنشاء اتعمل على تليفونه"
+  },
+  {
+   "slug": "youtube",
+   "name_ar": "قناة مكتبة عز للذكاء الاصطناعي",
+   "handle": "@ezzlibrary",
+   "url": "https://www.youtube.com/channel/UCAlR3wH-3sy4JMoT-virAYA",
+   "id": "UCAlR3wH-3sy4JMoT-virAYA",
+   "email": "m***@gmail.com",
+   "tool": {
+    "name": "متصفح سحابي (جلسة محفوظة) عبر وكيل النشر",
+    "version": "config-c / config-h",
+    "auth": "تسجيل دخول جوجل محفوظ في المتصفح"
+   },
+   "official_path": {
+    "name": "YouTube Data API v3",
+    "version": "youtube.upload",
+    "auth": "مشروع Google Cloud + شاشة موافقة + OAuth",
+    "status": "غير مبني"
+   },
+   "publisher": {
+    "kind": "agent",
+    "who": "وكيل النشر (يوتيوب + تيك توك)",
+    "where": "المتصفح السحابي"
+   },
+   "status": "working-idle",
+   "last_success": {
+    "at": "2026-12-25T20:30:00+02:00",
+    "evidence": "https://www.youtube.com/watch?v=EOJlPoxWrag — «٣ أدوات مجانية بتعمل شغل الأدوات المدفوعة»، منشور 2026-12-25T18:30Z",
+    "verified_at": "2026-12-31T23:02:00+02:00"
+   },
+   "secrets": [],
+   "conditions": [
+    "الرفع مش محتاج تحقق برقم تليفون للفيديوهات أقل من ١٥ دقيقة"
+   ],
+   "blockers": [
+    "مش معروف أنهي حساب جوجل بيملك القناة — ده اللي بيوقف ربط الـAPI"
+   ],
+   "needs": [
+    "الإيميل/حساب جوجل اللي القناة متعملة عليه (سؤال لمحمد)"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-sms-012",
+    "receives_sms": true
+   },
+   "evidence": [
+    "تقرير وكيل فتح القناة ٢٥ ديسمبر ٥:٤٦ م: «الحساب كان مسجل دخول خلاص على m***@gmail.com (اتأكدت من صفحة حساب جوجل قبل ما أبدأ)» — القناة اتعملت على الحساب ده",
+    "Channel ID: UCAlR3wH-3sy4JMoT-virAYA · آخر فيديو EOJlPoxWrag (٢٥ ديسمبر)"
+   ],
+   "email_status": "مؤكد — من تقرير إنشاء القناة ٢٥ ديسمبر"
+  },
+  {
+   "slug": "website",
+   "name_ar": "موقع مكتبة عز",
+   "handle": "ezz-library.pages.dev",
+   "url": "https://ezz-library.pages.dev/",
+   "id": "ezz-library (Cloudflare Pages project)",
+   "email": null,
+   "tool": {
+    "name": "Cloudflare Pages + wrangler",
+    "version": "wrangler@3 — نشر من GitHub Actions",
+    "auth": "CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID"
+   },
+   "publisher": {
+    "kind": "repo-workflow",
+    "who": ".github/workflows/post-queue.yml (خطوة النشر)",
+    "where": "GitHub Actions"
+   },
+   "status": "working",
+   "last_success": {
+    "at": "2027-01-01T10:36:00+02:00",
+    "evidence": "build-id 5c2272db4-1798792591 على https://ezz-library.pages.dev/build-id.txt",
+    "verified_at": "2027-01-01T10:38:00+02:00"
+   },
+   "secrets": [
+    "CLOUDFLARE_API_TOKEN",
+    "CLOUDFLARE_ACCOUNT_ID"
+   ],
+   "conditions": [
+    "الموقع بينشر جذر الريبو — أي ملف متكومّت بيبقى عام إلا لو الـmiddleware بيحجبه"
+   ],
+   "blockers": [],
+   "needs": [
+    "الإيميل اللي حساب Cloudflare متعمل عليه"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-account-010",
+    "receives_sms": false,
+    "note": "حساب Cloudflare بيتوثق بالإيميل عادةً؛ الرقم مسجّل للاحتياط."
+   },
+   "evidence": [
+    "DEPLOY.md: النشر على Cloudflare Pages من فرع main عبر wrangler في GitHub Actions",
+    "build-id الحالي 5c2272db4-1798792591"
+   ],
+   "email_status": "مش موجود في أي مصدر عندنا — الخزنة مابت رجّعش اليوزر",
+   "notes": [
+    "الخزنة بتحفظ الباسورد/التوكن ومابت رجّعش اليوزر ولا الإيميل: vault.list بيرجّع «populated or not» بس، ومفيش إجراء قراءة في الـvault. الطريق الوحيد لمعرفة الإيميل: صفحة الخزنة عند محمد (https://app.instinct.com/vault) — اسم الإدخال واليوزر ظاهرين له — أو سؤاله."
+   ]
+  }
+ ],
+ "emails": [
+  {
+   "key": "personal-gmail",
+   "owner": "محمد",
+   "used_for": "حساب Gmail الافتراضي في Instinct (Sheets · Docs · Drive · Calendar)",
+   "channels": [],
+   "source": "tools google-workspace list-accounts (2026-12-25)",
+   "verified_at": "2026-12-25T17:46:00+02:00",
+   "address_masked": "d***@gmail.com",
+   "address_ref": "vault:personal-gmail",
+   "needs": [
+    "العنوان الكامل في الخزنة (address_ref) — الريبو عام على github.com فحجب المسار على الدومين مش كفاية."
+   ]
+  },
+  {
+   "key": "tools-gmail",
+   "owner": "محمد",
+   "used_for": "تسجيل أدوات الذكاء الاصطناعي المجانية (ChatGPT · Perplexity · Gemini · Hugging Face …)",
+   "channels": [],
+   "source": "/memory/knowledge/facts/ai-tools-accounts.md",
+   "verified_at": "2026-11-25T16:50:00+02:00",
+   "address_masked": "m***@gmail.com",
+   "address_ref": "vault:tools-gmail",
+   "needs": [
+    "العنوان الكامل في الخزنة (address_ref) — الريبو عام على github.com فحجب المسار على الدومين مش كفاية."
+   ]
+  },
+  {
+   "key": "library-gmail",
+   "address": "ezz.ailibrary@gmail.com",
+   "owner": "مكتبة عز",
+   "used_for": "بريد المكتبة الرسمي — ظاهر على الموقع كوسيلة تواصل، وعليه حسابات: Gmail + 2FA + ChatGPT + Claude + Napkin + Reflex",
+   "channels": [
+    "website"
+   ],
+   "source": "tools/add_contact.py (قرار ٢٧ ديسمبر) + أسماء إدخالات الخزنة",
+   "verified_at": "2026-12-27T00:00:00+02:00"
+  },
+  {
+   "key": "shopping-gmail",
+   "owner": "محمد",
+   "used_for": "حساب جوجل الأساسي اللي اتعملت عليه قناة يوتيوب وحساب تيك توك (وكل أدوات الذكاء الاصطناعي). بريد الاسترداد عليه: m***@gmail.com",
+   "channels": [
+    "youtube",
+    "tiktok"
+   ],
+   "source": "تقرير وكيل فتح القناة ٢٥ ديسمبر + تقرير وكيل تيك توك",
+   "verified_at": "2026-12-25T17:46:00+02:00",
+   "address_masked": "m***@gmail.com",
+   "address_ref": "vault:shopping-gmail",
+   "needs": [
+    "العنوان الكامل في الخزنة (address_ref) — الريبو عام على github.com فحجب المسار على الدومين مش كفاية."
+   ]
+  },
+  {
+   "key": "shat-gmail",
+   "owner": "محمد",
+   "used_for": "بريد استرداد حساب mohamedoshopping + البريد اللي اتقرأ منه كود تحقق تيك توك. مرجّح إنه إيميل حساب تيك توك.",
+   "channels": [
+    "tiktok"
+   ],
+   "source": "تقرير وكيل تيك توك ٢٥ ديسمبر + صفحة أمان حساب جوجل ٢١ ديسمبر",
+   "verified_at": "2026-12-25T18:01:00+02:00",
+   "address_masked": "m***@gmail.com",
+   "address_ref": "vault:shat-gmail",
+   "needs": [
+    "العنوان الكامل في الخزنة (address_ref) — الريبو عام على github.com فحجب المسار على الدومين مش كفاية."
+   ]
+  }
+ ],
+ "open_gaps": [
+  {
+   "what": "إيميل صفحة فيسبوك (الصفحة نفسها)",
+   "channel": "facebook",
+   "owner": "محمد",
+   "why": "مش في محادثات الوكلاء ولا في الخزنة باسم صريح"
+  },
+  {
+   "what": "إيميل حساب إنستجرام",
+   "channel": "instagram",
+   "owner": "محمد",
+   "why": "التوكن في الخزنة بس مرفوض، ومفيش سجل إنشاء"
+  },
+  {
+   "what": "إيميل بوت تليجرام (BotFather)",
+   "channel": "telegram",
+   "owner": "محمد",
+   "why": "التوكن في الخزنة، محضر الإنشاء مش مسجّل"
+  },
+  {
+   "what": "إيميل حساب Cloudflare",
+   "channel": "website",
+   "owner": "محمد",
+   "why": "DEPLOY.md بيقول المشروع والمفاتيح، مش الحساب"
+  },
+  {
+   "what": "حساب ثريدز: الهاندل والإيميل",
+   "channel": "threads",
+   "owner": "محمد",
+   "why": "مفيش أي سجل — الحساب نفسه مش متأكد إنه موجود"
+  },
+  {
+   "what": "هل FB_PAGE_TOKEN في أسرار المستودع حي؟",
+   "channel": "facebook",
+   "owner": "البناء",
+   "how": "تشغيل fb-token-check.yml مرة (عمره ما اشتغل)"
+  },
+  {
+   "what": "حالة الزاب في Zapier بعد ٣٠ ديسمبر",
+   "channel": "facebook",
+   "owner": "محمد",
+   "why": "آخر فحص ٢٣ ديسمبر وكان ON؛ مش قابل للفحص من عندنا"
+  }
+ ],
+ "phone_refs": [
+  {
+   "ref": "vault:verification-phone-account-010",
+   "vault_name": "verification-phone-account-010",
+   "receives_sms": false,
+   "use": "الرقم المؤكد على الحساب. مبيجيش عليه رسائل تأكيد — ميتحطش في أي خطوة توثيق بتستنى كود.",
+   "source": "الرقم المؤكد في ملف محمد (خزنة خاصة، القيمة مش في الريبو)"
+  },
+  {
+   "ref": "vault:verification-phone-sms-012",
+   "vault_name": "verification-phone-sms-012",
+   "receives_sms": true,
+   "use": "رقم استقبال رسائل التأكيد. أي توثيق محتاج SMS يتبعت عليه هو.",
+   "source": "اتجمع من محمد عبر لينك خزنة (١ يناير ٢٠٢٧) — القيمة مش في الريبو"
+  }
+ ]
+}
