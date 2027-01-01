@@ -179,54 +179,6 @@ jobs:
       # لو السر لسه ما اتضافش، الخطوة بتتخطى بتحذير بدل ما تفشل كل ١٥ دقيقة:
       # فشل متكرر بلا سبب بيعلم الناس يتجاهلوا التنبيهات. الحماية الحقيقية في
       # خطوة التحقق اللي بعدها — بتفشل لما سلوت فعلاً اتنشر ومش لاقيه في الفيد.
-      # (١ يناير ٢٠٢٧) فيسبوك بقى بينشر من الطابور مباشرة بدل الزاب اللي كان
-      # بيقرا facebook-feed.xml من الدومين. الزاب قعد ساكت والصفحة معاه أيام
-      # وكل تشغيل بيرجع success — نفس علة «السجل بيقول تم والحقيقة لأ».
-      # الخطوة دي بعد النشر عن قصد: البوسترز بيتولّدوا في نفس الـjob، فالصورة
-      # موجودة على القرص. والسلوت بيتحوّل published بعد ما البوست يتقرا من
-      # الـAPI، مش بعد رد ٢٠٠.
-      - name: Publish the due slot to Facebook (native, no Zap)
-        env:
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-        run: |
-          set -uo pipefail
-          rc=0
-          python3 tools/fb_publish.py --write || rc=$?
-          if git diff --quiet -- data/post_queue.json data/post_log.jsonl; then
-            echo "nothing to record"
-            exit $rc
-          fi
-          # الحالة لازم تتكومّت: من غيرها التشغيل اللي بعده يبعت نفس السلوت تاني.
-          cp data/post_queue.json /tmp/ours-queue.json
-          git config user.name 'ezz-bot'
-          git config user.email 'bot@ezz.local'
-          git add data/post_queue.json data/post_log.jsonl
-          git commit -q -m "chore(facebook): record the published slot" || true
-          for i in 1 2 3; do
-            if git push -q origin HEAD:main; then
-              echo "facebook state pushed"
-              exit $rc
-            fi
-            echo "::warning::push rejected on attempt $i"
-            if ! git fetch -q origin main; then
-              echo "::error::fetch origin main failed"
-              exit 1
-            fi
-            if ! git reset --soft FETCH_HEAD; then
-              echo "::error::reset --soft FETCH_HEAD failed"
-              exit 1
-            fi
-            git checkout FETCH_HEAD -- data/post_queue.json data/post_log.jsonl 2>/dev/null || true
-            if ! python3 tools/fb_reapply_marks.py /tmp/ours-queue.json data/post_queue.json; then
-              echo "::error::تعذّر تركيب تعليم فيسبوك على نسخة main — مش هنحاول تاني في التشغيل ده"
-              exit 1
-            fi
-            git add -A
-            git commit -q -m "chore(facebook): record the published slot" || true
-          done
-          echo "::error::فيسبوك اتنشر بس الحالة ماتدفعتش — اتأكد مفيش بوست مكرر قبل التشغيل اللي بعده"
-          exit 1
-
       - name: Deploy the site so the feed the Zap reads actually changes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -379,6 +331,54 @@ jobs:
       # مسارهم المستقل، والناشر بيمنع سلوت تيك توك لوحده لو الأصل ناقص.
       - name: Gate — every slot in the window has its video asset
         run: python3 tools/gen_tiktok.py --check
+
+      # (١ يناير ٢٠٢٧) فيسبوك بقى بينشر من الطابور مباشرة بدل الزاب اللي كان
+      # بيقرا facebook-feed.xml من الدومين. الزاب قعد ساكت والصفحة معاه أيام
+      # وكل تشغيل بيرجع success — نفس علة «السجل بيقول تم والحقيقة لأ».
+      # الخطوة دي بعد النشر عن قصد: البوسترز بيتولّدوا في نفس الـjob، فالصورة
+      # موجودة على القرص. والسلوت بيتحوّل published بعد ما البوست يتقرا من
+      # الـAPI، مش بعد رد ٢٠٠.
+      - name: Publish the due slot to Facebook (native, no Zap)
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          set -uo pipefail
+          rc=0
+          python3 tools/fb_publish.py --write || rc=$?
+          if git diff --quiet -- data/post_queue.json data/post_log.jsonl; then
+            echo "nothing to record"
+            exit $rc
+          fi
+          # الحالة لازم تتكومّت: من غيرها التشغيل اللي بعده يبعت نفس السلوت تاني.
+          cp data/post_queue.json /tmp/ours-queue.json
+          git config user.name 'ezz-bot'
+          git config user.email 'bot@ezz.local'
+          git add data/post_queue.json data/post_log.jsonl
+          git commit -q -m "chore(facebook): record the published slot" || true
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then
+              echo "facebook state pushed"
+              exit $rc
+            fi
+            echo "::warning::push rejected on attempt $i"
+            if ! git fetch -q origin main; then
+              echo "::error::fetch origin main failed"
+              exit 1
+            fi
+            if ! git reset --soft FETCH_HEAD; then
+              echo "::error::reset --soft FETCH_HEAD failed"
+              exit 1
+            fi
+            git checkout FETCH_HEAD -- data/post_queue.json data/post_log.jsonl 2>/dev/null || true
+            if ! python3 tools/fb_reapply_marks.py /tmp/ours-queue.json data/post_queue.json; then
+              echo "::error::تعذّر تركيب تعليم فيسبوك على نسخة main — مش هنحاول تاني في التشغيل ده"
+              exit 1
+            fi
+            git add -A
+            git commit -q -m "chore(facebook): record the published slot" || true
+          done
+          echo "::error::فيسبوك اتنشر بس الحالة ماتدفعتش — اتأكد مفيش بوست مكرر قبل التشغيل اللي بعده"
+          exit 1
 
       # نبضة Healthchecks: بتسجل إن التشغيل حصل. الرابط مش سر — أقصى اللي
       # بيعرفه إنه يبعت نبضة مزيفة تسكّت تنبيه؛ مفيش بيانات بتتسرّب.
