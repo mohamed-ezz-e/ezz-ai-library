@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# تجهيز مجلد النشر: الموقع بس — مش سكربتات البناء ولا ملفات data/ الداخلية.
+#
+# ليه (١ يناير ٢٠٢٧): نشرة خدمت /tools/chain.py و/data/candidates.json بـ٢٠٠
+# لكل حد. الـmiddleware بيحجبها وقت الطلب، بس لو الـFunctions ما اتنشرتش
+# (حصل فعلًا) الملفات بتفضل مكشوفة. الحجب بالملف نفسه أضمن من الحجب بالطلب.
+#
+# المسموح من data/ = نفس قايمة DATA_ALLOWED في functions/_middleware.js.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+OUT="_public"
+rm -rf "$OUT"
+mkdir -p "$OUT"
+
+rsync -a \
+  --exclude '.git/' --exclude '.github/' --exclude 'node_modules/' \
+  --exclude 'tools/' --exclude 'tests/' --exclude 'docs/' --exclude 'workers/' \
+  --exclude 'data/' --exclude '_public/' --exclude '.wrangler/' \
+  ./ "$OUT"/
+
+# data/ المسموح فقط — من الميدلوير نفسه، مش قايمة مكتوبة بالإيد هنا.
+mkdir -p "$OUT/data"
+python3 - "$OUT" <<'PY'
+import re, shutil, sys, os
+out = sys.argv[1]
+src = open('functions/_middleware.js', encoding='utf-8').read()
+m = re.search(r'const\s+DATA_ALLOWED\s*=\s*new\s+Set\(\[(.*?)\]\)\s*;', src, re.S)
+paths = re.findall(r"['\"](/data/[^'\"]+)['\"]", re.sub(r'//[^\n]*', '', m.group(1)))
+n = 0
+for p in paths:
+    rel = p.lstrip('/')
+    if os.path.isfile(rel):
+        os.makedirs(os.path.dirname(os.path.join(out, rel)), exist_ok=True)
+        shutil.copy2(rel, os.path.join(out, rel))
+        n += 1
+print('data/ staged: %d/%d' % (n, len(paths)))
+PY
+
+# بوابات ما قبل النشر: الميدلوير موجود، والمجلد ما فيهوش أدوات ولا data/ داخلي.
+python3 tools/check_middleware.py
+if [ -e "$OUT/tools" ]; then echo "::error::tools/ اتنسخ للنشر"; exit 1; fi
+python3 - "$OUT" <<'PY'
+import os, sys, re
+out = sys.argv[1]
+src = open('functions/_middleware.js', encoding='utf-8').read()
+m = re.search(r'const\s+DATA_ALLOWED\s*=\s*new\s+Set\(\[(.*?)\]\)\s*;', src, re.S)
+allowed = {p.lstrip('/') for p in re.findall(r"['\"](/data/[^'\"]+)['\"]", re.sub(r'//[^\n]*', '', m.group(1)))}
+bad = []
+for base, _d, files in os.walk(os.path.join(out, 'data')):
+    for f in files:
+        rel = os.path.relpath(os.path.join(base, f), out)
+        if rel not in allowed:
+            bad.append(rel)
+if bad:
+    print('FAIL: ملفات data/ مش في القايمة اتنسخت: %s' % bad[:5]); sys.exit(1)
+print('OK: مفيش ملف data/ خارج القايمة في مجلد النشر')
+PY
+echo "staged: $(find "$OUT" -type f | wc -l) ملف · $(du -sh "$OUT" | cut -f1)"
