@@ -416,10 +416,41 @@ def slot_time(slot):
 
 
 def in_window(slot, now, days):
+    """(١ يناير ٢٠٢٧) النهاية بقت آخر اليوم مش نفس الساعة.
+
+    كانت `now + days`: تشغيل الساعة ٨ الصبح بيغطي لحد ٨ الصبح بعد يومين،
+    فسلوتات اليوم التالت (١١:٠٠ · ١٢:٠٠ · ١٦:٠٠ · ٢٠:٠٠) كانت **برّه**
+    النافذة وهي لسه جاية — والبوابة كانت بتطلبها. النتيجة: يوم كامل بلا أصول
+    (٣ يناير: ٠/٤) والبوابة تفشل كل تشغيل. دلوقتي بتغطي اليوم + يومين كاملين.
+    """
     if slot.get('state') in ('cancelled', 'superseded'):
         return False
     t = slot_time(slot)
-    return (now - datetime.timedelta(hours=2)) <= t <= (now + datetime.timedelta(days=days))
+    end = datetime.datetime.combine((now + datetime.timedelta(days=days)).date(),
+                                    datetime.time(23, 59, 59), tzinfo=now.tzinfo)
+    return (now - datetime.timedelta(hours=2)) <= t <= end
+
+
+def publishable(slot, queue):
+    """هل السلوت ده هيتنشر على قناة فيديو أصلاً؟
+
+    (١ يناير ٢٠٢٧، main) البوابة كانت بتطلب أصل لكل سلوت في النافذة، بينما
+    النشر متدرّج: `tiktok.publish_slots` (١٢:٠٠ و٢٠:٠٠) لحد `ramp_until`،
+    وبعدها كل السلوتات. الطلب أوسع من الوعد مرتين = فشل بلا سبب.
+    """
+    cfg = queue.get('tiktok') or {}
+    slots = cfg.get('publish_slots') or []
+    if not slots:
+        return True
+    t = slot_time(slot)
+    ramp = cfg.get('ramp_until')
+    if ramp:
+        try:
+            if t.date() >= datetime.date.fromisoformat(ramp):
+                return True
+        except (ValueError, TypeError):
+            pass
+    return t.strftime('%H:%M') in slots
 
 
 def asset_paths(guid):
@@ -525,9 +556,13 @@ def main(argv):
 
     if '--check' in args:
         missing = []
+        checked = 0
         for s in slots:
             if s.get('tiktok_state') == 'skipped' or s.get('greeting'):
                 continue
+            if not publishable(s, q):
+                continue
+            checked += 1
             v = s.get('tiktok_video')
             c = s.get('tiktok_caption')
             if not v or not c:
@@ -541,7 +576,8 @@ def main(argv):
             for m in missing:
                 print('  ' + m)
             return 1
-        print('OK: كل السلوتات في النافذة عندها أصل تيك توك (%d)' % len(slots))
+        print('OK: كل السلوتات اللي هتتنشر عندها أصل تيك توك (%d من %d في النافذة)'
+              % (checked, len(slots)))
         return 0
 
     changed = 0
