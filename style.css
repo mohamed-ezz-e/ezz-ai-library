@@ -157,7 +157,7 @@ footer .muted,footer .copy,footer .copy *,footer .f-col a,footer .f-desc,footer 
 .prose h2:first-child{margin-top:0}
 .prose ul{padding-inline-start:var(--sp-4)}
 .prose li{margin:var(--sp-1) 0}
-.notice{background:var(--c-gold-050);border:var(--bw-1) solid var(--c-amber-200);border-radius:var(--r-lg);padding:var(--sp-4) var(--sp-4);font-size:var(--fs-14);color:var(--c-gold-700)}
+.notice{background:var(--c-gold-050);border:var(--bw-1) solid var(--c-amber-200);border-radius:var(--r-lg);padding:var(--sp-4) var(--sp-4);font-size:var(--fs-14);color:var(--text-gold)}
 .toast{position:fixed;inset-inline:0;bottom:18px;margin-inline:auto;width:max-content;max-width:90vw;background:var(--navy);color:var(--text-on-dark);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-pill);font-size:var(--fs-14);font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:100}
 .toast.show{opacity:1;transform:none}
 
@@ -208,6 +208,8 @@ html[dir="ltr"] .crumb,html[dir="ltr"] .rcard h3 small{text-align:start}
 .brand-mark{display:inline-flex;width:42px;height:42px;flex:0 0 auto}
 .brand-mark svg{display:block;width:100%;height:100%}
 body[data-page="home"] .hdr{background:var(--bg-surface);border-bottom:var(--bw-1) solid var(--c-ink-150);backdrop-filter:none;box-shadow:0 1px 2px rgba(10,26,51,.05)}
+html:not([data-theme="dark"]) body[data-page="home"] .hdr .nav-more-btn,
+html:not([data-theme="dark"]) body[data-page="home"] .hdr .theme-btn{color:var(--c-navy-800)}
 body[data-page="home"] .brand-t strong{color:var(--text-strong);font-size:var(--fs-16);font-weight:900;line-height:1.2}
 body[data-page="home"] .brand-t strong .gold{color:var(--text-gold)}
 body[data-page="home"] .brand-t small{color:var(--c-gold-700);opacity:1;font-weight:700;direction:ltr;text-align:right;letter-spacing:.02em}
@@ -494,6 +496,8 @@ html[lang="en"] .fb-en{display:inline}
 #main .stat b,
 #main .num-why li>b,
 main.wrap.lib .stat b{color:var(--text-gold-lg)!important}
+/* صفحات الأرقام على سطح فاتح: الذهبي الغامق بدل الأصلي */
+body:not(.lib-ai) #main .stat b{color:var(--text-gold)!important}
 
 #main .num-src{color:var(--c-ink-500)!important}
 #main .num-why p{color:var(--c-ink-500)!important}

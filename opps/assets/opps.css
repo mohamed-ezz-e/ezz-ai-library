@@ -178,7 +178,7 @@ hr{border:0;border-top:var(--bw-1) solid var(--c-ink-150);margin:var(--sp-4) 0}
 
 .notice{border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);font-size:var(--fs-14);border:var(--bw-1) solid;margin:0 0 var(--sp-4)}
 .notice.info{background:var(--info-bg);border-color:rgba(36,90,158,.22);color:var(--c-ink-700)}
-.notice.warn{background:var(--warn-bg);border-color:rgba(180,121,26,.3);color:var(--c-gold-700)}
+.notice.warn{background:var(--warn-bg);border-color:rgba(180,121,26,.3);color:var(--text-gold)}
 .notice.ok{background:var(--ok-bg);border-color:rgba(31,138,91,.25);color:var(--c-green-700)}
 .notice b{font-weight:800}
 

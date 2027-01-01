@@ -228,3 +228,7 @@ body .h1en{display:none !important}
 
 /* علامة % في الإحصائيات: خط Cairo المضغوط مالوش الرمز، فكان بيطلع مربّع فاضي */
 .stat i{font-family:var(--font-en)}
+
+/* patch ١ يناير ٢٠٢٧ (٢) — placeholder: الصفحات اللي مش بتحمّل style.css كانت بتاخد
+   رمادي المتصفح الافتراضي (4.34:1 و2.92:1). مربوط بالوضع الفاتح بس. */
+html:not([data-theme="dark"]) ::placeholder{color:var(--c-ink-500);opacity:1}
