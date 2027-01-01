@@ -24,11 +24,8 @@ PAGE = os.path.join(ROOT, 'index.html')
 
 BLOCK = (MARK_S +
          '<figure class="ny-greet">'
-         '<picture>'
-         '<source media="(max-width:600px)" srcset="img/ny-2027-m.webp" width="600" height="1067">'
-         '<img src="img/ny-2027-w.webp" width="1280" height="720" loading="lazy" decoding="async" '
-         'fetchpriority="low" alt="كل سنة وأنت بخير — مكتبة عز">'
-         '</picture>'
+         '<img src="img/ny-2027-banner.webp" width="1280" height="720" loading="lazy" decoding="async" '
+         'fetchpriority="low" alt="كل عام وانتم بخير ٢٠٢٧ — مع تحيات فريق مكتبة عز للذكاء الاصطناعي">'
          '</figure>'
          '<style>.ny-greet{margin:18px auto;max-width:760px;padding:0 12px}'
          '.ny-greet img{display:block;width:100%;height:auto;border-radius:12px;'

@@ -49,7 +49,7 @@ DATE_SIZE = 28
 BASE = ROOT + '/fb/_base'
 OUT = ROOT + '/fb'
 REGISTRY = ROOT + '/data/post_images.json'
-SUPPLIED = ['fb/ny2027-greeting.jpg']
+SUPPLIED = []
 COVERS = ('cover-2026-12-21.jpg', 'cover-655-2026-12-21.jpg', 'cover-2026-12-22.jpg')
 
 CARDS = [(48, 352), (386, 694), (720, 1032)]   # the three number cards, x0..x1

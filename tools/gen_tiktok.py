@@ -33,6 +33,14 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, 'data/post_queue.json')
 OUTDIR = 'media/tiktok'          # مسار نسبي للريبو، بيتخدم من الدومين زي أي ملف
+# (١ يناير ٢٠٢٧، main) فيديو صامت ضعف حقيقي: الناشر أكّد إن مفيش إضافة صوت
+# بضغطتين على تيك توك ويب، فالصامت بيفضل صامت. البيديو الموسيقي بيتحط هنا مرة
+# واحدة (مع ترخيصه) والبايپلاين بيمزجه تلقائيًا تحت كل كارت — من غير ما حد
+# يفتكره كل يوم.
+BED = 'media/audio/bed.mp3'
+# مستوى البيديو: الكارت مفيهوش كلام، فالموسيقى هي الصوت الوحيد — مش خلفية تحت
+# فويس. 0.16 كانت بتطلع -39dB متوسط (مش مسموع)، 0.45 بتطلع حوالي -28dB.
+BED_VOLUME = 0.7
 TZ = datetime.timezone(datetime.timedelta(hours=2))   # القاهرة
 
 W, H = 1080, 1920                 # ٩:١٦
@@ -332,19 +340,40 @@ def compose(poster_path, title, out_png, hook=''):
     return info
 
 
+def has_audio(path):
+    try:
+        out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a',
+                              '-show_entries', 'stream=codec_type', '-of', 'csv=p=0', path],
+                             capture_output=True, text=True, check=False)
+        return 'audio' in out.stdout
+    except OSError:
+        return False
+
+
 def render(base_png, out_mp4):
-    """زووم هادي ٥٪ على ٧ ثواني + دخول ناعم. صامت: الصوت بيتضاف في المنصة."""
+    """زووم هادي ٥٪ على ٧ ثواني + دخول ناعم + بيديو موسيقي لو موجود."""
     frames = int(FPS * SECONDS)
     vf = (
         "zoompan=z='1+0.05*on/{last}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
         ":d={frames}:s={w}x{h}:fps={fps},fade=t=in:st=0:d=0.35,format=yuv420p"
     ).format(last=max(1, frames - 1), frames=frames, w=W, h=H, fps=FPS)
-    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', base_png,
-           '-vf', vf, '-frames:v', str(frames), '-r', str(FPS),
-           '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '29',
-           '-tune', 'stillimage', '-g', '60',
-           '-movflags', '+faststart', '-an', out_mp4]
+    base = ['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', base_png]
+    enc = ['-frames:v', str(frames), '-r', str(FPS), '-c:v', 'libx264',
+           '-profile:v', 'high', '-preset', 'medium', '-crf', '29',
+           '-tune', 'stillimage', '-g', '60', '-movflags', '+faststart']
+    bed = os.path.join(ROOT, BED)
+    if os.path.exists(bed):
+        af = ("[1:a]atrim=0:{sec},volume={vol},afade=t=in:st=0:d=0.6,"
+              "afade=t=out:st={fo:.2f}:d=0.8[a]").format(sec=SECONDS, fo=SECONDS - 0.8,
+                                                         vol=BED_VOLUME)
+        cmd = base + ['-stream_loop', '-1', '-i', bed,
+                      '-filter_complex', vf + '[v];' + af,
+                      '-map', '[v]', '-map', '[a]', '-t', str(SECONDS),
+                      '-c:a', 'aac', '-b:a', '96k', '-ar', '44100'] + enc + [out_mp4]
+    else:
+        cmd = base + ['-vf', vf, '-an'] + enc + [out_mp4]
     subprocess.run(cmd, check=True)
+    return {'audio': os.path.exists(bed)}
 
 
 # ---------------------------------------------------------------- الطابور
@@ -380,7 +409,11 @@ def build_one(slot, force=False, dry=False):
     video, caption = asset_paths(guid)
     vabs, cabs = os.path.join(ROOT, video), os.path.join(ROOT, caption)
     if os.path.exists(vabs) and not force:
-        return {'guid': guid, 'skipped': 'exists'}
+        bed = os.path.join(ROOT, BED)
+        if os.path.exists(bed) and not has_audio(vabs):
+            pass          # الفيديو اتولد قبل البيديو: يتعاد بصوت
+        else:
+            return {'guid': guid, 'skipped': 'exists'}
     poster = slot.get('tiktok_image') or slot.get('image')
     if not poster:
         return {'guid': guid, 'error': 'مفيش صورة للسلوت'}
