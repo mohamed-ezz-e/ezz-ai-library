@@ -242,6 +242,11 @@ jobs:
             echo "::error::الشجرة مش نضيفة — مش هنشر تعديلات مش متكومتة (الأسماء فوق)."
             exit 1
           fi
+          # (١ يناير ٢٠٢٧) ده المسار التاني للنشر، وكان بينشر **جذر الريبو**
+          # فبيرجّع tools/ وdata/ مكشوفين بعد ما deploy.yml بقى ينشر مجلد مجهّز.
+          # النشر بقى من نفس المجلد المجهّز — مسار واحد للاتنين.
+          bash tools/stage_public.sh
+          cd _public
           npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=false
 
       # (٣٠ ديسمبر ٢٠٢٦) النشر هنا كان بيرجع success والإنتاج بيفضل على نشرة قديمة:

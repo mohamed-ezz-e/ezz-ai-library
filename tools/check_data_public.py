@@ -7,6 +7,7 @@
 سبب الوجود: ١ يناير ٢٠٢٧ — /data/canonical.json رجع ٤٠٤ أسبوع كامل والفهرس المفتوح
 اللي المكتبة بتوعد بيه كان مكسور، لأن مسار اتنسى في القايمة والبوابة ما كانتش بتقيس اللايف.
 """
+import os
 import re
 import sys
 import time
@@ -51,6 +52,30 @@ def probe(path):
         return 0, "error:%s" % e, None
 
 
+def forbidden_samples():
+    """عيّنة من الملفات اللي ممنوع تظهر على اللايف: كل tools/ + data/ خارج القايمة.
+
+    (١ يناير ٢٠٢٧) البوابة دي بقت **بعد النشر** كمان: نشر من مسار تاني (الطابور)
+    رجّع الجذر كله فظهرت /tools/chain.py و/data/channels.json بـ٢٠٠. الفحص قبل
+    النشر مش بيشوف ده لأنه بيحصل وقت النشر نفسه.
+    """
+    allow = set(allowed_paths())
+    out = []
+    if os.path.isdir('tools'):
+        for f in sorted(os.listdir('tools')):
+            if f.endswith(('.py', '.sh')):
+                out.append('/tools/' + f)
+    if os.path.isdir('data'):
+        for f in sorted(os.listdir('data')):
+            p = '/data/' + f
+            if p not in allow and f.endswith(('.json', '.csv', '.jsonl')):
+                out.append(p)
+    # عيّنة موزّعة: أول ٦ من كل نوع
+    tools = [p for p in out if p.startswith('/tools/')][:6]
+    data = [p for p in out if p.startswith('/data/')][:6]
+    return tools + data
+
+
 def main():
     paths = allowed_paths()
     bad = []
@@ -60,6 +85,12 @@ def main():
         print("%s  %s  %s  %s" % ("PASS" if ok else "FAIL", code, ctype.split(";")[0] or "-", p))
         if not ok:
             bad.append("%s -> %s %s" % (p, code, ctype))
+    for p in forbidden_samples():
+        code, ctype, _ = probe(p)
+        ok = code in (403, 404)
+        print("%s  %s  (ممنوع يظهر)  %s" % ("PASS" if ok else "FAIL", code, p))
+        if not ok:
+            bad.append("مكشوف %s -> %s" % (p, code))
     for p in CANARY_INTERNAL:
         code, ctype, _ = probe(p)
         ok = code == 404
