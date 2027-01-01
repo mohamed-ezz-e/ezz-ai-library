@@ -242,8 +242,13 @@ def page(rid, v, sec_ar, sec_slug, related):
     # إن ده احتياط مش جهل: «السعر غير مؤكد — راجع الموقع».
     # (٢٩ ديسمبر) اللابل على /r/ بيطلع من cost_state — نفس حقل البطاقة، وإلا
     # الزائر بيشوف رقمين متناقضين لنفس السجل (الكارت «مفتوح المصدر» والصفحة «مجاني»).
-    cost_ar=(COST_STATE_AR.get(v.get('cost_state'))
-             or COST_AR.get((v.get('cost') or 'unknown'), ''))
+    # (١ يناير ٢٠٢٧، main) حقل واحد للتكلفة: العرض بيقرا من `cost` — نفس الحقل
+    # اللي الرقم بيتحسب منه. قبل كده كان بيقرا `cost_state`، و٣٢ سجل كانوا
+    # `cost=free` و`cost_state=H/G`، فالصفحة كانت بتقول «مدفوع» والرقم يقول
+    # ١٠٠٪ مجاني.
+    cost_ar = COST_AR.get((v.get('cost') or 'unknown'), '')
+    if not cost_ar:
+        cost_ar = COST_STATE_AR.get(v.get('cost_state'), '')
     cost=v.get('cost') or ''
     checked=v.get('checked') or ''
     url=v.get('url') or v.get('source_url') or ''
