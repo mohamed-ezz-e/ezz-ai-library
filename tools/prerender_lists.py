@@ -144,6 +144,17 @@ def cat_card(r):
                  'دليل التحقق: نسخة مؤرشفة%s</a> <small>بتاريخ النسخة — الأرشيف مش دليل إن الرابط شغال دلوقتي</small></div>'
                  % (esc(r['evidence_url']),
                     (' (%s)' % esc(ar_date(r['evidence_date']))) if r.get('evidence_date') else ''))
+    # (١ يناير ٢٠٢٧، main) نفس بادج الفهرس بالظبط، من نفس ev_class المحسوب في
+    # gen_views — الصفحة اللي بيشوفها الزائر لازم تقول «بلا دليل» على السجل اللي
+    # محدش فتحله مصدر، مش تسيبه يبان متحقق.
+    def ev_badge(r):
+        cls = r.get('ev_class')
+        if cls == 'no-evidence':
+            return '<span class="sep">·</span><span class="pill pill-empty" title="%s">بلا دليل</span>' % esc(r.get('ev_reason') or 'مفيش دليل مسجّل')
+        if cls == 'shallow':
+            return '<span class="sep">·</span><span class="pill pill-partial" title="%s">دليل ناقص</span>' % esc(r.get('ev_reason') or '')
+        return ''
+
     # one part per line on purpose: a card whose date changes must not rewrite
     # the whole container line in every diff
     return (
@@ -158,7 +169,7 @@ def cat_card(r):
     ) % (
         esc(r.get('id')), esc(r.get('sec')), esc(r.get('id')), esc(r.get('name')),
         ('<p class="rec-desc">%s</p>' % esc(r.get('desc'))) if r.get('desc') else '',
-        ('<div class="rec-meta">%s</div>' % meta) if meta else '',
+        ('<div class="rec-meta">%s</div>' % (meta + ev_badge(r))) if meta else '',
         note,
         ('<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (
             esc(link), esc(re.sub(r'^https?://', '', link).rstrip('/')))) if link else '<span>بلا رابط خارجي</span>',
