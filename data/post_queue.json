@@ -904,7 +904,11 @@
    "telegram_chat": "@Ezz_library",
    "telegram_text_message_ids": [
     157
-   ]
+   ],
+   "fb_state": "failed",
+   "fb_claim_at": "2027-01-01T09:18:12Z",
+   "fb_claim_run": "53118170773",
+   "fb_error": "facebook me/photos failed: HTTP 403 · error code 200 · {\"error\":{\"message\":\"(#200) This endpoint is deprecated since the required permission publish_actions is deprecated\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AvpTbDXPBtUEH9oy81_xO6L\"}}"
   },
   {
    "guid": "ezz-1200-2027-01-01",
