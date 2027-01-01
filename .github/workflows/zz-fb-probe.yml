@@ -1,0 +1,24 @@
+name: ZZ FB probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'data/fb-identity-trigger.txt'
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: write file
+        run: |
+          echo '{"probe":true}' > data/fb_identity.json
+          git config user.name "بناء مكتبة عز"
+          git config user.email "ezz.ailibrary@gmail.com"
+          git add data/fb_identity.json
+          git diff --cached --quiet || git commit -m "probe
+
+Owner: وكيل البناء
+Item: fb-probe"
+          git push || true
