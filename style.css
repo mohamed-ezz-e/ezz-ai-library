@@ -461,16 +461,11 @@ footer .btn-gold,footer a.btn-gold{color:var(--text-on-gold)}
 html[lang="en"] .fb-ar{display:none}
 html[lang="en"] .fb-en{display:inline}
 
-/* (١ يناير ٢٠٢٧) الزرار ده كان مخفي (display:none) لحد ما الترجمة تكتمل — لأن
-   قياس ٢٨ ديسمبر طلّع ٨٤ عنصر عربي ظاهر في وضع EN. بس ده خلق مشكلة أكبر: الزائر
-   اللي لغته اتحفظت إنجليزي في localStorage (زي محمد على موبايله) كان بيفضل في
-   إنجليزي **من غير أي طريقة يرجع للعربي** — والزرار اللي كان المفروض يرجعّه كان
-   بيعرض «ع» لوحده (نقطة مش مقروءة).
-   القرار (main ١ يناير): الزرار يبقى ظاهر ومقروء في الحالتين — «عربي» وقت ما
-   الموقع إنجليزي، و«EN» وقت ما هو عربي. المقاسات والتباين من .icon-btn نفسها
-   (٤٤×٤٤ و--text-on-dark)، وبنمنع اللف بس. */
-/* (١ يناير ٢٠٢٧، قرار محمد) وضع الإنجليزي اتشال بالكامل — الزرار نفسه اتشال من
-   الهيدر في كل صفحة، والسطر ده شبكة أمان لو أي مولّد رجّعه: يفضل مخفي. */
+/* زر EN مخفي لحد ما الرئيسية تتترجم بالكامل: قياس ٢٨ ديسمبر طلّع ٨٤ عنصر
+   عربي ظاهر في وضع EN (المحتوى مش متترجم، مش سطر واحد). الزائر اللي يدوس EN
+   بيشوف موقع نصه إنجليزي ونصه عربي — أسوأ من إن الزرار مايبانش.
+   اللغة نفسها مش متشالة: i18n.js و localStorage['ezz_lang'] زي ما هما،
+   ولما الترجمة تخلص يرجع بكوميت واحد يشيل السطر ده. */
 #langBtn{display:none !important}
 
 /* تمرير أفقي على /catalog/s/* عند 320px — روابط طويلة في حقول النص (٢٩ ديسمبر ٢٠٢٦)
@@ -489,15 +484,16 @@ html[lang="en"] .fb-en{display:inline}
    ذهبية نصية بدل استخدام gold-300 (1.59:1 على فاتح) وink-400 (3.18:1) كنص.
    البراند نفسه ما اتلمسش. */
 :root{
-  --text-gold-lg:var(--text-gold);
+  --text-gold-lg:var(--c-gold-600);
   --text-gold-sm:var(--c-gold-700);
 }
 
 #main .stat b,
 #main .num-why li>b,
 main.wrap.lib .stat b{color:var(--text-gold-lg)!important}
-/* صفحات الأرقام على سطح فاتح: الذهبي الغامق بدل الأصلي */
-body:not(.lib-ai) #main .stat b{color:var(--text-gold)!important}
+/* صفحات الأرقام على سطح فاتح: الذهبي الغامق بدل الأصلي (الرئيسية .lib-ai شريطها غامق) */
+body:not(.lib-ai) #main .stat b,
+body:not(.lib-ai) #main .num-why li>b{color:var(--text-gold)!important}
 
 #main .num-src{color:var(--c-ink-500)!important}
 #main .num-why p{color:var(--c-ink-500)!important}
