@@ -30,6 +30,10 @@ SKIP_DIRS = {'.git', '.github', 'docs', 'tests', 'tools', 'functions', 'node_mod
              'opps/assets', 'catalog/assets', 'law'}
 # ملحوظة: assistants/ و opps/assets/ مش صفحات محتوى هنا — assistants ليها قاعدتها تحت.
 
+# (١ يناير ٢٠٢٧) التناقض والتعرية بيفشلوا البوابة؛ الصفحة الناقصة بتتولد
+# وتطلع تحذير. حاجز بيفشل على «ناقص» كان بيوقف النشر كله وفيسبوك معاه.
+CONTRADICTIONS = []
+
 JSONLD_RE = re.compile(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.S | re.I)
 H1_RE = re.compile(r'<h1[^>]*>(.*?)</h1>', re.S | re.I)
 DESC_RE = re.compile(r'<meta[^>]+name=["\']description["\'][^>]*content=["\'](.*?)["\']', re.S | re.I)
@@ -199,8 +203,23 @@ def process(path, rel):
     body = json.dumps(node, ensure_ascii=False, separators=(',', ':'))
     block = '%s<script type="application/ld+json">%s</script>' % (MARK, body)
 
-    # بلوك المولّد ده (لو موجود) بيتستبدل
+    # بلوك المولّد ده (لو موجود) بيتستبدل — بس بعد ما نتأكد إنه مش متعرّي
+    # ومش متناقض مع الصفحة نفسها (اسم/وصف مختلفين = رقم أو نص قديم).
     if MARK in text:
+        m_old = re.search(re.escape(MARK) + r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',
+                          text, re.S)
+        if not m_old:
+            CONTRADICTIONS.append((rel, 'تعرية: علامة المولّد موجودة والبلوك مش موجود'))
+            return None, None
+        try:
+            old_node = json.loads(m_old.group(1))
+        except Exception:
+            CONTRADICTIONS.append((rel, 'تعرية: البلوك مش JSON صالح'))
+            return None, None
+        if old_node.get('name') and text_of(old_node['name']) != text_of(name):
+            CONTRADICTIONS.append((rel, 'تناقض: الاسم في الـschema مختلف عن الصفحة'))
+        elif old_node.get('description') and text_of(old_node['description']) != text_of(desc):
+            CONTRADICTIONS.append((rel, 'تناقض: الوصف في الـschema مختلف عن الصفحة'))
         new = re.sub(re.escape(MARK) + r'<script[^>]+application/ld\+json[^>]*>.*?</script>',
                      lambda _: block, text, count=1, flags=re.S)
         return (new if new != text else None), None
@@ -221,6 +240,7 @@ def main(argv):
     if args:
         root = args[0]
     check = '--check' in argv
+    strict = '--strict' in argv
     written = skipped = missing = 0
     problems = []
     for dp, dn, fn in os.walk(root):
@@ -253,7 +273,16 @@ def main(argv):
         print('schema: %d صفحة محتاجة، %d عندها نوع بالفعل، %d متعذّرة' % (written, skipped, missing))
         for rel, why in problems[:10]:
             print('  %-46s %s' % (rel, why))
-        return 1 if written else 0
+        if CONTRADICTIONS:
+            for rel, why in CONTRADICTIONS[:10]:
+                print('FAIL %-40s %s' % (rel, why))
+            return 1
+        if written and strict:
+            print('FAIL: %d صفحة محتاجة توليد (--strict)' % written)
+            return 1
+        if written:
+            print('WARN: %d صفحة محتاجة توليد — بتتولّد في الدورة الجاية، ومش بتوقف النشر' % written)
+        return 0
     print('schema: %d صفحة اتكتب لها JSON-LD · %d عندها نوع بالفعل · %d متعذّرة'
           % (written, skipped, missing))
     for rel, why in problems[:10]:
