@@ -131,6 +131,14 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
         run: python3 tools/telegram_set_title.py
 
+      # (٢ يناير ٢٠٢٧، main) صورة القناة = بانر المكتبة مقصوص مربع (٥١٢×٥١٢)
+      # عشان الدايرة ما تقصّش الاسم. idempotent بالقراءة بعد النداء.
+      - name: صورة القناة — بانر المكتبة
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
+        run: python3 tools/telegram_set_photo.py
+
       - name: Post the video ad
         if: inputs.video_url != ''
         env:
@@ -237,7 +245,7 @@ jobs:
         run: |
           git config user.name "ezz-telegram-post"
           git config user.email "telegram-post@users.noreply.github.com"
-          git add data/post_queue.json data/post_images.json facebook-feed.xml fb/ video/posted.json
+          git add data/post_queue.json data/post_images.json facebook-feed.xml fb/ video/posted.json data/telegram_channel_photo.json
           # القرار على اللي هنكومته مش على الشجرة كلها: بعد خطوة التوليد الشجرة
           # فيها ملفات مش من ضمن القايمة دي، فـ`git diff --quiet` كانت بترجع «فيه
           # تغييرات» والكوميت يطلع فاضي ويفشل بلا رسالة (نفس باج post-queue
