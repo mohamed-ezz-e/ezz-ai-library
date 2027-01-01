@@ -155,6 +155,10 @@ def main():
     for slot in data['slots']:
         if 'description' not in slot:
             continue
+        # (١ يناير ٢٠٢٧) كابشن التهنئة نص محمد بالحرف: مفيش أرقام فيه، وسطر
+        # «أرقام المكتبة بتاريخ …» تحته بيقلبها منشور مكتبة. الوسم صريح.
+        if slot.get('greeting'):
+            continue
         # the per-section line ("N موردًا موثقًا في مكتبة X") was never synced:
         # rewrite_section existed but nothing called it, so the queue kept the
         # count it was written with while the feed published a fresher one.
