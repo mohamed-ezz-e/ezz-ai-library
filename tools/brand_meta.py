@@ -74,6 +74,8 @@ def main(argv):
         new = re.sub(r'"logo":"[^"]*"', '"logo":"%s"' % LOGO, new)
         # صورة المشاركة: غلاف ١٧ مكتبة المربع، وog وtwitter الاتنين عليها.
         new = re.sub(r'(<meta property="og:image" content=")[^"]*(")', lambda m: m.group(1) + COVER + m.group(2), new)
+        new = re.sub(r'(<meta property="og:image:width" content=")[^"]*(")', lambda m: m.group(1) + '1080' + m.group(2), new)
+        new = re.sub(r'(<meta property="og:image:height" content=")[^"]*(")', lambda m: m.group(1) + '1080' + m.group(2), new)
         if 'name="twitter:image"' in new:
             new = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")', lambda m: m.group(1) + COVER + m.group(2), new)
         else:
