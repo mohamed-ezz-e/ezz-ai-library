@@ -32,6 +32,11 @@ button{font-family:inherit}
 :focus-visible{outline:var(--bw-3) solid var(--c-gold-400);outline-offset:var(--focus-offset)}
 
 /* ---------- header ---------- */
+/* (١ يناير ٢٠٢٧، main) scroll-padding-top = ارتفاع الشريط: أي قفزة لمرساة
+   (أو scrollIntoView) ما تنزلش تحت الشريط. والحركة دي لاختفاء الشريط مع النزول. */
+html{scroll-padding-top:66px}
+.hdr{transition:transform .22s ease}
+.hdr[data-hide]{transform:translateY(-100%)}
 .hdr{position:sticky;top:0;z-index:50;background:rgba(10,26,51,.96);backdrop-filter:blur(10px);border-bottom:var(--bw-1) solid var(--line-2)}
 /* الهيدر يلتف بدل ما يطلع بره الشاشة (كان بيعمل تمرير أفقي) */
 .hdr-in{display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-3) 0;flex-wrap:wrap;row-gap:var(--sp-2)}

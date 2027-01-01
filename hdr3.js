@@ -191,6 +191,26 @@
  if (nav && !nav.getAttribute('data-hdr3')) buildNav(nav);
  translateNav(hdr);
  buildThemeBtn(hdr);
+ hideOnScroll(hdr);
+ }
+
+ /* (١ يناير ٢٠٢٧، main) على الموبايل: الشريط يختفي مع النزول ويرجع مع الطلوع.
+    السبب: مربع البحث (أول حاجة الزائر بيعملها) كان بيعدّي تحت الشريط الثابت
+    فيبان مقطوع من فوق. نفس منطق شريط أدوات العرض في a11y.js. */
+ function hideOnScroll(hdr) {
+   if (window.innerWidth > 480) return;
+   var lastY = window.pageYOffset || 0, ticking = false;
+   window.addEventListener('scroll', function () {
+     if (ticking) return; ticking = true;
+     requestAnimationFrame(function () {
+       var y = window.pageYOffset || 0, d = y - lastY;
+       var openPanel = hdr.querySelector('.nav-more[data-open="1"]');
+       if (openPanel || y < 90) hdr.removeAttribute('data-hide');
+       else if (d > 6) hdr.setAttribute('data-hide', '1');
+       else if (d < -6) hdr.removeAttribute('data-hide');
+       lastY = y; ticking = false;
+     });
+   }, { passive: true });
  }
 
  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', run); }
