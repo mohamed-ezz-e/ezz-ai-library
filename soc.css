@@ -8,6 +8,11 @@
   --soc-navy: #0A1A33;
   --soc-gold: #C8A45C;
   --soc-gold-lt: #E7CE94;
+  /* (١ يناير ٢٠٢٧) --lh-body له تعريفين: tokens.css ١٫٧٥ وbrand3.css ١٫٩.
+     أي صفحة بتحمّل brand3 بتاخد ١٫٩، فصف السجل بقى ٣٠٫٤px بدل ٢٨. soc.css
+     self-contained بالتصميم، فبياخد ارتفاعه من توكن خاص بيه مش من توكن مشترك. */
+  --soc-lh-body: 1.75;
+  --soc-bar-h: 58px;   /* ارتفاع شريط «أدوات العرض» الثابت */
   --soc-fb: #1877F2;
   --soc-tg: #229ED9;
   --soc-yt: #FF0000;
@@ -146,6 +151,10 @@ input[type=search],input[type=text],input[type=email],input[type=url]{min-height
    ====================================================================== */
 
 /* ١) العناوين — عنوان الصفحة ٢٤ (٣٢ كبير)، القسم ٢٠، الفرعي ١٦ */
+/* (١ يناير ٢٠٢٧) الشريط الثابت بيغطي آخر ٥٨px من الشاشة — الحشو ده بيخلي
+   آخر صف يقدر يتزحلق فوقه بدل ما يفضل تحته. */
+main,body .wrap{padding-bottom:calc(var(--soc-bar-h) + var(--sp-4,1rem))}
+
 body h1{font-size:var(--fs-24,1.5rem);line-height:var(--lh-tight,1.25);letter-spacing:var(--ls-tight,-.02em)}
 @media (min-width:900px){body h1{font-size:var(--fs-32,2rem)}}
 body h2{font-size:var(--fs-20,1.25rem);line-height:var(--lh-snug,1.45)}
@@ -154,7 +163,7 @@ body h3{font-size:var(--fs-16,1rem);line-height:var(--lh-snug,1.45)}
 /* ٢) صفحات القوانين والسجلات — المتن من ١٣٫٤ / ١٥ إلى ١٦ */
 body .lib .src,body .lib .note,body .lib .off,body .lib p,body .lib li,
 body .art p,body .art .txt,body .art li,
-body dl.facts,body dl.facts dd{font-size:var(--fs-16,1rem);line-height:var(--lh-body,1.75)}
+body dl.facts,body dl.facts dd{font-size:var(--fs-16,1rem);line-height:var(--soc-lh-body,1.75)}
 body .lib h1{font-size:var(--fs-24,1.5rem)}
 @media (min-width:900px){body .lib h1{font-size:var(--fs-32,2rem)}}
 body .lib h2{font-size:var(--fs-20,1.25rem);line-height:var(--lh-snug,1.45)}
