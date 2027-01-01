@@ -34,6 +34,10 @@ from urllib.request import Request, urlopen
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, 'data', 'post_queue.json')
 API = 'https://graph.facebook.com/v21.0/%s'
+# (١ يناير ٢٠٢٧) صفحة المكتبة. النداء على me/photos بتوكن **مستخدم** بيرجع
+# `(#200) publish_actions is deprecated` لأن me = حساب محمد مش الصفحة. الصح
+# النداء على /{page-id}/…، والتوكن إما توكن صفحة أو توكن مستخدم عنده وصول.
+PAGE_ID = os.environ.get('FB_PAGE_ID', '61597504927658')
 MESSAGE_LIMIT = 60000  # حد فيسبوك للرسالة طويلة جدًا؛ بنقصم قبله بمساحة
 
 
@@ -154,6 +158,23 @@ def _graph(token, method, fields=None, files=None):
         raise SystemExit('facebook %s failed: %s' % (method, e.reason))
 
 
+def page_token(token):
+    """توكن الصفحة من /me/accounts لو التوكن الحالي توكن مستخدم.
+
+    بيرجّع (التوكن اللي نستخدمه، هل هو توكن صفحة، اسم الصفحة). التوكن عمره ما
+    بيتطبع ولا بيتسجل — بس «آه/لأ».
+    """
+    try:
+        out = _graph(token, 'me/accounts', {'fields': 'id,name,access_token'})
+    except SystemExit as e:
+        print('me/accounts failed: %s' % e)
+        return token, False, ''
+    for page in out.get('data', []) or []:
+        if str(page.get('id')) == str(PAGE_ID) and page.get('access_token'):
+            return page['access_token'], True, page.get('name') or ''
+    return token, False, ''
+
+
 def message_for(slot):
     """نص البوست: الوصف اللي في الطابور بالحرف (فيه اللينك وسطر المجموعة).
 
@@ -189,7 +210,7 @@ def publish(token, slot, message, dry):
         ctype = 'image/png' if path.lower().endswith('.png') else 'image/jpeg'
         with open(path, 'rb') as fh:
             data = fh.read()
-        out = _graph(token, 'me/photos',
+        out = _graph(token, '%s/photos' % PAGE_ID,
                      {'message': message, 'published': 'true'},
                      {'source': (os.path.basename(path), data, ctype)})
         post_id = out.get('post_id') or out.get('id')
@@ -201,7 +222,7 @@ def publish(token, slot, message, dry):
     link = (slot.get('link') or '').strip()
     if link:
         fields['link'] = link
-    out = _graph(token, 'me/feed', fields)
+    out = _graph(token, '%s/feed' % PAGE_ID, fields)
     return 'text', out.get('id')
 
 
@@ -261,8 +282,12 @@ def main(argv):
         if slot is None:
             raise SystemExit('no slot with guid %s' % only)
     else:
+        # (١ يناير ٢٠٢٧) استثناء واحد مسمّى: سلوت التهنئة ما اتبعتش لفيسبوك
+        # خالص (الزاب كان واقف) ومحمد طلب إنها تنزل. اللي عليه fb_backfill
+        # بيتنشر بأثر رجعي، والباقي ممنوع.
         due = [s for s in queue['slots']
-               if is_due(s, now, window) and not before_cutover(s, since)]
+               if (is_due(s, now, window) and not before_cutover(s, since))
+               or (s.get('fb_backfill') and fb_state(s) == 'pending')]
         if not due:
             nxt = min((slot_time(s) for s in queue['slots']
                        if fb_state(s) == 'pending' and not before_cutover(s, since)), default=None)
@@ -295,6 +320,13 @@ def main(argv):
         except Exception as e:      # noqa: BLE001
             print('تحذير: مقدرتش أقرا حالة origin/main (%s) — مكمل بالحالة المحلية'
                   % type(e).__name__)
+
+    if not dry:
+        token, is_page, page_name = page_token(token)
+        print('page token: %s%s' % ('yes' if is_page else 'no (falling back to the supplied token)',
+                                    (' · ' + page_name) if page_name else ''))
+        if not is_page:
+            _log({'event': 'fb_no_page_token', 'guid': slot.get('guid')})
 
     message = message_for(slot)
     if not message:
