@@ -133,6 +133,9 @@ python3 tools/gen_edu_subjects_links.py > /dev/null
 gate "لينكات مواد التعليم" python3 tools/gen_edu_subjects_links.py --check
 python3 tools/gen_hub_links.py > /dev/null
 gate "لينكات صفحات المحطات" python3 tools/gen_hub_links.py --check
+# (١ يناير ٢٠٢٧) تجميع CSS: آخر خطوة قبل البوابات، بعد كل اللي بيحقن <link>.
+# الرئيسية كانت بتحمّل ٨ ملفات CSS مانعة للرسم (~٣٫٦ ثانية محاكاة على الموبايل).
+python3 tools/bundle_css.py .
 gate "صفر صفحة يتيمة" python3 tools/check_orphans.py
 # (٣١ ديسمبر) قاعدة تباين ليلي اتحذفت من HEAD في كوميت اتبنى على شجرة أقدم،
 # واللايف نشر HEAD صح فرجعت صفحات لنص مش مقروء. البوابة بتمنع التكرار.
