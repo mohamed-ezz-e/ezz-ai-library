@@ -74,6 +74,9 @@ def run_chain():
     if r.returncode != 0:
         blocks = failing_blocks(r.stdout)
         print('FAIL: chain.py خرج بكود %d' % r.returncode)
+        for _l in (r.stdout or '').split('\n'):
+            if 'rc=' in _l and 'rc=0' not in _l:
+                print('::error::chain step: %s' % _l.strip()[:200])
         print((r.stdout or '')[-800:])
         print('===== الخطوات اللي فشلت =====')
         if blocks:
@@ -95,6 +98,10 @@ def main():
     diffs = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
     if diffs:
         print('FAIL: chain.py مش idempotent — %d ملف بيتغيّر بين تشغيلين:' % len(diffs))
+        # (١ يناير ٢٠٢٧) السجل مش مقروء من برّه، فقايمة الملفات بتطلع كـannotations
+        # وإلا الفشل بيبقى «Process completed with exit code 1» وبس.
+        for _k in list(diffs)[:12]:
+            print('::error::idempotency: %s' % _k)
         for k in diffs[:25]:
             print('  ' + k)
         if len(diffs) > 25:

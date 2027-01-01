@@ -32,6 +32,9 @@
 .tm-st{white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid currentColor}
 .tm-st--working{color:var(--tm-working,#1f7a4d)}
 .tm-st--partial{color:var(--tm-partial,var(--text-gold,var(--c-gold-700)))}
+/* (١ يناير ٢٠٢٧) الشارة «جزئي» كانت بتقع على --c-gold-700 = #8A6E1C على
+   كارت #EDF0F5 = ٤٫٢٥:١ — تحت AA لنص ١٢px. --text-gold = #7A611C = ٥٫١٧:١.
+   الإصلاح ده كان في team.html بإيد وضاع لما المولّد أعاد بناء الملف (395cdee02). */
 .tm-st--missing{color:var(--tm-missing,#8a2b2b)}
 .tm-note{margin:8px 0 6px;font-size:14px;opacity:.85}
 .tm-meta{font-size:12px;opacity:.7;line-height:1.9}
@@ -44,7 +47,7 @@ html[data-hc="1"]{--tm-working:#8CFFBE;--tm-partial:#FFE08A;--tm-missing:#FFB3AD
 <script src="ezzbot.js?v=15abc463" defer></script>
 <link rel="stylesheet" href="/soc.css?v=04068ab3"><link rel="manifest" href="/manifest.webmanifest">
 <!-- ezz-schema --><script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"فريق المكتبة","description":"سجل أدوار فريق مكتبة عز: 31 دورًا موزعين على 7 محركات، وحالة كل دور محسوبة من الدليل في المستودع لا مكتوبة باليد.","url":"https://ezz-library.pages.dev/team"}</script>
-<link rel="stylesheet" href="/readmode.css?v=863cae15"></head>
+</head>
 <body data-page="team">
 <a class="skip" href="#main">تخطي إلى المحتوى</a>
 <header class="hdr">
@@ -437,5 +440,5 @@ html[data-hc="1"]{--tm-working:#8CFFBE;--tm-partial:#FFE08A;--tm-missing:#FFB3AD
 <script src="a11y.js?v=6a4d0721" defer></script>
 <script src="count.js?v=d734c5bd" defer></script>
 <script src="/pwa.js?v=6d990de2" defer></script>
-<script src="/readmode.js?v=69925389" defer></script></body>
+</body>
 </html>
