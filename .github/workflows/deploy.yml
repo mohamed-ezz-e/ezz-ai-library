@@ -91,6 +91,10 @@ jobs:
           # **مجلد التشغيل** (CWD) مش من اللي جنب المجلد المنشور. النشرة اللي
           # كانت على `_public` طلعت من غير Functions: GET /api/ask = 404.
           # الحل: ننشر من جوه _public نفسها — الموقع وfunctions/ في نفس الجذر.
+          # تشخيص مقروء من annotations من غير سجل: فين الـcwd، وفيه functions؟
+          echo "::warning::cwd=$(pwd) | functions=$(test -d functions && echo yes || echo no) | files=$(ls functions 2>/dev/null | tr '\n' ' ') | public=$(test -d _public && echo yes || echo no) | public_functions=$(test -d _public/functions && echo yes || echo no)"
+          npx --yes wrangler@3 pages functions build --outdir /tmp/fbuild 2>&1 | tail -5 || true
+          ls /tmp/fbuild 2>/dev/null | head -3
           npx --yes wrangler@3 pages deploy _public --project-name ezz-library --branch main --commit-dirty=false
 
       - name: Gate — the live build id must be this commit
