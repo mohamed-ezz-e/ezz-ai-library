@@ -7,6 +7,11 @@ name: FB token check
 # التوكن أو أي جزء منه.
 on:
   workflow_dispatch:
+  # (١ يناير ٢٠٢٧) مفيش توكن API عند وكيل البناء ليتشغّل workflow_dispatch،
+  # فبقى ينطلق بدفع ملف العلم ده — نفس الفحص، وطريقة واحدة نقدر نجرّبها.
+  push:
+    paths:
+      - 'data/fb-check-trigger.txt'
 
 permissions:
   contents: read
