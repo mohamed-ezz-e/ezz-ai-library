@@ -49,6 +49,18 @@ SHALLOW_GRACE_DAYS = 14
 AUTO_WORDS = ('agent', 'audit', 'batch', 'auto', 'bot', 'system', 'script',
               'import', 'legacy', 'daily', 'weekly')
 DAILY_CAP = int(os.environ.get("DAILY_CAP", "25"))
+
+# (١ يناير ٢٠٢٧، main) دفعة واحدة موافق عليها من صاحب المكتبة مش انحراف:
+# السقف بيرتفع ليوم واحد بالاستثناء المكتوب ده وبس، وبيرجع ٢٥ من بكرة.
+# السبب: check أحمر على شغل موافق عليه بيعلّم الناس يتجاهلوا الـcheck.
+CAP_OVERRIDES = {
+    "2027-01-01": (30, "دفعة مقترح مكتبة عز ٢٠٢٧ — ٢٦ سجلًا في دفعة واحدة موافق عليها من صاحب المكتبة"),
+}
+
+
+def cap_for(day):
+    """(السقف، سبب الاستثناء أو فاضي) لليوم ده."""
+    return CAP_OVERRIDES.get(day, (DAILY_CAP, ""))
 FAKE_NAMES = {"", "auto", "bot", "system", "legacy-batch", "n/a", "-", "unknown"}
 
 # (٣١ ديسمبر ٢٠٢٦) البوابة كانت بتقبل «androidworld9-27-2026-12-30» و
@@ -405,7 +417,10 @@ def main(root, argv):
         print("اتختم %d سجلًا قديمًا بـlegacy-batch (سجلات النهاردة ما اتلمستش)" % n)
 
     added_today, unreviewed, today = scan(canon)
-    print("تاريخ الفحص: %s · السقف: %d" % (today, DAILY_CAP))
+    cap, cap_why = cap_for(today)
+    print("تاريخ الفحص: %s · السقف: %d" % (today, cap))
+    if cap_why:
+        print("  استثناء اليوم: %s" % cap_why)
     print("مضاف النهاردة: %d" % len(added_today))
     legacy = [u for u in unreviewed if u[3] == "legacy"]
     fresh = [u for u in unreviewed if u[3] == "new"]
@@ -435,9 +450,9 @@ def main(root, argv):
     print("(دليل شكلي — معلّم، مهلة إعادة فحص: %d)" % len(shallow))
     for eid, name, miss, kind in unreviewed[:10]:
         print("  ✗ [%s]" % kind, eid, name, "— ناقص:", ", ".join(miss))
-    over = len(added_today) > DAILY_CAP
+    over = len(added_today) > cap
     if over:
-        print("::error::تعدّينا السقف اليومي (%d > %d)" % (len(added_today), DAILY_CAP))
+        print("::error::تعدّينا السقف اليومي (%d > %d)" % (len(added_today), cap))
     if unreviewed:
         print("::error::%d سجلًا بلا إثبات مراجعة كامل" % len(unreviewed))
     if (over or unreviewed) and "--report" not in argv:

@@ -5,8 +5,8 @@
   "version": "1.0",
   "built": "2027-01-01",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-  "total": 1417,
-  "verified": 44,
+  "total": 1422,
+  "verified": 48,
   "checked": 144,
   "sections_live": 27,
   "sections_partial": 0,
@@ -280,7 +280,7 @@
     "reason": "الموقع ردّ 404 ومكتوب عليه «This app isn't live yet» — المنتج نفسه مش منشور؛ اتشال من الفهرس في ٢٠٢٦-١٢-٢١ بقرار المالك. لو رجع اشتغل يتضاف تاني بنفس المعرف."
    }
   ],
-  "shallow": 70,
+  "shallow": 71,
   "no_evidence": 1303
  },
  "sections": [
@@ -437,13 +437,13 @@
    "chapters": [
     12
    ],
-   "count": 22,
-   "verified": 0,
+   "count": 25,
+   "verified": 2,
    "checked": 10,
    "cert_warn": 1,
    "pending": 8,
    "status": "live",
-   "shallow": 2,
+   "shallow": 3,
    "no_evidence": 20
   },
   {
@@ -474,8 +474,8 @@
     14,
     35
    ],
-   "count": 45,
-   "verified": 0,
+   "count": 47,
+   "verified": 2,
    "checked": 10,
    "cert_warn": 4,
    "pending": 1,
@@ -39790,6 +39790,195 @@
    "score_state": "not_computed",
    "score_missing": [
     "الموثوقية: نوع الجهة غير مسجّل"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "LAW",
+   "sub": "مصادر القسم",
+   "name": "ويبو ليكس",
+   "en": "WIPO Lex",
+   "desc": "قاعدة قوانين الملكية الفكرية العالمية: تشريعات ومعاهدات وأحكام من منظّمة الويبو.",
+   "url": "https://www.wipo.int/en/web/wipolex/index",
+   "type": "قاعدة بيانات",
+   "license": "external-link",
+   "license_note": "الرابط القديم wipolex.wipo.int مش بيفتح؛ الرابط الحالي على wipo.int — بنربط ومش بنستضيف",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · About WIPO",
+   "evidence_url": "https://www.wipo.int/about-wipo/en/",
+   "evidence_title": "About WIPO",
+   "evidence_excerpt": "The World Intellectual Property Organization (WIPO) is the United Nations agency that serves the world’s innovators and creators, ensuring that their ideas travel safely to the market",
+   "cost_source": "https://www.wipo.int/about-wipo/en/",
+   "cost_reason": "صفحة رسمية على نفس الموقع — الوصول مجاني",
+   "cost_evidence": "The World Intellectual Property Organization (WIPO) is the United Nations agency that serves the world’s innovators and creators, ensuring t",
+   "source_url": "https://www.wipo.int/en/web/wipolex/index",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://www.wipo.int/about-wipo/en/",
+    "evidence_excerpt": "The World Intellectual Property Organization (WIPO) is the United Nations agency that serves the world’s innovators and creators, ensuring that their ideas travel safely to the market"
+   },
+   "id": "LAW-46",
+   "secn": 11,
+   "tags": [
+    "مصادر القسم",
+    "قاعدة بيانات",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 26,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "ar",
+   "lang_ar": "العربية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "LAW",
+   "sub": "مصادر القسم",
+   "name": "منشورات قانونية",
+   "en": "Manshurat.org",
+   "desc": "أرشيف إلكتروني للقوانين واللوائح المصرية بأحدث التعديلات، للاطلاع والبحث.",
+   "url": "https://manshurat.org/",
+   "type": "أرشيف قانوني",
+   "license": "external-link",
+   "license_note": "أرشيف خاص (مش جهة رسمية) بيعرض نصوص القوانين؛ المرجع النهائي الجريدة الرسمية — بنربط ومش بنستضيف",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · قوانين وفقا لأحدث التعديلات | منشورات قانونية",
+   "evidence_url": "https://manshurat.org/laws",
+   "evidence_title": "قوانين وفقا لأحدث التعديلات | منشورات قانونية",
+   "evidence_excerpt": "قوانين وفقا لأحدث التعديلات — منشورات قانونية",
+   "cost_source": "https://manshurat.org/laws",
+   "cost_reason": "صفحة رسمية على نفس الموقع — الوصول مجاني",
+   "cost_evidence": "قوانين وفقا لأحدث التعديلات — منشورات قانونية",
+   "source_url": "https://manshurat.org/",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://manshurat.org/laws",
+    "evidence_excerpt": "قوانين وفقا لأحدث التعديلات — منشورات قانونية"
+   },
+   "id": "LAW-47",
+   "secn": 11,
+   "tags": [
+    "مصادر القسم",
+    "أرشيف قانوني",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 15,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ]
   },
   {
@@ -111439,6 +111628,289 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "evidence_excerpt": "© UNESCO 1320 Personnel at Headquarters 1219 Personnel in 54 Field Offices 174 Nationalities represented 194 Member States For further information Learn more about UNESCO's expertise and values Geographical Distribution More on UN"
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "JOB",
+   "sub": "فرص وتطوع",
+   "name": "أوبورتيونيتي ديسك",
+   "en": "Opportunity Desk",
+   "desc": "منصة تجمع الفرص العالمية: منح ووظائف وتدريب وتطوع، تأسست ٢٠١٢.",
+   "url": "https://opportunitydesk.org/",
+   "type": "منصة فرص",
+   "license": "external-link",
+   "license_note": "منصة تجميع للفرص تعيد التوجيه للمصدر الأصلي — بنربط ومش بنستضيف",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · About - Opportunity Desk",
+   "evidence_url": "https://opportunitydesk.org/about/",
+   "evidence_title": "About - Opportunity Desk",
+   "evidence_excerpt": "Established in 2012, Opportunity Desk (OD) is the largest digital media platform that bridges the gap to education by sharing",
+   "cost_source": "https://opportunitydesk.org/about/",
+   "cost_reason": "صفحة رسمية على نفس الموقع — الوصول مجاني",
+   "cost_evidence": "Established in 2012, Opportunity Desk (OD) is the largest digital media platform that bridges the gap to education by sharing",
+   "source_url": "https://opportunitydesk.org/",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://opportunitydesk.org/about/",
+    "evidence_excerpt": "Established in 2012, Opportunity Desk (OD) is the largest digital media platform that bridges the gap to education by sharing"
+   },
+   "id": "JOB-23",
+   "secn": 9,
+   "tags": [
+    "فرص وتطوع",
+    "منصة فرص",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "JOB",
+   "sub": "فرص وتطوع",
+   "name": "إيدياليست",
+   "en": "Idealist",
+   "desc": "موقع وظائف وتطوع للمنظمات غير الربحية والعمل الاجتماعي، بدأ ١٩٩٥.",
+   "url": "https://www.idealist.org/en",
+   "type": "منصة وظائف",
+   "license": "external-link",
+   "license_note": "بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · About Idealist - Idealist",
+   "evidence_url": "https://www.idealist.org/en/about",
+   "evidence_title": "About Idealist - Idealist",
+   "evidence_excerpt": "Idealist came to life in the summer of 1995—on one old computer and with no full-time staff—to help connect people around the world with opportunities to do good.",
+   "cost_source": "https://www.idealist.org/en/about",
+   "cost_reason": "صفحة رسمية على نفس الموقع — الوصول مجاني",
+   "cost_evidence": "Idealist came to life in the summer of 1995—on one old computer and with no full-time staff—to help connect people around the world with opp",
+   "source_url": "https://www.idealist.org/en",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://www.idealist.org/en/about",
+    "evidence_excerpt": "Idealist came to life in the summer of 1995—on one old computer and with no full-time staff—to help connect people around the world with opportunities to do good."
+   },
+   "id": "JOB-24",
+   "secn": 9,
+   "tags": [
+    "فرص وتطوع",
+    "منصة وظائف",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "browser-check",
+   "cost_checked": "2027-01-01",
+   "sec": "JOB",
+   "sub": "فرص وتطوع",
+   "name": "الاتحاد الدولي لجمعيات الصليب والهلال الأحمر",
+   "en": "IFRC",
+   "desc": "أكبر شبكة إنسانية في العالم: ١٩١ دولة وأكثر من ١٨ مليون متطوع، وفرص تطوع وتوظيف.",
+   "url": "https://www.ifrc.org/",
+   "type": "منظمة دولية",
+   "license": "external-link",
+   "license_note": "الموقع بيرد ٤٠٣ على الفحص الآلي؛ الصفحة اتأكدت بفتحها في متصفح حقيقي ١ يناير ٢٠٢٧",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · IFRC",
+   "evidence_url": "https://www.ifrc.org/",
+   "evidence_title": "IFRC",
+   "evidence_excerpt": "The International Federation of Red Cross and Red Crescent Societies (IFRC) is the world’s largest humanitarian network.",
+   "cost_source": "https://www.ifrc.org/",
+   "cost_reason": "صفحة رسمية على نفس الموقع — الوصول مجاني",
+   "cost_evidence": "The International Federation of Red Cross and Red Crescent Societies (IFRC) is the world’s largest humanitarian network.",
+   "source_url": "https://www.ifrc.org/",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://www.ifrc.org/",
+    "evidence_excerpt": "The International Federation of Red Cross and Red Crescent Societies (IFRC) is the world’s largest humanitarian network."
+   },
+   "evidence_browser": true,
+   "id": "JOB-25",
+   "secn": 9,
+   "tags": [
+    "فرص وتطوع",
+    "منظمة دولية",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 26,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
   },
   {
    "sec": "BOOK",
