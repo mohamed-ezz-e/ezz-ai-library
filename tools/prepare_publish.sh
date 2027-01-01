@@ -135,6 +135,8 @@ python3 tools/gen_hub_links.py > /dev/null
 gate "لينكات صفحات المحطات" python3 tools/gen_hub_links.py --check
 # (١ يناير ٢٠٢٧) نسخة كاش الـSW من محتوى الموقع، مش رقم ثابت.
 python3 tools/version_sw.py .
+# تهنئة رأس السنة — بتنتهي لوحدها بتاريخ في الأداة
+python3 tools/ny_greeting.py .
 gate "صفر صفحة يتيمة" python3 tools/check_orphans.py
 # (٣١ ديسمبر) قاعدة تباين ليلي اتحذفت من HEAD في كوميت اتبنى على شجرة أقدم،
 # واللايف نشر HEAD صح فرجعت صفحات لنص مش مقروء. البوابة بتمنع التكرار.
