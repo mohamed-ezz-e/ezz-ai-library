@@ -164,14 +164,6 @@ jobs:
           echo "::error::the slot was promoted but could not be pushed after 5 attempts - it is still pending, check the next run"
           exit 1
 
-      # On 2026-12-26 the queue ran out at 08:00 and nothing followed it: the page
-      # went quiet and every run stayed green. This step fails the run when the
-      # queue covers less than 48 hours ahead, so a short queue is visible instead
-      # of silent. It runs last on purpose - a short queue must never stop the due
-      # slot from publishing.
-      - name: Fail loudly when the queue is short
-        run: python3 tools/check_queue_depth.py --hours 48
-
       # النشر: المشروع Direct Upload مش متوصل بـGitHub (source = null)، فالـcommit
       # مابيوصلش للموقع لوحده. والزاب بيقرا الفيد من **الموقع**، فسلوت بيتسجل
       # published في الريبو وبوسط ماطلعش = سجل بيقول تم وحقيقة بتقول لأ — وده أسوأ
@@ -386,6 +378,15 @@ jobs:
       # مسارهم المستقل، والناشر بيمنع سلوت تيك توك لوحده لو الأصل ناقص.
       - name: Gate — every slot in the window has its video asset
         run: python3 tools/gen_tiktok.py --check
+
+      # (١ يناير ٢٠٢٧) الفحص ده اتأخر لآخر الـjob فعلًا. كان مكتوب في تعليقه إنه
+      # «بيشتغل آخر حاجة عشان طابور قصير مايمنعش السلوت المستحق من النشر»، لكنه
+      # كان محطوط **قبل** خطوات النشر والتحقق وفيسبوك — فطابور أقصر من ٤٨ ساعة
+      # كان بيوقف الـjob كله، وفيسبوك ماكانش بيوصله أبدًا (١ يناير ٢٠٢٧: الطابور
+      # كان ٤٧٫٥ ساعة، والسلوت نزل تليجرام والفيد، وخطوة فيسبوك ماحصلتش خالص).
+      # النشر أولًا، والتحذير بعده بصوت عالي.
+      - name: Fail loudly when the queue is short
+        run: python3 tools/check_queue_depth.py --hours 48
 
       # نبضة Healthchecks: بتسجل إن التشغيل حصل. الرابط مش سر — أقصى اللي
       # بيعرفه إنه يبعت نبضة مزيفة تسكّت تنبيه؛ مفيش بيانات بتتسرّب.

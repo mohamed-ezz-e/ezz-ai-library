@@ -33,6 +33,7 @@ LINKS = [
     ('/terms', 'الشروط'),
     ('/data-deletion', 'حذف البيانات'),
     ('/books/', 'الكتب'),
+    ('/refs/', 'المراجع'),
     ('/management/leadership', 'القيادة'),
     ('/marketing/services', 'خدمات التسويق'),
     ('/opps/opportunity', 'الفرص'),

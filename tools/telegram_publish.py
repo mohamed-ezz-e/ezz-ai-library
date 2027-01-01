@@ -149,7 +149,16 @@ def full_text(slot):
     if m:
         line = numbers_line(m.group(1).strip())
         if line:
-            text = NUMBERS_LINE.sub(line, text, count=1)
+            # (١ يناير ٢٠٢٧) كتير من الكابشنات بتحمل سطر الأرقام بنفسه («المكتبة
+            # كلها: … موردًا … تصنيفًا») وبعده سطر «أرقام المكتبة بتاريخ …».
+            # استبدال السطر التاني بالسطر الكامل كان بيخلّي نفس الجملة تظهر
+            # مرتين في البوست المنشور — شوفه على تليجرام ١ يناير ٢٠٢٧.
+            # لو الأرقام موجودة أصلًا قبل السطر، السطر يتقصّر للتاريخ بس.
+            head = line.split(' — بتاريخ')[0].strip()
+            date_ar = m.group(1).strip()
+            already = bool(head) and head in text[:m.start()]
+            replacement = ('الأرقام بتاريخ %s' % date_ar) if already else line
+            text = NUMBERS_LINE.sub(replacement, text, count=1)
     if title and text.startswith(title):
         rest = text[len(title):].lstrip('\n').strip()
         if rest:
