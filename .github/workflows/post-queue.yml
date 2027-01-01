@@ -420,6 +420,8 @@ jobs:
           set +e
           streak=$(gh run list --workflow post-queue.yml --limit 3 --json conclusion -q '[.[] | select(.conclusion=="failure")] | length' 2>&1)
           rc=$?
+          # مخرجات التشغيل مش مقروءة من برّه، فالرقم والخطأ بيطلعوا كـannotations.
+          echo "::warning::post-queue streak=$streak rc=$rc"
           echo "consecutive failures: $streak (rc=$rc)"
           echo "### post-queue alert: streak=$streak (rc=$rc)" >> "$GITHUB_STEP_SUMMARY"
           case "$streak" in
