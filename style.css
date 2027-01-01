@@ -83,6 +83,11 @@ html,body{overflow-x:clip}
 .stats{display:flex;justify-content:center;gap:var(--sp-5);flex-wrap:wrap;margin-top:var(--sp-5)}
 .stat{text-align:center;min-width:96px}
 .stat b{display:block;font-size:var(--fs-24);color:var(--gold-2);font-weight:900;line-height:1.2}
+/* (١ يناير ٢٠٢٧، main) ٪ ملزوقة بالرقم: كانت <i> منفصلة بخط تاني فبتنزل سطر
+   وبتطلع بلون أفتح. دلوقتي الرقم والنسبة كتلة واحدة بنفس اللون والحجم. */
+.stat .stat-num{display:block;line-height:1.2}
+.stat .stat-num b{display:inline}
+.stat .stat-num i.pct{font:inherit;color:inherit;font-family:inherit;font-style:normal;margin:0}
 .stat span{font-size:var(--fs-12);color:var(--c-ink-300)}
 
 /* ---------- generic sections ---------- */

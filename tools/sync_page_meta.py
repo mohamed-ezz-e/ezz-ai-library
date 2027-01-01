@@ -40,23 +40,27 @@ def num(n):
 
 def figures():
     s = json.load(open(STATS, encoding='utf-8'))
+    # (١ يناير ٢٠٢٧، main) الرقم في العنوان لازم يكون رقم المكتبة كلها (الفهرس
+    # الشامل) مش رقم المكتبة الرئيسية — الأول كان بيقول ١,١٠٤ و١٧ والزائر
+    # بيشوف ١,٥٠٢ و٣٤ في /status.
+    cat = s['catalog']
     lib = s['libraries']
     opps = 0
     for b in lib.get('breakdown') or []:
         if b.get('id') == 'opps':
             opps = b.get('resources') or 0
-    return {'res': lib['resources'], 'libs': lib['count'],
+    return {'res': cat['records'], 'libs': cat['sections'],
             'subs': lib['subcategories'], 'opps': opps}
 
 
 def pages(n):
-    home_title = ('مكتبة عز للذكاء الاصطناعي — %s موردًا مجانيًا في %s مكتبة متخصصة'
+    home_title = ('مكتبة عز للذكاء الاصطناعي — %s سجلًا مجانيًا في %s قسمًا'
                   % (num(n['res']), num(n['libs'])))
-    home_desc = ('مكتبة عربية مجانية بلا تسجيل: %s موردًا في الذكاء الاصطناعي '
+    home_desc = ('مكتبة عربية مجانية بلا تسجيل: %s سجلًا في الذكاء الاصطناعي '
                  'والبرمجة والتصميم والبحث العلمي، و%s فرصة تدريب ومنحة ووظيفة بروابط رسمية.'
                  % (num(n['res']), num(n['opps'])))
     opps_title = 'بوابة عز للفرص — منح ودورات ووظائف بروابط رسمية'
-    cat_title = ('كتالوج مكتبة عز — %s موردًا مجانيًا مصنّفًا في %s تصنيفًا'
+    cat_title = ('كتالوج مكتبة عز — %s سجلًا مجانيًا مصنّفًا في %s تصنيفًا'
                  % (num(n['res']), num(n['subs'])))
     return [
         ('index.html', home_title, home_desc),
