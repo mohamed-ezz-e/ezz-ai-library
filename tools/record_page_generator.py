@@ -378,6 +378,19 @@ def page(rid, v, sec_ar, sec_slug, related):
         if _chk:
             _cell += ' · %s' % ardate(_chk)
         rows.append((_label, _cell))
+    # (١ يناير ٢٠٢٧، main) حقلان في المخطط ومش ظاهرين على الصفحة: level
+    # (٧١ سجل) وfree_limits (٤). الحقل الفاضي مايتكتبش خالص — مفيش ليبل بلا قيمة،
+    # ومفيش قيمة من عندنا. free_limits أهم سطر في البطاقة لما يكون موجود، لأنه
+    # اللي بيقول للزائر الخطة المجانية بتغطي احتياجه ولا لأ.
+    _LVL = {'high': 'متقدم', 'mid': 'متوسط', 'low': 'مبتدئ',
+            'beginner': 'مبتدئ', 'intermediate': 'متوسط', 'advanced': 'متقدم'}
+    _lvl = str(v.get('level') or '').strip()
+    if _lvl and _lvl.lower() not in ('unknown', 'غير محدد'):
+        rows.append(('المستوى', esc(_LVL.get(_lvl.lower(), _lvl))))
+    _fl = str(v.get('free_limits') or '').strip()
+    # 'unknown' تصريح بعدم المعرفة، مش قيمة — مالوش ليبل على الصفحة.
+    if _fl and _fl.lower() not in ('unknown', 'غير محدد'):
+        rows.append(('حدود الخطة المجانية', esc(_fl)))
     if checked: rows.append(('تاريخ آخر فحص للرابط',ardate(checked)))
     facts=''.join(f'<dt>{k}</dt><dd>{v2}</dd>' for k,v2 in rows)
     if is_book:
