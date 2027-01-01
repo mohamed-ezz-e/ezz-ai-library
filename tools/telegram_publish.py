@@ -339,6 +339,25 @@ def main(argv):
                       'reason': 'more than %d minutes late' % int(queue.get('telegram_late_window_minutes', 180))})
                 s['telegram_missed_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
+    # مراجعة المطالبات القديمة: «sending» أقدم من ساعة ومعاهاش message_id يعني
+    # تشغيل مات في نص الإرسال — مش بنبعت تاني، بنعلّمها unverified وبنصرّح.
+    for s in queue['slots']:
+        if telegram_state(s) != 'sending' or s.get('telegram_message_id'):
+            continue
+        claim = s.get('telegram_claim_at')
+        try:
+            claim_dt = datetime.strptime(claim, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
+        except Exception:
+            claim_dt = now - timedelta(hours=2)
+        if (now - claim_dt) > timedelta(minutes=60):
+            s['telegram_state'] = 'unverified'
+            s['telegram_unverified_reason'] = 'claim since %s with no message id' % claim
+            print('UNVERIFIED %s — اتطالب بالإرسال %s ومافيش message_id. مش هيتعاد تلقائيًا؛ راجع القناة.'
+                  % (s['guid'], claim))
+            _log({'event': 'unverified', 'guid': s.get('guid'), 'claim_at': claim})
+            if write and not dry:
+                save_queue(queue)
+
     if only:
         candidates = [s for s in queue['slots'] if s['guid'] == only]
         if not candidates:
@@ -389,7 +408,7 @@ def main(argv):
         if _out.returncode == 0:
             _q = json.loads(_out.stdout)
             _fresh = next((x for x in _q.get('slots', []) if x.get('guid') == slot['guid']), None)
-            if _fresh and (_fresh.get('telegram_state') == 'published'
+            if _fresh and (_fresh.get('telegram_state') in ('published', 'sending')
                            or _fresh.get('telegram_message_id')) and not dry:
                 print('SKIP %s — تشغيل تاني بعته خلاص (%s · %s)'
                       % (slot['guid'], _fresh.get('telegram_state'),
@@ -397,6 +416,16 @@ def main(argv):
                 return 0
     except Exception as _e:
         print('تحذير: مقدرتش أقرا حالة origin/main (%s) — مكمل بالحالة المحلية' % type(_e).__name__)
+
+    # (١ يناير ٢٠٢٧) السبب الجذري للتكرار: تشغيل بيبعت الرسالة وبيموت قبل ما
+    # يسجّل الحالة، فالتشغيل اللي بعده بيشوفها «pending» ويبعت تاني (رسايل
+    # ١٥٠/١٥١ ثم ١٥٢/١٥٣ في نفس الصباح). الحل: بنطالب بالسلوت ونحفظ قبل الإرسال.
+    # الحالة «sending» مش بتتعتبر مستحقة في is_due، فمفيش إرسال تاني إلا بعد
+    # مراجعة بشرية (أو تحويلها لـunverified بعد مهلة).
+    slot['telegram_state'] = 'sending'
+    slot['telegram_claim_at'] = now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    if write and not dry:
+        save_queue(queue)
 
     photo = send_photo(token, chat_id, slot['image'], cap, dry)
     # الحالة الأول، والحفظ فورًا: اللي بيبعت لازم يسجّل إنه بعت قبل أي حاجة
