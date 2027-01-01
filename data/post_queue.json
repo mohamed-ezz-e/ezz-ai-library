@@ -1087,7 +1087,7 @@
   },
   {
    "guid": "ezz-0800-2027-01-02",
-   "slot": "2027-01-02T08:00:00+02:00",
+   "slot": "2027-01-02T10:00:00+02:00",
    "title": "إضافات المكتبة — 2027-01-02",
    "link": "https://ezz-library.pages.dev/catalog/",
    "image": "fb/cover-655-2026-12-21.jpg",
@@ -1096,7 +1096,7 @@
   },
   {
    "guid": "ezz-tg-lib-4of5-2027-01-02",
-   "slot": "2027-01-02T11:00:00+02:00",
+   "slot": "2027-01-02T20:00:00+02:00",
    "title": "📚 من المكتبة (٤/٥)",
    "link": "https://ezz-library.pages.dev/adawat",
    "image": "fb/cover-655-2026-12-21.jpg",
@@ -1113,7 +1113,7 @@
   },
   {
    "guid": "ezz-1200-2027-01-02",
-   "slot": "2027-01-02T12:00:00+02:00",
+   "slot": "2027-01-03T10:00:00+02:00",
    "title": "مكتبة التصميم والجرافيك",
    "link": "https://ezz-library.pages.dev/design.html",
    "image": "fb/lib-design.jpg",
@@ -1129,7 +1129,7 @@
   },
   {
    "guid": "ezz-1600-2027-01-02",
-   "slot": "2027-01-02T16:00:00+02:00",
+   "slot": "2027-01-03T20:00:00+02:00",
    "title": "أداة اليوم: ComfyUI",
    "link": "https://github.com/Comfy-Org/ComfyUI",
    "image": "fb/lib-dev.jpg",
@@ -1145,7 +1145,7 @@
   },
   {
    "guid": "ezz-2000-2027-01-02",
-   "slot": "2027-01-02T20:00:00+02:00",
+   "slot": "2027-01-04T10:00:00+02:00",
    "title": "فرصة اليوم: بوابة المنح",
    "link": "https://www.mastersportal.com/scholarships/",
    "image": "fb/cover-655-2026-12-21.jpg",
@@ -1161,7 +1161,7 @@
   },
   {
    "guid": "ezz-tg-lib-5of5-2027-01-03",
-   "slot": "2027-01-03T11:00:00+02:00",
+   "slot": "2027-01-04T20:00:00+02:00",
    "title": "📚 من المكتبة (٥/٥)",
    "link": "https://ezz-library.pages.dev/catalog/",
    "image": "fb/cover-655-2026-12-21.jpg",
@@ -1178,7 +1178,7 @@
   },
   {
    "guid": "ezz-1200-2027-01-03",
-   "slot": "2027-01-03T12:00:00+02:00",
+   "slot": "2027-01-05T10:00:00+02:00",
    "title": "مكتبة التسويق والأعمال",
    "link": "https://ezz-library.pages.dev/marketing.html",
    "image": "fb/lib-marketing.jpg",
@@ -1194,7 +1194,7 @@
   },
   {
    "guid": "ezz-1600-2027-01-03",
-   "slot": "2027-01-03T16:00:00+02:00",
+   "slot": "2027-01-05T20:00:00+02:00",
    "title": "أداة اليوم: Citation Machine",
    "link": "https://www.citationmachine.net",
    "image": "fb/lib-research.jpg",
@@ -1210,7 +1210,7 @@
   },
   {
    "guid": "ezz-2000-2027-01-03",
-   "slot": "2027-01-03T20:00:00+02:00",
+   "slot": "2027-01-06T10:00:00+02:00",
    "title": "فرصة اليوم: بروفيلو",
    "link": "https://www.profellow.com/",
    "image": "fb/cover-655-2026-12-21.jpg",
@@ -1225,7 +1225,7 @@
    "youtube_state": "staged"
   },
   {
-   "slot": "2027-01-04T08:00:00+02:00",
+   "slot": "2027-01-06T20:00:00+02:00",
    "title": "أداة اليوم: جوجل إيه آي ستوديو",
    "link": "https://ezz-library.pages.dev/r/AI-0007",
    "image": "fb/lib-ai.jpg",
@@ -1263,5 +1263,14 @@
  "held": {},
  "fb_late_window_minutes": 180,
  "fb_since": "2027-01-01T11:00:00+02:00",
- "fb_note": "(١ يناير ٢٠٢٧) فيسبوك بقى بينشره tools/fb_publish.py من الطابور ده مباشرة بدل الزاب اللي كان بيقرا facebook-feed.xml. fb_since أول سلوت على الطريق الجديد — اللي قبله تاريخ الزاب ومش «فات». fb_state لكل سلوت لوحده، وتليجرام ليه telegram_state، فكل قناة بتستهلك السلوت لوحدها."
+ "fb_note": "(١ يناير ٢٠٢٧) فيسبوك بقى بينشره tools/fb_publish.py من الطابور ده مباشرة بدل الزاب اللي كان بيقرا facebook-feed.xml. fb_since أول سلوت على الطريق الجديد — اللي قبله تاريخ الزاب ومش «فات». fb_state لكل سلوت لوحده، وتليجرام ليه telegram_state، فكل قناة بتستهلك السلوت لوحدها.",
+ "schedule_rule": {
+  "per_day": 2,
+  "times": [
+   "10:00",
+   "20:00"
+  ],
+  "note": "أمر محمد (٢ يناير ٢٠٢٧): النشر مرتين يوميًا على كل القنوات — الصبح ١٠:٠٠ وبالليل ٢٠:٠٠. الفيديوهات اليومية (١٠:٠٠ و١٨:٠٠) زي ما هي ومالهاش علاقة بالطابور ده.",
+  "updated_at": "2027-01-02T02:10:00+02:00"
+ }
 }
