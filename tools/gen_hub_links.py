@@ -34,6 +34,7 @@ LINKS = [
     ('/data-deletion', 'حذف البيانات'),
     ('/books/', 'الكتب'),
     ('/refs/', 'المراجع'),
+    ('/new/', 'جديد المكتبة'),   # (١ يناير ٢٠٢٧) كانت الصفحة الوحيدة بلا لينك ثابت
     ('/management/leadership', 'القيادة'),
     ('/marketing/services', 'خدمات التسويق'),
     ('/opps/opportunity', 'الفرص'),
