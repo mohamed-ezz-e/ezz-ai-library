@@ -231,6 +231,11 @@ STEPS = [
     # dedupe بيغيّر الوصف، والـJSON-LD بيقرا الوصف — فgen_schema لازم يلحق تاني
     # وإلا البوابة تقول ١٠ صفحات «محتاج توليد» (اتقاست ١ يناير ٢٠٢٧).
     ['python3', 'tools/gen_schema.py', '.'],
+    # (١ يناير ٢٠٢٧) روابط ثابتة للزاحف: ٣٤ قسم على الرئيسية + كل صفحة قانون
+    # وتعليم من صفحة أبوها. لازم بعد gen_laws_index/gen_assistants (بيعيدوا
+    # بناء الصفحات) وقبل page_dates/gen_sitemap عشان البصمة والخريطة تلحق.
+    ['python3', 'tools/gen_static_index_links.py'],
+    ['python3', 'tools/gen_static_index_links.py', '--check'],
     ['python3', 'tools/page_dates.py'],
     ['python3', 'tools/gen_sitemap.py'],
 ]

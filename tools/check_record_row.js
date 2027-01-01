@@ -89,13 +89,30 @@ const JS = `(() => {
 })()`;
 
 (async () => {
-  const chrome = spawn('/usr/bin/google-chrome', ['--headless=new', `--remote-debugging-port=${PORT}`, '--disable-gpu',
-    '--no-sandbox', '--hide-scrollbars', `--user-data-dir=/tmp/rr${PORT}-${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
-  let v = null;
-  for (let i = 0; i < 60; i++) {
-    try { v = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); break; } catch (e) { await sleep(250); }
+  // (١ يناير ٢٠٢٧) كروم مش دايمًا على نفس المسار: الـrunner فيه google-chrome،
+  // وأحيانًا google-chrome-stable أو chromium. الأول كان بيقع على مسار واحد
+  // وبيرجع ٣ «مش قادر أقيس» على سيرفر سليم — فشل مش عيب.
+  const BINS = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium'];
+  let chrome = null, v = null;
+  for (const bin of BINS) {
+    if (!fs.existsSync(bin)) continue;
+    chrome = spawn(bin, ['--headless=new', `--remote-debugging-port=${PORT}`, '--disable-gpu',
+      '--no-sandbox', '--hide-scrollbars', `--user-data-dir=/tmp/rr${PORT}-${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
+    v = null;
+    for (let i = 0; i < 40; i++) {
+      try { v = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); break; } catch (e) { await sleep(250); }
+    }
+    if (v) break;
+    try { chrome.kill('SIGKILL'); } catch (e) {}
+    chrome = null;
   }
-  if (!v) { console.error('FAIL: مش قادر أشغّل كروم على ' + PORT); process.exit(3); }
+  if (!v) {
+    const msg = 'مش قادر أشغّل كروم على ' + PORT + ' — مفيش متصفح في: ' + BINS.join(', ');
+    if (ALLOW_UNMEASURED) { console.error('WARN: ' + msg + ' (اتخطّت: --allow-unmeasured)'); process.exit(0); }
+    console.error('FAIL: ' + msg);
+    process.exit(3);
+  }
 
   const ws = new WebSocket(v.webSocketDebuggerUrl);
   await new Promise(r => ws.addEventListener('open', r));
