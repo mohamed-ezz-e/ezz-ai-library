@@ -38,13 +38,11 @@ API = 'https://graph.facebook.com/v21.0/%s'
 # `(#200) publish_actions is deprecated` لأن me = حساب محمد مش الصفحة. الصح
 # النداء على /{page-id}/…، والتوكن إما توكن صفحة أو توكن مستخدم عنده وصول.
 #
-# (١ يناير ٢٠٢٧، بعد التحقيق) الرقم الثابت ده كان غلط: /me/accounts بيرجّع
-# صفحة واحدة اسمها «مكتبة عز للذكاء الاصطناعى» برقم 1478003895401790، والكود
-# كان بيدوّر على 61597504927658، مش بيلاقيه، فبينشر كتوكن مستخدم → 403 (#200).
-# القاعدة دلوقتي: الرقم بيتحدد من /me/accounts وقت التشغيل. صفحة واحدة =
-# نستخدمها؛ أكتر من واحدة = نفشل بصوت عالي بالأسماء والأرقام بدل ما نخمّن.
-# FB_PAGE_ID باقي مدعوم كتثبيت صريح لما الأكاونت فيه أكتر من صفحة.
-PAGE_ID = os.environ.get('FB_PAGE_ID', '').strip()  # فاضي = يتحدد من /me/accounts
+# (١ يناير ٢٠٢٧) **مفيش رقم صفحة في الكود خلاص، ولا حتى كاحتياطي.** الرقم
+# القديم كان بيخلي النشر يروح على صفحة مش مملوكة للتوكن → 403 (#200). الصفحة
+# بقت هي اللي التوكن بيشوفها: بتتحدد من /me/accounts وقت التشغيل. صفحة واحدة
+# = نستخدمها؛ أكتر من واحدة = فشل صريح بالأسماء والأرقام بدل التخمين.
+PAGE_ID = ''  # بيتحدد من /me/accounts في resolve_page — ممنوع رقم ثابت هنا
 MESSAGE_LIMIT = 60000  # حد فيسبوك للرسالة طويلة جدًا؛ بنقصم قبله بمساحة
 
 
@@ -192,8 +190,8 @@ def resolve_page(token):
     """الصفحة اللي هننشر عليها، من /me/accounts — مش رقم ثابت في الكود.
 
     بيرجّع (توكن النشر، اسم الصفحة، تشخيص بلا أسرار) وبيثبّت PAGE_ID.
-    صفحة واحدة = نستخدمها. أكتر من واحدة = لازم FB_PAGE_ID يطابق واحدة منها،
-    وإلا بنفشل بصوت عالي بالأسماء والأرقام. صفر صفحات = فشل صريح، مش تخمين.
+    صفحة واحدة = نستخدمها. أكتر من واحدة = بنفشل بصوت عالي بالأسماء والأرقام
+    بدل ما نخمّن. صفر صفحات = فشل صريح كمان.
     التوكن عمره ما بيتطبع ولا بيتسجل — بس الأسماء والأرقام.
     """
     global PAGE_ID
@@ -210,16 +208,10 @@ def resolve_page(token):
             'page_ids': ids, 'page_names': names}
     if not data:
         raise SystemExit('التوكن مش شايف أي صفحة في /me/accounts — مفيش صفحة ننشر عليها')
-    if PAGE_ID:
-        pinned = [p for p in data if str(p.get('id')) == PAGE_ID]
-        if not pinned:
-            raise SystemExit('FB_PAGE_ID=%s مش من ضمن الصفحات اللي التوكن شايفها: %s'
-                             % (PAGE_ID, listing))
-        page, diag['source'] = pinned[0], 'pinned'
-    elif len(data) == 1:
+    if len(data) == 1:
         page, diag['source'] = data[0], 'single'
     else:
-        raise SystemExit('التوكن شايف %d صفحات — محتاج FB_PAGE_ID يحدد واحدة: %s'
+        raise SystemExit('التوكن شايف %d صفحات — مش هنخمّن أنهي واحدة: %s'
                          % (len(data), listing))
     if not page.get('access_token'):
         raise SystemExit('صفحة %s (%s) من غير access_token — التوكن مش عنده صلاحية نشر'
@@ -294,55 +286,7 @@ def verify(token, post_id):
 
 # ------------------------------------------------------------------- the run
 
-def _identity_probe():
-    """(١ يناير ٢٠٢٧) تعارض في الـID: الكود بينشر على 61597504927658 وfb_diag شاف
-    1478003895401790 في /me/accounts. السؤال: أنهي واحدة الصفحة الحية؟
-    النداء ده بيسأل Graph API ويسجّل الاسم والمتابعين وآخر منشور للـID الاتنين في
-    data/post_log.jsonl (الملف اللي بيتكومّت) عشان نقدر نقراه من غير وصول للوجات.
-    ممنوع يطبع التوكن، وممنوع يوقف النشر: أي استثناء بيتسجل وبيتجاهل.
-    بيشتغل مرة واحدة بس: لو data/fb_identity.json موجود، مفيش نداء.
-    """
-    import json, os, urllib.request, urllib.error
-    tok = os.environ.get('FB_PAGE_TOKEN') or ''
-    if not tok:
-        return
-    if os.path.exists(os.path.join(ROOT, 'data', 'fb_identity.json')):
-        return
-    def get(path):
-        sep = '&' if '?' in path else '?'
-        url = 'https://graph.facebook.com/v21.0/' + path + sep + 'access_token=' + tok
-        try:
-            with urllib.request.urlopen(url, timeout=20) as r:
-                return r.status, json.load(r)
-        except urllib.error.HTTPError as e:
-            body = e.read()
-            try:
-                return e.code, json.loads(body)
-            except Exception:
-                return e.code, {'raw': body[:200].decode('utf-8', 'ignore')}
-        except Exception as e:
-            return 0, {'exception': type(e).__name__}
-    out = {}
-    for k, pth in {
-        'me': 'me?fields=id,name,fan_count,followers_count,link',
-        'accounts': 'me/accounts?fields=id,name,fan_count,followers_count,link',
-        'page_61597504927658': '61597504927658?fields=id,name,fan_count,followers_count,link',
-        'page_1478003895401790': '1478003895401790?fields=id,name,fan_count,followers_count,link',
-        'posts_61597504927658': '61597504927658/posts?limit=1&fields=created_time',
-        'posts_1478003895401790': '1478003895401790/posts?limit=1&fields=created_time',
-    }.items():
-        st, body = get(pth)
-        out[k] = {'status': st, 'body': body}
-    with open(os.path.join(ROOT, 'data', 'fb_identity.json'), 'w', encoding='utf-8') as fh:
-        json.dump(out, fh, ensure_ascii=False, indent=1)
-    _log({'event': 'fb_identity', 'result': out})
-
-
 def main(argv):
-    try:
-        _identity_probe()
-    except Exception:
-        pass
     token = os.environ.get('FB_PAGE_TOKEN', '').strip()
     write = '--write' in argv
     dry = '--dry-run' in argv or not write
