@@ -46,3 +46,12 @@
 /catalog/data/*
   Cache-Control: no-cache, must-revalidate, max-age=0
   CDN-Cache-Control: no-cache
+
+# (١ يناير ٢٠٢٧) اللي مالوش لازمة يتعرض للزائر مايتخزّنش في الكاش.
+# نشرة طلعت من غير حجب، والكاش خدم /tools/chain.py و/data/* من نسخة قديمة
+# بعد ما الملفات اتشالت من النشر. no-store على المجلدين يمنع تكرار ده.
+/tools/*
+  Cache-Control: no-store
+
+/data/*
+  Cache-Control: no-store
