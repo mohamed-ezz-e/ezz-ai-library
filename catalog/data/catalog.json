@@ -5,7 +5,7 @@
   "version": "1.0",
   "built": "2027-01-01",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-  "total": 1413,
+  "total": 1417,
   "verified": 28,
   "checked": 125,
   "sections_live": 27,
@@ -280,8 +280,8 @@
     "reason": "الموقع ردّ 404 ومكتوب عليه «This app isn't live yet» — المنتج نفسه مش منشور؛ اتشال من الفهرس في ٢٠٢٦-١٢-٢١ بقرار المالك. لو رجع اشتغل يتضاف تاني بنفس المعرف."
    }
   ],
-  "shallow": 25,
-  "no_evidence": 1360
+  "shallow": 30,
+  "no_evidence": 1359
  },
  "sections": [
   {
@@ -293,13 +293,13 @@
    "chapters": [
     4
    ],
-   "count": 236,
+   "count": 237,
    "verified": 1,
    "checked": 19,
    "cert_warn": 0,
    "pending": 1,
    "status": "live",
-   "shallow": 0,
+   "shallow": 1,
    "no_evidence": 235
   },
   {
@@ -311,13 +311,13 @@
    "chapters": [
     5
    ],
-   "count": 129,
+   "count": 130,
    "verified": 6,
    "checked": 5,
    "cert_warn": 0,
    "pending": 2,
    "status": "live",
-   "shallow": 7,
+   "shallow": 8,
    "no_evidence": 116
   },
   {
@@ -347,13 +347,13 @@
    "chapters": [
     7
    ],
-   "count": 178,
+   "count": 179,
    "verified": 0,
    "checked": 4,
    "cert_warn": 1,
    "pending": 3,
    "status": "live",
-   "shallow": 0,
+   "shallow": 1,
    "no_evidence": 178
   },
   {
@@ -565,13 +565,13 @@
    "chapters": [
     20
    ],
-   "count": 78,
+   "count": 79,
    "verified": 1,
    "checked": 9,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 0,
+   "shallow": 1,
    "no_evidence": 77
   },
   {
@@ -589,8 +589,8 @@
    "cert_warn": 0,
    "pending": 3,
    "status": "live",
-   "shallow": 1,
-   "no_evidence": 123
+   "shallow": 2,
+   "no_evidence": 122
   },
   {
    "n": 18,
@@ -10677,12 +10677,12 @@
    "sub": "قواعد البيانات وSQL",
    "name": "سوبا بيس",
    "url": "https://supabase.com",
-   "desc": "قاعدة بيانات مجانية مع واجهة برمجية ومصادقة للمشاريع الصغيرة.",
+   "desc": "قاعدة بيانات مجانية مع واجهة برمجية ومصادقة للمشاريع الصغيرة. — الربط الرسمي بين Bolt وSupabase متاح على خطط Bolt المدفوعة (Pro أو Teams)؛ خطة Bolt المجانية ما بتدعمش الربط. خطة Supabase المجانية نفسها ما بتتأثرش. — شروط الخدمة (بند ١٣) فيها تحكيم وتنازل عن الدعوى الجماعية والمحاكمة بالهيئة المنصوصة، وSupabase مش بيستخدم بيانات العميل لتدريب موديلات بدون موافقة كتابية.",
    "country": "global",
    "lang": "en",
    "type": "منصة",
    "cost": "free_partial",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "link": "carried",
    "tier": "verified",
    "en": "Supabase",
@@ -10709,9 +10709,9 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-31",
-   "evidence_checked": "2026-12-31",
-   "evidence_url": "https://web.archive.org/web/20261230225102/https://supabase.com/",
+   "recheck_by": "2027-04-01",
+   "evidence_checked": "2027-01-01",
+   "evidence_url": "https://supabase.com/terms",
    "evidence_date": "2026-12-30",
    "evidence_status": "200",
    "review_level": "link_checked",
@@ -10725,7 +10725,7 @@
      "state": "scored"
     },
     "content": {
-     "earned": 16,
+     "earned": 20,
      "weight": 20,
      "state": "scored"
     },
@@ -10753,7 +10753,10 @@
    "score_state": "not_computed",
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
-   ]
+   ],
+   "reviewed_at": "2027-01-01",
+   "evidence_title": "Supabase Terms of Service",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · صفحة الأسعار فيها خطة Free، والشروط في supabase.com/terms بند ١٣"
   },
   {
    "sec": "DEV",
@@ -72384,12 +72387,12 @@
    "sub": "تطوير المواقع والتطبيقات",
    "name": "بولت",
    "url": "https://bolt.new/",
-   "desc": "بناء مواقع وتطبيقات بالكلام: توصف الفكرة وهو يكتب الكود ويشغّله ويستضيفه. خطة مجانية دائمة بدون بطاقة، بحد ٣٠٠ ألف توكن يوميًا ومليون شهريًا.",
+   "desc": "بناء مواقع وتطبيقات بالكلام: توصف الفكرة وهو يكتب الكود ويشغّله ويستضيفه. خطة مجانية دائمة بدون بطاقة، بحد ٣٠٠ ألف توكن يوميًا ومليون شهريًا. — الشروط الحاكمة لـBolt هي شروط StackBlitz (بند ٣٫٥): المحتوى المؤهل ممكن يُستخدم لتدريب النماذج وإعداد مجموعات بيانات منزوعة الهوية تُرخَّص لأطراف تالتة مقابل مادي؛ الإيقاف مجاني وبأي خطة من إعدادات الحساب أو privacy@stackblitz.com (ومش بيرجّع معالجة اتعملت ولا موديلات اتدربت)؛ وحسابات EEA والمملكة المتحدة وسويسرا مستثناة (Restricted Region). — الربط الرسمي بين Bolt وSupabase متاح على خطط Bolt المدفوعة (Pro أو Teams)؛ خطة Bolt المجانية ما بتدعمش الربط. خطة Supabase المجانية نفسها ما بتتأثرش.",
    "country": "global",
    "lang": "en",
    "type": "أداة",
    "cost": "free_partial",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "link": "ok",
    "tier": "verified",
    "en": "Bolt",
@@ -72413,14 +72416,14 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-31",
+   "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
    "score": null,
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 10,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -72453,7 +72456,12 @@
    "score_state": "not_computed",
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
-   ]
+   ],
+   "reviewed_at": "2027-01-01",
+   "evidence_checked": "2027-01-01",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Bolt AI builder: Websites, apps & prototypes» · الشروط من stackblitz.com/terms-of-service",
+   "evidence_url": "https://stackblitz.com/terms-of-service",
+   "evidence_title": "StackBlitz | Terms of Service"
   },
   {
    "sec": "MEDIA",
@@ -99376,12 +99384,12 @@
    "sub": "إعداد الرسائل",
    "name": "جيني إيه آي",
    "url": "https://jenni.ai/",
-   "desc": "مساعد كتابة أكاديمية: إكمال تلقائي داخل النص وتوثيق مراجع. الخطة المجانية: ١٥ إكمال يوميًا، ٥ طلبات دردشة، و١٠ رفع PDF.",
+   "desc": "كاتب أكاديمي ومساعد بحث للطلاب والباحثين: بيكتب ويراجع ويوثّق، وكل ادعاء مربوط بمصدره.",
    "country": "global",
    "lang": "en",
    "type": "أداة",
    "cost": "free_partial",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "link": "works",
    "tier": "verified",
    "en": "Jenni AI",
@@ -99405,14 +99413,14 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-31",
+   "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
    "score": null,
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 10,
+     "earned": 22,
      "weight": 30,
      "state": "scored"
     },
@@ -99445,7 +99453,19 @@
    "score_state": "not_computed",
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
-   ]
+   ],
+   "reviewed_at": "2027-01-01",
+   "evidence_checked": "2027-01-01",
+   "evidence_url": "https://jenni.ai/",
+   "evidence_title": "Jenni | AI Academic Writer & Research Tool for Students & Academics",
+   "evidence_excerpt": "Jenni is the AI workspace where researchers read, write, and cite — with every claim traceable to the source.",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://jenni.ai/",
+    "evidence_excerpt": "Jenni is the AI workspace where researchers read, write, and cite — with every claim traceable to the source."
+   },
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Jenni | AI Academic Writer & Research Tool for Students & Academics»"
   },
   {
    "sec": "BOOK",
@@ -115174,6 +115194,383 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ]
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "DEV",
+   "secn": 2,
+   "sub": "تطوير المواقع والتطبيقات",
+   "name": "كادو",
+   "en": "Kado",
+   "desc": "واجهة برمجية لموديلات لغوية متوافقة مع OpenAI، مجانية لتطبيقات المستهلك وبتمويل من إعلانات — بدون كارت ائتمان، ومش موجهة لوكلاء البرمجة ولا المؤسسات الكبيرة.",
+   "url": "https://kado.so/",
+   "type": "خدمة",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Kado — Free LLM API for Consumer Apps»",
+   "evidence_url": "https://kado.so/",
+   "evidence_title": "Kado — Free LLM API for Consumer Apps",
+   "evidence_excerpt": "A free, OpenAI-compatible LLM API for consumer apps with streaming, tool calling, inline image inputs, and built-in web search.",
+   "cost_source": "https://kado.so/",
+   "cost_reason": "الصفحة الرئيسية بتوصف الواجهة بأنها مجانية لمطوري تطبيقات المستهلك، بتمويل من إعلانات وبدون كارت ائتمان",
+   "cost_evidence": "Free AI for your app's users. A free, OpenAI-compatible LLM API … Funded by relevant sponsored offers … no credit card required.",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://kado.so/",
+    "evidence_excerpt": "A free, OpenAI-compatible LLM API for consumer apps with streaming, tool calling, inline image inputs, and built-in web search."
+   },
+   "source_url": "https://kado.so/",
+   "id": "DEV-132",
+   "tags": [
+    "تطوير المواقع والتطبيقات",
+    "خدمة",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_state": "not_computed",
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 20,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "license": "external-link",
+   "license_note": "خدمة مستضافة بشروط استخدام على موقعها (kado.so) — مفيش ترخيص مفتوح معلن للواجهة."
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "EDU",
+   "secn": 4,
+   "sub": "أدوات المعلمين",
+   "name": "سبارك سكول",
+   "en": "SparkSkool",
+   "desc": "مساعد تدريس بالذكاء الاصطناعي: بيصحّح امتحانات ورقية ورقمية، وبيكتب الاختبار الجاي، وبيحوّل الدروس لألعاب صفية — بخطة مجانية دائمة وبدون كارت، وأربع لغات.",
+   "url": "https://sparkskool.com/",
+   "type": "أداة",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «SparkSkool: AI grading, tests and classroom games for teachers»",
+   "evidence_url": "https://sparkskool.com/",
+   "evidence_title": "SparkSkool: AI grading, tests and classroom games for teachers",
+   "evidence_excerpt": "Spark grades your paper and digital exams, writes your next test and turns lessons into games … Free forever plan. No credit card.",
+   "cost_source": "https://sparkskool.com/",
+   "cost_reason": "الصفحة الرئيسية بتعلن «Free forever plan» وبدون كارت ائتمان",
+   "cost_evidence": "Free forever plan. No credit card. Sign up with Google in seconds.",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://sparkskool.com/",
+    "evidence_excerpt": "Spark grades your paper and digital exams, writes your next test and turns lessons into games … Free forever plan. No credit card."
+   },
+   "source_url": "https://sparkskool.com/",
+   "id": "EDU-180",
+   "tags": [
+    "أدوات المعلمين",
+    "أداة",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_state": "not_computed",
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 20,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "license": "external-link",
+   "license_note": "خدمة مستضافة بشروط استخدام على موقعها (sparkskool.com) — الخطة المجانية دائمة ومفيش ترخيص مفتوح معلن."
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free_partial",
+   "cost_ar": "مجاني بحدود",
+   "cost_class": "free_partial",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "AI",
+   "secn": 1,
+   "sub": "أدوات ومساعدات عامة",
+   "name": "ريفلكس",
+   "en": "Reflex AI",
+   "desc": "مساعد عربي بيسلّم شغل جاهز من محادثة واحدة: لوجو، بوستات سوشيال، متجر إلكتروني، فيديو موشن بتعليق عربي، لعبة، وملفات PDF وExcel — برصيد يومي مجاني. الحدود المقيسة على حساب المكتبة: ٦٠ وحدة يوميًا (صفحة الأسعار بتقول ٣٠)، الوحدة = رد نصي بسيط، والرصيد بيتصفّر نص الليل بتوقيت القاهرة، ومفيش اختيار موديل في الواجهة، والمستخدم المجاني بيشوف بلوك إعلان بعد الرد.",
+   "url": "https://reflexai.online/",
+   "type": "أداة",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Reflex AI — ريفلكس»",
+   "evidence_url": "https://reflexai.online/",
+   "evidence_title": "Reflex AI — ريفلكس",
+   "evidence_excerpt": "Reflex (ريفلكس) ذكاء اصطناعي بيسلّمك الشغل جاهز … كل ده من محادثة واحدة، وبرصيد يومي مجاني.",
+   "cost_source": "https://reflexai.online/",
+   "cost_reason": "الصفحة بتقول «برصيد يومي مجاني»؛ الحدود الرقمية اتقاست على حساب المكتبة نفسه (٦٠ وحدة) وصفحة الأسعار بتقول ٣٠",
+   "cost_evidence": "وبرصيد يومي مجاني",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://reflexai.online/",
+    "evidence_excerpt": "Reflex (ريفلكس) ذكاء اصطناعي بيسلّمك الشغل جاهز … كل ده من محادثة واحدة، وبرصيد يومي مجاني."
+   },
+   "source_url": "https://reflexai.online/",
+   "id": "AI-245",
+   "tags": [
+    "أدوات ومساعدات عامة",
+    "أداة",
+    "مجاني بحدود"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_state": "not_computed",
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 20,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "license": "external-link",
+   "license_note": "خدمة مستضافة بشروط استخدام على موقعها (reflexai.online) — مفيش ترخيص مفتوح معلن."
+  },
+  {
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "cost_class": "free",
+   "link": "works",
+   "status3": "works",
+   "tier": "verified",
+   "tier_ar": "متحقق في المكتبة",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "recheck_by": "2027-04-01",
+   "review_level": "source_opened",
+   "reviewed_at": "2027-01-01",
+   "review_method": "automated",
+   "evidence_http": 200,
+   "evidence_checked": "2027-01-01",
+   "evidence_verdict": "متحقق",
+   "evidence_by": "http-check",
+   "cost_checked": "2027-01-01",
+   "sec": "LANG",
+   "secn": 16,
+   "sub": "الإنجليزية",
+   "name": "إنجلش فور يو",
+   "en": "English For You",
+   "desc": "قناة يوتيوب مجانية لتعلم الإنجليزية بثلاثة مستويات (مبتدئ · ابتدائي · متوسط)، فيها ٦٢٨ فيديو و٢٫٢٦ مليون مشترك وقت التسجيل.",
+   "url": "https://www.youtube.com/@EnglishForYouTV",
+   "type": "دورة",
+   "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «English For You - YouTube» · ٢٫٢٦M مشترك · ٦٢٨ فيديو",
+   "evidence_url": "https://www.youtube.com/@EnglishForYouTV",
+   "evidence_title": "English For You - YouTube",
+   "evidence_excerpt": "Englishforyoutv is a free Channel for English learners. … includes 3 levels: Beginner, Elementary and Intermediate.",
+   "cost_source": "https://www.youtube.com/@EnglishForYouTV",
+   "cost_reason": "القناة بتوصف نفسها بأنها مجانية لمتعلمي الإنجليزية وبثلاثة مستويات",
+   "cost_evidence": "Englishforyoutv is a free Channel for English learners.",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true,
+    "evidence_url": "https://www.youtube.com/@EnglishForYouTV",
+    "evidence_excerpt": "Englishforyoutv is a free Channel for English learners. … includes 3 levels: Beginner, Elementary and Intermediate."
+   },
+   "source_url": "https://www.youtube.com/@EnglishForYouTV",
+   "id": "LANG-80",
+   "tags": [
+    "الإنجليزية",
+    "دورة",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_state": "not_computed",
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 20,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "license": "external-link",
+   "license_note": "محتوى على يوتيوب بشروط يوتيوب نفسها — القناة مجانية للمشاهدة ومفيش ترخيص مفتوح معلن للحلقات."
   }
  ]
 }

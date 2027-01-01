@@ -54,11 +54,11 @@
    "weight": 5
   }
  ],
- "records": 1413,
- "scored": 1411,
+ "records": 1417,
+ "scored": 1415,
  "unscored": 2,
  "bands": {
-  "90-100": 756,
+  "90-100": 760,
   "75-89": 549,
   "60-74": 105,
   "0-59": 1
@@ -1107,6 +1107,26 @@
   },
   {
    "id": "AI-244",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "AI-245",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -2867,6 +2887,26 @@
   },
   {
    "id": "DEV-131",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "DEV-132",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -5687,6 +5727,26 @@
   },
   {
    "id": "EDU-179",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "EDU-180",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -8647,6 +8707,26 @@
   },
   {
    "id": "LANG-78",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "LANG-80",
    "score": 100,
    "points": 5,
    "possible": 5,

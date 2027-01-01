@@ -4,7 +4,7 @@
  "days": [
   {
    "date": "2027-01-01",
-   "count": 17,
+   "count": 21,
    "in_library": 0,
    "items": [
     {
@@ -16,6 +16,17 @@
      "secn": 1,
      "sub": "أدوات ومساعدات عامة",
      "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "AI-245",
+     "name": "ريفلكس",
+     "en": "Reflex AI",
+     "url": "https://reflexai.online/",
+     "sec": "AI",
+     "secn": 1,
+     "sub": "أدوات ومساعدات عامة",
+     "cost": "مجاني بحدود",
      "lib": false
     },
     {
@@ -107,35 +118,24 @@
      "lib": false
     },
     {
-     "id": "MEDIA-63",
-     "name": "كريتا",
-     "en": "Krita",
-     "url": "https://krita.org/en/",
-     "sec": "MEDIA",
-     "secn": 19,
-     "sub": "تحرير الصور وبدائل فوتوشوب",
+     "id": "DEV-132",
+     "name": "كادو",
+     "en": "Kado",
+     "url": "https://kado.so/",
+     "sec": "DEV",
+     "secn": 2,
+     "sub": "تطوير المواقع والتطبيقات",
      "cost": "مجاني",
      "lib": false
     },
     {
-     "id": "MEDIA-64",
-     "name": "إنكسكيب",
-     "en": "Inkscape",
-     "url": "https://inkscape.org/",
-     "sec": "MEDIA",
-     "secn": 19,
-     "sub": "تحرير الصور وبدائل فوتوشوب",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "MEDIA-65",
-     "name": "ويكيميديا كومنز",
-     "en": "Wikimedia Commons",
-     "url": "https://commons.wikimedia.org/wiki/Main_Page",
-     "sec": "MEDIA",
-     "secn": 19,
-     "sub": "التصوير والصور المجانية",
+     "id": "EDU-180",
+     "name": "سبارك سكول",
+     "en": "SparkSkool",
+     "url": "https://sparkskool.com/",
+     "sec": "EDU",
+     "secn": 4,
+     "sub": "أدوات المعلمين",
      "cost": "مجاني",
      "lib": false
     }

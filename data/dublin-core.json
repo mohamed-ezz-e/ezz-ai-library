@@ -3,7 +3,7 @@
  "standard": "Dublin Core — 15 Core Elements (DCMI) + ezz:* local extension",
  "license_note": "الميتاداتا دي من إنتاج مكتبة عز للذكاء الاصطناعي، ومتاحة للاستخدام مع الإشارة للمصدر. المكتبة بتفهرس وبتدل على موارد غيرها ومش بتملك حقوقها؛ حقوق كل مورد عند صاحبه.",
  "note": "العنصر اللي قيمته null مش عندنا في البيانات — مش صفر ومش \"unknown\". مفتاح elements بيقول كل عنصر جاله من فين.",
- "count": 1413,
+ "count": 1417,
  "elements": {
   "dc:title": "اسم المورد بالعربي — catalog.name",
   "dc:creator": "المُنشئ الأصلي للمورد — مش مسجّل عندنا، فبيطلع null دايمًا",
@@ -7307,6 +7307,37 @@
    "ezz:recheck_by": "2027-01-15"
   },
   {
+   "dc:title": "ريفلكس",
+   "dc:creator": null,
+   "dc:subject": [
+    "مكتبة الذكاء الاصطناعي",
+    "أدوات ومساعدات عامة",
+    "أداة",
+    "مجاني بحدود"
+   ],
+   "dc:description": "مساعد عربي بيسلّم شغل جاهز من محادثة واحدة: لوجو، بوستات سوشيال، متجر إلكتروني، فيديو موشن بتعليق عربي، لعبة، وملفات PDF وExcel — برصيد يومي مجاني. الحدود المقيسة على حساب المكتبة: ٦٠ وحدة يوميًا (صفحة الأسعار بتقول ٣٠)، الوحدة = رد نصي بسيط، والرصيد بيتصفّر نص الليل بتوقيت القاهرة، ومفيش اختيار موديل في الواجهة، والمستخدم المجاني بيشوف بلوك إعلان بعد الرد.",
+   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
+   "dc:contributor": null,
+   "dc:date": "2027-01-01",
+   "dc:type": "أداة",
+   "dc:format": null,
+   "dc:identifier": "https://reflexai.online/",
+   "dc:source": "https://reflexai.online/",
+   "dc:language": "en",
+   "dc:relation": null,
+   "dc:coverage": "global",
+   "dc:rights": "خدمة مستضافة بشروط استخدام على موقعها (reflexai.online) — مفيش ترخيص مفتوح معلن.",
+   "ezz:record_id": "AI-245",
+   "ezz:library": "مكتبة الذكاء الاصطناعي",
+   "ezz:license_code": "external-link",
+   "ezz:cost_class": "free_partial",
+   "ezz:cost_ar": "مجاني بحدود",
+   "ezz:link_status": "works",
+   "ezz:last_checked": "2027-01-01",
+   "ezz:evidence_date": null,
+   "ezz:recheck_by": "2027-01-15"
+  },
+  {
    "dc:title": "ديل كارنيجي",
    "dc:creator": null,
    "dc:subject": [
@@ -11986,7 +12017,7 @@
     "أداة",
     "مجاني جزئيًا"
    ],
-   "dc:description": "مساعد كتابة أكاديمية: إكمال تلقائي داخل النص وتوثيق مراجع. الخطة المجانية: ١٥ إكمال يوميًا، ٥ طلبات دردشة، و١٠ رفع PDF.",
+   "dc:description": "كاتب أكاديمي ومساعد بحث للطلاب والباحثين: بيكتب ويراجع ويوثّق، وكل ادعاء مربوط بمصدره.",
    "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
    "dc:contributor": null,
    "dc:date": "2026-12-22",
@@ -12004,7 +12035,7 @@
    "ezz:cost_class": null,
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
-   "ezz:last_checked": "2026-12-31",
+   "ezz:last_checked": "2027-01-01",
    "ezz:evidence_date": null,
    "ezz:recheck_by": "2027-03-31"
   },
@@ -14292,7 +14323,7 @@
     "منصة",
     "مجاني جزئيًا"
    ],
-   "dc:description": "قاعدة بيانات مجانية مع واجهة برمجية ومصادقة للمشاريع الصغيرة.",
+   "dc:description": "قاعدة بيانات مجانية مع واجهة برمجية ومصادقة للمشاريع الصغيرة. — الربط الرسمي بين Bolt وSupabase متاح على خطط Bolt المدفوعة (Pro أو Teams)؛ خطة Bolt المجانية ما بتدعمش الربط. خطة Supabase المجانية نفسها ما بتتأثرش. — شروط الخدمة (بند ١٣) فيها تحكيم وتنازل عن الدعوى الجماعية والمحاكمة بالهيئة المنصوصة، وSupabase مش بيستخدم بيانات العميل لتدريب موديلات بدون موافقة كتابية.",
    "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
    "dc:contributor": null,
    "dc:date": "2026-12-15",
@@ -14310,7 +14341,7 @@
    "ezz:cost_class": null,
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
-   "ezz:last_checked": "2026-12-31",
+   "ezz:last_checked": "2027-01-01",
    "ezz:evidence_date": "2026-12-30",
    "ezz:recheck_by": "2027-03-31"
   },
@@ -16522,7 +16553,7 @@
     "أداة",
     "مجاني جزئيًا"
    ],
-   "dc:description": "بناء مواقع وتطبيقات بالكلام: توصف الفكرة وهو يكتب الكود ويشغّله ويستضيفه. خطة مجانية دائمة بدون بطاقة، بحد ٣٠٠ ألف توكن يوميًا ومليون شهريًا.",
+   "dc:description": "بناء مواقع وتطبيقات بالكلام: توصف الفكرة وهو يكتب الكود ويشغّله ويستضيفه. خطة مجانية دائمة بدون بطاقة، بحد ٣٠٠ ألف توكن يوميًا ومليون شهريًا. — الشروط الحاكمة لـBolt هي شروط StackBlitz (بند ٣٫٥): المحتوى المؤهل ممكن يُستخدم لتدريب النماذج وإعداد مجموعات بيانات منزوعة الهوية تُرخَّص لأطراف تالتة مقابل مادي؛ الإيقاف مجاني وبأي خطة من إعدادات الحساب أو privacy@stackblitz.com (ومش بيرجّع معالجة اتعملت ولا موديلات اتدربت)؛ وحسابات EEA والمملكة المتحدة وسويسرا مستثناة (Restricted Region). — الربط الرسمي بين Bolt وSupabase متاح على خطط Bolt المدفوعة (Pro أو Teams)؛ خطة Bolt المجانية ما بتدعمش الربط. خطة Supabase المجانية نفسها ما بتتأثرش.",
    "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
    "dc:contributor": null,
    "dc:date": "2026-12-17",
@@ -16540,7 +16571,7 @@
    "ezz:cost_class": null,
    "ezz:cost_ar": "مجاني جزئيًا",
    "ezz:link_status": "works",
-   "ezz:last_checked": "2026-12-31",
+   "ezz:last_checked": "2027-01-01",
    "ezz:evidence_date": null,
    "ezz:recheck_by": "2027-03-31"
   },
@@ -17403,6 +17434,37 @@
    "dc:coverage": "global",
    "dc:rights": "مفتوح المصدر (الترخيص على صفحة المشروع) — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
    "ezz:record_id": "DEV-131",
+   "ezz:library": "مكتبة البرمجة والتكنولوجيا",
+   "ezz:license_code": "external-link",
+   "ezz:cost_class": "free",
+   "ezz:cost_ar": "مجاني",
+   "ezz:link_status": "works",
+   "ezz:last_checked": "2027-01-01",
+   "ezz:evidence_date": null,
+   "ezz:recheck_by": "2027-01-15"
+  },
+  {
+   "dc:title": "كادو",
+   "dc:creator": null,
+   "dc:subject": [
+    "مكتبة البرمجة والتكنولوجيا",
+    "تطوير المواقع والتطبيقات",
+    "خدمة",
+    "مجاني"
+   ],
+   "dc:description": "واجهة برمجية لموديلات لغوية متوافقة مع OpenAI، مجانية لتطبيقات المستهلك وبتمويل من إعلانات — بدون كارت ائتمان، ومش موجهة لوكلاء البرمجة ولا المؤسسات الكبيرة.",
+   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
+   "dc:contributor": null,
+   "dc:date": "2027-01-01",
+   "dc:type": "خدمة",
+   "dc:format": null,
+   "dc:identifier": "https://kado.so/",
+   "dc:source": "https://kado.so/",
+   "dc:language": "en",
+   "dc:relation": null,
+   "dc:coverage": "global",
+   "dc:rights": "خدمة مستضافة بشروط استخدام على موقعها (kado.so) — مفيش ترخيص مفتوح معلن للواجهة.",
+   "ezz:record_id": "DEV-132",
    "ezz:library": "مكتبة البرمجة والتكنولوجيا",
    "ezz:license_code": "external-link",
    "ezz:cost_class": "free",
@@ -25024,6 +25086,36 @@
    "ezz:recheck_by": "2027-03-29"
   },
   {
+   "dc:title": "سبارك سكول",
+   "dc:creator": null,
+   "dc:subject": [
+    "أدوات المعلمين",
+    "أداة",
+    "مجاني"
+   ],
+   "dc:description": "مساعد تدريس بالذكاء الاصطناعي: بيصحّح امتحانات ورقية ورقمية، وبيكتب الاختبار الجاي، وبيحوّل الدروس لألعاب صفية — بخطة مجانية دائمة وبدون كارت، وأربع لغات.",
+   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
+   "dc:contributor": null,
+   "dc:date": "2027-01-01",
+   "dc:type": "أداة",
+   "dc:format": null,
+   "dc:identifier": "https://sparkskool.com/",
+   "dc:source": "https://sparkskool.com/",
+   "dc:language": "en",
+   "dc:relation": null,
+   "dc:coverage": "global",
+   "dc:rights": "خدمة مستضافة بشروط استخدام على موقعها (sparkskool.com) — الخطة المجانية دائمة ومفيش ترخيص مفتوح معلن.",
+   "ezz:record_id": "EDU-180",
+   "ezz:library": null,
+   "ezz:license_code": "external-link",
+   "ezz:cost_class": "free",
+   "ezz:cost_ar": "مجاني",
+   "ezz:link_status": "works",
+   "ezz:last_checked": "2027-01-01",
+   "ezz:evidence_date": null,
+   "ezz:recheck_by": "2027-01-15"
+  },
+  {
    "dc:title": "هيئة الطاقة الجديدة والمتجددة — مصر",
    "dc:creator": null,
    "dc:subject": [
@@ -31533,6 +31625,36 @@
    "ezz:last_checked": "2026-12-31",
    "ezz:evidence_date": null,
    "ezz:recheck_by": "2027-01-14"
+  },
+  {
+   "dc:title": "إنجلش فور يو",
+   "dc:creator": null,
+   "dc:subject": [
+    "الإنجليزية",
+    "دورة",
+    "مجاني"
+   ],
+   "dc:description": "قناة يوتيوب مجانية لتعلم الإنجليزية بثلاثة مستويات (مبتدئ · ابتدائي · متوسط)، فيها ٦٢٨ فيديو و٢٫٢٦ مليون مشترك وقت التسجيل.",
+   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
+   "dc:contributor": null,
+   "dc:date": "2027-01-01",
+   "dc:type": "دورة",
+   "dc:format": null,
+   "dc:identifier": "https://www.youtube.com/@EnglishForYouTV",
+   "dc:source": "https://www.youtube.com/@EnglishForYouTV",
+   "dc:language": "en",
+   "dc:relation": null,
+   "dc:coverage": "global",
+   "dc:rights": "محتوى على يوتيوب بشروط يوتيوب نفسها — القناة مجانية للمشاهدة ومفيش ترخيص مفتوح معلن للحلقات.",
+   "ezz:record_id": "LANG-80",
+   "ezz:library": null,
+   "ezz:license_code": "external-link",
+   "ezz:cost_class": "free",
+   "ezz:cost_ar": "مجاني",
+   "ezz:link_status": "works",
+   "ezz:last_checked": "2027-01-01",
+   "ezz:evidence_date": null,
+   "ezz:recheck_by": "2027-01-15"
   },
   {
    "dc:title": "قانون العمل — القانون رقم 14 لسنة 2025",
