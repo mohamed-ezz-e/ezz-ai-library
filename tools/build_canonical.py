@@ -3,9 +3,14 @@
 
 The canonical file is the single source of truth. Both view files
 (resources.json and catalog/data/catalog.json) and data/stats.json are generated
-from it. This importer also absorbs edits made directly in either view file, so
-nobody's work is lost: every record keeps its own id, its own metadata and its
-own place in its view's order.
+from it.
+
+(١ يناير ٢٠٢٧، main) الباب بقى **مقفول**: الملفات المولَّدة مش مصدر حقيقة تاني.
+أي تعديل مباشر في `resources.json` أو `catalog/data/catalog.json` بيوقف الأداة
+برسالة «عدّلت في ملف مولَّد — عدّل في data/canonical.json». الاستيراد الصامت كان
+بيحوّل الغلط لحقيقة.
+
+للاسترجاع أو الترحيل فقط (وبإيدك): `--force-import` بيرجّع الاستيراد القديم.
 
 Run from the repo root: python3 tools/build_canonical.py
 """
@@ -115,6 +120,19 @@ def build(lib, cat):
 
 def main(root):
     os.chdir(root)
+    if '--force-import' not in sys.argv:
+        # الباب المقفول: المولَّد لازم يطابق الكانونيكال. لو حد عدّل في ملف مولَّد
+        # بإيده، بنوقف هنا برسالة تقول له يعدّل فين — بدل ما نستورد تعديله بصمت.
+        import subprocess
+        r = subprocess.run([sys.executable, 'tools/gen_views.py', '.', '--check'],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            print('FAIL: عدّلت في ملف مولَّد — عدّل في data/canonical.json '
+                  'وبعدها شغّل tools/gen_views.py')
+            print((r.stdout or '')[-800:])
+            print((r.stderr or '')[-400:])
+            print('(للاسترجاع أو الترحيل بس: python3 tools/build_canonical.py . --force-import)')
+            return 1
     lib = json.load(open('resources.json', encoding='utf-8'))
     cat = json.load(open('catalog/data/catalog.json', encoding='utf-8'))
     canon = build(lib, cat)
@@ -122,7 +140,8 @@ def main(root):
     with open(CANON, 'w', encoding='utf-8') as f:
         json.dump(canon, f, ensure_ascii=False, indent=1)
     print(json.dumps(canon['counts'], ensure_ascii=False))
+    return 0
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else '.')
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else '.'))
