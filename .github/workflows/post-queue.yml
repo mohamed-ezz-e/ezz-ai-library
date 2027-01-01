@@ -404,14 +404,28 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read
+      contents: read
       issues: write
     steps:
       - name: Open one issue after three failures in a row
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          streak=$(gh run list --workflow post-queue.yml --limit 3 --json conclusion -q '[.[] | select(.conclusion=="failure")] | length')
-          echo "consecutive failures: $streak"
+          # (١ يناير ٢٠٢٧) المهمة دي كانت بتفشل هي نفسها، فالتنبيه ماكانش بيوصل.
+          # السبب: صلاحية contents: read ناقصة تحت permissions مقيّدة، فـgh بيرجع خطأ
+          # والخطأ كان بيقتل الخطوة قبل ما تحسب. بقى الخطأ بيبان في السجل ومش بيقتل
+          # الحساب، والخطوة بتطبع الرقم وبتكتبه في ملخص التشغيل.
+          set +e
+          streak=$(gh run list --workflow post-queue.yml --limit 3 --json conclusion -q '[.[] | select(.conclusion=="failure")] | length' 2>&1)
+          rc=$?
+          echo "consecutive failures: $streak (rc=$rc)"
+          echo "### post-queue alert: streak=$streak (rc=$rc)" >> "$GITHUB_STEP_SUMMARY"
+          case "$streak" in
+            ''|*[!0-9]*)
+              echo "could not read the failure streak - alert not sent, and this is loud on purpose"
+              echo "ALERT CHECK FAILED: $streak" >> "$GITHUB_STEP_SUMMARY"
+              exit 1;;
+          esac
           if [ "$streak" -lt 3 ]; then
             echo "less than 3 - no alert. one signal is not a pattern."
             exit 0

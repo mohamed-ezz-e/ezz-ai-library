@@ -7,6 +7,13 @@
 #
 # المسموح من data/ = نفس قايمة DATA_ALLOWED في functions/_middleware.js.
 set -euo pipefail
+
+# (١ يناير ٢٠٢٧) قاعدة بناء مش خطوة نشر: مفيش workflow ينشر جذر الريبو.
+# السبب إن مسار نشر تاني (post-queue) كان بينشر '.' فرجّع tools/ وdata/ مكشوفين
+# بعد ما المسار الأول بقى ينشر مجلد مجهّز. القاعدة هنا بتقفل الباب على أي مسار
+# جديد يتضاف بعد كده، ومش بتعتمد على إن حد يفتكر يعدّل الاتنين.
+python3 tools/check_deploy_paths.py
+
 cd "$(dirname "$0")/.."
 OUT="_public"
 rm -rf "$OUT"
