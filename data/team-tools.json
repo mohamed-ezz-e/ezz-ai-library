@@ -1430,7 +1430,7 @@
    "scope": "assistant",
    "availability": "account",
    "url": "quran.com",
-   "note": "بلا حساب؛ حساب مجاني للعلامات · ترخيص: مش موضوع ترخيص · حساب مسجل ومؤكد — mohamedoshopping@gmail.com — ezz_ai_library"
+   "note": "بلا حساب؛ حساب مجاني للعلامات · حساب مسجل ومؤكد — mohamedoshopping@gmail.com — ezz_ai_library"
   },
   {
    "id": "sunnah-com",
@@ -1443,7 +1443,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "sunnah.com",
-   "note": "بلا حساب وبلا سقف · ترخيص: مش موضوع ترخيص · جاهز بلا حساب"
+   "note": "بلا حساب وبلا سقف · جاهز بلا حساب"
   },
   {
    "id": "quranic-arabic-corpus",
@@ -1456,7 +1456,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "corpus.quran.com",
-   "note": "بلا حساب · ترخيص: غير محسوم — ممنوع النشر · لسه — الترخيص ما اتقراش — جامعة ليدز؛ مينفعش يتنشر منه نص قبل قراءة الترخيص"
+   "note": "بلا حساب · لسه — الترخيص ما اتقراش — جامعة ليدز؛ مينفعش يتنشر منه نص قبل قراءة الترخيص"
   },
   {
    "id": "legislation-gov-uk",
@@ -1469,7 +1469,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "legislation.gov.uk",
-   "note": "بلا حساب · ترخيص: مسموح · جاهز بلا حساب — رخصة OGL؛ تصدير XML/JSON"
+   "note": "بلا حساب · جاهز بلا حساب — رخصة OGL؛ تصدير XML/JSON"
   },
   {
    "id": "worldlii",
@@ -1482,7 +1482,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "worldlii.org",
-   "note": "بلا حساب · ترخيص: مش موضوع ترخيص · جاهز بلا حساب"
+   "note": "بلا حساب · جاهز بلا حساب"
   },
   {
    "id": "eur-lex",
@@ -1495,20 +1495,20 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "eur-lex.europa.eu",
-   "note": "بلا حساب للقراءة؛ حساب مجاني للتنبيهات · ترخيص: مش موضوع ترخيص · جاهز — الحساب pending — الحساب موقوف على صندوق المكتبة"
+   "note": "بلا حساب للقراءة؛ حساب مجاني للتنبيهات · جاهز — الحساب pending — الحساب موقوف على صندوق المكتبة"
   },
   {
    "id": "courtlistener",
    "name": "CourtListener",
    "primary": "laws",
    "secondary": [],
-   "status": "working",
+   "status": "stopped",
    "source": "usage-map",
    "checked": "2027-01-01",
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "courtlistener.com",
-   "note": "حساب مجاني بلا كارت · ترخيص: مش موضوع ترخيص · جاهز — الحساب pending — التسجيل بيبعت تأكيد على البريد"
+   "note": "حساب مجاني بلا كارت · محجوب — hCaptcha عند التسجيل (config-c)، هيتجرب إعداد تاني"
   },
   {
    "id": "ekb",
@@ -1521,7 +1521,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "ekb.eg",
-   "note": "مش متاح · ترخيص: مش موضوع ترخيص · بند للمستخدم — بيرفض التسجيل من برّه مصر وبيطلب الرقم القومي — ممنوع نحاول"
+   "note": "مش متاح · بند للمستخدم — بيرفض التسجيل من برّه مصر وبيطلب الرقم القومي — ممنوع نحاول"
   },
   {
    "id": "freecad",
@@ -1534,7 +1534,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "freecad.org",
-   "note": "بلا حساب وبلا سقف · ترخيص: مسموح · جاهز بلا حساب — LGPL؛ على الجهاز"
+   "note": "بلا حساب وبلا سقف · جاهز بلا حساب — LGPL؛ على الجهاز"
   },
   {
    "id": "nasa-ntrs",
@@ -1547,7 +1547,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "ntrs.nasa.gov",
-   "note": "بلا حساب · ترخيص: مش موضوع ترخيص · جاهز بلا حساب"
+   "note": "بلا حساب · جاهز بلا حساب"
   },
   {
    "id": "phet",
@@ -1560,33 +1560,33 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "phet.colorado.edu",
-   "note": "بلا حساب · ترخيص: مسموح · جاهز بلا حساب — رخصة CC BY"
+   "note": "بلا حساب · جاهز بلا حساب — رخصة CC BY"
   },
   {
    "id": "tinkercad",
    "name": "Tinkercad",
    "primary": "engineering",
    "secondary": [],
-   "status": "needs_confirmation",
+   "status": "stopped",
    "source": "usage-map",
    "checked": "2027-01-01",
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "tinkercad.com",
-   "note": "حساب مجاني بلا كارت · ترخيص: مش موضوع ترخيص · pending — صندوق المكتبة — حساب أوتوديسك"
+   "note": "حساب مجاني بلا كارت · موقوف — محتاج قرار المستخدم (تاريخ الميلاد)"
   },
   {
    "id": "onshape-free",
    "name": "Onshape Free",
    "primary": "engineering",
    "secondary": [],
-   "status": "needs_confirmation",
+   "status": "stopped",
    "source": "usage-map",
    "checked": "2027-01-01",
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "onshape.com",
-   "note": "خطة مجانية غير تجارية · ترخيص: ممنوع · pending — تحذير — غير تجاري؛ المستندات عامة افتراضيًا؛ ممنوع رفع ملفات مكتبة"
+   "note": "خطة مجانية غير تجارية · موقوف — بيطلب رقم تليفون عند إنشاء الحساب (ممنوع ندي رقمه)"
   },
   {
    "id": "simscale-community",
@@ -1599,7 +1599,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "simscale.com",
-   "note": "خطة مجتمعية مجانية · ترخيص: ممنوع · pending — تحذير — سحابي: ممنوع رفع بيانات/ملفات مكتبة وممنوع في أي حاجة بتتنشر"
+   "note": "خطة مجتمعية مجانية · لسه — ما اتجربش"
   },
   {
    "id": "mdn-web-docs",
@@ -1612,7 +1612,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "developer.mozilla.org",
-   "note": "بلا حساب · ترخيص: مش موضوع ترخيص · جاهز بلا حساب"
+   "note": "بلا حساب · جاهز بلا حساب"
   },
   {
    "id": "exercism",
@@ -1625,7 +1625,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "exercism.org",
-   "note": "مجاني للأبد بحساب · ترخيص: مش موضوع ترخيص · pending — صندوق المكتبة — مكتوب عندهم 100% free forever"
+   "note": "مجاني للأبد بحساب · متوقف — تسجيل متعدد الخطوات + Turnstile، الفورم اترجع قبل الإرسال"
   },
   {
    "id": "replit",
@@ -1638,7 +1638,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "replit.com",
-   "note": "مش متأكد · ترخيص: مش موضوع ترخيص · لسه — متأكدة — متسجلش قبل التأكد من خطة مجانية حقيقية"
+   "note": "مش متأكد · لسه — متأكدة — متسجلش قبل التأكد من خطة مجانية حقيقية"
   },
   {
    "id": "reliefweb-api",
@@ -1651,7 +1651,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "reliefweb.int/help/api",
-   "note": "مفتاح appname مجاني · ترخيص: مش موضوع ترخيص · جاهز بلا حساب"
+   "note": "مفتاح appname مجاني · جاهز بلا حساب"
   },
   {
    "id": "un-careers",
@@ -1664,7 +1664,7 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "careers.un.org",
-   "note": "غير معروف · ترخيص: مش موضوع ترخيص · لسه — 403 وقت الفحص — محتاج فحص تاني"
+   "note": "غير معروف · لسه — 403 وقت الفحص — محتاج فحص تاني"
   },
   {
    "id": "findaphd",
@@ -1677,7 +1677,20 @@
    "scope": "assistant",
    "availability": "available_no_account",
    "url": "findaphd.com",
-   "note": "غير معروف · ترخيص: مش موضوع ترخيص · لسه — 404 وقت الفحص — محتاج فحص تاني"
+   "note": "غير معروف · لسه — 404 وقت الفحص — محتاج فحص تاني"
+  },
+  {
+   "id": "tool",
+   "name": "المكتبة الشاملة",
+   "primary": "islamic",
+   "secondary": [],
+   "status": "working",
+   "source": "usage-map",
+   "checked": "2027-01-01",
+   "scope": "assistant",
+   "availability": "available_no_account",
+   "url": "shamela.ws",
+   "note": "بلا حساب · جاهز — ربط فقط — ربط فقط مش نسخ — حقوق ناشرين"
   }
  ],
  "team_roles": [
@@ -3404,6 +3417,39 @@
      "produces_output": "no",
      "publishes_under_library": "no",
      "use_when": "تحليل بيانات بالكلام العادي",
+     "checked": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "id": "role",
+   "label": "النشر",
+   "heading": "الدور — النشر",
+   "tools": [
+    {
+     "id": "buttondown",
+     "name": "Buttondown",
+     "url": "buttondown.com",
+     "owner": "مساعد النشر — فريق مكتبة عز",
+     "status_now": "حساب مسجل ومؤكد بالبريد — الباسورد في الـvault",
+     "free_cap": "١٠٠ مشترك مجانًا",
+     "commercial_license": "مش موضوع ترخيص",
+     "produces_output": "no",
+     "publishes_under_library": "no",
+     "use_when": "نشرة بريدية",
+     "checked": "2027-01-01"
+    },
+    {
+     "id": "publer",
+     "name": "Publer",
+     "url": "publer.com",
+     "owner": "مساعد النشر — فريق مكتبة عز",
+     "status_now": "حساب مسجل — غير مربوط — الربط بيمنح صلاحية نشر: ممنوع من غير موافقة المستخدم",
+     "free_cap": "٣ حسابات + ١٠ بوستات لكل حساب",
+     "commercial_license": "مش موضوع ترخيص",
+     "produces_output": "no",
+     "publishes_under_library": "no",
+     "use_when": "جدولة ونشر",
      "checked": "2027-01-01"
     }
    ]
