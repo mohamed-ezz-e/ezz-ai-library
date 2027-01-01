@@ -101,6 +101,22 @@ def build_outputs(canon):
     if added:
         cat_meta['built'] = max(added)
     cat_recs = [entries[e]['views']['catalog'] for e in cat_v['order']]
+    # (١ يناير ٢٠٢٧، main) البادج على البطاقة لازم يقول الحقيقة: السجل اللي
+    # محدش فتحله مصدر مالوش دليل. التصنيف بيتحسب هنا مرة واحدة من نفس
+    # evidence_class اللي بيطبع الأرقام، فالبادج والعدّاد مايختلفوش أبدًا.
+    for _r in cat_recs:
+        _cls, _why = evidence_class.classify(_r)
+        _r['ev_class'] = _cls
+        _r['ev_reason'] = _why
+        # (١ يناير ٢٠٢٧، main) الاسم المحفوظ في البيانات لسجلات التير `verified`
+        # كان «متحقق في المكتبة» — وده بيوعد بأكتر من اللي اتقاس (الرابط بيفتح).
+        # الاسم بيتحسب هنا من التير، فمفيش سجل بيفضل بالاسم القديم ولو البيانات
+        # القديمة لسه فيه.
+        if _r.get('tier') == 'verified':
+            _r['tier_ar'] = 'رابط شغال'
+        elif 'متحقق' in (_r.get('tier_ar') or ''):
+            _r['tier_ar'] = {'checked': 'رابط مفحوص',
+                             'legal-library': 'نص كامل'}.get(_r.get('tier'), 'رابط شغال')
     sections = []
     for s in cat_v['sections']:
         rs = [r for r in cat_recs if r.get('sec') == s.get('key')]

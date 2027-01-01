@@ -49,7 +49,10 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     blocked:{t:'محجوب آليًا — بيفتح في المتصفح', c:'pill-partial'},
     down:   {t:'متوقف', c:'pill-empty'}
   };
-  var TIER = {verified:'متحقق', 'legal-library':'نص كامل', checked:'رابط مفحوص'};
+  // (١ يناير ٢٠٢٧، main) التير `verified` معناه إن الرابط بيفتح — مش إن حد راجع
+  // السجل. الاسم القديم «متحقق» كان بيوعد بأكتر من اللي في البيانات، و«متحقق»
+  // بقى للسجل اللي عنده رابط دليل + مقتطف + تاريخ فحص (ev_class = real).
+  var TIER = {verified:'رابط شغال', 'legal-library':'نص كامل', checked:'رابط مفحوص'};
   var STATUS = {live:{t:'متاح',c:'pill-live'}, partial:{t:'روابط مفحوصة فقط',c:'pill-partial'}, empty:{t:'قيد التعبئة',c:'pill-empty'}};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -190,7 +193,10 @@ var ROOT = document.body.getAttribute('data-root') || '.';
       +'<div class="rec-h"><span class="rec-id">'+esc(r.id)+'</span><h3>'+esc(r.name)+'</h3></div>'
       +(r.desc?'<p class="rec-desc">'+esc(r.desc)+'</p>':'')
       +((r.notes)?'<p class="rec-note">'+esc(r.notes)+'</p>':((r.status3&&r.status3!=='works'&&r.link_detail)?'<p class="rec-note">'+esc(r.link_detail)+'</p>':''))
-      +'<div class="rec-meta">'+meta.join('<span class="sep">·</span>')+'</div>'
+      +'<div class="rec-meta">'+meta.join('<span class="sep">·</span>')
+        +((r.ev_class==='no-evidence')?'<span class="sep">·</span><span class="pill pill-empty" title="'+esc(r.ev_reason||'مفيش دليل مسجّل')+'">بلا دليل</span>':'')
+        +((r.ev_class==='shallow')?'<span class="sep">·</span><span class="pill pill-partial" title="'+esc(r.ev_reason||'')+'">دليل ناقص</span>':'')
+        +'</div>'
       +((!r.ff&&r.terms)?'<div class="rec-ff"><b>الشروط المجانية الحقيقية:</b> '+esc(r.terms)+'</div>':'')
       +(r.ff?'<div class="rec-ff"><b>المجاني فعليًا:</b> '+esc(r.ff.free||'')
         +(r.ff.quality?' · <b>أقصى جودة/مدة:</b> '+esc(r.ff.quality):'')
@@ -342,7 +348,7 @@ var ROOT = document.body.getAttribute('data-root') || '.';
     if(secEl) secEl.textContent='القسم '+fmt(s.n)+(totSec?(' من '+fmt(totSec)):'');
     if(el('secStats')){
       var tiles='<div class="stat"><b>'+fmt(s.count)+'</b><span>مصدرًا منشورًا</span></div>'
-        +'<div class="stat"><b>'+fmt(s.verified)+'</b><span>متحقق في المكتبة</span></div>';
+        +'<div class="stat"><b>'+fmt(s.verified)+'</b><span>متحقق (بدليل: رابط + مقتطف + تاريخ)</span></div>';
       if(s.checked>0) tiles+='<div class="stat"><b>'+fmt(s.checked)+'</b><span>مصدر لم يُتحقق بعد</span></div>';
       if(s.pending>0) tiles+='<div class="stat"><b>'+fmt(s.pending)+'</b><span>رابط لم يُنشر بعد</span></div>';
       el('secStats').innerHTML=tiles;
