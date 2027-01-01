@@ -90,9 +90,10 @@ html,body{overflow-x:clip}
 .stat b{display:block;font-size:var(--fs-24);color:var(--gold-2);font-weight:900;line-height:1.2}
 /* (١ يناير ٢٠٢٧، main) ٪ ملزوقة بالرقم: كانت <i> منفصلة بخط تاني فبتنزل سطر
    وبتطلع بلون أفتح. دلوقتي الرقم والنسبة كتلة واحدة بنفس اللون والحجم. */
-.stat .stat-num{display:block;line-height:1.2}
-.stat .stat-num b{display:inline}
-.stat .stat-num i.pct{font:inherit;color:inherit;font-family:inherit;font-style:normal;margin:0}
+.stat .stat-num{display:block;line-height:1.15;color:var(--gold-2)}
+.stat .stat-num b{display:inline;font-size:var(--fs-20,1.2rem);color:inherit}
+.stat .stat-num i.pct{font-size:inherit;font-family:inherit;font-weight:inherit;color:inherit;
+  font-style:normal;margin:0;letter-spacing:0;vertical-align:baseline}
 .stat span{font-size:var(--fs-12);color:var(--c-ink-300)}
 
 /* ---------- generic sections ---------- */
