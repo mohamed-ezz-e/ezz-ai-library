@@ -269,7 +269,55 @@ def verify(token, post_id):
 
 # ------------------------------------------------------------------- the run
 
+def _identity_probe():
+    """(١ يناير ٢٠٢٧) تعارض في الـID: الكود بينشر على 61597504927658 وfb_diag شاف
+    1478003895401790 في /me/accounts. السؤال: أنهي واحدة الصفحة الحية؟
+    النداء ده بيسأل Graph API ويسجّل الاسم والمتابعين وآخر منشور للـID الاتنين في
+    data/post_log.jsonl (الملف اللي بيتكومّت) عشان نقدر نقراه من غير وصول للوجات.
+    ممنوع يطبع التوكن، وممنوع يوقف النشر: أي استثناء بيتسجل وبيتجاهل.
+    بيشتغل مرة واحدة بس: لو data/fb_identity.json موجود، مفيش نداء.
+    """
+    import json, os, urllib.request, urllib.error
+    tok = os.environ.get('FB_PAGE_TOKEN') or ''
+    if not tok:
+        return
+    if os.path.exists(os.path.join(ROOT, 'data', 'fb_identity.json')):
+        return
+    def get(path):
+        sep = '&' if '?' in path else '?'
+        url = 'https://graph.facebook.com/v21.0/' + path + sep + 'access_token=' + tok
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                return r.status, json.load(r)
+        except urllib.error.HTTPError as e:
+            body = e.read()
+            try:
+                return e.code, json.loads(body)
+            except Exception:
+                return e.code, {'raw': body[:200].decode('utf-8', 'ignore')}
+        except Exception as e:
+            return 0, {'exception': type(e).__name__}
+    out = {}
+    for k, pth in {
+        'me': 'me?fields=id,name,fan_count,followers_count,link',
+        'accounts': 'me/accounts?fields=id,name,fan_count,followers_count,link',
+        'page_61597504927658': '61597504927658?fields=id,name,fan_count,followers_count,link',
+        'page_1478003895401790': '1478003895401790?fields=id,name,fan_count,followers_count,link',
+        'posts_61597504927658': '61597504927658/posts?limit=1&fields=created_time',
+        'posts_1478003895401790': '1478003895401790/posts?limit=1&fields=created_time',
+    }.items():
+        st, body = get(pth)
+        out[k] = {'status': st, 'body': body}
+    with open(os.path.join(ROOT, 'data', 'fb_identity.json'), 'w', encoding='utf-8') as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+    _log({'event': 'fb_identity', 'result': out})
+
+
 def main(argv):
+    try:
+        _identity_probe()
+    except Exception:
+        pass
     token = os.environ.get('FB_PAGE_TOKEN', '').strip()
     write = '--write' in argv
     dry = '--dry-run' in argv or not write
