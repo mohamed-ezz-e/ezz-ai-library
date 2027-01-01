@@ -871,7 +871,14 @@
    "state": "published",
    "attempts": 1,
    "last_attempt_at": "2027-01-01T06:06:57Z",
-   "published_at": "2027-01-01T06:06:57Z"
+   "published_at": "2027-01-01T06:06:57Z",
+   "telegram_state": "published",
+   "telegram_sent_at": "2027-01-01T06:27:18Z",
+   "telegram_message_id": 152,
+   "telegram_chat": "@Ezz_library",
+   "telegram_text_message_ids": [
+    153
+   ]
   },
   {
    "guid": "ezz-tg-lib-3of5-2027-01-01",
