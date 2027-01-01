@@ -95,3 +95,6 @@ jobs:
           done
           echo "::error::بعد ٥ دقايق اللايف لسه مش على $want (آخر بصمة: $live)"
           exit 1
+
+      - name: بوابة تعرية /data/ — كل مسار مسموح ٢٠٠ وكل ملف داخلي ٤٠٤
+        run: python3 tools/check_data_public.py
