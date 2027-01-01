@@ -140,7 +140,28 @@
     q.value = '';
     load(function (err) {
       if (err) { say('مش قادر أحمّل فهرس المكتبة دلوقتي. جرّب تاني بعد شوية.'); return; }
-      var res = search(v);
+      // (١ يناير ٢٠٢٧، main) الزائر بيكتب أوامر بالسلاش زي /ai — البوت مفيهوش
+      // معالجة أوامر، فكان بيدوّر على «/ai» نفسه ويرد «مالقيتش حاجة» على واجهة
+      // شغالة. دلوقتي السلاش بيتشال، والباقي بيتدوّر بيه في القسم الصح، والرد
+      // عند الفشل بيوجّه للكلام العادي بدل ما يقفل الباب.
+      var cmd = v.charAt(0) === '/' ? v.slice(1).trim().toLowerCase() : '';
+      var query = v;
+      if (cmd) {
+        var alias = {ai:'ai', dev:'dev', edu:'edu', law:'law', laws:'law', books:'book',
+                     book:'book', opps:'opps', free:'مجاني', search:cmd.slice(7).trim() || 'مكتبة',
+                     catalog:'', index:'', help:''};
+        var target = Object.prototype.hasOwnProperty.call(alias, cmd) ? alias[cmd] : cmd;
+        if (cmd === 'help') {
+          say('أنا ببحث في فهرس المكتبة بالكلام العادي — اكتب «تصميم» أو «منحة» أو «كورس مجاني». مفيش أوامر محتاجة حفظ.');
+          return;
+        }
+        query = target || cmd;
+      }
+      var res = search(query);
+      if (!res.length && cmd) {
+        say('مفيش نتيجة لـ«/' + cmd + '». أنا ببحث بالكلام العادي — جرّب: «' + (CHIPS[0]) + '» أو اكتب اسم المورد.');
+        return;
+      }
       if (!res.length) { say('مالقيتش حاجة عن «' + v + '». جرّب كلمة تانية.'); return; }
       var d = say('لقيت ' + res.length + ' نتيجة:', 'bot');
       res.forEach(function (r) {
