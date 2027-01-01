@@ -46,7 +46,7 @@
     var s = document.createElement('style');
     s.id = 'ezz-pwa-css';
     s.textContent =
-      '.ezz-pwa{position:fixed;inset-inline:8px;bottom:8px;z-index:9999;max-width:520px;margin:auto;' +
+      '.ezz-pwa{position:static;max-width:720px;margin:14px auto;' +
       'background:#0A1A33;color:#fff;border:1px solid rgba(200,164,92,.55);border-radius:10px;' +
       'padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;' +
       'font-family:inherit;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(10,26,51,.3)}' +
@@ -72,19 +72,12 @@
     if (no && onNo) { no.textContent = noLabel || 'مش دلوقتي'; no.addEventListener('click', function () { onNo(el); }); }
     // مايظهرش فوق أول الشاشة (كان بيغطي أرقام هيرو المكتبات على الديسكتوب):
     // بيظهر بعد ما المستخدم ينزل شوية.
-    el.style.display = 'none';
-    (function reveal() {
-      function check() {
-        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-        if (y > (window.innerHeight || 700)) {
-          el.style.display = 'flex';
-          window.removeEventListener('scroll', check);
-        }
-      }
-      window.addEventListener('scroll', check, { passive: true });
-      check();
-    })();
-    document.body.appendChild(el);
+    el.style.display = 'flex';
+    // (١ يناير ٢٠٢٧) كان شريط ثابت فوق المحتوى فبيغطي الكروت اللي الزائر بيقراها.
+    // بقى بلوك عادي جوه تدفّق الصفحة قبل الفوتر: مش بيغطي أي حاجة، ولسه قابل للإغلاق.
+    var foot = document.querySelector('footer');
+    if (foot && foot.parentNode) { foot.parentNode.insertBefore(el, foot); }
+    else { document.body.appendChild(el); }
     return el;
   }
 
