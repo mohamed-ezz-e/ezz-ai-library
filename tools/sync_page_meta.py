@@ -28,6 +28,16 @@ TW_TITLE = re.compile(r'<meta\s+name="twitter:title"\s+content="[^"]*"\s*/?>', r
 TW_DESC = re.compile(r'<meta\s+name="twitter:description"\s+content="[^"]*"\s*/?>', re.S)
 
 
+def num(n):
+    """١,١٠٥ — نفس صيغة صف الإحصاءات في الصفحة (قاعدة الأرقام ٣.٠).
+
+    السبب (قرار main ١ يناير ٢٠٢٧): الرقم في الميتا لازم يتكتب بالحرف زي الرقم
+    اللي المستخدم شايفه على الصفحة. 1105 في التاب و1,105 في الصفحة = رقمين
+    مختلفين في عين اللي بيقارن.
+    """
+    return '{:,}'.format(int(n))
+
+
 def figures():
     s = json.load(open(STATS, encoding='utf-8'))
     lib = s['libraries']
@@ -40,14 +50,14 @@ def figures():
 
 
 def pages(n):
-    home_title = ('مكتبة عز للذكاء الاصطناعي — %d موردًا مجانيًا في %d مكتبة متخصصة'
-                  % (n['res'], n['libs']))
-    home_desc = ('مكتبة عربية مجانية بلا تسجيل: %d موردًا في الذكاء الاصطناعي '
-                 'والبرمجة والتصميم والبحث العلمي، و%d فرصة تدريب ومنحة ووظيفة بروابط رسمية.'
-                 % (n['res'], n['opps']))
+    home_title = ('مكتبة عز للذكاء الاصطناعي — %s موردًا مجانيًا في %s مكتبة متخصصة'
+                  % (num(n['res']), num(n['libs'])))
+    home_desc = ('مكتبة عربية مجانية بلا تسجيل: %s موردًا في الذكاء الاصطناعي '
+                 'والبرمجة والتصميم والبحث العلمي، و%s فرصة تدريب ومنحة ووظيفة بروابط رسمية.'
+                 % (num(n['res']), num(n['opps'])))
     opps_title = 'بوابة عز للفرص — منح ودورات ووظائف بروابط رسمية'
-    cat_title = ('كتالوج مكتبة عز — %d موردًا مجانيًا مصنّفًا في %d تصنيفًا'
-                 % (n['res'], n['subs']))
+    cat_title = ('كتالوج مكتبة عز — %s موردًا مجانيًا مصنّفًا في %s تصنيفًا'
+                 % (num(n['res']), num(n['subs'])))
     return [
         ('index.html', home_title, home_desc),
         ('opps/index.html', opps_title, None),
@@ -103,8 +113,8 @@ def main():
             bad.append(rel)
             if not check:
                 open(p, 'w', encoding='utf-8').write(new)
-    print('figures: %d مورد · %d مكتبة · %d تصنيف · %d فرصة'
-          % (n['res'], n['libs'], n['subs'], n['opps']))
+    print('figures: %s مورد · %s مكتبة · %s تصنيف · %s فرصة'
+          % (num(n['res']), num(n['libs']), num(n['subs']), num(n['opps'])))
     if check:
         print('OK كل العناوين مطابقة للبيانات' if not bad
               else 'FAIL عناوين مش مطابقة: ' + ', '.join(bad))

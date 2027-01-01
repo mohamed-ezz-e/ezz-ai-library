@@ -10,6 +10,7 @@
     python3 tools/brand_meta.py --check    # exit 1 لو صفحة ناقصة
 """
 import io
+import json
 import os
 import re
 import sys
@@ -19,6 +20,31 @@ OG = BASE + '/og-image.png'
 LOGO = BASE + '/logo-512.png'
 SKIP_DIRS = ('.git', 'node_modules', 'pagefind', 'data', 'tools', 'tests')
 
+
+
+VERIFY_FILE = os.path.join('data', 'site-verification.json')
+
+
+def verification_tags():
+    """(١ يناير ٢٠٢٧) مسار تحقق ملكية الموقع — Google Search Console وBing.
+
+    القيم بتتحط في data/site-verification.json (فاضية لحد ما الحسابين يتعملوا).
+    الملف فاضي = مفيش وسم خالص: ممنوع نطلع وسم تحقق بقيمة فاضية على اللايف.
+    أول ما القيمة تتكتب، أول تشغيل للبايبلاين بيحط الوسم على كل صفحة.
+    """
+    try:
+        with io.open(VERIFY_FILE, encoding='utf-8') as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return ''
+    tags = ''
+    google = (data.get('google') or '').strip()
+    bing = (data.get('bing') or '').strip()
+    if google:
+        tags += '<meta name="google-site-verification" content="%s">\n' % google
+    if bing:
+        tags += '<meta name="msvalidate.01" content="%s">\n' % bing
+    return tags
 
 def pages(root='.'):
     for base, dirs, files in os.walk(root):
@@ -45,6 +71,11 @@ def main(argv):
             if i != -1:
                 new = new[:i] + tag + new[i:]
         new = re.sub(r'"logo":"[^"]*"', '"logo":"%s"' % LOGO, new)
+        vt = verification_tags()
+        if vt and 'google-site-verification' not in new and 'msvalidate.01' not in new:
+            j = new.find('</head>')
+            if j != -1:
+                new = new[:j] + vt + new[j:]
         if new != h:
             missing.append(path)
             if not check:
