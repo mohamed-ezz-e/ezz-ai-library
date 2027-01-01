@@ -1,29 +1,57 @@
 // منع نشر ملفات داخلية على الموقع العام.
 //
 // ليه (٣١ ديسمبر ٢٠٢٦): الموقع بينشر جذر الريبو، فـ/tools/chain.py
-// و/tools/ar_digits.py و/.github/workflows/deploy.yml كانوا بيردوا ٢٠٠
-// بمحتواهم الحقيقي — كود البناء وإعدادات النشر مكشوفة للزائر.
+// و/.github/workflows/deploy.yml كانوا بيردوا ٢٠٠ بمحتواهم الحقيقي.
 //
 // ليه middleware مش `_redirects`: Pages بتدعم في `_redirects` أكواد
 // 200/301/302/303/307/308 بس — سطر `404` بيتجاهل بصمت (جرّبته ونشرته
 // والملفات فضلت ٢٠٠). الـmiddleware بيرد 404 صريح قبل ما الملف يتقرأ.
+//
+// (١ يناير ٢٠٢٧) التدقيق طلّع إن **كل** مجلد data/ كان متاح: طابور النشر
+// data/post_queue.json، وملفات مراجعة داخلية data/approved_review_*.json،
+// ودفعات وليدجرات — كلها ٢٠٠ لأي حد. فبقى data/ **محجوب افتراضيًا**،
+// والمسموح بس القايمة اللي تحت (ملفات الصفحات بتقراها فعلًا أو بيانات
+// مفتوحة معلنة للزائر).
 
-const BLOCKED = [
+const BLOCKED_PREFIX = [
   '/tools/',
   '/.github/',
+  '/.git/',
   '/tests/',
   '/opps/tools/',
   '/node_modules/',
+  '/data/',            // افتراضيًا محجوب — ما عدا القايمة تحت
 ];
+
+// ملفات data/ مسموحة: يقراها الموقع وقت التشغيل، أو بيانات مفتوحة معلنة.
+const DATA_ALLOWED = new Set([
+  '/data/stats.json',           // الإحصاءات اللي الصفحات بتقراها
+  '/data/sa-index.json',        // فهرس البحث
+  '/data/life_services.json',   // دليل الخدمات اليومية (الرئيسية)
+  '/data/islamic-index.json',   // فهرس المكتبة الإسلامية
+  '/data/changelog.json',       // سجل التحديثات (لينك من /status)
+  '/data/role_tools.json',      // أدوات الأدوار (لينك من /team)
+  '/data/team_map.json',        // خريطة الأدوار (لينك من /team)
+  '/data/dublin-core.json',     // بيانات مفتوحة معلنة
+  '/data/dublin-core.csv',
+  '/data/library-export.json',  // تصدير المكتبة المعلن
+  '/data/library-export.csv',
+]);
+
+function notFound() {
+  return new Response('Not found', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+}
 
 export async function onRequest(context) {
   const path = new URL(context.request.url).pathname;
-  for (const prefix of BLOCKED) {
+
+  for (const prefix of BLOCKED_PREFIX) {
     if (path === prefix.slice(0, -1) || path.startsWith(prefix)) {
-      return new Response('Not found', {
-        status: 404,
-        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
-      });
+      if (prefix === '/data/' && DATA_ALLOWED.has(path)) break;  // مسموح
+      return notFound();
     }
   }
   return context.next();
