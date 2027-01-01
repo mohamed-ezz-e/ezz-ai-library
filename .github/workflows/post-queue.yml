@@ -282,6 +282,26 @@ jobs:
       - name: Verify the live feed carries the slot this run promoted
         run: python3 tools/verify_live_feed.py
 
+      # (١ يناير ٢٠٢٧) سجل القنوات فيه إيميلات وحسابات: الموقع بينشر جذر الريبو،
+      # فالملف بيبقى متاح لأي حد على /data/channels.json إلا لو الـmiddleware
+      # حجبه. الفحص على اللايف مش على الكود — الحجب اللي مش متأكد منه على
+      # الدومين مش حجب.
+      # سجل القنوات: صفر أرقام تليفون في أي ملف متكومّت (غير قائمة الأرقام العامة)،
+      # وصفر أسرار، وكل قناة ليها حقولها. الأرقام في الخزنة بس.
+      - name: Gate — the channel registry has no phone numbers and no secrets
+        run: python3 tools/channels.py --check
+
+      - name: Gate — the channel registry is not public
+        run: |
+          set -uo pipefail
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Cache-Control: no-cache' \
+            "https://ezz-library.pages.dev/data/channels.json?cb=$(date +%s%N)" || true)
+          if [ "$code" != "404" ]; then
+            echo "::error file=functions/_middleware.js::/data/channels.json بيرد ${code} — السجل فيه إيميلات وبيبقى عام. اتأكد إن المسار متضاف في BLOCKED."
+            exit 1
+          fi
+          echo "OK: /data/channels.json → 404"
+
       # (١ يناير ٢٠٢٧) البوابة في آخر الـjob مش في أوله عن قصد: سلوت ناقص الفيديو
       # لازم يبان بصوت عالي، بس مايوقفش تليجرام وفيسبوك — القناتين دول ليهم
       # مسارهم المستقل، والناشر بيمنع سلوت تيك توك لوحده لو الأصل ناقص.
