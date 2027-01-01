@@ -2475,7 +2475,6 @@
     "SEC-0004",
     "SEC-0005",
     "SEC-0006",
-    "SEC-0007",
     "SEC-0009",
     "EDU-0001",
     "EDU-0002",
@@ -2742,9 +2741,7 @@
     "LAW-0034",
     "LAW-0035",
     "LAW-0036",
-    "LAW-0037",
     "LAW-0038",
-    "LAW-0039",
     "LAW-0040",
     "LAW-0041",
     "LAW-0042",
@@ -2901,7 +2898,6 @@
     "LANG-0029",
     "LANG-0031",
     "LANG-0032",
-    "LANG-0034",
     "BOOK-0001",
     "BOOK-0002",
     "BOOK-0003",
@@ -33753,112 +33749,6 @@
    }
   },
   {
-   "eid": "SEC-0007",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "SEC",
-     "sub": "مصادر القسم",
-     "name": "CompTIA",
-     "url": "https://www.comptia.org/",
-     "desc": "شهادات CompTIA في تقنية المعلومات والأمن السيبراني (Security+ وNetwork+ وغيرهما) مع تدريب ومصادر تحضير؛ الاختبارات برسوم على صفحة كل شهادة.",
-     "country": "global",
-     "type": "تدريب أمني",
-     "cost": "paid",
-     "accr": "CompTIA — شهادات مهنية",
-     "checked": "2027-01-01",
-     "link": "works",
-     "title": "Information Technology (IT) Certifications & Tech Training | CompTIA",
-     "tier": "verified",
-     "notes": "الاختبارات برسوم؛ المبالغ على صفحة كل شهادة.",
-     "id": "SEC-0007",
-     "secn": 3,
-     "cost_ar": "مدفوع",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "غير محدد",
-     "tier_ar": "رابط شغال",
-     "status3": "works",
-     "tags": [
-      "مصادر القسم",
-      "تدريب أمني",
-      "مدفوع"
-     ],
-     "added": "2026-12-15",
-     "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-     "alt_free": {
-      "n": "هاك ذا بوكس",
-      "u": "https://www.hackthebox.com",
-      "eid": "DEV-0043",
-      "kind": "cert"
-     },
-     "source_url": "https://www.comptia.org/",
-     "license": "external-link",
-     "tier_kind": "unknown",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "paid",
-     "cost_class_evidence": null,
-     "cost_evidence": null,
-     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-     "card_required": "unknown",
-     "cost_state": "H",
-     "recheck_by": "2027-04-01",
-     "evidence_checked": "2026-12-31",
-     "evidence_url": "https://web.archive.org/web/20260924124147/https://www.comptia.org/",
-     "evidence_date": "2026-09-24",
-     "evidence_status": "200",
-     "review_level": "link_checked",
-     "review_method": "automated",
-     "score": null,
-     "grade_ar": null,
-     "score_parts": {
-      "reliability": {
-       "earned": 0,
-       "weight": 30,
-       "state": "missing"
-      },
-      "content": {
-       "earned": 20,
-       "weight": 20,
-       "state": "scored"
-      },
-      "free": {
-       "earned": 0,
-       "weight": 20,
-       "state": "scored"
-      },
-      "arabic": {
-       "earned": 10,
-       "weight": 15,
-       "state": "scored"
-      },
-      "license": {
-       "earned": 10,
-       "weight": 10,
-       "state": "scored"
-      },
-      "link_continuity": {
-       "earned": 5,
-       "weight": 5,
-       "state": "scored"
-      }
-     },
-     "score_state": "not_computed",
-     "score_missing": [
-      "الموثوقية: نوع الجهة غير مسجّل"
-     ],
-     "ev_class": "no-evidence",
-     "ev_reason": "مفيش evidence_excerpt"
-    }
-   },
-   "links": [
-    "comptia.org"
-   ],
-   "order": {
-    "catalog": 194
-   }
-  },
-  {
    "eid": "SEC-0009",
    "origin": "catalog",
    "match": null,
@@ -62955,107 +62845,6 @@
    }
   },
   {
-   "eid": "LAW-0037",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "LAW",
-     "sub": "مصادر التشريع والنشر",
-     "name": "الهيئة العامة لشئون المطابع الأميرية",
-     "url": "https://alamiria.com/Sec/Home",
-     "desc": "الجريدة الرسمية والوقائع المصرية والاستعلام والاشتراك وطلب صور",
-     "country": "global",
-     "type": "مصدر تشريعي",
-     "cost": "paid",
-     "checked": "2026-12-16",
-     "link": "cert",
-     "title": "الهيئة العامة لشئون المطابع الاميرية",
-     "tier": "checked",
-     "id": "LAW-0037",
-     "secn": 11,
-     "cost_ar": "مدفوع",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "غير محدد",
-     "tier_ar": "مصدر لم يُتحقق بعد",
-     "status3": "review",
-     "link_detail": "يعمل لكن شهادة الأمان غير صالحة",
-     "tags": [
-      "مصادر التشريع والنشر",
-      "مصدر تشريعي",
-      "مدفوع"
-     ],
-     "added": "2026-12-15",
-     "arch": "https://web.archive.org/web/20261219230604/https://www.alamiria.com/Sec/Home",
-     "arch_at": "2026-12-19",
-     "alt_none": true,
-     "source_url": "https://alamiria.com/Sec/Home",
-     "license": "external-link",
-     "tier_kind": "unknown",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "paid",
-     "cost_class_evidence": null,
-     "cost_evidence": null,
-     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-     "evidence_checked": "2026-12-28",
-     "evidence_url": "https://web.archive.org/web/20261219230604/https://www.alamiria.com/Sec/Home",
-     "evidence_date": "2026-12-19",
-     "evidence_status": "200",
-     "card_required": "unknown",
-     "cost_state": "H",
-     "recheck_by": "2027-03-16",
-     "review_level": "link_checked",
-     "review_method": "automated",
-     "score": null,
-     "grade_ar": null,
-     "score_parts": {
-      "reliability": {
-       "earned": 0,
-       "weight": 30,
-       "state": "missing"
-      },
-      "content": {
-       "earned": 16,
-       "weight": 20,
-       "state": "scored"
-      },
-      "free": {
-       "earned": 0,
-       "weight": 20,
-       "state": "scored"
-      },
-      "arabic": {
-       "earned": 10,
-       "weight": 15,
-       "state": "scored"
-      },
-      "license": {
-       "earned": 10,
-       "weight": 10,
-       "state": "scored"
-      },
-      "link_continuity": {
-       "earned": 2,
-       "weight": 5,
-       "state": "scored"
-      }
-     },
-     "score_state": "not_computed",
-     "score_missing": [
-      "الموثوقية: نوع الجهة غير مسجّل"
-     ],
-     "ev_class": "no-evidence",
-     "ev_reason": "مفيش evidence_excerpt"
-    }
-   },
-   "links": [
-    "alamiria.com/sec/home"
-   ],
-   "order": {
-    "catalog": 467
-   }
-  },
-  {
    "eid": "LAW-0038",
    "origin": "catalog",
    "match": null,
@@ -63151,101 +62940,6 @@
    ],
    "order": {
     "catalog": 468
-   }
-  },
-  {
-   "eid": "LAW-0039",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "LAW",
-     "sub": "مصادر التشريع والنشر",
-     "name": "بوابة مصر للقانون والقضاء",
-     "url": "https://www.laweg.net/",
-     "desc": "قاعدة قانونية تجارية؛ تحقق من الاشتراك",
-     "country": "global",
-     "type": "مصدر تشريعي",
-     "cost": "paid",
-     "checked": "2027-01-01",
-     "link": "ok",
-     "title": "بوابة مصر للقانون والقضاء الجريدة الرسمية والوقائع المصرية والاحكام القضائية",
-     "tier": "checked",
-     "id": "LAW-0039",
-     "secn": 11,
-     "cost_ar": "مدفوع",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "غير محدد",
-     "tier_ar": "مصدر لم يُتحقق بعد",
-     "status3": "works",
-     "tags": [
-      "مصادر التشريع والنشر",
-      "مصدر تشريعي",
-      "مدفوع"
-     ],
-     "added": "2026-12-15",
-     "alt_none": true,
-     "source_url": "https://www.laweg.net/",
-     "license": "external-link",
-     "tier_kind": "unknown",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "paid",
-     "cost_class_evidence": null,
-     "cost_evidence": null,
-     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-     "card_required": "unknown",
-     "cost_state": "H",
-     "recheck_by": "2027-04-01",
-     "review_level": "link_checked",
-     "review_method": "automated",
-     "score": null,
-     "grade_ar": null,
-     "score_parts": {
-      "reliability": {
-       "earned": 0,
-       "weight": 30,
-       "state": "missing"
-      },
-      "content": {
-       "earned": 12,
-       "weight": 20,
-       "state": "scored"
-      },
-      "free": {
-       "earned": 0,
-       "weight": 20,
-       "state": "scored"
-      },
-      "arabic": {
-       "earned": 10,
-       "weight": 15,
-       "state": "scored"
-      },
-      "license": {
-       "earned": 10,
-       "weight": 10,
-       "state": "scored"
-      },
-      "link_continuity": {
-       "earned": 5,
-       "weight": 5,
-       "state": "scored"
-      }
-     },
-     "score_state": "not_computed",
-     "score_missing": [
-      "الموثوقية: نوع الجهة غير مسجّل"
-     ],
-     "evidence_checked": "2027-01-01",
-     "ev_class": "no-evidence",
-     "ev_reason": "مفيش evidence_excerpt"
-    }
-   },
-   "links": [
-    "laweg.net"
-   ],
-   "order": {
-    "catalog": 469
    }
   },
   {
@@ -83295,104 +82989,6 @@
    ],
    "order": {
     "catalog": 625
-   }
-  },
-  {
-   "eid": "LANG-0034",
-   "origin": "catalog",
-   "match": null,
-   "views": {
-    "catalog": {
-     "sec": "LANG",
-     "sub": "مصادر القسم",
-     "name": "Rosetta Stone",
-     "url": "https://www.rosettastone.com/",
-     "desc": "اشتراك",
-     "country": "global",
-     "type": "لغة / ترجمة",
-     "cost": "paid",
-     "checked": "2027-01-01",
-     "link": "ok",
-     "title": "Official Rosetta Stone® | Learn a Language for Real",
-     "tier": "checked",
-     "id": "LANG-0034",
-     "secn": 16,
-     "cost_ar": "مدفوع",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "غير محدد",
-     "tier_ar": "مصدر لم يُتحقق بعد",
-     "status3": "works",
-     "tags": [
-      "مصادر القسم",
-      "لغة / ترجمة",
-      "مدفوع"
-     ],
-     "added": "2026-12-15",
-     "alt_free": {
-      "n": "دولينجو",
-      "u": "https://www.duolingo.com",
-      "eid": "EDU-0019"
-     },
-     "source_url": "https://www.rosettastone.com/",
-     "license": "external-link",
-     "tier_kind": "unknown",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "paid",
-     "cost_class_evidence": null,
-     "cost_evidence": null,
-     "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-     "card_required": "unknown",
-     "cost_state": "H",
-     "recheck_by": "2027-04-01",
-     "review_level": "link_checked",
-     "review_method": "automated",
-     "score": null,
-     "grade_ar": null,
-     "score_parts": {
-      "reliability": {
-       "earned": 0,
-       "weight": 30,
-       "state": "missing"
-      },
-      "content": {
-       "earned": 12,
-       "weight": 20,
-       "state": "scored"
-      },
-      "free": {
-       "earned": 0,
-       "weight": 20,
-       "state": "scored"
-      },
-      "arabic": {
-       "earned": 10,
-       "weight": 15,
-       "state": "scored"
-      },
-      "license": {
-       "earned": 10,
-       "weight": 10,
-       "state": "scored"
-      },
-      "link_continuity": {
-       "earned": 5,
-       "weight": 5,
-       "state": "scored"
-      }
-     },
-     "score_state": "not_computed",
-     "score_missing": [
-      "الموثوقية: نوع الجهة غير مسجّل"
-     ],
-     "ev_class": "no-evidence",
-     "ev_reason": "مفيش evidence_excerpt"
-    }
-   },
-   "links": [
-    "rosettastone.com"
-   ],
-   "order": {
-    "catalog": 627
    }
   },
   {
@@ -198144,9 +197740,9 @@
   }
  ],
  "counts": {
-  "entries": 1502,
+  "entries": 1498,
   "library_records": 787,
-  "catalog_records": 1502,
+  "catalog_records": 1498,
   "matched_exact": 782,
   "matched_by_name": 5,
   "library_only": 0,

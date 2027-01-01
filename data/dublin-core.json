@@ -3,7 +3,7 @@
  "standard": "Dublin Core — 15 Core Elements (DCMI) + ezz:* local extension",
  "license_note": "الميتاداتا دي من إنتاج مكتبة عز للذكاء الاصطناعي، ومتاحة للاستخدام مع الإشارة للمصدر. المكتبة بتفهرس وبتدل على موارد غيرها ومش بتملك حقوقها؛ حقوق كل مورد عند صاحبه.",
  "note": "العنصر اللي قيمته null مش عندنا في البيانات — مش صفر ومش \"unknown\". مفتاح elements بيقول كل عنصر جاله من فين.",
- "count": 1502,
+ "count": 1498,
  "elements": {
   "dc:title": "اسم المورد بالعربي — catalog.name",
   "dc:creator": "المُنشئ الأصلي للمورد — مش مسجّل عندنا، فبيطلع null دايمًا",
@@ -32226,36 +32226,6 @@
    "ezz:recheck_by": "2027-04-01"
   },
   {
-   "dc:title": "Rosetta Stone",
-   "dc:creator": null,
-   "dc:subject": [
-    "مصادر القسم",
-    "لغة / ترجمة",
-    "مدفوع"
-   ],
-   "dc:description": "اشتراك",
-   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
-   "dc:contributor": null,
-   "dc:date": "2026-12-15",
-   "dc:type": "لغة / ترجمة",
-   "dc:format": null,
-   "dc:identifier": "https://www.rosettastone.com/",
-   "dc:source": "https://www.rosettastone.com/",
-   "dc:language": null,
-   "dc:relation": null,
-   "dc:coverage": "global",
-   "dc:rights": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "ezz:record_id": "LANG-0034",
-   "ezz:library": null,
-   "ezz:license_code": "external-link",
-   "ezz:cost_class": "paid",
-   "ezz:cost_ar": "مدفوع",
-   "ezz:link_status": "works",
-   "ezz:last_checked": "2027-01-01",
-   "ezz:evidence_date": null,
-   "ezz:recheck_by": "2027-04-01"
-  },
-  {
    "dc:title": "LanguageTool — تصحيح لغوي",
    "dc:creator": null,
    "dc:subject": [
@@ -34659,36 +34629,6 @@
    "ezz:recheck_by": "2027-04-01"
   },
   {
-   "dc:title": "الهيئة العامة لشئون المطابع الأميرية",
-   "dc:creator": null,
-   "dc:subject": [
-    "مصادر التشريع والنشر",
-    "مصدر تشريعي",
-    "مدفوع"
-   ],
-   "dc:description": "الجريدة الرسمية والوقائع المصرية والاستعلام والاشتراك وطلب صور",
-   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
-   "dc:contributor": null,
-   "dc:date": "2026-12-15",
-   "dc:type": "مصدر تشريعي",
-   "dc:format": null,
-   "dc:identifier": "https://alamiria.com/Sec/Home",
-   "dc:source": "https://alamiria.com/Sec/Home",
-   "dc:language": null,
-   "dc:relation": null,
-   "dc:coverage": "global",
-   "dc:rights": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "ezz:record_id": "LAW-0037",
-   "ezz:library": null,
-   "ezz:license_code": "external-link",
-   "ezz:cost_class": "paid",
-   "ezz:cost_ar": "مدفوع",
-   "ezz:link_status": "review",
-   "ezz:last_checked": "2026-12-16",
-   "ezz:evidence_date": "2026-12-19",
-   "ezz:recheck_by": "2027-03-16"
-  },
-  {
    "dc:title": "وزارة المالية – التشريعات",
    "dc:creator": null,
    "dc:subject": [
@@ -34716,36 +34656,6 @@
    "ezz:link_status": "works",
    "ezz:last_checked": "2027-01-01",
    "ezz:evidence_date": "2026-11-15",
-   "ezz:recheck_by": "2027-04-01"
-  },
-  {
-   "dc:title": "بوابة مصر للقانون والقضاء",
-   "dc:creator": null,
-   "dc:subject": [
-    "مصادر التشريع والنشر",
-    "مصدر تشريعي",
-    "مدفوع"
-   ],
-   "dc:description": "قاعدة قانونية تجارية؛ تحقق من الاشتراك",
-   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
-   "dc:contributor": null,
-   "dc:date": "2026-12-15",
-   "dc:type": "مصدر تشريعي",
-   "dc:format": null,
-   "dc:identifier": "https://www.laweg.net/",
-   "dc:source": "https://www.laweg.net/",
-   "dc:language": null,
-   "dc:relation": null,
-   "dc:coverage": "global",
-   "dc:rights": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "ezz:record_id": "LAW-0039",
-   "ezz:library": null,
-   "ezz:license_code": "external-link",
-   "ezz:cost_class": "paid",
-   "ezz:cost_ar": "مدفوع",
-   "ezz:link_status": "works",
-   "ezz:last_checked": "2027-01-01",
-   "ezz:evidence_date": null,
    "ezz:recheck_by": "2027-04-01"
   },
   {
@@ -42612,36 +42522,6 @@
    "ezz:link_status": "works",
    "ezz:last_checked": "2027-01-01",
    "ezz:evidence_date": "2026-12-24",
-   "ezz:recheck_by": "2027-04-01"
-  },
-  {
-   "dc:title": "CompTIA",
-   "dc:creator": null,
-   "dc:subject": [
-    "مصادر القسم",
-    "تدريب أمني",
-    "مدفوع"
-   ],
-   "dc:description": "شهادات CompTIA في تقنية المعلومات والأمن السيبراني (Security+ وNetwork+ وغيرهما) مع تدريب ومصادر تحضير؛ الاختبارات برسوم على صفحة كل شهادة.",
-   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
-   "dc:contributor": null,
-   "dc:date": "2026-12-15",
-   "dc:type": "تدريب أمني",
-   "dc:format": null,
-   "dc:identifier": "https://www.comptia.org/",
-   "dc:source": "https://www.comptia.org/",
-   "dc:language": null,
-   "dc:relation": null,
-   "dc:coverage": "global",
-   "dc:rights": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "ezz:record_id": "SEC-0007",
-   "ezz:library": null,
-   "ezz:license_code": "external-link",
-   "ezz:cost_class": "paid",
-   "ezz:cost_ar": "مدفوع",
-   "ezz:link_status": "works",
-   "ezz:last_checked": "2027-01-01",
-   "ezz:evidence_date": "2026-09-24",
    "ezz:recheck_by": "2027-04-01"
   },
   {
