@@ -95,7 +95,12 @@ jobs:
           echo "::warning::cwd=$(pwd) | functions=$(test -d functions && echo yes || echo no) | files=$(ls functions 2>/dev/null | tr '\n' ' ') | public=$(test -d _public && echo yes || echo no) | public_functions=$(test -d _public/functions && echo yes || echo no)"
           npx --yes wrangler@3 pages functions build --outdir /tmp/fbuild 2>&1 | tail -5 || true
           ls /tmp/fbuild 2>/dev/null | head -3
-          npx --yes wrangler@3 pages deploy _public --project-name ezz-library --branch main --commit-dirty=false
+          set -o pipefail
+          npx --yes wrangler@3 pages deploy _public --project-name ezz-library --branch main --commit-dirty=false 2>&1 | tee /tmp/deploy.log
+          rc=$?
+          echo "::warning::wrangler $(npx --yes wrangler@3 --version 2>/dev/null | tail -1) | exit=$rc"
+          sed -e 's/\x1b\[[0-9;]*[a-zA-Z]//g' -e 's/^[^A-Za-z0-9]*//' /tmp/deploy.log | grep -v '^$' | tail -25 | while IFS= read -r l; do echo "::warning::dep| $l"; done
+          exit $rc
 
       - name: Gate — the live build id must be this commit
         run: |
