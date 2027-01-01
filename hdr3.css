@@ -2,6 +2,13 @@
    صف واحد ثابت: الشعار + القوائم الأساسية + «المزيد» + اللغة + الوضع الليلي + المفضلة.
    الملف ده بيتحمّل في آخر الهيدر فبيغلب قواعد style.css القديمة اللي كانت بتخلّي الشريط يلتف سطرين. */
 
+/* (١ يناير ٢٠٢٧، main) لون نص الشريط بقى من سياق الشريط نفسه مش من اسم الصفحة.
+   الشريط كحلي على كل الصفحات ما عدا الرئيسية، فلون النص الافتراضي فاتح،
+   والرئيسية بتغيّر --hdr-fg مرة واحدة بدل ما كل زر يعيد شرط data-page.
+   السبب: أي صفحة جديدة بشريط كحلي وdata-page="home" كانت هتكسر الشرط القديم. */
+.hdr{--hdr-fg:var(--c-ink-200)}
+html:not([data-theme="dark"]) body[data-page="home"] .hdr{--hdr-fg:var(--c-navy-800)}
+
 .hdr .hdr-in{flex-wrap:nowrap;gap:.7rem;padding:.4rem 0;align-items:center}
 .hdr .brand{min-height:36px;gap:.5rem}
 .hdr .brand-mark{width:34px;height:34px}

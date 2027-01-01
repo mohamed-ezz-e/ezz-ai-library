@@ -216,8 +216,6 @@ html[dir="ltr"] .crumb,html[dir="ltr"] .rcard h3 small{text-align:start}
 .brand-mark{display:inline-flex;width:42px;height:42px;flex:0 0 auto}
 .brand-mark svg{display:block;width:100%;height:100%}
 body[data-page="home"] .hdr{background:var(--bg-surface);border-bottom:var(--bw-1) solid var(--c-ink-150);backdrop-filter:none;box-shadow:0 1px 2px rgba(10,26,51,.05)}
-html:not([data-theme="dark"]) body[data-page="home"] .hdr .nav-more-btn,
-html:not([data-theme="dark"]) body[data-page="home"] .hdr .theme-btn{color:var(--c-navy-800)}
 body[data-page="home"] .brand-t strong{color:var(--text-strong);font-size:var(--fs-16);font-weight:900;line-height:1.2}
 body[data-page="home"] .brand-t strong .gold{color:var(--text-gold)}
 body[data-page="home"] .brand-t small{color:var(--c-gold-700);opacity:1;font-weight:700;direction:ltr;text-align:right;letter-spacing:.02em}
@@ -513,7 +511,8 @@ main.wrap.lib .crumb span{color:var(--c-ink-500)!important}
 main.wrap.lib .crumb a,
 p.today-new a{color:var(--text-gold-sm)!important}
 
-body:not([data-page="home"]) .hdr .nav-more-btn{color:var(--c-ink-200)}
+/* (١ يناير ٢٠٢٧) لون النص من --hdr-fg اللي hdr3.css بيحدده على الشريط نفسه. */
+body .hdr .nav-more-btn,body .hdr .theme-btn{color:var(--hdr-fg,var(--c-ink-200))}
 
 /* patch ٢٩ ديسمبر — /numbers: الرقم واللقب كانوا ملزوقين (المكتبة الرئيسية٧٩٠). */
 #main .num-why li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .65rem}
