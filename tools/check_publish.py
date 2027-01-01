@@ -201,7 +201,8 @@ def selftest():
             {"sec": "LAW", "name": "ب", "url": "https://b.test/"}]
     json.dump({"meta": {"total": 2, "verified": 2}, "records": recs},
               open(os.path.join(root, "catalog/data/catalog.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    json.dump({"catalog": {"records": 2, "verified": 2}, "libraries": {"count": 16, "resources": 944}},
+    json.dump({"catalog": {"records": 2, "verified": 2, "sections": 1},
+               "library": {"resources": 1}, "libraries": {"count": 16, "resources": 944}},
               open(os.path.join(root, "data/stats.json"), "w", encoding="utf-8"), ensure_ascii=False)
     open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8").write(
         '<urlset><url><loc>%scatalog/s/law.html</loc></url></urlset>' % base)
@@ -209,7 +210,7 @@ def selftest():
         '<link rel="canonical" href="%scatalog/s/law.html"><article class="src">1</article><article class="src">2</article>' % base)
     open(os.path.join(root, "index.html"), "w", encoding="utf-8").write(
         "<head><meta name=\"google-site-verification\" content=\"yibfWne30Q5DrHbci09kdoV4YGWgtyWUZKUuuwLeujA\" /></head>"
-        "<b>16 مكتبة متخصصة 944 مورد</b>")
+        "<b>2 سجلًا في الفهرس الشامل</b><b>1 قسمًا في الفهرس</b><b>1 موردًا في المكتبة الرئيسية</b>")
     fails, notes = check(root)
     assert not fails, "الاختبار الإيجابي فشل: %s" % fails
     # اختبار سلبي: canonical مختلف
