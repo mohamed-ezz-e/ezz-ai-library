@@ -148,3 +148,4 @@ if [ ${#UNMEASURED[@]} -gt 0 ]; then
   echo "⚠ غير مقيس — ${#UNMEASURED[@]} بوابة ماقدرتش تقيس في البيئة دي: ${UNMEASURED[*]}"
   echo "  المحتوى اتنشر، بس الحماية دي مش شغالة هنا. ثبّت الأداة الناقصة (poppler / Playwright) عشان تبقى مقيسة."
 fi
+python3 tools/check_middleware.py

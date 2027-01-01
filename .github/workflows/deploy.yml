@@ -71,6 +71,9 @@ jobs:
       - name: Build id for this commit
         run: printf '%s-%s\n' "$(git rev-parse --short=9 HEAD)" "$(date +%s)" > build-id.txt
 
+      - name: بوابة الميدلوير — ممنوع نشر من غير حجب /data/ و/tools/
+        run: python3 tools/check_middleware.py
+
       - name: Deploy with wrangler
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
