@@ -787,6 +787,637 @@
    "source": "accounts-log",
    "checked": "2026-12-05",
    "note": "إملاء عربي"
+  },
+  {
+   "id": "mistral",
+   "name": "Mistral",
+   "primary": "ai",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "grok",
+   "name": "Grok / x.ai",
+   "primary": "ai",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "reflexai",
+   "name": "Reflex AI",
+   "primary": "ai",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant",
+   "note": "حساب مكتبة عز"
+  },
+  {
+   "id": "notegpt",
+   "name": "NoteGPT",
+   "primary": "education",
+   "secondary": [
+    "research"
+   ],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "napkin",
+   "name": "Napkin AI",
+   "primary": "templates",
+   "secondary": [
+    "marketing"
+   ],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "slidesai",
+   "name": "SlidesAI",
+   "primary": "templates",
+   "secondary": [
+    "education"
+   ],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "scholarcy",
+   "name": "Scholarcy",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "turboscribe",
+   "name": "TurboScribe",
+   "primary": "research",
+   "secondary": [
+    "selfdev"
+   ],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "lightpdf",
+   "name": "LightPDF",
+   "primary": "research",
+   "secondary": [
+    "education"
+   ],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "humata",
+   "name": "Humata",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "inoreader",
+   "name": "Inoreader",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "answerthepublic",
+   "name": "AnswerThePublic",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "semrush",
+   "name": "Semrush",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "ahrefs",
+   "name": "Ahrefs",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "buffer",
+   "name": "Buffer",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "brevo",
+   "name": "Brevo",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "make",
+   "name": "Make.com",
+   "primary": "management",
+   "secondary": [
+    "marketing"
+   ],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "loom",
+   "name": "Loom",
+   "primary": "management",
+   "secondary": [
+    "education"
+   ],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "fathom",
+   "name": "Fathom",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "readai",
+   "name": "Read AI",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "tldv",
+   "name": "tl;dv",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "topview",
+   "name": "Topview",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "veed",
+   "name": "VEED",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "kling",
+   "name": "Kling AI",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "vivix",
+   "name": "Vivix Studio",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "luma",
+   "name": "Luma Dream Machine",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "stopped",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant",
+   "note": "اتشال من المكتبة: مبقاش مفيد مجانًا"
+  },
+  {
+   "id": "pika",
+   "name": "Pika",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "stopped",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant",
+   "note": "اتشال من المكتبة: مبقاش مفيد مجانًا"
+  },
+  {
+   "id": "runway",
+   "name": "Runway",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "stopped",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant",
+   "note": "اتشال من المكتبة: مبقاش مفيد مجانًا"
+  },
+  {
+   "id": "magiclight",
+   "name": "MagicLight",
+   "primary": "design",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "mega",
+   "name": "MEGA",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant",
+   "note": "تخزين الملفات المهمة — ٢٠ جيجا مجاني"
+  },
+  {
+   "id": "terabox",
+   "name": "TeraBox",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "protondrive",
+   "name": "Proton Drive",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "pcloud",
+   "name": "pCloud",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "koofr",
+   "name": "Koofr",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "noorbook",
+   "name": "Noor Book",
+   "primary": "islamic",
+   "secondary": [
+    "education"
+   ],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "quran",
+   "name": "quran.com",
+   "primary": "islamic",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "codepen",
+   "name": "CodePen",
+   "primary": "dev",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "surge",
+   "name": "Surge",
+   "primary": "dev",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "netlify",
+   "name": "Netlify",
+   "primary": "dev",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "primary": "dev",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "uptimerobot",
+   "name": "UptimeRobot",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant",
+   "note": "مراقبة توفر الموقع"
+  },
+  {
+   "id": "virustotal",
+   "name": "VirusTotal",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant",
+   "note": "فحص الروابط قبل النشر"
+  },
+  {
+   "id": "excel-db",
+   "name": "قاعدة بيانات المكتبة (Excel)",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "assistant"
+  },
+  {
+   "id": "cf-pages-token",
+   "name": "Cloudflare API token — ezz-library Pages",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "cf-bot-token",
+   "name": "Cloudflare Workers token — عز بوت",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "cf-bot",
+   "name": "Cloudflare — عز بوت",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "fb-page-token",
+   "name": "Facebook Page token — مكتبة عز",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "ig-token",
+   "name": "Instagram token — ezzailibrary",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "tg-token-main",
+   "name": "TELEGRAM_BOT_TOKEN",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "tg-token-bot",
+   "name": "Telegram bot @EzzLibrary_bot",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "tg-token-experts",
+   "name": "توكن بوت تيليجرام — فريق عز للخبراء",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "github-token",
+   "name": "GitHub token — ezz-ai-library",
+   "primary": "dev",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "gmail-ezz",
+   "name": "Gmail ezz.library",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "gmail-shat",
+   "name": "Gmail mohamedshat.eg",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "gmail-omar",
+   "name": "Gmail omar2009eg2026",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "google-backup-codes",
+   "name": "Google backup codes — ezz.ailibrary",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "linkedin",
+   "name": "LinkedIn — Omar ezz",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "tiktok",
+   "name": "TikTok — Ezz AI Library",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
+  },
+  {
+   "id": "mega-doc-password",
+   "name": "Personal Documents PDF password (MEGA)",
+   "primary": "management",
+   "secondary": [],
+   "status": "working",
+   "source": "vault",
+   "checked": "2027-01-01",
+   "scope": "infrastructure"
   }
  ]
 }
