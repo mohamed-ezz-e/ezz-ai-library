@@ -46,16 +46,16 @@
     var s = document.createElement('style');
     s.id = 'ezz-pwa-css';
     s.textContent =
-      '.ezz-pwa{position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:520px;margin:auto;' +
-      'background:#0A1A33;color:#fff;border:1px solid rgba(200,164,92,.55);border-radius:14px;' +
-      'padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;' +
-      'font-family:inherit;font-size:14px;line-height:1.6;box-shadow:0 10px 30px rgba(10,26,51,.35)}' +
-      '.ezz-pwa b{font-size:15px}' +
+      '.ezz-pwa{position:fixed;inset-inline:8px;bottom:8px;z-index:9999;max-width:520px;margin:auto;' +
+      'background:#0A1A33;color:#fff;border:1px solid rgba(200,164,92,.55);border-radius:10px;' +
+      'padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;' +
+      'font-family:inherit;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(10,26,51,.3)}' +
+      '.ezz-pwa b{font-size:13.5px}' +
       '.ezz-pwa .ezz-pwa-txt{flex:1 1 200px;min-width:160px}' +
-      '.ezz-pwa button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}' +
+      '.ezz-pwa button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:4px 10px;cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}' +
       '.ezz-pwa .ezz-yes{background:#C8A45C;color:#0A1A33}' +
       '.ezz-pwa .ezz-no{background:transparent;color:#C8A45C;border:1px solid rgba(200,164,92,.5)}' +
-      '.ezz-pwa small{display:block;opacity:.8;font-size:12.5px;margin-top:3px}';
+      '.ezz-pwa small{display:none}' + '.ezz-pwa .ezz-pwa-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}';
     document.head.appendChild(s);
   }
 
@@ -76,7 +76,7 @@
     (function reveal() {
       function check() {
         var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-        if (y > 300) {
+        if (y > (window.innerHeight || 700)) {
           el.style.display = 'flex';
           window.removeEventListener('scroll', check);
         }

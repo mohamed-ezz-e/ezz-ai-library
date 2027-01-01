@@ -346,10 +346,10 @@ def page_sub(sub, recs, subs, geo_c, geo_l, stats):
     body = nav('../', 'lit', up='../../') + """
 <main id="main"><section class="hero small"><div class="wrap">
 <p class="crumb"><a href="../index.html">مكتبة الأدب</a> / القسم %s</p>
-<h1>%s</h1><p class="en-sub">%s</p><p class="sub">%s</p></div></section>
+<h1>%s</h1><p class="sub">%s</p></div></section>
 <section class="sec"><div class="wrap">%s<div class="grid" id="litgrid">%s</div>
 <p class="empty" id="lempty" %s>مفيش نتائج مطابقة.</p></div></section></main>""" % (
-        ar(idx), esc(sub['title']), esc(sub['en']), esc(lead), bar, grid, '' if mine else 'hidden') + jsonld(mine, sub['title'])
+        ar(idx), esc(sub['title']), esc(lead), bar, grid, '' if mine else 'hidden') + jsonld(mine, sub['title'])
     return head('%s — مكتبة الأدب' % sub['title'], '%s: %s' % (sub['title'], lead), '../',
                 SITE + '/lit/s/%s' % sub['id'], up='../../') + body + footer('../', stats, up='../../')
 

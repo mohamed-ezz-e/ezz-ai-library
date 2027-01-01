@@ -80,7 +80,6 @@ def hero(lib, p):
     <div class="wrap hero-in">
       <span class="kicker">%s</span>
       <h1>%s</h1>
-      <p class="h1en">%s</p>
       <p class="sub">%s</p>
       <p class="hero-suggest"><a class="btn btn-gold" href="%sreport.html">%s</a></p>
       <div class="stats">
@@ -88,7 +87,7 @@ def hero(lib, p):
       </div>%s
     </div>
   </section>
-  %s""" % (MARK_S, KICKER, lib["name"], lib["en"], lib["desc"], p, SUGGEST, stats, note_html, MARK_E)
+  %s""" % (MARK_S, KICKER, lib["name"], lib["desc"], p, SUGGEST, stats, note_html, MARK_E)
 
 
 def ensure_css(h, p):

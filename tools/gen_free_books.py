@@ -136,12 +136,11 @@ def build(root):
     <div class="wrap hero-in">
       <span class="kicker">%s</span>
       <h1>الكتب المجانية</h1>
-      <p class="h1en">Free Books</p>
       <p class="sub">مكتبات رقمية بتفتح كتبها مجانًا — إحنا بندلّك عليها، والكتاب بيتقرا من عندها</p>
       <p class="hero-suggest"><a class="btn btn-gold" href="../report.html">اقترح مصدرًا أو أبلغ عن رابط</a></p>
       <div class="stats">
-        <div class="stat"><b>%d</b><span>مصادر موثّقة<em>documented sources</em></span></div>
-        <div class="stat"><b>%d</b><span>لم نتحقق من شروطه<em>terms unverified</em></span></div>
+        <div class="stat"><b>%d</b><span>مصادر موثّقة</span></div>
+        <div class="stat"><b>%d</b><span>لم نتحقق من شروطه</span></div>
       </div>
     </div>
   </section>
