@@ -5,7 +5,7 @@
   "version": "1.0",
   "built": "2027-01-01",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-  "total": 1430,
+  "total": 1437,
   "verified": 50,
   "checked": 144,
   "sections_live": 27,
@@ -281,7 +281,7 @@
    }
   ],
   "shallow": 77,
-  "no_evidence": 1303
+  "no_evidence": 1310
  },
  "sections": [
   {
@@ -293,14 +293,14 @@
    "chapters": [
     4
    ],
-   "count": 238,
+   "count": 242,
    "verified": 2,
    "checked": 19,
    "cert_warn": 0,
    "pending": 1,
    "status": "live",
    "shallow": 30,
-   "no_evidence": 206
+   "no_evidence": 210
   },
   {
    "n": 2,
@@ -619,14 +619,14 @@
    "chapters": [
     23
    ],
-   "count": 75,
+   "count": 76,
    "verified": 6,
    "checked": 2,
    "cert_warn": 0,
    "pending": 4,
    "status": "live",
    "shallow": 1,
-   "no_evidence": 68
+   "no_evidence": 69
   },
   {
    "n": 20,
@@ -638,14 +638,14 @@
     24,
     26
    ],
-   "count": 55,
+   "count": 57,
    "verified": 3,
    "checked": 17,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 1,
-   "no_evidence": 51
+   "no_evidence": 53
   },
   {
    "n": 21,
@@ -115577,6 +115577,174 @@
    "license_source": "editorial-review-2027-01-01"
   },
   {
+   "sec": "PROD",
+   "sub": "تطبيقات الإنتاجية",
+   "name": "آيس درايف",
+   "en": "Icedrive",
+   "desc": "تخزين سحابي بمساحة مجانية ١٠ جيجابايت، وخطط مدفوعة للمساحات الأكبر.",
+   "country": "global",
+   "lang": "en",
+   "type": "أداة",
+   "cost": "free_partial",
+   "checked": "2027-01-01",
+   "link": "works",
+   "tier": "verified",
+   "cost_ar": "مجاني جزئيًا",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "متحقق في المكتبة",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-01",
+   "source_url": "https://icedrive.net/plans",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-01",
+   "cost_class": "free_limits",
+   "cost_source": "https://icedrive.net/plans",
+   "cost_evidence": "10 GB for the everyday essentials",
+   "cost_checked": "2027-01-01",
+   "added": "2027-01-01",
+   "notes": "اتأكد ١ يناير ٢٠٢٧: ١٠ جيجا مجانًا. محتاجة تسجيل — ماتسجلناش.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://icedrive.net",
+   "id": "PROD-55",
+   "secn": 20,
+   "tags": [
+    "تطبيقات الإنتاجية",
+    "أداة",
+    "مجاني جزئيًا"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "free_facts": {
+    "free": "١٠ جيجابايت تخزين",
+    "src": "https://icedrive.net/plans",
+    "checked": "2027-01-01"
+   }
+  },
+  {
+   "sec": "PROD",
+   "sub": "تطبيقات الإنتاجية",
+   "name": "ريلاي مي",
+   "en": "RelayMe",
+   "desc": "روابط حجز ومواعيد بصفحة واحدة، بخطة مجانية دائمة بدون كارت.",
+   "country": "global",
+   "lang": "en",
+   "type": "أداة",
+   "cost": "free_partial",
+   "checked": "2027-01-01",
+   "link": "works",
+   "tier": "verified",
+   "cost_ar": "مجاني جزئيًا",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "متحقق في المكتبة",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-01",
+   "source_url": "https://relayme.bio/pricing",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-01",
+   "cost_class": "free",
+   "cost_source": "https://relayme.bio/pricing",
+   "cost_evidence": "Free $0/forever — No card needed. No time limit.",
+   "cost_checked": "2027-01-01",
+   "added": "2027-01-01",
+   "notes": "اتأكد ١ يناير ٢٠٢٧: خطة مجانية دائمة بدون كارت. محتاجة تسجيل — ماتسجلناش.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://relayme.bio",
+   "id": "PROD-56",
+   "secn": 20,
+   "tags": [
+    "تطبيقات الإنتاجية",
+    "أداة",
+    "مجاني جزئيًا"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 12,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "free_facts": {
+    "free": "حجوزات وتحميلات مجانية بلا حد زمني وبدون كارت",
+    "src": "https://relayme.bio/pricing",
+    "checked": "2027-01-01"
+   }
+  },
+  {
    "country": "global",
    "country_ar": "عالمي / غير محدد",
    "lang": "en",
@@ -115733,6 +115901,85 @@
    "score_parts": {
     "reliability": {
      "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "sec": "MEDIA",
+   "sub": "الشعارات والهوية البصرية",
+   "name": "نيميلكس",
+   "en": "Namelix",
+   "desc": "مولّد أسماء تجارية بالذكاء الاصطناعي، مجاني وبدون حساب (ملفات الشعار المدفوعة اختيارية).",
+   "country": "global",
+   "lang": "en",
+   "type": "أداة",
+   "cost": "free",
+   "checked": "2027-01-01",
+   "link": "works",
+   "tier": "verified",
+   "cost_ar": "مجاني",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "متحقق في المكتبة",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-01",
+   "source_url": "https://www.namelix.com",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-01",
+   "cost_class": "free",
+   "cost_source": "https://www.namelix.com",
+   "cost_evidence": "Business Name Generator — free AI-powered naming tool",
+   "cost_checked": "2027-01-01",
+   "added": "2027-01-01",
+   "notes": "اتأكد ١ يناير ٢٠٢٧: التوليد مجاني بدون حساب؛ ملفات اللوجو بـ٣ دولار (اختياري).",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://www.namelix.com",
+   "id": "MEDIA-70",
+   "secn": 19,
+   "tags": [
+    "الشعارات والهوية البصرية",
+    "أداة",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
      "weight": 30,
      "state": "scored"
     },
@@ -116394,11 +116641,11 @@
    "evidence_checked": "2027-01-01",
    "evidence_verdict": "متحقق",
    "secn": 17,
-   "score": 85,
-   "grade_ar": "جيد جدًا",
+   "score": 91,
+   "grade_ar": "ممتاز",
    "score_parts": {
     "reliability": {
-     "earned": 20,
+     "earned": 26,
      "weight": 30,
      "state": "scored"
     },
@@ -116486,11 +116733,11 @@
    "evidence_checked": "2027-01-01",
    "evidence_verdict": "متحقق",
    "secn": 17,
-   "score": 90,
+   "score": 96,
    "grade_ar": "ممتاز",
    "score_parts": {
     "reliability": {
-     "earned": 20,
+     "earned": 26,
      "weight": 30,
      "state": "scored"
     },
@@ -117473,6 +117720,337 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ]
+  },
+  {
+   "sec": "AI",
+   "sub": "إنشاء الصور",
+   "name": "فايلو",
+   "en": "Vailo AI",
+   "desc": "منصة واحدة لأدوات إبداعية بالذكاء الاصطناعي (صور وفيديو) بخطة مجانية ٤٠ كريدت شهريًا، والخطط المدفوعة اختيارية.",
+   "country": "global",
+   "lang": "en",
+   "type": "أداة",
+   "cost": "free_partial",
+   "checked": "2027-01-01",
+   "link": "works",
+   "tier": "verified",
+   "cost_ar": "مجاني جزئيًا",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "متحقق في المكتبة",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-01",
+   "source_url": "https://vailo.ai/pricing",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-01",
+   "cost_class": "free_limits",
+   "cost_source": "https://vailo.ai/pricing",
+   "cost_evidence": "Free Plan 40 credits — $0/month",
+   "cost_checked": "2027-01-01",
+   "added": "2027-01-01",
+   "notes": "اتأكد ١ يناير ٢٠٢٧ من صفحة الأسعار: خطة مجانية ٤٠ كريدت بـ٠ دولار. محتاجة تسجيل — ماتسجلناش.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://vailo.ai",
+   "id": "AI-247",
+   "secn": 1,
+   "tags": [
+    "إنشاء الصور",
+    "أداة",
+    "مجاني جزئيًا"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "free_facts": {
+    "free": "٤٠ كريدت شهريًا",
+    "src": "https://vailo.ai/pricing",
+    "checked": "2027-01-01"
+   }
+  },
+  {
+   "sec": "AI",
+   "sub": "صناعة الفيديو",
+   "name": "هابي وان",
+   "en": "HappyWan",
+   "desc": "مولّد فيديو بالذكاء الاصطناعي، بكريدت مجاني يومي عند تسجيل الدخول.",
+   "country": "global",
+   "lang": "en",
+   "type": "أداة",
+   "cost": "free_partial",
+   "checked": "2027-01-01",
+   "link": "works",
+   "tier": "verified",
+   "cost_ar": "مجاني جزئيًا",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "متحقق في المكتبة",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-01",
+   "source_url": "https://www.happywan.com/subscription",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-01",
+   "cost_class": "free_limits",
+   "cost_source": "https://www.happywan.com/subscription",
+   "cost_evidence": "Free — daily login free credits, up to 2 parallel generations",
+   "cost_checked": "2027-01-01",
+   "added": "2027-01-01",
+   "notes": "اتأكد ١ يناير ٢٠٢٧: كريدت مجاني يومي. محتاجة تسجيل — ماتسجلناش.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://www.happywan.com",
+   "id": "AI-248",
+   "secn": 1,
+   "tags": [
+    "صناعة الفيديو",
+    "أداة",
+    "مجاني جزئيًا"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "free_facts": {
+    "free": "كريدت مجاني يومي عند تسجيل الدخول",
+    "src": "https://www.happywan.com/subscription",
+    "checked": "2027-01-01"
+   }
+  },
+  {
+   "sec": "AI",
+   "sub": "تحويل النص إلى صوت",
+   "name": "إيز فويس",
+   "en": "EzVoice",
+   "desc": "مولّد صوت بشري من النص، مجاني وبدون تسجيل.",
+   "country": "global",
+   "lang": "en",
+   "type": "أداة",
+   "cost": "free",
+   "checked": "2027-01-01",
+   "link": "works",
+   "tier": "verified",
+   "cost_ar": "مجاني",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "متحقق في المكتبة",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-01",
+   "source_url": "https://ezvoice.ai",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-01",
+   "cost_class": "free",
+   "cost_source": "https://ezvoice.ai",
+   "cost_evidence": "Free AI Voice Generator — No Sign-up",
+   "cost_checked": "2027-01-01",
+   "added": "2027-01-01",
+   "notes": "اتأكد ١ يناير ٢٠٢٧: مجاني وبدون تسجيل.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://ezvoice.ai",
+   "id": "AI-249",
+   "secn": 1,
+   "tags": [
+    "تحويل النص إلى صوت",
+    "أداة",
+    "مجاني"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 12,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ]
+  },
+  {
+   "sec": "AI",
+   "sub": "المساعدات الذكية والأتمتة",
+   "name": "بوت بريس",
+   "en": "Botpress",
+   "desc": "بناء مساعدين ذكية (chatbots) بخطة مجانية ٠ دولار وحد استخدام شهري.",
+   "country": "global",
+   "lang": "en",
+   "type": "أداة",
+   "cost": "free_partial",
+   "checked": "2027-01-01",
+   "link": "works",
+   "tier": "verified",
+   "cost_ar": "مجاني جزئيًا",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "متحقق في المكتبة",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-01",
+   "source_url": "https://botpress.com/pricing",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-01",
+   "cost_class": "free_limits",
+   "cost_source": "https://botpress.com/pricing",
+   "cost_evidence": "Free $0 — 1200 conversations/mo",
+   "cost_checked": "2027-01-01",
+   "added": "2027-01-01",
+   "notes": "اتأكد ١ يناير ٢٠٢٧ من صفحة الأسعار: خطة Free بـ٠ دولار. محتاجة تسجيل — ماتسجلناش.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://botpress.com",
+   "id": "AI-250",
+   "secn": 1,
+   "tags": [
+    "المساعدات الذكية والأتمتة",
+    "أداة",
+    "مجاني جزئيًا"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "free_facts": {
+    "free": "١٢٠٠ محادثة شهريًا على خطة Free بـ٠ دولار",
+    "src": "https://botpress.com/pricing",
+    "checked": "2027-01-01"
+   }
   },
   {
    "country": "global",

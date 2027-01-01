@@ -1678,6 +1678,81 @@
    "availability": "available_no_account",
    "url": "findaphd.com",
    "note": "غير معروف · لسه — 404 وقت الفحص — محتاج فحص تاني"
+  },
+  {
+   "id": "vailo-ai",
+   "name": "Vailo AI",
+   "primary": "design",
+   "secondary": [
+    "ai"
+   ],
+   "status": "needs_confirmation",
+   "source": "web-check",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "happywan",
+   "name": "HappyWan",
+   "primary": "ai",
+   "secondary": [
+    "design"
+   ],
+   "status": "needs_confirmation",
+   "source": "web-check",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "ezvoice",
+   "name": "EzVoice",
+   "primary": "ai",
+   "secondary": [
+    "languages"
+   ],
+   "status": "working",
+   "source": "web-check",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "icedrive",
+   "name": "Icedrive",
+   "primary": "management",
+   "secondary": [],
+   "status": "needs_confirmation",
+   "source": "web-check",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "namelix",
+   "name": "Namelix",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "web-check",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "relayme",
+   "name": "RelayMe",
+   "primary": "management",
+   "secondary": [
+    "marketing"
+   ],
+   "status": "needs_confirmation",
+   "source": "web-check",
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "botpress",
+   "name": "Botpress",
+   "primary": "ai",
+   "secondary": [
+    "dev"
+   ],
+   "status": "needs_confirmation",
+   "source": "web-check",
+   "checked": "2027-01-01"
   }
  ],
  "team_roles": [

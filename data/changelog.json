@@ -4,7 +4,7 @@
  "days": [
   {
    "date": "2027-01-01",
-   "count": 34,
+   "count": 41,
    "in_library": 0,
    "items": [
     {
@@ -38,6 +38,50 @@
      "secn": 1,
      "sub": "أدوات ومساعدات عامة",
      "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "AI-247",
+     "name": "فايلو",
+     "en": "Vailo AI",
+     "url": "https://vailo.ai",
+     "sec": "AI",
+     "secn": 1,
+     "sub": "إنشاء الصور",
+     "cost": "مجاني جزئيًا",
+     "lib": false
+    },
+    {
+     "id": "AI-248",
+     "name": "هابي وان",
+     "en": "HappyWan",
+     "url": "https://www.happywan.com",
+     "sec": "AI",
+     "secn": 1,
+     "sub": "صناعة الفيديو",
+     "cost": "مجاني جزئيًا",
+     "lib": false
+    },
+    {
+     "id": "AI-249",
+     "name": "إيز فويس",
+     "en": "EzVoice",
+     "url": "https://ezvoice.ai",
+     "sec": "AI",
+     "secn": 1,
+     "sub": "تحويل النص إلى صوت",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "AI-250",
+     "name": "بوت بريس",
+     "en": "Botpress",
+     "url": "https://botpress.com",
+     "sec": "AI",
+     "secn": 1,
+     "sub": "المساعدات الذكية والأتمتة",
+     "cost": "مجاني جزئيًا",
      "lib": false
     },
     {
@@ -92,50 +136,6 @@
      "sec": "BOOK",
      "secn": 17,
      "sub": "قواعد البيانات المفتوحة",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "DEV-126",
-     "name": "أكتيف بيسز",
-     "en": "Activepieces",
-     "url": "https://www.activepieces.com/",
-     "sec": "DEV",
-     "secn": 2,
-     "sub": "أدوات مفتوحة المصدر",
-     "cost": "مجاني جزئيًا",
-     "lib": false
-    },
-    {
-     "id": "DEV-127",
-     "name": "إس كيو لايت",
-     "en": "SQLite",
-     "url": "https://www.sqlite.org/",
-     "sec": "DEV",
-     "secn": 2,
-     "sub": "قواعد البيانات وSQL",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "DEV-128",
-     "name": "كيو جي آي إس",
-     "en": "QGIS",
-     "url": "https://qgis.org/",
-     "sec": "DEV",
-     "secn": 2,
-     "sub": "هندسة وعلوم تطبيقية",
-     "cost": "مجاني",
-     "lib": false
-    },
-    {
-     "id": "DEV-129",
-     "name": "أردوينو",
-     "en": "Arduino",
-     "url": "https://www.arduino.cc/",
-     "sec": "DEV",
-     "secn": 2,
-     "sub": "هندسة وعلوم تطبيقية",
      "cost": "مجاني",
      "lib": false
     }
