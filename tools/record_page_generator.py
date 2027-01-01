@@ -66,6 +66,15 @@ def meaningful(x):
     return t
 
 CSS = """:root{--wa:#25D366;--tg:#229ED9;--gold2x:#C9A227;--card-on-dark:#fff;--hairline:rgba(255,255,255,.14);--hairline2:rgba(255,255,255,.2);--ink-soft:#475569}
+.rate{margin:14px 0;padding:10px 14px;border-inline-start:4px solid var(--gold2x);background:rgba(201,162,39,.08);border-radius:8px;font-size:15px}
+.rate b{color:var(--gold2x)}
+.rate-note{display:block;margin-top:4px;font-size:13px;color:rgba(159,176,199,1)}
+.rate-none{border-inline-start-color:var(--ink-soft);background:rgba(71,85,105,.12)}
+.favwrap{margin:14px 0 4px}
+.favbtn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;min-height:44px;border:1px solid rgba(200,164,92,1);background:transparent;color:rgba(232,237,245,1);border-radius:10px;font:inherit;font-size:15px;cursor:pointer}
+.favbtn[aria-pressed="true"]{background:rgba(200,164,92,1);color:rgba(10,26,51,1);font-weight:700}
+.favstar{font-size:18px;line-height:1}
+.favhint{display:block;margin-top:6px;font-size:12px;color:rgba(159,176,199,1)}
 .share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--hairline)}
 .share-h{font-size:14px;font-weight:600;opacity:.85;margin-inline-end:4px}
 .share-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--card-on-dark);border:1px solid var(--hairline2);text-decoration:none;flex:0 0 auto}
@@ -160,6 +169,42 @@ def section_href(slug):
     if os.path.exists('%s.html' % slug):
         return '/%s' % slug
     return '/catalog/'
+
+
+SCORES = {}
+def _load_scores():
+    """درجات التقييم الداخلي من data/record_scores.json.
+
+    (١ يناير ٢٠٢٧) قرار main: التقييم يظهر على صفحة السجل **جزئيًا وبمسمّاه**:
+    «تقييم جزئي: ٧٢ من ١٠٠ — على ٦ معايير من ١٠». ممنوع رقم مجرد، وممنوع مقام
+    بيوحي بتغطية كاملة وهو مش كامل. السجل اللي مفيش معيار مقاس ليه بيتكتب
+    «لم يُقيَّم بعد» — مش صفر.
+    ده تعديل على قرار ٣١ ديسمبر (التقييم داخلي) بتاريخ ١ يناير ٢٠٢٧.
+    """
+    global SCORES
+    path = _arg('--scores', 'data/record_scores.json')
+    try:
+        d = json.load(open(path, encoding='utf-8'))
+    except (OSError, ValueError):
+        SCORES = {}
+        return
+    total = len(d.get('criteria') or []) or 10
+    for r in d.get('rows') or []:
+        rid = r.get('id')
+        if rid:
+            SCORES[rid] = (r.get('score'), len(r.get('measured') or []), total)
+
+
+def rating_html(rid):
+    got = SCORES.get(rid)
+    if not got or not got[1]:
+        return ('<div class="rate rate-none">لم يُقيَّم بعد'
+                '<span class="rate-note">التقييم بيتحسب من معايير ليها دليل في البيانات؛ '
+                'السجل ده لسه من غير معايير مقاسة.</span></div>')
+    score, measured, total = got
+    return ('<div class="rate">تقييم جزئي: <b>%s</b> من ١٠٠ — على <b>%s</b> معايير من %s'
+            '<span class="rate-note">الدرجة محسوبة على المعايير اللي ليها دليل بس، '
+            'مش على العشرة.</span></div>' % (ar(score), ar(measured), ar(total)))
 
 
 def page(rid, v, sec_ar, sec_slug, related):
@@ -350,6 +395,11 @@ def page(rid, v, sec_ar, sec_slug, related):
             {'@type':'ListItem','position':4,'name':name,'item':canonical}]}]}
     ld={k:v2 for k,v2 in ld.items()}
     ld['@graph'][1]={k:v2 for k,v2 in ld['@graph'][1].items() if v2 is not None}
+    rating = rating_html(rid)
+    fav = ('<div class="favwrap"><button class="favbtn" type="button" data-fav="%s" '
+           'aria-pressed="false"><span class="favstar">☆</span> أضف للمفضلة</button>'
+           '<span class="favhint">المفضلة بتتحفظ على المتصفح ده بس — زي صفحة المفضلة.</span></div>'
+           % esc(rid))
     html_doc=f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -391,6 +441,8 @@ def page(rid, v, sec_ar, sec_slug, related):
 {f'<div class="desc">{esc(desc)}</div>' if desc else ''}
 <dl class="facts">{facts}</dl>
 {cta}
+{rating}
+{fav}
 {share}
 <h2>موارد قريبة من نفس القسم</h2>
 <ul class="related">{rel}<li><a href="{sec_href}">كل {esc(sec_ar)} ←</a></li></ul>
@@ -400,6 +452,26 @@ def page(rid, v, sec_ar, sec_slug, related):
 <script src="/pwa.js" defer></script>
 <script src="/a11y.js" defer></script>
 <script src="../count.js" defer></script>
+<script>
+/* (١ يناير ٢٠٢٧) زرار المفضلة على صفحة السجل — نفس مفتاح app.js (ezz_favs_v1)
+   ونفس شكل البيانات (مصفوفة معرّفات)، فالمفضلة وصفحة /favorites بيتقروا نفس الحاجة. */
+(function(){{
+  var KEY='ezz_favs_v1';
+  function read(){{try{{var r=localStorage.getItem(KEY);return r?JSON.parse(r):[]}}catch(e){{return []}}
+  function write(v){{try{{localStorage.setItem(KEY,JSON.stringify(v))}}catch(e){{}}
+  function paint(b,on){{b.setAttribute('aria-pressed',on?'true':'false');
+    b.innerHTML='<span class="favstar">'+(on?'★':'☆')+'</span> '+(on?'في المفضلة':'أضف للمفضلة');}}
+  var b=document.querySelector('[data-fav]'); if(!b) return;
+  var id=b.getAttribute('data-fav');
+  paint(b, read().indexOf(id)>-1);
+  b.addEventListener('click',function(){{
+    var f=read(), i=f.indexOf(id);
+    if(i>-1){{f.splice(i,1);}}else{{f.push(id);}}
+    write(f); paint(b, f.indexOf(id)>-1);
+    var c=document.getElementById('favCount'); if(c) c.textContent=String(f.length);
+  }});
+}})();
+</script>
 <!-- شريط «أدوات العرض» ثابت فوق المحتوى (في a11y.js: .a11y ثابت تحت بـposition: fixed).
      من غير مساحة تحته، آخر صف في الجدول بيتخفي وراه على الموبايل: القياس على
      ٣٩٠px (٢٩ ديسمبر) كان الصف عند ٧٨٢-٨١٢ والشريط عند ٧٩١-٨٣٩ = تقاطع ٢١ بكسل.
@@ -431,6 +503,7 @@ def page(rid, v, sec_ar, sec_slug, related):
     return html_doc, dict(title=title, descr=descr, ld_type=entity['@type'], has_price=('offers' in entity),
                           has_url=bool(url), has_en=bool(en), has_desc=bool(desc), checked=checked)
 
+_load_scores()
 os.makedirs(OUT,exist_ok=True)
 manifest=[]; sm=[]
 by_sec={}
