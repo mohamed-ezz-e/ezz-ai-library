@@ -603,10 +603,6 @@
        "title": "الجوائز الأدبية والكتّاب العالميين"
       },
       {
-       "id": "journals",
-       "title": "المجلات والدوريات الأدبية"
-      },
-      {
        "id": "audio",
        "title": "الكتب الصوتية والأدب المسموع"
       },
@@ -1407,6 +1403,15 @@
     "AI-0104",
     "SEC-0015",
     "EDU-0101"
+   ],
+   "deferred_subs": [
+    {
+     "section": "lit",
+     "id": "journals",
+     "title": "الدوريات العلمية",
+     "reason": "معلّق لحد ما يبقى له ٥ سجلات حقيقية على الأقل (قرار main ١ يناير ٢٠٢٧)",
+     "min_records": 5
+    }
    ]
   },
   "catalog": {
@@ -52998,22 +53003,22 @@
      "card_required": "unknown",
      "tier_kind": "unknown",
      "recheck_by": "2027-01-14",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://www.depi.gov.eg/StaticContent/AboutDepi",
-      "evidence_excerpt": "DEPI | مبادرة رواد مصر الرقمية - Digital Egypt Pioneers Initiative DEPI - مبادرة رواد مصر الرقمية Digital Egypt Pioneers Initiative (DEPI) - مبادرة من وزارة الاتصالات وتكنولوجيا المعلومات لتدريب الشبا"
+      "evidence_excerpt": "Digital Egypt Pioneers Initiative (DEPI) - مبادرة من وزارة الاتصالات وتكنولوجيا المعلومات لتدريب الشباب المصري مجاناً على المهارات الرقمية."
      },
      "evidence_url": "https://www.depi.gov.eg/StaticContent/AboutDepi",
      "evidence_title": "DEPI | مبادرة رواد مصر الرقمية - Digital Egypt Pioneers Initiative",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "DEPI | مبادرة رواد مصر الرقمية - Digital Egypt Pioneers Initiative DEPI - مبادرة رواد مصر الرقمية Digital Egypt Pioneers Initiative (DEPI) - مبادرة من وزارة الاتصالات وتكنولوجيا المعلومات لتدريب الشبا",
+     "evidence_excerpt": "Digital Egypt Pioneers Initiative (DEPI) - مبادرة من وزارة الاتصالات وتكنولوجيا المعلومات لتدريب الشباب المصري مجاناً على المهارات الرقمية.",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
@@ -53100,25 +53105,26 @@
      "added": "2026-12-30",
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "",
-     "review_level": "unchecked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://grow.google/intl/mena/"
+      "evidence_url": "https://grow.google/intl/mena/",
+      "evidence_excerpt": "الانتقال إلى المحتوى الرئيسي --> مهارات من مهارات من الاطّلاع على الدورات التدريبية والأدوات \"مهارات من Google\" في الوطن العربي عرض خاص للطلاب! احصلوا على ترقية مجانية في Gemini لمدة عام كامل. ما عليكم سوى الاشتراك في خطة الطلاب ل"
      },
      "evidence_url": "https://grow.google/intl/mena/",
      "evidence_title": "مهارات من Google - دورات مجانية لتطوير مشروعك ومسارك المهني",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 16,
+       "earned": 22,
        "weight": 30,
        "state": "scored"
       },
@@ -53151,7 +53157,9 @@
      "score_state": "not_computed",
      "score_missing": [
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الانتقال إلى المحتوى الرئيسي --> مهارات من مهارات من الاطّلاع على الدورات التدريبية والأدوات \"مهارات من Google\" في الوطن العربي عرض خاص للطلاب! احصلوا على ترقية مجانية في Gemini لمدة عام كامل. ما عليكم سوى الاشتراك في خطة الطلاب ل",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -53199,8 +53207,8 @@
      "added": "2026-12-30",
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "unchecked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "link_detail": "الصفحة بترد 404 «Page not found» — اتأكدنا بمتصفح حقيقي في ٣١ ديسمبر ٢٠٢٦، مش الفاحص الآلي بس. الرابط مسجّل زي ما هو ومحتاج بديل من مصدره.",
      "evidence_url": "https://www.knowledge4all.com/ar/future-skills-academy-landing",
      "evidence_title": "أكاديمية مهارات المستقبل - Knowledge4All",
@@ -53211,7 +53219,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.knowledge4all.com/ar/future-skills-academy-landing"
+      "evidence_url": "https://www.knowledge4all.com/ar/future-skills-academy-landing",
+      "evidence_excerpt": "© برنامج الأمم المتحدة الإنمائي ومؤسسة محمد بن راشد آل مكتوم للمعرفة 2026"
      },
      "note_fix": "الرابط القديم /ar/FutureSkills4All/overview بيرجع 404 — اتصحح 2026-12-31",
      "review_method": "automated",
@@ -53219,7 +53228,7 @@
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 16,
+       "earned": 22,
        "weight": 30,
        "state": "scored"
       },
@@ -53252,7 +53261,9 @@
      "score_state": "not_computed",
      "score_missing": [
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "© برنامج الأمم المتحدة الإنمائي ومؤسسة محمد بن راشد آل مكتوم للمعرفة 2026",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -102132,19 +102143,19 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://cds.climate.copernicus.eu/licences/cc-by",
-      "evidence_excerpt": "CC-BY licence (rev. 1) Login - Register Web portal menu Climate Data Store User menu Datasets User guide Applications Forum Live status Login ‒ Register CC-BY licence (rev. 1) This dataset is released"
+      "evidence_excerpt": "This dataset is released for use under the CC-BY licence. Highlights and key features of the licence are provided here . Full legal text is provided here ."
      },
      "cost_state": "F",
      "recheck_by": "2027-01-14",
-     "review_level": "link_checked",
+     "review_level": "source_opened",
      "evidence_url": "https://cds.climate.copernicus.eu/licences/cc-by",
      "evidence_title": "CC-BY licence (rev. 1)",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "CC-BY licence (rev. 1) Login - Register Web portal menu Climate Data Store User menu Datasets User guide Applications Forum Live status Login ‒ Register CC-BY licence (rev. 1) This dataset is released",
+     "evidence_excerpt": "This dataset is released for use under the CC-BY licence. Highlights and key features of the licence are provided here . Full legal text is provided here .",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": 61,
      "grade_ar": "مقبول",
@@ -102238,19 +102249,19 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://www.globalnaturewatch.org/about/",
-      "evidence_excerpt": "About GNW | Global Nature Watch Our History Global Forest Watch has recently become Global Nature Watch. A new name for the next chapter of our work — continuing to advance forest monitoring while exp"
+      "evidence_excerpt": "Daniel Tuesta Rainforest Foundation US has collaborated with Indigenous communities to apply GFW’s forest carbon data to help them access climate finance. READ MORE Independent Forest Monitoring (IFM Fund) WRI Indonesia and the IF"
      },
      "cost_state": "F",
      "recheck_by": "2027-01-14",
-     "review_level": "link_checked",
+     "review_level": "source_opened",
      "evidence_url": "https://www.globalnaturewatch.org/about/",
      "evidence_title": "About GNW | Global Nature Watch",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "About GNW | Global Nature Watch Our History Global Forest Watch has recently become Global Nature Watch. A new name for the next chapter of our work — continuing to advance forest monitoring while exp",
+     "evidence_excerpt": "Daniel Tuesta Rainforest Foundation US has collaborated with Indigenous communities to apply GFW’s forest carbon data to help them access climate finance. READ MORE Independent Forest Monitoring (IFM Fund) WRI Indonesia and the IF",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": 61,
      "grade_ar": "مقبول",
@@ -102344,19 +102355,19 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://openaq.org/about/",
-      "evidence_excerpt": "About Us Explore the data Why air quality? Why open data? Partners Platform Roadmap Platform Documentation About About Us Initiatives People Publications Blog Use Cases Sponsor us Donate about About U"
+      "evidence_excerpt": "\");background-position:calc(100% - 22px);background-repeat:no-repeat;background-size:20px;border:1px solid #d4d8dd;border-radius:14px;margin:0;padding:8px 20px;font-family:Space Grotesk,sans-serif;font-size:14px;font-style:normal;"
      },
      "cost_state": "A",
      "recheck_by": "2027-01-14",
-     "review_level": "link_checked",
+     "review_level": "source_opened",
      "evidence_url": "https://openaq.org/about/",
      "evidence_title": "About Us",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "About Us Explore the data Why air quality? Why open data? Partners Platform Roadmap Platform Documentation About About Us Initiatives People Publications Blog Use Cases Sponsor us Donate about About U",
+     "evidence_excerpt": "\");background-position:calc(100% - 22px);background-repeat:no-repeat;background-size:20px;border:1px solid #d4d8dd;border-radius:14px;margin:0;padding:8px 20px;font-family:Space Grotesk,sans-serif;font-size:14px;font-style:normal;",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": 79,
      "grade_ar": "جيد جدًا",
@@ -102450,19 +102461,19 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://climatetrace.org/about",
-      "evidence_excerpt": "About the Coalition | Climate TRACE Independent Greenhouse Gas Emissions Tracking Loading data from 2,765,771 emissions sources summarized from 901,019,777 assets. Ask Climate TRACE Ask About the Coal"
+      "evidence_excerpt": "Independent Greenhouse Gas Emissions Tracking Loading data from 2,765,771 emissions sources summarized from 901,019,777 assets. Ask Climate TRACE Ask About the Coalition Did You Know? Climate TRACE is a non-profit coalition of org"
      },
      "cost_state": "F",
      "recheck_by": "2027-01-14",
-     "review_level": "link_checked",
+     "review_level": "source_opened",
      "evidence_url": "https://climatetrace.org/about",
      "evidence_title": "About the Coalition | Climate TRACE",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "About the Coalition | Climate TRACE Independent Greenhouse Gas Emissions Tracking Loading data from 2,765,771 emissions sources summarized from 901,019,777 assets. Ask Climate TRACE Ask About the Coal",
+     "evidence_excerpt": "Independent Greenhouse Gas Emissions Tracking Loading data from 2,765,771 emissions sources summarized from 901,019,777 assets. Ask Climate TRACE Ask About the Coalition Did You Know? Climate TRACE is a non-profit coalition of org",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": 61,
      "grade_ar": "مقبول",
@@ -108782,7 +108793,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.who.int/health-topics/disability"
+      "evidence_url": "https://www.who.int/health-topics/disability",
+      "evidence_excerpt": "As requested in the World Assembly Resolution 74.8, WHO will launch the Global Report on Health Equity for Persons with Disabilities on 2 December 2022, which provides Member States and development partners with updated evidence,"
      },
      "cost_source": "https://www.who.int/health-topics/disability",
      "cost_class": "open_access",
@@ -108790,19 +108802,19 @@
      "cost_evidence": "المحتوى نفسه مقروء على الصفحة (نص Overview كامل)",
      "card_required": "unknown",
      "cost_state": "F",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://www.who.int/health-topics/disability",
      "evidence_title": "Disability",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
-     "score": 59,
+     "score": 65,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 20,
+       "earned": 26,
        "weight": 30,
        "state": "scored"
       },
@@ -108833,7 +108845,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "As requested in the World Assembly Resolution 74.8, WHO will launch the Global Report on Health Equity for Persons with Disabilities on 2 December 2022, which provides Member States and development partners with updated evidence,",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -108884,7 +108898,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.who.int/news-room/fact-sheets/detail/disability-and-health"
+      "evidence_url": "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
+      "evidence_excerpt": "Disability is part of being human and is integral to the human experience. It results from the interaction between health conditions such as dementia, blindness or spinal cord injury, and a range of environmental and personal fact"
      },
      "cost_source": "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
      "cost_class": "open_access",
@@ -108892,19 +108907,19 @@
      "cost_evidence": "صحيفة الحقائق كاملة على الصفحة (Key facts + الأسباب)",
      "card_required": "unknown",
      "cost_state": "F",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
      "evidence_title": "Disability",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
-     "score": 59,
+     "score": 65,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 20,
+       "earned": 26,
        "weight": 30,
        "state": "scored"
       },
@@ -108935,7 +108950,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "Disability is part of being human and is integral to the human experience. It results from the interaction between health conditions such as dementia, blindness or spinal cord injury, and a range of environmental and personal fact",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -108986,7 +109003,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://social.desa.un.org/issues/disability"
+      "evidence_url": "https://social.desa.un.org/issues/disability",
+      "evidence_excerpt": "Our global mission is to promote the rights and advancement of persons with disabilities within a broad mandate provided by the World Programme of Action (1982) , Standard Rules (1994) and the Convention on the Rights of Persons w"
      },
      "cost_source": "https://social.desa.un.org/issues/disability",
      "cost_class": "open_access",
@@ -108994,20 +109012,20 @@
      "cost_evidence": "نص صفحة البرنامج نفسه مقروء",
      "card_required": "unknown",
      "cost_state": "F",
-     "recheck_by": "2027-01-13",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://social.desa.un.org/issues/disability",
      "evidence_title": "United Nations DESA Programme on Disability | Division for Inclusive Social Development (DISD)",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق بمتصفح حقيقي",
      "evidence_browser": true,
      "review_method": "automated",
-     "score": 59,
+     "score": 65,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 20,
+       "earned": 26,
        "weight": 30,
        "state": "scored"
       },
@@ -109038,7 +109056,8 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "Our global mission is to promote the rights and advancement of persons with disabilities within a broad mandate provided by the World Programme of Action (1982) , Standard Rules (1994) and the Convention on the Rights of Persons w"
     }
    },
    "links": [
@@ -109067,14 +109086,14 @@
      "cost": "free",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "source_url": "https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-persons-disabilities",
      "license": "external-link",
      "title": "UN CRPD — full text",
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "id": "DIS-24",
      "secn": 25,
      "tags": [
@@ -109089,7 +109108,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-persons-disabilities"
+      "evidence_url": "https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-persons-disabilities",
+      "evidence_excerpt": ""
      },
      "cost_source": "https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-persons-disabilities",
      "cost_class": "open_access",
@@ -109098,20 +109118,20 @@
      "cost_basis": "open_access_observed",
      "card_required": "unknown",
      "cost_state": "F",
-     "recheck_by": "2027-01-13",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "unchecked",
      "evidence_url": "https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-persons-disabilities",
      "evidence_title": "Convention on the Rights of Persons with Disabilities | OHCHR",
-     "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_http": 403,
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق بمتصفح حقيقي",
      "evidence_browser": true,
      "review_method": "automated",
-     "score": 59,
+     "score": 56,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 20,
+       "earned": 17,
        "weight": 30,
        "state": "scored"
       },
@@ -109142,7 +109162,8 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "review_note": "الموقع بيرفض الفحص الآلي — مقدرناش نقيس"
     }
    },
    "links": [
@@ -109193,7 +109214,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://github.com/dequelabs/axe-core"
+      "evidence_url": "https://github.com/dequelabs/axe-core",
+      "evidence_excerpt": "Accessibility engine for automated Web UI testing. Contribute to dequelabs/axe-core development by creating an account on GitHub."
      },
      "license_url": "https://github.com/dequelabs/axe-core/blob/develop/LICENSE",
      "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: MPL-2.0 — ملف الترخيص: https://github.com/dequelabs/axe-core/blob/develop/LICENSE",
@@ -109203,19 +109225,19 @@
      "cost_evidence": "ترخيص MPL-2.0 معلن على صفحة المشروع",
      "card_required": "unknown",
      "cost_state": "E",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://github.com/dequelabs/axe-core",
      "evidence_title": "GitHub - dequelabs/axe-core: Accessibility engine for automated Web UI testing · GitHub",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
-     "score": 65,
+     "score": 71,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 16,
+       "earned": 22,
        "weight": 30,
        "state": "scored"
       },
@@ -109246,7 +109268,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "Accessibility engine for automated Web UI testing. Contribute to dequelabs/axe-core development by creating an account on GitHub.",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -109297,7 +109321,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://github.com/pa11y/pa11y"
+      "evidence_url": "https://github.com/pa11y/pa11y",
+      "evidence_excerpt": "Pa11y is your automated accessibility testing pal. Contribute to pa11y/pa11y development by creating an account on GitHub."
      },
      "license_url": "https://github.com/pa11y/pa11y/blob/main/LICENSE",
      "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: LGPL-3.0 — ملف الترخيص: https://github.com/pa11y/pa11y/blob/main/LICENSE",
@@ -109307,19 +109332,19 @@
      "cost_evidence": "ترخيص LGPL معلن على صفحة المشروع",
      "card_required": "unknown",
      "cost_state": "E",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://github.com/pa11y/pa11y",
      "evidence_title": "GitHub - pa11y/pa11y: Pa11y is your automated accessibility testing pal · GitHub",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
-     "score": 65,
+     "score": 71,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 16,
+       "earned": 22,
        "weight": 30,
        "state": "scored"
       },
@@ -109350,7 +109375,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "Pa11y is your automated accessibility testing pal. Contribute to pa11y/pa11y development by creating an account on GitHub.",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -117809,14 +117836,14 @@
      "cost": "unknown",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "source_url": "https://nvd.nist.gov/",
      "license": "external-link",
      "title": "NIST NVD — National Vulnerability Database",
      "cost_ar": "",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "id": "SEC-21",
      "secn": 3,
      "tags": [
@@ -117832,7 +117859,7 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://nvd.nist.gov/",
-      "evidence_excerpt": "NVD - Home"
+      "evidence_excerpt": ""
      },
      "cost_source": "https://nvd.nist.gov/",
      "cost_class": "unknown",
@@ -117855,7 +117882,7 @@
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 26,
+       "earned": 23,
        "weight": 30,
        "state": "scored"
       },
@@ -117917,14 +117944,14 @@
      "cost": "unknown",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "source_url": "https://csrc.nist.gov/",
      "license": "external-link",
      "title": "NIST CSRC — Computer Security Resource Center",
      "cost_ar": "",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "id": "SEC-22",
      "secn": 3,
      "tags": [
@@ -117940,7 +117967,7 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://csrc.nist.gov/",
-      "evidence_excerpt": "NIST Computer Security Resource Center | CSRC You are viewing this page in an unauthorized frame window. This is a potential security issue, you are being redirected to https://csrc.nist.gov . An offi"
+      "evidence_excerpt": "The Computer Security Resource Center (CSRC) has information on many of NIST's cybersecurity- and information security-related projects, publications, news and events. CSRC supports people and organizations in government, industry"
      },
      "cost_source": "https://csrc.nist.gov/",
      "cost_class": "unknown",
@@ -117955,15 +117982,15 @@
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "NIST Computer Security Resource Center | CSRC You are viewing this page in an unauthorized frame window. This is a potential security issue, you are being redirected to https://csrc.nist.gov . An offi",
+     "evidence_excerpt": "The Computer Security Resource Center (CSRC) has information on many of NIST's cybersecurity- and information security-related projects, publications, news and events. CSRC supports people and organizations in government, industry",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 26,
+       "earned": 23,
        "weight": 30,
        "state": "scored"
       },
@@ -118047,7 +118074,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://github.com/OWASP/CheatSheetSeries"
+      "evidence_url": "https://github.com/OWASP/CheatSheetSeries",
+      "evidence_excerpt": "The OWASP Cheat Sheet Series was created to provide a concise collection of high value information on specific application security topics. - OWASP/CheatSheetSeries"
      },
      "license_url": "https://github.com/OWASP/CheatSheetSeries/blob/master/LICENSE.md",
      "license_note": "الترخيص متحقق من GitHub License API بتاريخ 2026-12-28: CC-BY-SA-4.0 — ملف الترخيص: https://github.com/OWASP/CheatSheetSeries/blob/master/LICENSE.md",
@@ -118057,19 +118085,19 @@
      "cost_evidence": "ترخيص CC-BY-SA معلن على صفحة المشروع",
      "card_required": "unknown",
      "cost_state": "E",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://github.com/OWASP/CheatSheetSeries",
-     "evidence_title": "GitHub - OWASP/CheatSheetSeries: The OWASP Cheat Sheet Series was created to provide a concise collection of h",
+     "evidence_title": "GitHub - OWASP/CheatSheetSeries: The OWASP Cheat Sheet Series was created to provide a concise collection of high value information on specific applic",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
-     "score": 69,
-     "grade_ar": "مقبول",
+     "score": 75,
+     "grade_ar": "جيد جدًا",
      "score_parts": {
       "reliability": {
-       "earned": 20,
+       "earned": 26,
        "weight": 30,
        "state": "scored"
       },
@@ -118100,7 +118128,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "The OWASP Cheat Sheet Series was created to provide a concise collection of high value information on specific application security topics. - OWASP/CheatSheetSeries",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -127101,21 +127131,21 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://data.who.int/",
-      "evidence_excerpt": "WHO Data Skip to content World Health Organization WHO Data More from WHO WHO Global Settings Language Language English العربية 中文 Fran&#231;ais Русский Espa&#241;ol Indicators Countries Dashboards Ab"
+      "evidence_url": "https://data.who.int/about",
+      "evidence_excerpt": ".cls-1 { fill: #008dc9; } .cls-2 { fill: #171b33; } Indicators Countries About Home / About {\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"item\":{\"@id\":\"https://data.who.int\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"position\":2"
      },
      "card_required": "unknown",
      "cost_state": "A",
      "recheck_by": "2027-01-14",
-     "review_level": "link_checked",
-     "evidence_url": "https://data.who.int/",
-     "evidence_title": "WHO Data",
+     "review_level": "source_opened",
+     "evidence_url": "https://data.who.int/about",
+     "evidence_title": "About",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "WHO Data Skip to content World Health Organization WHO Data More from WHO WHO Global Settings Language Language English العربية 中文 Fran&#231;ais Русский Espa&#241;ol Indicators Countries Dashboards Ab",
+     "evidence_excerpt": ".cls-1 { fill: #008dc9; } .cls-2 { fill: #171b33; } Indicators Countries About Home / About {\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"item\":{\"@id\":\"https://data.who.int\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"position\":2",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": 91,
      "grade_ar": "ممتاز",
@@ -146425,7 +146455,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://zsky.ai/create"
+      "evidence_url": "https://zsky.ai/create",
+      "evidence_excerpt": "Aspect Ratio 1:1 2:3 3:2 9:16 16:9 Resolution Resolution Render mode Duration Interface Hover tips: On basic PRO MAX 2K MAX 4K basic Image → Video Chat History Upload My library × × Add a second image Generate end frame Upload my"
      },
      "tier_kind": "unknown",
      "cost_class": "free_limits",
@@ -146434,19 +146465,19 @@
      "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
      "card_required": "unknown",
      "cost_state": "D",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://zsky.ai/create",
      "evidence_title": "Create AI Images & HD Video Free — Unlimited, Free Signup",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
-     "score": 59,
+     "score": 65,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 16,
+       "earned": 22,
        "weight": 30,
        "state": "scored"
       },
@@ -146477,7 +146508,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "Aspect Ratio 1:1 2:3 3:2 9:16 16:9 Resolution Resolution Render mode Duration Interface Hover tips: On basic PRO MAX 2K MAX 4K basic Image → Video Chat History Upload My library × × Add a second image Generate end frame Upload my",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -146539,22 +146572,23 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://docs.n8n.io/choose-how-to-use-n8n"
+      "evidence_url": "https://docs.n8n.io/choose-how-to-use-n8n",
+      "evidence_excerpt": "n8n Docs ⌘ Ctrl k Forum Changelog More Get started Deploy Build Nodes Connect Administer Contribute n8n Docs n8n Docs Choose how to use n8n Build your first workflow Build your first agent Preview Learning paths Key concept glossa"
      },
      "cost_state": "F",
-     "recheck_by": "2027-03-29",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://docs.n8n.io/choose-how-to-use-n8n",
      "evidence_title": "Choose how to use n8n | n8n Docs",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
-     "score": 63,
+     "score": 69,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 16,
+       "earned": 22,
        "weight": 30,
        "state": "scored"
       },
@@ -146585,7 +146619,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "n8n Docs ⌘ Ctrl k Forum Changelog More Get started Deploy Build Nodes Connect Administer Contribute n8n Docs n8n Docs Choose how to use n8n Build your first workflow Build your first agent Preview Learning paths Key concept glossa",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -146632,13 +146668,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95830/"
+      "evidence_url": "https://www.androidworld9.com/95830/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » نصائح Google لاستخدام Gemini والذكاء الاصطناعي:"
      },
      "evidence_url": "https://www.androidworld9.com/95830/",
      "evidence_title": "أهم 25 نصيحة من Google لاستخدام Gemini والذكاء الاصطناعي في 2026",
@@ -146684,7 +146721,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » نصائح Google لاستخدام Gemini والذكاء الاصطناعي:",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -146731,13 +146770,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95820/"
+      "evidence_url": "https://www.androidworld9.com/95820/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Android » كشف رسائل الاحتيال على أندرويد: طريقة فحص أي رس"
      },
      "evidence_url": "https://www.androidworld9.com/95820/",
      "evidence_title": "كشف رسائل الاحتيال على أندرويد عبر Circle to Search و6 نصائح من Google",
@@ -146783,7 +146823,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Android » كشف رسائل الاحتيال على أندرويد: طريقة فحص أي رس",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -146830,13 +146872,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95821/"
+      "evidence_url": "https://www.androidworld9.com/95821/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » تأمين حساب Google: فحص الأمان ومفاتيح المرور وجه"
      },
      "evidence_url": "https://www.androidworld9.com/95821/",
      "evidence_title": "طريقة تأمين حساب Google بفحص الأمان ومفاتيح المرور Passkeys (2026)",
@@ -146882,7 +146925,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » تأمين حساب Google: فحص الأمان ومفاتيح المرور وجه",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -146929,13 +146974,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95822/"
+      "evidence_url": "https://www.androidworld9.com/95822/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Android » الرقابة الأبوية في أندرويد 17: وقت الشاشة وقفل"
      },
      "evidence_url": "https://www.androidworld9.com/95822/",
      "evidence_title": "الرقابة الأبوية في أندرويد 17: وقت الشاشة وحظر التطبيقات من الإعدادات",
@@ -146981,7 +147027,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Android » الرقابة الأبوية في أندرويد 17: وقت الشاشة وقفل",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -147028,13 +147076,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95823/"
+      "evidence_url": "https://www.androidworld9.com/95823/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » تنظيم ميزانيتك بـ Gemini: اكتشف الاشتراكات المنس"
      },
      "evidence_url": "https://www.androidworld9.com/95823/",
      "evidence_title": "اكتشاف الاشتراكات المنسية في Gmail و7 أوامر Gemini لتنظيم الميزانية",
@@ -147080,7 +147129,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » تنظيم ميزانيتك بـ Gemini: اكتشف الاشتراكات المنس",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -147127,13 +147178,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95824/"
+      "evidence_url": "https://www.androidworld9.com/95824/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » أوامر Gemini الجاهزة: 10 طلبات مجربة للهدايا وال"
      },
      "evidence_url": "https://www.androidworld9.com/95824/",
      "evidence_title": "أفضل 10 أوامر Gemini جاهزة للنسخ: الهدايا والسفر والطبخ والعمل",
@@ -147179,7 +147231,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » أوامر Gemini الجاهزة: 10 طلبات مجربة للهدايا وال",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -147226,13 +147280,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95825/"
+      "evidence_url": "https://www.androidworld9.com/95825/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » ميزات Gemini Live وSearch Live: اسأل هاتفك عن أي"
      },
      "evidence_url": "https://www.androidworld9.com/95825/",
      "evidence_title": "طريقة استخدام Gemini Live وSearch Live بالكاميرا والصوت على الهاتف (2026)",
@@ -147278,7 +147333,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » ميزات Gemini Live وSearch Live: اسأل هاتفك عن أي",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -147325,13 +147382,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95826/"
+      "evidence_url": "https://www.androidworld9.com/95826/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » مزايا Google Photos الجديدة: Video Remix وصانع ا"
      },
      "evidence_url": "https://www.androidworld9.com/95826/",
      "evidence_title": "مزايا Google Photos الجديدة: Video Remix وصانع الفيديو والتعديل بالطلب",
@@ -147377,7 +147435,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » مزايا Google Photos الجديدة: Video Remix وصانع ا",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -147427,13 +147487,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95827/"
+      "evidence_url": "https://www.androidworld9.com/95827/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » تشغيل Gemma 4 من Google على الهاتف والكمبيوتر بد"
      },
      "evidence_url": "https://www.androidworld9.com/95827/",
      "evidence_title": "تشغيل Gemma 4 بدون إنترنت على الهاتف والكمبيوتر مجانًا: الخطوات",
@@ -147479,7 +147540,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » تشغيل Gemma 4 من Google على الهاتف والكمبيوتر بد",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -147526,13 +147589,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95828/"
+      "evidence_url": "https://www.androidworld9.com/95828/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » تحويل رسمة على الورق إلى تطبيق بـ Gemini Canvas:"
      },
      "evidence_url": "https://www.androidworld9.com/95828/",
      "evidence_title": "طريقة تحويل رسمة إلى تطبيق بـ Gemini Canvas وبناء تطبيق أندرويد (2026)",
@@ -147578,7 +147642,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » تحويل رسمة على الورق إلى تطبيق بـ Gemini Canvas:",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -147625,13 +147691,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95829/"
+      "evidence_url": "https://www.androidworld9.com/95829/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Android » مزايا Gemini Intelligence في Pixel: ويدجت بالوص"
      },
      "evidence_url": "https://www.androidworld9.com/95829/",
      "evidence_title": "مزايا Gemini Intelligence في هواتف Pixel: Create My Widget وRambler (2026)",
@@ -147677,7 +147744,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Android » مزايا Gemini Intelligence في Pixel: ويدجت بالوص",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -147727,13 +147796,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95896/"
+      "evidence_url": "https://www.androidworld9.com/95896/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » عرض Google Vids: أنشئ 25 فيديو بالذكاء الاصطناعي"
      },
      "evidence_url": "https://www.androidworld9.com/95896/",
      "evidence_title": "عرض Google Vids: 25 فيديو بالذكاء الاصطناعي مجانًا حتى 31 يناير 2027",
@@ -147779,7 +147849,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » عرض Google Vids: أنشئ 25 فيديو بالذكاء الاصطناعي",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -147826,13 +147898,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95897/"
+      "evidence_url": "https://www.androidworld9.com/95897/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » أدوات Gemini Notebook الجديدة للمذاكرة: مسجل الم"
      },
      "evidence_url": "https://www.androidworld9.com/95897/",
      "evidence_title": "أدوات Gemini Notebook الجديدة للمذاكرة: تسجيل المحاضرات والاختبارات (2026)",
@@ -147878,7 +147951,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » أدوات Gemini Notebook الجديدة للمذاكرة: مسجل الم",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -147925,13 +148000,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95898/"
+      "evidence_url": "https://www.androidworld9.com/95898/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » طريقة تعديل الصور بـ Nano Banana 3 في Gemini: 8"
      },
      "evidence_url": "https://www.androidworld9.com/95898/",
      "evidence_title": "طريقة تعديل الصور بـ Nano Banana 3 في Gemini مع 8 أوامر جاهزة",
@@ -147977,7 +148053,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » طريقة تعديل الصور بـ Nano Banana 3 في Gemini: 8",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -148024,13 +148102,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95899/"
+      "evidence_url": "https://www.androidworld9.com/95899/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » مزايا Gemini الجديدة في Gmail وMeet وDocs: الأوا"
      },
      "evidence_url": "https://www.androidworld9.com/95899/",
      "evidence_title": "مزايا Gemini الجديدة في Gmail وMeet وDocs: أوامر صوتية وترجمة فورية (2026)",
@@ -148076,7 +148155,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » مزايا Gemini الجديدة في Gmail وMeet وDocs: الأوا",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -148123,13 +148204,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95900/"
+      "evidence_url": "https://www.androidworld9.com/95900/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » ميزة Skills في Gemini في Chrome: احفظ أوامرك وشغ"
      },
      "evidence_url": "https://www.androidworld9.com/95900/",
      "evidence_title": "مزايا Gemini في Chrome الجديدة: Skills والتصفح التلقائي بالشرح (2026)",
@@ -148175,7 +148257,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » ميزة Skills في Gemini في Chrome: احفظ أوامرك وشغ",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -148222,13 +148306,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95901/"
+      "evidence_url": "https://www.androidworld9.com/95901/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » التسوق بالذكاء الاصطناعي من Google: جرّب الملابس"
      },
      "evidence_url": "https://www.androidworld9.com/95901/",
      "evidence_title": "التسوق بالذكاء الاصطناعي: تجربة الملابس في Gemini وديكور الغرفة في AI Mode",
@@ -148274,7 +148359,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » التسوق بالذكاء الاصطناعي من Google: جرّب الملابس",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -148321,13 +148408,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95902/"
+      "evidence_url": "https://www.androidworld9.com/95902/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » تخطيط رحلة بالذكاء الاصطناعي في بحث Google: أداة"
      },
      "evidence_url": "https://www.androidworld9.com/95902/",
      "evidence_title": "تخطيط رحلة بالذكاء الاصطناعي: Canvas في AI Mode وتتبع أسعار الطيران (2026)",
@@ -148373,7 +148461,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » تخطيط رحلة بالذكاء الاصطناعي في بحث Google: أداة",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -148420,13 +148510,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95903/"
+      "evidence_url": "https://www.androidworld9.com/95903/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » مزايا YouTube الجديدة بالذكاء الاصطناعي: Ask You"
      },
      "evidence_url": "https://www.androidworld9.com/95903/",
      "evidence_title": "مزايا YouTube الجديدة: Ask YouTube وCustom Feeds وAsk Music وملخص البودكاست",
@@ -148472,7 +148563,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » مزايا YouTube الجديدة بالذكاء الاصطناعي: Ask You",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -148519,13 +148612,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95904/"
+      "evidence_url": "https://www.androidworld9.com/95904/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » مشروع Project Genie من Google: 4 نصائح لكتابة أو"
      },
      "evidence_url": "https://www.androidworld9.com/95904/",
      "evidence_title": "مشروع Project Genie من Google: 4 نصائح لكتابة أوامر العوالم التفاعلية",
@@ -148571,7 +148665,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » مشروع Project Genie من Google: 4 نصائح لكتابة أو",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -148618,13 +148714,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95905/"
+      "evidence_url": "https://www.androidworld9.com/95905/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » طريقة ربط وكيل البرمجة بتوثيق Gemini API عبر Doc"
      },
      "evidence_url": "https://www.androidworld9.com/95905/",
      "evidence_title": "طريقة إعداد Gemini Docs MCP وAgent Skills في Claude Code وCursor (2026)",
@@ -148670,7 +148767,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » طريقة ربط وكيل البرمجة بتوثيق Gemini API عبر Doc",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -148717,13 +148816,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95918/"
+      "evidence_url": "https://www.androidworld9.com/95918/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » مزايا Google الذكية الأخرى: Gemini في الخرائط وت"
      },
      "evidence_url": "https://www.androidworld9.com/95918/",
      "evidence_title": "8 مزايا من Google: Gemini في الخرائط وتنبيهات AI Mode وGemini for Home",
@@ -148769,7 +148869,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » مزايا Google الذكية الأخرى: Gemini في الخرائط وت",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -148819,13 +148921,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/94437/"
+      "evidence_url": "https://www.androidworld9.com/94437/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » طريقة كتابة سيرة ذاتية احترافية مجانًا باستخدام"
      },
      "evidence_url": "https://www.androidworld9.com/94437/",
      "evidence_title": "شرح كتابة CV احترافي مجانًا باستخدام Gemini في 4 خطوات",
@@ -148871,7 +148974,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » طريقة كتابة سيرة ذاتية احترافية مجانًا باستخدام",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -148918,13 +149023,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/94269/"
+      "evidence_url": "https://www.androidworld9.com/94269/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Android » مساعد Gemini agent من Google ينجز مهامك في الخل"
      },
      "evidence_url": "https://www.androidworld9.com/94269/",
      "evidence_title": "مساعد Gemini agent من Google: محادثة واحدة لكل مهامك اليومية (2026)",
@@ -148970,7 +149076,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Android » مساعد Gemini agent من Google ينجز مهامك في الخل",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -149017,13 +149125,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/94103/"
+      "evidence_url": "https://www.androidworld9.com/94103/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » منصة Google Antigravity تتجاوز 5 ملايين مستخدم و"
      },
      "evidence_url": "https://www.androidworld9.com/94103/",
      "evidence_title": "منصة Google Antigravity تتجاوز 5 ملايين مستخدم أسبوعيًا",
@@ -149069,7 +149178,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » منصة Google Antigravity تتجاوز 5 ملايين مستخدم و",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -149116,13 +149227,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/94416/"
+      "evidence_url": "https://www.androidworld9.com/94416/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » طريقة استخدام Gemini في Chrome لتلخيص الصفحات وف"
      },
      "evidence_url": "https://www.androidworld9.com/94416/",
      "evidence_title": "شرح Gemini في Chrome: تلخيص الصفحات وفهمها بسهولة (2026)",
@@ -149168,7 +149280,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » طريقة استخدام Gemini في Chrome لتلخيص الصفحات وف",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -149215,13 +149329,14 @@
      ],
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.androidworld9.com/95755/"
+      "evidence_url": "https://www.androidworld9.com/95755/",
+      "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » ملخص Google Photos لعام 2026: طريقة العثور عليه"
      },
      "evidence_url": "https://www.androidworld9.com/95755/",
      "evidence_title": "ملخص Google Photos 2026: كيف تجده وتعدّله وتحفظه؟",
@@ -149267,7 +149382,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "الرئيسية أخبار العاب برامج أخبار وأدوات الـ AI موبايلات سامسونج شاومي هونر ريلمي فيفو أبل أوبو تابلت سامسونج شاومي هونر هواوي لينوفو ابحث عن جهاز فيديوهات بحث عن الرئيسية » Google » ملخص Google Photos لعام 2026: طريقة العثور عليه",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -155140,20 +155257,20 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.abjjad.com/books/lists/33/",
-      "evidence_excerpt": "&#x643;&#x62A;&#x628; &#x648;&#x631;&#x648;&#x627;&#x64A;&#x627;&#x62A; &#x645;&#x62C;&#x627;&#x646;&#x64A;&#x629; &#x644;&#x644;&#x62A;&#x62D;&#x645;&#x64A;&#x644; &#x648;&#x627;&#x644;&#x642;&#x631;"
+      "evidence_url": "https://www.abjjad.com/books/lists/33/%D9%83%D8%AA%D8%A8-%D9%88%D8%B1%D9%88%D8%A7%D9%8A%D8%A7%D8%AA-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9",
+      "evidence_excerpt": "تُعد يوم مكرر قصة قصيرة نفسية تدور في أجواء من الغموض والترقب، حيث يبدأ الصباح على غير المعتاد؛ فلا صوت يعلن البداية، ولا إشارة تكسر الصمت الذي يحيط بالبطل وهو يراقب السرير في قلق، منتظرًا أن يعود الز..."
      },
      "cost_state": "F",
      "recheck_by": "2027-01-14",
-     "review_level": "link_checked",
-     "evidence_url": "https://www.abjjad.com/books/lists/33/",
-     "evidence_title": "&#x643;&#x62A;&#x628; &#x648;&#x631;&#x648;&#x627;&#x64A;&#x627;&#x62A; &#x645;&#x62C;&#x6",
+     "review_level": "source_opened",
+     "evidence_url": "https://www.abjjad.com/books/lists/33/%D9%83%D8%AA%D8%A8-%D9%88%D8%B1%D9%88%D8%A7%D9%8A%D8%A7%D8%AA-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9",
+     "evidence_title": "كتب وروايات مجانية للتحميل والقراءة | أبجد",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "&#x643;&#x62A;&#x628; &#x648;&#x631;&#x648;&#x627;&#x64A;&#x627;&#x62A; &#x645;&#x62C;&#x627;&#x646;&#x64A;&#x629; &#x644;&#x644;&#x62A;&#x62D;&#x645;&#x64A;&#x644; &#x648;&#x627;&#x644;&#x642;&#x631;",
+     "evidence_excerpt": "تُعد يوم مكرر قصة قصيرة نفسية تدور في أجواء من الغموض والترقب، حيث يبدأ الصباح على غير المعتاد؛ فلا صوت يعلن البداية، ولا إشارة تكسر الصمت الذي يحيط بالبطل وهو يراقب السرير في قلق، منتظرًا أن يعود الز...",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": 66,
      "grade_ar": "مقبول",
@@ -157966,7 +158083,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://anowysis.com/analysis-tools/"
+      "evidence_url": "https://anowysis.com/analysis-tools/",
+      "evidence_excerpt": "Shafts (2) · Gears (4) · Bearings (1) · Springs (1) · Fasteners and Power Screws (3) · Pressure Vessels (3) · Tolerances (3) · Mass Properties (1) · Vibration (6) · Acoustics (4) · Power Transmission (6) · Fluid Power (2) · Machin"
      },
      "tier_kind": "unknown",
      "cost_class": "free",
@@ -157975,19 +158093,19 @@
      "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://anowysis.com/analysis-tools/",
      "evidence_title": "Free Engineering and Analysis Tools | aNOWysis",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
-     "score": 73,
-     "grade_ar": "مقبول",
+     "score": 79,
+     "grade_ar": "جيد جدًا",
      "score_parts": {
       "reliability": {
-       "earned": 16,
+       "earned": 22,
        "weight": 30,
        "state": "scored"
       },
@@ -158018,7 +158136,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "Shafts (2) · Gears (4) · Bearings (1) · Springs (1) · Fasteners and Power Screws (3) · Pressure Vessels (3) · Tolerances (3) · Mass Properties (1) · Vibration (6) · Acoustics (4) · Power Transmission (6) · Fluid Power (2) · Machin",
+     "evidence_browser": false
     },
     "library": {
      "n": "أنويسيس",
@@ -158134,8 +158254,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://engiref.app/",
-      "evidence_excerpt": "EngiRef: Engineering Formulas, Materials and Unit Converter Skip to content EngiRef Menu Formulas Convert Materials Tables Sheets Guides Premium Will it hold? Engineering formulas, materials and unit "
+      "evidence_url": "https://engiref.app/content/formulas/mech-moment-inertia-rect-6/",
+      "evidence_excerpt": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://engiref.app/#org\",\"name\":\"EngiRef\",\"url\":\"https://engiref.app/\",\"logo\":\"https://engiref.app/icon.svg\"},{\"@type\":\"WebSite\",\"@id\":\"https://engiref.app"
      },
      "tier_kind": "unknown",
      "cost_class": "free",
@@ -158145,15 +158265,15 @@
      "card_required": "unknown",
      "cost_state": "A",
      "recheck_by": "2027-01-14",
-     "review_level": "link_checked",
-     "evidence_url": "https://engiref.app/",
-     "evidence_title": "EngiRef: Engineering Formulas, Materials and Unit Converter",
+     "review_level": "source_opened",
+     "evidence_url": "https://engiref.app/content/formulas/mech-moment-inertia-rect-6/",
+     "evidence_title": "Moment of Inertia (Rectangle) - Mechanical Formula · EngiRef",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "EngiRef: Engineering Formulas, Materials and Unit Converter Skip to content EngiRef Menu Formulas Convert Materials Tables Sheets Guides Premium Will it hold? Engineering formulas, materials and unit ",
+     "evidence_excerpt": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://engiref.app/#org\",\"name\":\"EngiRef\",\"url\":\"https://engiref.app/\",\"logo\":\"https://engiref.app/icon.svg\"},{\"@type\":\"WebSite\",\"@id\":\"https://engiref.app",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": 83,
      "grade_ar": "جيد جدًا",
@@ -158307,19 +158427,19 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://opensees.berkeley.edu/",
-      "evidence_excerpt": "Open System for Earthquake Engineering Simulation - Home Page --> PEER NEES NEEScomm --> HOME USER DEVELOPER SUPPORT PARALLEL Copyright SITEMAP HOME OPENSEESWIKI MESSAGE BOARD USER DOC DOWNLOAD SOURCE"
+      "evidence_url": "https://opensees.berkeley.edu/OpenSees/home/about.php",
+      "evidence_excerpt": "The Open System for Earthquake Engineering Simulation ( OpenSees ) is a software framework for simulating the seismic response of structural and geotechnical systems. OpenSees has been developed as the computational platform for r"
      },
      "card_required": "unknown",
      "cost_state": "A",
      "recheck_by": "2027-01-14",
-     "review_level": "link_checked",
-     "evidence_url": "https://opensees.berkeley.edu/",
-     "evidence_title": "Open System for Earthquake Engineering Simulation - Home Page",
+     "review_level": "source_opened",
+     "evidence_url": "https://opensees.berkeley.edu/OpenSees/home/about.php",
+     "evidence_title": "OpenSees - About",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Open System for Earthquake Engineering Simulation - Home Page --> PEER NEES NEEScomm --> HOME USER DEVELOPER SUPPORT PARALLEL Copyright SITEMAP HOME OPENSEESWIKI MESSAGE BOARD USER DOC DOWNLOAD SOURCE",
+     "evidence_excerpt": "The Open System for Earthquake Engineering Simulation ( OpenSees ) is a software framework for simulating the seismic response of structural and geotechnical systems. OpenSees has been developed as the computational platform for r",
      "evidence_by": "browser-agent",
      "evidence_browser": true,
      "review_method": "automated",
@@ -158452,12 +158572,12 @@
      "cost": "free",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "en": "GoAccess",
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "added": "2026-12-28",
      "source_url": "http://goaccess.io/",
@@ -158467,7 +158587,7 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://goaccess.io/",
-      "evidence_excerpt": "GoAccess - Visual Web Log Analyzer G o Access Home Features Get Started Download Man Page FAQ Release Notes Issues 1 item (you do) --> › What is it? GoAccess is an open source real-time log analyzer a"
+      "evidence_excerpt": "GoAccess was designed to be a fast, terminal-based log analyzer. Its core idea is to quickly analyze and view web server statistics in real time without needing to use your browser ( great if you want to do a quick analysis of you"
      },
      "id": "DEV-120",
      "secn": 2,
@@ -158490,15 +158610,15 @@
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "GoAccess - Visual Web Log Analyzer G o Access Home Features Get Started Download Man Page FAQ Release Notes Issues 1 item (you do) --> › What is it? GoAccess is an open source real-time log analyzer a",
+     "evidence_excerpt": "GoAccess was designed to be a fast, terminal-based log analyzer. Its core idea is to quickly analyze and view web server statistics in real time without needing to use your browser ( great if you want to do a quick analysis of you",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
-     "score": 61,
+     "score": 58,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 22,
+       "earned": 19,
        "weight": 30,
        "state": "scored"
       },
@@ -158619,12 +158739,12 @@
      "cost": "free",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "en": "Liwan",
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "added": "2026-12-28",
      "source_url": "https://liwan.dev/",
@@ -158634,7 +158754,7 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://liwan.dev/",
-      "evidence_excerpt": "Self-hosted, privacy-first web analytics | liwan Skip to content liwan Search Ctrl K Cancel Self-hosted, privacy-first web analytics Get started Live demo Understand your traffic See real-time data on"
+      "evidence_excerpt": "liwan Search Ctrl K Cancel (() => { const openBtn = document.querySelector('button[data-open-modal]'); const shortcut = openBtn?.querySelector('kbd'); if (!openBtn || !(shortcut instanceof HTMLElement)) return; const platformKey ="
      },
      "id": "DEV-121",
      "secn": 2,
@@ -158653,19 +158773,19 @@
      "recheck_by": "2027-01-14",
      "review_level": "link_checked",
      "evidence_url": "https://liwan.dev/",
-     "evidence_title": "Self-hosted, privacy-first web&nbsp;analytics | liwan",
+     "evidence_title": "Self-hosted, privacy-first web analytics | liwan",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Self-hosted, privacy-first web analytics | liwan Skip to content liwan Search Ctrl K Cancel Self-hosted, privacy-first web analytics Get started Live demo Understand your traffic See real-time data on",
+     "evidence_excerpt": "liwan Search Ctrl K Cancel (() => { const openBtn = document.querySelector('button[data-open-modal]'); const shortcut = openBtn?.querySelector('kbd'); if (!openBtn || !(shortcut instanceof HTMLElement)) return; const platformKey =",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
-     "score": 57,
+     "score": 54,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 22,
+       "earned": 19,
        "weight": 30,
        "state": "scored"
       },
@@ -158786,12 +158906,12 @@
      "cost": "free",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "en": "GoatCounter",
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "added": "2026-12-28",
      "source_url": "https://www.goatcounter.com",
@@ -158801,7 +158921,7 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://www.goatcounter.com",
-      "evidence_excerpt": "GoatCounter – open source web analytics GoatCounter Easy web analytics. No tracking of personal data. GoatCounter is an open source web analytics platform available as a free donation-supported hosted"
+      "evidence_excerpt": "GoatCounter is an open source web analytics platform available as a free donation-supported hosted service or self-hosted app. It aims to offer easy to use and meaningful privacy-friendly web analytics as an alternative to Google"
      },
      "id": "DEV-122",
      "secn": 2,
@@ -158824,15 +158944,15 @@
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "GoatCounter – open source web analytics GoatCounter Easy web analytics. No tracking of personal data. GoatCounter is an open source web analytics platform available as a free donation-supported hosted",
+     "evidence_excerpt": "GoatCounter is an open source web analytics platform available as a free donation-supported hosted service or self-hosted app. It aims to offer easy to use and meaningful privacy-friendly web analytics as an alternative to Google",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
-     "score": 57,
+     "score": 54,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 22,
+       "earned": 19,
        "weight": 30,
        "state": "scored"
       },
@@ -158953,12 +159073,12 @@
      "cost": "free",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "en": "Offen",
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "added": "2026-12-28",
      "source_url": "https://www.offen.dev/",
@@ -158968,7 +159088,7 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://www.offen.dev/",
-      "evidence_excerpt": "Offen Fair Web Analytics Offen Blog About GitHub Docs Get started Offen Fair Web Analytics Let your users access their data. Gain valuable insights at the same time. Open, lightweight, self hosted and"
+      "evidence_excerpt": "In 2019, we started working on the core analytics tool and have added more elements like the Offen Protocol and Offen Consent Tool over the years. We were generously supported in this project by NLnet Foundation as part of its Nex"
      },
      "id": "DEV-123",
      "secn": 2,
@@ -158991,15 +159111,15 @@
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Offen Fair Web Analytics Offen Blog About GitHub Docs Get started Offen Fair Web Analytics Let your users access their data. Gain valuable insights at the same time. Open, lightweight, self hosted and",
+     "evidence_excerpt": "In 2019, we started working on the core analytics tool and have added more elements like the Offen Protocol and Offen Consent Tool over the years. We were generously supported in this project by NLnet Foundation as part of its Nex",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
-     "score": 61,
+     "score": 58,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 22,
+       "earned": 19,
        "weight": 30,
        "state": "scored"
       },
@@ -159120,12 +159240,12 @@
      "cost": "free",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "en": "Metabase",
      "cost_ar": "مجاني",
      "country_ar": "عالمي / غير محدد",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "added": "2026-12-28",
      "source_url": "https://metabase.com/",
@@ -159135,7 +159255,7 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://www.metabase.com/",
-      "evidence_excerpt": "Open source AI analytics you can verify | Metabase Skip to content For AI agents: the site index is at /llms.txt. Product Capabilities Resources Docs Pricing 51.2k Log in Talk to sales Get started Bus"
+      "evidence_excerpt": "Blog News, updates and ideas Events and webinars Join live or watch on demand Customers How real companies use Metabase Professional Services Get set up faster with our team Jobs We’re hiring! Remote roles on the Metabase team Jan"
      },
      "id": "DEV-124",
      "secn": 2,
@@ -159158,15 +159278,15 @@
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Open source AI analytics you can verify | Metabase Skip to content For AI agents: the site index is at /llms.txt. Product Capabilities Resources Docs Pricing 51.2k Log in Talk to sales Get started Bus",
+     "evidence_excerpt": "Blog News, updates and ideas Events and webinars Join live or watch on demand Customers How real companies use Metabase Professional Services Get set up faster with our team Jobs We’re hiring! Remote roles on the Metabase team Jan",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
-     "score": 61,
+     "score": 58,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 22,
+       "earned": 19,
        "weight": 30,
        "state": "scored"
       },
@@ -159301,7 +159421,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://taleshape.com/shaper/docs/"
+      "evidence_url": "https://taleshape.com/shaper/docs/",
+      "evidence_excerpt": "Search Ctrl K Cancel (() => { const openBtn = document.querySelector('button[data-open-modal]'); const shortcut = openBtn?.querySelector('kbd'); if (!openBtn || !(shortcut instanceof HTMLElement)) return; const platformKey = short"
      },
      "id": "DEV-125",
      "secn": 2,
@@ -159317,19 +159438,19 @@
      "cost_checked": "2026-12-29",
      "cost_evidence": "«Open Source, SQL-driven Data Dashboards powered by DuckDB»",
      "cost_state": "F",
-     "recheck_by": "2027-03-29",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://taleshape.com/shaper/docs/",
      "evidence_title": "Welcome to Shaper | Taleshape",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق (بعد تصحيح الرابط)",
      "review_method": "automated",
-     "score": 51,
+     "score": 57,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 16,
+       "earned": 22,
        "weight": 30,
        "state": "scored"
       },
@@ -159360,7 +159481,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "Search Ctrl K Cancel (() => { const openBtn = document.querySelector('button[data-open-modal]'); const shortcut = openBtn?.querySelector('kbd'); if (!openBtn || !(shortcut instanceof HTMLElement)) return; const platformKey = short",
+     "evidence_browser": false
     },
     "library": {
      "n": "شيبَر",
@@ -168688,8 +168811,8 @@
      "lang": "ar",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
-     "tier_ar": "متحقق في المكتبة",
+     "tier": "checked",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "added": "2026-12-27",
      "license": "external-link",
@@ -168725,7 +168848,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.nezakr.net/edu/"
+      "evidence_url": "https://www.nezakr.net/edu/",
+      "evidence_excerpt": ""
      },
      "free_facts": {
       "free": "التصفح وتنزيل الملفات مجانًا بدون تسجيل · بعض الموارد تُفتح بالنقاط",
@@ -168734,19 +168858,19 @@
      },
      "card_required": "unknown",
      "cost_state": "U",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "unchecked",
      "evidence_url": "https://www.nezakr.net/edu/",
      "evidence_title": "موقع نذاكر التعليمي | مكتبة تعليمية تفاعلية ذكية للطلاب والمعلمين",
-     "evidence_http": "200 (browser)",
-     "evidence_checked": "2026-12-30",
+     "evidence_http": 403,
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 16,
+       "earned": 13,
        "weight": 30,
        "state": "scored"
       },
@@ -168780,7 +168904,9 @@
      "score_missing": [
       "القيمة المجانية: حالة التكلفة مش مسجّلة",
       "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
-     ]
+     ],
+     "evidence_browser": true,
+     "review_note": "الموقع بيرفض الفحص الآلي — مقدرناش نقيس"
     }
    },
    "links": [
@@ -168836,16 +168962,17 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://fedniy.com/1873/"
+      "evidence_url": "https://fedniy.com/1873/",
+      "evidence_excerpt": "يحدث اتصال بين اثنين من الخلايا العصبية داخل الدماغ البشري عند تلقي أي معلومات جديدة وإذا تم نسيان المعلومات ، فهذا يعني أن المجتمع قد انقطع! لتقوية الارتباط ، يجب عليك تكرار الرسالة على مدار فترة زمنية حتى يتم تعزيز الارتباط"
      },
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://fedniy.com/1873/",
      "evidence_title": "ملخص كورس تعلم كيف تتعلم الجزء الأول - فدني | Fedniy",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
      "score": null,
@@ -168886,7 +169013,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "يحدث اتصال بين اثنين من الخلايا العصبية داخل الدماغ البشري عند تلقي أي معلومات جديدة وإذا تم نسيان المعلومات ، فهذا يعني أن المجتمع قد انقطع! لتقوية الارتباط ، يجب عليك تكرار الرسالة على مدار فترة زمنية حتى يتم تعزيز الارتباط",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -168942,16 +169071,17 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.manjmy.com/2268/"
+      "evidence_url": "https://www.manjmy.com/2268/",
+      "evidence_excerpt": "هل تشعر أنك تبذل جهدًا كبيرًا ولكن النتائج لا تأتي بالشكل المتوقع؟ هل تواجه التشتت وكثرة المهام المؤجلة؟ 🤯 الحل ليس في العمل لساعات أطول، بل في اتباع قوانين الإنتاجية التي أثبتت فعاليتها عبر التجارب والدراسات. هذه القوانين تساعدك"
      },
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://www.manjmy.com/2268/",
      "evidence_title": "تعرف على أهم 6 قوانين لزيادة الإنتاجية - Manjmy - منجمي",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
      "score": null,
@@ -168992,7 +169122,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "هل تشعر أنك تبذل جهدًا كبيرًا ولكن النتائج لا تأتي بالشكل المتوقع؟ هل تواجه التشتت وكثرة المهام المؤجلة؟ 🤯 الحل ليس في العمل لساعات أطول، بل في اتباع قوانين الإنتاجية التي أثبتت فعاليتها عبر التجارب والدراسات. هذه القوانين تساعدك",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -169048,16 +169180,17 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://360.manjmy.com/1714/"
+      "evidence_url": "https://360.manjmy.com/1714/",
+      "evidence_excerpt": "هل تجلس أمام هاتفك أو حاسوبك لإنجاز مهمة مهمة، ثم تجد نفسك بعد دقائق تتنقل بين التطبيقات وتؤجل العمل إلى وقت لاحق؟ هل تشعر أحيانًا بأن لديك الكثير من المهام، لكنك لا تعرف من أين تبدأ؟ إذا كنت تمر بهذه المواقف، فأنت لست وحدك. فالتش"
      },
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://360.manjmy.com/1714/",
      "evidence_title": "6 أوامر ChatGPT للتغلب على التشتت وزيادة التركيز والإنتاجية - منجمي 360",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
      "score": null,
@@ -169098,7 +169231,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "هل تجلس أمام هاتفك أو حاسوبك لإنجاز مهمة مهمة، ثم تجد نفسك بعد دقائق تتنقل بين التطبيقات وتؤجل العمل إلى وقت لاحق؟ هل تشعر أحيانًا بأن لديك الكثير من المهام، لكنك لا تعرف من أين تبدأ؟ إذا كنت تمر بهذه المواقف، فأنت لست وحدك. فالتش",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -169153,16 +169288,17 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://tech.manjmy.com/1130/"
+      "evidence_url": "https://tech.manjmy.com/1130/",
+      "evidence_excerpt": "أنا معلم علوم للصف الخامس الابتدائي. أريد خطة درس مدتها 45 دقيقة عن “دورة الماء في الطبيعة”. اجعلها تتضمن: هدفين تعليميين، نشاطًا تفاعليًا بسيطًا بأدوات متوفرة في الفصل، وخمسة أسئلة تقويم قصيرة في النهاية."
      },
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://tech.manjmy.com/1130/",
      "evidence_title": "دليل استخدام Claude خطوة بخطوة في أهم المجالات: التدريس البرمجة التسويق - منجمي تك",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
      "score": null,
@@ -169203,7 +169339,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "أنا معلم علوم للصف الخامس الابتدائي. أريد خطة درس مدتها 45 دقيقة عن “دورة الماء في الطبيعة”. اجعلها تتضمن: هدفين تعليميين، نشاطًا تفاعليًا بسيطًا بأدوات متوفرة في الفصل، وخمسة أسئلة تقويم قصيرة في النهاية.",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -169258,16 +169396,17 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://tech.manjmy.com/1084/"
+      "evidence_url": "https://tech.manjmy.com/1084/",
+      "evidence_excerpt": "أصبح الذكاء الاصطناعي جزءًا أساسيًا من بيئة العمل الحديثة، ولم يعد النجاح يعتمد فقط على استخدام أدوات الذكاء الاصطناعي، بل على كتابة برومبتات احترافية واختيار الأداة المناسبة لكل مهمة. فالبرومبت الجيد يمكن أن يختصر ساعات من العمل،"
      },
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://tech.manjmy.com/1084/",
      "evidence_title": "أقوى البرومبتات الجاهزة والمجربة من قبل المحترفين لكل مجال - منجمي تك",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
      "score": null,
@@ -169308,7 +169447,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "أصبح الذكاء الاصطناعي جزءًا أساسيًا من بيئة العمل الحديثة، ولم يعد النجاح يعتمد فقط على استخدام أدوات الذكاء الاصطناعي، بل على كتابة برومبتات احترافية واختيار الأداة المناسبة لكل مهمة. فالبرومبت الجيد يمكن أن يختصر ساعات من العمل،",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -169366,15 +169507,16 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://promptak.blogspot.com/2026/12/lesson-plan-prompt-measurable-objectives.html"
+      "evidence_url": "https://promptak.blogspot.com/2026/12/lesson-plan-prompt-measurable-objectives.html",
+      "evidence_excerpt": "var _bl=[\"برومبتات البرمجة:7\",\"برومبتات الربح:13\",\"برومبتات الصور:9\",\"برومبتات الكتابة:9\",\"شروحات:10\",\"وكلاء الذكاء الاصطناعي والأتمتة:6\"] برومبتات البرمجة برومبتات الربح برومبتات الصور برومبتات الكتابة شروحات وكلاء الذكاء الاصطنا"
      },
      "cost_state": "F",
-     "recheck_by": "2027-03-29",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://promptak.blogspot.com/2026/12/lesson-plan-prompt-measurable-objectives.html",
      "evidence_title": "برومبت لإعداد خطة درس كاملة بأهداف قابلة للقياس (للمعلمين)",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
      "score": null,
@@ -169414,7 +169556,9 @@
      "score_state": "not_computed",
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل"
-     ]
+     ],
+     "evidence_excerpt": "var _bl=[\"برومبتات البرمجة:7\",\"برومبتات الربح:13\",\"برومبتات الصور:9\",\"برومبتات الكتابة:9\",\"شروحات:10\",\"وكلاء الذكاء الاصطناعي والأتمتة:6\"] برومبتات البرمجة برومبتات الربح برومبتات الصور برومبتات الكتابة شروحات وكلاء الذكاء الاصطنا",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -171247,16 +171391,17 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.notion.com/templates"
+      "evidence_url": "https://www.notion.com/templates",
+      "evidence_excerpt": "Next Step Nudge Stuck on where to start? @mention this agent on any incomplete task with an empty Next step, and it writes one small, concrete next action automatically. Designed to reduce overwhelm and help you get moving. 120 Fr"
      },
      "card_required": "unknown",
      "cost_state": "U",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://www.notion.com/templates",
      "evidence_title": "Choose from 30,000+ Notion templates | Notion Marketplace",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
      "score": null,
@@ -171297,7 +171442,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "Next Step Nudge Stuck on where to start? @mention this agent on any incomplete task with an empty Next step, and it writes one small, concrete next action automatically. Designed to reduce overwhelm and help you get moving. 120 Fr",
+     "evidence_browser": false
     },
     "library": {
      "n": "قوالب نوشن",
@@ -171413,21 +171560,21 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.focusmate.com/pricing",
-      "evidence_excerpt": "Pricing | Focusmate Skip to content Product How It Works Features What Can I Do On Focusmate? The Science Behind Focusmate Pricing FAQ Testimonials Sign in Join for free We’re currently experiencing a"
+      "evidence_url": "https://www.focusmate.com/pricing/",
+      "evidence_excerpt": "Choose between Focusmate's 3 simple plans: A free plan with 3 sessions per week, a Plus plan for unlimited sessions, and a Business plan. Join for free now."
      },
      "card_required": "unknown",
      "cost_state": "U",
      "recheck_by": "2027-01-14",
-     "review_level": "link_checked",
-     "evidence_url": "https://www.focusmate.com/pricing",
+     "review_level": "source_opened",
+     "evidence_url": "https://www.focusmate.com/pricing/",
      "evidence_title": "Pricing | Focusmate",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Pricing | Focusmate Skip to content Product How It Works Features What Can I Do On Focusmate? The Science Behind Focusmate Pricing FAQ Testimonials Sign in Join for free We’re currently experiencing a",
+     "evidence_excerpt": "Choose between Focusmate's 3 simple plans: A free plan with 3 sessions per week, a Plus plan for unlimited sessions, and a Business plan. Join for free now.",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
@@ -173680,12 +173827,12 @@
      "terms": "مجاني بالكامل · ٢٥ شهادة تدريبية",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "notes": "من صفحة «عن المنصة» ٢٧ ديسمبر ٢٠٢٦: «مشروع كن مثالياً مجاناً بالكامل — 5 برامج و25 مهارة… 5 برامج تدريبية 25 مهارة 100% مجاني للجميع… 25 شهادة تدريبية».",
      "cost_ar": "مجاني",
      "country_ar": "السعودية",
      "lang_ar": "العربية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "license": "proprietary-free",
      "source_url": "https://taoos.sa/about",
@@ -173702,8 +173849,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://taoos.sa/about",
-      "evidence_excerpt": "منصة الطاووس · مشروع «كن مثالياً» لصناعة الشخصية المثالية مجاناً — منصة الطاووس تخط إلى المحتوى البرامج مصفوفة المهارات لماذا منصة الطاووس قال الخبراء المتجر من نحن تسجيل الدخول سجّل الآن مجاناً → الب"
+      "evidence_url": "https://taoos.sa/#about",
+      "evidence_excerpt": "من 5 أكاديميين في التربية في 5 جامعات سعودية الفيديو التعريفي ▶ تعرّف على مشروع «كن مثالياً» مع وليد ابدأ رحلة بناء شخصيتك وصناعة مستقبلك. 5 مجالات · 25 مهارة مصفوفة متكاملة تغطي الجوانب النفسية والعقلية والاجتماعية والدراسية والق"
      },
      "tier_kind": "unknown",
      "card_required": "unknown",
@@ -173714,20 +173861,20 @@
      "cost_state": "A",
      "recheck_by": "2027-01-14",
      "review_level": "link_checked",
-     "evidence_url": "https://taoos.sa/about",
+     "evidence_url": "https://taoos.sa/#about",
      "evidence_title": "منصة الطاووس · مشروع «كن مثالياً» لصناعة الشخصية المثالية مجاناً — منصة الطاووس",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "منصة الطاووس · مشروع «كن مثالياً» لصناعة الشخصية المثالية مجاناً — منصة الطاووس تخط إلى المحتوى البرامج مصفوفة المهارات لماذا منصة الطاووس قال الخبراء المتجر من نحن تسجيل الدخول سجّل الآن مجاناً → الب",
+     "evidence_excerpt": "من 5 أكاديميين في التربية في 5 جامعات سعودية الفيديو التعريفي ▶ تعرّف على مشروع «كن مثالياً» مع وليد ابدأ رحلة بناء شخصيتك وصناعة مستقبلك. 5 مجالات · 25 مهارة مصفوفة متكاملة تغطي الجوانب النفسية والعقلية والاجتماعية والدراسية والق",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
-     "score": 84,
+     "score": 81,
      "grade_ar": "جيد جدًا",
      "score_parts": {
       "reliability": {
-       "earned": 22,
+       "earned": 19,
        "weight": 30,
        "state": "scored"
       },
@@ -180475,7 +180622,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.unesco.org/en/inclusion-education"
+      "evidence_url": "https://www.unesco.org/en/inclusion-education",
+      "evidence_excerpt": "About us Country Profiles Country Profiles Global presence Global presence Partners Partners What we do Functions Functions Programmes Programmes People we serve People we serve Objectives Objectives Resources Legal texts Legal te"
      },
      "source_kind": "official-site-link",
      "cost_source": "https://www.unesco.org/en/inclusion-education",
@@ -180484,20 +180632,20 @@
      "cost_evidence": "محتوى الصفحة مقروء بلا تسجيل",
      "card_required": "unknown",
      "cost_state": "F",
-     "recheck_by": "2027-01-13",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://www.unesco.org/en/inclusion-education",
      "evidence_title": "Inclusion in education | UNESCO",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق بمتصفح حقيقي",
      "evidence_browser": true,
      "review_method": "automated",
-     "score": 67,
+     "score": 73,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 20,
+       "earned": 26,
        "weight": 30,
        "state": "scored"
       },
@@ -180528,7 +180676,8 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "About us Country Profiles Country Profiles Global presence Global presence Partners Partners What we do Functions Functions Programmes Programmes People we serve People we serve Objectives Objectives Resources Legal texts Legal te"
     }
    },
    "links": [
@@ -180580,7 +180729,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.worldbank.org/ext/en/topic/social-development/disability-inclusion"
+      "evidence_url": "https://www.worldbank.org/ext/en/topic/social-development/disability-inclusion",
+      "evidence_excerpt": "Barriers to full social and economic inclusion of persons with disabilities due to inaccessible physical environments and transportation, the unavailability of assistive devices and technologies, non-adapted means of communication"
      },
      "cost_source": "https://www.worldbank.org/en/topic/disability",
      "cost_class": "open_access",
@@ -180588,19 +180738,19 @@
      "cost_evidence": "محتوى الصفحة مقروء (٢٠ ألف حرف)",
      "card_required": "unknown",
      "cost_state": "F",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://www.worldbank.org/ext/en/topic/social-development/disability-inclusion",
      "evidence_title": "Disability Inclusion | World Bank Group",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
-     "score": 63,
+     "score": 69,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 20,
+       "earned": 26,
        "weight": 30,
        "state": "scored"
       },
@@ -180631,7 +180781,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "Barriers to full social and economic inclusion of persons with disabilities due to inaccessible physical environments and transportation, the unavailability of assistive devices and technologies, non-adapted means of communication",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -180683,7 +180835,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.who.int/health-topics/assistive-technology"
+      "evidence_url": "https://www.who.int/health-topics/assistive-technology",
+      "evidence_excerpt": "Challenges exist both in low- and high-income countries. Very few countries globally have developed a national assistive technology policy or programme and so provide assistive products through the private sector. Even in high-inc"
      },
      "cost_source": "https://www.who.int/health-topics/assistive-technology",
      "cost_class": "open_access",
@@ -180691,19 +180844,19 @@
      "cost_evidence": "محتوى الصفحة مقروء بلا تسجيل",
      "card_required": "unknown",
      "cost_state": "F",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://www.who.int/health-topics/assistive-technology",
      "evidence_title": "Assistive technology",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
-     "score": 67,
+     "score": 73,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 20,
+       "earned": 26,
        "weight": 30,
        "state": "scored"
       },
@@ -180734,7 +180887,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "Challenges exist both in low- and high-income countries. Very few countries globally have developed a national assistive technology policy or programme and so provide assistive products through the private sector. Even in high-inc",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -180786,7 +180941,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.who.int/careers"
+      "evidence_url": "https://www.who.int/careers",
+      "evidence_excerpt": "Regions World Health Organization Africa Americas Eastern Mediterranean Europe South-East Asia Western Pacific English العربية 中文 Français Русский Español Cancel Menu Health topics Countries Newsroom Emergencies Data About WHO Can"
      },
      "cost_source": "https://www.who.int/careers",
      "cost_class": "open_access",
@@ -180794,19 +180950,19 @@
      "cost_evidence": "محتوى صفحة التوظيف مقروء (١١ ألف حرف)",
      "card_required": "unknown",
      "cost_state": "F",
-     "recheck_by": "2027-03-28",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://www.who.int/careers",
      "evidence_title": "Careers at WHO",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
-     "score": 59,
+     "score": 65,
      "grade_ar": "مقبول",
      "score_parts": {
       "reliability": {
-       "earned": 16,
+       "earned": 22,
        "weight": 30,
        "state": "scored"
       },
@@ -180837,7 +180993,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "Regions World Health Organization Africa Americas Eastern Mediterranean Europe South-East Asia Western Pacific English العربية 中文 Français Русский Español Cancel Menu Health topics Countries Newsroom Emergencies Data About WHO Can",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -180889,7 +181047,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.unesco.org/en/careers"
+      "evidence_url": "https://www.unesco.org/en/careers",
+      "evidence_excerpt": "© UNESCO 1320 Personnel at Headquarters 1219 Personnel in 54 Field Offices 174 Nationalities represented 194 Member States For further information Learn more about UNESCO's expertise and values Geographical Distribution More on UN"
      },
      "cost_source": "https://www.unesco.org/en/careers",
      "cost_class": "unknown",
@@ -180897,12 +181056,12 @@
      "cost_evidence": "صفحة هبوط ١٤٦٠ حرف — الوظائف ورا روابط",
      "card_required": "unknown",
      "cost_state": "U",
-     "recheck_by": "2027-01-13",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "evidence_url": "https://www.unesco.org/en/careers",
      "evidence_title": "Careers | UNESCO",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق بمتصفح حقيقي",
      "evidence_browser": true,
      "review_method": "automated",
@@ -180910,7 +181069,7 @@
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 16,
+       "earned": 22,
        "weight": 30,
        "state": "scored"
       },
@@ -180943,7 +181102,8 @@
      "score_state": "not_computed",
      "score_missing": [
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "© UNESCO 1320 Personnel at Headquarters 1219 Personnel in 54 Field Offices 174 Nationalities represented 194 Member States For further information Learn more about UNESCO's expertise and values Geographical Distribution More on UN"
     }
    },
    "links": [
@@ -180994,25 +181154,26 @@
      "cost_class": "unknown",
      "card_required": "unknown",
      "cost_state": "A",
-     "recheck_by": "",
-     "review_level": "link_checked",
+     "recheck_by": "2027-01-14",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://asjp.cerist.dz/en/PresentationRevue/756"
+      "evidence_url": "https://asjp.cerist.dz/en/PresentationRevue/756",
+      "evidence_excerpt": "The Journal of Quantitative and Qualitative Research in Economic and Administrative Sciences (QREAS)—bearing ISSN 2676-2455 and E-ISSN 2773-3920 —is an international, peer-reviewed , open-access academic journal. Published biannua"
      },
      "evidence_url": "https://asjp.cerist.dz/en/PresentationRevue/756",
      "evidence_title": "مجلة أبحاث كمية ونوعية في العلوم الاقتصادية والادارية | ASJP",
      "evidence_http": 200,
-     "evidence_checked": "2026-12-30",
+     "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
      "review_method": "automated",
-     "score": 90,
+     "score": 96,
      "grade_ar": "ممتاز",
      "score_parts": {
       "reliability": {
-       "earned": 20,
+       "earned": 26,
        "weight": 30,
        "state": "scored"
       },
@@ -181043,7 +181204,9 @@
       }
      },
      "score_state": "computed",
-     "score_missing": []
+     "score_missing": [],
+     "evidence_excerpt": "The Journal of Quantitative and Qualitative Research in Economic and Administrative Sciences (QREAS)—bearing ISSN 2676-2455 and E-ISSN 2773-3920 —is an international, peer-reviewed , open-access academic journal. Published biannua",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -181078,7 +181241,7 @@
      "status3": "works",
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
+     "recheck_by": "2027-01-14",
      "source_url": "https://www.qnl.qa/ar",
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-31",
@@ -181092,12 +181255,13 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.qnl.qa/ar"
+      "evidence_url": "https://www.qnl.qa/ar",
+      "evidence_excerpt": "© حقوق النشر محفوظة 2026. جميع النصوص المنشورة على الموقع مِلكٌ لمكتبة قطر الوطنية ومتوفرة تحت رُخصة المشاع الإبداعي الدولية 4.0 ما لم يُشار إلى خلاف ذلك. | شروط الاستخدام | سياسة خصوصية البيانات الشخصية"
      },
      "evidence_url": "https://www.qnl.qa/ar",
      "evidence_title": "Home | مكتبة قطر الوطنية",
@@ -181109,7 +181273,7 @@
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 16,
+       "earned": 22,
        "weight": 30,
        "state": "scored"
       },
@@ -181142,7 +181306,9 @@
      "score_state": "not_computed",
      "score_missing": [
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "© حقوق النشر محفوظة 2026. جميع النصوص المنشورة على الموقع مِلكٌ لمكتبة قطر الوطنية ومتوفرة تحت رُخصة المشاع الإبداعي الدولية 4.0 ما لم يُشار إلى خلاف ذلك. | شروط الاستخدام | سياسة خصوصية البيانات الشخصية",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -181191,22 +181357,22 @@
       "غير محقق"
      ],
      "added": "2026-12-31",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://shoman.org",
-      "evidence_excerpt": "مؤسسة عبد الحميد شومان ذراع البنك العربي للمسؤولية الثقافية والاجتماعية Main Menu عن المؤسسة برامجنا فعالياتنا محتوانا جوائزنا مواقعنا المكتبة منتدى عبد الحميد شومان الثقافي عن المنتدى صندوق عبد الحمي"
+      "evidence_url": "https://shoman.org/About",
+      "evidence_excerpt": "دخول CONTRAST: En $(document).ready(function() { $('#search-popup-box969700 .searchInputContainer').each(function(){ var e =$(this); e.find(\".dnnSearchBoxClearText\").attr(\"aria-label\",\"Clear search text\").attr(\"tabindex\",\"0\").on(\""
      },
-     "evidence_url": "https://shoman.org",
-     "evidence_title": "مؤسسة عبد الحميد شومان",
+     "evidence_url": "https://shoman.org/About",
+     "evidence_title": "مؤسسة عبد الحميد شومان > عن المؤسسة",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "مؤسسة عبد الحميد شومان ذراع البنك العربي للمسؤولية الثقافية والاجتماعية Main Menu عن المؤسسة برامجنا فعالياتنا محتوانا جوائزنا مواقعنا المكتبة منتدى عبد الحميد شومان الثقافي عن المنتدى صندوق عبد الحمي",
+     "evidence_excerpt": "دخول CONTRAST: En $(document).ready(function() { $('#search-popup-box969700 .searchInputContainer').each(function(){ var e =$(this); e.find(\".dnnSearchBoxClearText\").attr(\"aria-label\",\"Clear search text\").attr(\"tabindex\",\"0\").on(\"",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
@@ -181272,12 +181438,12 @@
      "cost": "unknown",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "en": "NilePreneurs",
      "cost_ar": "غير معلن",
      "country_ar": "مصر",
      "lang_ar": "العربية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "added": "2026-12-29",
      "id": "SME-21",
@@ -181303,7 +181469,7 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://np.eg/about-us/",
-      "evidence_excerpt": "About Us - NilePreneurs Home Services Close Services Open Services UNIVERSITY INDUSTRY COLLABORATION VENTURE BUSINESS ACCELERATOR BDS Hubs Community Close Community Open Community TALKS and PANELS Abo"
+      "evidence_excerpt": ""
      },
      "evidence_url": "https://np.eg/about-us/",
      "evidence_title": "About Us - NilePreneurs",
@@ -181314,11 +181480,11 @@
      "evidence_by": "browser-agent",
      "evidence_browser": true,
      "review_method": "automated",
-     "score": 96,
+     "score": 93,
      "grade_ar": "ممتاز",
      "score_parts": {
       "reliability": {
-       "earned": 26,
+       "earned": 23,
        "weight": 30,
        "state": "scored"
       },
@@ -181401,22 +181567,22 @@
      "recheck_by": "2027-01-14",
      "terms": "بيانات متاحة للجمهور · أداة تحليل مجانية",
      "notes": "من صفحة «About»: «Arab Barometer is a nonpartisan research network that provides insight into the social, political, and economic attitudes and values of ordinary citizens across the Arab world… We are the longest-standing and the largest repository of publicly available data on the views of men and women in the MENA region». ومن صفحة «Data Analysis Tool»: الأداة بتتيح تحليل وصفي لكل الموجات والأقطار و«All results can be downloaded». فحص ٢٩ ديسمبر ٢٠٢٦.",
-     "review_level": "link_checked",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://www.arabbarometer.org/about/",
-      "evidence_excerpt": "About Arab Barometer &#8211; Arab Barometer Countries All Countries Algeria Bahrain Egypt Iraq Jordan Kuwait Lebanon Libya Morocco Palestine Saudi Arabia Sudan Syria Tunisia Yemen Topics Arab Pulse Bl"
+      "evidence_excerpt": "Arab Barometer is a nonpartisan research network that provides insight into the social, political, and economic attitudes and values of ordinary citizens across the Arab world. We have been conducting high quality and reliable pub"
      },
      "evidence_url": "https://www.arabbarometer.org/about/",
-     "evidence_title": "About Arab Barometer &#8211; Arab Barometer",
+     "evidence_title": "About Arab Barometer – Arab Barometer",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "About Arab Barometer &#8211; Arab Barometer Countries All Countries Algeria Bahrain Egypt Iraq Jordan Kuwait Lebanon Libya Morocco Palestine Saudi Arabia Sudan Syria Tunisia Yemen Topics Arab Pulse Bl",
+     "evidence_excerpt": "Arab Barometer is a nonpartisan research network that provides insight into the social, political, and economic attitudes and values of ordinary citizens across the Arab world. We have been conducting high quality and reliable pub",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": 96,
      "grade_ar": "ممتاز",
@@ -181505,22 +181671,22 @@
      "recheck_by": "2027-01-14",
      "terms": "بيانات مجانية · استخدام غير ربحي · تسجيل مطلوب",
      "notes": "من صفحة «Who we are»: «The World Values Survey (WVS) is an international research program devoted to the scientific and academic study of social, political, economic, religious and cultural values of people in the world… started in 1981… operating in more than 120 world societies». ومن شروط الاستخدام: «These data files are available without restrictions, provided: (a) that they are used for non-profit purposes; (b) correct citations are provided…; (c) the data files themselves are not redistributed; (d) proper citation to the WVS data is included». والتحميل بعد «registration form». فحص ٢٩ ديسمبر ٢٠٢٦.",
-     "review_level": "link_checked",
+     "review_level": "source_opened",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://www.worldvaluessurvey.org/AJDownloadLicense.jsp",
-      "evidence_excerpt": "WVS Database In order to download the file you are asked to fill the following registration form and agree on the \"Conditions of Use\". Please read it carefully before proceeding to the download. PERSO"
+      "evidence_excerpt": "PERSONAL DATA Title (position): Full name: Company/Institution: E-mail: FILE USAGE Project title: Intended use: Instruction Academic research project Dissertation Policy-related analysis Others (please specify) Brief description o"
      },
      "evidence_url": "https://www.worldvaluessurvey.org/AJDownloadLicense.jsp",
      "evidence_title": "WVS Database",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "WVS Database In order to download the file you are asked to fill the following registration form and agree on the \"Conditions of Use\". Please read it carefully before proceeding to the download. PERSO",
+     "evidence_excerpt": "PERSONAL DATA Title (position): Full name: Company/Institution: E-mail: FILE USAGE Project title: Intended use: Instruction Academic research project Dissertation Policy-related analysis Others (please specify) Brief description o",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": 91,
      "grade_ar": "ممتاز",
@@ -181751,11 +181917,11 @@
      "cost": "unknown",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "cost_ar": "غير محقق",
      "country_ar": "مصر",
      "lang_ar": "العربية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "card_required": "unknown",
      "tier_kind": "unknown",
@@ -181773,7 +181939,7 @@
      "added": "2026-12-31",
      "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «مركز المعلومات ودعم اتخاذ القرار». مفيش نص على الصفحة بيقول إن كل البيانات متاحة للتحميل مجانًا، فالمجانية **غير محققة**.",
      "url": "https://www.idsc.gov.eg/",
-     "review_level": "unchecked",
+     "review_level": "link_checked",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
@@ -181789,7 +181955,7 @@
      "evidence_verdict": "متحقق",
      "evidence_excerpt": "مركز المعلومات ودعم اتخاذ القرار",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
@@ -181864,7 +182030,7 @@
      "status3": "works",
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
+     "recheck_by": "2027-01-14",
      "source_url": "https://www.cbe.org.eg/ar",
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
@@ -181878,13 +182044,14 @@
      "added": "2026-12-31",
      "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «الصفحة الرئيسية» على النسخة العربية. البيانات منشورة للاطلاع، ومفيش تصريح صريح بحدود إعادة الاستخدام، فالمجانية **غير محققة**.",
      "url": "https://www.cbe.org.eg/ar",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.cbe.org.eg/ar"
+      "evidence_url": "https://www.cbe.org.eg/ar",
+      "evidence_excerpt": "يهدف البنك المركزي المصري إلى تحقيق سلامة النظام النقدي والمصرفي واستقرار الأسعار، في إطار السياسة الاقتصادية العامة للدولة وِفقًا لقانون البنك المركزي والجهاز المصرفي رقم 194 لسنة 2020. وبناءً عليه يلتزم البنك المركزي بتحقيق والح"
      },
      "evidence_url": "https://www.cbe.org.eg/ar",
      "evidence_title": "الصفحة الرئيسية",
@@ -181930,7 +182097,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "يهدف البنك المركزي المصري إلى تحقيق سلامة النظام النقدي والمصرفي واستقرار الأسعار، في إطار السياسة الاقتصادية العامة للدولة وِفقًا لقانون البنك المركزي والجهاز المصرفي رقم 194 لسنة 2020. وبناءً عليه يلتزم البنك المركزي بتحقيق والح",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -181979,23 +182148,23 @@
      "added": "2026-12-31",
      "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة نفسها: «an analysis and visualisation tool that contains collections of time series data». مفيش تسجيل مطلوب للعرض.",
      "url": "https://databank.worldbank.org/",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://databank.worldbank.org/",
-      "evidence_excerpt": "DataBank | The World Bank Help us improve this section of the site. Can we get your feedback? Click here Toggle navigation Home About Data Research Learning News Projects & Operations Publications Cou"
+      "evidence_url": "https://databank.worldbank.org/faq/html/databank-faq.html",
+      "evidence_excerpt": "Databank ( databank.worldbank.org ) is an online web resource that provides simple and quick access to collections of time series data. It has advanced functions for selecting and displaying data, performing customized queries, do"
      },
-     "evidence_url": "https://databank.worldbank.org/",
+     "evidence_url": "https://databank.worldbank.org/faq/html/databank-faq.html",
      "evidence_title": "DataBank | The World Bank",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "DataBank | The World Bank Help us improve this section of the site. Can we get your feedback? Click here Toggle navigation Home About Data Research Learning News Projects & Operations Publications Cou",
+     "evidence_excerpt": "Databank ( databank.worldbank.org ) is an online web resource that provides simple and quick access to collections of time series data. It has advanced functions for selecting and displaying data, performing customized queries, do",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
@@ -182083,23 +182252,23 @@
      "added": "2026-12-31",
      "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «Home». تحميل بعض المسوح بيتطلب تصريح/تسجيل، فالمجانية **غير محققة**.",
      "url": "https://microdata.worldbank.org/",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://microdata.worldbank.org/",
-      "evidence_excerpt": "Home Skip to main content Microdata Library Data Catalog About Collections Citations Terms of use Login Login Home Microdata Library Search in 7236 datasets Search Browse Catalog 3000 surveys, 1029238"
+      "evidence_url": "https://microdata.worldbank.org/home",
+      "evidence_excerpt": "© var time = new Date(); var year = time.getYear(); if (year The World Bank Group, All Rights Reserved."
      },
-     "evidence_url": "https://microdata.worldbank.org/",
+     "evidence_url": "https://microdata.worldbank.org/home",
      "evidence_title": "Home",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Home Skip to main content Microdata Library Data Catalog About Collections Citations Terms of use Login Login Home Microdata Library Search in 7236 datasets Search Browse Catalog 3000 surveys, 1029238",
+     "evidence_excerpt": "© var time = new Date(); var year = time.getYear(); if (year The World Bank Group, All Rights Reserved.",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
@@ -182165,11 +182334,11 @@
      "cost": "free",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "cost_ar": "مجاني",
      "country_ar": "الاتحاد الأوروبي",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "card_required": "unknown",
      "tier_kind": "unknown",
@@ -182187,17 +182356,17 @@
      "added": "2026-12-31",
      "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة: «Discover the single point of access to open data from European countries, EU institutions».",
      "url": "https://data.europa.eu/",
-     "review_level": "unchecked",
+     "review_level": "link_checked",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://data.europa.eu/",
-      "evidence_excerpt": "The European Data Portal Skip to main content Log in English Select your language Close Official EU languages: en English bg Български es Español cs čeština da dansk de Deutsch et eesti el ελληνικά fr"
+      "evidence_url": "https://data.europa.eu/licensing-assistant/licences?locale=en",
+      "evidence_excerpt": ""
      },
-     "evidence_url": "https://data.europa.eu/",
-     "evidence_title": "The European Data Portal",
+     "evidence_url": "https://data.europa.eu/licensing-assistant/licences?locale=en",
+     "evidence_title": "Licensing Assistant",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
@@ -182209,7 +182378,7 @@
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 26,
+       "earned": 23,
        "weight": 30,
        "state": "scored"
       },
@@ -182291,23 +182460,23 @@
      "added": "2026-12-31",
      "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · العنوان «National Data Library - The home of UK public data».",
      "url": "https://data.gov.uk/",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://data.gov.uk/",
-      "evidence_excerpt": "National Data Library - The home of UK public data - data.gov.uk Cookies on data.gov.uk We use some essential cookies to make this website work. We’d like to set additional cookies to understand how y"
+      "evidence_url": "https://www.data.gov.uk/about",
+      "evidence_excerpt": "You can republish any of the content available on the National Data Library as long as you meet the conditions of either the Open Government Licence or another licence it’s covered by. For questions about a dataset on the director"
      },
-     "evidence_url": "https://data.gov.uk/",
-     "evidence_title": "National Data Library - The home of UK public data - data.gov.uk",
+     "evidence_url": "https://www.data.gov.uk/about",
+     "evidence_title": "About - National Data Library",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "National Data Library - The home of UK public data - data.gov.uk Cookies on data.gov.uk We use some essential cookies to make this website work. We’d like to set additional cookies to understand how y",
+     "evidence_excerpt": "You can republish any of the content available on the National Data Library as long as you meet the conditions of either the Open Government Licence or another licence it’s covered by. For questions about a dataset on the director",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
@@ -182381,7 +182550,7 @@
      "status3": "works",
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
+     "recheck_by": "2027-01-14",
      "source_url": "https://www.who.int/data/gho",
      "license": "external-link",
      "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع بياناته — اتفحص بتاريخ 2026-12-31",
@@ -182395,13 +182564,14 @@
      "added": "2026-12-31",
      "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 · وصف الصفحة: «The GHO data repository is WHO's gateway to health-related statistics for its 194 Member States».",
      "url": "https://www.who.int/data/gho",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.who.int/data/gho"
+      "evidence_url": "https://www.who.int/data/gho",
+      "evidence_excerpt": "Regions World Health Organization Africa Americas Eastern Mediterranean Europe South-East Asia Western Pacific English العربية 中文 Français Русский Español Cancel Menu Health topics Countries Newsroom Emergencies Data About WHO Can"
      },
      "evidence_url": "https://www.who.int/data/gho",
      "evidence_title": "Global Health Observatory",
@@ -182447,7 +182617,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "Regions World Health Organization Africa Americas Eastern Mediterranean Europe South-East Asia Western Pacific English العربية 中文 Français Русский Español Cancel Menu Health topics Countries Newsroom Emergencies Data About WHO Can",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -182474,11 +182646,11 @@
      "cost": "unknown",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "cost_ar": "غير محقق",
      "country_ar": "عالمي",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "card_required": "unknown",
      "tier_kind": "unknown",
@@ -182496,14 +182668,14 @@
      "added": "2026-12-31",
      "link_detail": "اتفتح ٣١ ديسمبر ٢٠٢٦: HTTP 200 (صفحة JS، العنوان فاضي في المصدر). الوصول للبيانات متاح للعرض، ومفيش نص صريح عن شروط التحميل، فالمجانية **غير محققة**.",
      "url": "https://uis.unesco.org/",
-     "review_level": "unchecked",
+     "review_level": "link_checked",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://uis.unesco.org/",
-      "evidence_excerpt": "Data for the Sustainable Development Goals | Institute for Statistics (UIS) Skip to main content Institute for Statistics (UIS) Secondary menu News Webinars Publications Media UIS Data Browser English"
+      "evidence_excerpt": ""
      },
      "evidence_url": "https://uis.unesco.org/",
      "evidence_title": "Data for the Sustainable Development Goals | Institute for Statistics (UIS)",
@@ -182579,11 +182751,11 @@
      "cost": "unknown",
      "checked": "2026-12-31",
      "link": "blocked",
-     "tier": "verified",
+     "tier": "checked",
      "cost_ar": "غير محقق",
      "country_ar": "عالمي",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "review",
      "card_required": "unknown",
      "tier_kind": "unknown",
@@ -182605,7 +182777,7 @@
      "license_reuse": "Creative Commons 4.0 International — لمحتوى المنصة (نص صفحة About)",
      "evidence_url": "https://open.africa/",
      "evidence_title": "Attention Required! | Cloudflare",
-     "evidence_http": 200,
+     "evidence_http": 403,
      "evidence_browser": true,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق بمتصفح حقيقي",
@@ -182614,7 +182786,7 @@
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://open.africa/",
-      "evidence_excerpt": "Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access open.africa Why have I been blocked? This website is using a security service to protect i"
+      "evidence_excerpt": ""
      },
      "note_fix": "https://africaopendata.org/ بيرجع 403 للروبوت وبيحوّل لـopen.africa — اتأكد بمتصفح حقيقي 2026-12-31",
      "evidence_excerpt": "Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access open.africa Why have I been blocked? This website is using a security service to protect i",
@@ -182624,7 +182796,7 @@
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 26,
+       "earned": 23,
        "weight": 30,
        "state": "scored"
       },
@@ -182657,7 +182829,8 @@
      "score_state": "not_computed",
      "score_missing": [
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "review_note": "الموقع بيرفض الفحص الآلي — مقدرناش نقيس"
     }
    },
    "links": [
@@ -182684,11 +182857,11 @@
      "cost": "unknown",
      "checked": "2026-12-31",
      "link": "blocked",
-     "tier": "verified",
+     "tier": "checked",
      "cost_ar": "غير محقق",
      "country_ar": "عالمي",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "review",
      "card_required": "unknown",
      "tier_kind": "unknown",
@@ -182710,7 +182883,7 @@
      "license_reuse": "غير محقق",
      "evidence_url": "https://data.imf.org/en",
      "evidence_title": "Data Home",
-     "evidence_http": 200,
+     "evidence_http": 403,
      "evidence_browser": true,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق بمتصفح حقيقي",
@@ -182718,7 +182891,8 @@
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://data.imf.org/en"
+      "evidence_url": "https://data.imf.org/en",
+      "evidence_excerpt": ""
      },
      "note_fix": "data.imf.org/ بيرجع 403 للروبوت وبيحوّل لـ/en — اتأكد بمتصفح حقيقي 2026-12-31",
      "review_method": "automated",
@@ -182726,7 +182900,7 @@
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 20,
+       "earned": 17,
        "weight": 30,
        "state": "scored"
       },
@@ -182759,7 +182933,8 @@
      "score_state": "not_computed",
      "score_missing": [
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "review_note": "الموقع بيرفض الفحص الآلي — مقدرناش نقيس"
     }
    },
    "links": [
@@ -182807,21 +182982,21 @@
      ],
      "added": "2026-12-31",
      "id": "DATA-0011",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://datacatalog.worldbank.org/",
-      "evidence_excerpt": "World Bank Data Catalog Data Catalog Home Data Collections Contact Us API FAQs Search &amp; Share Development Data For Focus Out 7,938 Datasets Available Getting Started The Data Catalog is designed t"
+      "evidence_url": "https://datacatalog.worldbank.org/faq",
+      "evidence_excerpt": "Find answers to common questions about the World Bank Data Catalog."
      },
-     "evidence_url": "https://datacatalog.worldbank.org/",
-     "evidence_title": "World Bank Data Catalog",
+     "evidence_url": "https://datacatalog.worldbank.org/faq",
+     "evidence_title": "FAQ - World Bank Data Catalog",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "World Bank Data Catalog Data Catalog Home Data Collections Contact Us API FAQs Search &amp; Share Development Data For Focus Out 7,938 Datasets Available Getting Started The Data Catalog is designed t",
+     "evidence_excerpt": "Find answers to common questions about the World Bank Data Catalog.",
      "evidence_by": "browser-agent",
      "evidence_browser": true,
      "review_method": "automated",
@@ -182890,11 +183065,11 @@
      "cost": "unknown",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "cost_ar": "غير محقق",
      "country_ar": "عالمي",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "card_required": "unknown",
      "tier_kind": "unknown",
@@ -182910,14 +183085,14 @@
      ],
      "added": "2026-12-31",
      "id": "DATA-0012",
-     "review_level": "unchecked",
+     "review_level": "link_checked",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://data.afdb.org/",
-      "evidence_excerpt": "Data Browser An error occurred while contacting the server."
+      "evidence_excerpt": ""
      },
      "evidence_url": "https://data.afdb.org/",
      "evidence_title": "Data Browser",
@@ -182926,13 +183101,13 @@
      "evidence_verdict": "متحقق",
      "evidence_excerpt": "Data Browser An error occurred while contacting the server.",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 26,
+       "earned": 23,
        "weight": 30,
        "state": "scored"
       },
@@ -183013,23 +183188,23 @@
      ],
      "added": "2026-12-31",
      "id": "DATA-0013",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://data.unescwa.org/",
-      "evidence_excerpt": "Arab Development Portal Countries Arab Region Arab Algeria DZA Bahrain BHR Comoros COM Djibouti DJI Egypt EGY Iraq IRQ Jordan JOR Kuwait KWT Lebanon LBN Libya LBY Mauritania MRT Morocco MAR Oman OMN S"
+      "evidence_url": "https://arabdevelopmentportal.org/policy-tools",
+      "evidence_excerpt": "Select a country to find relevant tools and portals."
      },
-     "evidence_url": "https://data.unescwa.org/",
-     "evidence_title": "Arab Development Portal",
+     "evidence_url": "https://arabdevelopmentportal.org/policy-tools",
+     "evidence_title": "Knowledge Products - Arab Development Portal",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Arab Development Portal Countries Arab Region Arab Algeria DZA Bahrain BHR Comoros COM Djibouti DJI Egypt EGY Iraq IRQ Jordan JOR Kuwait KWT Lebanon LBN Libya LBY Mauritania MRT Morocco MAR Oman OMN S",
+     "evidence_excerpt": "Select a country to find relevant tools and portals.",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
@@ -183116,23 +183291,23 @@
      ],
      "added": "2026-12-31",
      "id": "DATA-0014",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.emro.who.int/",
-      "evidence_excerpt": "WHO EMRO - Home × Regions ← Back WHO Regional websites Africa Americas Asie du Sud-Est Europe Méditerranée orientale Pacifique occidental Home Health topics Health topics Data and statistics Media cen"
+      "evidence_url": "https://www.emro.who.int/programmes.html",
+      "evidence_excerpt": "{{#_source.additionalFields}} {{#title}} {{{label}}}: {{{title}}} {{/title}} {{/_source.additionalFields}}"
      },
-     "evidence_url": "https://www.emro.who.int/",
-     "evidence_title": "WHO EMRO - Home",
+     "evidence_url": "https://www.emro.who.int/programmes.html",
+     "evidence_title": "WHO EMRO - Programmes",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "WHO EMRO - Home × Regions ← Back WHO Regional websites Africa Americas Asie du Sud-Est Europe Méditerranée orientale Pacifique occidental Home Health topics Health topics Data and statistics Media cen",
+     "evidence_excerpt": "{{#_source.additionalFields}} {{#title}} {{{label}}}: {{{title}}} {{/title}} {{/_source.additionalFields}}",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
@@ -183208,7 +183383,7 @@
      "status3": "works",
      "card_required": "unknown",
      "tier_kind": "unknown",
-     "recheck_by": "2027-03-31",
+     "recheck_by": "2027-01-14",
      "source_url": "https://github.com/datasets",
      "license": "external-link",
      "license_note": "بنربط بالموقع ومش بنستضيف بياناته — اتفحص 2026-12-31",
@@ -183220,13 +183395,14 @@
      ],
      "added": "2026-12-31",
      "id": "DATA-0015",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://github.com/datasets"
+      "evidence_url": "https://github.com/datasets",
+      "evidence_excerpt": "Repositories --> Loading Type Select type All Public Sources Forks Archived Mirrors Templates Language Select language All CSS HTML Java JavaScript Jupyter Notebook Less PHP Python Rust Shell TypeScript XSLT Sort Select order Last"
      },
      "evidence_url": "https://github.com/datasets",
      "evidence_title": "Curated open data · GitHub",
@@ -183238,7 +183414,7 @@
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 20,
+       "earned": 26,
        "weight": 30,
        "state": "scored"
       },
@@ -183271,7 +183447,9 @@
      "score_state": "not_computed",
      "score_missing": [
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "evidence_excerpt": "Repositories --> Loading Type Select type All Public Sources Forks Archived Mirrors Templates Language Select language All CSS HTML Java JavaScript Jupyter Notebook Less PHP Python Rust Shell TypeScript XSLT Sort Select order Last",
+     "evidence_browser": false
     }
    },
    "links": [
@@ -183319,23 +183497,23 @@
      ],
      "added": "2026-12-31",
      "id": "DATA-0016",
-     "review_level": "unchecked",
+     "review_level": "source_opened",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://www.data.gouv.fr/",
-      "evidence_excerpt": "data.gouv.fr : Plateforme ouverte des données publiques françaises Aidez nous à améliorer data.gouv.fr en répondant à notre enquête annuelle ❤️ République Française Se connecter S&#39;enregistrer Rech"
+      "evidence_url": "https://www.data.gouv.fr/pages/legal/licences",
+      "evidence_excerpt": "Les licences applicables aux « informations publiques » : Licence établie par le Gouvernement identifiant SPDX Licence Ouverte version 2.0 etalab-2.0 Licence avec obligation de partage à l’identique identifiant SPDX ODC Open Datab"
      },
-     "evidence_url": "https://www.data.gouv.fr/",
-     "evidence_title": "data.gouv.fr : Plateforme ouverte des données publiques françaises",
+     "evidence_url": "https://www.data.gouv.fr/pages/legal/licences",
+     "evidence_title": "Licences",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "data.gouv.fr : Plateforme ouverte des données publiques françaises Aidez nous à améliorer data.gouv.fr en répondant à notre enquête annuelle ❤️ République Française Se connecter S&#39;enregistrer Rech",
+     "evidence_excerpt": "Les licences applicables aux « informations publiques » : Licence établie par le Gouvernement identifiant SPDX Licence Ouverte version 2.0 etalab-2.0 Licence avec obligation de partage à l’identique identifiant SPDX ODC Open Datab",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
@@ -183402,11 +183580,11 @@
      "cost": "unknown",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "cost_ar": "غير محقق",
      "country_ar": "عالمي",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "card_required": "unknown",
      "tier_kind": "unknown",
@@ -183422,29 +183600,29 @@
      ],
      "added": "2026-12-31",
      "id": "DATA-0017",
-     "review_level": "unchecked",
+     "review_level": "link_checked",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
-      "evidence_url": "https://data.gov.in/",
-      "evidence_excerpt": "Home | Open Government Data (OGD) Platform India :root { --blue: #007bff; --indigo: #6610f2; --purple: #6f42c1; --pink: #e83e8c; --red: #dc3545; --orange: #fd7e14; --yellow: #ffc107; --green: #28a745;"
+      "evidence_url": "https://www.data.gov.in/",
+      "evidence_excerpt": "Open Government Data Platform (OGD) India is a single-point of access to Datasets/Apps in open format published by Ministries/Departments. Details of Events, Visualizations, Blogs, infographs."
      },
-     "evidence_url": "https://data.gov.in/",
+     "evidence_url": "https://www.data.gov.in/",
      "evidence_title": "Home | Open Government Data (OGD) Platform India",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Home | Open Government Data (OGD) Platform India :root { --blue: #007bff; --indigo: #6610f2; --purple: #6f42c1; --pink: #e83e8c; --red: #dc3545; --orange: #fd7e14; --yellow: #ffc107; --green: #28a745;",
+     "evidence_excerpt": "Open Government Data Platform (OGD) India is a single-point of access to Datasets/Apps in open format published by Ministries/Departments. Details of Events, Visualizations, Blogs, infographs.",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 26,
+       "earned": 23,
        "weight": 30,
        "state": "scored"
       },
@@ -183505,11 +183683,11 @@
      "cost": "unknown",
      "checked": "2026-12-31",
      "link": "works",
-     "tier": "verified",
+     "tier": "checked",
      "cost_ar": "غير محقق",
      "country_ar": "عالمي",
      "lang_ar": "الإنجليزية",
-     "tier_ar": "متحقق في المكتبة",
+     "tier_ar": "مصدر لم يُتحقق بعد",
      "status3": "works",
      "card_required": "unknown",
      "tier_kind": "unknown",
@@ -183525,29 +183703,29 @@
      ],
      "added": "2026-12-31",
      "id": "DATA-0018",
-     "review_level": "unchecked",
+     "review_level": "link_checked",
      "license_reuse": "غير محقق",
      "reviewed_at": "2026-12-31",
      "review_checks": {
       "source_opened": true,
       "number_matched": true,
       "evidence_url": "https://data.unhabitat.org/",
-      "evidence_excerpt": "Urban Indicators Database --> -->"
+      "evidence_excerpt": "Explore, visualize, compare and download urban indicators data"
      },
      "evidence_url": "https://data.unhabitat.org/",
      "evidence_title": "Urban Indicators Database",
      "evidence_http": 200,
      "evidence_checked": "2026-12-31",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Urban Indicators Database --> -->",
+     "evidence_excerpt": "Explore, visualize, compare and download urban indicators data",
      "evidence_by": "browser-agent",
-     "evidence_browser": true,
+     "evidence_browser": false,
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
      "score_parts": {
       "reliability": {
-       "earned": 26,
+       "earned": 23,
        "weight": 30,
        "state": "scored"
       },

@@ -11,6 +11,7 @@
 """
 import json
 import os
+import re
 import sys
 
 from PIL import Image, ImageDraw, ImageFont
@@ -68,6 +69,52 @@ def center_lat(d, y, text, f, fill, x0=0, x1=W):
     d.text(((x0 + x1 - w) / 2, y), text, font=f, fill=fill)
 
 
+
+# (١ يناير ٢٠٢٧) main: تصنيفات زي «HTML وCSS» و«Python» و«قواعد البيانات وSQL» كانت
+# بتطلع مربعات فاضية (□□□□). السبب إن خط Raqm العربي مالوش جليف لاتيني، والعكس
+# صحيح لخط NotoSans. الحل مش تعريب الأسماء (الأسماء في الداتا تفضل زي ما هي) —
+# الحل نرسم كل مقطع بخطه: العربي بخط عربي واللاتيني بخط لاتيني، وبنمشي من اليمين
+# للشمال لأن سطر الشرائح عربي.
+ARABIC_RANGE = re.compile(r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]')
+
+
+def _runs(text):
+    out, cur, kind = [], '', None
+    for ch in text:
+        k = 'ar' if ARABIC_RANGE.match(ch) else ('sp' if ch == ' ' else 'lat')
+        if k != kind and cur:
+            out.append((kind, cur))
+            cur = ''
+        kind = k
+        cur += ch
+    if cur:
+        out.append((kind, cur))
+    return out
+
+
+def _run_w(d, text, kind, size):
+    f = f_ar(size) if kind == 'ar' else f_lat(size)
+    kw = {'direction': 'rtl', 'language': 'ar'} if kind == 'ar' else {}
+    return d.textbbox((0, 0), text, font=f, **kw)[2], f
+
+
+def center_mixed(d, y, text, size, fill, x0=0, x1=W):
+    """يرسم نص مختلط (عربي + لاتيني) في المنتصف، كل مقطع بخطه، بترتيب RTL."""
+    parts = _runs(text)
+    if not parts:
+        return
+    widths = []
+    for kind, chunk in parts:
+        w, f = _run_w(d, chunk, kind, size)
+        widths.append((kind, chunk, w, f))
+    total = sum(w for _, _, w, _ in widths)
+    x = (x0 + x1 + total) / 2          # نبدأ من اليمين وننقص
+    for kind, chunk, w, f in widths:
+        x -= w
+        kw = {'direction': 'rtl', 'language': 'ar'} if kind == 'ar' else {}
+        d.text((x, y), chunk, font=f, fill=fill, **kw)
+
+
 def main():
     slug = sys.argv[1] if len(sys.argv) > 1 else 'templates'
     out = sys.argv[2] if len(sys.argv) > 2 else 'fb/section-%s.png' % slug
@@ -108,7 +155,7 @@ def main():
     center_ar(d, 158, 'للذكاء الاصطناعي', f_ar(32), WHITE)
     d.line([(120, 226), (W - 120, 226)], fill=GOLD, width=2)
 
-    center_ar(d, 258, sec.get('title') or '', f_ar(54), GOLD)
+    center_mixed(d, 258, sec.get('title') or '', 54, GOLD)
     # «·» مش موجود في خط العربي، بيطلع مربع. الفاصلة العربية آمنة.
     center_ar(d, 348, '%s موردًا، %s تصنيفات' % (ar_num(total), ar_num(len(subs))), f_ar(38), WHITE)
 
@@ -120,6 +167,14 @@ def main():
         center_lat(d, box[1] + 30, ar_num(num), f_ar(68), col, cx0, cx1)
         center_ar(d, box[1] + 112, label, f_ar(28), WHITE, cx0, cx1)
 
+    # (١ يناير ٢٠٢٧) حارس: أي نص فيه حروف لاتينية لازم يترسم بالرسم المختلط
+    # (عربي بخطه + لاتيني بخطه). عيب «□□□□» مكانش بيتشاف غير بالعين، والبوابة
+    # أرخص من العين — فبنطبع تحذير بكل نص فيه لاتيني قبل الرسم.
+    latin_texts = [t for t in (subs + [sec.get('title') or ''])
+                   if any('a' <= c.lower() <= 'z' for c in t)]
+    if latin_texts:
+        print('تحذير: نصوص فيها لاتيني — بترسم بالرسم المختلط (خط عربي + خط لاتيني): %s'
+              % ' · '.join(latin_texts))
     center_ar(d, 636, 'التصنيفات', f_ar(32), MUTED)
     y = 692
     for i in range(0, len(subs), 2):
@@ -129,7 +184,7 @@ def main():
             x1 = 990 - j * 470
             x0 = x1 - 430
             d.rounded_rectangle([x0, y, x1, y + 62], radius=16, fill=(30, 48, 80), outline=GOLD, width=2)
-            center_ar(d, y + 14, name, f_ar(27), WHITE, x0, x1)
+            center_mixed(d, y + 14, name, 27, WHITE, x0, x1)
         y += 76
 
     d.line([(120, 1176), (W - 120, 1176)], fill=GOLD, width=2)
