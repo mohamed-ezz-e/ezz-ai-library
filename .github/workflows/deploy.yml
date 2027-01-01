@@ -44,6 +44,8 @@ jobs:
         run: python3 tools/check_publish.py
       - name: بوابة الهيكس الخام
         run: python3 tools/check_css_hex.py
+      - name: بوابة الروابط الرسمية — ممنوع رابط قديم
+        run: python3 tools/check_social_links.py
       - name: بوابة الكانونيكال
         run: bash tools/check_canonical.sh
       - name: بوابة قواعد التباين الليلي
