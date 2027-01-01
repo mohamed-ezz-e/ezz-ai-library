@@ -1131,16 +1131,29 @@
    "published_at": "2027-01-01T08:51:47Z",
    "tiktok_state": "skipped",
    "fb_backfill": true,
-   "fb_state": "pending",
+   "fb_state": "failed",
    "fb_backfill_note": "(١ يناير ٢٠٢٧، main) التهنئة ما اتبعتتش لفيسبوك خالص — الزاب كان واقف. الاستثناء الوحيد المسموح للنشر بأثر رجعي.",
-   "fb_claim_at": "2027-01-01T09:38:52Z",
-   "fb_claim_run": "53120395834",
+   "fb_claim_at": "2027-01-01T11:19:49Z",
+   "fb_claim_run": "53130968940",
    "tiktok_video": "media/tiktok/ezz-ny2027-2027-01-01.mp4",
    "tiktok_caption": "media/tiktok/ezz-ny2027-2027-01-01.caption.txt",
    "youtube_video": "media/tiktok/ezz-ny2027-2027-01-01.mp4",
    "youtube_title": "تهنئة رأس السنة ٢٠٢٧",
    "youtube_description": "كل عام وانتم بخير\nسنة 2027 تبدأ ومعانا نفس الشغف: نوصّل المعرفة لكل حد.\nمع تحيات فريق مكتبة عز للذكاء الاصطناعي",
-   "youtube_state": "staged"
+   "youtube_state": "staged",
+   "fb_diag": {
+    "accounts_call": "ok",
+    "pages": 1,
+    "page_found": false,
+    "page_ids": [
+     "1478003895401790"
+    ],
+    "page_names": [
+     "مكتبة عز للذكاء الاصطناعى"
+    ],
+    "at": "2027-01-01T11:19:49Z"
+   },
+   "fb_error": "facebook 61597504927658/photos failed: HTTP 403 · error code 200 · {\"error\":{\"message\":\"(#200) This app is not allowed to publish to other users' timelines.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AW4YLI1cAnxSwHps37DLrqJ\"}}"
   }
  ],
  "retired_guids": [
