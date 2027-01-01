@@ -168,11 +168,18 @@ def page_token(token):
         out = _graph(token, 'me/accounts', {'fields': 'id,name,access_token'})
     except SystemExit as e:
         print('me/accounts failed: %s' % e)
-        return token, False, ''
-    for page in out.get('data', []) or []:
+        return token, False, '', {'accounts_call': 'failed', 'error': str(e)[:160]}
+    data = out.get('data', []) or []
+    for page in data:
         if str(page.get('id')) == str(PAGE_ID) and page.get('access_token'):
-            return page['access_token'], True, page.get('name') or ''
-    return token, False, ''
+            return page['access_token'], True, page.get('name') or '', {
+                'accounts_call': 'ok', 'pages': len(data), 'page_found': True}
+    # تشخيص بلا أسرار: عدد الصفحات اللي التوكن شايفها وأسماؤها (مفيش توكنات).
+    return token, False, '', {
+        'accounts_call': 'ok', 'pages': len(data),
+        'page_found': False,
+        'page_ids': [str(x.get('id')) for x in data][:10],
+        'page_names': [(x.get('name') or '')[:40] for x in data][:10]}
 
 
 def message_for(slot):
@@ -322,11 +329,12 @@ def main(argv):
                   % type(e).__name__)
 
     if not dry:
-        token, is_page, page_name = page_token(token)
+        token, is_page, page_name, diag = page_token(token)
         print('page token: %s%s' % ('yes' if is_page else 'no (falling back to the supplied token)',
                                     (' · ' + page_name) if page_name else ''))
+        slot['fb_diag'] = dict(diag, at=now.strftime('%Y-%m-%dT%H:%M:%SZ'))
         if not is_page:
-            _log({'event': 'fb_no_page_token', 'guid': slot.get('guid')})
+            _log({'event': 'fb_no_page_token', 'guid': slot.get('guid'), 'diag': diag})
 
     message = message_for(slot)
     if not message:
