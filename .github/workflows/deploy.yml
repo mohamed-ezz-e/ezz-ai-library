@@ -131,9 +131,6 @@ jobs:
           echo "::error::بعد ٥ دقايق اللايف لسه مش على $want (آخر بصمة: $live)"
           exit 1
 
-      - name: Gate — the assistant functions must be live
-        run: python3 tools/check_api_live.py
-
       - name: بوابة تعرية /data/ — كل مسار مسموح ٢٠٠ وكل ملف داخلي ٤٠٤
         run: python3 tools/check_data_public.py
 
@@ -144,3 +141,5 @@ jobs:
           python3 tools/gen_dublin_core.py . --check
           python3 tools/gen_library_export.py . --check
 
+      - name: Gate — the assistant functions must be live
+        run: python3 tools/check_api_live.py
