@@ -936,7 +936,15 @@
    "fb_state": "failed",
    "fb_claim_at": "2027-01-01T10:01:23Z",
    "fb_claim_run": "53122681926",
-   "fb_error": "facebook 61597504927658/photos failed: HTTP 403 · error code 200 · {\"error\":{\"message\":\"(#200) This app is not allowed to publish to other users' timelines.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"A7XuLDy5ANSa5wFCCirCJ1R\"}}"
+   "fb_error": "facebook 61597504927658/photos failed: HTTP 403 · error code 200 · {\"error\":{\"message\":\"(#200) This app is not allowed to publish to other users' timelines.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"A7XuLDy5ANSa5wFCCirCJ1R\"}}",
+   "telegram_state": "published",
+   "telegram_claim_at": "2027-01-01T10:04:43Z",
+   "telegram_sent_at": "2027-01-01T10:04:43Z",
+   "telegram_message_id": 158,
+   "telegram_chat": "@Ezz_library",
+   "telegram_text_message_ids": [
+    159
+   ]
   },
   {
    "guid": "ezz-1600-2027-01-01",
