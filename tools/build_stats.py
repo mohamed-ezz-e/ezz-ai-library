@@ -210,6 +210,15 @@ def main(root):
                        "فمش داخلين في أي نسبة روابط. "
                        "link_* = على السجلات اللي ليها رابط خارجي · *_badges = على كل السجلات."
                        % (len(url_recs), len(cat_recs), len(cat_recs) - len(url_recs))),
+        # (١ يناير ٢٠٢٧، main) قاعدة النسبة: كل سجل فيه أي استخدام مجاني بيتحسب
+        # مجاني — free + free_partial + conditional، والـunknown محسوب مجاني
+        # مؤقتًا لحد ما يخلص طابوره. الوصف على السجل بيفضل زي ما هو؛ اللي
+        # بيتغيّر هو الحساب بس. المدفوع اللي بلا خطة مجانية بيتشال من الفهرس.
+        "free_share": (100 if len(cat_recs) and (len(cat_recs) - cost.get('paid', 0)) == len(cat_recs)
+                       else int(100.0 * (len(cat_recs) - cost.get('paid', 0)) / len(cat_recs)) if cat_recs else 0),
+        "free_share_basis": ("نسبة المجاني = (كل السجلات − المدفوع اللي بلا خطة مجانية) ÷ كل السجلات. "
+                             "«مجاني بحدود/بشروط/جزئيًا» و«غير محدد» محسوبين مجانيين: الأولين فيهم استخدام "
+                             "مجاني فعلًا، والتالت لسه في طابور التحقق."),
         "cost_free": cost.get('free', 0),
         "cost_free_partial": cost.get('free_partial', 0),
         "cost_paid": cost.get('paid', 0),

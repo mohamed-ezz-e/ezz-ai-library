@@ -52,9 +52,12 @@ def build():
         (ar(cat['link_works']), 'رابطًا يعمل من %s قياسًا' % ar(cat.get('links_measured', cat['link_works']))),
         # (٣١ ديسمبر، main) النسبة جانب العدد، محسوبة من cost_free/records —
         # مفيش رقم مكتوب بالإيد. لو المقام صفر بنكتب العدد بلا نسبة.
-        (ar(cat['cost_free']) + (' (%s٪)' % ar(int(round(cat['cost_free'] * 100.0 / cat['records'])))
-                                 if cat.get('records') else ''),
-         'سجلًا مجاني بالكامل'),
+        # (١ يناير ٢٠٢٧، main) العدد فضل عدد «مجاني بالكامل» زي ما هو؛ النسبة
+        # بقت من `free_share` في stats — قاعدة حساب واحدة تشمل اللي فيه أي
+        # استخدام مجاني واللي لسه غير محدد، من غير ما نغيّر وصف أي سجل.
+        (ar(cat['cost_free']) + (' (%s٪)' % ar(int(cat.get('free_share') or 0)))
+         if cat.get('records') else '',
+         'سجلًا مجاني بالكامل — ونسبة المجاني في الفهرس %s٪' % ar(int(cat.get('free_share') or 0))),
         (ar(pulse.get('added_7d', 0)), 'سجلًا جديدًا في آخر ٧ أيام'),
     ]
     stats_html = '\n'.join(

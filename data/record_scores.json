@@ -54,13 +54,13 @@
    "weight": 5
   }
  ],
- "records": 1518,
- "scored": 1516,
+ "records": 1506,
+ "scored": 1504,
  "unscored": 2,
  "bands": {
-  "90-100": 861,
+  "90-100": 850,
   "75-89": 549,
-  "60-74": 105,
+  "60-74": 104,
   "0-59": 1
  },
  "max_possible_measured": 70,
@@ -8586,67 +8586,7 @@
    ]
   },
   {
-   "id": "GRAD-0005",
-   "score": 100,
-   "points": 5,
-   "possible": 5,
-   "measured": [
-    "license"
-   ],
-   "not_measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "mobile",
-    "practical",
-    "privacy",
-    "reliability",
-    "usability"
-   ]
-  },
-  {
-   "id": "GRAD-0006",
-   "score": 100,
-   "points": 5,
-   "possible": 5,
-   "measured": [
-    "license"
-   ],
-   "not_measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "mobile",
-    "practical",
-    "privacy",
-    "reliability",
-    "usability"
-   ]
-  },
-  {
    "id": "GRAD-0007",
-   "score": 100,
-   "points": 5,
-   "possible": 5,
-   "measured": [
-    "license"
-   ],
-   "not_measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "mobile",
-    "practical",
-    "privacy",
-    "reliability",
-    "usability"
-   ]
-  },
-  {
-   "id": "GRAD-0008",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -9147,26 +9087,6 @@
   },
   {
    "id": "HLTH-0005",
-   "score": 100,
-   "points": 5,
-   "possible": 5,
-   "measured": [
-    "license"
-   ],
-   "not_measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "mobile",
-    "practical",
-    "privacy",
-    "reliability",
-    "usability"
-   ]
-  },
-  {
-   "id": "HLTH-0006",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -9986,26 +9906,6 @@
    ]
   },
   {
-   "id": "LANG-0033",
-   "score": 100,
-   "points": 5,
-   "possible": 5,
-   "measured": [
-    "license"
-   ],
-   "not_measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "mobile",
-    "practical",
-    "privacy",
-    "reliability",
-    "usability"
-   ]
-  },
-  {
    "id": "LANG-0034",
    "score": 100,
    "points": 5,
@@ -10047,26 +9947,6 @@
   },
   {
    "id": "LANG-0036",
-   "score": 100,
-   "points": 5,
-   "possible": 5,
-   "measured": [
-    "license"
-   ],
-   "not_measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "mobile",
-    "practical",
-    "privacy",
-    "reliability",
-    "usability"
-   ]
-  },
-  {
-   "id": "LANG-0037",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -13046,26 +12926,6 @@
    ]
   },
   {
-   "id": "SEC-0002",
-   "score": 100,
-   "points": 5,
-   "possible": 5,
-   "measured": [
-    "license"
-   ],
-   "not_measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "mobile",
-    "practical",
-    "privacy",
-    "reliability",
-    "usability"
-   ]
-  },
-  {
    "id": "SEC-0003",
    "score": 100,
    "points": 5,
@@ -13147,26 +13007,6 @@
   },
   {
    "id": "SEC-0007",
-   "score": 100,
-   "points": 5,
-   "possible": 5,
-   "measured": [
-    "license"
-   ],
-   "not_measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "mobile",
-    "practical",
-    "privacy",
-    "reliability",
-    "usability"
-   ]
-  },
-  {
-   "id": "SEC-0008",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -13926,26 +13766,6 @@
    ]
   },
   {
-   "id": "STAT-0005",
-   "score": 100,
-   "points": 5,
-   "possible": 5,
-   "measured": [
-    "license"
-   ],
-   "not_measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "mobile",
-    "practical",
-    "privacy",
-    "reliability",
-    "usability"
-   ]
-  },
-  {
    "id": "STAT-0006",
    "score": 100,
    "points": 5,
@@ -14406,26 +14226,6 @@
    ]
   },
   {
-   "id": "TRAV-0006",
-   "score": 100,
-   "points": 5,
-   "possible": 5,
-   "measured": [
-    "license"
-   ],
-   "not_measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "mobile",
-    "practical",
-    "privacy",
-    "reliability",
-    "usability"
-   ]
-  },
-  {
    "id": "TRAV-0007",
    "score": 100,
    "points": 5,
@@ -14827,26 +14627,6 @@
   },
   {
    "id": "UNI-0007",
-   "score": 100,
-   "points": 5,
-   "possible": 5,
-   "measured": [
-    "license"
-   ],
-   "not_measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "mobile",
-    "practical",
-    "privacy",
-    "reliability",
-    "usability"
-   ]
-  },
-  {
-   "id": "UNI-0008",
    "score": 100,
    "points": 5,
    "possible": 5,
@@ -30327,26 +30107,6 @@
   },
   {
    "id": "BOOK-0010",
-   "score": 68,
-   "points": 44,
-   "possible": 65,
-   "measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "reliability"
-   ],
-   "not_measured": [
-    "license",
-    "mobile",
-    "practical",
-    "privacy",
-    "usability"
-   ]
-  },
-  {
-   "id": "EARN-0036",
    "score": 68,
    "points": 44,
    "possible": 65,

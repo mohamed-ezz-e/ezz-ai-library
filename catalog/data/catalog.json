@@ -5,9 +5,9 @@
   "version": "1.0",
   "built": "2027-01-01",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-  "total": 1518,
+  "total": 1506,
   "verified": 50,
-  "checked": 144,
+  "checked": 142,
   "sections_live": 34,
   "sections_partial": 0,
   "sections_empty": 0,
@@ -281,7 +281,7 @@
    }
   ],
   "shallow": 77,
-  "no_evidence": 1391
+  "no_evidence": 1379
  },
  "sections": [
   {
@@ -329,14 +329,14 @@
    "chapters": [
     6
    ],
-   "count": 23,
+   "count": 21,
    "verified": 0,
    "checked": 2,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 3,
-   "no_evidence": 20
+   "no_evidence": 18
   },
   {
    "n": 4,
@@ -365,14 +365,14 @@
    "chapters": [
     8
    ],
-   "count": 20,
+   "count": 19,
    "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 0,
-   "no_evidence": 20
+   "no_evidence": 19
   },
   {
    "n": 6,
@@ -383,14 +383,14 @@
    "chapters": [
     9
    ],
-   "count": 20,
+   "count": 17,
    "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 0,
-   "no_evidence": 20
+   "no_evidence": 17
   },
   {
    "n": 7,
@@ -565,14 +565,14 @@
    "chapters": [
     20
    ],
-   "count": 79,
+   "count": 77,
    "verified": 2,
-   "checked": 9,
+   "checked": 7,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 0,
-   "no_evidence": 77
+   "no_evidence": 75
   },
   {
    "n": 17,
@@ -601,14 +601,14 @@
    "chapters": [
     22
    ],
-   "count": 21,
+   "count": 20,
    "verified": 1,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 0,
-   "no_evidence": 20
+   "no_evidence": 19
   },
   {
    "n": 19,
@@ -656,14 +656,14 @@
    "chapters": [
     25
    ],
-   "count": 23,
+   "count": 22,
    "verified": 2,
    "checked": 1,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 0,
-   "no_evidence": 21
+   "no_evidence": 20
   },
   {
    "n": 22,
@@ -688,14 +688,14 @@
    "title": "السفر والهجرة والدراسة بالخارج والاعتراف بالمؤهلات",
    "desc": "السفر والهجرة والدراسة بالخارج والاعتراف بالمؤهلات: تأشيرات رسمية وتقييم شهادات.",
    "chapters": [],
-   "count": 20,
+   "count": 19,
    "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 0,
-   "no_evidence": 20
+   "no_evidence": 19
   },
   {
    "n": 24,
@@ -736,14 +736,14 @@
    "title": "طرق الربح من الإنترنت",
    "desc": "طرق حقيقية للربح من الإنترنت: منصات عمل حر وبيع معرفة ومحتوى ووظائف عن بُعد، بشرح إزاي كل طريقة بتشتغل وروابط متحقَّقة — بلا وعود أرباح.",
    "chapters": [],
-   "count": 43,
+   "count": 42,
    "verified": 0,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 0,
-   "no_evidence": 43
+   "no_evidence": 42
   },
   {
    "n": 27,
@@ -2268,14 +2268,16 @@
    "country": "global",
    "lang": "en",
    "type": "أداة",
-   "cost": "paid",
+   "cost": "free",
    "checked": "2027-01-01",
    "link": "carried",
    "tier": "verified",
    "en": "Copy.ai",
    "id": "AI-0019",
    "secn": 1,
-   "cost_ar": "مدفوع",
+   "cost_ar": "مجاني",
+   "cost_source": "https://www.copy.ai/pricing",
+   "cost_checked": "2027-01-01",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -2298,7 +2300,7 @@
    "evidence_status": "200",
    "cost_class": "paid",
    "cost_class_evidence": null,
-   "cost_evidence": null,
+   "cost_evidence": "«Try for free» على صفحة الأسعار؛ الخطط المدفوعة تبدأ من $29/شهر.",
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
@@ -8569,14 +8571,16 @@
    "desc": "برامج تطبيقية مدفوعة",
    "country": "global",
    "type": "أداة",
-   "cost": "paid",
+   "cost": "free",
    "checked": "2027-01-01",
    "link": "ok",
    "title": "Learn the Latest Tech Skills; Advance Your Career | Udacity",
    "tier": "checked",
    "id": "AI-0098",
    "secn": 1,
-   "cost_ar": "مدفوع",
+   "cost_ar": "مجاني",
+   "cost_source": "https://www.udacity.com/pricing",
+   "cost_checked": "2027-01-01",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "غير محدد",
    "tier_ar": "مصدر لم يُتحقق بعد",
@@ -8598,7 +8602,7 @@
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "paid",
    "cost_class_evidence": null,
-   "cost_evidence": null,
+   "cost_evidence": "«Free programs — Start building AI skills for free» على صفحة الأسعار.",
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "evidence_checked": "2026-12-27",
    "evidence_url": "https://web.archive.org/web/20261223072439/https://www.udacity.com/",
@@ -16674,14 +16678,16 @@
    "desc": "اشتراك مدفوع",
    "country": "global",
    "type": "منصة تقنية",
-   "cost": "paid",
+   "cost": "free",
    "checked": "2027-01-01",
    "link": "ok",
    "title": "Tech & IT Learning Platform for Teams | Pluralsight",
    "tier": "checked",
    "id": "DEV-0098",
    "secn": 2,
-   "cost_ar": "مدفوع",
+   "cost_ar": "مجاني",
+   "cost_source": "https://www.pluralsight.com/pricing",
+   "cost_checked": "2027-01-01",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "غير محدد",
    "tier_ar": "مصدر لم يُتحقق بعد",
@@ -16703,7 +16709,7 @@
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "paid",
    "cost_class_evidence": null,
-   "cost_evidence": null,
+   "cost_evidence": "«Try for free» على صفحة الأسعار — استخدام مجاني قبل الاشتراك.",
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
@@ -16814,100 +16820,6 @@
     },
     "free": {
      "earned": 20,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل"
-   ],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "sec": "SEC",
-   "sub": "مصادر القسم",
-   "name": "ISC2 CC",
-   "url": "https://www.isc2.org/certifications/cc",
-   "desc": "شهادة CC من ISC2 للمبتدئين: تعليم أساسيات الأمن السيبراني ومبادئه ثم اختبار يمنح شهادة معترفًا بها عالميًا؛ التسجيل والاختبار برسوم.",
-   "country": "global",
-   "type": "تدريب أمني",
-   "cost": "paid",
-   "accr": "ISC2 — معتمد من ANAB وفق ISO/IEC 17024",
-   "terms": "مستوى مبتدئ، ولا خبرة عمل مطلوبة؛ التسجيل للاختبار عبر حساب ISC2",
-   "checked": "2027-01-01",
-   "link": "works",
-   "title": "CC Certified in Cybersecurity Certification | ISC2",
-   "tier": "verified",
-   "notes": "الاختبار برسوم تُعرض عند التسجيل ولم تُنشر على الصفحة المفحوصة.",
-   "id": "SEC-0002",
-   "secn": 3,
-   "cost_ar": "مدفوع",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "غير محدد",
-   "tier_ar": "رابط شغال",
-   "status3": "works",
-   "tags": [
-    "مصادر القسم",
-    "تدريب أمني",
-    "مدفوع"
-   ],
-   "added": "2026-12-15",
-   "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-   "alt_free": {
-    "n": "تراي هاك مي",
-    "u": "https://tryhackme.com",
-    "eid": "DEV-0039",
-    "kind": "cert"
-   },
-   "source_url": "https://www.isc2.org/certifications/cc",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "evidence_checked": "2026-12-31",
-   "evidence_url": "https://web.archive.org/web/20261223081231/https://www.isc2.org/Certifications/CC",
-   "evidence_date": "2026-12-23",
-   "evidence_status": "200",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 20,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
      "weight": 20,
      "state": "scored"
     },
@@ -17351,99 +17263,6 @@
     },
     "content": {
      "earned": 20,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل"
-   ],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "sec": "SEC",
-   "sub": "مصادر القسم",
-   "name": "OffSec",
-   "url": "https://www.offsec.com/",
-   "desc": "تدريب وشهادات OffSec المتقدمة في اختبار الاختراق والأمن الهجومي (مثل OSCP)، بأسعار بالدولار على الموقع وخصومات موسمية.",
-   "country": "global",
-   "type": "تدريب أمني",
-   "cost": "paid",
-   "accr": "OffSec — شهادات مثل OSCP",
-   "checked": "2027-01-01",
-   "link": "works",
-   "title": "Cybersecurity Skills That Matter",
-   "tier": "verified",
-   "notes": "أسعار الاشتراك معروضة بالدولار (Learn One 2,199 دولارًا سنويًا بعد خصم عند الفحص).",
-   "id": "SEC-0008",
-   "secn": 3,
-   "cost_ar": "مدفوع",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "غير محدد",
-   "tier_ar": "رابط شغال",
-   "status3": "works",
-   "tags": [
-    "مصادر القسم",
-    "تدريب أمني",
-    "مدفوع"
-   ],
-   "added": "2026-12-15",
-   "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-   "alt_free": {
-    "n": "تراي هاك مي",
-    "u": "https://tryhackme.com",
-    "eid": "DEV-0039",
-    "kind": "cert"
-   },
-   "source_url": "https://www.offsec.com/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "evidence_checked": "2026-12-31",
-   "evidence_url": "https://web.archive.org/web/20261217130826/https://www.offsec.com/",
-   "evidence_date": "2026-12-17",
-   "evidence_status": "200",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 16,
      "weight": 20,
      "state": "scored"
     },
@@ -29341,97 +29160,6 @@
   {
    "sec": "UNI",
    "sub": "مصادر القسم",
-   "name": "AUC",
-   "url": "https://www.aucegypt.edu/",
-   "desc": "الجامعة الأمريكية بالقاهرة: جامعة خاصة معتمدة أمريكيًا في القاهرة، تقدم برامج بكالوريوس ودراسات عليا باللغة الإنجليزية.",
-   "country": "global",
-   "type": "جامعة / برنامج",
-   "cost": "paid",
-   "accr": "الجامعة الأمريكية بالقاهرة — معتمدة أمريكيًا",
-   "checked": "2027-01-01",
-   "link": "works",
-   "title": "The American University in Cairo | The American University in Cairo",
-   "tier": "verified",
-   "notes": "جامعة خاصة برسوم؛ المبالغ على صفحات البرامج.",
-   "id": "UNI-0008",
-   "secn": 5,
-   "cost_ar": "مدفوع",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "غير محدد",
-   "tier_ar": "رابط شغال",
-   "provider": "AUC",
-   "status3": "works",
-   "tags": [
-    "مصادر القسم",
-    "جامعة / برنامج",
-    "مدفوع"
-   ],
-   "added": "2026-12-15",
-   "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-   "alt_free": {
-    "n": "إد إكس",
-    "u": "https://www.edx.org",
-    "eid": "MGT-0003"
-   },
-   "source_url": "https://www.aucegypt.edu/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": 61,
-   "grade_ar": "مقبول",
-   "score_parts": {
-    "reliability": {
-     "earned": 20,
-     "weight": 30,
-     "state": "scored"
-    },
-    "content": {
-     "earned": 16,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "computed",
-   "score_missing": [],
-   "evidence_checked": "2027-01-01",
-   "evidence_url": "https://web.archive.org/web/20261218193808/https://www.aucegypt.edu/",
-   "evidence_date": "2026-12-18",
-   "evidence_status": "200",
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "sec": "UNI",
-   "sub": "مصادر القسم",
    "name": "AAST",
    "url": "https://www.aast.edu/",
    "desc": "الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري: الكليات والبرامج الأكاديمية والقبول، والدراسة البحرية، وخدمات التدريب والاستشارات.",
@@ -30759,195 +30487,6 @@
    "evidence_checked": "2027-01-01",
    "evidence_url": "https://web.archive.org/web/20261220164400/https://www.aacsb.edu/",
    "evidence_date": "2026-12-20",
-   "evidence_status": "200",
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "sec": "GRAD",
-   "sub": "مصادر القسم",
-   "name": "HBS Online",
-   "url": "https://online.hbs.edu/",
-   "desc": "برامج هارفارد لإدارة الأعمال أونلاين: دورات وشهادات في القيادة والإدارة والتحليلات بأسعار معلنة، منفصلة عن الدرجات الجامعية.",
-   "country": "global",
-   "type": "برنامج دراسات عليا",
-   "cost": "paid",
-   "accr": "كلية هارفارد للأعمال — شهادات إتمام لا درجة أكاديمية",
-   "checked": "2027-01-01",
-   "link": "works",
-   "title": "Harvard Business School Online",
-   "tier": "verified",
-   "notes": "الأسعار معروضة بالدولار عند الفحص (1,949 دولارًا للبرنامج، و489 لبرنامج قصير).",
-   "also": [
-    "MGT"
-   ],
-   "id": "GRAD-0005",
-   "secn": 6,
-   "cost_ar": "مدفوع",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "غير محدد",
-   "tier_ar": "رابط شغال",
-   "provider": "HBS Online",
-   "status3": "works",
-   "tags": [
-    "مصادر القسم",
-    "برنامج دراسات عليا",
-    "مدفوع"
-   ],
-   "added": "2026-12-15",
-   "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-   "alt_free": {
-    "n": "أوبن ليرن",
-    "u": "https://www.open.edu/openlearn/",
-    "eid": "MGT-0004"
-   },
-   "source_url": "https://online.hbs.edu/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 20,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل"
-   ],
-   "evidence_checked": "2027-01-01",
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "sec": "GRAD",
-   "sub": "مصادر القسم",
-   "name": "IMD",
-   "url": "https://www.imd.org/",
-   "desc": "كلية IMD السويسرية: برامج تعليم تنفيذي وقيادة وMBA، مع دورات قصيرة وطويلة للمديرين والشركات.",
-   "country": "global",
-   "type": "برنامج دراسات عليا",
-   "cost": "paid",
-   "accr": "IMD — تعليم تنفيذي",
-   "checked": "2027-01-01",
-   "link": "works",
-   "title": "IMD Business School for Management and Leadership Courses",
-   "tier": "verified",
-   "notes": "برامج تنفيذية بشهادات؛ الأسعار على صفحة كل برنامج.",
-   "also": [
-    "MGT"
-   ],
-   "id": "GRAD-0006",
-   "secn": 6,
-   "cost_ar": "مدفوع",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "غير محدد",
-   "tier_ar": "رابط شغال",
-   "provider": "IMD",
-   "status3": "works",
-   "tags": [
-    "مصادر القسم",
-    "برنامج دراسات عليا",
-    "مدفوع"
-   ],
-   "added": "2026-12-15",
-   "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-   "alt_free": {
-    "n": "أوبن ليرن",
-    "u": "https://www.open.edu/openlearn/",
-    "eid": "MGT-0004"
-   },
-   "source_url": "https://www.imd.org/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 16,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل"
-   ],
-   "evidence_checked": "2027-01-01",
-   "evidence_url": "https://web.archive.org/web/20261221062510/https://www.imd.org/",
-   "evidence_date": "2026-12-21",
    "evidence_status": "200",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt"
@@ -46692,7 +46231,7 @@
    "desc": "LSEG Workspace: منصة بيانات مالية وأخبار سوق وتحليلات في مكان واحد بالاشتراك، مع أدوات ذكاء اصطناعي للتحليل.",
    "country": "global",
    "type": "مصدر اقتصادي",
-   "cost": "paid",
+   "cost": "free",
    "accr": "LSEG (بورصة لندن للأوراق المالية)",
    "checked": "2027-01-01",
    "link": "works",
@@ -46701,7 +46240,9 @@
    "notes": "منصة بيانات مالية بالاشتراك؛ التسعير عند الطلب.",
    "id": "FIN-0007",
    "secn": 14,
-   "cost_ar": "مدفوع",
+   "cost_ar": "مجاني",
+   "cost_source": "https://www.lseg.com/en/data-analytics/products/workspace",
+   "cost_checked": "2027-01-01",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "غير محدد",
    "tier_ar": "رابط شغال",
@@ -46720,7 +46261,7 @@
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "paid",
    "cost_class_evidence": null,
-   "cost_evidence": null,
+   "cost_evidence": "«explore available trial and online purchase options» — فيه تجربة واستخدام قبل الشراء.",
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
@@ -50450,14 +49991,16 @@
    "desc": "متجر باشتراك",
    "country": "global",
    "type": "تدريب تسويقي",
-   "cost": "paid",
+   "cost": "free",
    "checked": "2027-01-01",
    "link": "ok",
    "title": "Shopify: The All-in-One Commerce Platform for Businesses - Shopify",
    "tier": "checked",
    "id": "MKT-0041",
    "secn": 15,
-   "cost_ar": "مدفوع",
+   "cost_ar": "مجاني",
+   "cost_source": "https://www.shopify.com/pricing",
+   "cost_checked": "2027-01-01",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "غير محدد",
    "tier_ar": "مصدر لم يُتحقق بعد",
@@ -50479,7 +50022,7 @@
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "paid",
    "cost_class_evidence": null,
-   "cost_evidence": null,
+   "cost_evidence": "«Try 3 days free, then $1/month for 3 months» على صفحة الأسعار.",
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
@@ -53419,91 +52962,6 @@
    "score_missing": [
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
-   ],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "sec": "LANG",
-   "sub": "مصادر القسم",
-   "name": "Babbel",
-   "url": "https://www.babbel.com/",
-   "desc": "اشتراك",
-   "country": "global",
-   "type": "لغة / ترجمة",
-   "cost": "paid",
-   "checked": "2027-01-01",
-   "link": "ok",
-   "title": "Learn a Language Online - Fast & Effective | Babbel",
-   "tier": "checked",
-   "id": "LANG-0033",
-   "secn": 16,
-   "cost_ar": "مدفوع",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "غير محدد",
-   "tier_ar": "مصدر لم يُتحقق بعد",
-   "status3": "works",
-   "tags": [
-    "مصادر القسم",
-    "لغة / ترجمة",
-    "مدفوع"
-   ],
-   "added": "2026-12-15",
-   "alt_free": {
-    "n": "دولينجو",
-    "u": "https://www.duolingo.com",
-    "eid": "EDU-0019"
-   },
-   "source_url": "https://www.babbel.com/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 12,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt"
@@ -57744,7 +57202,7 @@
    "desc": "Headspace: تطبيق للصحة النفسية والتأمل والنوم، بتمارين موجّهة وعلاج نفسي أونلاين، باشتراك.",
    "country": "global",
    "type": "معلومات صحية",
-   "cost": "paid",
+   "cost": "free",
    "checked": "2027-01-01",
    "link": "works",
    "title": "Mental Health App for Meditation & Sleep - Headspace",
@@ -57752,7 +57210,9 @@
    "notes": "اشتراكات شهرية وسنوية تتجدد تلقائيًا؛ الأسعار على صفحة الخطط.",
    "id": "HLTH-0005",
    "secn": 18,
-   "cost_ar": "مدفوع",
+   "cost_ar": "مجاني",
+   "cost_source": "https://www.headspace.com/subscriptions",
+   "cost_checked": "2027-01-01",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "غير محدد",
    "tier_ar": "رابط شغال",
@@ -57771,90 +57231,7 @@
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "paid",
    "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 16,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل"
-   ],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "sec": "HLTH",
-   "sub": "مصادر القسم",
-   "name": "Noom",
-   "url": "https://www.noom.com/",
-   "desc": "Noom: برنامج لإدارة الوزن يجمع التتبّع والتوجيه السلوكي، مع برنامج دعم لعلاجات إنقاص الوزن الموصوفة.",
-   "country": "global",
-   "type": "معلومات صحية",
-   "cost": "paid",
-   "checked": "2027-01-01",
-   "link": "works",
-   "title": "Noom: Go Micro for Big Results.",
-   "tier": "verified",
-   "notes": "برامج وزن بخطط مختلفة الأسعار؛ دليل التكلفة على الموقع.",
-   "id": "HLTH-0006",
-   "secn": 18,
-   "cost_ar": "مدفوع",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "غير محدد",
-   "tier_ar": "رابط شغال",
-   "status3": "works",
-   "tags": [
-    "مصادر القسم",
-    "معلومات صحية",
-    "مدفوع"
-   ],
-   "added": "2026-12-15",
-   "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-   "alt_none": true,
-   "source_url": "https://www.noom.com/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
+   "cost_evidence": "«After your free trial, the annual subscription…» — تجربة مجانية قبل الاشتراك.",
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
@@ -63141,14 +62518,16 @@
    "desc": "خطط مجانية ومدفوعة",
    "country": "global",
    "type": "إنتاجية ومكتبية",
-   "cost": "paid",
+   "cost": "free",
    "checked": "2027-01-01",
    "link": "ok",
    "title": "WordPress.com: Everything You Need to Build Your Website",
    "tier": "checked",
    "id": "PROD-0031",
    "secn": 20,
-   "cost_ar": "مدفوع",
+   "cost_ar": "مجاني",
+   "cost_source": "https://wordpress.com/pricing/",
+   "cost_checked": "2027-01-01",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "غير محدد",
    "tier_ar": "مصدر لم يُتحقق بعد",
@@ -63166,7 +62545,7 @@
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "paid",
    "cost_class_evidence": null,
-   "cost_evidence": null,
+   "cost_evidence": "«Or start with our free plan» على صفحة الأسعار.",
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
@@ -64095,7 +63474,7 @@
    "desc": "IBM SPSS Statistics: منصة تحليل إحصائي للبيانات، بواجهة وإحصاءات وصفية واستدلالية وتقارير، بتجربة ثم اشتراك.",
    "country": "global",
    "type": "تحليل بيانات",
-   "cost": "paid",
+   "cost": "free",
    "accr": "IBM",
    "checked": "2027-01-01",
    "link": "works",
@@ -64104,7 +63483,9 @@
    "notes": "تجربة مجانية ثم اشتراك سنوي يتجدد؛ الأسعار إرشادية وتختلف بالدولة.",
    "id": "STAT-0004",
    "secn": 21,
-   "cost_ar": "مدفوع",
+   "cost_ar": "مجاني",
+   "cost_source": "https://www.ibm.com/products/spss-statistics/pricing",
+   "cost_checked": "2027-01-01",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "غير محدد",
    "tier_ar": "رابط شغال",
@@ -64127,93 +63508,7 @@
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "paid",
    "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": 55,
-   "grade_ar": "مقبول",
-   "score_parts": {
-    "reliability": {
-     "earned": 14,
-     "weight": 30,
-     "state": "scored"
-    },
-    "content": {
-     "earned": 16,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "computed",
-   "score_missing": [],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "sec": "STAT",
-   "sub": "مصادر القسم",
-   "name": "Stata",
-   "url": "https://www.stata.com/",
-   "desc": "Stata: برنامج إحصائي كامل لعلوم البيانات، بإحصاءات ورسوم ومعالجة بيانات وتقارير قابلة للتكرار، بترخيص مدفوع.",
-   "country": "global",
-   "type": "تحليل بيانات",
-   "cost": "paid",
-   "accr": "StataCorp",
-   "checked": "2027-01-01",
-   "link": "works",
-   "title": "Statistical software for data science | Stata",
-   "tier": "verified",
-   "notes": "برنامج بترخيص مدفوع؛ ندوات ومواد تدريب مجانية.",
-   "id": "STAT-0005",
-   "secn": 21,
-   "cost_ar": "مدفوع",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "غير محدد",
-   "tier_ar": "رابط شغال",
-   "status3": "works",
-   "tags": [
-    "مصادر القسم",
-    "تحليل بيانات",
-    "مدفوع"
-   ],
-   "added": "2026-12-15",
-   "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-   "alt_free": {
-    "n": "JASP",
-    "u": "https://jasp-stats.org",
-    "eid": "BOOK-0035"
-   },
-   "source_url": "https://www.stata.com/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
+   "cost_evidence": "«Start free trial» على صفحة الأسعار؛ الاشتراك بعدها $99 لكل مستخدم.",
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
@@ -66706,93 +66001,6 @@
     },
     "free": {
      "earned": 20,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل"
-   ],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "sec": "TRAV",
-   "sub": "اعتراف بالمؤهلات",
-   "name": "WES — تقييم الشهادات",
-   "url": "https://www.wes.org/",
-   "desc": "WES: تقييم الشهادات الأجنبية لجهات العمل والجامعات في أمريكا وكندا، وعضو في NACES؛ التقييم برسوم على صفحة الخدمة.",
-   "country": "global",
-   "type": "سفر ودراسة بالخارج",
-   "cost": "paid",
-   "accr": "WES — خدمة تقييم معتمدة (NACES)",
-   "checked": "2027-01-01",
-   "link": "works",
-   "tier": "verified",
-   "notes": "التقييم برسوم؛ المبالغ على صفحة الخدمة.",
-   "id": "TRAV-0006",
-   "secn": 23,
-   "cost_ar": "مدفوع",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "غير محدد",
-   "tier_ar": "رابط شغال",
-   "status3": "works",
-   "tags": [
-    "اعتراف بالمؤهلات",
-    "سفر ودراسة بالخارج",
-    "مدفوع"
-   ],
-   "added": "2026-12-15",
-   "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-   "alt_free": {
-    "n": "ENIC-NARIC — الاعتراف بالمؤهلات",
-    "u": "https://www.enic-naric.net/",
-    "eid": "TRAV-0005"
-   },
-   "source_url": "https://www.wes.org/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 16,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
      "weight": 20,
      "state": "scored"
     },
@@ -71133,81 +70341,6 @@
    "ev_reason": "مفيش evidence_excerpt"
   },
   {
-   "id": "LANG-0037",
-   "sec": "LANG",
-   "secn": 16,
-   "sub": "اختبارات دولية",
-   "name": "TOEFL — ETS",
-   "url": "https://www.ets.org/toefl.html",
-   "desc": "الجهة المالكة لاختبار TOEFL: التسجيل والمواعيد والرسوم.",
-   "country": "global",
-   "lang": "en",
-   "type": "اختبار دولي",
-   "cost": "paid",
-   "provider": "ETS",
-   "checked": "2027-01-01",
-   "link": "ok",
-   "tier": "checked",
-   "status3": "works",
-   "notes": "مدفوع؛ الرسوم تُقرأ من موقع الجهة.",
-   "added": "2026-12-16",
-   "alt_none": true,
-   "source_url": "https://www.ets.org/toefl.html",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 6,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 0,
-     "weight": 15,
-     "state": "missing"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل",
-    "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
-   ],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
    "id": "AI-0099",
    "sec": "AI",
    "secn": 1,
@@ -71281,87 +70414,6 @@
    "score_state": "not_computed",
    "score_missing": [
     "الموثوقية: نوع الجهة غير مسجّل",
-    "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
-   ],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "id": "GRAD-0008",
-   "sec": "GRAD",
-   "secn": 6,
-   "sub": "مصادر القسم",
-   "name": "IU International University — ماجستير أونلاين (ألمانيا)",
-   "url": "https://www.iu-fernstudium.de/en/master/computer-science/",
-   "desc": "جامعة تطبيقية ألمانية معترف بها، بتقدّم ماجستير علوم الحاسب أونلاين بالإنجليزي برسوم معلنة على صفحة البرنامج.",
-   "country": "global",
-   "lang": "en",
-   "type": "جامعة",
-   "cost": "paid",
-   "provider": "IU International University of Applied Sciences",
-   "accr": "FIBAA — ختم «التميز في التعليم الرقمي» فئة Premium؛ جامعة معترف بها في ألمانيا",
-   "checked": "2027-01-01",
-   "link": "works",
-   "tier": "verified",
-   "status3": "works",
-   "notes": "مدفوع: ٥٢٣ يورو شهريًا لمدة ٢٤ شهر (حوالي ١٢٥٥٢ يورو إجمالًا) للدوام الكامل، أو ٣٩٢ يورو شهريًا لمدة ٣٦ شهر. الأرقام من صفحة البرنامج في ١٦ ديسمبر ٢٠٢٦، والعروض الترويجية على الموقع متغيرة.",
-   "added": "2026-12-16",
-   "tier_ar": "رابط شغال",
-   "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-   "alt_free": {
-    "n": "جامعة الشعب — ماجستير أونلاين (University of the People)",
-    "u": "https://www.uopeople.edu/programs/online-masters/",
-    "eid": "GRAD-0007"
-   },
-   "source_url": "https://www.iu-fernstudium.de/en/master/computer-science/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 14,
-     "weight": 30,
-     "state": "scored"
-    },
-    "content": {
-     "earned": 10,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 0,
-     "weight": 15,
-     "state": "missing"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
     "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
    ],
    "ev_class": "no-evidence",
@@ -81142,92 +80194,6 @@
     },
     "free": {
      "earned": 10,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل"
-   ],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "sec": "EARN",
-   "sub": "الوظائف عن بُعد",
-   "name": "FlexJobs",
-   "url": "https://www.flexjobs.com/",
-   "desc": "لوحة وظائف عن بعد مدفوعة: كل إعلان بيتم فحصه يدويًا لاستبعاد الوظائف الوهمية، والاشتراك الشهري أو السنوي هو اللي بيفتح التقديم.",
-   "country": "global",
-   "lang": "en",
-   "type": "لوحة وظائف",
-   "cost": "paid",
-   "accr": "FlexJobs",
-   "checked": "2027-01-01",
-   "link": "works",
-   "tier": "verified",
-   "en": "FlexJobs",
-   "id": "EARN-0036",
-   "secn": 26,
-   "cost_ar": "مدفوع",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "الإنجليزية",
-   "tier_ar": "رابط شغال",
-   "status3": "works",
-   "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-   "provider": "FlexJobs",
-   "notes": "الموقع مدفوع صريح: مفيش تقديم من غير اشتراك. الميزة إن الإعلانات مفحوصة ومفيش إعلانات مموّلة.",
-   "tags": [
-    "وظائف",
-    "عن بعد",
-    "مدفوع"
-   ],
-   "added": "2026-12-21",
-   "alt_none": true,
-   "source_url": "https://www.flexjobs.com/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 20,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
      "weight": 20,
      "state": "scored"
     },
