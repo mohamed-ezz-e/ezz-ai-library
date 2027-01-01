@@ -971,7 +971,23 @@
    ],
    "attempts": 1,
    "last_attempt_at": "2027-01-01T14:34:16Z",
-   "published_at": "2027-01-01T14:34:16Z"
+   "published_at": "2027-01-01T14:34:16Z",
+   "fb_diag": {
+    "accounts_call": "ok",
+    "pages": 1,
+    "page_found": false,
+    "page_ids": [
+     "1478003895401790"
+    ],
+    "page_names": [
+     "مكتبة عز للذكاء الاصطناعى"
+    ],
+    "at": "2027-01-01T14:34:44Z"
+   },
+   "fb_state": "failed",
+   "fb_claim_at": "2027-01-01T14:34:44Z",
+   "fb_claim_run": "53152423564",
+   "fb_error": "facebook 61597504927658/photos failed: HTTP 403 · error code 200 · {\"error\":{\"message\":\"(#200) This app is not allowed to publish to other users' timelines.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AkSTOKaKw8jzOm6I-WvrUfr\"}}"
   },
   {
    "guid": "ezz-2000-2027-01-01",
