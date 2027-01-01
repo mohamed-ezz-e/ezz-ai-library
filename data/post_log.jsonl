@@ -265,3 +265,5 @@
 {"event": "run_start", "at": "2027-01-01T17:54:38Z", "run_id": "53176423607", "trigger": "schedule", "sha": "52a6471"}
 {"event": "run_start", "at": "2027-01-01T18:44:50Z", "run_id": "53182585365", "trigger": "schedule", "sha": "8d32aa9"}
 {"event": "run_start", "at": "2027-01-01T19:30:36Z", "run_id": "53188125993", "trigger": "schedule", "sha": "88a83bb"}
+{"event": "fb_page_resolved", "guid": "ezz-2000-2027-01-01", "diag": {"accounts_call": "ok", "pages": 1, "page_ids": ["1478003895401790"], "page_names": ["مكتبة عز للذكاء الاصطناعى"], "source": "single", "page_found": true, "page_link": "https://www.facebook.com/1478003895401790"}, "at": "2027-01-01T19:57:46Z"}
+{"event": "fb_posted", "guid": "ezz-2000-2027-01-01", "slot": "2027-01-01T20:00:00+02:00", "post_id": "1478003895401790_122111613507583497", "kind": "photo", "minutes_late": 117, "at": "2027-01-01T19:57:51Z"}
