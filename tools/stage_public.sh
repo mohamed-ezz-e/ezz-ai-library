@@ -68,4 +68,12 @@ PY
 # بيدّي `_public` كمجرد أصول. لما كنا بننشر من جوه _public مع wrangler.toml،
 # النشرة طلعت بأصول بس: GET /api/ask = ٤٠٤ وPOST = ٤٠٥، يعني الـFunctions
 # ماتبنيتش. فالمجلد هنا أصول خالص، والنشر من الجذر.
+# (١ يناير ٢٠٢٧) _routes.json: wrangler بيقول «Uploading Functions bundle» و«Compiled
+# Worker successfully» وبيرفع، لكن /api/ask بيرد صفحة 404 ستاتيك — يعني الـworker
+# مابيتنفّذش. الملف ده بيقول لـPages أي مسارات تعدي على الـFunctions. مكتوب هنا
+# (مولَّد) مش في الريبو، عشان يفضل مربوط بمجلد النشر.
+cat > "$OUT/_routes.json" <<'ROUTES'
+{"version": 1, "include": ["/*"], "exclude": []}
+ROUTES
+echo "_routes.json مكتوب: كل المسارات تعدي على الـFunctions (الميدلوير هو اللي بيحجب)"
 echo "staged: $(find "$OUT" -type f | wc -l) ملف · $(du -sh "$OUT" | cut -f1)"
