@@ -103,6 +103,10 @@ gate "دليل الحقول" python3 tools/check_attr_evidence.py .
 gate "التمرير الأفقي" python3 tools/check_overflow.py .
 # (١ يناير ٢٠٢٧) الأرقام المكتوبة في HTML بتتزامن مع stats.json قبل الفحص،
 # مش بعده: الرقم كان بيفضل من النشرة اللي قبلها (٢٧ قسمًا بعد ما بقوا ٣٤).
+# (١ يناير ٢٠٢٧) /status بتتولد من stats.json، وكانت لسه بتقول ١٤٣٧ سجل
+# والسجل ١٥١٨ — الصفحة اللي بيشوفها جوجل من غير JS كانت غلط. التوليد قبل
+# مزامنة الأرقام، فالاتنين بيتحسبوا من نفس الملف في نفس التشغيل.
+python3 tools/gen_status.py .
 python3 tools/sync_numbers.py .
 gate "أرقام الصفحات" python3 tools/check_numbers.py .
 gate "جملة الروابط" python3 tools/check_link_sentence.py .
