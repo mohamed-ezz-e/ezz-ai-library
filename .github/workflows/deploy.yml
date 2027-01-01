@@ -87,7 +87,12 @@ jobs:
           # (١ يناير ٢٠٢٧) بننشر مجلد مجهّز، مش الجذر: tools/ وdata/ الداخلية
           # مايتنسخوش أصلاً، فالحجب ما بيعتمدش على الـFunctions.
           bash tools/stage_public.sh
-          npx --yes wrangler@3 pages deploy _public --project-name ezz-library --branch main --commit-dirty=false
+          # (١ يناير ٢٠٢٧) wrangler بيبني الـFunctions من `functions/` اللي جنب
+          # **مجلد التشغيل** (CWD) مش من اللي جنب المجلد المنشور. النشرة اللي
+          # كانت على `_public` طلعت من غير Functions: GET /api/ask = 404.
+          # الحل: ننشر من جوه _public نفسها — الموقع وfunctions/ في نفس الجذر.
+          cd _public
+          npx --yes wrangler@3 pages deploy . --project-name ezz-library --branch main --commit-dirty=false
 
       - name: Gate — the live build id must be this commit
         run: |
