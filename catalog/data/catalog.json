@@ -5,9 +5,9 @@
   "version": "1.0",
   "built": "2027-01-01",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-  "total": 1506,
+  "total": 1502,
   "verified": 50,
-  "checked": 142,
+  "checked": 139,
   "sections_live": 34,
   "sections_partial": 0,
   "sections_empty": 0,
@@ -281,7 +281,7 @@
    }
   ],
   "shallow": 77,
-  "no_evidence": 1379
+  "no_evidence": 1375
  },
  "sections": [
   {
@@ -329,14 +329,14 @@
    "chapters": [
     6
    ],
-   "count": 21,
+   "count": 20,
    "verified": 0,
    "checked": 2,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 3,
-   "no_evidence": 18
+   "no_evidence": 17
   },
   {
    "n": 4,
@@ -347,14 +347,14 @@
    "chapters": [
     7
    ],
-   "count": 181,
+   "count": 180,
    "verified": 1,
-   "checked": 5,
+   "checked": 4,
    "cert_warn": 1,
    "pending": 3,
    "status": "live",
    "shallow": 8,
-   "no_evidence": 172
+   "no_evidence": 171
   },
   {
    "n": 5,
@@ -565,14 +565,14 @@
    "chapters": [
     20
    ],
-   "count": 77,
+   "count": 75,
    "verified": 2,
-   "checked": 7,
+   "checked": 5,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 0,
-   "no_evidence": 75
+   "no_evidence": 73
   },
   {
    "n": 17,
@@ -17383,94 +17383,6 @@
    "ev_reason": "مفيش evidence_excerpt"
   },
   {
-   "sec": "SEC",
-   "sub": "مصادر القسم",
-   "name": "ISACA",
-   "url": "https://www.isaca.org/",
-   "desc": "ISACA: شهادات الحوكمة والمراجعة والأمن (CISA وCISM وCRISC) وأطر حوكمة تقنية المعلومات؛ العضوية تمنح ساعات CPE سنوية والاختبارات برسوم.",
-   "country": "global",
-   "type": "تدريب أمني",
-   "cost": "paid",
-   "accr": "ISACA — شهادات CISA وCISM وCRISC وغيرها",
-   "checked": "2027-01-01",
-   "link": "works",
-   "title": "ISACA | Empowering Careers. Advancing Trust in Technology.",
-   "tier": "verified",
-   "notes": "العضوية تمنح أكثر من 70 ساعة CPE مجانية سنويًا؛ الاختبارات برسوم.",
-   "id": "SEC-0010",
-   "secn": 3,
-   "cost_ar": "مدفوع",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "غير محدد",
-   "tier_ar": "رابط شغال",
-   "status3": "works",
-   "tags": [
-    "مصادر القسم",
-    "تدريب أمني",
-    "مدفوع"
-   ],
-   "added": "2026-12-15",
-   "link_detail": "أُعيد الفحص في ٢١ ديسمبر ٢٠٢٦: الصفحة فُتحت وردّت بمحتوى صحيح.",
-   "alt_none": true,
-   "source_url": "https://www.isaca.org/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "evidence_checked": "2026-12-31",
-   "evidence_url": "https://web.archive.org/web/20261220222750/https://www.isaca.org/",
-   "evidence_date": "2026-12-20",
-   "evidence_status": "200",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 20,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل"
-   ],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
    "sec": "EDU",
    "sub": "التعليم الإلكتروني",
    "name": "جوجل فور إديوكيشن",
@@ -28460,95 +28372,6 @@
    "ev_reason": "مفيش evidence_excerpt"
   },
   {
-   "sec": "EDU",
-   "sub": "مصادر القسم",
-   "name": "IXL",
-   "url": "https://www.ixl.com/",
-   "desc": "تدريبات باشتراكات",
-   "country": "global",
-   "type": "مصدر تعليمي",
-   "cost": "paid",
-   "checked": "2027-01-01",
-   "link": "ok",
-   "title": "IXL | Math, Language Arts, Science, Social Studies, and Spanish",
-   "tier": "checked",
-   "id": "EDU-0128",
-   "secn": 4,
-   "cost_ar": "مدفوع",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "غير محدد",
-   "tier_ar": "مصدر لم يُتحقق بعد",
-   "status3": "works",
-   "tags": [
-    "مصادر القسم",
-    "مصدر تعليمي",
-    "مدفوع"
-   ],
-   "added": "2026-12-15",
-   "alt_free": {
-    "n": "خان أكاديمي",
-    "u": "https://www.khanacademy.org",
-    "eid": "EDU-0015"
-   },
-   "source_url": "https://www.ixl.com/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 12,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل"
-   ],
-   "evidence_checked": "2027-01-01",
-   "evidence_url": "https://web.archive.org/web/20261224045904/https://www.ixl.com/",
-   "evidence_date": "2026-12-24",
-   "evidence_status": "200",
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
    "sec": "UNI",
    "sub": "مصادر القسم",
    "name": "وزارة التعليم العالي",
@@ -34647,14 +34470,14 @@
    "desc": "وظائف أو عمل حر؛ قد توجد عمولات أو رسوم",
    "country": "global",
    "type": "فرصة عمل",
-   "cost": "paid",
+   "cost": "free",
    "checked": "2027-01-01",
    "link": "ok",
    "title": "LinkedIn Job Search: Find US Jobs, Internships, Jobs Near Me",
    "tier": "checked",
    "id": "JOB-0003",
    "secn": 9,
-   "cost_ar": "مدفوع",
+   "cost_ar": "مجاني",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "غير محدد",
    "tier_ar": "مصدر لم يُتحقق بعد",
@@ -34676,7 +34499,7 @@
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "paid",
    "cost_class_evidence": null,
-   "cost_evidence": null,
+   "cost_evidence": "صفحة الوظائف العامة بتفتح للباحث بلا اشتراك — الإعلان المدفوع لأصحاب العمل، مفيش رسوم على الباحث.",
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
@@ -34735,14 +34558,14 @@
    "desc": "وظائف أو عمل حر؛ قد توجد عمولات أو رسوم",
    "country": "global",
    "type": "فرصة عمل",
-   "cost": "paid",
+   "cost": "free",
    "checked": "2027-01-01",
    "link": "ok",
    "title": "Find Startup Jobs Near You and Remote Jobs | Wellfound",
    "tier": "checked",
    "id": "JOB-0004",
    "secn": 9,
-   "cost_ar": "مدفوع",
+   "cost_ar": "مجاني",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "غير محدد",
    "tier_ar": "مصدر لم يُتحقق بعد",
@@ -34764,7 +34587,7 @@
    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
    "cost_class": "paid",
    "cost_class_evidence": null,
-   "cost_evidence": null,
+   "cost_evidence": "«Sign up to find a job» للباحثين بلا رسوم؛ «Post unlimited jobs free» للشركات — مفيش اشتراك على الباحث.",
    "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
    "card_required": "unknown",
    "cost_state": "H",
@@ -70185,156 +70008,6 @@
    "score_state": "not_computed",
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة",
-    "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
-   ],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "id": "LANG-0035",
-   "sec": "LANG",
-   "secn": 16,
-   "sub": "اختبارات دولية",
-   "name": "IELTS — المجلس الثقافي البريطاني",
-   "url": "https://takeielts.britishcouncil.org/",
-   "desc": "الحجز الرسمي لاختبار IELTS: المواعيد والمراكز والرسوم.",
-   "country": "global",
-   "lang": "en",
-   "type": "اختبار دولي",
-   "cost": "paid",
-   "provider": "British Council",
-   "checked": "2027-01-01",
-   "link": "ok",
-   "tier": "checked",
-   "status3": "works",
-   "notes": "مدفوع؛ الرسوم تُقرأ من موقع الجهة ومختلفة حسب البلد والمركز.",
-   "added": "2026-12-16",
-   "alt_none": true,
-   "source_url": "https://takeielts.britishcouncil.org/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 6,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 0,
-     "weight": 15,
-     "state": "missing"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل",
-    "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
-   ],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
-  },
-  {
-   "id": "LANG-0036",
-   "sec": "LANG",
-   "secn": 16,
-   "sub": "اختبارات دولية",
-   "name": "IELTS — IDP Education",
-   "url": "https://www.idp.com/ielts/",
-   "desc": "المسار الرسمي الثاني لحجز اختبار IELTS والتحضير له.",
-   "country": "global",
-   "lang": "en",
-   "type": "اختبار دولي",
-   "cost": "paid",
-   "provider": "IDP Education",
-   "checked": "2027-01-01",
-   "link": "ok",
-   "tier": "checked",
-   "status3": "works",
-   "notes": "مدفوع؛ الرسوم تُقرأ من موقع الجهة.",
-   "added": "2026-12-16",
-   "alt_none": true,
-   "source_url": "https://www.idp.com/ielts/",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "paid",
-   "cost_class_evidence": null,
-   "cost_evidence": null,
-   "cost_reason": "الحقل كان توكن تصنيف مش جملة من صفحة — اتشال",
-   "card_required": "unknown",
-   "cost_state": "H",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 6,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "arabic": {
-     "earned": 0,
-     "weight": 15,
-     "state": "missing"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل",
     "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
    ],
    "ev_class": "no-evidence",
