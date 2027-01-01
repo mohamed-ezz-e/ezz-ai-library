@@ -1,0 +1,792 @@
+{
+ "version": 1,
+ "note": "المصدر الوحيد لتوزيع الأدوات على الـ١٤ مساعد. القسم في المكتبة مش هو المساعد: Canva وFigma وLeonardo في المكتبة جوّه قسم الذكاء الاصطناعي، وبيدخلوا هنا على مساعد التصميم. كل أداة لها مساعد أساسي واحد بس (primary)، والباقي مساند (secondary). الحالة من سجل الحسابات في الذاكرة (٢٥ نوفمبر–٩ ديسمبر ٢٠٢٦) مش من فحص لايف.",
+ "assistants": [
+  {
+   "id": "ai",
+   "name": "مساعد عز للذكاء الاصطناعي"
+  },
+  {
+   "id": "design",
+   "name": "مساعد عز للتصميم"
+  },
+  {
+   "id": "dev",
+   "name": "مساعد عز للبرمجة"
+  },
+  {
+   "id": "education",
+   "name": "مساعد عز للتعليم"
+  },
+  {
+   "id": "engineering",
+   "name": "مساعد عز للهندسة والعلوم"
+  },
+  {
+   "id": "islamic",
+   "name": "مساعد عز الإسلامي"
+  },
+  {
+   "id": "languages",
+   "name": "مساعد عز للغات"
+  },
+  {
+   "id": "laws",
+   "name": "مساعد عز القانوني"
+  },
+  {
+   "id": "management",
+   "name": "مساعد عز للإدارة"
+  },
+  {
+   "id": "marketing",
+   "name": "مساعد عز للتسويق"
+  },
+  {
+   "id": "opps",
+   "name": "مساعد عز للفرص"
+  },
+  {
+   "id": "research",
+   "name": "مساعد عز للبحث العلمي"
+  },
+  {
+   "id": "selfdev",
+   "name": "مساعد عز للتطوير الذاتي"
+  },
+  {
+   "id": "templates",
+   "name": "مساعد عز للقوالب"
+  }
+ ],
+ "tools": [
+  {
+   "id": "perplexity",
+   "name": "Perplexity",
+   "primary": "ai",
+   "secondary": [
+    "research"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek",
+   "primary": "ai",
+   "secondary": [
+    "research"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "poe",
+   "name": "Poe",
+   "primary": "ai",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "huggingface",
+   "name": "Hugging Face",
+   "primary": "ai",
+   "secondary": [
+    "dev",
+    "engineering",
+    "research"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "gemini",
+   "name": "Gemini",
+   "primary": "ai",
+   "secondary": [
+    "research",
+    "education"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "notebooklm",
+   "name": "NotebookLM (Gemini Notebook)",
+   "primary": "education",
+   "secondary": [
+    "ai",
+    "research",
+    "selfdev"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "ai-studio",
+   "name": "Google AI Studio",
+   "primary": "ai",
+   "secondary": [
+    "dev",
+    "engineering"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "genspark",
+   "name": "Genspark",
+   "primary": "ai",
+   "secondary": [
+    "opps",
+    "research"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "metaprompt",
+   "name": "MetaPrompt",
+   "primary": "templates",
+   "secondary": [
+    "ai"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "claude",
+   "name": "Claude",
+   "primary": "ai",
+   "secondary": [],
+   "status": "stopped",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "على hold من ٢٥ نوفمبر، مفيش رد"
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT / Sora",
+   "primary": "ai",
+   "secondary": [],
+   "status": "stopped",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "حساب OpenAI اتعطّل والاستئناف اترفض ٦ ديسمبر"
+  },
+  {
+   "id": "canva",
+   "name": "Canva",
+   "primary": "design",
+   "secondary": [
+    "marketing",
+    "templates",
+    "education"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "figma",
+   "name": "Figma",
+   "primary": "design",
+   "secondary": [
+    "templates"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "firefly",
+   "name": "Adobe Firefly",
+   "primary": "design",
+   "secondary": [
+    "marketing"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "leonardo",
+   "name": "Leonardo",
+   "primary": "design",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "الصور عامة افتراضيًا"
+  },
+  {
+   "id": "ideogram",
+   "name": "Ideogram",
+   "primary": "design",
+   "secondary": [
+    "marketing"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "نص عربي/إنجليزي جوّه الصورة"
+  },
+  {
+   "id": "krea",
+   "name": "Krea",
+   "primary": "design",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "recraft",
+   "name": "Recraft",
+   "primary": "design",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "الصور ملك Recraft، مش تجارية"
+  },
+  {
+   "id": "magnific",
+   "name": "Magnific (Freepik)",
+   "primary": "design",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "playground",
+   "name": "Playground AI",
+   "primary": "design",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "ترخيص تجاري"
+  },
+  {
+   "id": "gamma",
+   "name": "Gamma",
+   "primary": "templates",
+   "secondary": [
+    "education",
+    "design",
+    "ai"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "base44",
+   "name": "Base44",
+   "primary": "dev",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "lovable",
+   "name": "Lovable",
+   "primary": "dev",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "julius",
+   "name": "Julius AI",
+   "primary": "research",
+   "secondary": [
+    "engineering"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "deepl",
+   "name": "DeepL",
+   "primary": "languages",
+   "secondary": [],
+   "status": "needs_confirmation",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "تأكيد إيميل لسه"
+  },
+  {
+   "id": "grammarly",
+   "name": "Grammarly",
+   "primary": "languages",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "lahajati",
+   "name": "Lahajati",
+   "primary": "languages",
+   "secondary": [
+    "marketing"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "صوت مصري، ١٠ آلاف حرف/شهر"
+  },
+  {
+   "id": "fishaudio",
+   "name": "Fish Audio",
+   "primary": "languages",
+   "secondary": [
+    "marketing"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "luvvoice",
+   "name": "Luvvoice",
+   "primary": "languages",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "ttsmaker",
+   "name": "TTSMaker",
+   "primary": "languages",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "elevenlabs",
+   "name": "ElevenLabs",
+   "primary": "languages",
+   "secondary": [
+    "marketing"
+   ],
+   "status": "stopped",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "الخطة المجانية مش مرخّصة للاستخدام التجاري"
+  },
+  {
+   "id": "notta",
+   "name": "Notta",
+   "primary": "management",
+   "secondary": [
+    "languages",
+    "selfdev",
+    "education"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "تفريغ وملخص اجتماعات بالعربي"
+  },
+  {
+   "id": "fireflies",
+   "name": "Fireflies",
+   "primary": "management",
+   "secondary": [],
+   "status": "needs_confirmation",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "ربط الكالندر محتاج إذن محمد"
+  },
+  {
+   "id": "zapier",
+   "name": "Zapier",
+   "primary": "management",
+   "secondary": [
+    "marketing"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "metricool",
+   "name": "Metricool",
+   "primary": "marketing",
+   "secondary": [
+    "management"
+   ],
+   "status": "needs_confirmation",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "محتاج ربط حساب سوشيال"
+  },
+  {
+   "id": "opusclip",
+   "name": "OpusClip",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "invideo",
+   "name": "InVideo",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "stopped",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "اتشال من المكتبة: مبقاش مفيد مجانًا"
+  },
+  {
+   "id": "descript",
+   "name": "Descript",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "capcut",
+   "name": "CapCut / Dreamina",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "النسخة المجانية بتحط واترمارك"
+  },
+  {
+   "id": "pixverse",
+   "name": "PixVerse",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "vidu",
+   "name": "Vidu",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "hailuo",
+   "name": "Hailuo AI",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "higgsfield",
+   "name": "Higgsfield",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "١٠ كريدت مرة واحدة + واترمارك"
+  },
+  {
+   "id": "pollo",
+   "name": "Pollo AI",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "vidogrid",
+   "name": "Vidogrid",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "vidogrid.ai بس — في موقع شبيه vidogrid.net ممنوع ندخل عليه بيانات"
+  },
+  {
+   "id": "heygen",
+   "name": "HeyGen",
+   "primary": "marketing",
+   "secondary": [
+    "education"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "vidnoz",
+   "name": "Vidnoz",
+   "primary": "marketing",
+   "secondary": [
+    "education"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "suno",
+   "name": "Suno",
+   "primary": "marketing",
+   "secondary": [
+    "design"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "موسيقى للاستخدام الشخصي بس"
+  },
+  {
+   "id": "fadr",
+   "name": "Fadr",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "yolias",
+   "name": "Yolias",
+   "primary": "marketing",
+   "secondary": [],
+   "status": "stopped",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "waitlist محتاج دعوتين حقيقيتين"
+  },
+  {
+   "id": "consensus",
+   "name": "Consensus",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "elicit",
+   "name": "Elicit",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "scispace",
+   "name": "SciSpace",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "researchrabbit",
+   "name": "ResearchRabbit",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "zotero",
+   "name": "Zotero",
+   "primary": "research",
+   "secondary": [],
+   "status": "needs_confirmation",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "تأكيد إيميل لسه"
+  },
+  {
+   "id": "semanticscholar",
+   "name": "Semantic Scholar",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "connectedpapers",
+   "name": "Connected Papers",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "litmaps",
+   "name": "Litmaps",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "explainpaper",
+   "name": "Explainpaper",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "rayyan",
+   "name": "Rayyan",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "paperpal",
+   "name": "Paperpal",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "academia",
+   "name": "Academia.edu",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "ssrn",
+   "name": "SSRN",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "openlibrary",
+   "name": "Open Library",
+   "primary": "research",
+   "secondary": [
+    "education"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "googlescholar",
+   "name": "Google Scholar + تنبيهات",
+   "primary": "research",
+   "secondary": [
+    "opps",
+    "education"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "gptzero",
+   "name": "GPTZero",
+   "primary": "research",
+   "secondary": [],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "ضعيف في العربي"
+  },
+  {
+   "id": "hplife",
+   "name": "HP LIFE",
+   "primary": "selfdev",
+   "secondary": [
+    "education"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "escwa",
+   "name": "ESCWA learning",
+   "primary": "selfdev",
+   "secondary": [
+    "education"
+   ],
+   "status": "needs_confirmation",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "تأكيد إيميل لسه"
+  },
+  {
+   "id": "dictanote",
+   "name": "Dictanote",
+   "primary": "selfdev",
+   "secondary": [
+    "languages",
+    "education"
+   ],
+   "status": "working",
+   "source": "accounts-log",
+   "checked": "2026-12-05",
+   "note": "إملاء عربي"
+  }
+ ]
+}
