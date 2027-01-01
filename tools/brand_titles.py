@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """اسم المكتبة الكامل في العنوان وفي og:site_name — كل صفحة، بنفس الحرف.
 
-قرار main (٢ يناير ٢٠٢٧): «ezz-library» بتتلخبط في البحث مع Z-Library، فالاسم
-المعتمد بقى **مكتبة عز للذكاء الاصطناعي**، والعنوان يبدأ بيه:
+قرار main (٢ يناير ٢٠٢٧): «ezz-library» بتتلخبط في البحث مع مواقع ملفات تانية،
+فالاسم المعتمد بقى **مكتبة عز للذكاء الاصطناعي**، والعنوان يبدأ بيه:
 
     مكتبة عز للذكاء الاصطناعي — <عنوان الصفحة>
 
@@ -27,6 +27,8 @@ SKIP_DIRS = {'.git', '.github', 'docs', 'tests', 'tools', 'functions', 'node_mod
 TITLE = re.compile(r'<title>(.*?)</title>', re.S | re.I)
 SITE = re.compile(r'<meta\s+property="og:site_name"\s+content="[^"]*"\s*/?>', re.I)
 OGT = re.compile(r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', re.I)
+# og:title / twitter:title اللي بيعكسوا عنوان الصفحة لازم يفضلوا عاكسينه
+SHARE = re.compile(r'<meta\s+(?:property="og:title"|name="twitter:title")\s+content="([^"]*)"\s*/?>', re.I)
 
 # بادئات/لواحق الاسم القديمة — الأطول الأول عشان ما تتقطعش
 BRANDS = [
@@ -78,6 +80,19 @@ def process(path):
     out = text
     if old != new_title:
         out = out[:m.start(1)] + html.escape(new_title, quote=False) + out[m.end(1):]
+        # وسوم المشاركة اللي كانت بتعكس العنوان القديم تعكس الجديد (وإلا البوابة
+        # `check_og_titles` هتشوف og:title بيساوي عنوان صفحة تانية)
+    def share(mm):
+        cur = html.unescape(mm.group(1)).strip()
+        # الوسم بيعكس عنوان الصفحة؟ يبقى يعكس الجديد بنفس الصيغة
+        if cur == old:
+            fixed = new_title
+        elif any(b in cur for b in BRANDS) and build_title(cur) != cur:
+            fixed = build_title(cur)
+        else:
+            return mm.group(0)
+        return mm.group(0).replace(mm.group(1), html.escape(fixed, quote=True))
+    out = SHARE.sub(share, out)
     # og:site_name بالاسم الكامل — في كل صفحة
     if SITE.search(out):
         out = SITE.sub('<meta property="og:site_name" content="%s">' % FULL, out, count=1)
