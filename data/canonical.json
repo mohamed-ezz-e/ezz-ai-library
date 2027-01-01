@@ -183918,8 +183918,8 @@
      "desc": "محرر رسوم متجهة SVG مجاني ومفتوح المصدر للشعارات والرسوم التوضيحية والمخططات.",
      "url": "https://inkscape.org/",
      "type": "برنامج",
-     "license": "external-link",
-     "license_note": "مفتوح المصدر (الترخيص على صفحة المشروع) — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+     "license": "GPL",
+     "license_note": "مفتوح المصدر بترخيص GPL (الموقع بيقول «the GPL» من غير رقم، فمضفناش رقم) — بنربط ومش بنستضيف ولا نعيد التوزيع.",
      "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Inkscape - Draw Freely.»",
      "evidence_url": "https://inkscape.org/about/",
      "evidence_title": "About | Inkscape",
@@ -183979,7 +183979,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "license_verified_at": "2027-01-01",
+     "license_source": "editorial-review-2027-01-01"
     }
    },
    "links": [
@@ -184452,11 +184454,11 @@
      "sub": "أدوات PDF وتحويل الملفات",
      "name": "بي دي إف سام بيسك",
      "en": "PDFsam Basic",
-     "desc": "برنامج مجاني ومفتوح المصدر لتقسيم ودمج ملفات PDF على ويندوز وماك ولينكس.",
+     "desc": "برنامج مجاني ومفتوح المصدر (AGPL) لتقسيم ودمج وتدوير ملفات PDF على ويندوز وماك ولينكس — بلا علامات مائية وبلا حد لحجم الملف.",
      "url": "https://pdfsam.org/",
      "type": "برنامج",
-     "license": "external-link",
-     "license_note": "مفتوح المصدر (الترخيص على صفحة المشروع) — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+     "license": "AGPL",
+     "license_note": "مفتوح المصدر بترخيص AGPL، مجاني بلا علامات مائية وبلا حد لحجم الملف. تنبيه: «PDFsam Visual» منتج مختلف — تجربة ١٤ يومًا بعده مدفوع، والبطاقة دي عن Basic بس.",
      "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Split and merge PDF files. Free and open source - PDFsam»",
      "evidence_url": "https://pdfsam.org/download-pdfsam-basic/",
      "evidence_title": "Download the free and open source PDFsam Basic - PDFsam",
@@ -184487,7 +184489,7 @@
        "state": "missing"
       },
       "content": {
-       "earned": 16,
+       "earned": 20,
        "weight": 20,
        "state": "scored"
       },
@@ -184516,7 +184518,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "license_verified_at": "2027-01-01",
+     "license_source": "editorial-review-2027-01-01"
     }
    },
    "links": [
@@ -184560,11 +184564,11 @@
      "sub": "المونتاج",
      "name": "فري ساوند",
      "en": "Freesound",
-     "desc": "مكتبة مؤثرات صوتية ومقاطع مجانية بتراخيص مشاع إبداعي، للفيديو والبودكاست.",
+     "desc": "مكتبة مؤثرات صوتية ومقاطع بتراخيص مشاع إبداعي مختلطة (CC0 · CC BY · CC BY-NC) للفيديو والبودكاست — راجع ترخيص كل مقطع قبل الاستخدام التجاري.",
      "url": "https://freesound.org/",
      "type": "مكتبة أصول",
      "license": "cc",
-     "license_note": "كل مقطع برخصته من مشاع إبداعي حسب صفحة المقطع — بنربط ومش بنستضيف",
+     "license_note": "مزيج تراخيص مشاع إبداعي حسب كل مقطع: CC0 وCC BY وCC BY-NC — الـNC بيمنع الاستخدام التجاري. مفيش حد تنزيل معلن، فمفيش رقم مكتوب.",
      "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Freesound»",
      "evidence_url": "https://freesound.org/help/faq/",
      "evidence_title": "Freesound - Help - Frequently Asked Questions",
@@ -184595,7 +184599,7 @@
        "state": "scored"
       },
       "content": {
-       "earned": 16,
+       "earned": 20,
        "weight": 20,
        "state": "scored"
       },
@@ -184623,7 +184627,9 @@
      "score_state": "not_computed",
      "score_missing": [
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "license_verified_at": "2027-01-01",
+     "license_source": "editorial-review-2027-01-01"
     }
    },
    "links": [
@@ -184891,8 +184897,8 @@
      "desc": "نظام معلومات جغرافي مجاني ومفتوح المصدر لإنشاء الخرائط وتحليل البيانات المكانية.",
      "url": "https://qgis.org/",
      "type": "برنامج",
-     "license": "external-link",
-     "license_note": "مفتوح المصدر (الترخيص على صفحة المشروع) — بنربط ومش بنستضيف",
+     "license": "GPL-2.0-or-later",
+     "license_note": "مفتوح المصدر بترخيص GPL-2.0-or-later حسب صفحة المشروع — بنربط ومش بنستضيف.",
      "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Spatial without Compromise · QGIS»",
      "evidence_url": "https://qgis.org/en/site/about/index.html",
      "evidence_title": "Spatial without Compromise · QGIS",
@@ -184952,7 +184958,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "license_verified_at": "2027-01-01",
+     "license_source": "editorial-review-2027-01-01"
     }
    },
    "links": [
@@ -184996,11 +185004,11 @@
      "sub": "هندسة وعلوم تطبيقية",
      "name": "أردوينو",
      "en": "Arduino",
-     "desc": "منصة إلكترونيات مفتوحة المصدر: لوحات وبيئة تطوير مجانية لتعلم البرمجة والروبوتات.",
+     "desc": "بيئة تطوير مجانية ومفتوحة المصدر (Arduino IDE، AGPLv3) لتعلم البرمجة والروبوتات والتحكم في الإلكترونيات. ترخيص تصاميم اللوحات غير متحقق منه، و«App Lab» منتج مختلف بترخيص مختلف.",
      "url": "https://www.arduino.cc/",
      "type": "منصة تعلم",
      "license": "external-link",
-     "license_note": "بيئة التطوير والأكواد مفتوحة المصدر — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+     "license_note": "بيئة تطوير Arduino IDE مجانية ومفتوحة المصدر بترخيص AGPLv3 — وده بيغطي مستودع IDE 2.x؛ ترخيص تصاميم اللوحات نفسه غير متحقق منه.",
      "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Arduino: Open-Source Boards, Software and Kits for Makers»",
      "evidence_url": "https://www.arduino.cc/en/about",
      "evidence_title": "About Arduino: Open-Source Mission, Team and History",
@@ -185031,7 +185039,7 @@
        "state": "scored"
       },
       "content": {
-       "earned": 16,
+       "earned": 20,
        "weight": 20,
        "state": "scored"
       },
@@ -185059,7 +185067,9 @@
      "score_state": "not_computed",
      "score_missing": [
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "license_verified_at": "2027-01-01",
+     "license_source": "editorial-review-2027-01-01"
     }
    },
    "links": [
@@ -185537,8 +185547,8 @@
      "evidence_by": "http-check",
      "evidence_excerpt": "A free, self-hostable feed aggregator. FreshRSS is a self-hosted RSS and Atom feed aggregator. It is lightweight, easy to work with, powerful, and customizable.",
      "source_url": "https://freshrss.org/",
-     "license": "external-link",
-     "license_note": "مفتوح المصدر (الترخيص على صفحة المشروع) — بنربط بالموقع ومش بنستضيف ولا نعيد التوزيع",
+     "license": "AGPL-3.0",
+     "license_note": "مفتوح المصدر بترخيص AGPL-3.0 حسب صفحة المشروع — بنربط ومش بنستضيف.",
      "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «FreshRSS, a free, self-hostable feeds aggregator»",
      "cost_source": "https://freshrss.org/index.html",
      "cost_checked": "2027-01-01",
@@ -185595,7 +185605,9 @@
      "score_missing": [
       "الموثوقية: نوع الجهة غير مسجّل",
       "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ]
+     ],
+     "license_verified_at": "2027-01-01",
+     "license_source": "editorial-review-2027-01-01"
     }
    },
    "links": [

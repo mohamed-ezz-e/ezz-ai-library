@@ -23,9 +23,21 @@ MARK_E = '<!-- /ny-greeting -->'
 PAGE = os.path.join(ROOT, 'index.html')
 
 BLOCK = (MARK_S +
-         '<p class="ny-greet" style="margin:10px auto 0;max-width:640px;font-weight:700;'
-         'font-size:15px;color:var(--c-gold-300);text-align:center">كل عام وأنت بخير، وسنة جديدة مليانة معرفة</p>' +
+         '<figure class="ny-greet">'
+         '<picture>'
+         '<source media="(max-width:600px)" srcset="img/ny-2027-m.webp" width="800" height="1422">'
+         '<img src="img/ny-2027-w.webp" width="1600" height="900" loading="lazy" decoding="async" '
+         'fetchpriority="low" alt="كل سنة وأنت بخير — مكتبة عز">'
+         '</picture>'
+         '</figure>'
+         '<style>.ny-greet{margin:18px auto;max-width:760px;padding:0 12px}'
+         '.ny-greet img{display:block;width:100%;height:auto;border-radius:12px;'
+         'border:1px solid rgba(200,164,92,.35)}</style>' +
          MARK_E)
+
+# مكان الإدراج: بعد قسم الهيرو (تحت أول شاشة على الموبايل، فمش بيبقى LCP)
+ANCHOR = '</section>'
+ANCHOR_HINT = 'class="hero"'
 
 
 def main():
@@ -34,13 +46,16 @@ def main():
     has = MARK_S in src
     want = START <= today < END
     if want and not has:
-        anchor = '<p class="tagline"'
-        i = src.find(anchor)
-        if i < 0:
-            print('ny_greeting: مفيش tagline — مفيش مكان للتهنئة')
+        h = src.find(ANCHOR_HINT)
+        if h < 0:
+            print('ny_greeting: مفيش هيرو — مفيش مكان للتهنئة')
             return 1
-        j = src.find('\n', i)
-        out = src[:j + 1] + BLOCK + '\n' + src[j + 1:]
+        j = src.find(ANCHOR, h)
+        if j < 0:
+            print('ny_greeting: مفيش إغلاق للهيرو')
+            return 1
+        j += len(ANCHOR)
+        out = src[:j] + '\n' + BLOCK + src[j:]
         io.open(PAGE, 'w', encoding='utf-8').write(out)
         print('ny_greeting: ظهرت (تنتهي %s)' % END.isoformat())
     elif not want and has:
