@@ -19,10 +19,14 @@ OUT="_public"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 
+# (١ يناير ٢٠٢٧) الأنماط دي متثبتة على الجذر بـ«/» في الأول. قبل كده
+# `--exclude 'data/'` كان بيمسك أي مجلد اسمه data في أي عمق — يعني
+# `catalog/data/` كمان — فـcatalog.json عمره ما اتنشر، والكاش فضل يخدم
+# نسخة قديمة (٢٧ قسم/١٤٣٠ سجل بدل ٣٤/١٥١٨) والبحث كان ناقص ٨٨ سجل.
 rsync -a \
-  --exclude '.git/' --exclude '.github/' --exclude 'node_modules/' \
-  --exclude 'tools/' --exclude 'tests/' --exclude 'docs/' --exclude 'workers/' \
-  --exclude 'data/' --exclude '_public/' --exclude '.wrangler/' \
+  --exclude '/.git/' --exclude '/.github/' --exclude '/node_modules/' \
+  --exclude '/tools/' --exclude '/tests/' --exclude '/docs/' --exclude '/workers/' \
+  --exclude '/data/' --exclude '/_public/' --exclude '/.wrangler/' \
   ./ "$OUT"/
 
 # data/ المسموح فقط — من الميدلوير نفسه، مش قايمة مكتوبة بالإيد هنا.
@@ -42,6 +46,14 @@ for p in paths:
         n += 1
 print('data/ staged: %d/%d' % (n, len(paths)))
 PY
+
+# (١ يناير ٢٠٢٧) ملف بيانات لازم يكون في النشرة نفسها: البحث في الموقع
+# بيقرا catalog/data/catalog.json، ولو مش منشور الكاش بيخدم نسخة قديمة.
+if [ ! -f "$OUT/catalog/data/catalog.json" ]; then
+  echo "::error::catalog/data/catalog.json مش في _public — البحث هيقرا نسخة قديمة"
+  exit 1
+fi
+python3 tools/check_staged_catalog.py "$OUT"
 
 # بوابات ما قبل النشر: الميدلوير موجود، والمجلد ما فيهوش أدوات ولا data/ داخلي.
 python3 tools/check_middleware.py
