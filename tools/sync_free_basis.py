@@ -42,13 +42,15 @@ def build(root):
     lib = st['library']
     cat = st['catalog']
     # المقام جنب النسبة على طول — بوابة check_breakdown_sums بترفض نسبة بلا مقام
-    line1 = ('المكتبة الرئيسية: %s٪ (%s من %s مجاني)'
-             % (_ar_num(lib['free_share']), _ar_num(lib['free_count']),
-                _ar_num(lib['resources'])))
-    line2 = ('الفهرس كله: %s٪ موثّق مجاني بنص (%s من %s)، والباقي غير مقيس (%s)'
-             % (_ar_num(cat['free_share']), _ar_num(cat['free_documented']),
-                _ar_num(cat['records']), _ar_num(cat['cost_unmeasured'])))
-    return line1 + '\n' + line2
+    # (٢ يناير ٢٠٢٧، main) **ممنوع نسبة مجاني على الموقع**: ٣١٧ موثّق من ١٥٦٩
+    # والباقي غير مقيس، فأي نسبة بتضلّل الزائر. بنعرض الأعداد و«٠ مدفوع» بس.
+    # (٢ يناير ٢٠٢٧، main) الصيغة النهائية: **أعداد بس، صفر نسب**. النسبة
+    # كانت بتقرأ للزائر إن ٨٠٪ مش مجاني، والحقيقة إننا مقسناهاش.
+    line1 = ('%s مدفوع · %s موثّق مجاني في المكتبة الرئيسية · %s موثّق مجاني بنص في الفهرس الشامل · %s غير مقيس'
+             % (_ar_num(cat.get('cost_paid', 0)), _ar_num(lib['free_count']),
+                _ar_num(cat['free_documented']), _ar_num(cat['cost_unmeasured'])))
+    line2 = ''
+    return line1
 
 
 EN_NAMES = {

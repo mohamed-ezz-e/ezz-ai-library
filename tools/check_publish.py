@@ -270,6 +270,30 @@ def check(root):
             _out = (_r.stdout or _r.stderr or '').strip().splitlines()
             fails.append("بصمات الأصول: %s" % (_out[-1] if _out else 'فشل الفحص'))
 
+    # 9) ممنوع نسبة مجاني على الموقع (قرار main ٢ يناير ٢٠٢٧)
+    #    «٢٠٫٢٪» بتقرأ للزائر إن ٨٠٪ من المكتبة مش مجاني — والحقيقة إننا مقسناهاش.
+    #    الأعداد بس: ٠ مدفوع · ٧٨٤ · ٣١٧ · ١٢٥٢. البوابة بتمنع رجوع أي نسبة.
+    _FREE_PCT = [
+        re.compile(r'free_share'),
+        re.compile(r'نسبة المجاني'),
+        re.compile(r'(?:٪|%)\s*موثّق مجاني'),
+        re.compile(r'موثّق مجاني بنص\s*\((?:٪|%|\d)'),
+    ]
+    for _base, _dirs, _files in os.walk(root):
+        _dirs[:] = [d for d in _dirs if d not in ('.git', 'node_modules', 'tools', 'data', '_public', '.wrangler')]
+        for _f in _files:
+            if not _f.endswith('.html'):
+                continue
+            _p = os.path.join(_base, _f)
+            try:
+                _h = read(_p)
+            except OSError:
+                continue
+            for _rx in _FREE_PCT:
+                if _rx.search(_h):
+                    fails.append("%s: نسبة/حقل مجاني ممنوع (%s)" % (os.path.relpath(_p, root).replace(os.sep, '/'), _rx.pattern))
+                    break
+
     notes.append("سجلات الفهرس: %d · أقسام: %d · sitemap: %d رابطًا"
                  % (len(recs), len(by_key(recs)), len(locs_of(sm))))
     return fails, notes
