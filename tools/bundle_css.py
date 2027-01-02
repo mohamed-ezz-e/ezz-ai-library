@@ -78,6 +78,12 @@ def main():
     html = io.open(PAGE, encoding='utf-8').read()
     if BUNDLED.search(html):
         new = BUNDLED.sub('<link rel="stylesheet" href="home-bundle.css?v=%s">' % digest, html, count=1)
+        # أي رابط CSS محلي تاني في الصفحة لازم يتشال — الحزمة فيها محتواه
+        for m in list(LINK.finditer(new)):
+            q = local_path(m.group(1))
+            if q.endswith('.css') and os.path.exists(q):
+                new = new[:m.start()] + new[m.end():]
+        new = re.sub(r'\n{2,}', '\n', new)
     else:
         first = LINK.search(html)
         if not first:
