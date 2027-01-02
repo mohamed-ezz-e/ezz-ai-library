@@ -77,6 +77,10 @@ jobs:
         run: python3 tools/check_middleware.py
 
       - name: Deploy with wrangler
+        # (٢ يناير ٢٠٢٧، main) تشغيل قعد معلّق ساعتين على الخطوة دي وعطّل كل
+        # اللي بعده. مهلة صارمة، وتنزيل wrangler بمهلته، عشان التعليق يفشل
+        # بسرعة بدل ما يعلّق النشر كله.
+        timeout-minutes: 10
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -111,7 +115,7 @@ jobs:
           fi
           ls /tmp/fbuild 2>/dev/null | head -3
           set -o pipefail
-          npx --yes wrangler@3 pages deploy _public --project-name ezz-library --branch main --commit-dirty=false 2>&1 | tee /tmp/deploy.log
+          timeout 420 npx --yes wrangler@3 pages deploy _public --project-name ezz-library --branch main --commit-dirty=false 2>&1 | tee /tmp/deploy.log
           rc=$?
           echo "::warning::wrangler $(npx --yes wrangler@3 --version 2>/dev/null | tail -1) | exit=$rc"
           sed -e 's/\x1b\[[0-9;]*[a-zA-Z]//g' -e 's/^[^A-Za-z0-9]*//' /tmp/deploy.log | grep -v '^$' | tail -25 | while IFS= read -r l; do echo "::warning::dep| $l"; done
@@ -168,6 +172,7 @@ jobs:
       # ده خالص (دالة جديدة /api/ping ردّت ٤٠٤)، فالبوت والفورم واقعين. الوركر
       # مش بيعتمد على plumbing المشروع. النشر هنا عشان الـtoken موجود في الـCI بس.
       - name: Deploy the API worker
+        timeout-minutes: 8
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
