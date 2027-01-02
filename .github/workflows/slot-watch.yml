@@ -38,7 +38,7 @@ jobs:
       # لو سلوت عدّى ٦٠ دقيقة من غير نشر — وده بيبان في GitHub وبيوصل main.
       - name: تنبيه — سلوت عدّى ٦٠ دقيقة من غير نشر
         if: always()
-        run: python3 tools/check_post_slots.py --alert-minutes 60
+        run: python3 tools/check_post_slots.py --alert-minutes 60 --check-youtube
 
       - name: حفظ سطر الترجّيغر
         run: |

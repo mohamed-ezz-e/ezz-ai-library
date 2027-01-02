@@ -101,6 +101,42 @@ def main(argv):
     # (٢ يناير ٢٠٢٧) تنبيه حقيقي: سلوت عدّى أكتر من ساعة من غير نشر = التشغيل
     # بيرجع أحمر عشان يبان. قبل كده كانت الأداة بترجع 0 دايمًا، فلو الترجّيغر
     # نفسه ما اشتغلش (زي ما حصل ٢ يناير: GitHub رمى تشغيلات الكرون) محدش يعرف.
+    # (٢ يناير ٢٠٢٧) فيديو يوتيوب اختفى بعد رفعه واتنشر: الفحص ده بيتأكد إن
+    # كل سلوت متسجّل «published» على يوتيوب لسه اللينك بتاعه شغال. لو الفيديو
+    # اتشال، بنرفع ::error — العيب في مسار الرفع مش حادثة فردية.
+    if '--check-youtube' in argv:
+        import urllib.error
+        import urllib.request
+        dead = []
+        for s in queue['slots']:
+            if s.get('youtube_state') != 'published':
+                continue
+            u = (s.get('youtube_url') or '').strip()
+            if not u.startswith('http'):
+                continue
+            # oEmbed بيرجّع 200 + العنوان للفيديو الموجود، و404 لو الفيديو
+            # مش موجود/متشال. طلب الصفحة نفسها بيرجّع 200 حتى للفيديو المشال،
+            # فماكانش بيكشف الاختفاء.
+            import urllib.parse
+            oe = ('https://www.youtube.com/oembed?format=json&url='
+                  + urllib.parse.quote(u, safe=''))
+            req = urllib.request.Request(oe, headers={
+                'User-Agent': 'Mozilla/5.0 (compatible; ezz-slot-watch/1.0)'})
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    code = r.getcode()
+            except urllib.error.HTTPError as e:
+                code = e.code
+            except Exception:
+                code = 0
+            if code != 200:
+                dead.append((s.get('guid'), u, code))
+        for guid, u, code in dead:
+            print('::error::فيديو يوتيوب مش متاح (%s): %s — %s' % (code, guid, u))
+        if dead:
+            print('FAIL — %d فيديو متسجّل منشور ولينكه مش شغال' % len(dead))
+            return 1
+
     alert_after = None
     if '--alert-minutes' in argv:
         i = argv.index('--alert-minutes')
