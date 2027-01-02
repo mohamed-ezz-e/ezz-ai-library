@@ -50,13 +50,22 @@ def clean(html):
 
 
 def fetch(url):
-    """يرجّع (final_url, excerpt) أو (None, None)."""
+    """يرجّع (final_url, excerpt, reason). reason = سبب عدم وجود مقتطف."""
+    try:
+        return _fetch(url)
+    except urllib.error.HTTPError as e:
+        return None, None, 'http_%d' % e.code
+    except Exception as e:
+        return None, None, type(e).__name__
+
+
+def _fetch(url):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ar,en;q=0.7'})
     with urllib.request.urlopen(req, timeout=20) as r:
         final = r.geturl()
         ctype = (r.headers.get('Content-Type') or '').lower()
         if 'html' not in ctype and 'text' not in ctype:
-            return final, None
+            return final, None, 'not_html'
         raw = r.read(400000)
         enc = 'utf-8'
         m = re.search(r'charset=([\w-]+)', ctype)
@@ -82,11 +91,11 @@ def fetch(url):
     if len(cand) < 40 and title:
         cand = title
     if len(cand) < 40:
-        return final, None
+        return final, None, 'no_readable_text'
     # المقتطف = نص الصفحة نفسه بس. العنوان مش جزء من الاقتباس: البلوك على
     # صفحة السجل بيعرض المقتطف بين علامتي اقتباس، فلازم يكون كلام الصفحة
     # زي ما هو من غير أي تجميع من عندنا.
-    return final, cand[:240]
+    return final, cand[:240], None
 
 
 def main(argv):
@@ -119,21 +128,24 @@ def main(argv):
     batch = todo[:limit]
 
     def work(rec):
-        try:
-            final, ex = fetch(rec['url'])
-        except Exception:
-            return rec, None, None
-        return rec, final, ex
+        final, ex, reason = fetch(rec['url'])
+        return rec, final, ex, reason
 
     got = 0
     with ThreadPoolExecutor(max_workers=24) as pool:
-        for rec, final, ex in pool.map(work, batch):
+        for rec, final, ex, reason in pool.map(work, batch):
             rec['evidence_checked'] = today()
             if not ex:
+                # (٢ يناير ٢٠٢٧) اللي المصدر مش متاح ليه: يفضل «قيد التأكد»
+                # بسببه — مفيش مقتطف مخترع ولا بلوك فاضي على الصفحة.
+                rec['evidence_state'] = 'unreachable'
+                rec['evidence_reason'] = reason or 'no_readable_text'
                 continue
             rec['evidence_excerpt'] = ex
             rec['evidence_url'] = final or rec['url']
             rec['evidence_by'] = 'fetch-script'
+            rec.pop('evidence_state', None)
+            rec.pop('evidence_reason', None)
             got += 1
             if dry:
                 print(rec['id'], '|', ex[:100])

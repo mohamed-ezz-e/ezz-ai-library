@@ -6,7 +6,7 @@
   "built": "2027-01-02",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
   "total": 1503,
-  "verified": 120,
+  "verified": 121,
   "checked": 136,
   "sections_live": 34,
   "sections_partial": 0,
@@ -280,8 +280,8 @@
     "reason": "الموقع ردّ 404 ومكتوب عليه «This app isn't live yet» — المنتج نفسه مش منشور؛ اتشال من الفهرس في ٢٠٢٦-١٢-٢١ بقرار المالك. لو رجع اشتغل يتضاف تاني بنفس المعرف."
    }
   ],
-  "shallow": 992,
-  "no_evidence": 391
+  "shallow": 993,
+  "no_evidence": 389
  },
  "sections": [
   {
@@ -299,8 +299,8 @@
    "cert_warn": 0,
    "pending": 1,
    "status": "live",
-   "shallow": 189,
-   "no_evidence": 42
+   "shallow": 190,
+   "no_evidence": 41
   },
   {
    "n": 2,
@@ -584,13 +584,13 @@
     21
    ],
    "count": 130,
-   "verified": 8,
+   "verified": 9,
    "checked": 26,
    "cert_warn": 0,
    "pending": 3,
    "status": "live",
    "shallow": 79,
-   "no_evidence": 43
+   "no_evidence": 42
   },
   {
    "n": 18,
@@ -957,7 +957,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -988,7 +990,7 @@
    "added": "2026-12-15",
    "source_url": "https://gemini.google.com/",
    "license": "external-link",
-   "evidence_url": "https://web.archive.org/web/20261225105355/https://gemini.google.com/",
+   "evidence_url": "https://gemini.google.com/",
    "evidence_date": "2026-12-25",
    "evidence_checked": "2027-01-02",
    "evidence_status": "200",
@@ -1009,7 +1011,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 16,
+     "earned": 22,
      "weight": 30,
      "state": "scored"
     },
@@ -1043,8 +1045,10 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_class": "shallow",
+   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "evidence_excerpt": "نقدّم لك Gemini، المساعد المستند إلى ذكاء Google الاصطناعي، وهو على أتمّ الاستعداد لدعمك في الكتابة والتخطيط واستلهام الأفكار والمزيد. إمكانات الذكاء الاصطناعي التوليدي في متناول يديك.",
+   "evidence_by": "fetch-script"
   },
   {
    "sec": "AI",
@@ -1215,7 +1219,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -1393,7 +1399,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -1653,7 +1661,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -1738,7 +1748,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -2454,7 +2466,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -2632,7 +2646,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -3248,7 +3264,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "HTTPException"
   },
   {
    "sec": "AI",
@@ -3331,7 +3349,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -3939,7 +3959,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "AI",
@@ -6322,7 +6344,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -6412,7 +6436,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_404"
   },
   {
    "sec": "AI",
@@ -6867,7 +6893,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -7044,7 +7072,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -7393,7 +7423,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -7479,7 +7511,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -8085,7 +8119,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -9127,7 +9163,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "DEV",
@@ -9715,7 +9753,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "DEV",
@@ -9965,7 +10005,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "DEV",
@@ -10296,7 +10338,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "DEV",
@@ -11555,7 +11599,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "DEV",
@@ -11635,7 +11681,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "DEV",
@@ -11884,7 +11932,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "DEV",
@@ -12224,7 +12274,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "DEV",
@@ -12551,7 +12603,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "DEV",
@@ -13221,7 +13275,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "TimeoutError"
   },
   {
    "sec": "DEV",
@@ -13387,7 +13443,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "DEV",
@@ -15474,7 +15532,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "DEV",
@@ -15808,7 +15868,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "DEV",
@@ -15972,7 +16034,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "DEV",
@@ -17972,7 +18036,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -18881,7 +18947,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "EDU",
@@ -18968,7 +19036,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "EDU",
@@ -19655,7 +19725,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -19819,7 +19891,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "EDU",
@@ -20681,7 +20755,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_522"
   },
   {
    "sec": "EDU",
@@ -20957,7 +21033,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -21042,7 +21120,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -21127,7 +21207,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -21212,7 +21294,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -21297,7 +21381,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -21382,7 +21468,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -21467,7 +21555,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -21552,7 +21642,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -21640,7 +21732,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -21725,7 +21819,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -21810,7 +21906,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -21895,7 +21993,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -21980,7 +22080,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -22065,7 +22167,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -22150,7 +22254,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -22235,7 +22341,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -22323,7 +22431,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -22411,7 +22521,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -22496,7 +22608,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -22581,7 +22695,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -22669,7 +22785,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -22757,7 +22875,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -22842,7 +22962,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -22927,7 +23049,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -23015,7 +23139,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -23100,7 +23226,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -23188,7 +23316,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -23273,7 +23403,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -23361,7 +23493,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -23449,7 +23583,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -23537,7 +23673,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -23622,7 +23760,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -23707,7 +23847,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -23792,7 +23934,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -23877,7 +24021,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -23962,7 +24108,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -24050,7 +24198,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -24138,7 +24288,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -24223,7 +24375,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -24311,7 +24465,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -24399,7 +24555,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -24487,7 +24645,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -24575,7 +24735,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -24663,7 +24825,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -24748,7 +24912,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -24836,7 +25002,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -24921,7 +25089,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -25009,7 +25179,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -25094,7 +25266,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -25179,7 +25353,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -25264,7 +25440,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -25352,7 +25530,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -25437,7 +25617,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -25522,7 +25704,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -25610,7 +25794,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -25695,7 +25881,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "EDU",
@@ -25786,7 +25974,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -25964,7 +26154,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "EDU",
@@ -26142,7 +26334,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "EDU",
@@ -26231,7 +26425,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "EDU",
@@ -26588,7 +26784,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -26856,7 +27054,9 @@
    "evidence_date": "2026-11-18",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -28369,7 +28569,9 @@
    "evidence_date": "2026-12-09",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "EDU",
@@ -28456,7 +28658,9 @@
    "evidence_date": "2026-12-15",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "EDU",
@@ -28896,7 +29100,9 @@
    "evidence_date": "2025-08-04",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "UNI",
@@ -29513,7 +29719,9 @@
    "evidence_date": "2026-12-04",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "UNI",
@@ -29600,7 +29808,9 @@
    "evidence_date": "2026-10-21",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "UNI",
@@ -29762,7 +29972,9 @@
    "evidence_date": "2026-12-21",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "UNI",
@@ -29924,7 +30136,9 @@
    "evidence_date": "2026-05-19",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "UNI",
@@ -30004,7 +30218,9 @@
    "evidence_date": "2026-12-23",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "UNI",
@@ -30084,7 +30300,9 @@
    "evidence_date": "2026-12-20",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "UNI",
@@ -30164,7 +30382,9 @@
    "evidence_date": "2026-11-18",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "UNI",
@@ -30598,7 +30818,9 @@
    "evidence_date": "2026-11-20",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "GRAD",
@@ -31999,7 +32221,9 @@
    "evidence_date": "2026-12-11",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "CRS",
@@ -32777,7 +33001,9 @@
    "evidence_date": "2024-08-30",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_412"
   },
   {
    "sec": "SCH",
@@ -33228,7 +33454,9 @@
    "evidence_date": "2026-11-20",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "SCH",
@@ -33912,7 +34140,9 @@
    ],
    "evidence_checked": "2027-01-02",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "SCH",
@@ -34331,7 +34561,9 @@
    "evidence_date": "2026-11-03",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "TimeoutError"
   },
   {
    "sec": "SCH",
@@ -34412,7 +34644,9 @@
    "evidence_date": "2026-11-21",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "SCH",
@@ -34576,7 +34810,9 @@
    "evidence_date": "2026-06-16",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_429"
   },
   {
    "sec": "SCH",
@@ -35533,7 +35769,9 @@
    "evidence_date": "2026-12-18",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "JOB",
@@ -35700,7 +35938,9 @@
    "evidence_date": "2026-12-03",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "JOB",
@@ -35877,7 +36117,9 @@
    "evidence_date": "2025-12-11",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "SME",
@@ -36232,7 +36474,9 @@
    "evidence_date": "2011-02-02",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_405"
   },
   {
    "sec": "SME",
@@ -37234,7 +37478,9 @@
    "evidence_date": "2026-12-05",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "SME",
@@ -40652,7 +40898,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "LAW",
@@ -40740,7 +40988,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "LAW",
@@ -41369,7 +41619,9 @@
    "evidence_date": "2026-12-27",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "GOV",
@@ -41545,7 +41797,9 @@
    "evidence_date": "2026-10-17",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "GOV",
@@ -41632,7 +41886,9 @@
    "evidence_date": "2026-12-04",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "GOV",
@@ -42340,7 +42596,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "GOV",
@@ -42601,7 +42859,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "GOV",
@@ -42779,7 +43039,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "GOV",
@@ -42864,7 +43126,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "GOV",
@@ -42949,7 +43213,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "GOV",
@@ -43034,7 +43300,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "GOV",
@@ -43205,7 +43473,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "GOV",
@@ -43289,7 +43559,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "GOV",
@@ -43373,7 +43645,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "GOV",
@@ -43458,7 +43732,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "MGT",
@@ -43818,7 +44094,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MGT",
@@ -43984,7 +44262,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "MGT",
@@ -44331,7 +44611,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "MGT",
@@ -44749,7 +45031,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MGT",
@@ -44829,7 +45113,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MGT",
@@ -44988,7 +45274,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "RemoteDisconnected"
   },
   {
    "sec": "MGT",
@@ -45228,7 +45516,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MGT",
@@ -45474,7 +45764,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MGT",
@@ -45633,7 +45925,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MGT",
@@ -45711,7 +46005,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "MGT",
@@ -45872,7 +46168,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MGT",
@@ -46124,7 +46422,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "FIN",
@@ -46207,7 +46507,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "RemoteDisconnected"
   },
   {
    "sec": "FIN",
@@ -46466,7 +46768,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "FIN",
@@ -46719,7 +47023,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "FIN",
@@ -46878,7 +47184,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "FIN",
@@ -47679,7 +47987,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_401"
   },
   {
    "sec": "MKT",
@@ -48176,7 +48486,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "MKT",
@@ -48981,7 +49293,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MKT",
@@ -49232,7 +49546,9 @@
    "evidence_date": "2026-07-17",
    "evidence_status": "200",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_522"
   },
   {
    "sec": "MKT",
@@ -50065,7 +50381,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "TimeoutError"
   },
   {
    "sec": "MKT",
@@ -50145,7 +50463,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "MKT",
@@ -50228,7 +50548,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "MKT",
@@ -50307,7 +50629,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "MKT",
@@ -50970,7 +51294,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MKT",
@@ -51947,7 +52273,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "LANG",
@@ -52024,7 +52352,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "LANG",
@@ -52101,7 +52431,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "LANG",
@@ -52849,7 +53181,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "LANG",
@@ -53007,7 +53341,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "LANG",
@@ -53092,7 +53428,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "LANG",
@@ -53581,7 +53919,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "BOOK",
@@ -54497,7 +54837,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "BOOK",
@@ -54587,7 +54929,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "BOOK",
@@ -54922,7 +55266,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "BOOK",
@@ -55254,7 +55600,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "BOOK",
@@ -55414,7 +55762,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "BOOK",
@@ -55665,7 +56015,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "BOOK",
@@ -55824,7 +56176,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -56240,7 +56594,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -56490,7 +56846,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "RemoteDisconnected"
   },
   {
    "sec": "BOOK",
@@ -56775,11 +57133,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 67,
-   "grade_ar": "مقبول",
+   "score": 79,
+   "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
-     "earned": 10,
+     "earned": 22,
      "weight": 30,
      "state": "scored"
     },
@@ -56811,9 +57169,12 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "ev_class": "real",
+   "ev_reason": "مقتطف + رابط أعمق",
+   "evidence_checked": "2027-01-02",
+   "evidence_excerpt": "يمكنك الوصول إلى \"نماذج Google\" باستخدام حساب شخصي على Google أو حساب على Google Workspace (للاستخدام التجاري).",
+   "evidence_url": "https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/forms/&followup=https://docs.google.com/forms/&ltmpl=forms&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S506875357:1798866894219220",
+   "evidence_by": "fetch-script"
   },
   {
    "sec": "BOOK",
@@ -56890,7 +57251,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "BOOK",
@@ -56971,7 +57334,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "BOOK",
@@ -57051,7 +57416,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "RemoteDisconnected"
   },
   {
    "sec": "BOOK",
@@ -57209,7 +57576,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "BOOK",
@@ -57376,7 +57745,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -57455,7 +57826,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -58379,7 +58752,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MEDIA",
@@ -58705,7 +59080,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MEDIA",
@@ -58867,7 +59244,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MEDIA",
@@ -59024,7 +59403,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_401"
   },
   {
    "sec": "MEDIA",
@@ -59101,7 +59482,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MEDIA",
@@ -59178,7 +59561,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MEDIA",
@@ -59751,7 +60136,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MEDIA",
@@ -60076,7 +60463,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MEDIA",
@@ -60233,7 +60622,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MEDIA",
@@ -60474,7 +60865,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MEDIA",
@@ -61120,7 +61513,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "PROD",
@@ -61863,7 +62258,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "PROD",
@@ -62273,7 +62670,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "PROD",
@@ -62517,7 +62916,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "PROD",
@@ -62849,7 +63250,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "PROD",
@@ -62928,7 +63331,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "PROD",
@@ -63173,7 +63578,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "TimeoutError"
   },
   {
    "sec": "PROD",
@@ -64168,7 +64575,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "STAT",
@@ -64418,7 +64827,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "STAT",
@@ -65004,7 +65415,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "ENV",
@@ -65411,7 +65824,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "ENV",
@@ -65570,7 +65985,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "ENV",
@@ -65648,7 +66065,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "ENV",
@@ -66126,7 +66545,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "ENV",
@@ -66909,7 +67330,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "TRAV",
@@ -67152,7 +67575,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "ART",
@@ -68610,7 +69035,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "ART",
@@ -68687,7 +69114,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "ART",
@@ -68845,7 +69274,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "id": "GOV-0027",
@@ -68921,7 +69352,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "id": "GOV-0028",
@@ -68997,7 +69430,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "id": "GOV-0029",
@@ -69069,7 +69504,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "id": "GOV-0030",
@@ -69142,7 +69579,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "id": "DIS-0001",
@@ -71130,7 +71569,9 @@
    "score_missing": [],
    "review_note": "الموقع بيرفض الفحص الآلي — مقدرناش نقيس",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "DIS",
@@ -71719,7 +72160,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "GRAD",
@@ -71797,7 +72240,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "GRAD",
@@ -71875,7 +72320,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "GRAD",
@@ -72038,7 +72485,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "GRAD",
@@ -72355,7 +72804,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "GRAD",
@@ -72657,7 +73108,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "id": "BOOK-0064",
@@ -73849,7 +74302,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "id": "MGT-0032",
@@ -74229,7 +74684,9 @@
     "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "id": "BOOK-0073",
@@ -74606,7 +75063,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "id": "SEC-0013",
@@ -74688,7 +75147,9 @@
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "id": "AI-0105",
@@ -74761,7 +75222,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "id": "AI-0106",
@@ -74841,7 +75304,9 @@
     "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "id": "BOOK-0078",
@@ -74920,7 +75385,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "id": "BOOK-0079",
@@ -75085,7 +75552,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "id": "BOOK-0081",
@@ -75166,7 +75635,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "id": "DEV-0100",
@@ -76321,7 +76792,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "TimeoutError"
   },
   {
    "sec": "JOB",
@@ -76643,7 +77116,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -77062,7 +77537,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -77484,7 +77961,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "SEC",
@@ -78093,7 +78572,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -78177,7 +78658,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "EDU",
@@ -78521,7 +79004,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "MGT",
@@ -78602,7 +79087,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "MGT",
@@ -78690,7 +79177,9 @@
    "studies_title": "مكتبة الدراسات — إدارة الأعمال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -78948,7 +79437,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -79032,7 +79523,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -79203,7 +79696,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -79287,7 +79782,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -79814,7 +80311,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -79989,7 +80488,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -80336,7 +80837,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -80506,7 +81009,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -80944,7 +81449,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -81117,7 +81624,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "EARN",
@@ -81203,7 +81712,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -81556,7 +82067,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "EARN",
@@ -81909,7 +82422,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -81995,7 +82510,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "EARN",
@@ -82081,7 +82598,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "HLTH",
@@ -82410,7 +82929,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "HLTH",
@@ -83049,7 +83570,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "HLTH",
@@ -83382,7 +83905,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "STAT",
@@ -83464,7 +83989,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "TRAV",
@@ -83962,7 +84489,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "TRAV",
@@ -84199,7 +84728,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "TRAV",
@@ -84356,7 +84887,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "TRAV",
@@ -84433,7 +84966,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_520"
   },
   {
    "sec": "TRAV",
@@ -84599,7 +85134,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "EDU",
@@ -84684,7 +85221,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "EDU",
@@ -84771,7 +85310,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "EDU",
@@ -85292,7 +85833,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -85547,7 +86090,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "STAT",
@@ -85704,7 +86249,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "STAT",
@@ -86677,7 +87224,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -86846,7 +87395,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -87013,7 +87564,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -87096,7 +87649,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -88213,7 +88768,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -88294,7 +88851,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -89870,7 +90429,9 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "AI",
@@ -89952,7 +90513,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "AI",
@@ -90555,7 +91118,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -91323,7 +91888,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "AI",
@@ -91578,7 +92145,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "AI",
@@ -92547,7 +93116,9 @@
    "score_state": "computed",
    "score_missing": [],
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "AI",
@@ -92717,7 +93288,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -92972,7 +93545,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "AI",
@@ -93489,7 +94064,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -94357,7 +94934,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "AI",
@@ -94609,7 +95188,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -94691,7 +95272,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "AI",
@@ -95029,7 +95612,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -95113,7 +95698,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "AI",
@@ -98185,7 +98772,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "LANG",
@@ -98267,7 +98856,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "LANG",
@@ -98518,7 +99109,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "LANG",
@@ -98893,7 +99486,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "LANG",
@@ -98994,7 +99589,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "LANG",
@@ -101219,7 +101816,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "LANG",
@@ -101299,7 +101898,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "LANG",
@@ -101636,7 +102237,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MGT",
@@ -102877,7 +103480,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "DEV",
@@ -104210,7 +104815,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "BOOK",
@@ -106506,7 +107113,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "EDU",
@@ -107078,7 +107687,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -107157,7 +107768,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -107236,7 +107849,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -107315,7 +107930,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -108151,7 +108768,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -108233,7 +108852,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -108315,7 +108936,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -108397,7 +109020,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EDU",
@@ -108566,7 +109191,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "EDU",
@@ -108828,7 +109455,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "country": "eg",
@@ -109679,7 +110308,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "EARN",
@@ -111043,7 +111674,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "ART",
@@ -111250,7 +111883,9 @@
    ],
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
-   "ev_reason": "مفيش evidence_excerpt"
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_state": "unreachable",
+   "evidence_reason": "URLError"
   },
   {
    "sec": "ART",
@@ -111449,7 +112084,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "ART",
@@ -111547,7 +112184,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "ART",
@@ -111963,7 +112602,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "ART",
@@ -112340,7 +112981,9 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_429"
   },
   {
    "sec": "ART",
@@ -112504,7 +113147,9 @@
    "score_missing": [],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -112585,7 +113230,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "not_html"
   },
   {
    "sec": "BOOK",
@@ -112666,7 +113313,9 @@
    ],
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -112768,7 +113417,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -112870,7 +113521,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -113077,7 +113730,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -113385,7 +114040,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -113487,7 +114144,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -114518,7 +115177,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -114620,7 +115281,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -114722,7 +115385,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -114925,7 +115590,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -115027,7 +115694,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -115129,7 +115798,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -115231,7 +115902,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -115333,7 +116006,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -116344,7 +117019,9 @@
    "tier_ar": "رابط شغال",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "BOOK",
@@ -119908,7 +120585,9 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "DATA",
@@ -119991,7 +120670,9 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "country": "global",
@@ -122354,7 +123035,9 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "country": "global",
@@ -124033,7 +124716,9 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MUS",
@@ -124116,7 +124801,9 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MUS",
@@ -124285,7 +124972,9 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "MUS",
@@ -125318,7 +126007,9 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "FLT",
@@ -125829,7 +126520,9 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "CIV",
@@ -125997,7 +126690,9 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "CIV",
@@ -126251,7 +126946,9 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "no_readable_text"
   },
   {
    "sec": "CIV",
@@ -126420,7 +127117,9 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_307"
   },
   {
    "sec": "CIV",
@@ -126673,7 +127372,9 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "CIV",
@@ -127216,7 +127917,9 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "CHD",
@@ -128037,7 +128740,9 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "ELD",
@@ -128499,7 +129204,9 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "HIST",
@@ -128854,7 +129561,9 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_308"
   },
   {
    "sec": "HIST",
@@ -129729,7 +130438,9 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "GAME",
@@ -129819,7 +130530,9 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "evidence_checked": "2027-01-02"
+   "evidence_checked": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "http_403"
   },
   {
    "sec": "GAME",

@@ -419,7 +419,19 @@ def page(rid, v, sec_ar, sec_slug, related):
     _eu = (v.get('evidence_url') or '').strip()
     _ed = (v.get('evidence_checked') or '').strip()
     evblock = ''
-    if _ex and _eu.startswith('http'):
+    _REASON_AR = {'http_403': 'المصدر بيرفض الطلب الآلي (403)',
+                  'http_401': 'المصدر بيطلب تسجيل دخول (401)',
+                  'http_404': 'صفحة المصدر مش موجودة (404)',
+                  'no_readable_text': 'صفحة المصدر من غير نص مقروء',
+                  'not_html': 'رابط المصدر مش صفحة HTML',
+                  'URLError': 'تعذّر الوصول للمصدر',
+                  'timeout': 'المصدر مش بيرد'}
+    if (not _ex) and v.get('evidence_state') == 'unreachable':
+        _why = _REASON_AR.get(str(v.get('evidence_reason') or ''), 'المصدر مش متاح للفحص الآلي')
+        evblock = ('<section class="from-src" aria-label="حالة الدليل">'
+                   '<h2>قيد التأكد</h2>'
+                   '<p class="src-line">لسه مفيش مقتطف من المصدر: %s.</p></section>' % esc(_why))
+    elif _ex and _eu.startswith('http'):
         _edtxt = (' · اتفحص في %s' % ardate(_ed)) if _ed else ''
         evblock = ('<section class="from-src" aria-label="من المصدر">'
                    '<h2>من المصدر</h2>'
