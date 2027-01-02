@@ -85,9 +85,9 @@ PY
 # مابيتنفّذش. الملف ده بيقول لـPages أي مسارات تعدي على الـFunctions. مكتوب هنا
 # (مولَّد) مش في الريبو، عشان يفضل مربوط بمجلد النشر.
 cat > "$OUT/_routes.json" <<'ROUTES'
-{"version": 1, "include": ["/*"], "exclude": []}
+{"version": 1, "include": ["/api/*"], "exclude": []}
 ROUTES
-echo "_routes.json مكتوب: كل المسارات تعدي على الـFunctions (الميدلوير هو اللي بيحجب)"
+echo "_routes.json مكتوب: /api/* بس تعدي على الـFunctions"
 
 # (٢ يناير ٢٠٢٧، main) حماية مؤقتة مش محتاجة Functions: الميدلوير واقع،
 # و`/data/canonical.json` (٦٫٧ ميجا) و`AGENTS.md` كانوا مكشوفين للعامة.
