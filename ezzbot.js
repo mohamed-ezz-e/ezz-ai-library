@@ -43,7 +43,14 @@
   })();
   var NAME = LIB ? LIB[1] : 'مكتبة عز';
   var SCOPE = LIB && LIB[2] ? LIB[2] : null;
-  var CHIPS = ['حاجة مجانية بالكامل', 'أبدأ منين؟', 'إيه أرخص بديل؟'];
+  // (٢ يناير ٢٠٢٧، main) الأزرار كانت بتبعت نصها كسؤال حرفي، فالبوت يدوّر على
+  // «حاجة مجانية بالكامل» في الفهرس ومايلاقيش حاجة — أول حاجة بيشوفها الزائر
+  // وكانت بتفشل. دلوقتي كل زرار شايل **نية** بتتنفّذ كفلتر حقيقي على الفهرس.
+  var CHIPS = [
+    { t: 'حاجة مجانية بالكامل', q: '__free__' },
+    { t: 'أبدأ منين؟', q: '__start__' },
+    { t: 'إيه أرخص بديل؟', q: '__cheap__' }
+  ];
   var idx = null, loading = false;
 
   function norm(s) {
@@ -168,7 +175,11 @@
     (idx.resources || []).forEach(function (r) {
       // البوت على مكتبة معيّنة بيرد من مواردها بس
       if (SCOPE && SCOPE.indexOf(String(r.s || '').toLowerCase()) === -1) return;
-      out.push({ n: r.n, o: r.e || r.c || '', u: '/r/' + r.id, hay: norm([r.n, r.e, r.s, r.c, r.t].join(' ')) });
+      // f = لابل الخطة المجانية على السجل («خطة مجانية» / «مجاني بحدود» …).
+      // الفلتر بيقيس الحقل ده مش بيدوّر على كلمة «مجاني» في النص.
+      var free = /مجان/.test(String(r.f || '')) || /مجان/.test(String(r.d || ''));
+      out.push({ n: r.n, o: r.e || r.c || '', u: '/r/' + r.id, free: free,
+                 hay: norm([r.n, r.e, r.s, r.c, r.t].join(' ')) });
     });
     (idx.services || []).forEach(function (s) {
       out.push({ n: s.n, o: s.sub || s.cat || '', u: s.u || '', hay: norm([s.n, s.sub, s.cat].join(' ')) });
@@ -194,16 +205,61 @@
     say('أهلًا بيك في ' + NAME + (SCOPE ? '. اسألني عن أي مورد في المكتبة دي، وكل إجابة معاها لينك.' : '. اسألني عن أي مورد أو خدمة في المكتبة، وكل إجابة معاها لينك.'));
     CHIPS.forEach(function (c) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'ezzbot-chip'; b.textContent = c;
-      b.addEventListener('click', function () { ask(c); });
+      b.type = 'button'; b.className = 'ezzbot-chip'; b.textContent = c.t;
+      b.addEventListener('click', function () { ask(c.q, c.t); });
       chips.appendChild(b);
     });
   }
 
-  function ask(text) {
+  function addHit(d, r) {
+    var wrap = document.createElement('span');
+    wrap.className = 'ezzbot-hit';
+    var b = document.createElement('b'); b.textContent = r.n;
+    var sm = document.createElement('small'); sm.textContent = r.o || '';
+    wrap.appendChild(b); wrap.appendChild(sm);
+    if (r.u) {
+      var a = document.createElement('a');
+      a.href = r.u;
+      if (/^https?:/i.test(r.u)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      a.textContent = /^https?:/i.test(r.u) ? 'فتح المصدر ↗' : 'التفاصيل ↗';
+      wrap.appendChild(a);
+    }
+    d.appendChild(wrap);
+  }
+
+  var INTENTS = {
+    '__free__': { label: 'حاجة مجانية بالكامل', intro: 'دي موارد مجانية فعليًا في المكتبة دي:' },
+    '__cheap__': { label: 'إيه أرخص بديل؟', intro: 'أرخص حاجة عندنا هي المجاني نفسه — دي موارد مجانية:' },
+    '__start__': { label: 'أبدأ منين؟', intro: 'ابدأ من دول — موارد مناسبة للبداية:' }
+  };
+
+  function byIntent(key) {
+    var all = rows();
+    if (key === '__start__') {
+      // «أبدأ منين» = موارد بلا تسجيل الأول، وبعدها أي مورد من القسم
+      var easy = all.filter(function (r) { return r.free; });
+      return (easy.length ? easy : all).slice(0, 5);
+    }
+    return all.filter(function (r) { return r.free; }).slice(0, 5);
+  }
+
+  function nearest(text) {
+    // أقرب بديل: نشيل آخر كلمة ونجرّب تاني، ولو لسه مفيش نعرض موارد القسم نفسه
+    var words = norm(text).split(/\s+/).filter(Boolean);
+    while (words.length > 1) {
+      words.pop();
+      var hit = rows().filter(function (r) {
+        return words.every(function (w) { return r.hay.indexOf(w) > -1; });
+      }).slice(0, 3);
+      if (hit.length) return { kind: 'partial', rows: hit, used: words.join(' ') };
+    }
+    return { kind: 'scope', rows: rows().slice(0, 3) };
+  }
+
+  function ask(text, label) {
     var v = (text || '').trim();
     if (!v) return;
-    say(v, 'me');
+    say(label || v, 'me');
     q.value = '';
     load(function (err) {
       if (err) { say('مش قادر أحمّل فهرس المكتبة دلوقتي. جرّب تاني بعد شوية.'); return; }
@@ -224,28 +280,35 @@
         }
         query = target || cmd;
       }
+      if (Object.prototype.hasOwnProperty.call(INTENTS, v)) {
+        var hits = byIntent(v);
+        if (!hits.length) {
+          say('مفيش موارد مجانية مسجّلة في ' + NAME + ' لحد دلوقتي. الفهرس بيتحدّث، ولو عايز أقرب حاجة موجودة اكتب اسم مورد أو كلمة زي «كورس» أو «أداة».');
+          return;
+        }
+        var di = say(INTENTS[v].intro, 'bot');
+        hits.forEach(function (r) { addHit(di, r); });
+        return;
+      }
       var res = search(query);
       if (!res.length && cmd) {
         say('مفيش نتيجة لـ«/' + cmd + '». أنا ببحث بالكلام العادي — جرّب: «' + (CHIPS[0]) + '» أو اكتب اسم المورد.');
         return;
       }
-      if (!res.length) { say('مالقيتش حاجة عن «' + v + '». جرّب كلمة تانية.'); return; }
-      var d = say('لقيت ' + res.length + ' نتيجة:', 'bot');
-      res.forEach(function (r) {
-        var wrap = document.createElement('span');
-        wrap.className = 'ezzbot-hit';
-        var b = document.createElement('b'); b.textContent = r.n;
-        var sm = document.createElement('small'); sm.textContent = r.o || '';
-        wrap.appendChild(b); wrap.appendChild(sm);
-        if (r.u) {
-          var a = document.createElement('a');
-          a.href = r.u;
-          if (/^https?:/i.test(r.u)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-          a.textContent = /^https?:/i.test(r.u) ? 'فتح المصدر ↗' : 'التفاصيل ↗';
-          wrap.appendChild(a);
+      if (!res.length) {
+        var near = nearest(v);
+        var d0 = say('مالقيتش حاجة بالظبط عن «' + v + '».', 'bot');
+        if (near.kind === 'partial') {
+          d0.appendChild(document.createTextNode('أقرب حاجة لـ«' + near.used + '»:'));
+          near.rows.forEach(function (r) { addHit(d0, r); });
+        } else if (near.rows.length) {
+          d0.appendChild(document.createTextNode('ودي أول موارد ' + NAME + ' لو تحب تبدأ منها:'));
+          near.rows.forEach(function (r) { addHit(d0, r); });
         }
-        d.appendChild(wrap);
-      });
+        return;
+      }
+      var d = say('لقيت ' + res.length + ' نتيجة:', 'bot');
+      res.forEach(function (r) { addHit(d, r); });
     });
   }
 
