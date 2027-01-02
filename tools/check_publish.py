@@ -257,6 +257,19 @@ def check(root):
         if _d and _dd and _unesc(_dd.group(1)).strip() != _unesc(_d.group(1)).strip():
             fails.append("%s: DC.description مختلف عن meta description" % _p)
 
+    # 8) بصمات الأصول (?v=) — بوابة قبل الدفع
+    #    (٢ يناير ٢٠٢٧، main) ١٩٩٨ صفحة كانت بتحمّل style.css بنسخة قديمة،
+    #    فالزائر بيشوف CSS من الكاش وتعديلات «اتنشرت» وهي مش باينة. البوابة
+    #    دي بتشغّل نفس فحص version_assets قبل أي نشر.
+    import subprocess
+    _va = os.path.join(root, 'tools', 'version_assets.py')
+    if os.path.exists(_va):
+        _r = subprocess.run([sys.executable, _va, root, '--check'],
+                            capture_output=True, text=True)
+        if _r.returncode != 0:
+            _out = (_r.stdout or _r.stderr or '').strip().splitlines()
+            fails.append("بصمات الأصول: %s" % (_out[-1] if _out else 'فشل الفحص'))
+
     notes.append("سجلات الفهرس: %d · أقسام: %d · sitemap: %d رابطًا"
                  % (len(recs), len(by_key(recs)), len(locs_of(sm))))
     return fails, notes
