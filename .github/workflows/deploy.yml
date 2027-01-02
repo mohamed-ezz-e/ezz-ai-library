@@ -110,16 +110,27 @@ jobs:
       - name: تحقق بعد النشر — مقاييس صفحة السجل على اللايف
         run: |
           # النشرة بتوصل الـCDN بعد ثواني، ونسخة تانية ممكن تنزل في نفس اللحظة
-          # (post-queue بينشر كل ساعة). فبنستنى لحد ما build-id يبقى كوميتنا
-          # نفسه قبل ما نقيس، وإلا الفحص بيقيس نسخة قديمة ويطلع فشل كاذب.
+          # (post-queue بينشر كل ساعة). فبنستنى build-id يبقى كوميتنا، وبعدين
+          # بنعيد المحاولة ٣ مرات — وبس بعد كده نعتبره فشل حقيقي.
           SHA=$(git rev-parse --short=9 HEAD)
-          for i in $(seq 1 10); do
+          for i in 1 2 3 4 5 6; do
             B=$(curl -sS -H 'Cache-Control: no-cache' "https://ezz-library.pages.dev/build-id.txt?cb=$RANDOM" || true)
-            echo "محاولة $i: build-id=$B (المتوقع يبدأ بـ$SHA)"
+            echo "انتظار $i: build-id=$B (المتوقع $SHA…)"
             case "$B" in "$SHA"*) break;; esac
             sleep 20
           done
-          node tools/check_record_row.js --allow-unmeasured
+          echo "node: $(node --version)"
+          for t in 1 2 3; do
+            echo "--- محاولة فحص $t"
+            if node tools/check_record_row.js --allow-unmeasured; then
+              echo "OK: مقاييس صفحة السجل سليمة على النسخة المنشورة"
+              exit 0
+            fi
+            echo "::warning::محاولة $t فشلت — إعادة بعد 30 ثانية"
+            sleep 30
+          done
+          echo "::error::مقاييس صفحة السجل لسه فاشلة بعد ٣ محاولات على build-id=$B"
+          exit 1
 
       # (١ يناير ٢٠٢٧) وركر مستقل للـAPI: Pages Functions مش بتتنفّذ على المشروع
       # ده خالص (دالة جديدة /api/ping ردّت ٤٠٤)، فالبوت والفورم واقعين. الوركر
