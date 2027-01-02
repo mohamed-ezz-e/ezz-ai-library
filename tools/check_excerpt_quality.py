@@ -54,7 +54,28 @@ def bad(ex):
     return None
 
 
+def literal_ok(excerpt, page_text):
+    """الشرط الحرفي: المقتطف موجود في نص الصفحة بعد شيل المسافات الزايدة.
+
+    قرار main (٢ يناير ٢٠٢٧): المقتطف لازم يكون مقتبسًا حرفيًا، مش وصفًا مصنّعًا.
+    المسافات والأسطر بتتوحّد قبل المقارنة (الصفحة فيها \n ومسافات مكرّرة).
+    """
+    def norm(x):
+        return re.sub(r'\s+', ' ', (x or '')).strip()
+    ex = norm(excerpt)
+    if not ex:
+        return False
+    return ex in norm(page_text)
+
+
 def main(argv):
+    if '--verify' in argv:
+        i = argv.index('--verify')
+        ex = argv[i + 1] if len(argv) > i + 1 else ''
+        tf = argv[argv.index('--text-file') + 1] if '--text-file' in argv else None
+        page = io.open(tf, encoding='utf-8').read() if tf else ''
+        print('PASS' if literal_ok(ex, page) else 'REJECT')
+        return 0
     root = argv[1] if len(argv) > 1 else '.'
     apply_ = '--apply' in argv
     p = root.rstrip('/') + '/data/canonical.json'
