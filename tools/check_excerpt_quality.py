@@ -17,13 +17,16 @@ CHROME = [
     r'^(NVD|FAO|Home|Untitled|Error|Attention Required)\b',
     r'Attention Required', r'you have been blocked', r'An error occurred',
     r'Enable JavaScript', r'JavaScript is disabled',
+    r'could not load its JavaScript', r'Just a moment', r'Anubis',
 ]
 PIPE_LIST = re.compile(r'^[^.!؟\n]{0,80}(\s*\|\s*[^|]{1,40}){3,}')   # قائمة مفصولة بـ|
 # قائمة لغات حقيقية = ٣ أسماء لغات مختلفة على الأقل في نص قصير. اسمين ملهمش
 # معنى (موارد تعليم اللغات بتذكر «English» و«العربية» في جملة عادية).
 LANGS = ('English', 'Français', 'Francais', 'Español', 'Espanol', 'Deutsch',
          'العربية', '中文', 'Русский', 'Italiano', 'Português', 'Türkçe')
-ENTITY = re.compile(r'&#x?[0-9a-fA-F]{2,6};')
+# الكيانات نوعين: رقمية (&#x648;) **واسمية** (&rlm; &ldquo; &apos; &bull; &amp; &reg;).
+# الفحص القديم كان بيعرف الرقمية بس، فساب &rlm; — وهو أكتر كيان في المكتبة.
+ENTITY = re.compile(r'&#x?[0-9a-fA-F]{2,6};|&[a-zA-Z]{2,8};')
 
 
 def lang_list(t):
@@ -44,7 +47,7 @@ def bad(ex):
         return 'قائمة روابط مفصولة بـ|'
     if lang_list(t):
         return 'قائمة لغات'
-    if len(ENTITY.findall(t)) >= 2:
+    if ENTITY.search(t):
         return 'كيانات HTML مش مفكوكة'
     if len(t.split()) < MIN_WORDS:
         return 'أقصر من جملة'

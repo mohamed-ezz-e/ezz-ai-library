@@ -6,7 +6,7 @@
   "built": "2027-01-02",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
   "total": 1571,
-  "verified": 96,
+  "verified": 94,
   "checked": 136,
   "sections_live": 37,
   "sections_partial": 0,
@@ -280,8 +280,8 @@
     "reason": "الموقع ردّ 404 ومكتوب عليه «This app isn't live yet» — المنتج نفسه مش منشور؛ اتشال من الفهرس في ٢٠٢٦-١٢-٢١ بقرار المالك. لو رجع اشتغل يتضاف تاني بنفس المعرف."
    }
   ],
-  "shallow": 1007,
-  "no_evidence": 468
+  "shallow": 960,
+  "no_evidence": 517
  },
  "sections": [
   {
@@ -294,13 +294,13 @@
     4
    ],
    "count": 242,
-   "verified": 9,
+   "verified": 8,
    "checked": 19,
    "cert_warn": 0,
    "pending": 1,
    "status": "live",
-   "shallow": 189,
-   "no_evidence": 44
+   "shallow": 183,
+   "no_evidence": 51
   },
   {
    "n": 2,
@@ -317,8 +317,8 @@
    "cert_warn": 0,
    "pending": 2,
    "status": "live",
-   "shallow": 111,
-   "no_evidence": 17
+   "shallow": 107,
+   "no_evidence": 21
   },
   {
    "n": 3,
@@ -335,8 +335,8 @@
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 15,
-   "no_evidence": 4
+   "shallow": 14,
+   "no_evidence": 5
   },
   {
    "n": 4,
@@ -353,8 +353,8 @@
    "cert_warn": 1,
    "pending": 3,
    "status": "live",
-   "shallow": 90,
-   "no_evidence": 85
+   "shallow": 88,
+   "no_evidence": 87
   },
   {
    "n": 5,
@@ -389,8 +389,8 @@
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 10,
-   "no_evidence": 6
+   "shallow": 9,
+   "no_evidence": 7
   },
   {
    "n": 7,
@@ -425,8 +425,8 @@
    "cert_warn": 0,
    "pending": 5,
    "status": "live",
-   "shallow": 17,
-   "no_evidence": 6
+   "shallow": 16,
+   "no_evidence": 7
   },
   {
    "n": 9,
@@ -461,8 +461,8 @@
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 16,
-   "no_evidence": 3
+   "shallow": 15,
+   "no_evidence": 4
   },
   {
    "n": 11,
@@ -517,8 +517,8 @@
    "cert_warn": 0,
    "pending": 3,
    "status": "live",
-   "shallow": 24,
-   "no_evidence": 16
+   "shallow": 23,
+   "no_evidence": 17
   },
   {
    "n": 14,
@@ -571,8 +571,8 @@
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 49,
-   "no_evidence": 16
+   "shallow": 38,
+   "no_evidence": 27
   },
   {
    "n": 17,
@@ -589,8 +589,8 @@
    "cert_warn": 0,
    "pending": 3,
    "status": "live",
-   "shallow": 83,
-   "no_evidence": 44
+   "shallow": 69,
+   "no_evidence": 58
   },
   {
    "n": 18,
@@ -607,8 +607,8 @@
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 16,
-   "no_evidence": 3
+   "shallow": 15,
+   "no_evidence": 4
   },
   {
    "n": 19,
@@ -625,8 +625,8 @@
    "cert_warn": 0,
    "pending": 4,
    "status": "live",
-   "shallow": 63,
-   "no_evidence": 12
+   "shallow": 62,
+   "no_evidence": 13
   },
   {
    "n": 20,
@@ -707,13 +707,13 @@
    "desc": "الثقافة والفنون والإبداع والمهارات الحياتية.",
    "chapters": [],
    "count": 39,
-   "verified": 3,
+   "verified": 2,
    "checked": 1,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 27,
-   "no_evidence": 9
+   "shallow": 26,
+   "no_evidence": 11
   },
   {
    "n": 25,
@@ -774,8 +774,8 @@
    "id": "MUS",
    "count": 16,
    "verified": 0,
-   "shallow": 13,
-   "no_evidence": 3,
+   "shallow": 12,
+   "no_evidence": 4,
    "checked": 0,
    "cert_warn": 0
   },
@@ -806,8 +806,8 @@
    "id": "CIV",
    "count": 13,
    "verified": 2,
-   "shallow": 6,
-   "no_evidence": 5,
+   "shallow": 5,
+   "no_evidence": 6,
    "checked": 0,
    "cert_warn": 0
   },
@@ -3601,11 +3601,13 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt": "Edit YouTube and Instagram videos with CapCut&#x27;s AI-powered video editor, smart templates, and creative effects. Download CapCut on desktop, mobile, or edit online.",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "AI",
@@ -5010,11 +5012,13 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt": "Create short films, marketing videos, and ads from scripts, references, or product URLs. Topview&#x27;s AI Video Agent plans and creates every scene on one canvas.",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "AI",
@@ -7980,12 +7984,14 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "real",
-   "ev_reason": "مقتطف + رابط أعمق",
-   "evidence_excerpt": "Comprehensive guide to prompt engineering techniques for Claude&#x27;s latest models, covering clarity, examples, XML structuring, thinking, and agentic systems.",
-   "evidence_by": "fetch-script",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "AI",
@@ -16353,12 +16359,14 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt": "This is an electronic circuit simulator. When it starts up you will see an animated schematic of a simple LRC circuit. The &ldquo;Circuits&rdquo; menu contains a lot of sample circuits for you to try.",
-   "evidence_by": "fetch-script",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "DEV",
@@ -16439,11 +16447,13 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt": "Compute answers using Wolfram&#x27;s breakthrough technology & knowledgebase, relied on by millions of students & professionals. For math, science, nutrition, history, geography, engineering, mathematics, linguistics, sports, finance, music",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "DEV",
@@ -17211,11 +17221,13 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "فيه رقم وnumber_matched مش متحقق",
-   "evidence_excerpt": "Take Harvard&#x27;s CS50 online through edX and learn computer science and programming fundamentals. Complete graded projects and earn a verified HarvardX certificate.",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "DEV",
@@ -18947,11 +18959,13 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt": "The Centre is the training arm of the International Labour Organization.It runs training, learning and capacity development services for governments, employers&apos; organizations, workers&apos; organizations and other national and internat",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "EDU",
@@ -27826,11 +27840,13 @@
    "evidence_url": "https://www.abcya.com/",
    "evidence_date": "2026-12-23",
    "evidence_status": "200",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt": "ABCya! &bull; Educational Computer Games and Apps for Kids",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "EDU",
@@ -33467,11 +33483,13 @@
    "evidence_url": "https://turkiyeburslari.gov.tr/",
    "evidence_date": "2026-12-23",
    "evidence_status": "200",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt": "T&#xFC;rkiye Scholarships is considered to be the most comprehensive scholarship program in the world with the provision of university and department placement, monthly stipend, tuition fee, health insurance, accommodation, Turkish language",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "SCH",
@@ -37073,11 +37091,13 @@
    "evidence_url": "https://www.ycombinator.com/",
    "evidence_date": "2026-12-28",
    "evidence_status": "200",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt": "Sam was part of YC&#x27;s inaugural batch in S05 and founded OpenAI as YC Research in 2015.",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "SME",
@@ -46789,13 +46809,15 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Find new ideas and classic advice on strategy, innovation and leadership, for global leaders from the world&#x27;s best business and management experts.",
+   "evidence_excerpt": "",
    "evidence_url": "https://hbr.org/",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "MGT",
@@ -56232,14 +56254,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Anubis could not load its JavaScript. The server may be overloaded. Please reload the page to try again.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.base-search.net",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كروم صفحة/عنوان"
   },
   {
    "sec": "BOOK",
@@ -59957,13 +59981,15 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Try our free logo maker. Trusted by 30M&#x2B; businesses, our online logo generator makes it easy to find the best logo for your business. Make your logo now!&#xA;",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.freelogodesign.org",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "MEDIA",
@@ -68706,14 +68732,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "real",
-   "ev_reason": "مقتطف + رابط أعمق",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Dale Carnegie&#x27;s leadership training teaches professionals to sharpen skills & improve performance. Learn how our corporate training programs deliver results",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.dalecarnegie.com/en",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "ART",
@@ -73912,14 +73940,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Start your UK &amp; international job search for academic jobs, research jobs, science jobs and managerial jobs in leading universities and top global employers.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.jobs.ac.uk/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "GRAD",
@@ -75033,14 +75063,16 @@
    "score_missing": [
     "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Research on AI&#x27;s impact across sectors like healthcare, finance, law, and education, advancing innovation and interdisciplinary collaboration.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.frontiersin.org/journals/artificial-intelligence",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "id": "AI-0102",
@@ -77663,14 +77695,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Anubis could not load its JavaScript. The server may be overloaded. Please reload the page to try again.",
+   "evidence_excerpt": "",
    "evidence_url": "https://shodhganga.inflibnet.ac.in",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كروم صفحة/عنوان"
   },
   {
    "sec": "DEV",
@@ -79191,14 +79225,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "MITRE ATT&CK &reg; is a globally-accessible knowledge base of adversary tactics and techniques based on real-world observations. The ATT&CK knowledge base is used as a foundation for the development of specific threat models and methodologi",
+   "evidence_excerpt": "",
    "evidence_url": "https://attack.mitre.org/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "SEC",
@@ -84464,13 +84500,15 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "We&#x27;re committed to being your source for expert health guidance. Come to us in your pursuit of wellness.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.healthline.com/",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "HLTH",
@@ -94691,14 +94729,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Chat, compare, vote for the world&#x27;s best AI models. Join the community shaping the public leaderboard for LLMs, image, and code models through real-world evaluation.",
+   "evidence_excerpt": "",
    "evidence_url": "https://arena.ai/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "AI",
@@ -97069,13 +97109,15 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Luma AI is the creative AI platform for video generation and image creation. Powered by the world&#x27;s leading video generation models, Ray and Uni, and creative agents handling end-to-end workflows. Trusted by leading agencies and brands",
+   "evidence_excerpt": "",
    "evidence_url": "https://lumalabs.ai/",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "AI",
@@ -102539,14 +102581,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات بول أوستر مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/49140393/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "LANG",
@@ -102640,14 +102684,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات إيه إي دبليو ماسون مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/20504275/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "LANG",
@@ -102741,14 +102787,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات سوزانا تامارو مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/52627375/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "LANG",
@@ -102842,14 +102890,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات هوميروس مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/14284864/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "LANG",
@@ -102943,14 +102993,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات مو يان مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/62718583/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "LANG",
@@ -103044,14 +103096,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات إيتالو كالفينو مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/70959593/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "LANG",
@@ -103145,14 +103199,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات أميتاف جوش مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/73186306/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "LANG",
@@ -103246,14 +103302,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات وول سوينكا مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/85837484/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "LANG",
@@ -103347,14 +103405,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات أنطون تشيخوف مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/94739526/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "LANG",
@@ -103448,14 +103508,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات إيه إي دبليو ماسون مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/52508494/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "LANG",
@@ -103549,14 +103611,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات دنيس جيدج مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/96841847/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "LANG",
@@ -115092,8 +115156,8 @@
     "مجاني"
    ],
    "added": "2027-01-01",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "score": null,
    "grade_ar": null,
    "score_parts": {
@@ -115133,11 +115197,13 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "The Rijksmuseum links individuals with art and history. Our data services are important building blocks for this. That is why we offer them in different ways, guided by the Rijksmuseum&#x2019;s progressive Open Data policy and inspired by t",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.rijksmuseum.nl/en/research/conduct-research/data",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "BOOK",
@@ -116002,14 +116068,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات الجاحظ مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/71716470/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "BOOK",
@@ -117143,14 +117211,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات محمد جبريل مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/61715937/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "BOOK",
@@ -117553,14 +117623,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات أحمد المديني مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/27935858/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "BOOK",
@@ -118169,14 +118241,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات أحمد المديني مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/63631953/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "BOOK",
@@ -118270,14 +118344,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات توفيق الحكيم مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/82720681/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "BOOK",
@@ -118371,14 +118447,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات أحمد قاسم العريقي مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/86137495/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "BOOK",
@@ -118472,14 +118550,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات محمد عناني مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/14092683/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "BOOK",
@@ -118573,14 +118653,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات خزعل الماجدي مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/42082869/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "BOOK",
@@ -118674,14 +118756,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات خزعل الماجدي مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/17140505/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "BOOK",
@@ -118775,14 +118859,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات خزعل الماجدي مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/25058516/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "BOOK",
@@ -118876,14 +118962,16 @@
    "score_state": "computed",
    "score_missing": [],
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "يمكنك تحميل كتب ومؤلفات خزعل الماجدي مجانًا من خلال موقعنا، بالإضافة إلى العديد من الكتب المجانية الأخرى&rlm;.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.safahat.org/books/48630363/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "BOOK",
@@ -125099,8 +125187,8 @@
     "مجاني جزئيًا"
    ],
    "added": "2027-01-01",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "score": null,
    "grade_ar": null,
    "score_parts": {
@@ -125140,10 +125228,12 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Anubis could not load its JavaScript. The server may be overloaded. Please reload the page to try again.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.openedition.org/",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كروم صفحة/عنوان"
   },
   {
    "sec": "BOOK",
@@ -125351,7 +125441,7 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "cost_checked": "2027-01-01",
    "sec": "DEV",
    "sub": "أدوات مفتوحة المصدر",
@@ -125365,7 +125455,7 @@
    "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «Open Source Alternatives To Proprietary Software»",
    "evidence_url": "https://opensourcealternative.to/",
    "evidence_title": "About Us - OpenSourceAlternativeTo",
-   "evidence_excerpt": "The world&#x27;s largest directory for open source software. Discover 500+ popular open source alternatives to proprietary software products. 100% free.",
+   "evidence_excerpt": "",
    "cost_source": "https://opensourcealternative.to/about",
    "cost_reason": "صفحة التعريف الرسمية: دليل مجاني للبرامج مفتوحة المصدر",
    "cost_evidence": "discover high-quality open-source software without the constraints of vendor lock-ins, costly licenses",
@@ -125421,10 +125511,12 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "country": "global",
@@ -126585,13 +126677,15 @@
     "src": "https://vailo.ai/pricing",
     "checked": "2027-01-01"
    },
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Generate AI images and videos, transfer motion between clips, upscale video quality, inpaint and edit images – all with Vailo AI&#x27;s curated creative tools.",
+   "evidence_excerpt": "",
    "evidence_url": "https://vailo.ai",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "AI",
@@ -127257,8 +127351,8 @@
     "غير محدد"
    ],
    "added": "2027-01-01",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "score": null,
    "grade_ar": null,
    "score_parts": {
@@ -127298,10 +127392,12 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Explore highlighted artworks and artists on display across Tate&#x27;s galleries, plus discover art by theme, popular art terms and more",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.tate.org.uk/art",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "MUS",
@@ -129161,8 +129257,8 @@
     "غير محدد"
    ],
    "added": "2027-01-01",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "score": null,
    "grade_ar": null,
    "score_parts": {
@@ -129202,10 +129298,12 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Find funders, research nonprofits, and claim your free profile. Candid&#x27;s verified nonprofit and grants data helps you make decisions with confidence.",
+   "evidence_excerpt": "",
    "evidence_url": "https://candid.org/",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "CIV",
