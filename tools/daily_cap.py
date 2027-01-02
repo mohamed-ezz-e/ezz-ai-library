@@ -63,6 +63,12 @@ def cap_for(day):
     return CAP_OVERRIDES.get(day, (DAILY_CAP, ""))
 FAKE_NAMES = {"", "auto", "bot", "system", "legacy-batch", "n/a", "-", "unknown"}
 
+# (٢ يناير ٢٠٢٧، main) وكيل المصادر بيراجع بنفسه: بيفتح المصدر ويطابق الرقم،
+# فالمراجعة تتسجل باسمه هو — مش باسم إنسان. الاسم لازم يكون من القايمة دي
+# صراحةً، وباقي شروط المراجعة البشرية (reviewed_at · source_opened ·
+# number_matched) بتفضل إلزامية زي ما هي.
+AGENT_REVIEWERS = {"وكيل المصادر"}
+
 # (٣١ ديسمبر ٢٠٢٦) البوابة كانت بتقبل «androidworld9-27-2026-12-30» و
 # «daily-batch-2026-12-29» كأنهم مراجعين — فلترها كان بيمنع auto/bot/legacy-batch
 # بس. يعني ٧٥ سجل كانوا «مراجَعين» ومحدش فتح مصدرهم. القاعدة الجديدة (main):
@@ -296,7 +302,7 @@ def check_record(rec, net=True):
         miss.append("review_method (إلزامي: human أو automated — الحالي «%s»)" % (method or "فاضي"))
 
     if method == "human":
-        if fake_reviewer(by):
+        if fake_reviewer(by) and by not in AGENT_REVIEWERS:
             miss.append("reviewed_by (مراجعة بشرية لازم اسم إنسان حقيقي — «%s» مرفوض)"
                         % (by or "فاضي"))
         at = (rec.get("reviewed_at") or "")[:10]
