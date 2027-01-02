@@ -6,7 +6,7 @@
   "built": "2027-01-02",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
   "total": 1571,
-  "verified": 99,
+  "verified": 96,
   "checked": 136,
   "sections_live": 37,
   "sections_partial": 0,
@@ -280,8 +280,8 @@
     "reason": "الموقع ردّ 404 ومكتوب عليه «This app isn't live yet» — المنتج نفسه مش منشور؛ اتشال من الفهرس في ٢٠٢٦-١٢-٢١ بقرار المالك. لو رجع اشتغل يتضاف تاني بنفس المعرف."
    }
   ],
-  "shallow": 1031,
-  "no_evidence": 441
+  "shallow": 1007,
+  "no_evidence": 468
  },
  "sections": [
   {
@@ -299,8 +299,8 @@
    "cert_warn": 0,
    "pending": 1,
    "status": "live",
-   "shallow": 191,
-   "no_evidence": 42
+   "shallow": 189,
+   "no_evidence": 44
   },
   {
    "n": 2,
@@ -317,8 +317,8 @@
    "cert_warn": 0,
    "pending": 2,
    "status": "live",
-   "shallow": 113,
-   "no_evidence": 15
+   "shallow": 111,
+   "no_evidence": 17
   },
   {
    "n": 3,
@@ -494,13 +494,13 @@
     16
    ],
    "count": 30,
-   "verified": 3,
+   "verified": 2,
    "checked": 0,
    "cert_warn": 2,
    "pending": 0,
    "status": "live",
-   "shallow": 9,
-   "no_evidence": 18
+   "shallow": 5,
+   "no_evidence": 23
   },
   {
    "n": 13,
@@ -517,8 +517,8 @@
    "cert_warn": 0,
    "pending": 3,
    "status": "live",
-   "shallow": 25,
-   "no_evidence": 15
+   "shallow": 24,
+   "no_evidence": 16
   },
   {
    "n": 14,
@@ -553,8 +553,8 @@
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 28,
-   "no_evidence": 8
+   "shallow": 27,
+   "no_evidence": 9
   },
   {
    "n": 16,
@@ -571,8 +571,8 @@
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 50,
-   "no_evidence": 15
+   "shallow": 49,
+   "no_evidence": 16
   },
   {
    "n": 17,
@@ -589,8 +589,8 @@
    "cert_warn": 0,
    "pending": 3,
    "status": "live",
-   "shallow": 85,
-   "no_evidence": 42
+   "shallow": 83,
+   "no_evidence": 44
   },
   {
    "n": 18,
@@ -607,8 +607,8 @@
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 17,
-   "no_evidence": 2
+   "shallow": 16,
+   "no_evidence": 3
   },
   {
    "n": 19,
@@ -625,8 +625,8 @@
    "cert_warn": 0,
    "pending": 4,
    "status": "live",
-   "shallow": 64,
-   "no_evidence": 11
+   "shallow": 63,
+   "no_evidence": 12
   },
   {
    "n": 20,
@@ -675,13 +675,13 @@
     "أدوات هندسية"
    ],
    "count": 25,
-   "verified": 4,
+   "verified": 3,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 16,
-   "no_evidence": 5
+   "shallow": 13,
+   "no_evidence": 9
   },
   {
    "n": 23,
@@ -691,13 +691,13 @@
    "desc": "السفر والهجرة والدراسة بالخارج والاعتراف بالمؤهلات: تأشيرات رسمية وتقييم شهادات.",
    "chapters": [],
    "count": 19,
-   "verified": 3,
+   "verified": 2,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 10,
-   "no_evidence": 6
+   "no_evidence": 7
   },
   {
    "n": 24,
@@ -728,8 +728,8 @@
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 20,
-   "no_evidence": 1
+   "shallow": 19,
+   "no_evidence": 2
   },
   {
    "n": 26,
@@ -760,8 +760,8 @@
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 11,
-   "no_evidence": 8
+   "shallow": 9,
+   "no_evidence": 10
   },
   {
    "n": 28,
@@ -838,8 +838,8 @@
    "status": "live",
    "count": 8,
    "verified": 0,
-   "shallow": 7,
-   "no_evidence": 1,
+   "shallow": 5,
+   "no_evidence": 3,
    "checked": 0,
    "cert_warn": 0
   },
@@ -854,8 +854,8 @@
    "status": "live",
    "count": 31,
    "verified": 24,
-   "shallow": 5,
-   "no_evidence": 2,
+   "shallow": 4,
+   "no_evidence": 3,
    "checked": 0,
    "cert_warn": 0
   },
@@ -11250,12 +11250,14 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt": "Practical data skills you can apply immediately: that&#x27;s what you&#x27;ll learn in these no-cost courses. They&#x27;re the fastest (and most fun) way to become a data scientist or improve your current skills.",
-   "evidence_by": "fetch-script",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "DEV",
@@ -42134,12 +42136,14 @@
    "evidence_url": "https://www.cabinet.gov.eg/",
    "evidence_date": "2026-12-20",
    "evidence_status": "200",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt": "&#x643;&#x644;&#x645;&#x629; &#x631;&#x626;&#x64A;&#x633; &#x627;&#x644;&#x648;&#x632;&#x631;&#x627;&#x621; &#x641;&#x64A; &#x627;&#x641;&#x62A;&#x62A;&#x627;&#x62D; &#x627;&#x644;&#x62F;&#x648;&#x631;&#x629; &#x627;&#x644;&#x62E;&#x627;&#x",
-   "evidence_by": "fetch-script",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "GOV",
@@ -42949,12 +42953,14 @@
    "evidence_url": "https://www.moss.gov.eg/",
    "evidence_date": "2026-12-16",
    "evidence_status": "200",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt": "&#x648;&#x632;&#x627;&#x631;&#x629; &#x627;&#x644;&#x62A;&#x636;&#x627;&#x645;&#x646; &#x627;&#x644;&#x625;&#x62C;&#x62A;&#x645;&#x627;&#x639;&#x649;",
-   "evidence_by": "fetch-script",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "GOV",
@@ -43125,14 +43131,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "real",
-   "ev_reason": "مقتطف + رابط أعمق",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "&#x644;&#x644;&#x627;&#x633;&#x62A;&#x641;&#x633;&#x627;&#x631;&#x627;&#x62A; &#x648;&#x627;&#x644;&#x645;&#x642;&#x62A;&#x631;&#x62D;&#x627;&#x62A;",
+   "evidence_excerpt": "",
    "evidence_url": "https://mota.gov.eg/ar/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "GOV",
@@ -43393,14 +43401,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "&#x64A;&#x642;&#x62F;&#x645; &#x62C;&#x647;&#x627;&#x632; &#x634;&#x626;&#x648;&#x646; &#x627;&#x644;&#x628;&#x64A;&#x626;&#x629; &#x639;&#x62F;&#x62F; &#x645;&#x646; &#x627;&#x644;&#x62E;&#x62F;&#x645;&#x627;&#x62A; &#x644;&#x644;&#x645;&#",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.eeaa.gov.eg/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "GOV",
@@ -43846,14 +43856,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "&#x648;&#x632;&#x627;&#x631;&#x629; &#x627;&#x644;&#x62E;&#x627;&#x631;&#x62C;&#x64A;&#x629; &#x627;&#x644;&#x645;&#x635;&#x631;&#x64A;&#x629;",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.mfa.gov.eg/ar",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "GOV",
@@ -45175,14 +45187,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "&#x648;&#x632;&#x627;&#x631;&#x629; &#x627;&#x644;&#x62A;&#x62E;&#x637;&#x64A;&#x637; &#x648;&#x627;&#x644;&#x62A;&#x646;&#x645;&#x64A;&#x629; &#x627;&#x644;&#x627;&#x642;&#x62A;&#x635;&#x627;&#x62F;&#x64A;&#x629;",
+   "evidence_excerpt": "",
    "evidence_url": "https://mped.gov.eg",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "MGT",
@@ -48973,14 +48987,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "&#x641;&#x64a; &#x638;&#x644; &#x648;&#x62c;&#x648;&#x62f; &#x623;&#x643;&#x62b;&#x631; &#x645;&#x646; 90 &#x62f;&#x648;&#x631;&#x629; &#x62a;&#x62f;&#x631;&#x64a;&#x628;&#x64a;&#x629; &#x644;&#x644;&#x62a;&#x639;&#x644;&#x651;&#x64f;&#x645",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.facebook.com/business/learn",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "MKT",
@@ -60435,14 +60451,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Download&#x20;free&#x20;stock&#x20;photos&#x20;for&#x20;commercial&#x20;use.&#x20;High-resolution&#x20;images,&#x20;curated&#x20;photoshoots&#x20;and&#x20;one&#x20;clear&#x20;license.&#x20;No&#x20;attribution&#x20;required.",
+   "evidence_excerpt": "",
    "evidence_url": "https://kaboompics.com",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "MEDIA",
@@ -66022,14 +66040,16 @@
    "score_missing": [
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Home Page - هيئة الطاقة الجديدة والمتجددة",
+   "evidence_excerpt": "",
    "evidence_url": "https://nrea.gov.eg/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كروم صفحة/عنوان"
   },
   {
    "sec": "ENV",
@@ -66359,14 +66379,16 @@
    "score_missing": [
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
-   "ev_class": "real",
-   "ev_reason": "مقتطف + رابط أعمق",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Home | Food and Agriculture Organization of the United Nations",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.fao.org/home/en/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كروم صفحة/عنوان"
   },
   {
    "sec": "ENV",
@@ -66443,14 +66465,16 @@
    "score_missing": [
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Home | Egypt | FAO in Egypt | Food and Agriculture Organization of the United Nations",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.fao.org/egypt/en",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كروم صفحة/عنوان"
   },
   {
    "sec": "ENV",
@@ -67030,14 +67054,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Home | Food and Agriculture Organization of the United Nations",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.fao.org/home/en",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كروم صفحة/عنوان"
   },
   {
    "sec": "ENV",
@@ -70816,15 +70842,17 @@
    "score_missing": [
     "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "&#x648;&#x632;&#x627;&#x631;&#x629; &#x627;&#x644;&#x62A;&#x636;&#x627;&#x645;&#x646; &#x627;&#x644;&#x625;&#x62C;&#x62A;&#x645;&#x627;&#x639;&#x649;",
+   "evidence_excerpt": "",
    "evidence_url": "https://moss.gov.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D8%B0%D9%88%D9%8A-%D8%A7%D9%84%D8%A7%D8%B9%D8%A7%D9%82%D8%A9/%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%A5%D8%AB%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%A5%D8%B9%D8%A7%D9%82%D8%A9-%D9%88%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%D9%84%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%AC%D9%8A%D9%87/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
    "cost_cap": "unstated",
-   "cost_ar": "مجاني بسقف غير معلن"
+   "cost_ar": "مجاني بسقف غير معلن",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "id": "DIS-0003",
@@ -84185,14 +84213,16 @@
    "score_missing": [
     "الموثوقية: نوع الجهة غير مسجّل"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "{{texts.summary}} {{#options.result.rssIcon}} RSS {{/options.result.rssIcon}}",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.emro.who.int/ar/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: أقصر من جملة"
   },
   {
    "sec": "HLTH",
@@ -85870,14 +85900,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "real",
-   "ev_reason": "مقتطف + رابط أعمق",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "&#x648;&#x632;&#x627;&#x631;&#x629; &#x627;&#x644;&#x62E;&#x627;&#x631;&#x62C;&#x64A;&#x629; &#x627;&#x644;&#x645;&#x635;&#x631;&#x64A;&#x629;",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.mfa.gov.eg:443/ar",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "TRAV",
@@ -96169,13 +96201,15 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Don&#x27;t waste time on AI you have to babysit. Do what you love while invideo&#x27;s AI agents handle the rest.",
+   "evidence_excerpt": "",
    "evidence_url": "https://invideo.io/",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "AI",
@@ -103745,8 +103779,8 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_excerpt": "&#x623;&#x628;&#x62C;&#x62F; &#x645;&#x646;&#x635;&#x629; &#x627;&#x644;&#x643;&#x62A;&#x628; &#x627;&#x644;&#x625;&#x644;&#x643;&#x62A;&#x631;&#x648;&#x646;&#x64A;&#x629; &#x648;&#x627;&#x644;&#x635;&#x648;&#x62A;&#x64A;&#x629; &#x627;&#x6",
-   "evidence_by": "fetch-script",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_browser": false,
    "review_method": "automated",
    "score": 66,
@@ -103785,9 +103819,11 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt_date": "2027-01-02"
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "ART",
@@ -105729,8 +105765,8 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_excerpt": "Self-hosted, privacy-first web analytics with no tracking cookies or cross-site tracking.",
-   "evidence_by": "fetch-script",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_browser": false,
    "review_method": "automated",
    "score": 54,
@@ -105769,10 +105805,12 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كروم صفحة/عنوان"
   },
   {
    "sec": "DEV",
@@ -106820,14 +106858,16 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "We use necessary cookies to make our site work. We'd also like to set optional analytics cookies to help us improve it. We won't set optional cookies unless you enable them. Using this tool will set a cookie on your device to remember your ",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كروم صفحة/عنوان"
   },
   {
    "sec": "EARN",
@@ -115651,14 +115691,16 @@
    "score_missing": [],
    "link_detail": "الفحص الآلي رد 429 (تحديد معدل من المضيف)؛ إعادة الفحص اليدوي المتسلسل رجّعت 200 والصفحة شغالة — فحص ١ يناير ٢٠٢٧.",
    "tier_ar": "رابط شغال",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "المقدمة | تقسيم الرسالة | الكلام في ماهية الحب | علامات الحب | من أحب في النوم | من أحب بالوصف | من أحب من نظرة واحدة | من لا يحب إلا مع المطاولة | من أحب صفة لم يستحسن بعدها غيرها مما يخالفها | التعريض بالقول | الإشارة بالعين | المراسلة | ",
+   "evidence_excerpt": "",
    "evidence_url": "https://ar.wikisource.org/wiki/%D8%B7%D9%88%D9%82_%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85%D8%A9",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: قائمة روابط مفصولة بـ|"
   },
   {
    "sec": "BOOK",
@@ -121341,8 +121383,8 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_excerpt": "We use some essential cookies to make this website work. We’d like to set additional cookies to understand how you use data.gov.uk and improve the service.",
-   "evidence_by": "fetch-script",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_browser": false,
    "review_method": "automated",
    "score": null,
@@ -121383,10 +121425,12 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كروم صفحة/عنوان"
   },
   {
    "sec": "DATA",
@@ -122101,8 +122145,8 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_excerpt": "{{texts.summary}} {{#options.result.rssIcon}} RSS {{/options.result.rssIcon}}",
-   "evidence_by": "fetch-script",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_browser": false,
    "review_method": "automated",
    "score": null,
@@ -122144,9 +122188,11 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt_date": "2027-01-02"
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: أقصر من جملة"
   },
   {
    "sec": "DATA",
@@ -126808,13 +126854,15 @@
     "src": "https://botpress.com/pricing",
     "checked": "2027-01-01"
    },
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "eefa024c970f6fbc80d9331d818ae94fc39cbcf498291eea3f8d7ca108375af5",
+   "evidence_excerpt": "",
    "evidence_url": "https://botpress.com",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: أقصر من جملة"
   },
   {
    "country": "global",
@@ -130912,8 +130960,8 @@
     "غير محدد"
    ],
    "added": "2027-01-01",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "score": null,
    "grade_ar": null,
    "score_parts": {
@@ -130953,10 +131001,12 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Alzheimer&#x27;s Association national site &#x2013; get information on Alzheimer&#x27;s disease and dementia symptoms, causes, treatment and care. Join the fight to end ALZ.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.alz.org/",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كيانات HTML مش مفكوكة"
   },
   {
    "sec": "ELD",
@@ -131283,8 +131333,8 @@
     "غير محدد"
    ],
    "added": "2027-01-01",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "score": null,
    "grade_ar": null,
    "score_parts": {
@@ -131325,10 +131375,12 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "This website uses cookies for analytical purposes and to improve your experience. By clicking ‘Accept’, you consent to our use of cookies.",
+   "evidence_excerpt": "",
    "evidence_url": "https://www.age-platform.eu/",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_by": "cleared-bad-excerpt",
+   "evidence_excerpt_date": "2027-01-02",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كروم صفحة/عنوان"
   },
   {
    "sec": "HIST",
@@ -131650,8 +131702,8 @@
     "مجاني"
    ],
    "added": "2027-01-01",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "score": null,
    "grade_ar": null,
    "score_parts": {
@@ -131692,11 +131744,13 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "evidence_checked": "2027-01-02",
-   "evidence_excerpt": "Home | Ancient History Sourcebook | Medieval Sourcebook | Modern History Sourcebook | Byzantine Studies Page Other History Sourcebooks: African | East Asian | Indian | Islamic | Jewish | Lesbian and Gay | Science | Women's | Global",
+   "evidence_excerpt": "",
    "evidence_url": "https://sourcebooks.fordham.edu/",
-   "evidence_by": "fetch-script",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "evidence_state": "unreachable",
+   "evidence_reason": "مقتطف مرفوض بالفلتر: كروم صفحة/عنوان"
   },
   {
    "sec": "HIST",
