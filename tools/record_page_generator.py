@@ -9,6 +9,37 @@ CANON=os.environ.get('RP_CANON','data/canonical.json')
 PRI=os.environ.get('RP_PRI','data/record_pages_priority.json')
 OUT=os.environ.get('RP_OUT','r')
 _argv=sys.argv[1:]
+
+_RIGHTS_CACHE = {}
+ROOTDIR = ['.']
+
+
+def rights_verified_counts():
+    """(عدد السجلات اللي نص حقوقها متأكد, إجمالي سجلات حقوقها محفوظة).
+
+    الرقم بيتقاس من `data/canonical.json` مرة واحدة — مفيش رقم مكتوب بالإيد،
+    ومفيش سجل بيدّعي رقمه لنفسه.
+    """
+    if _RIGHTS_CACHE:
+        return _RIGHTS_CACHE['v'], _RIGHTS_CACHE['a']
+    import json as _json
+    try:
+        d = _json.load(open(os.path.join(ROOTDIR[0], 'data/canonical.json'), encoding='utf-8'))
+    except Exception:
+        _RIGHTS_CACHE.update(v=0, a=0)
+        return 0, 0
+    verified = set()
+    total = 0
+    for e in d.get('entries', []):
+        c = (e.get('views') or {}).get('catalog') or {}
+        if c.get('license_state') != 'rights_reserved':
+            continue
+        total += 1
+        for x in (c.get('license_verified_on') or []):
+            verified.add(x)
+    _RIGHTS_CACHE.update(v=len(verified), a=total)
+    return len(verified), total
+
 def _arg(flag, default):
     return _argv[_argv.index(flag)+1] if flag in _argv and _argv.index(flag)+1<len(_argv) else default
 CANON=_arg('--canon',CANON); PRI=_arg('--pri',PRI); OUT=_arg('--out',OUT)
@@ -484,10 +515,14 @@ def page(rid, v, sec_ar, sec_slug, related):
     # القرار: الكتاب يفضل في المكتبة، واللافتة تبان واضحة مش مدفونة في صف.
     _rights = ''
     if v.get('license_state') == 'rights_reserved' and str(v.get('license') or '').strip():
+        _n_v, _n_all = rights_verified_counts()
         _rights = ('<div class="rights-banner" role="note">'
                    '<strong>%s</strong>'
-                   '<span>المكتبة بتشاور على ملف الوزارة الرسمي ومش بتحتفظ بنسخة.</span>'
-                   '</div>' % esc(str(v['license']).strip()))
+                   '<span>المكتبة بتشاور على ملف الوزارة الرسمي ومش بتحتفظ بنسخة.'
+                   '%s</span>'
+                   '</div>' % (esc(str(v['license']).strip()),
+                               (' متأكد على %s من %s.' % (ar(_n_v), ar(_n_all)))
+                               if _n_all else ''))
     _share_txt = esc(name) + ' — مكتبة عز للذكاء الاصطناعي'
     _share_msg = _share_txt + '\n' + canonical
     _wa = 'https://wa.me/?text=' + quote(_share_msg)
