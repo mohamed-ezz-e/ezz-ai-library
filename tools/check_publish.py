@@ -189,6 +189,56 @@ def check(root):
             if 'google-site-verification' not in _head:
                 fails.append("index.html: وسم google-site-verification بره <head>")
 
+    # 6) أرقام الميتا (title · og · twitter) لازم تكون من stats.json
+    #    (٢ يناير ٢٠٢٧، main) العنوان وog:title على اللايف كانوا ١٬٥٧٠ وstats.json
+    #    ١٬٥٦٩ — الأرقام الظاهرة للزائر كانت صح والميتا هي اللي شايلة الرقم القديم،
+    #    وجوجل وفيسبوك بيقروا الميتا. البوابة دي بتقارن الرقم المكتوب في العنوان
+    #    بالرقم اللي في stats.json، وبتفشل لو اختلف.
+    _cat = stats.get("catalog", {})
+    _rec = _cat.get("records")
+    _sec = _cat.get("sections")
+    if _rec is not None:
+        _ar = '٠١٢٣٤٥٦٧٨٩'
+        def _norm(t):
+            return ''.join(str(_ar.index(c)) if c in _ar else c for c in t)
+        def _int(t):
+            try:
+                return int(_norm(t).replace(',', '').strip())
+            except Exception:
+                return None
+        _rx_rec = re.compile(r'([\d][\d,٠-٩]*)\s*سجلًا')
+        _rx_sec = re.compile(r'([\d][\d,٠-٩]*)\s*قسمًا')
+        for _p in ('index.html', 'catalog/index.html'):
+            _fp = os.path.join(root, _p)
+            if not os.path.exists(_fp):
+                continue
+            _h = read(_fp)
+            for _name, _rx in (('<title>', r'<title>(.*?)</title>'),
+                               ('og:title', r'<meta\s+property="og:title"\s+content="([^"]*)"'),
+                               ('twitter:title', r'<meta\s+name="twitter:title"\s+content="([^"]*)"')):
+                _m = re.search(_rx, _h, re.S)
+                if not _m:
+                    continue
+                _t = _m.group(1)
+                _got = _rx_rec.search(_t)
+                if _got and _int(_got.group(1)) != _rec:
+                    fails.append("%s: %s فيه %s سجلًا، وstats.json %s"
+                                 % (_p, _name, _got.group(1), _rec))
+                if _sec is not None:
+                    _gs = _rx_sec.search(_t)
+                    if _gs and _int(_gs.group(1)) != _sec:
+                        fails.append("%s: %s فيه %s قسمًا، وstats.json %s"
+                                     % (_p, _name, _gs.group(1), _sec))
+            for _name, _rx in (('og:description', r'<meta\s+property="og:description"\s+content="([^"]*)"'),
+                               ('twitter:description', r'<meta\s+name="twitter:description"\s+content="([^"]*)"')):
+                _m = re.search(_rx, _h, re.S)
+                if not _m:
+                    continue
+                _got = _rx_rec.search(_m.group(1))
+                if _got and _int(_got.group(1)) != _rec:
+                    fails.append("%s: %s فيه %s سجلًا، وstats.json %s"
+                                 % (_p, _name, _got.group(1), _rec))
+
     notes.append("سجلات الفهرس: %d · أقسام: %d · sitemap: %d رابطًا"
                  % (len(recs), len(by_key(recs)), len(locs_of(sm))))
     return fails, notes
