@@ -191,8 +191,22 @@
     return out;
   }
 
+  // (٢ يناير ٢٠٢٧) كلمات الاستفهام والحشو بتتشال قبل المطابقة، و«ال/لل/بال»
+  // من أول الكلمة. قبل كده «إيه أفضل مصدر للحديث» كان بيتطابق على «ايه»
+  // ويرجّع أدوات AI بدل مصادر الحديث.
+  var STOP = {};
+  ('ايه إيه افضل أفضل مصدر مصادر عايز عاوز اريد أريد ممكن احسن أحسن اهم أهم اشهر أشهر '
+   + 'ماذا لماذا متى امتى إمتى مين فين كيف ليه ليش هل ما عن في من على الى إلى هو هي '
+   + 'التي الذي مع او أو ثم قد لا كل ايش وش شيء حاجة').split(/\s+/).forEach(function(w){ if(w) STOP[w]=1; });
+  function stripAl(w) {
+    var t = String(w).replace(/^(?:وال|بال|كال|فال|لل|ال)/, '');
+    return t.length >= 3 ? t : w;
+  }
+  function contentWords(text) {
+    return norm(text).split(/\s+/).filter(function(w){ return w.length > 1 && !STOP[w]; }).map(stripAl);
+  }
   function search(text) {
-    var words = norm(text).split(/\s+/).filter(Boolean);
+    var words = contentWords(text);
     if (!words.length) return [];
     return rows().filter(function (r) {
       return words.every(function (w) { return r.hay.indexOf(w) > -1; });
@@ -245,7 +259,7 @@
 
   function nearest(text) {
     // أقرب بديل: نشيل آخر كلمة ونجرّب تاني، ولو لسه مفيش نعرض موارد القسم نفسه
-    var words = norm(text).split(/\s+/).filter(Boolean);
+    var words = contentWords(text);
     while (words.length > 1) {
       words.pop();
       var hit = rows().filter(function (r) {
@@ -253,7 +267,9 @@
       }).slice(0, 3);
       if (hit.length) return { kind: 'partial', rows: hit, used: words.join(' ') };
     }
-    return { kind: 'scope', rows: rows().slice(0, 3) };
+    // (٢ يناير ٢٠٢٧) مفيش «أقرب حاجة» ولا «أول عناصر القسم»: إجابة غلط بثقة
+    // أسوأ من «مش موجود». لو مفيش تطابق حقيقي، بنقولها صريح.
+    return { kind: 'none', rows: [] };
   }
 
   function ask(text, label) {
@@ -297,13 +313,12 @@
       }
       if (!res.length) {
         var near = nearest(v);
-        var d0 = say('مالقيتش حاجة بالظبط عن «' + v + '».', 'bot');
-        if (near.kind === 'partial') {
+        if (near.kind === 'partial' && near.rows.length) {
+          var d0 = say('مالقيتش حاجة بالظبط عن «' + v + '».', 'bot');
           d0.appendChild(document.createTextNode('أقرب حاجة لـ«' + near.used + '»:'));
           near.rows.forEach(function (r) { addHit(d0, r); });
-        } else if (near.rows.length) {
-          d0.appendChild(document.createTextNode('ودي أول موارد ' + NAME + ' لو تحب تبدأ منها:'));
-          near.rows.forEach(function (r) { addHit(d0, r); });
+        } else {
+          say('مش موجود في ' + NAME + '. جرّب كلمة زي «حديث» أو «تفسير» أو اسم المورد نفسه.', 'bot');
         }
         return;
       }
