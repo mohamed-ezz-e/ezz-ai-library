@@ -83,11 +83,25 @@
       '.ezz-install-li{display:none}' +
       '.ezz-install-desktop{display:none;margin-inline-start:8px}' +
       '@media(max-width:900px){.ezz-install-li{display:block}}' +
-      '@media(min-width:901px){.ezz-install-desktop{display:inline-flex}}';
+      '@media(min-width:901px){.ezz-install-desktop{display:inline-flex}}' +
+      // (٢ يناير ٢٠٢٧، محمد) الكارت العايم كان بيغطي المحتوى (بنود ٢ و٣ و٤ في
+      // /sections وكارت إنستجرام في /about). على الموبايل بقى شريط رفيع في آخر
+      // الشاشة، وbody بيحجز مساحته فمفيش نص يتحط تحته.
+      '@media(max-width:600px){' +
+      '.ezz-install-card{left:0!important;right:0!important;bottom:0!important;' +
+      'width:100%!important;max-width:100%;border-radius:14px 14px 0 0;' +
+      'padding:8px 12px 10px;cursor:default;touch-action:auto}' +
+      '.ezz-install-txt{margin:0 0 6px;font-size:13px}' +
+      '.ezz-install-acts button{min-height:44px}' +
+      'body.ezz-install-open{padding-bottom:104px}' +
+      '}';
     document.head.appendChild(s);
   }
 
-  function remove(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
+  function remove(el) {
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+    if (!document.querySelector('.ezz-install-card')) document.body.classList.remove('ezz-install-open');
+  }
 
   // كل مسارات التثبيت بتعدّي من هنا
   function startInstall() {
@@ -173,6 +187,7 @@
   function wireInstallDrag() {
     var sx = 0, sy = 0, ox = 0, ob = 0, on = false, moved = false;
     fab.addEventListener('pointerdown', function (e) {
+      if (window.matchMedia('(max-width:600px)').matches) return; // الشريط بعرض الشاشة — مش بيتسحب
       if (e.target && e.target.closest && e.target.closest('button')) return;
       if (e.button !== undefined && e.button !== 0) return;
       var cs = getComputedStyle(fab);
@@ -238,6 +253,23 @@
       fab = null;
     });
     document.body.appendChild(fab);
+    document.body.classList.add('ezz-install-open');
+    // (٢ يناير ٢٠٢٧، محمد) على الموبايل الشريط بيظهر لما الزائر يوصل لآخر الصفحة
+    // — عندها بس بيبقى تحته فراغ محجوز، فما بيغطيش أي نص وهو بيقرأ.
+    if (window.matchMedia('(max-width:600px)').matches) {
+      var nearEnd = function () {
+        return window.pageYOffset + window.innerHeight >= document.documentElement.scrollHeight - 260;
+      };
+      var sync = function () {
+        if (!fab) return;
+        var on = nearEnd();
+        fab.style.display = on ? 'block' : 'none';
+        document.body.classList.toggle('ezz-install-open', on);
+      };
+      sync();
+      window.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+    }
     wireInstallDrag();
   }
 

@@ -231,6 +231,11 @@ html[dir="ltr"] .crumb,html[dir="ltr"] .rcard h3 small{text-align:start}
 .panel.sync .btn{white-space:nowrap}
 
 /* ===== homepage: approved bilingual design (conservative mockup) ===== */
+/* (٢ يناير ٢٠٢٧) قائمة الأقسام تنقّل مش نص جوه فقرة — الخط تحت كان بيخليها
+   شكل لينكات مدسوسة. التمييز بيرجع عند الهوفر/الفوكس. */
+.sec-index-list a{text-decoration:none}
+.sec-index-list a:hover,.sec-index-list a:focus-visible{text-decoration:underline;text-underline-offset:2px}
+
 .brand-mark{display:inline-flex;width:42px;height:42px;flex:0 0 auto}
 .brand-mark svg{display:block;width:100%;height:100%}
 body[data-page="home"] .hdr{background:var(--bg-surface);border-bottom:var(--bw-1) solid var(--c-ink-150);backdrop-filter:none;box-shadow:0 1px 2px rgba(10,26,51,.05)}
