@@ -287,14 +287,19 @@ def page(rid, v, sec_ar, sec_slug, related):
         descr = full_descr
     canonical=f"https://ezz-library.pages.dev/r/{rid}"
     badges=[]
+    # (٢ يناير ٢٠٢٧، main) سجل بلا رابط مصدر ممنوع يبان متحقق: مفيش شارة
+    # «الرابط شغال» ولا «آخر فحص للرابط» — بدالها «قيد التأكد — بلا مصدر».
+    _has_src = bool((url or '').strip())
+    if not _has_src:
+        badges.append('<span class="badge warn">قيد التأكد — بلا مصدر</span>')
     if meaningful(cost_ar): badges.append(f'<span class="badge free">{esc(meaningful(cost_ar))}</span>')
-    if checked: badges.append(f'<span class="badge">آخر فحص للرابط: {ardate(checked)}</span>')
-    if st_txt: badges.append(f'<span class="badge {st_cls}">{st_txt}</span>')
+    if _has_src and checked: badges.append(f'<span class="badge">آخر فحص للرابط: {ardate(checked)}</span>')
+    if _has_src and st_txt: badges.append(f'<span class="badge {st_cls}">{st_txt}</span>')
     if v.get('peer_oa'): badges.append('<span class="badge">محكم مفتوح الوصول</span>')
     # (٣١ ديسمبر) مستوى المراجعة الحقيقي بكلمات الزائر — بدل وسم «متحقق» المبهم.
     _lvl = {'link_checked': 'الرابط شغال', 'source_opened': 'مصدر مفتوح',
             'human_reviewed': 'مراجعة بشرية'}.get(v.get('review_level'))
-    if _lvl: badges.append('<span class="badge badge-level">%s</span>' % _lvl)
+    if _lvl and _has_src: badges.append('<span class="badge badge-level">%s</span>' % _lvl)
     _cl=[meaningful(country),meaningful(lang)]
     if any(_cl):
         badges.append(f'<span class="badge">{esc(" · ".join(x for x in _cl if x))}</span>')
