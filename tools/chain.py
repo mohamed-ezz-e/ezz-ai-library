@@ -249,12 +249,18 @@ STEPS = [
     ['python3', 'tools/gen_sameas.py'],
     ['python3', 'tools/brand_titles.py'],
     ['python3', 'tools/brand_titles.py', '--check'],
+    # (٢ يناير ٢٠٢٧) page_dates بعد كل خطوة بتعيد كتابة الصفحات: كان بياخد
+    # البصمة قبل bundle/dc_meta/analytics، فالتشغيل التاني يشوف الصفحات
+    # اتغيّرت ويحدّث data/page_dates.json — وده اللي كان بيخلي بوابة
+    # الـidempotency حمرا على كل نشرة. دلوقتي البصمة على النص النهائي.
     ['python3', 'tools/page_dates.py'],
     ['python3', 'tools/gen_sitemap.py'],
     # آخر خطوة: البيكون لازم يتحط بعد كل المولّدات اللي بتعيد كتابة الصفحات
-    ['python3', 'tools/bundle_css.py'],         # حزمة CSS واحدة للرئيسية (LCP) — قبل البصمات
+    ['python3', 'tools/bundle_css.py'],         # حزمة CSS واحدة للرئيسية (LCP)
     ['python3', 'tools/dc_meta.py', '.'],       # Dublin Core على كل الصفحات مش السجلات بس (٢ يناير ٢٠٢٧)
-    ['python3', 'tools/analytics.py', '.'],
+    ['python3', 'tools/analytics.py', '.'],     # البيكون — آخر مولّد بيلمس الصفحات
+    ['python3', 'tools/page_dates.py'],         # بصمة الصفحات بعد آخر تعديل
+    ['python3', 'tools/gen_sitemap.py'],        # الخريطة من البصمة النهائية
 
 ]
 
