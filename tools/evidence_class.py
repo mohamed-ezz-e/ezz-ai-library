@@ -58,6 +58,10 @@ def classify(rec):
         return 'shallow', 'الرابط جذر النطاق أو نفس رابط السجل'
     if has_number(rec) and (rec.get('review_checks') or {}).get('number_matched') is not True:
         return 'shallow', 'فيه رقم وnumber_matched مش متحقق'
+    if rec.get('evidence_weak'):
+        # (٢ يناير ٢٠٢٧، main) المقتطف جملة قالب مش وصف محتوى: يفضل معروض
+        # على الصفحة بوسم «دليل ضعيف»، ومش بيتحسب في عدّاد «دليل كامل».
+        return 'shallow', 'evidence_weak: %s' % (rec.get('evidence_weak') if isinstance(rec.get('evidence_weak'), str) else 'مقتطف قالب')
     return 'real', 'مقتطف + رابط أعمق'
 
 

@@ -458,6 +458,29 @@ def build(write=True):
         h = hashlib.sha1(open(fp, 'rb').read()).hexdigest()[:12]
         registry['images'][sp] = {'kind': 'supplied', 'sha1': h,
                                   'date': datetime.date.today().isoformat()}
+    # (٢ يناير ٢٠٢٧، main) صور السوشيال المولّدة برة المولّد (assets/social/…) كانت
+    # بتضيع من السجل لما حد يعيد كتابته من نسخة قديمة — والبوابة بعدها بتفشل على
+    # «صورة الطابور غير مسجّلة». المولّد بقى يعيد تسجيل أي صورة سوشيال مستخدمة في
+    # الطابور من الملف نفسه، فالسجل بيتصلّح لوحده في كل تشغيل.
+    try:
+        _q = load(ROOT + '/data/post_queue.json')
+        for _slot in _q.get('slots', []):
+            _im = str(_slot.get('image') or '')
+            if not _im.startswith('assets/social/'):
+                continue
+            _fp = os.path.join(ROOT, _im)
+            if not os.path.exists(_fp):
+                continue
+            registry['images'].setdefault(_im, {
+                'kind': 'social',
+                'date': _slot.get('date') or datetime.date.today().isoformat(),
+                'render': _slot.get('render') or 'social-slot',
+                'all': numbers()['ai']['all'],
+                'libraries': numbers()['ai']['libraries'],
+                'sha256': hashlib.sha256(open(_fp, 'rb').read()).hexdigest(),
+            })
+    except Exception as _e:
+        print('تحذير: تعذّر إعادة تسجيل صور السوشيال (%s)' % type(_e).__name__)
     if write:
         with open(REGISTRY, 'w', encoding='utf-8') as f:
             json.dump(registry, f, ensure_ascii=False, indent=1)

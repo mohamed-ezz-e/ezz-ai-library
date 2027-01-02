@@ -183,6 +183,17 @@ def main(root):
         "verified": _ev['real'],
         "shallow": _ev['shallow'],
         "no_evidence": _ev['no-evidence'],
+        # (٢ يناير ٢٠٢٧، main) عدّاد منفصل عشان «دليل كامل» مايتجمّعش مع «دليل ضعيف»:
+        # full_evidence = فيه مقتطف وevidence_weak مش True · weak_evidence = عليه وسم ضعف.
+        "full_evidence": sum(1 for r in cat_recs
+                             if str(r.get('evidence_excerpt') or '').strip()
+                             and not r.get('evidence_weak')),
+        # التقسيم لازم يقفل على عدد السجلات: فيه ١٩ سجل عليهم وسم ضعف من غير
+        # مقتطف أصلاً (حالة أرشيف)، فبيتعدّوا في no_evidence ومش هنا.
+        "weak_evidence": sum(1 for r in cat_recs
+                             if str(r.get('evidence_excerpt') or '').strip()
+                             and r.get('evidence_weak')),
+        "weak_flagged_total": sum(1 for r in cat_recs if r.get('evidence_weak')),
         "checked": tiers.get('checked', 0),
         "pending_links": m.get('pending_links'),
         "link_works": link.get('works', 0),

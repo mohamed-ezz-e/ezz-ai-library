@@ -444,11 +444,17 @@ def page(rid, v, sec_ar, sec_slug, related):
     elif _ex and _eu.startswith('http'):
         _edx = (v.get('evidence_excerpt_date') or '').strip()
         _edtxt = (' · الاقتباس مسحوب من الصفحة في %s' % ardate(_edx)) if _edx else ''
+        # (٢ يناير ٢٠٢٧، main) وسم «دليل ضعيف» لازم يبان للزائر، مش يتخبى في
+        # الداتا. السجل صاحبه مقتطف حقيقي بس جملة قالب مش وصف محتوى —
+        # فبيتعرض، وبيتنبّه إنه مش دليل كامل، ومش بيتحسب في عدّاد التغطية.
+        _weaknote = ('<p class="src-weak">دليل ضعيف: الاقتباس جملة عامة من الصفحة، '
+                     'مش وصف للمحتوى — مش بيتحسب دليل كامل.</p>'
+                     if v.get('evidence_weak') else '')
         evblock = ('<section class="from-src" aria-label="من المصدر">'
                    '<h2>من المصدر</h2>'
                    '<blockquote>«%s»</blockquote>'
-                   '<p class="src-line"><a href="%s" target="_blank" rel="nofollow noopener">المصدر</a>%s</p>'
-                   '</section>' % (esc(_ex), esc(_eu), _edtxt))
+                   '<p class="src-line"><a href="%s" target="_blank" rel="nofollow noopener">المصدر</a>%s</p>%s'
+                   '</section>' % (esc(_ex), esc(_eu), _edtxt, _weaknote))
     if is_book:
         cta = f'<a class="cta" href="{esc(url)}" target="_blank" rel="nofollow noopener">اقرأ أو حمّل من المصدر</a>\n<div class="hint">الرابط بيوديك لصفحة الكتاب عند مصدره. المكتبة مش بتستضيف أي ملف ومش بتعيد توزيعه.</div>' if url else ''
     else:

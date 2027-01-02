@@ -6,7 +6,7 @@
   "built": "2027-01-02",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
   "total": 1571,
-  "verified": 96,
+  "verified": 94,
   "checked": 136,
   "sections_live": 37,
   "sections_partial": 0,
@@ -280,7 +280,7 @@
     "reason": "الموقع ردّ 404 ومكتوب عليه «This app isn't live yet» — المنتج نفسه مش منشور؛ اتشال من الفهرس في ٢٠٢٦-١٢-٢١ بقرار المالك. لو رجع اشتغل يتضاف تاني بنفس المعرف."
    }
   ],
-  "shallow": 1004,
+  "shallow": 1006,
   "no_evidence": 471
  },
  "sections": [
@@ -294,12 +294,12 @@
     4
    ],
    "count": 242,
-   "verified": 9,
+   "verified": 8,
    "checked": 19,
    "cert_warn": 0,
    "pending": 1,
    "status": "live",
-   "shallow": 189,
+   "shallow": 190,
    "no_evidence": 44
   },
   {
@@ -707,12 +707,12 @@
    "desc": "الثقافة والفنون والإبداع والمهارات الحياتية.",
    "chapters": [],
    "count": 39,
-   "verified": 3,
+   "verified": 2,
    "checked": 1,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 27,
+   "shallow": 28,
    "no_evidence": 9
   },
   {
@@ -7988,8 +7988,8 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "real",
-   "ev_reason": "مقتطف + رابط أعمق",
+   "ev_class": "shallow",
+   "ev_reason": "evidence_weak: مقتطف قالب",
    "evidence_excerpt": "Comprehensive guide to prompt engineering techniques for Claude's latest models, covering clarity, examples, XML structuring, thinking, and agentic systems.",
    "evidence_by": "cleared-bad-excerpt-restored",
    "evidence_excerpt_date": "2027-01-02",
@@ -11226,11 +11226,11 @@
    "evidence_status": "200",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 79,
-   "grade_ar": "جيد جدًا",
+   "score": 73,
+   "grade_ar": "مقبول",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -42136,11 +42136,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 83,
+   "score": 77,
    "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -42953,11 +42953,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 83,
+   "score": 77,
    "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -43135,11 +43135,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 83,
+   "score": 77,
    "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -43405,11 +43405,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 83,
+   "score": 77,
    "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -43860,11 +43860,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 83,
+   "score": 77,
    "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -45191,11 +45191,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 84,
+   "score": 78,
    "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -48995,11 +48995,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 79,
-   "grade_ar": "جيد جدًا",
+   "score": 73,
+   "grade_ar": "مقبول",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -56240,11 +56240,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 79,
-   "grade_ar": "جيد جدًا",
+   "score": 73,
+   "grade_ar": "مقبول",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -60465,11 +60465,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 79,
-   "grade_ar": "جيد جدًا",
+   "score": 73,
+   "grade_ar": "مقبول",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -67068,11 +67068,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 95,
-   "grade_ar": "ممتاز",
+   "score": 89,
+   "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
-     "earned": 30,
+     "earned": 24,
      "weight": 30,
      "state": "scored"
     },
@@ -68756,8 +68756,8 @@
    },
    "score_state": "computed",
    "score_missing": [],
-   "ev_class": "real",
-   "ev_reason": "مقتطف + رابط أعمق",
+   "ev_class": "shallow",
+   "ev_reason": "evidence_weak: مقتطف قالب",
    "evidence_checked": "2027-01-02",
    "evidence_excerpt": "Dale Carnegie's leadership training teaches professionals to sharpen skills & improve performance. Learn how our corporate training programs deliver results",
    "evidence_url": "https://www.dalecarnegie.com/en",
@@ -70862,7 +70862,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -77689,11 +77689,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 84,
+   "score": 78,
    "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
-     "earned": 19,
+     "earned": 13,
      "weight": 30,
      "state": "scored"
     },
@@ -79494,7 +79494,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 23,
+     "earned": 17,
      "weight": 30,
      "state": "scored"
     },
@@ -85936,11 +85936,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 100,
+   "score": 94,
    "grade_ar": "ممتاز",
    "score_parts": {
     "reliability": {
-     "earned": 30,
+     "earned": 24,
      "weight": 30,
      "state": "scored"
     },
@@ -96243,7 +96243,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -103907,11 +103907,11 @@
    "evidence_by": "cleared-bad-excerpt",
    "evidence_browser": false,
    "review_method": "automated",
-   "score": 66,
+   "score": 60,
    "grade_ar": "مقبول",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -105893,11 +105893,11 @@
    "evidence_by": "cleared-bad-excerpt",
    "evidence_browser": false,
    "review_method": "automated",
-   "score": 54,
-   "grade_ar": "مقبول",
+   "score": 48,
+   "grade_ar": "ضعيف",
    "score_parts": {
     "reliability": {
-     "earned": 19,
+     "earned": 13,
      "weight": 30,
      "state": "scored"
     },
@@ -106946,11 +106946,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 91,
-   "grade_ar": "ممتاز",
+   "score": 85,
+   "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
-     "earned": 26,
+     "earned": 20,
      "weight": 30,
      "state": "scored"
     },
@@ -112605,7 +112605,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 16,
+     "earned": 22,
      "weight": 30,
      "state": "scored"
     },
@@ -115781,11 +115781,11 @@
    "recheck_by": "2027-04-01",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 69,
+   "score": 63,
    "grade_ar": "مقبول",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -120181,7 +120181,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 26,
+     "earned": 20,
      "weight": 30,
      "state": "scored"
     },
@@ -121563,7 +121563,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 26,
+     "earned": 20,
      "weight": 30,
      "state": "scored"
     },
@@ -121852,7 +121852,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 23,
+     "earned": 17,
      "weight": 30,
      "state": "scored"
     },
@@ -122043,7 +122043,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 26,
+     "earned": 20,
      "weight": 30,
      "state": "scored"
     },
@@ -122137,7 +122137,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 23,
+     "earned": 17,
      "weight": 30,
      "state": "scored"
     },
@@ -122231,7 +122231,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 26,
+     "earned": 20,
      "weight": 30,
      "state": "scored"
     },
@@ -122609,7 +122609,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 23,
+     "earned": 17,
      "weight": 30,
      "state": "scored"
     },
@@ -124308,7 +124308,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -125277,7 +125277,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -125465,7 +125465,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 16,
+     "earned": 22,
      "weight": 30,
      "state": "scored"
     },
@@ -125960,7 +125960,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -126640,7 +126640,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -126997,7 +126997,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -127104,7 +127104,7 @@
    "score_state": "not_computed",
    "score_parts": {
     "reliability": {
-     "earned": 22,
+     "earned": 16,
      "weight": 30,
      "state": "scored"
     },
@@ -131156,7 +131156,7 @@
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 26,
+     "earned": 20,
      "weight": 30,
      "state": "scored"
     },
