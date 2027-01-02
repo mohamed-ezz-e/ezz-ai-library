@@ -50,6 +50,11 @@ STEPS = [
     ['python3', 'tools/check_life.py', '.'],  # كل صفحة في الدليل لازم تعرض تاريخ تحققها
     ['python3', 'tools/gen_og.py'],
     ['python3', 'tools/gen_posters.py'],
+    # (٢ يناير ٢٠٢٧، main) كروت الأقسام مابقتش متكومّتة: رقم متجمّد في صورة
+    # ممنوع يخرج للناس. بتتولّد هنا وقت النشر من canonical، وبعدها بوابة
+    # الأرقام/الشرائح بتمنع أي كارت قديم.
+    ['python3', 'tools/gen_section_cards_all.py'],
+    ['python3', 'tools/check_section_cards.py'],
     ['python3', 'tools/sync_queue_numbers.py'],
     ['python3', 'tools/gen_feed_xml.py'],
     ['python3', 'tools/gen_feed.py'],

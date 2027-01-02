@@ -434,6 +434,10 @@ def build(write=True):
         out = '%s/lib-%s.jpg' % (OUT, section)
         meta = {k: nums[k] for k in ('all', 'libraries', 'subcategories')}
         meta['date'] = stamp
+        # (٢ يناير ٢٠٢٧) الشبكة بقت ١٧ مكتبة (ضفت lit). الأرقام ما اتغيّرتش،
+        # فالسجل كان بيعتبر الصور «حالية» ويسيبها بشبكة ١٦. النسخة دي بتجبر
+        # إعادة الرسم مرة واحدة عند أي تغيير في الشبكة.
+        meta['render'] = 'grid-17'
         done = current(path, meta)
         if done:
             registry['images'][path] = done

@@ -38,16 +38,28 @@ TILE_W, TILE_H = 196, 124
 GAP = 18
 COLS = 4
 BAND_TOP = 828
-EXTRA = 4 * TILE_H + 3 * GAP - (SRC_ROWS[-1] + TILE_H - BAND_TOP)   # 156
-BAND_BOTTOM = BAND_TOP + 4 * TILE_H + 3 * GAP
+
+# (٢ يناير ٢٠٢٧) الشبكة بقت محسوبة من عدد المكتبات مش ثابتة على ٤ صفوف:
+# مكتبة الأدب (lit) كانت ناقصة من ORDER خالص، فالبوستر كان بيقول «١٧ مكتبة»
+# والشبكة فيها ١٦. عدد الصفوف بقى مشتق من الطول الفعلي.
+ROWS = (len(ORDER) + COLS - 1) // COLS if 'ORDER' in dir() else 0
+EXTRA = 0          # بيتحسب بعد ORDER تحت
+BAND_BOTTOM = BAND_TOP
 
 ORDER = ['islamic', 'life', 'laws', 'opps', 'ai',
          'design', 'dev', 'marketing', 'management', 'research',
          'education', 'engineering', 'languages', 'selfdev', 'templates',
-         'earn']
+         'lit', 'earn']
+
+ROWS = (len(ORDER) + COLS - 1) // COLS
+EXTRA = ROWS * TILE_H + (ROWS - 1) * GAP - (SRC_ROWS[-1] + TILE_H - BAND_TOP)
+BAND_BOTTOM = BAND_TOP + ROWS * TILE_H + (ROWS - 1) * GAP
 
 EARN = {'name': 'مكتبة الربح من الإنترنت', 'icon': '$',
         'top': (18, 165, 200), 'bottom': (10, 96, 140)}
+# مكتبة الأدب: ملهاش ترايل في الأصل، فبنرسمه بنفس ستايل الترايلز.
+LIT = {'name': 'مكتبة الأدب والثقافة والإبداع', 'icon': 'أ', 'arabic_icon': True,
+       'top': (150, 92, 205), 'bottom': (92, 46, 140)}
 
 
 def col_x(i):
@@ -68,7 +80,7 @@ def rounded_mask(w, h, r=16):
 
 def make_tile(spec, w=TILE_W, h=TILE_H):
     tile = _gradient(spec['top'], spec['bottom'], w, h)
-    f = ImageFont.truetype(LATIN_BOLD, 40)
+    f = ImageFont.truetype(ARABIC_BOLD if spec.get('arabic_icon') else LATIN_BOLD, 40)
     bb = ImageDraw.Draw(tile).textbbox((0, 0), spec['icon'], font=f)
     icon = Image.new('RGBA', (bb[2] - bb[0] + 4, bb[3] - bb[1] + 4), (0, 0, 0, 0))
     ImageDraw.Draw(icon).text((2 - bb[0], 2 - bb[1]), spec['icon'], font=f, fill=(255, 255, 255, 255))
@@ -94,6 +106,7 @@ NAMES = {
     'languages': 'مكتبة اللغات والثقافة',
     'selfdev': 'مكتبة تطوير الذات والمهارات',
     'templates': 'مكتبة القوالب والموارد الجاهزة',
+    'lit': 'مكتبة الأدب والثقافة والإبداع',
     'earn': 'مكتبة الربح من الإنترنت',
 }
 
@@ -205,6 +218,7 @@ def compose(img):
         crop = crop.convert('RGBA')
         crop.putalpha(rounded_mask(TILE_W, TILE_H))
         tiles.append(crop)
+    tiles.append(make_tile(LIT))
     tiles.append(make_tile(EARN))
 
     # background of the grid band: a plain ramp between the artwork's own
@@ -227,5 +241,8 @@ def compose(img):
     out.paste(img.crop((0, SRC_ROWS[-1] + TILE_H, W, H)), (0, BAND_BOTTOM))
     for idx, tile in enumerate(tiles):
         i, j = idx % COLS, idx // COLS
-        out.paste(tile, (col_x(i), row_y(j)), tile)
+        # الصف الأخير ممكن يكون ناقص: بيتوسّط بدل ما يبقى ملزوق شمال.
+        in_row = min(COLS, len(tiles) - j * COLS)
+        offset = (COLS - in_row) * (TILE_W + GAP) // 2
+        out.paste(tile, (col_x(i) + offset, row_y(j)), tile)
     return out

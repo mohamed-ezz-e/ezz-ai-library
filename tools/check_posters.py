@@ -80,6 +80,22 @@ def main():
         if img and not img.startswith('fb/') or (img and img not in registry):
             bad.append('%s: صورة الطابور غير مسجّلة (%s)' % (slot.get('guid', '?'), img))
 
+    # 4. (٢ يناير ٢٠٢٧) قائمة «ممنوع النشر»: أصل يدوي أو متجمّد بأرقام قديمة ميتنشرش
+    #    تاني — لا في طابور ولا بكارت تليجرام. السلوتات المنشورة قبل كده مش بنلمسها.
+    banned = {}
+    ban_path = ROOT + '/data/no_publish.json'
+    if os.path.exists(ban_path):
+        with open(ban_path, encoding='utf-8') as f:
+            banned = {a['path']: a for a in json.load(f).get('assets', [])}
+    for slot in q.get('slots', []):
+        if slot.get('state') == 'published':
+            continue
+        img = slot.get('image') or ''
+        if img in banned:
+            a = banned[img]
+            bad.append('%s: صورة في قائمة ممنوع النشر (%s) — السبب: %s — البديل: %s'
+                       % (slot.get('guid', '?'), img, a.get('reason', ''), a.get('replacement', '')))
+
     queue = subprocess.run([sys.executable, ROOT + '/tools/sync_queue_numbers.py', '--check'],
                            cwd=ROOT, capture_output=True, text=True)
     if queue.returncode != 0:

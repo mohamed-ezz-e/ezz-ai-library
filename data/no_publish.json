@@ -1,0 +1,86 @@
+{
+ "note": "أصول ممنوع تتنشر تاني (قرار main ٢ يناير ٢٠٢٧). كل واحد هنا أصل يدوي أو متجمّد بأرقام قديمة، والبديل لازم يتولّد من canonical وقت النشر. — (٢ يناير ٢٠٢٧) ضفت كروت الأقسام: مابقتش تتكومّت، وبتتولّد وقت النشر.",
+ "since": "2027-01-02",
+ "assets": [
+  {
+   "path": "media/section-ai.png",
+   "reason": "كارت يدوي (كوميت ٢٧ ديسمبر «كبوستين يدويين») بأرقام ١٨٦ موردًا / ١٠ تصنيفات، وبيانات ٢ يناير تقول ١٨٤ / ١٠.",
+   "replacement": "fb/section-ai.png مولّد من canonical — python3 tools/gen_section_card.py ai <out>"
+  },
+  {
+   "path": "media/section-languages.png",
+   "reason": "نفس الحالة: كارت يدوي متجمّد، أرقامه من ٢٧ ديسمبر.",
+   "replacement": "fb/section-languages.png مولّد — python3 tools/gen_section_card.py languages <out>"
+  },
+  {
+   "path": "fb/ny2027-greeting.jpg",
+   "reason": "صورة تهنئة مسلَّمة يدويًا (kind=supplied) لسلوت ١ يناير ٢٠٢٧ — تاريخها عدّى، ومفيش فيها أرقام تتقارن.",
+   "replacement": "مفيش — تهنئة الموقع نصّية ومولّدة بـtools/ny_greeting.py وبتنتهي لوحدها"
+  },
+  {
+   "path": "fb/section-ai.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py ai fb/section-ai.png (وبيتعمل تلقائيًا في chain.py)"
+  },
+  {
+   "path": "fb/section-design.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py design fb/section-design.png (وبيتعمل تلقائيًا في chain.py)"
+  },
+  {
+   "path": "fb/section-dev.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py dev fb/section-dev.png (وبيتعمل تلقائيًا في chain.py)"
+  },
+  {
+   "path": "fb/section-marketing.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py marketing fb/section-marketing.png (وبيتعمل تلقائيًا في chain.py)"
+  },
+  {
+   "path": "fb/section-management.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py management fb/section-management.png (وبيتعمل تلقائيًا في chain.py)"
+  },
+  {
+   "path": "fb/section-research.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py research fb/section-research.png (وبيتعمل تلقائيًا في chain.py)"
+  },
+  {
+   "path": "fb/section-education.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py education fb/section-education.png (وبيتعمل تلقائيًا في chain.py)"
+  },
+  {
+   "path": "fb/section-engineering.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py engineering fb/section-engineering.png (وبيتعمل تلقائيًا في chain.py)"
+  },
+  {
+   "path": "fb/section-languages.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py languages fb/section-languages.png (وبيتعمل تلقائيًا في chain.py)"
+  },
+  {
+   "path": "fb/section-selfdev.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py selfdev fb/section-selfdev.png (وبيتعمل تلقائيًا في chain.py)"
+  },
+  {
+   "path": "fb/section-templates.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py templates fb/section-templates.png (وبيتعمل تلقائيًا في chain.py)"
+  },
+  {
+   "path": "fb/section-earn.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py earn fb/section-earn.png (وبيتعمل تلقائيًا في chain.py)"
+  },
+  {
+   "path": "fb/section-lit.png",
+   "reason": "كارت متكومّت في الريبو برقم متجمّد — الرقم اللي في الصورة مش بيتحدّث مع البيانات.",
+   "replacement": "يتولّد وقت النشر من canonical: python3 tools/gen_section_card.py lit fb/section-lit.png (وبيتعمل تلقائيًا في chain.py)"
+  }
+ ]
+}

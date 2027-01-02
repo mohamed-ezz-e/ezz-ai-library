@@ -31,6 +31,18 @@ def main(argv):
         caption = f.read().strip()
     if len(caption) > CAPTION_LIMIT:
         raise SystemExit('caption %d حرف > %d' % (len(caption), CAPTION_LIMIT))
+    # (٢ يناير ٢٠٢٧) قائمة «ممنوع النشر»: الكارتين اليدويين بقوا ممنوعين، والبديل
+    # يتولّد من canonical — مش صورة متجمّدة في media/.
+    ban_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            'data', 'no_publish.json')
+    if os.path.exists(ban_path):
+        import json as _json
+        with open(ban_path, encoding='utf-8') as f:
+            banned = {a['path']: a for a in _json.load(f).get('assets', [])}
+        if photo in banned:
+            a = banned[photo]
+            raise SystemExit('ممنوع النشر: %s — %s\nالبديل: %s'
+                             % (photo, a.get('reason', ''), a.get('replacement', '')))
     token = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
     if not dry and not token:
         raise SystemExit('TELEGRAM_BOT_TOKEN مش موجود')

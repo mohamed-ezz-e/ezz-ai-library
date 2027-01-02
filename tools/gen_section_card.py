@@ -215,7 +215,9 @@ def main():
             x1 = RIGHT - j * (box_w + GAP)
             x0 = x1 - box_w
             d.rounded_rectangle([x0, y, x1, y + box_h], radius=16, fill=(30, 48, 80), outline=GOLD, width=2)
-            size = fit_size(d, name, min(27, box_h - 8), box_w - 24, floor=13)
+            # مسافة أمان ٦px: القياس المحسوب أقل من اللي بيترسم فعلًا بحرف
+            # واحد أو اتنين، والعين مسكت اسم طلع بره الإطار على كارت lit.
+            size = fit_size(d, name, min(27, box_h - 8), box_w - 24 - 16, floor=13)
             center_mixed(d, y + (box_h - int(size * 1.2)) // 2, name, size, WHITE, x0, x1)
         y += step
 
