@@ -1,7 +1,7 @@
 {
  "_meta": {
   "purpose": "سجل واحد لكل قنوات مكتبة عز: الحساب، الإيميل المربوط، الأداة اللي بتنشر، مين بينشر، الحالة، وآخر نشر ناجح. أي وكيل يقرا من هنا بدل ما يسأل أو يخمّن.",
-  "updated_at": "2027-01-02T13:46:00+02:00",
+  "updated_at": "2027-01-02T14:09:00+02:00",
   "updated_by": "وكيل البناء",
   "private": true,
   "privacy": "الملف ده فيه إيميلات وحسابات. ممنوع يظهر على الموقع: functions/_middleware.js بيرد 404 على /data/channels.json، وأي إضافة إيميل جديدة لازم تتأكد إن المسار لسه 404 على الدومين. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة، وبريد المكتبة الرسمي بس هو اللي بنصه لأنه منشور أصلًا في صفحات الموقع. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة. الاستثناء: بريد المكتبة الرسمي (منشور في الموقع) وعناوين إشعارات Meta/Cloudflare.",
@@ -445,9 +445,24 @@
    "url": "https://peerpush.com/p/ezz-digital-library-mktbh-az",
    "email": "ezz.ailibrary@gmail.com",
    "opened_at": "2027-01-02",
-   "publisher": "فريق النشر (بإيميل المكتبة)",
-   "status": "مفتوح",
-   "note": "صفحة مشروع المكتبة على PeerPush"
+   "publisher": {
+    "kind": "manual",
+    "who": "فريق النشر (بإيميل المكتبة)",
+    "where": "لوحة الموقع نفسه"
+   },
+   "status": "queue",
+   "note": "صفحة مشروع المكتبة على PeerPush",
+   "tool": {
+    "name": "يدوي — فريق النشر",
+    "version": "مفيش API منشور",
+    "auth": "تسجيل دخول بشري بإيميل المكتبة"
+   },
+   "status_note": "طابور #٢٧٤١٦",
+   "id": null,
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش نشر لسه — الحساب مفتوح بس"
+   }
   },
   {
    "slug": "alternativeto",
@@ -456,9 +471,24 @@
    "url": "https://alternativeto.net/",
    "email": "ezz.ailibrary@gmail.com",
    "opened_at": "2027-01-02",
-   "publisher": "فريق النشر (بإيميل المكتبة)",
-   "status": "مفتوح",
-   "note": "اللينك النهائي للصفحة يتسجّل أول ما تتنشر"
+   "publisher": {
+    "kind": "manual",
+    "who": "فريق النشر (بإيميل المكتبة)",
+    "where": "لوحة الموقع نفسه"
+   },
+   "status": "review",
+   "note": "اللينك النهائي للصفحة يتسجّل أول ما تتنشر",
+   "tool": {
+    "name": "يدوي — فريق النشر",
+    "version": "مفيش API منشور",
+    "auth": "تسجيل دخول بشري بإيميل المكتبة"
+   },
+   "status_note": "في المراجعة",
+   "id": null,
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش نشر لسه — الحساب مفتوح بس"
+   }
   },
   {
    "slug": "uneed",
@@ -467,9 +497,24 @@
    "url": "https://www.uneed.best/edit/waiting-line/105973",
    "email": "ezz.ailibrary@gmail.com",
    "opened_at": "2027-01-02",
-   "publisher": "فريق النشر (بإيميل المكتبة)",
-   "status": "في قائمة الانتظار",
-   "note": "waiting-line 105973"
+   "publisher": {
+    "kind": "manual",
+    "who": "فريق النشر (بإيميل المكتبة)",
+    "where": "لوحة الموقع نفسه"
+   },
+   "status": "queue",
+   "note": "waiting-line 105973",
+   "tool": {
+    "name": "يدوي — فريق النشر",
+    "version": "مفيش API منشور",
+    "auth": "تسجيل دخول بشري بإيميل المكتبة"
+   },
+   "status_note": "طابور مجاني — محتاج دومين خاص",
+   "id": null,
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش نشر لسه — الحساب مفتوح بس"
+   }
   },
   {
    "slug": "hsoub-io",
@@ -478,8 +523,23 @@
    "url": "https://io.hsoub.com/u/ezz_library",
    "email": "ezz.ailibrary@gmail.com",
    "opened_at": "2027-01-02",
-   "publisher": "فريق النشر (بإيميل المكتبة)",
-   "status": "مفتوح"
+   "publisher": {
+    "kind": "manual",
+    "who": "فريق النشر (بإيميل المكتبة)",
+    "where": "لوحة الموقع نفسه"
+   },
+   "status": "blocked",
+   "tool": {
+    "name": "يدوي — فريق النشر",
+    "version": "مفيش API منشور",
+    "auth": "تسجيل دخول بشري بإيميل المكتبة"
+   },
+   "status_note": "مسجّل — النشر معلّق (redirect)",
+   "id": null,
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش نشر لسه — الحساب مفتوح بس"
+   }
   },
   {
    "slug": "aosus",
@@ -488,8 +548,23 @@
    "url": "https://discourse.aosus.org/u/ezz_library",
    "email": "ezz.ailibrary@gmail.com",
    "opened_at": "2027-01-02",
-   "publisher": "فريق النشر (بإيميل المكتبة)",
-   "status": "مفتوح"
+   "publisher": {
+    "kind": "manual",
+    "who": "فريق النشر (بإيميل المكتبة)",
+    "where": "لوحة الموقع نفسه"
+   },
+   "status": "blocked",
+   "tool": {
+    "name": "يدوي — فريق النشر",
+    "version": "مفيش API منشور",
+    "auth": "تسجيل دخول بشري بإيميل المكتبة"
+   },
+   "status_note": "مسجّل — النشر بعد رفع الثقة",
+   "id": null,
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش نشر لسه — الحساب مفتوح بس"
+   }
   }
  ],
  "emails": [
