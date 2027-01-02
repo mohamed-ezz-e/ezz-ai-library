@@ -17,7 +17,9 @@ import sys
 
 BASE = 'https://ezz-library.pages.dev'
 SKIP_FILES = {'404.html', 'admin.html', 'opps/admin.html'}
-SKIP_DIRS = {'.git', '.github', '.surge', 'node_modules', 'tools', 'data'}
+# (٢ يناير ٢٠٢٧، محمد) صفحات /assistants/ مالهاش أي ظهور في المكتبة: مش في
+# الـsitemap ومش متوصّلة من أي صفحة — بتفضل شغالة بالرابط المباشر بس.
+SKIP_DIRS = {'.git', '.github', '.surge', 'node_modules', 'tools', 'data', 'assistants'}
 
 
 def page_url(rel):

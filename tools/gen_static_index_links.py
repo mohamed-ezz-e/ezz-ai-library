@@ -70,8 +70,7 @@ def sections_block():
     d = json.load(io.open(CATALOG, encoding='utf-8'))
     secs = sorted(d['sections'], key=lambda s: s.get('n') or 0)
     items = [('/catalog/s/' + s['slug'], '%s. %s' % (ar(s.get('n') or 0), s['title'])) for s in secs]
-    if os.path.exists(os.path.join('assistants', 'index.html')):
-        items.append(('/assistants/', 'مساعدو المكتبة — ١٤ مساعدًا متخصصًا'))
+    # (٢ يناير ٢٠٢٧، محمد) المساعدين مالهمش أي ظهور في المكتبة: لا قسم ولا لينك.
     return block('كل الأقسام (%s)' % ar(len(secs)),
                  'فهرس كامل: كل قسم بصفحته، ومن صفحة القسم توصل لكل سجلاته.',
                  ('/sections', 'فهرس الأقسام الكامل'), items, 'كل الأقسام', cls='sec-index-list')

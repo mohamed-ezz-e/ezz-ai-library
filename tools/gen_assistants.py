@@ -283,6 +283,9 @@ def page(p, items):
          esc(sec), esc(href))
     head = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="google" content="notranslate">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            # (٢ يناير ٢٠٢٧، محمد) المساعدين مش ظاهرين في المكتبة ولا في البحث:
+            # الصفحات شغالة بالرابط المباشر بس، ومش في الـsitemap.
+            '<meta name="robots" content="noindex,nofollow">'
             '<title>%s — مساعدو مكتبة عز</title>'
             '<meta name="description" content="%s: مساعد ذكي متخصص يعمل على مصادر القسم الموثقة داخل مكتبة عز.">'
             '<link rel="canonical" href="%s/assistants/%s">'
@@ -319,6 +322,9 @@ def hub():
             '</div></section>' % ''.join(cards))
     head = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            # (٢ يناير ٢٠٢٧، محمد) المساعدين مش ظاهرين في المكتبة ولا في البحث:
+            # الصفحات شغالة بالرابط المباشر بس، ومش في الـsitemap.
+            '<meta name="robots" content="noindex,nofollow">'
             '<title>مساعدو مكتبة عز — أربعة عشر مساعدًا متخصصًا</title>'
             '<meta name="description" content="أربعة عشر مساعدًا ذكيًا متخصصًا داخل مكتبة عز، كل واحد يعمل على مصادر قسمه الموثقة.">'
             '<link rel="canonical" href="%s/assistants/">'

@@ -33,7 +33,6 @@ PAGES = [
     ('ليه', '/why'),
     ('مقارنة', '/compare'),
     ('جديد', '/new/'),
-    ('مساعدين', '/assistants/'),
 ]
 MODES = ['ar', 'en']
 SIZES = [('390', 'mobile'), ('1280', 'desktop')]

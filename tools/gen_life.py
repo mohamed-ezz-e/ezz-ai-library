@@ -21,7 +21,7 @@ def ar_date(iso):
     return '%s %s %s' % (arabic(int(d)), MONTHS[int(m)], arabic(y))
 
 NAV = [('../index.html','الرئيسية',''),('../latest.html','أحدث الإضافات',''),('../index.html#sections','الأقسام',''),
-       ('../islamic/index.html','المكتبة الإسلامية',''),('../assistants/index.html','المساعدون',''),
+       ('../islamic/index.html','المكتبة الإسلامية',''),
        ('../catalog/index.html','الفهرس الشامل',''),('../studies/index.html','المكتبة التعليمية',''),
        ('../opps/index.html','بوابة الفرص',''),('../laws/index.html','القوانين',''),
        ('../catalog/about.html','عن المكتبة','')]

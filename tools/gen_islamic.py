@@ -437,8 +437,6 @@ def build_index(d):
         '<p>Ezz Islamic AI Assistant</p><span class="c">استرجاع موثق بمصدر لكل نتيجة</span></a>'
         '<a class="isl-card" href="booksearch.html"><span class="n">أداة</span><h3>البحث في المتون</h3>'
         '<p>Full-text at the source</p><span class="c">٤ مصادر متحقَّقة</span></a>'
-        '<a class="isl-card" href="../assistants/index.html"><span class="n">جديد</span><h3>مساعدو مكتبة عز</h3>'
-        '<p>Ezz Assistants</p><span class="c">١٤ مساعدًا متخصصًا</span></a>'
         '</div></section>'
         % (esc(d['title_ar']), esc('موسوعة إسلامية رقمية شاملة للقرآن الكريم والسنة النبوية والعلوم الشرعية والتراث الإسلامي.'),
            arabic(t['subsections']), arabic(t['verified']), arabic(t['rejected']), esc(ar_date(sec_checked)),
