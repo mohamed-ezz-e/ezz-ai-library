@@ -97,6 +97,22 @@ def main(argv):
         json.dump({'last_trigger_at': stamp, 'slots': [w[0] for w in waiting]},
                   open(STATE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('TRIGGERED — %d سلوت، اتدفع سطر في data/post-now.txt' % len(waiting))
+
+    # (٢ يناير ٢٠٢٧) تنبيه حقيقي: سلوت عدّى أكتر من ساعة من غير نشر = التشغيل
+    # بيرجع أحمر عشان يبان. قبل كده كانت الأداة بترجع 0 دايمًا، فلو الترجّيغر
+    # نفسه ما اشتغلش (زي ما حصل ٢ يناير: GitHub رمى تشغيلات الكرون) محدش يعرف.
+    alert_after = None
+    if '--alert-minutes' in argv:
+        i = argv.index('--alert-minutes')
+        if i + 1 < len(argv):
+            alert_after = int(argv[i + 1])
+    if alert_after is not None:
+        late_over = [w for w in waiting if w[3] >= alert_after]
+        if late_over:
+            for guid, slot, chan, late in late_over:
+                print('::error::سلوت فايت من %d دقيقة من غير نشر: %s (%s)' % (late, guid, chan))
+            print('FAIL — %d سلوت عدّى %d دقيقة من غير نشر' % (len(late_over), alert_after))
+            return 1
     return 0
 
 

@@ -33,6 +33,13 @@ jobs:
       - name: هل فيه سلوت فايت؟
         run: python3 tools/check_post_slots.py --trigger
 
+      # (٢ يناير ٢٠٢٧) تنبيه مستقل: الترجّيغر بيدفع، لكن لو الترجّيغر نفسه ما اشتغلش
+      # أو النشر فشل، السلوت يفضل فايت من غير ما حد يعرف. الخطوة دي بترجع حمرا
+      # لو سلوت عدّى ٦٠ دقيقة من غير نشر — وده بيبان في GitHub وبيوصل main.
+      - name: تنبيه — سلوت عدّى ٦٠ دقيقة من غير نشر
+        if: always()
+        run: python3 tools/check_post_slots.py --alert-minutes 60
+
       - name: حفظ سطر الترجّيغر
         run: |
           git config user.name 'ezz-bot'
