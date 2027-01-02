@@ -19,14 +19,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHANNELS = os.path.join(ROOT, 'data', 'channels.json')
-GROUP = 'https://www.facebook.com/groups/2669027500204753/'
 LDJSON = re.compile(r'(<script type="application/ld\+json"[^>]*>)(.*?)(</script>)', re.S)
 
 
 def links():
     d = json.load(open(CHANNELS, encoding='utf-8'))
     out = [l['url'] for l in d['canonical_links']['links']]
-    out.append(GROUP)
     seen, uniq = set(), []
     for u in out:
         if u not in seen:

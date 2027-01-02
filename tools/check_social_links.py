@@ -29,8 +29,8 @@ NEW = {
     'instagram': 'instagram.com/ezzailibrary',
     'youtube': 'youtube.com/@ezzlibraryai',
 }
-# مجموعة فيسبوك بتفضل زي ما هي — مش صفحة
-KEEP = 'facebook.com/groups/2669027500204753'
+# (٢ يناير ٢٠٢٧، main) مفيش جروب خالص — أي رابط جروب في أي صفحة = فشل
+BANNED = 'facebook.com/groups/'
 
 
 def pages():
@@ -85,6 +85,10 @@ def main():
             except (UnicodeDecodeError, OSError):
                 continue
         checked += 1
+        # (٢ يناير ٢٠٢٧، main) مفيش جروب فيسبوك خالص — أي رابط جروب في أي ملف = فشل
+        if BANNED in t:
+            bad.append((rel, 'facebook-group'))
+            continue
         for name, needle in OLD.items():
             if name == 'facebook-old-url':
                 continue   # مغطّى بالرقم فوق
@@ -103,7 +107,7 @@ def main():
         for rel, name in bad[:8]:
             print('  %s | %s' % (rel, name))
         return 1
-    print('OK: %d ملف (HTML + نصوص النشر) · صفر رابط قديم (فيسبوك · إنستجرام · يوتيوب) · المجموعة زي ما هي' % checked)
+    print('OK: %d ملف (HTML + نصوص النشر) · صفر رابط قديم (فيسبوك · إنستجرام · يوتيوب) · صفر رابط جروب' % checked)
     return 0
 
 
