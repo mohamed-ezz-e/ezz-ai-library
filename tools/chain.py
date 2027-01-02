@@ -244,6 +244,8 @@ STEPS = [
     # (٢ يناير ٢٠٢٧، main) اسم المكتبة الكامل في عنوان كل صفحة وog:site_name —
     # «ezz-library» بتتلخبط في البحث. قبل page_dates عشان البصمة تلحق.
     # (٢ يناير ٢٠٢٧) sameAs في Organization من السجل — بعد أي مولّد بيكتب head
+    # (٢ يناير ٢٠٢٧) بصمة ?v= لكل CSS/JS — من غيرها تعديل CSS مايوصلش للزائر
+    ['python3', 'tools/fingerprint_assets.py'],
     ['python3', 'tools/gen_sameas.py'],
     ['python3', 'tools/brand_titles.py'],
     ['python3', 'tools/brand_titles.py', '--check'],
