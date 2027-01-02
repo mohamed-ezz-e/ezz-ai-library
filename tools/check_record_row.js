@@ -114,7 +114,12 @@ const JS = `(() => {
     process.exit(3);
   }
 
-  const ws = new WebSocket(v.webSocketDebuggerUrl);
+  // (٢ يناير ٢٠٢٧) Node 20 (اللي في الـCI) مفيش فيه WebSocket عام، والسكربت
+  // كان بيقع بـ«WebSocket is not defined» في كل نشرة. بنستخدم حزمة ws لو
+  // الموجودة، وإلا الـglobal (Node 22+).
+  const WS = globalThis.WebSocket || (() => { try { return require('ws'); } catch (e) { return null; } })();
+  if (!WS) { console.error('FAIL: مفيش WebSocket — شغّل npm i ws'); process.exit(3); }
+  const ws = new WS(v.webSocketDebuggerUrl);
   await new Promise(r => ws.addEventListener('open', r));
   let id = 0; const pend = new Map(); const listeners = [];
   ws.addEventListener('message', e => {

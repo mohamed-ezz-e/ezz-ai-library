@@ -116,6 +116,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-liberation fonts-dejavu-core fonts-noto-core
           fc-cache -f >/dev/null 2>&1 || true
+          npm install --no-save --no-audit --no-fund ws >/dev/null 2>&1 || true
           echo "Arial → $(fc-match Arial)"
           echo "DejaVu Sans → $(fc-match 'DejaVu Sans')"
           echo "خطوط عربية: $(fc-list :lang=ar | wc -l)"
