@@ -4,139 +4,139 @@
  "days": [
   {
    "date": "2027-01-02",
-   "count": 30,
+   "count": 70,
    "in_library": 0,
    "items": [
     {
-     "id": "ENV-25",
-     "name": "SimScale — محاكاة هندسية سحابية",
-     "en": "SimScale",
-     "url": "https://www.simscale.com/",
-     "sec": "ENV",
-     "secn": 22,
-     "sub": "أدوات هندسية",
-     "cost": "مجاني",
+     "id": "AGR-1",
+     "name": "سيجيار",
+     "en": "CGIAR",
+     "url": "https://www.cgiar.org/",
+     "sec": "AGR",
+     "secn": 37,
+     "sub": "الزراعة",
+     "cost": "",
      "lib": false
     },
     {
-     "id": "GAME-11",
-     "name": "بلايبر جيمز — شطرنج",
-     "en": "Papergames Chess",
-     "url": "https://papergames.io/en/chess",
-     "sec": "GAME",
-     "secn": 34,
-     "sub": "الألعاب",
-     "cost": "مجاني",
+     "id": "AGR-10",
+     "name": "إسريك — معلومات التربة العالمية",
+     "en": "ISRIC",
+     "url": "https://www.isric.org/",
+     "sec": "AGR",
+     "secn": 37,
+     "sub": "الزراعة",
+     "cost": "",
      "lib": false
     },
     {
-     "id": "GAME-12",
-     "name": "شيس بيس بلاي",
-     "en": "ChessBase Play",
-     "url": "https://play.chessbase.com/",
-     "sec": "GAME",
-     "secn": 34,
-     "sub": "الألعاب",
+     "id": "AGR-11",
+     "name": "سويل جريدز",
+     "en": "SoilGrids",
+     "url": "https://soilgrids.org/",
+     "sec": "AGR",
+     "secn": 37,
+     "sub": "الزراعة",
+     "cost": "",
+     "lib": false
+    },
+    {
+     "id": "AGR-12",
+     "name": "التحالف العالمي للحراجة الزراعية",
+     "en": "CIFOR-ICRAF",
+     "url": "https://www.worldagroforestry.org/",
+     "sec": "AGR",
+     "secn": 37,
+     "sub": "الزراعة",
+     "cost": "",
+     "lib": false
+    },
+    {
+     "id": "AGR-13",
+     "name": "المعهد الدولي لبحوث الثروة الحيوانية",
+     "en": "ILRI",
+     "url": "https://www.ilri.org/",
+     "sec": "AGR",
+     "secn": 37,
+     "sub": "الزراعة",
      "cost": "مجاني بسقف غير معلن",
      "lib": false
     },
     {
-     "id": "GAME-13",
-     "name": "خادم الشطرنج المجاني على الإنترنت",
-     "en": "Free Internet Chess Server (FICS)",
-     "url": "https://www.freechess.org/",
-     "sec": "GAME",
-     "secn": 34,
-     "sub": "الألعاب",
+     "id": "AGR-14",
+     "name": "معهد الأرز الدولي",
+     "en": "IRRI",
+     "url": "https://www.irri.org/",
+     "sec": "AGR",
+     "secn": 37,
+     "sub": "الزراعة",
      "cost": "مجاني بسقف غير معلن",
      "lib": false
     },
     {
-     "id": "GAME-14",
-     "name": "سبارك شيس",
-     "en": "SparkChess",
-     "url": "https://www.sparkchess.com/",
-     "sec": "GAME",
-     "secn": 34,
-     "sub": "الألعاب",
+     "id": "AGR-15",
+     "name": "أوبن فود فاكتس",
+     "en": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/",
+     "sec": "AGR",
+     "secn": 37,
+     "sub": "الزراعة",
      "cost": "مجاني بسقف غير معلن",
      "lib": false
     },
     {
-     "id": "GAME-15",
-     "name": "شيس كيد",
-     "en": "ChessKid",
-     "url": "https://www.chesskid.com/",
-     "sec": "GAME",
-     "secn": 34,
-     "sub": "الألعاب",
-     "cost": "مجاني بسقف غير معلن",
+     "id": "AGR-2",
+     "name": "إيكاردا",
+     "en": "ICARDA",
+     "url": "https://www.icarda.org/",
+     "sec": "AGR",
+     "secn": 37,
+     "sub": "الزراعة",
+     "cost": "",
      "lib": false
     },
     {
-     "id": "HIST-10",
-     "name": "العصر العتيق — وزارة السياحة والآثار",
-     "en": "Early Dynastic Period — Egyptian Ministry of Tourism and Antiquities",
-     "url": "https://egymonuments.gov.eg/ar/historical-periods/early-dynastic-period",
-     "sec": "HIST",
-     "secn": 33,
-     "sub": "العصر العتيق",
-     "cost": "مجاني بسقف غير معلن",
+     "id": "AGR-3",
+     "name": "المعهد الدولي لإدارة المياه",
+     "en": "IWMI",
+     "url": "https://www.iwmi.cgiar.org/",
+     "sec": "AGR",
+     "secn": 37,
+     "sub": "الزراعة",
+     "cost": "",
      "lib": false
     },
     {
-     "id": "HIST-11",
-     "name": "الدولة القديمة — وزارة السياحة والآثار",
-     "en": "Old Kingdom — Egyptian Ministry of Tourism and Antiquities",
-     "url": "https://egymonuments.gov.eg/ar/historical-periods/old-kingdom",
-     "sec": "HIST",
-     "secn": 33,
-     "sub": "الدولة القديمة",
-     "cost": "مجاني بسقف غير معلن",
+     "id": "AGR-4",
+     "name": "خدمة البحوث الاقتصادية الزراعية",
+     "en": "USDA ERS",
+     "url": "https://www.ers.usda.gov/",
+     "sec": "AGR",
+     "secn": 37,
+     "sub": "الزراعة",
+     "cost": "",
      "lib": false
     },
     {
-     "id": "HIST-12",
-     "name": "ممفيس ومقبرتها: حقول الأهرام من الجيزة إلى دهشور — يونسكو",
-     "en": "Memphis and its Necropolis — the Pyramid Fields from Giza to Dahshur (UNESCO)",
-     "url": "https://whc.unesco.org/ar/list/86/",
-     "sec": "HIST",
-     "secn": 33,
-     "sub": "الدولة القديمة",
-     "cost": "مجاني بسقف غير معلن",
+     "id": "AGR-5",
+     "name": "كابي",
+     "en": "CABI",
+     "url": "https://www.cabi.org/",
+     "sec": "AGR",
+     "secn": 37,
+     "sub": "الزراعة",
+     "cost": "",
      "lib": false
     },
     {
-     "id": "HIST-13",
-     "name": "الجيزة الرقمية — مشروع جامعة هارفارد",
-     "en": "Digital Giza — Harvard University",
-     "url": "https://giza.fas.harvard.edu/",
-     "sec": "HIST",
-     "secn": 33,
-     "sub": "الدولة القديمة",
-     "cost": "مجاني بسقف غير معلن",
-     "lib": false
-    },
-    {
-     "id": "HIST-14",
-     "name": "الدولة الوسطى — وزارة السياحة والآثار",
-     "en": "Middle Kingdom — Egyptian Ministry of Tourism and Antiquities",
-     "url": "https://egymonuments.gov.eg/ar/historical-periods/middle-kingdom",
-     "sec": "HIST",
-     "secn": 33,
-     "sub": "الدولة الوسطى",
-     "cost": "مجاني بسقف غير معلن",
-     "lib": false
-    },
-    {
-     "id": "HIST-15",
-     "name": "الدولة الحديثة — وزارة السياحة والآثار",
-     "en": "New Kingdom — Egyptian Ministry of Tourism and Antiquities",
-     "url": "https://egymonuments.gov.eg/ar/historical-periods/new-kingdom",
-     "sec": "HIST",
-     "secn": 33,
-     "sub": "الدولة الحديثة",
-     "cost": "مجاني بسقف غير معلن",
+     "id": "AGR-6",
+     "name": "الصندوق الدولي للتنمية الزراعية",
+     "en": "IFAD",
+     "url": "https://www.ifad.org/",
+     "sec": "AGR",
+     "secn": 37,
+     "sub": "الزراعة",
+     "cost": "",
      "lib": false
     }
    ]
@@ -154,7 +154,7 @@
      "sec": "AI",
      "secn": 1,
      "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني",
+     "cost": "مجاني بسقف غير معلن",
      "lib": false
     },
     {
@@ -264,7 +264,7 @@
      "sec": "BOOK",
      "secn": 17,
      "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
+     "cost": "مجاني بسقف غير معلن",
      "lib": false
     },
     {
@@ -275,7 +275,7 @@
      "sec": "BOOK",
      "secn": 17,
      "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
+     "cost": "مجاني بسقف غير معلن",
      "lib": false
     }
    ]
@@ -520,7 +520,7 @@
      "sec": "AI",
      "secn": 1,
      "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني",
+     "cost": "مجاني بسقف غير معلن",
      "lib": false
     },
     {
@@ -553,7 +553,7 @@
      "sec": "AI",
      "secn": 1,
      "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني",
+     "cost": "مجاني بسقف غير معلن",
      "lib": false
     }
    ]
@@ -794,7 +794,7 @@
      "sec": "DIS",
      "secn": 25,
      "sub": "مصادر القسم",
-     "cost": "مجاني",
+     "cost": "مجاني بسقف غير معلن",
      "lib": false
     },
     {
@@ -805,7 +805,7 @@
      "sec": "DIS",
      "secn": 25,
      "sub": "مصادر القسم",
-     "cost": "مجاني",
+     "cost": "مجاني بسقف غير معلن",
      "lib": false
     },
     {
@@ -838,7 +838,7 @@
      "sec": "DIS",
      "secn": 25,
      "sub": "مصادر القسم",
-     "cost": "مجاني",
+     "cost": "مجاني بسقف غير معلن",
      "lib": false
     },
     {
@@ -871,7 +871,7 @@
      "sec": "EDU",
      "secn": 4,
      "sub": "التعلم الذاتي",
-     "cost": "مجاني",
+     "cost": "مجاني بسقف غير معلن",
      "lib": false
     },
     {
@@ -882,7 +882,7 @@
      "sec": "EDU",
      "secn": 4,
      "sub": "التعلم الذاتي",
-     "cost": "مجاني",
+     "cost": "مجاني بسقف غير معلن",
      "lib": false
     }
    ]
@@ -1324,7 +1324,7 @@
      "sec": "AI",
      "secn": 1,
      "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني",
+     "cost": "مجاني بسقف غير معلن",
      "lib": true
     },
     {

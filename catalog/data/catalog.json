@@ -5,10 +5,10 @@
   "version": "1.0",
   "built": "2027-01-02",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-  "total": 1528,
+  "total": 1568,
   "verified": 102,
   "checked": 136,
-  "sections_live": 34,
+  "sections_live": 40,
   "sections_partial": 0,
   "sections_empty": 0,
   "pending_links": 32,
@@ -281,7 +281,7 @@
    }
   ],
   "shallow": 1038,
-  "no_evidence": 388
+  "no_evidence": 428
  },
  "sections": [
   {
@@ -872,6 +872,102 @@
    "verified": 1,
    "shallow": 12,
    "no_evidence": 2,
+   "checked": 0,
+   "cert_warn": 0
+  },
+  {
+   "n": 35,
+   "key": "OSS",
+   "slug": "open-source",
+   "title": "مفتوحة المصدر",
+   "desc": "البرمجيات الحرة ومفتوحة المصدر: مشروعات ومنصات استضافة وتراخيص وأدلة مساهمة وأدوات مفتوحة.",
+   "chapters": [],
+   "count": 12,
+   "verified": 0,
+   "checked": 0,
+   "cert_warn": 0,
+   "pending": 0,
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 12
+  },
+  {
+   "n": 36,
+   "key": "MAP",
+   "slug": "maps",
+   "title": "الخرائط",
+   "desc": "الخرائط ونظم المعلومات الجغرافية: بيانات خرائط مفتوحة وأدوات رسم وتحليل وأقمار صناعية.",
+   "chapters": [],
+   "count": 13,
+   "verified": 0,
+   "checked": 0,
+   "cert_warn": 0,
+   "pending": 0,
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 13
+  },
+  {
+   "n": 37,
+   "key": "AGR",
+   "slug": "agriculture",
+   "title": "الزراعة",
+   "desc": "الزراعة والأمن الغذائي: مراكز أبحاث وبيانات محاصيل وتربة وإرشاد زراعي.",
+   "chapters": [],
+   "count": 15,
+   "verified": 0,
+   "checked": 0,
+   "cert_warn": 0,
+   "pending": 0,
+   "status": "live",
+   "shallow": 0,
+   "no_evidence": 15
+  },
+  {
+   "id": "OSS",
+   "n": 35,
+   "key": "OSS",
+   "slug": "open-source",
+   "title": "مفتوحة المصدر",
+   "desc": "البرمجيات الحرة ومفتوحة المصدر: مشروعات ومنصات استضافة وتراخيص وأدلة مساهمة وأدوات مفتوحة.",
+   "chapters": [],
+   "status": "live",
+   "count": 12,
+   "verified": 0,
+   "shallow": 0,
+   "no_evidence": 12,
+   "checked": 0,
+   "cert_warn": 0
+  },
+  {
+   "id": "MAP",
+   "n": 36,
+   "key": "MAP",
+   "slug": "maps",
+   "title": "الخرائط",
+   "desc": "الخرائط ونظم المعلومات الجغرافية: بيانات خرائط مفتوحة وأدوات رسم وتحليل وأقمار صناعية.",
+   "chapters": [],
+   "status": "live",
+   "count": 13,
+   "verified": 0,
+   "shallow": 0,
+   "no_evidence": 13,
+   "checked": 0,
+   "cert_warn": 0
+  },
+  {
+   "id": "AGR",
+   "n": 37,
+   "key": "AGR",
+   "slug": "agriculture",
+   "title": "الزراعة",
+   "desc": "الزراعة والأمن الغذائي: مراكز أبحاث وبيانات محاصيل وتربة وإرشاد زراعي.",
+   "chapters": [],
+   "status": "live",
+   "count": 15,
+   "verified": 0,
+   "shallow": 0,
+   "no_evidence": 15,
    "checked": 0,
    "cert_warn": 0
   }
@@ -2325,7 +2421,7 @@
    "en": "Copy.ai",
    "id": "AI-0019",
    "secn": 1,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "cost_source": "https://www.copy.ai/pricing",
    "cost_checked": "2027-01-01",
    "country_ar": "عالمي / غير محدد",
@@ -2397,7 +2493,8 @@
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt": "Infuse AI across your go-to-market engine with a single platform — not dozens of copilots and point solutions. Codify best practices, unify data, connect teams, and eliminate GTM bloat. Power all key GTM use cases and realize the full value",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "AI",
@@ -8652,7 +8749,7 @@
    "tier": "checked",
    "id": "AI-0096",
    "secn": 1,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "غير محدد",
    "tier_ar": "مصدر لم يُتحقق بعد",
@@ -8732,7 +8829,8 @@
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt": "✨ NEW: Accelerate AI literacy for your employees! Read more here .",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "AI",
@@ -17539,7 +17637,7 @@
    "notes": "التدريب والمختبرات مجانية بالكامل؛ الاختبار المعتمد برسوم منفصلة.",
    "id": "SEC-0004",
    "secn": 3,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "غير محدد",
    "tier_ar": "رابط شغال",
@@ -17610,7 +17708,8 @@
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt": "The Web Security Academy is a free online training center for web application security, brought to you by PortSwigger. Create an account to get started.",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "SEC",
@@ -17995,7 +18094,7 @@
    "en": "Google Classroom",
    "id": "EDU-0002",
    "secn": 4,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "متعدد اللغات",
    "tier_ar": "رابط شغال",
@@ -18064,7 +18163,8 @@
    "evidence_by": "fetch-script",
    "evidence_excerpt_date": "2027-01-02",
    "evidence_state": "unreachable",
-   "evidence_reason": "no_readable_text"
+   "evidence_reason": "no_readable_text",
+   "cost_cap": "unstated"
   },
   {
    "sec": "EDU",
@@ -18176,7 +18276,7 @@
    "en": "Moodle",
    "id": "EDU-0004",
    "secn": 4,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "متعدد اللغات",
    "tier_ar": "رابط شغال",
@@ -18244,7 +18344,8 @@
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "http_403"
+   "evidence_reason": "http_403",
+   "cost_cap": "unstated"
   },
   {
    "sec": "EDU",
@@ -18728,7 +18829,7 @@
    "en": "UNICEF Agora",
    "id": "EDU-0010",
    "secn": 4,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -18801,7 +18902,8 @@
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt": "طوّر المهارات الأكثر أهمية لعملك وفريقك والمجتمعات التي تخدمها. يحوّل Agora التعلّم إلى عمل ملموس لدعم الأشخاص الأكثر ضعفًا حول العالم.",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "EDU",
@@ -19002,7 +19104,7 @@
    "en": "ClassDojo",
    "id": "EDU-0013",
    "secn": 4,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "متعدد اللغات",
    "tier_ar": "رابط شغال",
@@ -19075,7 +19177,8 @@
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt": "ClassDojo connects K-12 teachers with families. Free classroom communication, behavior tracking, and student portfolios. Used in 95% of US schools.",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "EDU",
@@ -19181,7 +19284,7 @@
    "en": "Khan Academy",
    "id": "EDU-0015",
    "secn": 4,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "متعدد اللغات",
    "tier_ar": "رابط شغال",
@@ -19249,7 +19352,8 @@
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "no_readable_text"
+   "evidence_reason": "no_readable_text",
+   "cost_cap": "unstated"
   },
   {
    "sec": "EDU",
@@ -19267,7 +19371,7 @@
    "en": "Open Culture",
    "id": "EDU-0016",
    "secn": 4,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -19335,7 +19439,8 @@
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt": "Discover thousands of free online courses, audio books, movies, textbooks, eBooks, language lessons, and more.",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "EDU",
@@ -19353,7 +19458,7 @@
    "en": "TED-Ed",
    "id": "EDU-0017",
    "secn": 4,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "متعدد اللغات",
    "tier_ar": "رابط شغال",
@@ -19422,7 +19527,8 @@
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt": "TED-Ed celebrates the ideas of teachers and students around the world. Discover hundreds of animated lessons, create customized lessons, and share your big ideas.",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "EDU",
@@ -19441,7 +19547,7 @@
    "en": "Wikiversity",
    "id": "EDU-0018",
    "secn": 4,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "متعدد اللغات",
    "tier_ar": "رابط شغال",
@@ -19510,7 +19616,8 @@
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt": "This page is available under the Creative Commons Attribution-ShareAlike License Terms of Use Privacy Policy",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "EDU",
@@ -21085,7 +21192,7 @@
    ],
    "id": "EDU-0037",
    "secn": 4,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "متعدد اللغات",
    "tier_ar": "رابط شغال",
@@ -21164,7 +21271,8 @@
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt": "Build in-demand skills in AI, cybersecurity, data, and more. Whether you’re starting your career or pivoting to something new, IBM SkillsBuild offers 100% free learning from a global leader in technology and innovation.",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "EDU",
@@ -51365,7 +51473,7 @@
    "tier": "checked",
    "id": "MKT-0041",
    "secn": 15,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "cost_source": "https://www.shopify.com/pricing",
    "cost_checked": "2027-01-01",
    "country_ar": "عالمي / غير محدد",
@@ -51438,7 +51546,8 @@
    "evidence_excerpt": "Try Shopify free. Build or grow your business fast with AI. Get more than ecommerce software with tools to manage every part of your business.",
    "evidence_url": "https://www.shopify.com/",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "MKT",
@@ -65638,7 +65747,7 @@
    "notes": "تجربة مجانية ثم اشتراك سنوي يتجدد؛ الأسعار إرشادية وتختلف بالدولة.",
    "id": "STAT-0004",
    "secn": 21,
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "cost_source": "https://www.ibm.com/products/spss-statistics/pricing",
    "cost_checked": "2027-01-01",
    "country_ar": "عالمي / غير محدد",
@@ -65712,7 +65821,8 @@
    "evidence_excerpt": "SPSS Statistics helps you analyze data and build predictive models with advanced statistical tools and AI‑assisted insights to solve complex analytical problems.",
    "evidence_url": "https://www.ibm.com/products/spss-statistics",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "STAT",
@@ -72559,7 +72669,7 @@
    "source_url": "https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-persons-disabilities",
    "license": "external-link",
    "title": "UN CRPD — full text",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "مصدر لم يُتحقق بعد",
@@ -72636,7 +72746,8 @@
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "http_403"
+   "evidence_reason": "http_403",
+   "cost_cap": "unstated"
   },
   {
    "sec": "DIS",
@@ -72656,7 +72767,7 @@
    "source_url": "https://github.com/dequelabs/axe-core/blob/develop/LICENSE",
    "license": "MPL-2.0",
    "title": "axe-core — accessibility testing engine",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -72734,7 +72845,8 @@
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt_date": "2027-01-02",
-   "evidence_by": "fetch-script"
+   "evidence_by": "fetch-script",
+   "cost_cap": "unstated"
   },
   {
    "sec": "DIS",
@@ -88986,7 +89098,7 @@
    "link": "works",
    "tier": "link-ok",
    "en": "There's An AI For That (TAAFT)",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -89056,7 +89168,8 @@
    "evidence_reason": "http_403",
    "evidence_url": "https://web.archive.org/web/20261219201819/https://theresanaiforthat.com/",
    "evidence_date": "2026-12-19",
-   "evidence_status": "200"
+   "evidence_status": "200",
+   "cost_cap": "unstated"
   },
   {
    "sec": "AI",
@@ -89593,7 +89706,7 @@
    "link": "works",
    "tier": "link-ok",
    "en": "Speechma",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "متعدد اللغات",
    "tier_ar": "رابط شغال",
@@ -89665,7 +89778,8 @@
    "evidence_excerpt": "Free AI voice generator and text to speech online: type text, pick from 2,300+ realistic AI voices in 75+ languages and download MP3. No sign-up, commercial use included.",
    "evidence_url": "https://speechma.com/",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "AI",
@@ -89681,7 +89795,7 @@
    "link": "works",
    "tier": "link-ok",
    "en": "oTranscribe",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -89750,7 +89864,8 @@
    "evidence_excerpt": "A free HTML5 app to take the pain out of transcribing interviews. Useful for journalists, academics and anyone else transcribing audio. And it",
    "evidence_url": "https://otranscribe.com/",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "AI",
@@ -89766,7 +89881,7 @@
    "link": "works",
    "tier": "link-ok",
    "en": "Futurepedia",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -89835,7 +89950,8 @@
    "evidence_excerpt": "Futurepedia is a free site to help you find the best AI tools and software to make your work and life more efficient and productive. Updated daily, join millions of followers of our website, newsletter, and YouTube.",
    "evidence_url": "https://www.futurepedia.io/",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "AI",
@@ -89851,7 +89967,7 @@
    "link": "works",
    "tier": "link-ok",
    "en": "Artificial Analysis",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -89920,7 +90036,8 @@
    "evidence_excerpt": "Comparison and analysis of AI models and API hosting providers. Independent benchmarks across key performance metrics including quality, price, time per task & latency.",
    "evidence_url": "https://artificialanalysis.ai/",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "AI",
@@ -89936,7 +90053,7 @@
    "link": "works",
    "tier": "link-ok",
    "en": "HandlyTech",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -90009,7 +90126,8 @@
    "evidence_excerpt": "889 AI tools, 236 guides and 223 prompts. All in one place, free to use.",
    "evidence_url": "https://handlytech.com/",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "AI",
@@ -90291,7 +90409,7 @@
    "checked": "2027-01-01",
    "link": "works",
    "tier": "link-ok",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "العربية",
    "tier_ar": "رابط شغال",
@@ -90359,7 +90477,8 @@
    "ev_reason": "مفيش evidence_excerpt",
    "evidence_checked": "2027-01-02",
    "evidence_state": "unreachable",
-   "evidence_reason": "http_403"
+   "evidence_reason": "http_403",
+   "cost_cap": "unstated"
   },
   {
    "sec": "AI",
@@ -97160,7 +97279,7 @@
    "link": "works",
    "tier": "link-ok",
    "en": "Qwen",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "متعدد اللغات",
    "tier_ar": "رابط شغال",
@@ -97230,7 +97349,8 @@
    "evidence_reason": "no_readable_text",
    "evidence_url": "https://web.archive.org/web/20261224144926/https://chat.qwen.ai/",
    "evidence_date": "2026-12-24",
-   "evidence_status": "200"
+   "evidence_status": "200",
+   "cost_cap": "unstated"
   },
   {
    "sec": "AI",
@@ -98365,7 +98485,7 @@
    "link": "works",
    "tier": "link-ok",
    "en": "",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "العربية",
    "tier_ar": "رابط شغال",
@@ -98445,7 +98565,8 @@
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt_date": "2027-01-02",
-   "evidence_by": "fetch-script"
+   "evidence_by": "fetch-script",
+   "cost_cap": "unstated"
   },
   {
    "sec": "AI",
@@ -98647,7 +98768,7 @@
    "link": "works",
    "tier": "link-ok",
    "en": "",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "العربية",
    "tier_ar": "رابط شغال",
@@ -98727,7 +98848,8 @@
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt_date": "2027-01-02",
-   "evidence_by": "fetch-script"
+   "evidence_by": "fetch-script",
+   "cost_cap": "unstated"
   },
   {
    "sec": "AI",
@@ -111396,7 +111518,7 @@
    "desc": "ملخص عربي لكورس «تعلم كيف تتعلم»: تقنية بومودورو، التذكر، والتغلب على التسويف — مقال مجاني مقروء بالكامل بدون تسجيل.",
    "type": "مقال",
    "cost": "free",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "provider": "فدني Fedniy",
    "terms": "بدون تسجيل",
    "source_url": "https://fedniy.com/1873/",
@@ -111474,7 +111596,8 @@
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt_date": "2027-01-02",
-   "evidence_by": "fetch-script"
+   "evidence_by": "fetch-script",
+   "cost_cap": "unstated"
   },
   {
    "country": "eg",
@@ -111496,7 +111619,7 @@
    "desc": "مقال عربي عن ٦ قوانين لزيادة الإنتاجية (بومودورو، قانون نيوتن للتسويف، التركيز وغيره) بكاتب باسمه — مجاني بدون تسجيل.",
    "type": "مقال",
    "cost": "free",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "provider": "منجمي Manjmy",
    "terms": "بدون تسجيل",
    "source_url": "https://www.manjmy.com/2268/",
@@ -111574,7 +111697,8 @@
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt_date": "2027-01-02",
-   "evidence_by": "fetch-script"
+   "evidence_by": "fetch-script",
+   "cost_cap": "unstated"
   },
   {
    "country": "eg",
@@ -111596,7 +111720,7 @@
    "desc": "مقال عربي فيه ٦ أوامر جاهزة لـChatGPT للتغلب على التشتت وزيادة التركيز والإنتاجية — مجاني بدون تسجيل.",
    "type": "مقال",
    "cost": "free",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "provider": "منجمي 360",
    "terms": "بدون تسجيل",
    "source_url": "https://360.manjmy.com/1714/",
@@ -111674,7 +111798,8 @@
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt_date": "2027-01-02",
-   "evidence_by": "fetch-script"
+   "evidence_by": "fetch-script",
+   "cost_cap": "unstated"
   },
   {
    "sec": "EDU",
@@ -111683,7 +111808,7 @@
    "lang": "ar",
    "type": "مقال",
    "cost": "free",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "checked": "2027-01-01",
    "link": "works",
    "tier": "link-ok",
@@ -111773,7 +111898,8 @@
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt_date": "2027-01-02",
-   "evidence_by": "fetch-script"
+   "evidence_by": "fetch-script",
+   "cost_cap": "unstated"
   },
   {
    "sec": "EDU",
@@ -111782,7 +111908,7 @@
    "lang": "ar",
    "type": "مقال",
    "cost": "free",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "checked": "2027-01-01",
    "link": "works",
    "tier": "link-ok",
@@ -111872,7 +111998,8 @@
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt_date": "2027-01-02",
-   "evidence_by": "fetch-script"
+   "evidence_by": "fetch-script",
+   "cost_cap": "unstated"
   },
   {
    "sec": "EDU",
@@ -119161,7 +119288,7 @@
    "link": "works",
    "tier": "link-ok",
    "title": "World Bank disability inclusion",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -119240,7 +119367,8 @@
    "ev_class": "real",
    "ev_reason": "مقتطف + رابط أعمق",
    "evidence_excerpt_date": "2027-01-02",
-   "evidence_by": "fetch-script"
+   "evidence_by": "fetch-script",
+   "cost_cap": "unstated"
   },
   {
    "sec": "DIS",
@@ -119356,7 +119484,7 @@
    "link": "works",
    "tier": "link-ok",
    "title": "WHO careers",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -119435,7 +119563,8 @@
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt_date": "2027-01-02",
-   "evidence_by": "fetch-script"
+   "evidence_by": "fetch-script",
+   "cost_cap": "unstated"
   },
   {
    "sec": "JOB",
@@ -119542,7 +119671,7 @@
    "lang": "en",
    "lang_ar": "الإنجليزية",
    "cost": "free",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "cost_class": "free",
    "link": "works",
    "status3": "works",
@@ -119631,7 +119760,8 @@
    ],
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "country": "global",
@@ -119639,7 +119769,7 @@
    "lang": "en",
    "lang_ar": "الإنجليزية",
    "cost": "free",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "cost_class": "free",
    "link": "works",
    "status3": "works",
@@ -119728,7 +119858,8 @@
    ],
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "country": "global",
@@ -122612,7 +122743,7 @@
    "lang": "en",
    "lang_ar": "الإنجليزية",
    "cost": "free",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "cost_class": "free",
    "link": "works",
    "status3": "works",
@@ -122701,7 +122832,8 @@
    ],
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "country": "global",
@@ -124650,7 +124782,7 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "review_level": "source_opened",
    "review_method": "automated",
    "studies_page": "business",
@@ -124730,7 +124862,8 @@
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt_date": "2027-01-02",
-   "evidence_by": "fetch-script"
+   "evidence_by": "fetch-script",
+   "cost_cap": "unstated"
   },
   {
    "sec": "BOOK",
@@ -124746,7 +124879,7 @@
    "cost_class": "unknown",
    "card_required": "unknown",
    "cost_state": "A",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "review_level": "source_opened",
    "review_method": "automated",
    "studies_page": "business",
@@ -124826,7 +124959,8 @@
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt_date": "2027-01-02",
-   "evidence_by": "fetch-script"
+   "evidence_by": "fetch-script",
+   "cost_cap": "unstated"
   },
   {
    "sec": "BOOK",
@@ -125112,7 +125246,7 @@
    "lang": "en",
    "lang_ar": "الإنجليزية",
    "cost": "free",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "cost_class": "free",
    "link": "works",
    "status3": "works",
@@ -125201,7 +125335,8 @@
    ],
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "DEV",
@@ -127069,7 +127204,7 @@
    "checked": "2027-01-01",
    "link": "works",
    "tier": "link-ok",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "الولايات المتحدة",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -127140,7 +127275,8 @@
    "evidence_excerpt": "Discover art by Van Gogh, Picasso, Warhol & more in the Art Institute s collection spanning 5,000 years of creativity.",
    "evidence_url": "https://www.artic.edu/collection",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "MUS",
@@ -131614,7 +131750,7 @@
    "checked": "2027-01-01",
    "link": "works",
    "tier": "link-ok",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "الولايات المتحدة",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -131686,7 +131822,8 @@
    "evidence_excerpt": "Next slide Prev slide Try out our new AI Search Assist! Search maps by text While browsing the collection in LUNA, click the blue chat icon in the bottom right to ask the new AI Search Assist questions in any language and get answers in tha",
    "evidence_url": "https://www.davidrumsey.com/",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "HIST",
@@ -134422,7 +134559,7 @@
    "checked": "2027-01-01",
    "link": "works",
    "tier": "link-ok",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -134494,7 +134631,8 @@
    "evidence_excerpt": "Theme: \" Neo-Retro \" The Future is The Past. The Past is The Future. Everything old is new again and everything new is old already.",
    "evidence_url": "https://opengameart.org/",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "cost_cap": "unstated"
   },
   {
    "sec": "GAME",
@@ -134786,7 +134924,7 @@
    "checked": "2027-01-02",
    "link": "works",
    "tier": "link-ok",
-   "cost_ar": "مجاني",
+   "cost_ar": "مجاني بسقف غير معلن",
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
@@ -134862,7 +135000,8 @@
    "evidence_by": "fetch-script",
    "evidence_excerpt_date": "2027-01-02",
    "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل"
+   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "cost_cap": "unstated"
   },
   {
    "sec": "GAME",
@@ -135234,6 +135373,3473 @@
    "cost_reason": "صفحة العضوية اتقرت ٢ يناير ٢٠٢٧: خطط Gold معلنة (١٤/٢٩/٥٩ دولار)، وسقف الخطة المجانية نفسه مش منشور على الصفحة.",
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل"
+  },
+  {
+   "sec": "OSS",
+   "sub": "مفتوحة المصدر",
+   "name": "مبادرة المصادر المفتوحة",
+   "en": "Open Source Initiative",
+   "desc": "الجهة التي تحتفظ بتعريف المصدر المفتوح وتُعتمد تراخيصه: تعريف وشروط الترخيص وقائمة التراخيص المعتمدة.",
+   "country": "us",
+   "lang": "en",
+   "type": "جهة معيارية",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "الولايات المتحدة",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://opensource.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://opensource.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://opensource.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://opensource.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://opensource.org/",
+   "id": "OSS-1",
+   "secn": 35,
+   "tags": [
+    "مفتوحة المصدر",
+    "جهة معيارية",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 18,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "OSS",
+   "sub": "مفتوحة المصدر",
+   "name": "مؤسسة البرمجيات الحرة",
+   "en": "Free Software Foundation",
+   "desc": "المؤسسة التي أطلقت حركة البرمجيات الحرة: تعريف الحريات الأربع ورخصة GPL ومشروعات الدفاع عن البرمجيات الحرة.",
+   "country": "us",
+   "lang": "en",
+   "type": "مؤسسة",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "مجاني بسقف غير معلن",
+   "country_ar": "الولايات المتحدة",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.fsf.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://www.fsf.org/",
+   "cost_evidence": "working together for free software",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتعلن عملها «for free software» — البرمجيات الحرة مجانية في الاستخدام والتعديل والتوزيع.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://www.fsf.org/",
+   "id": "OSS-2",
+   "secn": 35,
+   "tags": [
+    "مفتوحة المصدر",
+    "مؤسسة",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "cost_cap": "unstated",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "OSS",
+   "sub": "مفتوحة المصدر",
+   "name": "سورس فورج",
+   "en": "SourceForge",
+   "desc": "منصة استضافة وتحميل للبرمجيات مفتوحة المصدر: آلاف المشروعات وملفات تنزيل ومراجعات.",
+   "country": "us",
+   "lang": "en",
+   "type": "منصة استضافة",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "الولايات المتحدة",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://sourceforge.net/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://sourceforge.net/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://sourceforge.net/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://sourceforge.net/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://sourceforge.net/",
+   "id": "OSS-3",
+   "secn": 35,
+   "tags": [
+    "مفتوحة المصدر",
+    "منصة استضافة",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "OSS",
+   "sub": "مفتوحة المصدر",
+   "name": "اختر رخصة",
+   "en": "Choose a License",
+   "desc": "دليل مبسّط لاختيار الرخصة المفتوحة المناسبة لمشروع: مقارنة بين MIT وApache وGPL وشروط كل واحدة.",
+   "country": "global",
+   "lang": "en",
+   "type": "دليل تراخيص",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://choosealicense.com/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://choosealicense.com/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://choosealicense.com/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://choosealicense.com/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://choosealicense.com/",
+   "id": "OSS-4",
+   "secn": 35,
+   "tags": [
+    "مفتوحة المصدر",
+    "دليل تراخيص",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "OSS",
+   "sub": "مفتوحة المصدر",
+   "name": "SPDX — معيار تراخيص البرمجيات",
+   "en": "SPDX",
+   "desc": "معيار مفتوح لوصف تراخيص ومكونات البرمجيات (ISO/IEC 5962:2021)، تستخدمه فرق الامتثال في الشركات والمشروعات.",
+   "country": "global",
+   "lang": "en",
+   "type": "معيار مفتوح",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "مجاني بسقف غير معلن",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://spdx.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://spdx.org/",
+   "cost_evidence": "The SPDX specification is a freely available international open standard (ISO/IEC 5962:2021).",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتقول إن المواصفة معيار دولي مفتوح ومتاح مجانًا.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://spdx.org/",
+   "id": "OSS-5",
+   "secn": 35,
+   "tags": [
+    "مفتوحة المصدر",
+    "معيار مفتوح",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 18,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "cost_cap": "unstated",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "OSS",
+   "sub": "مفتوحة المصدر",
+   "name": "أدلة المصادر المفتوحة",
+   "en": "Open Source Guides",
+   "desc": "أدلة عملية لإطلاق مشروع مفتوح المصدر وإدارته: الترخيص والتوثيق وجذب المساهمين وبناء المجتمع.",
+   "country": "global",
+   "lang": "en",
+   "type": "أدلة",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://opensource.guide/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://opensource.guide/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://opensource.guide/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://opensource.guide/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://opensource.guide/",
+   "id": "OSS-6",
+   "secn": 35,
+   "tags": [
+    "مفتوحة المصدر",
+    "أدلة",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "OSS",
+   "sub": "مفتوحة المصدر",
+   "name": "أب فور جرابس",
+   "en": "Up For Grabs",
+   "desc": "فهرس مشروعات مفتوحة المصدر عندها مهام مناسبة للمساهمين الجدد، مفلترة بالنوع واللغة والتقنية.",
+   "country": "global",
+   "lang": "en",
+   "type": "فهرس مشروعات",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://up-for-grabs.net/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://up-for-grabs.net/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://up-for-grabs.net/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://up-for-grabs.net/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://up-for-grabs.net/",
+   "id": "OSS-7",
+   "secn": 35,
+   "tags": [
+    "مفتوحة المصدر",
+    "فهرس مشروعات",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "OSS",
+   "sub": "مفتوحة المصدر",
+   "name": "سوفتوير هيريتيج",
+   "en": "Software Heritage",
+   "desc": "أرشيف عالمي لكود المصدر: يجمع ويحفظ ويؤرشف الشيفرة المصدرية للبرمجيات، بفهرس بحث بالروابط والمشروعات.",
+   "country": "fr",
+   "lang": "en",
+   "type": "أرشيف برمجيات",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "فرنسا",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.softwareheritage.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.softwareheritage.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.softwareheritage.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.softwareheritage.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.softwareheritage.org/",
+   "id": "OSS-8",
+   "secn": 35,
+   "tags": [
+    "مفتوحة المصدر",
+    "أرشيف برمجيات",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "OSS",
+   "sub": "مفتوحة المصدر",
+   "name": "ليبر بلانيت",
+   "en": "LibrePlanet",
+   "desc": "مجتمع مؤسسة البرمجيات الحرة: مؤتمر سنوي وقوائم نقاش ومجموعات عمل للبرمجيات الحرة.",
+   "country": "global",
+   "lang": "en",
+   "type": "مجتمع",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://libreplanet.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://libreplanet.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://libreplanet.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://libreplanet.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://libreplanet.org/",
+   "id": "OSS-9",
+   "secn": 35,
+   "tags": [
+    "مفتوحة المصدر",
+    "مجتمع",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "OSS",
+   "sub": "مفتوحة المصدر",
+   "name": "أول مساهمة",
+   "en": "First Contributions",
+   "desc": "دليل تفاعلي خطوة بخطوة لأول مساهمة في مشروع مفتوح المصدر: نسخ المستودع والفرع والطلب ودمجه.",
+   "country": "global",
+   "lang": "en",
+   "type": "دليل تعليمي",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://firstcontributions.github.io/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://firstcontributions.github.io/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://firstcontributions.github.io/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://firstcontributions.github.io/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://firstcontributions.github.io/",
+   "id": "OSS-10",
+   "secn": 35,
+   "tags": [
+    "مفتوحة المصدر",
+    "دليل تعليمي",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "OSS",
+   "sub": "مفتوحة المصدر",
+   "name": "جيت لاب",
+   "en": "GitLab",
+   "desc": "منصة استضافة مستودعات ومشروعات برمجية، بنسخة مفتوحة المصدر يمكن تثبيتها على سيرفرك.",
+   "country": "global",
+   "lang": "en",
+   "type": "منصة استضافة",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://gitlab.com/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://gitlab.com/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://gitlab.com/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://gitlab.com/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://gitlab.com/",
+   "id": "OSS-11",
+   "secn": 35,
+   "tags": [
+    "مفتوحة المصدر",
+    "منصة استضافة",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "OSS",
+   "sub": "مفتوحة المصدر",
+   "name": "فراماسوفت",
+   "en": "Framasoft",
+   "desc": "جمعية فرنسية غير ربحية تعمل على برمجيات حرة وخدمات بديلة لامركزية: استضافة وأدوات ومحتوى تعليمي.",
+   "country": "fr",
+   "lang": "en",
+   "type": "جمعية",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "فرنسا",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://framasoft.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://framasoft.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://framasoft.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://framasoft.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://framasoft.org/",
+   "id": "OSS-12",
+   "secn": 35,
+   "tags": [
+    "مفتوحة المصدر",
+    "جمعية",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "ناتشورال إيرث",
+   "en": "Natural Earth",
+   "desc": "مجموعة خرائط متجهية ونقطية عامة الملكية بثلاث مقاييس (١:١٠م و١:٥٠م و١:١١٠م) — الأساس المجاني للخرائط الأكاديمية والصحفية.",
+   "country": "global",
+   "lang": "en",
+   "type": "بيانات خرائط",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "مجاني بسقف غير معلن",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.naturalearthdata.com/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://www.naturalearthdata.com/",
+   "cost_evidence": "Natural Earth is a public domain map dataset available at 1:10m, 1:50m, and 1:110 million scales.",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتعلن إن المجموعة ملكية عامة بثلاث مقاييس.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://www.naturalearthdata.com/",
+   "id": "MAP-1",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "بيانات خرائط",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 20,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "cost_cap": "unstated",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "أوبن أدريسز",
+   "en": "OpenAddresses",
+   "desc": "مجموعة عناوين عالمية حرة: أسماء شوارع وأرقام مبانٍ ورموز بريدية قابلة للتحميل والاستخدام.",
+   "country": "global",
+   "lang": "en",
+   "type": "بيانات عناوين",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "مجاني بسقف غير معلن",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.openaddresses.io/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://www.openaddresses.io/",
+   "cost_evidence": "The free and open global address collection",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتوصف نفسها «free and open global address collection».",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://www.openaddresses.io/",
+   "id": "MAP-2",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "بيانات عناوين",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "cost_cap": "unstated",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "فريق الخرائط الإنساني",
+   "en": "Humanitarian OpenStreetMap Team",
+   "desc": "فريق يبني خرائط مفتوحة للاستجابة للكوارث والأزمات، بأدوات وتطوع ومشروعات مفتوحة للجميع.",
+   "country": "global",
+   "lang": "en",
+   "type": "منظمة خرائط",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "مجاني بسقف غير معلن",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.hotosm.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://www.hotosm.org/",
+   "cost_evidence": "Fly drones, publish aerial imagery for free, organize mapping projects from home, go the field for easy mapping, free and open for everyone!",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتعلن أدواتها ومشروعاتها «free and open for everyone».",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://www.hotosm.org/",
+   "id": "MAP-3",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "منظمة خرائط",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "cost_cap": "unstated",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "كوبرنيكوس",
+   "en": "Copernicus",
+   "desc": "برنامج الاتحاد الأوروبي لمراقبة الأرض: بيانات أقمار صناعية وخدمات مناخية وبحرية مجانية ومفتوحة.",
+   "country": "eu",
+   "lang": "en",
+   "type": "بيانات أقمار صناعية",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "مجاني بسقف غير معلن",
+   "country_ar": "الاتحاد الأوروبي",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.copernicus.eu/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://www.copernicus.eu/",
+   "cost_evidence": "The Copernicus Climate Change Service (C3S) provides free and open access to its state-of-the-art, quality-assured climate data and insights",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتقول إن خدمات كوبرنيكوس بتقدم وصولًا مجانيًا ومفتوحًا لبياناتها.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://www.copernicus.eu/",
+   "id": "MAP-4",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "بيانات أقمار صناعية",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "cost_cap": "unstated",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "أوبن ماب تايلز",
+   "en": "OpenMapTiles",
+   "desc": "مخطط تايلز متجهية لخرائط OpenStreetMap مع أنماط مفتوحة المصدر، لتشغيل خرائط على سيرفرك.",
+   "country": "global",
+   "lang": "en",
+   "type": "أدوات خرائط",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "مجاني بسقف غير معلن",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.openmaptiles.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://www.openmaptiles.org/",
+   "cost_evidence": "OpenMapTiles includes several free and open-source styles maintained as part of the project.",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتذكر أنماطًا مجانية ومفتوحة المصدر داخل المشروع.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://www.openmaptiles.org/",
+   "id": "MAP-5",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "أدوات خرائط",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "cost_cap": "unstated",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "بروتومابس",
+   "en": "Protomaps",
+   "desc": "خريطة مفتوحة المصدر في ملف واحد قابلة للاستضافة الذاتية، بديل خفيف لخدمات الخرائط التجارية.",
+   "country": "global",
+   "lang": "en",
+   "type": "أدوات خرائط",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "مجاني بسقف غير معلن",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://protomaps.com/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://protomaps.com/",
+   "cost_evidence": "The open source map that's just one file",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتوصف نفسها «open source map» في ملف واحد.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://protomaps.com/",
+   "id": "MAP-6",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "أدوات خرائط",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "cost_cap": "unstated",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "ليفلت",
+   "en": "Leaflet",
+   "desc": "مكتبة جافاسكربت مفتوحة لخرائط تفاعلية على الويب: خفيفة وسريعة وتعمل على الموبايل.",
+   "country": "global",
+   "lang": "en",
+   "type": "مكتبة برمجية",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://leafletjs.com/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://leafletjs.com/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://leafletjs.com/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://leafletjs.com/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://leafletjs.com/",
+   "id": "MAP-7",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "مكتبة برمجية",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "ماب ليبر",
+   "en": "MapLibre",
+   "desc": "مشروع مفتوح المصدر لمكتبات عرض الخرائط المتجهية، بديل حر لمكتبات الخرائط المملوكة.",
+   "country": "global",
+   "lang": "en",
+   "type": "مكتبة برمجية",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://maplibre.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://maplibre.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://maplibre.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://maplibre.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://maplibre.org/",
+   "id": "MAP-8",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "مكتبة برمجية",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "ماب بوكس",
+   "en": "Mapbox",
+   "desc": "منصة خرائط للمطورين: أنماط وتايلز وبحث واتجاهات، بخطة مجانية محدودة الاستخدام.",
+   "country": "us",
+   "lang": "en",
+   "type": "منصة خرائط",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "الولايات المتحدة",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.mapbox.com/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.mapbox.com/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة؛ حدود الخطة المجانية مش مقروءة في الفحص، فالتكلفة «غير محدد».",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.mapbox.com/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.mapbox.com/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.mapbox.com/",
+   "id": "MAP-9",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "منصة خرائط",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 10,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "GADM",
+   "en": "GADM",
+   "desc": "قاعدة بيانات الحدود الإدارية للدول (محافظات ومراكز) بصيغ جاهزة للاستخدام في نظم المعلومات الجغرافية.",
+   "country": "global",
+   "lang": "en",
+   "type": "بيانات حدود",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://gadm.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://gadm.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://gadm.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://gadm.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://gadm.org/",
+   "id": "MAP-10",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "بيانات حدود",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "ديڤا جي آي إس",
+   "en": "DIVA-GIS",
+   "desc": "برنامج وبيانات مجانية لتحليل التوزيع الجغرافي للأنواع والتنوع الحيوي، مع خرائط إدارية جاهزة.",
+   "country": "global",
+   "lang": "en",
+   "type": "أدوات نظم معلومات",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://diva-gis.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://diva-gis.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://diva-gis.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://diva-gis.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://diva-gis.org/",
+   "id": "MAP-11",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "أدوات نظم معلومات",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "جيوفابريك",
+   "en": "Geofabrik",
+   "desc": "مستخرجات جاهزة من بيانات OpenStreetMap مقسمة بالدول والمناطق، بصيغ قواعد بيانات وملفات.",
+   "country": "de",
+   "lang": "en",
+   "type": "بيانات خرائط",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "ألمانيا",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.geofabrik.de/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.geofabrik.de/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.geofabrik.de/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.geofabrik.de/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.geofabrik.de/",
+   "id": "MAP-12",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "بيانات خرائط",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "MAP",
+   "sub": "الخرائط",
+   "name": "مابيلاري",
+   "en": "Mapillary",
+   "desc": "صور على مستوى الشارع من مستخدمين ومنظمة، تُستخدم لتحسين الخرائط والبيانات الجغرافية.",
+   "country": "global",
+   "lang": "en",
+   "type": "صور شارع",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.mapillary.com/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.mapillary.com/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.mapillary.com/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.mapillary.com/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.mapillary.com/",
+   "id": "MAP-13",
+   "secn": 36,
+   "tags": [
+    "الخرائط",
+    "صور شارع",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "سيجيار",
+   "en": "CGIAR",
+   "desc": "شراكة عالمية لمراكز البحوث الزراعية: أبحاث في الأمن الغذائي والمناخ والمحاصيل والثروة الحيوانية.",
+   "country": "global",
+   "lang": "en",
+   "type": "مراكز أبحاث",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.cgiar.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.cgiar.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.cgiar.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.cgiar.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.cgiar.org/",
+   "id": "AGR-1",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "مراكز أبحاث",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "إيكاردا",
+   "en": "ICARDA",
+   "desc": "مركز دولي للبحوث الزراعية في المناطق الجافة: تحسين القمح والبقول وإدارة المياه في المنطقة العربية.",
+   "country": "global",
+   "lang": "en",
+   "type": "مركز أبحاث",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.icarda.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.icarda.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.icarda.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.icarda.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.icarda.org/",
+   "id": "AGR-2",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "مركز أبحاث",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "المعهد الدولي لإدارة المياه",
+   "en": "IWMI",
+   "desc": "معهد أبحاث في إدارة المياه والري والزراعة المروية: تقارير وبيانات وأدوات.",
+   "country": "global",
+   "lang": "en",
+   "type": "معهد أبحاث",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.iwmi.cgiar.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.iwmi.cgiar.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.iwmi.cgiar.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.iwmi.cgiar.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.iwmi.cgiar.org/",
+   "id": "AGR-3",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "معهد أبحاث",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 18,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "خدمة البحوث الاقتصادية الزراعية",
+   "en": "USDA ERS",
+   "desc": "جهة حكومية أمريكية للبحوث الاقتصادية في الزراعة والأغذية: بيانات أسعار وإنتاج وسياسات وتقارير.",
+   "country": "us",
+   "lang": "en",
+   "type": "جهة حكومية",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "الولايات المتحدة",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.ers.usda.gov/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.ers.usda.gov/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.ers.usda.gov/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.ers.usda.gov/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.ers.usda.gov/",
+   "id": "AGR-4",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "جهة حكومية",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 18,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "كابي",
+   "en": "CABI",
+   "desc": "منظمة دولية غير ربحية في العلوم الزراعية والبيئية: قواعد بيانات عن الآفات والأمراض النباتية.",
+   "country": "uk",
+   "lang": "en",
+   "type": "منظمة علمية",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "المملكة المتحدة",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.cabi.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.cabi.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.cabi.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.cabi.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.cabi.org/",
+   "id": "AGR-5",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "منظمة علمية",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "الصندوق الدولي للتنمية الزراعية",
+   "en": "IFAD",
+   "desc": "وكالة أممية لتمويل التنمية الريفية والزراعية: تقارير ومشروعات وأدلة سياسات.",
+   "country": "global",
+   "lang": "en",
+   "type": "منظمة دولية",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.ifad.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.ifad.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.ifad.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.ifad.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.ifad.org/",
+   "id": "AGR-6",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "منظمة دولية",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "برنامج الأغذية العالمي",
+   "en": "World Food Programme",
+   "desc": "أكبر وكالة إنسانية لمكافحة الجوع: بيانات الأمن الغذائي والتغذية وتقارير الاستجابة.",
+   "country": "global",
+   "lang": "en",
+   "type": "منظمة دولية",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.wfp.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.wfp.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.wfp.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.wfp.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.wfp.org/",
+   "id": "AGR-7",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "منظمة دولية",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "فيد ذا فيوتشر",
+   "en": "Feed the Future",
+   "desc": "مبادرة أمريكية للأمن الغذائي والزراعة في الدول النامية: تقارير وبيانات ومشروعات ميدانية.",
+   "country": "us",
+   "lang": "en",
+   "type": "مبادرة تنموية",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "الولايات المتحدة",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.feedthefuture.gov/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.feedthefuture.gov/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.feedthefuture.gov/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.feedthefuture.gov/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.feedthefuture.gov/",
+   "id": "AGR-8",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "مبادرة تنموية",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "بلانت وايز بلس",
+   "en": "PlantwisePlus",
+   "desc": "برنامج لمكافحة الآفات وتحسين صحة المحاصيل: أدلة تشخيص وإرشاد للمزارعين والمرشدين الزراعيين.",
+   "country": "global",
+   "lang": "en",
+   "type": "إرشاد زراعي",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.plantwise.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.plantwise.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.plantwise.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.plantwise.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.plantwise.org/",
+   "id": "AGR-9",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "إرشاد زراعي",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "إسريك — معلومات التربة العالمية",
+   "en": "ISRIC",
+   "desc": "مركز عالمي لمعلومات التربة: خرائط وبيانات تربة عالمية قابلة للتحميل.",
+   "country": "nl",
+   "lang": "en",
+   "type": "بيانات تربة",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "هولندا",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.isric.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.isric.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.isric.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.isric.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.isric.org/",
+   "id": "AGR-10",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "بيانات تربة",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "سويل جريدز",
+   "en": "SoilGrids",
+   "desc": "خرائط تربة عالمية بدقة ٢٥٠ مترًا مبنية على تعلم الآلة: خصائص التربة للاستخدام في الزراعة والنمذجة.",
+   "country": "nl",
+   "lang": "en",
+   "type": "بيانات تربة",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "هولندا",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://soilgrids.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://soilgrids.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://soilgrids.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://soilgrids.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://soilgrids.org/",
+   "id": "AGR-11",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "بيانات تربة",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "التحالف العالمي للحراجة الزراعية",
+   "en": "CIFOR-ICRAF",
+   "desc": "مركز أبحاث في الحراجة الزراعية واستخدام الأراضي: أبحاث ومنشورات وبيانات.",
+   "country": "ke",
+   "lang": "en",
+   "type": "مركز أبحاث",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "",
+   "country_ar": "كينيا",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "no",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.worldagroforestry.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://www.worldagroforestry.org/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة شغالة، مفيش جدار دفع ولا تسجيل للمشاهدة، والمجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "card_required_source": "https://www.worldagroforestry.org/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://www.worldagroforestry.org/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني» — الجهة مش بتقول السعر على الصفحة اللي اتفحصت.",
+   "url": "https://www.worldagroforestry.org/",
+   "id": "AGR-12",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "مركز أبحاث",
+    ""
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "المعهد الدولي لبحوث الثروة الحيوانية",
+   "en": "ILRI",
+   "desc": "معهد أبحاث في الثروة الحيوانية والسبل المعيشية: مخرجات بحثية وبيانات ومطبوعات متاحة أونلاين.",
+   "country": "ke",
+   "lang": "en",
+   "type": "معهد أبحاث",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "مجاني بسقف غير معلن",
+   "country_ar": "كينيا",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.ilri.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://www.ilri.org/",
+   "cost_evidence": "All of ILRI's research outputs are available for free online.",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتقول إن كل مخرجات المعهد البحثية متاحة مجانًا أونلاين.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://www.ilri.org/",
+   "id": "AGR-13",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "معهد أبحاث",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 18,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "cost_cap": "unstated",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "معهد الأرز الدولي",
+   "en": "IRRI",
+   "desc": "معهد دولي لأبحاث الأرز: منشورات وبيانات وأدوات بحثية متاحة بوصول مفتوح.",
+   "country": "ph",
+   "lang": "en",
+   "type": "معهد أبحاث",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "مجاني بسقف غير معلن",
+   "country_ar": "الفلبين",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.irri.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://www.irri.org/",
+   "cost_evidence": "From research tools to open-access content, explore IRRI's global knowledge resources and services.",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتذكر محتوى «open-access» ضمن مواردها.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://www.irri.org/",
+   "id": "AGR-14",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "معهد أبحاث",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 18,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "cost_cap": "unstated",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "AGR",
+   "sub": "الزراعة",
+   "name": "أوبن فود فاكتس",
+   "en": "Open Food Facts",
+   "desc": "قاعدة بيانات مفتوحة لمنتجات الأغذية مبنية بمساهمات المستخدمين: مكونات وقيم غذائية وباركودات قابلة لإعادة الاستخدام.",
+   "country": "fr",
+   "lang": "en",
+   "type": "بيانات أغذية",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "مجاني بسقف غير معلن",
+   "country_ar": "فرنسا",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://world.openfoodfacts.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://world.openfoodfacts.org/",
+   "cost_evidence": "as it is open data, anyone can re-use it for any purpose",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتقول إن البيانات مفتوحة ويمكن لأي حد إعادة استخدامها لأي غرض.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "url": "https://world.openfoodfacts.org/",
+   "id": "AGR-15",
+   "secn": 37,
+   "tags": [
+    "الزراعة",
+    "بيانات أغذية",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 14,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "cost_cap": "unstated",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
   }
  ]
 }
