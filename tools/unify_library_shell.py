@@ -66,8 +66,15 @@ def ar(n):
 def hero(lib, p):
     # الإنجليزي تحت الرقم (verified sources · sections) اتشال: الصفحة عربية،
     # والنص الإنجليزي كان بيتقرأ كأنه جزء من الرقم.
+    # (٢ يناير ٢٠٢٧) شريط روابط المكتبة تحت الهيرو (اختياري، من library_shell.json)
+    chips_html = ""
+    if lib.get("chips"):
+        chips_html = ('\n  <section class="libnav"><div class="wrap chips">'
+                      + ''.join('<a class="chip" href="%s">%s</a>' % (c["href"], c["label"])
+                                for c in lib["chips"])
+                      + '</div></section>')
     stats = "\n        ".join(
-        '<div class="stat"><b>%s</b><span>%s</span></div>' % (s["num"], s["label"])
+        '<div class="stat"><b data-num="1">%s</b><span>%s</span></div>' % (s["num"], s["label"])
         for s in lib["stats"])
     note = lib.get("note") or ""
     note_html = ""
@@ -87,7 +94,7 @@ def hero(lib, p):
       </div>%s
     </div>
   </section>
-  %s""" % (MARK_S, KICKER, lib["name"], lib["desc"], p, SUGGEST, stats, note_html, MARK_E)
+  %s%s""" % (MARK_S, KICKER, lib["name"], lib["desc"], p, SUGGEST, stats, note_html, chips_html, MARK_E)
 
 
 def ensure_css(h, p):

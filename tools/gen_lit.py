@@ -33,6 +33,11 @@ AUD_AR = {'all': 'لكل الأعمار', 'children': 'أطفال', 'youth': 'ن
 LVL_AR = {'easy': 'مبتدئ', 'mid': 'متوسط', 'high': 'متقدم'}
 
 
+def num(n):
+    # أرقام كروت الإحصائيات لاتينية زي الصفحة الرئيسية (قرار محمد ٢ يناير ٢٠٢٧)
+    return '{:,}'.format(int(n))
+
+
 def ar(n):
     return str(n).translate(AR)
 
@@ -143,7 +148,18 @@ def head(title, desc, path, canon_url, up='../'):
 <link rel="stylesheet" href="%sfonts.css">
 <link rel="stylesheet" href="%sstyle.css">
 <link rel="stylesheet" href="%slit.css">
-</head><body data-page="lit">""" % (
+<link rel="stylesheet" href="/hero-images.css">
+<link rel="stylesheet" href="/hdr3.css">
+<link rel="stylesheet" href="/lib-shell.css">
+<link rel="preload" as="image" href="/img/lib-lit-hero-mobile.webp" media="(max-width:640px)">
+<link rel="preload" as="image" href="/img/lib-lit-hero.webp" media="(min-width:641px)">
+<script src="/lib-shell.js" defer></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
+<script src="/hdr3.js" defer></script>
+<script src="/menu-mobile.js" defer></script>
+</head><body class="lib-lit" data-page="lit" data-lib-shell="1" data-lib-scope="lit">""" % (
         CSP, esc(title), esc(desc), esc(title), esc(desc), canon_url, canon_url, SITE,
         up, up, up, path)
     # the %s order above drifted once and every lit page ended up canonicalised to the
@@ -161,17 +177,25 @@ def head(title, desc, path, canon_url, up='../'):
 
 
 def nav(path, cur, up='../'):
-    items = [(up + 'index.html', 'الرئيسية', 'home'), (path + 'index.html', 'مكتبة الأدب', 'lit'),
-             (path + 'countries.html', 'الدول', 'countries'), (path + 'languages.html', 'اللغات', 'languages'),
-             (path + 'rights.html', 'الحقوق', 'rights'), (path + 'assistant.html', 'المساعد الأدبي', 'assistant'), (up + 'catalog/index.html', 'الفهرس الشامل', 'catalog'),
-             (up + 'search.html', 'بحث المكتبة', 'search')]
-    links = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if k == cur else '', t) for h, t, k in items)
+    # (٢ يناير ٢٠٢٧) هيدر موحّد زي صفحة ai: ناف الموقع (١٤ لينك) + البراند الرسمي.
+    # روابط المكتبة الخاصة (الدول/اللغات/الحقوق/المساعد/بحث) اتنقلت شريط تحت الهيرو.
+    site = [('/index.html', 'الرئيسية', 'home'), ('/index.html#sections', 'المكتبات', 'libs'),
+            ('/latest.html', 'أحدث الإضافات', 'latest'), ('/new/index.html', 'الجديد', 'new'),
+            ('/islamic/index.html', 'المكتبة الإسلامية', 'islamic'), ('/about.html', 'عن المكتبة', 'about'),
+            ('/why.html', 'ليه مكتبة عز', 'why'), ('/compare.html', 'مقارنة بالمشابه', 'compare'),
+            ('/edu/index.html', 'المكتبة التعليمية', 'edu'), ('/opps/index.html', 'بوابة الفرص', 'opps'),
+            ('/catalog/index.html', 'الفهرس الشامل', 'catalog'), ('/laws/index.html', 'القوانين', 'laws')]
+    links = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if k == cur else '', t) for h, t, k in site)
+    links += '<a href="/favorites.html" class="nav-fav">المفضلة <span class="badge-count" id="favCount">٠</span></a>'
     return """<a class="skip" href="#main">تخطي إلى المحتوى</a>
 <header class="hdr"><div class="wrap hdr-in">
-  <a class="brand" href="%sindex.html"><img src="%slogo.svg" alt="" width="40" height="40">
-    <span class="brand-t"><strong>مكتبة عز <span>الشاملة</span></strong><small>مكتبة الأدب والفكر والثقافة والإبداع</small></span></a>
-  <nav class="nav" aria-label="التنقل">%s</nav>
-</div></header>""" % (up, up, links)
+  <a class="brand" href="/index.html" aria-label="مكتبة عز للذكاء الاصطناعي" title="مكتبة عز للذكاء الاصطناعي">
+    <img class="brand-mark" src="/logo.svg" alt="" width="40" height="40">
+    <span class="brand-t"><strong>مكتبة <span class="gold">عز</span> للذكاء الاصطناعي</strong></span></a>
+  <nav class="nav" id="nav" aria-label="التنقل الرئيسي">%s</nav>
+  <div class="hdr-actions"></div>
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+</div></header>""" % links
 
 
 def footer(path, stats, up='../'):
@@ -293,19 +317,20 @@ def page_index(recs, subs, geo, stats, geo_c, geo_l):
     langchips = ''.join('<a class="lchip" href="languages.html#%s">%s</a>' % (l, esc(n)) for l, n in ll)
     last = esc(stats.get('lit', {}).get('last_check_ar', ''))
     body = nav('', 'lit') + """
-<main id="main">
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap hero-in">
   <span class="kicker">مكتبة رئيسية · World Literature, Thought, Culture &amp; Creativity Library</span>
   <h1>مكتبة الأدب والفكر والثقافة والإبداع</h1>
-  <p class="tagline">من حكايات الشعوب إلى إبداع الإنسان.. نافذتك على أدب العالم وثقافاته.</p>
-  <p class="sub">نصوص وأعمال ومصادر أدبية وثقافية بلغات العالم، كل عمل برابط فُتح وتحقّق منه بتاريخ، ونوع إتاحة وترخيص مكتوب على بطاقته. مفيش نسخ كتب محمية على السيرفر ولا روابط تحميل مخالفة.</p>
+  <p class="sub">من حكايات الشعوب إلى إبداع الإنسان.. نافذتك على أدب العالم وثقافاته. كل عمل برابط فُتح وتحقّق منه بتاريخ، ونوع إتاحة وترخيص مكتوب على بطاقته.</p>
+  <p class="hero-suggest"><a class="btn btn-gold" href="#sections">تصفح المكتبة</a></p>
   <div class="stats"><div class="stat"><b>%s</b><span>قسمًا أدبيًا</span></div>
   <div class="stat"><b>%s</b><span>مصدرًا متحققًا</span></div>
   <div class="stat"><b>%s</b><span>دولة / ثقافة</span></div>
-  <div class="stat"><b>%s</b><span>لغة</span></div>
-  <div class="stat"><b>%s</b><span>آخر فحص للرابط</span></div></div>
+  <div class="stat"><b>%s</b><span>لغة</span></div></div>
+  <p class="hero-note">آخر فحص للروابط: %s</p>
 </div></section>
-<section class="sec"><div class="wrap"><h2>الأقسام العشرون</h2>
+<main id="main">
+<section class="libnav"><div class="wrap"><a class="chip" href="countries.html">الدول</a><a class="chip" href="languages.html">اللغات</a><a class="chip" href="rights.html">الحقوق</a><a class="chip" href="assistant.html">المساعد الأدبي</a><a class="chip" href="/search.html">بحث المكتبة</a></div></section>
+<section class="sec" id="sections"><div class="wrap"><h2>الأقسام العشرون</h2>
 <p class="lead">كل قسم صفحة مستقلة بأعماله ومصادره. القسم المكتوب عليه «قيد التعبئة» لسه مفيش فيه مصدر متحقق، وما بنعلنش اكتمال قسم قبل التحقق الفعلي.</p>
 <div class="secgrid">%s</div></div></section>
 <section class="sec alt"><div class="wrap"><h2>اكتشف أدب وثقافة العالم</h2>
@@ -323,7 +348,7 @@ def page_index(recs, subs, geo, stats, geo_c, geo_l):
 <li>التحميل من صفحة المصدر نفسه؛ مفيش ملف كتاب محفوظ على سيرفر المكتبة.</li>
 <li>حقوق الترجمة منفصلة عن حقوق النص الأصلي وبتُفحص لوحدها.</li></ul>
 <p><a class="btn" href="rights.html">سياسة الحقوق وآلية الإبلاغ</a></p></div></div></section>
-</main>""" % (ar(len(subs)), ar(len(recs)), ar(len(countries)), ar(len(langs)), last, cards, regions, langchips,
+</main>""" % (num(len(subs)), num(len(recs)), num(len(countries)), num(len(langs)), last, cards, regions, langchips,
               ar(len(recs)), toolbar(subs, cl, ll), ''.join(card(r, geo_c, geo_l) for r in recs)) + jsonld(recs, 'مكتبة الأدب والفكر والثقافة والإبداع')
     return head('مكتبة الأدب والفكر والثقافة والإبداع — مكتبة عز',
                 'مكتبة أدبية وثقافية: %s مصدرًا متحققًا في %s قسمًا، بلغات العالم، بحقوق موثقة.' % (ar(len(recs)), ar(len(subs))),
@@ -742,6 +767,14 @@ def main(argv):
              'assistant.html': page_assistant(recs, subs, geo, stats, geo_c, geo_l)}
     for s in subs:
         pages['s/%s.html' % s['id']] = page_sub(s, recs, subs, geo_c, geo_l, stats)
+    # (٢ يناير ٢٠٢٧) فهرس بحث لهيرو المكتبة: lib-shell.js بيفلتر بالفهرس ده
+    # لما <body data-lib-scope="lit">. من غير الملف، بحث الهيرو مش بيلاقي أي سجل أدبي.
+    pages['../data/lit-index.json'] = __import__('json').dumps(
+        {'meta': {'scope': 'lit', 'count': len(recs)},
+         'resources': [{'n': r.get('name', ''), 'e': r.get('en', ''), 'd': r.get('desc', ''),
+                        'u': r.get('read_url') or r.get('url', '#'), 'c': r.get('country_ar', ''), 's': 'lit',
+                        'tags': [t for t in [r.get('author', ''), r.get('lang_ar', '')] if t]}
+                       for r in recs]}, ensure_ascii=False, indent=0)
     pages['lit.css'] = CSS + ASSIST_CSS
     pages['lit.js'] = JS
     pages['lit-assistant.js'] = ASSIST_JS

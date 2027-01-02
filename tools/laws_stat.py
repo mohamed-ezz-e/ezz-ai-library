@@ -46,9 +46,9 @@ def block(total, full, pending, articles, official):
     # (نصوص، مواد، روابط رسمية). التفصيل بيقع في وصف الرقم الأول، مش كرقم رابع.
     return (START +
             '<div class="stat">'
-            '<div><b>%d</b><span>نصًا: %d كامل النص + %d بطاقة قيد الاستخراج</span></div>'
-            '<div><b>%d</b><span>مادة</span></div>'
-            '<div><b>%d</b><span>نصًا برابط رسمي</span></div>'
+            '<div><b data-num="1">%d</b><span>نصًا: %d كامل النص + %d بطاقة قيد الاستخراج</span></div>'
+            '<div><b data-num="1">%d</b><span>مادة</span></div>'
+            '<div><b data-num="1">%d</b><span>نصًا برابط رسمي</span></div>'
             '</div>' % (total, full, pending, articles, official) + END)
 
 

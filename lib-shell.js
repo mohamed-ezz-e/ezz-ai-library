@@ -29,7 +29,7 @@
   var SCOPE = (page.getAttribute('data-lib-scope') || '').trim();
   var SCOPE_FILE = {
     law: '/data/sa-index.json', book: '/data/sa-index.json', life: '/data/sa-index.json',
-    islamic: '/data/islamic-index.json'
+    islamic: '/data/islamic-index.json', lit: '/data/lit-index.json'
   };
 
   function scopedPool(data) {
