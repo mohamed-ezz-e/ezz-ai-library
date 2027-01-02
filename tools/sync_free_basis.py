@@ -41,9 +41,10 @@ def build(root):
     st = json.load(open(os.path.join(root, 'data/stats.json'), encoding='utf-8'))
     lib = st['library']
     cat = st['catalog']
-    line1 = ('المكتبة الرئيسية: %s من %s مجاني (%s٪)'
-             % (_ar_num(lib['free_count']), _ar_num(lib['resources']),
-                _ar_num(lib['free_share'])))
+    # المقام جنب النسبة على طول — بوابة check_breakdown_sums بترفض نسبة بلا مقام
+    line1 = ('المكتبة الرئيسية: %s٪ (%s من %s مجاني)'
+             % (_ar_num(lib['free_share']), _ar_num(lib['free_count']),
+                _ar_num(lib['resources'])))
     line2 = ('الفهرس كله: %s٪ موثّق مجاني بنص (%s من %s)، والباقي غير مقيس (%s)'
              % (_ar_num(cat['free_share']), _ar_num(cat['free_documented']),
                 _ar_num(cat['records']), _ar_num(cat['cost_unmeasured'])))
