@@ -14,10 +14,12 @@ on:
       - 'data/ci-probe.txt'
   workflow_dispatch:
 
-# نشرة واحدة في المرة: نشرة جديدة بتلغي اللي قبلها بدل ما تتصافّ.
+# (٢ يناير ٢٠٢٧، main) كان `cancel-in-progress: true` — و٣٠ كوميت في ٩٠ دقيقة
+# يعني كل كوميت بيلغي النشرة الشغالة، فمفيش نشرة بتخلّص والموقع اتجمّد على
+# نسخة من غير `functions/`. بقى: النشرة اللي بدأت بتخلّص، واللي بعدها تستنى.
 concurrency:
   group: pages-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
