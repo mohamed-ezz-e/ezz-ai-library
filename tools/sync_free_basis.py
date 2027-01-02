@@ -27,6 +27,7 @@ def ar(n):
 def build(root):
     c = json.load(open(os.path.join(root, 'data/canonical.json'), encoding='utf-8'))
     counts, free_total, with_accr = {}, 0, 0
+    total_recs = len(c['entries'])
     for e in c['entries']:
         v = e.get('views') or {}
         r = v.get('catalog') or {}
@@ -59,9 +60,16 @@ def build(root):
     parts = ['%s %s' % (k, ar(counts[k])) for k in order if counts.get(k)]
     if not parts:
         return ''
-    text = ('حسب تصنيف الجهة: %s — من %s سجلًا مجانيًا بنص موثّق تصنيف جهته مسجّل، '
-            'من أصل %s سجلًا مجانيًا بنص موثّق في المكتبة الرئيسية.'
-            % (' · '.join(parts), ar(with_accr), ar(free_total)))
+    # (٢ يناير ٢٠٢٧، main) الخلل: التفصيل كان بيجمع لرقم والمجموع المكتوب جنبه
+    # رقم تاني (١٢٠ مقابل ٢٨ من ٨٩) — قاموسين في جملة واحدة. القاعدة الجديدة:
+    # المجموع = مجموع التفصيل بالحرف، والنسبة بتتكتب بمقامها.
+    parts_total = sum(counts[k] for k in order if counts.get(k))
+    assert parts_total == with_accr, (parts_total, with_accr)
+    pct = (1000.0 * free_total / total_recs // 1) / 10 if total_recs else 0
+    text = ('حسب تصنيف الجهة: %s — المجموع %s سجلًا مجانيًا بنص موثّق تصنيف جهته مسجّل، '
+            'من أصل %s سجلًا مجانيًا بنص موثّق في المكتبة الرئيسية — %s٪ (%s من %s).'
+            % (' · '.join(parts), ar(parts_total), ar(free_total),
+               ar(('%g' % pct)), ar(free_total), ar(total_recs)))
     return text
 
 
@@ -78,6 +86,7 @@ def build_en(root):
     """نفس السطر بالإنجليزي — الوضع EN ممنوع يبان فيه حرف عربي."""
     c = json.load(open(os.path.join(root, 'data/canonical.json'), encoding='utf-8'))
     counts, free_total, with_accr = {}, 0, 0
+    total_recs = len(c['entries'])
     for e in c['entries']:
         v = e.get('views') or {}
         r = v.get('catalog') or {}

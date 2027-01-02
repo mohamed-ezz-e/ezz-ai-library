@@ -44,6 +44,9 @@ jobs:
         run: python3 tools/check_publish.py --selftest
       - name: بوابة النشر
         run: python3 tools/check_publish.py
+      - name: بوابة جمع التفاصيل — كل تفصيل يجمع لمجموعه وكل نسبة ليها مقام
+        run: python3 tools/check_breakdown_sums.py
+
       - name: بوابة الهيكس الخام
         run: python3 tools/check_css_hex.py
       - name: بوابة الروابط الرسمية — ممنوع رابط قديم

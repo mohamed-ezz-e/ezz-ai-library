@@ -170,6 +170,8 @@ STEPS = [
     # (٢ يناير ٢٠٢٧، main) سطر «حسب تصنيف الجهة» كان بره الـchain، فقعد
     # بأرقام قديمة على الرئيسية وهو بيدّعي إنها من الداتا.
     ['python3', 'tools/sync_free_basis.py'],
+    # (٢ يناير ٢٠٢٧، main) بوابة جمع التفاصيل — بعد توليد السطر وقبل أي نشر.
+    ['python3', 'tools/check_breakdown_sums.py'],
     ['python3', 'tools/sync_page_meta.py'],
     ['python3', 'tools/dc_meta.py'],
     ['python3', 'tools/add_contact.py', '.'],
