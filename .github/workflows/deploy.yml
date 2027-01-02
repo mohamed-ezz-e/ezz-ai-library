@@ -167,6 +167,9 @@ jobs:
           sed -e 's/\x1b\[[0-9;]*[a-zA-Z]//g' /tmp/wr.log | grep -v '^$' | tail -12 | while IFS= read -r l; do echo "::warning::wr| $l"; done
           exit $rc
 
+      - name: بوابة الفنكشن الحقيقية — /api/ask ٤٠٥ post_only و/api/report ٤٠٠
+        run: python3 tools/check_functions_live.py
+
       - name: Gate — the live build id must be this commit
         run: |
           want=$(cut -d- -f1 build-id.txt)
