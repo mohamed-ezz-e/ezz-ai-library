@@ -95,7 +95,20 @@ jobs:
           # الحل: ننشر من جوه _public نفسها — الموقع وfunctions/ في نفس الجذر.
           # تشخيص مقروء من annotations من غير سجل: فين الـcwd، وفيه functions؟
           echo "::warning::cwd=$(pwd) | functions=$(test -d functions && echo yes || echo no) | files=$(ls functions 2>/dev/null | tr '\n' ' ') | public=$(test -d _public && echo yes || echo no) | public_functions=$(test -d _public/functions && echo yes || echo no)"
-          npx --yes wrangler@3 pages functions build --outdir /tmp/fbuild 2>&1 | tail -5 || true
+          echo "::warning::wrangler=$(npx --yes wrangler@3 --version 2>&1 | tail -1)"
+          # (٢ يناير ٢٠٢٧، main) الربط التلقائي لـ`functions/` مابقاش بيرفع حاجة:
+          # الأصول بتنزل والفنكشن لأ (GET /api/ask = ٤٠٤ ستاتيك). الحل الرسمي:
+          # نبني الفنكشن ونحطها `_worker.js/` جوه مجلد النشر (advanced mode).
+          rm -rf /tmp/fbuild _public/_worker.js
+          if npx --yes wrangler@3 pages functions build --outdir /tmp/fbuild > /tmp/fb.log 2>&1; then
+            mkdir -p _public/_worker.js
+            cp -r /tmp/fbuild/. _public/_worker.js/
+            echo "::warning::functions bundle: $(find _public/_worker.js -type f | wc -l) ملف"
+          else
+            echo "::error::فشل بناء الفنكشن — wrangler $(npx --yes wrangler@3 --version 2>&1 | tail -1)"
+            sed -e 's/\x1b\[[0-9;]*[a-zA-Z]//g' /tmp/fb.log | tail -20 | while IFS= read -r l; do echo "::error::fb| $l"; done
+            exit 1
+          fi
           ls /tmp/fbuild 2>/dev/null | head -3
           set -o pipefail
           npx --yes wrangler@3 pages deploy _public --project-name ezz-library --branch main --commit-dirty=false 2>&1 | tee /tmp/deploy.log
