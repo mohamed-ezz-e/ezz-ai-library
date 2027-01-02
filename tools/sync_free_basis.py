@@ -24,53 +24,30 @@ def ar(n):
     return str(n).translate(AR)
 
 
+def _ar_num(x):
+    """٢٠٫٢ — الفاصلة العشرية العربية، والأرقام هندية."""
+    t = ('%g' % x) if isinstance(x, float) else str(x)
+    t = t.replace('.', '٫')
+    return ''.join('٠١٢٣٤٥٦٧٨٩'[int(c)] if c.isdigit() else c for c in t)
+
+
 def build(root):
-    c = json.load(open(os.path.join(root, 'data/canonical.json'), encoding='utf-8'))
-    counts, free_total, with_accr = {}, 0, 0
-    total_recs = len(c['entries'])
-    for e in c['entries']:
-        v = e.get('views') or {}
-        r = v.get('catalog') or {}
-        if not v.get('library'):
-            continue  # النسبة دي عن المكتبة الرئيسية، مش عن الفهرس كله
-        if r.get('cost') not in FREE:
-            continue
-        # (٢ يناير ٢٠٢٧، main) الإكسل اتصلّح: اللي مجانيته مش موثّقة مابقاش
-        # مجاني. العدّ هنا بيقيس المجاني بنص موثّق بس (free / free_partial).
-        if (r.get('cost_class') or '') not in ('free', 'free_partial'):
-            continue
-        free_total += 1
-        a = (r.get('accr') or '').strip()
-        if not a:
-            continue
-        with_accr += 1
-        key = a
-        if 'غير هادئة' in a or 'غير ربحية' in a or 'غير هادفة' in a:
-            key = 'منظمات غير ربحية'
-        elif 'حكوم' in a:
-            key = 'جهات حكومية'
-        elif 'جامعة' in a or 'أكاديمي' in a:
-            key = 'جامعات ومؤسسات أكاديمية'
-        elif 'أمم' in a or 'وكالة' in a:
-            key = 'منظمات ووكالات أممية'
-        else:
-            key = 'جهات أخرى'
-        counts[key] = counts.get(key, 0) + 1
-    order = ['منظمات غير ربحية', 'جهات حكومية', 'جامعات ومؤسسات أكاديمية', 'منظمات ووكالات أممية', 'جهات أخرى']
-    parts = ['%s %s' % (k, ar(counts[k])) for k in order if counts.get(k)]
-    if not parts:
-        return ''
-    # (٢ يناير ٢٠٢٧، main) الخلل: التفصيل كان بيجمع لرقم والمجموع المكتوب جنبه
-    # رقم تاني (١٢٠ مقابل ٢٨ من ٨٩) — قاموسين في جملة واحدة. القاعدة الجديدة:
-    # المجموع = مجموع التفصيل بالحرف، والنسبة بتتكتب بمقامها.
-    parts_total = sum(counts[k] for k in order if counts.get(k))
-    assert parts_total == with_accr, (parts_total, with_accr)
-    pct = (1000.0 * free_total / total_recs // 1) / 10 if total_recs else 0
-    text = ('حسب تصنيف الجهة: %s — المجموع %s سجلًا مجانيًا بنص موثّق تصنيف جهته مسجّل، '
-            'من أصل %s سجلًا مجانيًا بنص موثّق في المكتبة الرئيسية — %s٪ (%s من %s).'
-            % (' · '.join(parts), ar(parts_total), ar(free_total),
-               ar(('%g' % pct)), ar(free_total), ar(total_recs)))
-    return text
+    """سطرين تحت «١٠٠٪ مجانية»، الاتنين من data/stats.json.
+
+    (٢ يناير ٢٠٢٧، main) السطر القديم كان «٥٫٦٪ (٨٩ من ١٥٧٠)» — مقامه من
+    len(canonical.entries) اللي كان لسه ١٥٧٠ والفهرس ١٥٦٩، فكان بيخالف رقم
+    الصفحة. والقاعدة الجديدة: نطاقين منفصلين بنص صريح، ومفيش رقم مكتوب بإيد.
+    """
+    st = json.load(open(os.path.join(root, 'data/stats.json'), encoding='utf-8'))
+    lib = st['library']
+    cat = st['catalog']
+    line1 = ('المكتبة الرئيسية: %s من %s مجاني (%s٪)'
+             % (_ar_num(lib['free_count']), _ar_num(lib['resources']),
+                _ar_num(lib['free_share'])))
+    line2 = ('الفهرس كله: %s٪ موثّق مجاني بنص (%s من %s)، والباقي غير مقيس (%s)'
+             % (_ar_num(cat['free_share']), _ar_num(cat['free_documented']),
+                _ar_num(cat['records']), _ar_num(cat['cost_unmeasured'])))
+    return line1 + '\n' + line2
 
 
 EN_NAMES = {
@@ -126,7 +103,7 @@ def main(root, argv):
     # (١ يناير ٢٠٢٧، قرار محمد) وضع الإنجليزي اتشال بالكامل: قاموس بيترجم القشرة
     # بس، والمحتوى ١٤٠٠+ سجل عربي — فالناتج كان صفحة نصها إنجليزي ونصها عربي.
     # السطر بقى عربي بس، ومفيش نسخة إنجليزية تظهر في أي حالة.
-    text = '<span class="fb-ar">%s</span>' % ar_text
+    text = '<span class="fb-ar">%s</span>' % ar_text.replace('\n', '<br>')
     pages = ['index.html']  # numbers.html بيتولّد من gen_numbers.py — سطر المجاني عليه ملك المولّد
     bad = []
     for page in pages:

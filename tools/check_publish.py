@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+from html import unescape as _unesc
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
@@ -238,6 +239,23 @@ def check(root):
                 if _got and _int(_got.group(1)) != _rec:
                     fails.append("%s: %s فيه %s سجلًا، وstats.json %s"
                                  % (_p, _name, _got.group(1), _rec))
+
+    # 7) Dublin Core لازم يطابق عنوان الصفحة ووصفها (نفس مصدر الأرقام)
+    #    (٢ يناير ٢٠٢٧، main) الرئيسية كانت بتقول ١٬٥٧٠ في DC.title و١٬٥٦٩ في
+    #    og:title — وسوم قديمة ما اتحدّثتش مع العنوان.
+    for _p in ('index.html', 'catalog/index.html'):
+        _fp = os.path.join(root, _p)
+        if not os.path.exists(_fp):
+            continue
+        _h = read(_fp)
+        _t = re.search(r'<title>(.*?)</title>', _h, re.S)
+        _d = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', _h, re.I)
+        _dt = re.search(r'<meta\s+name="DC\.title"\s+content="([^"]*)"', _h, re.I)
+        _dd = re.search(r'<meta\s+name="DC\.description"\s+content="([^"]*)"', _h, re.I)
+        if _t and _dt and _unesc(_dt.group(1)).strip() != _unesc(_t.group(1)).strip():
+            fails.append("%s: DC.title مختلف عن <title>" % _p)
+        if _d and _dd and _unesc(_dd.group(1)).strip() != _unesc(_d.group(1)).strip():
+            fails.append("%s: DC.description مختلف عن meta description" % _p)
 
     notes.append("سجلات الفهرس: %d · أقسام: %d · sitemap: %d رابطًا"
                  % (len(recs), len(by_key(recs)), len(locs_of(sm))))

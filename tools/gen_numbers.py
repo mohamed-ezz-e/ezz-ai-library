@@ -72,6 +72,15 @@ def num(n):
         return str(n)
 
 
+def dec(n):
+    """٢٠٫٢ — الكسر محفوظ: تقريب النسبة لعدد صحيح بيغيّر معناها."""
+    try:
+        f = float(n)
+    except (TypeError, ValueError):
+        return str(n)
+    return ('%g' % f) if f != int(f) else str(int(f))
+
+
 def load():
     with io.open('data/stats.json', encoding='utf-8') as f:
         return json.load(f)
@@ -102,8 +111,9 @@ def rows_for(st, key):
         ('رابطًا محتاج مراجعة', num(cat.get('link_review')), 'فحص الروابط'),
         ('مجاني بنص موثّق', num(cat.get('free_documented')), 'تصنيف التكلفة free أو free_partial بس'),
         ('غير مقيس', num(cat.get('cost_unmeasured')), 'الباقي: مجانيته مش موثّقة — مش محسوب مجاني'),
-        ('نسبة المجاني بنص موثّق في الفهرس الشامل', '%s%%' % num(cat.get('free_share')),
-         'المجاني بنص موثّق ÷ كل السجلات. اللي مجانيته مش موثّقة بيتحسب «غير مقيس» ومش داخل النسبة'),
+        ('نسبة المجاني بنص موثّق في الفهرس الشامل — والباقي غير مقيس', '%s%%' % dec(cat.get('free_share')),
+         'المجاني بنص موثّق ÷ كل السجلات. اللي مجانيته مش موثّقة بيتحسب «غير مقيس» ومش داخل النسبة: '
+         '%s سجل مجانيته غير مقيسة من %s، والباقي مش داخل النسبة' % (num(cat.get('cost_unmeasured')), num(cat.get('records')))),
         ('رابطًا متوقف', num(cat.get('link_down')), 'فحص الروابط'),
     ]))
 
