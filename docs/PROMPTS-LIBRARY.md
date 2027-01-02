@@ -3,13 +3,89 @@
 > ملف مولَّد آليًا من بيانات مكتبة عز. **متعدّلش بالإيد**: عدّل المصدر وشغّل
 > `python3 tools/gen_prompts_library.py`. الملف ده للنقل لكلود/أدوات التصميم.
 
-**المحتوى:** ١٤ برومبت — ١٢ قالب برومبت من مكتبة القوالب، و٢ برومبت من
-سجلات الفهرس. النص كامل بلا قص.
+**المحتوى:** ١٧ برومبت — ٣ برومبت صور منشورات (مجرَّبة على شات جي بي تي)،
+و١٢ قالب برومبت من مكتبة القوالب، و٢ برومبت من سجلات الفهرس. النص كامل بلا قص.
 
 **المصادر:** `data/prompt_templates.json` (وصلت من محمد ٣١ ديسمبر ٢٠٢٦) +
 سجلات الفهرس اللي فيها حقل برومبت.
 
 ---
+
+## برومبتات صور المنشورات (مجرَّبة على شات جي بي تي)
+
+> قوالب برومبت صور منشورات المكتبة — مجرَّبة فعليًا على شات جي بي تي (خطة مجانية) ٢ يناير ٢٠٢٧. كل برومبت بيرجّع بورتريه ١١٢٢×١٤٠٢ → تتصغّر ١٠٨٠×١٣٥٠ → لوجو overlay ٩٦px يمين تحت بهامش ٥٢px. سقف الخطة المجانية ٤ صور/يوم.
+
+**القواعد المشتركة (تتحط في آخر أي برومبت):**
+
+```text
+RULES: render ONLY the Arabic strings listed below, right-to-left, fully connected letters, correct dots and hamzas, no broken or mirrored glyphs, no gibberish, no extra words, no numbers; all text legible when the image is viewed small; no watermark; no English words except the Latin letters in quoted terms; do not stylize letters into shapes.
+STYLE: deep navy background (#0E2444) with a subtle gold geometric pattern (#C8A45C), thin gold border frame inset 40px, wide safe margins, premium minimal, high contrast, nothing decorative behind the text.
+```
+
+**قاعدة الأرقام: أي رقم في بداية سطر عربي بيتولد في آخر السطر بدل أوله. الحل: اكتب الرقم بالحروف («ثلاث أدوات» مش «3 أدوات»)، أو حُطّه في سطر لوحده.**
+
+### ص١. قالب «ثلاث أدوات / ثلاث نقاط»
+
+**الهدف:** منشور يشرح ٣ أدوات أو ٣ نقاط — الأفضل للقراءة على الموبايل.
+**المقاسات:** 1080×1350 (من 1122×1402)
+**المتغيرات:** العنوان · البند الأول · البند الثاني · البند الثالث · السطر السفلي
+**التجربة:** نجح (chatgpt (free)) — النص العربي طلع سليم حرف بحرف (صورة منشور ٢٠:٠٠)
+
+```text
+Create a premium Arabic social media post image, portrait 1080x1350, for a free Arabic digital library — announcing three tools that work inside the browser.
+LAYOUT: a large rounded card in the centre that looks like a clean web browser window (thin gold outline, three small dots at its top-left corner, empty window chrome). The headline sits above the card in white. Inside the card, three separate rows separated by thin gold lines; each row starts with a small gold outline icon (an image, a QR-code square, a document) and carries ONE Arabic label in white:
+  row 1: «{row1}»
+  row 2: «{row2}»
+  row 3: «{row3}»
+The small white line sits at the bottom under the card.
+HEADLINE (white, large, bold Arabic sans-serif, centered above the card): «{headline}»
+BOTTOM LINE (white, small, centered): «{bottom}»
+RULES: render ONLY the Arabic strings listed below, right-to-left, fully connected letters, correct dots and hamzas, no broken or mirrored glyphs, no gibberish, no extra words, no numbers; all text legible when the image is viewed small; no watermark; no English words except the Latin letters in quoted terms; do not stylize letters into shapes.
+STYLE: deep navy background (#0E2444) with a subtle gold geometric pattern (#C8A45C), thin gold border frame inset 40px, wide safe margins, premium minimal, high contrast, nothing decorative behind the text.
+```
+
+### ص٢. قالب «إعلان بسيط» (أيقونة + عنوان + سطر ذهبي)
+
+**الهدف:** منشور إعلاني بسيط لأداة أو تغريدة واحدة، بأيقونة خطية واحدة.
+**المقاسات:** 1080×1350 (من 1122×1402)
+**المتغيرات:** وصف الأيقونة · العنوان · السطر الذهبي · السطر السفلي
+**التجربة:** نجح (chatgpt (free)) — الأصل الدائم evergreen-library-cover اتعمل بالقالب ده
+
+```text
+Create a premium Arabic social media post image, portrait 1080x1350, for a free Arabic digital library.
+LAYOUT: centered composition; a single simple gold line-art icon at the top ({icon}); headline below it; a gold line under the headline; a thin gold divider; the small line at the bottom.
+HEADLINE (white, large, bold Arabic sans-serif, centered): «{headline}»
+GOLD LINE (medium, centered): «{gold}»
+BOTTOM LINE (white, small, centered): «{bottom}»
+RULES: render ONLY the Arabic strings listed below, right-to-left, fully connected letters, correct dots and hamzas, no broken or mirrored glyphs, no gibberish, no extra words, no numbers; all text legible when the image is viewed small; no watermark; no English words except the Latin letters in quoted terms; do not stylize letters into shapes.
+STYLE: deep navy background (#0E2444) with a subtle gold geometric pattern (#C8A45C), thin gold border frame inset 40px, wide safe margins, premium minimal, high contrast, nothing decorative behind the text.
+```
+
+### ص٣. قالب «إحصائية» (رقم كبير)
+
+**الهدف:** منشور إحصائية: رقم واحد كبير + شرح قصير. يحتاج حذر مع الأرقام.
+**المقاسات:** 1080×1350 (من 1122×1402)
+**المتغيرات:** الرقم في سطر لوحده · الشرح تحت الرقم · السطر السفلي
+**التجربة:** نجح بشرط (chatgpt (free)) — لازم الرقم في سطر لوحده — أي رقم جوّه جملة عربية بيتولد في آخرها
+
+```text
+Create a premium Arabic social media post image, portrait 1080x1350, for a free Arabic digital library.
+LAYOUT: one very large gold number in the middle of the image, a white label under it, and the small line at the bottom.
+NUMBER: put the number alone on its own line, never inside an Arabic sentence.
+NUMBER: «{number}»
+LABEL (white, centered, below the number): «{label}»
+BOTTOM LINE (white, small, centered): «{bottom}»
+RULES: render ONLY the Arabic strings listed below, right-to-left, fully connected letters, correct dots and hamzas, no broken or mirrored glyphs, no gibberish, no extra words, no numbers; all text legible when the image is viewed small; no watermark; no English words except the Latin letters in quoted terms; do not stylize letters into shapes.
+STYLE: deep navy background (#0E2444) with a subtle gold geometric pattern (#C8A45C), thin gold border frame inset 40px, wide safe margins, premium minimal, high contrast, nothing decorative behind the text.
+```
+
+### نصوص جاهزة (استبدل المحتوى)
+
+- **غلاف دائم — مكتبة عز** (قالب simple-ad): «مكتبة عز للذكاء الاصطناعي» · «أكثر من 1,500 سجل في الفهرس الشامل» · «مجانية بالكامل وبدون تسجيل» → `assets/social/evergreen-library-cover.jpg`
+- **حلقة أدوات المتصفح** (قالب three-tools): «ثلاث أدوات في المتصفح» · «ضغط الصور» · «رمز QR» · «دمج وتقسيم PDF» · «من غير حساب ولا تسجيل · مكتبة عز للذكاء الاصطناعي» → `assets/social/2027-01-02-20.jpg`
+- **أداة اليوم** (قالب simple-ad): «أداة اليوم: <اسم الأداة>» · «<فايدة واحدة بسطر>» · «مجانية · مكتبة عز للذكاء الاصطناعي»
+
+**مراجعة إلزامية قبل أي استخدام: اقرأ الصورة على دقتها الكاملة حرف بحرف — حروف متصلة · نقط وهمزات · مفيش حرف مقطوع/مقلوب/طلاسم · RTL · الأرقام في مكانها · مقروء على المقاس الصغير. أي خطأ = توليد من جديد، ومتنشرش.**
 
 ## قوالب برومبت (مكتبة القوالب)
 

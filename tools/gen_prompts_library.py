@@ -21,6 +21,7 @@ import sys
 
 OUT = 'docs/PROMPTS-LIBRARY.md'
 TPL = 'data/prompt_templates.json'
+IMG = 'data/prompt_image_templates.json'
 CATALOG = 'catalog/data/catalog.json'
 
 HEAD = """# مكتبة البرومبتات — النص الكامل
@@ -28,8 +29,8 @@ HEAD = """# مكتبة البرومبتات — النص الكامل
 > ملف مولَّد آليًا من بيانات مكتبة عز. **متعدّلش بالإيد**: عدّل المصدر وشغّل
 > `python3 tools/gen_prompts_library.py`. الملف ده للنقل لكلود/أدوات التصميم.
 
-**المحتوى:** {n} برومبت — {nt} قالب برومبت من مكتبة القوالب، و{nr} برومبت من
-سجلات الفهرس. النص كامل بلا قص.
+**المحتوى:** {n} برومبت — {ni} برومبت صور منشورات (مجرَّبة على شات جي بي تي)،
+و{nt} قالب برومبت من مكتبة القوالب، و{nr} برومبت من سجلات الفهرس. النص كامل بلا قص.
 
 **المصادر:** `data/prompt_templates.json` (وصلت من محمد ٣١ ديسمبر ٢٠٢٦) +
 سجلات الفهرس اللي فيها حقل برومبت.
@@ -68,8 +69,44 @@ def build(root):
 
     def ar(x):
         return str(x).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
-    out = [HEAD.format(n=ar(len(templates) + len(records)), nt=ar(len(templates)),
-                       nr=ar(len(records)))]
+    img = load(os.path.join(root, IMG), {})
+    img_items = [i for i in (img.get('items') or []) if (i.get('prompt') or '').strip()]
+    out = [HEAD.format(n=ar(len(templates) + len(records) + len(img_items)),
+                       ni=ar(len(img_items)), nt=ar(len(templates)), nr=ar(len(records)))]
+    if img_items:
+        out.append('## برومبتات صور المنشورات (مجرَّبة على شات جي بي تي)\n')
+        if img.get('note'):
+            out.append('> %s\n' % img['note'])
+        if img.get('common_rules'):
+            out.append('**القواعد المشتركة (تتحط في آخر أي برومبت):**\n')
+            out.append('```text\n%s\n```\n' % img['common_rules'])
+        if img.get('numbers_rule'):
+            out.append('**%s**\n' % img['numbers_rule'])
+        for i, it in enumerate(img_items, 1):
+            t = it.get('tested') or {}
+            head = '### ص%s. %s' % (ar(i), it.get('title') or '')
+            meta = []
+            if it.get('goal'):
+                meta.append('**الهدف:** %s' % it['goal'])
+            if it.get('sizes'):
+                meta.append('**المقاسات:** %s' % ' · '.join(it['sizes']))
+            if it.get('vars'):
+                meta.append('**المتغيرات:** %s' % ' · '.join(it['vars'].values()))
+            if t:
+                meta.append('**التجربة:** %s (%s) — %s' % (t.get('result', ''), t.get('on', ''), t.get('note', '')))
+            out.append(head + '\n')
+            if meta:
+                out.append('\n'.join(meta) + '\n')
+            out.append('```text\n%s\n```\n' % it['prompt'].strip())
+        if img.get('presets'):
+            out.append('### نصوص جاهزة (استبدل المحتوى)\n')
+            for pr in img['presets']:
+                lines = ' · '.join('«%s»' % v for v in (pr.get('lines') or {}).values())
+                f = (' → `%s`' % pr['file']) if pr.get('file') else ''
+                out.append('- **%s** (قالب %s): %s%s' % (pr.get('title'), pr.get('template'), lines, f))
+            out.append('')
+        if img.get('review_rule'):
+            out.append('**%s**\n' % img['review_rule'])
     if templates:
         out.append('## قوالب برومبت (مكتبة القوالب)\n')
         for i, (title, body, _) in enumerate(templates, 1):
@@ -112,8 +149,7 @@ def main(argv):
         return 0
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     io.open(path, 'w', encoding='utf-8').write(text)
-    print('كتبت %s (%d بايت · %d برومبت)' % (OUT, len(text.encode('utf-8')),
-                                              text.count('```text')))
+    print('كتبت %s (%d بايت)' % (OUT, len(text.encode('utf-8'))))
     return 0
 
 
