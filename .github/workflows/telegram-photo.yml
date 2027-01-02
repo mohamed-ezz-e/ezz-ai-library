@@ -1,0 +1,44 @@
+name: Telegram photo card
+
+# بوست كاردة واحدة على القناة: صورة + كابشن قصير (media/section-*.caption.txt).
+# يدوي بالكامل (workflow_dispatch) — مابيلمسش طابور المنشورات ولا جدول الفيديو،
+# وبيشارك نفس مجموعة الـconcurrency عشان مايتزاحمش مع النشر المجدول.
+
+on:
+  workflow_dispatch:
+    inputs:
+      card:
+        description: 'الكاردة: languages أو ai'
+        required: true
+        default: 'languages'
+      dry_run:
+        description: 'تجربة بدون إرسال'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: post-queue
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: انشر الكاردة
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@Ezz_library' }}
+          CARD: ${{ inputs.card }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args="--card $CARD"
+          if [ "${DRY:-false}" = "true" ]; then args="$args --dry-run"; fi
+          python3 tools/telegram_card.py $args
