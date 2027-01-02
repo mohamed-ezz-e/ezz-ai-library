@@ -61,6 +61,66 @@
   /* (١ يناير ٢٠٢٧) صورة البوت الرسمية بدل أيقونة الروبوت المرسومة. */
   btn.innerHTML = '<img src="/img/bot-avatar-192.png" alt="" width="56" height="56" decoding="async">';
 
+  /* (٢ يناير ٢٠٢٧، محمد) الزر يتحرّك بالسحب لأي مكان، ويفضل ثابت مع التمرير،
+     ومكانه يتحفظ. مكانه ومكان زرار التثبيت من نفس المتغيّرين (--ezzbot-x/y)
+     عشان يفضلوا جنب بعض لو اتحرك. */
+  var POS_KEY = 'ezzbot-pos';
+  var root = document.documentElement;
+  function btnSize() { var r = btn.getBoundingClientRect(); return { w: r.width || 56, h: r.height || 56 }; }
+  function clampPos(right, bottom) {
+    var s = btnSize();
+    var maxR = Math.max(8, window.innerWidth - s.w - 8);
+    var maxB = Math.max(8, window.innerHeight - s.h - 8);
+    return { r: Math.min(Math.max(8, right), maxR), b: Math.min(Math.max(8, bottom), maxB) };
+  }
+  function applyPos(p) {
+    root.style.setProperty('--ezzbot-x', p.r + 'px');
+    root.style.setProperty('--ezzbot-y', p.b + 'px');
+  }
+  function savedPos() {
+    try { var v = JSON.parse(localStorage.getItem(POS_KEY) || 'null'); return v && typeof v.r === 'number' ? v : null; }
+    catch (e) { return null; }
+  }
+  function wireDrag() {
+    var startX = 0, startY = 0, origR = 0, origB = 0, dragging = false, moved = false;
+    btn.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      var cs = getComputedStyle(btn);
+      origR = parseFloat(cs.right) || 0;
+      origB = parseFloat(cs.bottom) || 0;
+      startX = e.clientX; startY = e.clientY; dragging = true; moved = false;
+      if (btn.setPointerCapture) { try { btn.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    btn.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX, dy = e.clientY - startY;
+      if (!moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+      moved = true;
+      applyPos(clampPos(origR - dx, origB - dy));
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      if (!moved) return;
+      var cs = getComputedStyle(btn);
+      var p = clampPos(parseFloat(cs.right) || 0, parseFloat(cs.bottom) || 0);
+      applyPos(p);
+      try { localStorage.setItem(POS_KEY, JSON.stringify(p)); } catch (err) {}
+    }
+    btn.addEventListener('pointerup', endDrag);
+    btn.addEventListener('pointercancel', endDrag);
+    // سحب مش كليك: لو الزر اتحرك، الفتح مايحصلش
+    btn.addEventListener('click', function (e) {
+      if (moved) { e.stopImmediatePropagation(); e.preventDefault(); moved = false; }
+    }, true);
+    window.addEventListener('resize', function () {
+      var p = savedPos();
+      if (p) applyPos(clampPos(p.r, p.b));
+    });
+    var p0 = savedPos();
+    if (p0) applyPos(clampPos(p0.r, p0.b));
+  }
+
   var panel = document.createElement('section');
   panel.className = 'ezzbot';
   panel.hidden = true;
@@ -191,6 +251,7 @@
     form.addEventListener('submit', function (e) { e.preventDefault(); ask(q.value); });
     panel.querySelector('.ezzbot-x').addEventListener('click', close);
     btn.addEventListener('click', open);
+    wireDrag();
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !panel.hidden) close();
     });

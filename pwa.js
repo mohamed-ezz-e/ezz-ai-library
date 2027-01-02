@@ -58,18 +58,20 @@
     var s = document.createElement('style');
     s.id = 'ezz-pwa-css';
     s.textContent =
-      // الشريط: رفيع، ثابت تحت، وبيظهر بعد أول شاشة بس
-      '.ezz-pwa{position:fixed;inset-inline:8px;bottom:8px;z-index:9998;max-width:560px;margin:auto;' +
-      'background:#0A1A33;color:#fff;border:1px solid rgba(200,164,92,.55);border-radius:10px;' +
-      'padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;' +
-      'font-family:inherit;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(10,26,51,.3)}' +
-      '.ezz-pwa .ezz-pwa-txt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}' +
-      '.ezz-pwa button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:4px 10px;cursor:pointer;' +
-      'min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}' +
-      '.ezz-pwa .ezz-yes{background:#C8A45C;color:#0A1A33}' +
-      '.ezz-pwa .ezz-no{background:transparent;color:#C8A45C;border:1px solid rgba(200,164,92,.5)}' +
-      '.ezz-pwa small{display:none}' +
-      // مدخل التثبيت
+      // (٢ يناير ٢٠٢٧، محمد) التثبيت بقى علامة عائمة زي الأول، جنب زرار البوت
+      // ومربوط بنفس متغيّرين مكانه (--ezzbot-x/y) — لو البوت اتحرك، التثبيت يتحرك معاه.
+      '.ezz-install-fab{position:fixed;z-index:9998;width:48px;height:48px;border-radius:50%;' +
+      'border:1px solid rgba(200,164,92,.65);background:#0A1A33;color:#C8A45C;cursor:pointer;' +
+      'display:flex;align-items:center;justify-content:center;padding:0;' +
+      'box-shadow:0 8px 20px rgba(10,26,51,.42);' +
+      'right:calc(var(--ezzbot-x,16px) + 64px);bottom:var(--ezzbot-y,24px)}' +
+      '.ezz-install-fab svg{width:22px;height:22px;display:block}' +
+      '.ezz-install-fab:focus-visible{outline:3px solid #C8A45C;outline-offset:3px}' +
+      '.ezz-pwa-tip{position:fixed;z-index:9998;max-width:260px;padding:10px 12px;border-radius:10px;' +
+      'background:#0A1A33;color:#fff;border:1px solid rgba(200,164,92,.55);font-size:13px;line-height:1.6;' +
+      'box-shadow:0 10px 24px rgba(10,26,51,.45);right:calc(var(--ezzbot-x,16px) + 64px);' +
+      'bottom:calc(var(--ezzbot-y,24px) + 56px)}' +
+      '.ezz-pwa-tip b{color:#C8A45C}' +
       '.ezz-install-btn{font:inherit;font-weight:700;cursor:pointer;background:#C8A45C;color:#0A1A33;' +
       'border:0;border-radius:10px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;gap:6px}' +
       '.ezz-install-li{display:none}' +
@@ -125,58 +127,46 @@
     for (var i = 0; i < els.length; i++) remove(els[i].parentNode && els[i].parentNode.className === 'ezz-install-li' ? els[i].parentNode : els[i]);
   }
 
-  // الشريط الرفيع: بيظهر بعد أول شاشة كاملة، وبيحجز مساحته تحت عشان مايغطيش آخر المحتوى
+  // (٢ يناير ٢٠٢٧، محمد) علامة التثبيت العائمة: دايرة جنب زرار البوت، ثابتة مع
+  // التمرير، وبتفتح فقاعة إرشاد بدل الشريط اللي كان تحت.
+  var fab = null;
+  var tip = null;
+  var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>';
+
+  function dropTip() { remove(tip); tip = null; }
+
+  function showTip(html) {
+    dropTip();
+    tip = document.createElement('div');
+    tip.className = 'ezz-pwa-tip';
+    tip.setAttribute('role', 'status');
+    tip.innerHTML = html;
+    document.body.appendChild(tip);
+    setTimeout(dropTip, 9000);
+  }
+
   function showStrip(force) {
-    if (strip && strip.parentNode) { strip.style.display = 'flex'; return; }
+    if (fab && fab.parentNode) { fab.style.display = 'flex'; return; }
     css();
-    strip = document.createElement('div');
-    strip.className = 'ezz-pwa';
-    strip.setAttribute('role', 'region');
-    strip.setAttribute('aria-label', 'تثبيت تطبيق مكتبة عز');
-    strip.innerHTML =
-      '<span class="ezz-pwa-txt">' + (isIOS ? 'ثبّت المكتبة على الآيفون' : 'ثبّت المكتبة على جهازك') + '</span>' +
-      '<button class="ezz-yes" type="button">' + (isIOS ? 'إزاي؟' : 'ثبّت') + '</button>' +
-      '<button class="ezz-no" type="button">مش دلوقتي</button>';
-    var yes = strip.querySelector('.ezz-yes');
-    var no = strip.querySelector('.ezz-no');
-    yes.addEventListener('click', function () {
-      if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; remove(strip); }); return; }
-      if (isIOS) {
-        strip.innerHTML = '<span class="ezz-pwa-txt">زرار المشاركة ← «إضافة إلى الشاشة الرئيسية» ← «إضافة»</span>' +
-                          '<button class="ezz-no" type="button">تمام</button>';
-        strip.querySelector('.ezz-no').addEventListener('click', function () { remember(KEY_IOS); remove(strip); });
+    fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'ezz-install-fab';
+    fab.setAttribute('aria-label', 'ثبّت المكتبة');
+    fab.title = 'ثبّت المكتبة';
+    fab.innerHTML = ICON;
+    fab.addEventListener('click', function () {
+      if (deferred) {
+        deferred.prompt();
+        deferred.userChoice.then(function () { deferred = null; dropEntry(); remove(fab); });
         return;
       }
-      strip.innerHTML = '<span class="ezz-pwa-txt">من قائمة المتصفح: «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</span>' +
-                        '<button class="ezz-no" type="button">تمام</button>';
-      strip.querySelector('.ezz-no').addEventListener('click', function () { remove(strip); });
+      showTip(isIOS
+        ? '<b>ثبّت المكتبة على الآيفون</b><br>زرار المشاركة ← «إضافة إلى الشاشة الرئيسية» ← «إضافة»'
+        : '<b>ثبّت المكتبة</b><br>من قائمة المتصفح: «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
     });
-    no.addEventListener('click', function () { remember(KEY_HIDE); remove(strip); });
-    strip.style.display = 'none';
-    document.body.appendChild(strip);
-    // مساحة محجوزة تحت = الشريط مايغطيش آخر المحتوى
-    var reserve = function () {
-      var shown = strip && strip.parentNode && strip.style.display !== 'none';
-      // (١ يناير ٢٠٢٧، main) ارتفاع الشريط بيتنشر للـCSS عشان زرار البوت يقعد
-      // فوقه بدل ما يختفي وراه.
-      document.documentElement.style.setProperty('--pwa-h', shown ? Math.round(strip.getBoundingClientRect().height) + 'px' : '0px');
-      document.body.style.paddingBottom = shown
-        ? (strip.getBoundingClientRect().height + 20) + 'px' : '';
-    };
-    window.addEventListener('resize', reserve);
-    strip._reserve = reserve;
-    if (force) { strip.style.display = 'flex'; reserve(); return; }
-    function check() {
-      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      if (y > (window.innerHeight || 700)) {
-        strip.style.display = 'flex';
-        reserve();
-        window.removeEventListener('scroll', check);
-      }
-    }
-    window.addEventListener('scroll', check, {passive: true});
-    check();
+    document.body.appendChild(fab);
   }
+
 
   // 2) أندرويد / كروم / إيدج — المتصفح بيقول إن التثبيت متاح
   window.addEventListener('beforeinstallprompt', function (e) {

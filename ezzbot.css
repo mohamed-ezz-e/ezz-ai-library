@@ -56,3 +56,8 @@
 body[data-lib-shell]{padding-bottom:88px}
 @media(max-width:480px){body[data-lib-shell]{padding-bottom:155.2px}}
 .libresult-tags{display:block;margin-top:4px;font-size:var(--fs-12);font-weight:700;color:var(--c-gold-600,var(--c-gold-600))}
+
+/* (٢ يناير ٢٠٢٧، محمد) الزر عائم وثابت مع التمرير، وموضعه من متغيّرين بيتحكّم
+   فيهم السحب (ezzbot.js) — وزرار التثبيت بيقرا نفس المتغيّرين عشان يفضل جنبه. */
+.ezzbot-btn{inset-inline-end:auto;left:auto;top:auto;
+  right:var(--ezzbot-x,16px);bottom:var(--ezzbot-y,24px)}
