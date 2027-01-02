@@ -48469,7 +48469,14 @@
    "evidence_excerpt": "Where the world charts, chats, and trades markets. We're a supercharged super-charting platform and social network for traders and investors. Free to sign up.",
    "evidence_url": "https://www.tradingview.com/",
    "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
+   "evidence_excerpt_date": "2027-01-02",
+   "warnings": [
+    {
+     "type": "not_advice",
+     "text_ar": "الرسوم البيانية للقراءة فقط وليست توصية استثمارية، والأسعار قد تكون متأخرة حسب الباقة."
+    }
+   ],
+   "source_verified_at": "2027-01-02T14:31:00+02:00"
   },
   {
    "sec": "FIN",
@@ -86531,7 +86538,14 @@
    "cost_cap": "unstated",
    "evidence_url": "https://web.archive.org/web/20261223185255/https://data.worldbank.org/",
    "evidence_date": "2026-12-23",
-   "evidence_status": "200"
+   "evidence_status": "200",
+   "warnings": [
+    {
+     "type": "estimate",
+     "text_ar": "بعض المؤشرات (زي البطالة) تقديرات نموذجية لمنظمة العمل الدولية، ولازم تتكتب مع الرقم مش في الهامش."
+    }
+   ],
+   "source_verified_at": "2027-01-02T14:31:00+02:00"
   },
   {
    "sec": "STAT",
@@ -88791,7 +88805,14 @@
    "cost_cap": "unstated",
    "evidence_url": "https://web.archive.org/web/20261222221308/https://ilostat.ilo.org/data/",
    "evidence_date": "2026-12-22",
-   "evidence_status": "200"
+   "evidence_status": "200",
+   "warnings": [
+    {
+     "type": "estimate",
+     "text_ar": "أرقام البطالة والتشغيل هنا تقديرات نموذجية لمنظمة العمل الدولية، مش إحصاء رسمي للدولة."
+    }
+   ],
+   "source_verified_at": "2027-01-02T14:31:00+02:00"
   },
   {
    "sec": "STAT",
@@ -123921,7 +123942,18 @@
    "evidence_url": "https://www.openstreetmap.org/",
    "evidence_by": "fetch-script",
    "evidence_excerpt_date": "2027-01-02",
-   "cost_cap": "unstated"
+   "cost_cap": "unstated",
+   "warnings": [
+    {
+     "type": "usage_limit",
+     "text_ar": "خدمة البحث بالعناوين (Nominatim) عليها سقف: طلب واحد في الثانية وسقف يومي — للاستخدام الكثيف استضف نسختك."
+    },
+    {
+     "type": "license_restriction",
+     "text_ar": "البيانات تحت رخصة ODbL: أي استخدام لازم يذكر المصدر «© مساهمو OpenStreetMap»."
+    }
+   ],
+   "source_verified_at": "2027-01-02T14:32:00+02:00"
   },
   {
    "sec": "DATA",
@@ -138873,6 +138905,13 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
+   "warnings": [
+    {
+     "type": "license_restriction",
+     "text_ar": "مجاني للاستخدام غير التجاري فقط — الاستخدام التجاري يحتاج ترخيص منفصل."
+    }
+   ],
+   "source_verified_at": "2027-01-02T14:31:00+02:00",
    "ev_class": "no-evidence",
    "ev_reason": "مفيش evidence_excerpt"
   },

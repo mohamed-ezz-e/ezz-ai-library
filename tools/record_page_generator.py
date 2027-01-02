@@ -132,7 +132,10 @@ header.top{border-bottom:1px solid rgba(200,164,92,.25);padding:16px 0;margin-bo
 .brand span.sub{color:#9FB0C7;font-weight:400;font-size:14px}
 nav.crumb{font-size:14px;color:#9FB0C7;margin-bottom:18px}nav.crumb a{color:#9FB0C7;text-decoration:none}nav.crumb a:hover{color:#C8A45C}
 h1{font-size:30px;line-height:1.5;margin:6px 0 10px}.en{color:#9FB0C7;font-size:15px;margin-bottom:18px}
-.rights-banner{background:rgba(201,162,39,.14);border:1px solid var(--gold2x);border-radius:12px;padding:12px 14px;margin:14px 0;display:flex;flex-direction:column;gap:6px;font-weight:700}.rights-banner span{font-weight:500;font-size:14px;opacity:.85}@media (prefers-color-scheme:dark){.rights-banner{background:rgba(201,162,39,.18)}}.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.rights-banner{background:rgba(201,162,39,.14);border:1px solid var(--gold2x);border-radius:12px;padding:12px 14px;margin:14px 0;display:flex;flex-direction:column;gap:6px;font-weight:700}.rights-banner span{font-weight:500;font-size:14px;opacity:.85}@media (prefers-color-scheme:dark){.rights-banner{background:rgba(201,162,39,.18)}}.warn-block{margin:14px 0;padding:12px 14px;border-radius:12px;background:rgba(201,162,39,.10);border:1px solid var(--hairline2)}
+.warn-block h2{font-size:15px;margin:0 0 8px}
+.warn-block ul{margin:0;padding-inline-start:18px;font-size:14px;line-height:1.8}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
 .badge{background:#0E2444;border:1px solid rgba(200,164,92,.35);border-radius:999px;padding:6px 14px;font-size:14px}
 .badge.free{border-color:#C8A45C;color:#C8A45C}.badge.warn{border-color:#E0B33A;color:#E0B33A}.badge.bad{border-color:#D9534F;color:#D9534F}
 .desc{background:#0E2444;border-radius:14px;padding:20px;margin-bottom:22px;font-size:18px}
@@ -523,6 +526,14 @@ def page(rid, v, sec_ar, sec_slug, related):
                    '</div>' % (esc(str(v['license']).strip()),
                                (' متأكد على %s من %s.' % (ar(_n_v), ar(_n_all)))
                                if _n_all else ''))
+    # (٢ يناير ٢٠٢٧، main) تحذيرات الاستخدام: شارة على البطاقة، والنص كامل هنا.
+    _warns = [w for w in (v.get('warnings') or []) if isinstance(w, dict) and w.get('text_ar')]
+    warnblock = ''
+    if _warns:
+        warnblock = ('<section class="warn-block" aria-label="تحذيرات الاستخدام">'
+                     '<h2>قبل ما تستخدمه</h2><ul>'
+                     + ''.join('<li>%s</li>' % esc(w['text_ar']) for w in _warns)
+                     + '</ul></section>')
     _share_txt = esc(name) + ' — مكتبة عز للذكاء الاصطناعي'
     _share_msg = _share_txt + '\n' + canonical
     _wa = 'https://wa.me/?text=' + quote(_share_msg)
@@ -604,6 +615,7 @@ def page(rid, v, sec_ar, sec_slug, related):
 <div class="badges">{''.join(badges)}</div>
 {f'<div class="desc">{esc(desc)}</div>' if desc else ''}
 {_rights}
+{warnblock}
 <dl class="facts">{facts}</dl>
 {cta}
 {evblock}
