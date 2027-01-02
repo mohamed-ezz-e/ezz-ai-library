@@ -54,7 +54,7 @@ def main(root):
     cat.update({"desc": DESC, "cost": "free", "cost_ar": "مجاني",
                 "terms": "الوصول مجاني · الرخصة مختلطة لكل كتاب · الاستخدام التجاري مش مضمون",
                 "license": "mixed", "source_url": "https://libretexts.org/",
-                "checked": D, "tier": "verified", "tier_ar": "متحقق في المكتبة", "status3": "works",
+                "checked": D, "tier": "link-ok", "tier_ar": "رابط شغال", "status3": "works",
                 "notes": ("من الموقع ٢٨ ديسمبر ٢٠٢٦: 4000+ Textbooks، 320K+ Homework Questions، "
                           "Open Education Without the Profit. والرخصة لكل كتاب على حدة، فمسجلة mixed "
                           "والوصف بيفرّق بين الوصول والاستخدام.")})

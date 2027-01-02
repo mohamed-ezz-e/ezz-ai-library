@@ -220,7 +220,7 @@ def main(root):
         # لكن الاسم في الداتا كان واحد — فالسطرين دول بيفصلوا المعنيين صريح.
         "verified_meaning_ar": ("«متحقق» في stats = تصنيف الدليل real بس: مقتطف غير فاضي + رابط أعمق "
                                "من جذر النطاق + الأرقام متطابقة. مش حالة الرابط، ومش حقل tier."),
-        "link_tier_verified": tiers.get('verified', 0),
+        "link_tier_verified": tiers.get('link-ok', 0),
         "link_tier_basis_ar": ("حقل tier في السجل = حالة الرابط (شغال/متحقق آليًا) — مقياس تاني خالص، "
                                "وممنوع يتجمع مع verified. اللي بيظهر للزائر منه لابل «رابط شغال»."),
         "review_math_ar": ("link_review (%d) بيتعدّ على السجلات اللي ليها رابط خارجي (%d) · review_badges (%d) "

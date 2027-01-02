@@ -52,7 +52,7 @@ var ROOT = document.body.getAttribute('data-root') || '.';
   // (١ يناير ٢٠٢٧، main) التير `verified` معناه إن الرابط بيفتح — مش إن حد راجع
   // السجل. الاسم القديم «متحقق» كان بيوعد بأكتر من اللي في البيانات، و«متحقق»
   // بقى للسجل اللي عنده رابط دليل + مقتطف + تاريخ فحص (ev_class = real).
-  var TIER = {verified:'رابط شغال', 'legal-library':'نص كامل', checked:'رابط مفحوص'};
+  var TIER = {'link-ok':'رابط شغال', verified:'رابط شغال', 'legal-library':'نص كامل', checked:'رابط مفحوص'};
   var STATUS = {live:{t:'متاح',c:'pill-live'}, partial:{t:'روابط مفحوصة فقط',c:'pill-partial'}, empty:{t:'قيد التعبئة',c:'pill-empty'}};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}

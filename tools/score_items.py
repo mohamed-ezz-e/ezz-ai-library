@@ -83,7 +83,9 @@ def score_record(rec):
     eu, ee = _txt(rec, 'evidence_url'), _txt(rec, 'evidence_excerpt')
     ev = 12 if (eu and ee) else 6 if eu else 0
     tier = _txt(rec, 'tier')
-    tier_pts = 6 if tier == 'verified' else 3 if tier in ('checked', 'legal-library') else 0
+    # (٢ يناير ٢٠٢٧، main) 'verified' هنا معناها حالة الرابط، مش تصنيف الدليل —
+    # فالقيمة اتسمّت 'link-ok' عشان الكلمة مايبقاش ليها معنيين.
+    tier_pts = 6 if tier == 'link-ok' else 3 if tier in ('checked', 'legal-library') else 0
     if auth is None:
         reasons.append('الموثوقية: نوع الجهة غير مسجّل')
         parts['reliability'] = {'earned': 0, 'weight': WEIGHTS['reliability'], 'state': 'missing'}
@@ -189,7 +191,7 @@ def selftest():
     global TODAY
     TODAY = datetime.date(2026, 12, 31)
     full = {'type': 'جهة حكومية', 'evidence_url': 'https://a.test/x', 'evidence_excerpt': 'نص',
-            'tier': 'verified', 'desc': 'x' * 130, 'tags': ['a', 'b', 'c'], 'license_note': 'ن',
+            'tier': 'link-ok', 'desc': 'x' * 130, 'tags': ['a', 'b', 'c'], 'license_note': 'ن',
             'name': 'n', 'url': 'https://a.test/', 'sub': 's', 'country_ar': 'مصر',
             'lang_ar': 'عربي', 'cost_state': 'A', 'license': 'CC BY', 'status3': 'works'}
     total, grade, parts, reasons = score_record(full)
