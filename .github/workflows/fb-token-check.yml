@@ -1,0 +1,52 @@
+name: FB token check
+
+# (٣١ ديسمبر ٢٠٢٦) النشر على فيسبوك دلوقتي بيحصل بـZap خارجي بيقرا
+# facebook-feed.xml. التوكن FB_PAGE_TOKEN موجود في الأسرار ومحدش بيقراه،
+# والصفحة واقفة من ٢٥ ديسمبر. الخطوة دي بتجاوب سؤال واحد بس: التوكن حي ولا ميت؟
+# نداء واحد على Graph API، وبنطبع كود الـHTTP وكود الخطأ فقط — ممنوع نطبع
+# التوكن أو أي جزء منه.
+on:
+  workflow_dispatch:
+  # (١ يناير ٢٠٢٧) مفيش توكن API عند وكيل البناء ليتشغّل workflow_dispatch،
+  # فبقى ينطلق بدفع ملف العلم ده — نفس الفحص، وطريقة واحدة نقدر نجرّبها.
+  push:
+    paths:
+      - 'data/fb-check-trigger.txt'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # (٢ يناير ٢٠٢٧، main) بوابة الصفحة الرسمية: التوكن ممكن يكون حي وبرضه
+      # بيشوف الصفحة القديمة بس — وده اللي حصل (البوست نزل على ١٤٧٨…). الفحص
+      # ده بيسأل سؤال مختلف: هل الصفحة الرسمية ٦١٥٩٨٤٠٣٥٣٩١٥٠ في حساباته؟
+      # المرجع `data/fb_page.json` (إعداد مستودع، مش سر).
+      - name: هل التوكن شايف الصفحة الرسمية؟
+        if: always()
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 tools/fb_publish.py --check-page
+      - name: Ask Graph API who this token is
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          if [ -z "$FB_PAGE_TOKEN" ]; then
+            echo "::error::FB_PAGE_TOKEN مش موجود في أسرار المستودع."
+            exit 1
+          fi
+          code=$(curl -s -o /tmp/me.json -w '%{http_code}' --max-time 30 \
+            "https://graph.facebook.com/v21.0/me?fields=id,name&access_token=${FB_PAGE_TOKEN}")
+          echo "http status: ${code}"
+          echo "response fields: $(jq -r 'if type=="object" then (keys|join(",")) else "not-json" end' /tmp/me.json 2>/dev/null)"
+          err=$(jq -r '.error.code // empty' /tmp/me.json 2>/dev/null)
+          if [ "${code}" = "200" ] && jq -e 'has("id")' /tmp/me.json >/dev/null 2>&1; then
+            echo "::notice::التوكن شغال — Graph API رجّع 200 وفيه id. الخطوة الجاية: ناشر أصلي يقرا facebook-feed.xml."
+            exit 0
+          fi
+          echo "::error::التوكن مش شغال: http ${code} · error code ${err:-none}. متعملش أي نشر وبلّغ main بالكود بس."
+          exit 1
