@@ -109,9 +109,17 @@ jobs:
       # بيمنع نشر الإصلاح اللي هو نفسه بيصلح العيب).
       - name: تحقق بعد النشر — مقاييس صفحة السجل على اللايف
         run: |
-          sleep 30
-          node tools/check_record_row.js --allow-unmeasured || \
-            (sleep 45 && node tools/check_record_row.js --allow-unmeasured)
+          # النشرة بتوصل الـCDN بعد ثواني، ونسخة تانية ممكن تنزل في نفس اللحظة
+          # (post-queue بينشر كل ساعة). فبنستنى لحد ما build-id يبقى كوميتنا
+          # نفسه قبل ما نقيس، وإلا الفحص بيقيس نسخة قديمة ويطلع فشل كاذب.
+          SHA=$(git rev-parse --short=9 HEAD)
+          for i in $(seq 1 10); do
+            B=$(curl -sS -H 'Cache-Control: no-cache' "https://ezz-library.pages.dev/build-id.txt?cb=$RANDOM" || true)
+            echo "محاولة $i: build-id=$B (المتوقع يبدأ بـ$SHA)"
+            case "$B" in "$SHA"*) break;; esac
+            sleep 20
+          done
+          node tools/check_record_row.js --allow-unmeasured
 
       # (١ يناير ٢٠٢٧) وركر مستقل للـAPI: Pages Functions مش بتتنفّذ على المشروع
       # ده خالص (دالة جديدة /api/ping ردّت ٤٠٤)، فالبوت والفورم واقعين. الوركر
