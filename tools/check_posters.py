@@ -118,7 +118,9 @@ def main():
         try:
             _r = urllib.request.Request('https://ezz-library.pages.dev/build-id.txt?cb=%d'
                                         % __import__('random').randrange(10 ** 9),
-                                        headers={'Cache-Control': 'no-cache'})
+                                        headers={'Cache-Control': 'no-cache',
+                                                 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) '
+                                                               'AppleWebKit/537.36 Chrome/120 Safari/537.36'})
             with urllib.request.urlopen(_r, timeout=15) as _h:
                 bid = _h.read(64).decode('utf-8', 'replace').strip()
         except Exception:
@@ -130,7 +132,10 @@ def main():
         if _dirty:
             print('ملاحظة: تعديلات بيانات غير مدفوعة — مقارنة أرقام اللايف بتتم بعد النشر')
             live = ''
-        if head and bid and not bid.startswith(head):
+        # لو مقدرناش نقرا الـbuild-id (كلاودفلير بترد 403 لبعض العملاء) مانقارنش:
+        # مش عارفين اللايف على أنهي نشرة، والمقارنة على شك بتفشل على الفرق
+        # المتوقع مش على عيب.
+        if not head or not bid or not bid.startswith(head):
             print('ملاحظة: اللايف على %s والكوميت %s — مقارنة أرقام اللايف بتتم بعد النشر'
                   % (bid.split('-')[0], head))
             live = ''
