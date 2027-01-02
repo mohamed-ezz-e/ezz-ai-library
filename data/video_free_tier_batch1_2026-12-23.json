@@ -1,0 +1,83 @@
+{
+ "batch": "Video free-tier facts (batch 1) — Runway + Luma (2026-12-23)",
+ "items": [
+  {
+   "url": "https://runwayml.com/",
+   "cat": {
+    "sec": "AI",
+    "sub": "صناعة الفيديو",
+    "name": "رنوي",
+    "en": "Runway",
+    "desc": "استوديو فيديو وصور بالذكاء الاصطناعي (Gen-4.5 وغيره). المجاني بالظبط: ١٢٥ كريديت مرة واحدة بس، مش شهرية ومش بتتجدد ومش بتنتهي، و٥ جيجا تخزين، وموديلات محدودة. أقصى مدة/دقة: حسب الموديل المتاح — Gen-4.5 بياخد ١٢ كريديت للثانية، يعني الـ١٢٥ كريديت تكفي حوالي ١٠ ثواني إجمالًا. العلامة المائية: موجودة على كل مخرجات المجاني (صور وفيديو). الاستخدام التجاري: ✅ مسموح على كل الخطط بما فيها المجاني — المخرجات ملكك وتقدر تستخدمها في يوتيوب مربح وإعلانات.",
+    "country": "global",
+    "lang": "en",
+    "type": "أداة",
+    "cost": "free_partial",
+    "terms": "✅ التجاري مسموح · ١٢٥ كريديت مرة واحدة · علامة مائية على المجاني",
+    "checked": "2026-12-23",
+    "link": "works",
+    "tier": "verified",
+    "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦ من صفحات Runway نفسها: help.runwayml.com/hc/en-us/articles/50404627334547 (Free plan details: 125 one-time credits + watermark) · help.runwayml.com/hc/en-us/articles/18927776141715 (Usage rights: commercial use on every plan) · runway.com/pricing",
+    "cost_ar": "مجاني جزئيًا",
+    "country_ar": "عالمي / غير محدد",
+    "lang_ar": "الإنجليزية",
+    "tier_ar": "متحقق في المكتبة",
+    "status3": "works"
+   },
+   "lib": {
+    "n": "رنوي",
+    "e": "Runway",
+    "s": "ai",
+    "c": "video",
+    "d": "استوديو فيديو وصور بالذكاء الاصطناعي (Gen-4.5 وغيره). المجاني بالظبط: ١٢٥ كريديت مرة واحدة بس، مش شهرية ومش بتتجدد ومش بتنتهي، و٥ جيجا تخزين، وموديلات",
+    "u": "https://runwayml.com/",
+    "t": "أداة",
+    "l": "إنجليزي",
+    "f": "خطة مجانية",
+    "r": false,
+    "v": "2026-12-23",
+    "st": "تم التحقق",
+    "hot": false
+   }
+  },
+  {
+   "url": "https://lumalabs.ai/",
+   "cat": {
+    "sec": "AI",
+    "sub": "صناعة الفيديو",
+    "name": "لوما دريم ماشين",
+    "en": "Luma Dream Machine",
+    "desc": "توليد فيديو سينمائي من نص أو صورة (Ray3 / Ray3.14). المجاني بالظبط: صور Photon وفيديو Ray3.14 بدقة Draft، بكريديت شهري محدود. أقصى مدة/دقة: Draft فقط، و1080p للمشتركين. العلامة المائية: موجودة ومش بتتشال حتى لو اشترك بعد كده. الاستخدام التجاري: ⚠️ ممنوع في المجاني — للاستخدام الشخصي بس، والتجاري من خطة Plus وأعلى.",
+    "country": "global",
+    "lang": "en",
+    "type": "أداة",
+    "cost": "free_partial",
+    "terms": "⚠️ مجاني للاستخدام الشخصي فقط — التجاري ممنوع في المجاني · علامة مائية ثابتة",
+    "checked": "2026-12-23",
+    "link": "works",
+    "tier": "verified",
+    "notes": "تحقق ٢٣ ديسمبر ٢٠٢٦: lumalabs.ai/learning-hub/licensing (Free and Lite = personal use only, no commercial rights) · lumalabs.ai/learning-hub/payments-subscriptions (Free tier: draft resolution, watermarks) · lumalabs.ai/learning-hub/ray3-faqs (limited monthly credits on free accounts)",
+    "cost_ar": "مجاني جزئيًا",
+    "country_ar": "عالمي / غير محدد",
+    "lang_ar": "الإنجليزية",
+    "tier_ar": "متحقق في المكتبة",
+    "status3": "works"
+   },
+   "lib": {
+    "n": "لوما دريم ماشين",
+    "e": "Luma Dream Machine",
+    "s": "ai",
+    "c": "video",
+    "d": "توليد فيديو سينمائي من نص أو صورة (Ray3 / Ray3.14). المجاني بالظبط: صور Photon وفيديو Ray3.14 بدقة Draft، بكريديت شهري محدود. أقصى مدة/دقة: Draft فقط،",
+    "u": "https://lumalabs.ai/",
+    "t": "أداة",
+    "l": "إنجليزي",
+    "f": "خطة مجانية",
+    "r": false,
+    "v": "2026-12-23",
+    "st": "تم التحقق",
+    "hot": false
+   }
+  }
+ ]
+}

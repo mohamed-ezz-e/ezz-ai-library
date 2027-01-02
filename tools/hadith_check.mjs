@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const BASE = process.argv[2] || 'https://ezz-ai-library.surge.sh';
+const browser = await chromium.launch();
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'ar-EG' })).newPage();
+const errs = []; page.on('pageerror', e => errs.push(String(e).slice(0,120)));
+const r = await page.goto(BASE + '/islamic/hadith.html', { waitUntil: 'domcontentloaded', timeout: 45000 });
+await page.waitForFunction(() => document.querySelectorAll('#hb option').length > 3, { timeout: 30000 });
+const opts = await page.$$eval('#hb option', els => els.slice(0,4).map(e => e.value + '=' + e.textContent.slice(0,20)));
+const total = await page.$$eval('#hb option', els => els.length);
+await page.selectOption('#hb', 'bukhari');
+await page.fill('#hn', '1');
+await page.click('#hgo');
+await page.waitForFunction(() => { const t = document.getElementById('hout').innerText; return t && !t.includes('جارٍ') && t.length > 80; }, { timeout: 30000 });
+const text = (await page.innerText('#hout')).replace(/\s+/g, ' ').trim();
+await page.screenshot({ path: '/downloads/isl-live-hadith.png' });
+console.log(JSON.stringify({ status: r.status(), options: total, first: opts, chars: text.length, sample: text.slice(0, 200), errs }, null, 1));
+await browser.close();

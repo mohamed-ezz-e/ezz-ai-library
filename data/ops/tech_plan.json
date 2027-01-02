@@ -1,0 +1,643 @@
+{
+ "_note": "خطة عمل يومية للمسؤول التقني (دور 28). مفيش بيانات شخصية في الملف.",
+ "kind": "ezz-library-tech-plan",
+ "version": 1,
+ "updated": "2026-12-25",
+ "timezone": "Africa/Cairo",
+ "role": {
+  "code": "28",
+  "name": "المسؤول التقني",
+  "sector": "التطوير والتشغيل",
+  "engine": "النشر"
+ },
+ "principle": "المسؤول بيقيس ويقترح ويجهّز؛ المشرف العام بيوافق، والـdeployer هو اللي بينشر.",
+ "approval_gate": {
+  "publisher": "المشرف العام + الـdeployer",
+  "rule": "أي تغيير على الموقع أو التطبيق أو أي ربط حساب بيعدي على المشرف الأول.",
+  "requires_explicit_consent": [
+   "نشر أي تغيير على الموقع",
+   "إنشاء حساب جديد",
+   "ربط دومين أو خدمة",
+   "أي دفع (متاجر التطبيقات)"
+  ]
+ },
+ "daily_cycle": [
+  {
+   "time": "09:00",
+   "task": "فحص أداء ٣ صفحات (الرئيسية، الفهرس، أحدث الإضافات) بـPageSpeed Insights وتسجيل LCP/CLS/INP"
+  },
+  {
+   "time": "11:00",
+   "task": "مراجعة أخطاء النشر من Cloudflare Pages وGitHub Actions، وأي 404 جديد"
+  },
+  {
+   "time": "13:00",
+   "task": "فحص أي صور أو أصول جديدة: تصغير بـSquoosh/TinyPNG وتوليد أيقونات بـRealFaviconGenerator"
+  },
+  {
+   "time": "15:00",
+   "task": "بحث يومي عن أدوات مجانية جديدة (Google Alerts + Feedly + TAAFT + Futurepedia) ورفع ٣–٥ مرشحين لمحرك الاكتشاف"
+  },
+  {
+   "time": "17:00",
+   "task": "اختبار PWA: التثبيت من المتصفح، العمل أوفلاين، وتحديث الـmanifest"
+  },
+  {
+   "time": "19:00",
+   "task": "تقرير تقني للمشرف: الأرقام، الأخطاء، المرشحون، واللي مستني موافقة"
+  }
+ ],
+ "app_plan": {
+  "recommendation": "PWA أولًا (مجاني تمامًا)، وجوجل بلاي لاحقًا لو محمد وافق على ٢٥ دولار، وأبل مؤجل (٩٩ دولار/سنة).",
+  "options": [
+   {
+    "id": "pwa",
+    "name": "PWA يتثبت من المتصفح",
+    "cost_usd": 0,
+    "recurring": false,
+    "pros": [
+     "مجاني ١٠٠٪",
+     "تثبيت على أندرويد وآيفون وويندوز وماك من نفس الموقع",
+     "تحديث فوري بدون مراجعة متجر",
+     "بيشتغل أوفلاين بـService Worker",
+     "مفيش رسوم ولا حساب مطور"
+    ],
+    "cons": [
+     "مش موجود في المتاجر — التثبيت محتاج خطوة من المستخدم",
+     "إشعارات iOS محدودة",
+     "مش هيبان في بحث جوجل بلاي"
+    ],
+    "evidence": "https://web.dev/explore/progressive-web-apps — التثبيت والأوفلاين من توثيق web.dev"
+   },
+   {
+    "id": "play",
+    "name": "جوجل بلاي (أندرويد)",
+    "cost_usd": 25,
+    "recurring": false,
+    "pros": [
+     "ظهور في المتجر",
+     "ثقة أعلى للمستخدم",
+     "تحديثات عبر المتجر"
+    ],
+    "cons": [
+     "٢٥ دولار مرة واحدة (ببطاقة)",
+     "الحسابات الشخصية الجديدة بعد ١٣ نوفمبر ٢٠٢٣ لازم اختبار مقفول بـ١٢ مختبر لمدة ١٤ يوم متواصلين قبل النشر العام",
+     "سياسة خصوصية ومتطلبات مراجعة",
+     "أي مخالفة = تعليق الحساب"
+    ],
+    "evidence": "https://support.google.com/googleplay/android-developer/answer/6112435 (الرسم) و/answer/14151465 (شرط الاختبار)"
+   },
+   {
+    "id": "apple",
+    "name": "آب ستور (آيفون)",
+    "cost_usd": 99,
+    "recurring": true,
+    "pros": [
+     "وصول لمستخدمي آيفون من المتجر",
+     "ثقة"
+    ],
+    "cons": [
+     "٩٩ دولار كل سنة",
+     "مراجعة صارمة",
+     "محتاج بناء وتوقيع على أدوات أبل",
+     "إعفاء الرسوم للمنظمات غير الهادفة للربح والتعليم بس"
+    ],
+    "evidence": "https://developer.apple.com/programs/enroll/ — 99 USD per membership year"
+   }
+  ],
+  "path": [
+   "١) PWA كامل: manifest + Service Worker + صفحة أوفلاين + تثبيت من المتصفح (مجاني)",
+   "٢) لو محمد وافق: حزمة أندرويد بـPWABuilder ونشر على جوجل بلاي بعد الاختبار المقفول",
+   "٣) آب ستور مؤجل لحد ما يبقى في مبرر وموافقة على ٩٩ دولار/سنة"
+  ]
+ },
+ "tools": [
+  {
+   "eid": "DEV-0012",
+   "name": "جيت هاب",
+   "en": "GitHub",
+   "url": "https://github.com",
+   "section": "DEV",
+   "sub": "تطوير المواقع والتطبيقات",
+   "cost": "free_partial",
+   "cost_ar": "مجاني جزئيًا",
+   "in_canonical": true,
+   "account": "needs_signup",
+   "note": "مش متسجل (كان اتقرر مش محتاج) — دلوقتي محتاجينه للنشر والنسخ الاحتياطي"
+  },
+  {
+   "eid": "DEV-0017",
+   "name": "فيرسل",
+   "en": "Vercel",
+   "url": "https://vercel.com",
+   "section": "DEV",
+   "sub": "تطوير المواقع والتطبيقات",
+   "cost": "free_partial",
+   "cost_ar": "مجاني جزئيًا",
+   "in_canonical": true,
+   "account": "needs_signup",
+   "note": "تسجيل مجاني — النشر محتاج موافقة محمد"
+  },
+  {
+   "eid": "DEV-0019",
+   "name": "نتليفاي",
+   "en": "Netlify",
+   "url": "https://www.netlify.com",
+   "section": "DEV",
+   "sub": "تطوير المواقع والتطبيقات",
+   "cost": "free_partial",
+   "cost_ar": "مجاني جزئيًا",
+   "in_canonical": true,
+   "account": "needs_signup",
+   "note": "تسجيل مجاني — النشر محتاج موافقة محمد"
+  },
+  {
+   "eid": "DEV-0020",
+   "name": "ويب ديف",
+   "en": "web.dev",
+   "url": "https://web.dev",
+   "section": "DEV",
+   "sub": "تطوير المواقع والتطبيقات",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": true,
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": "DEV-0001",
+   "name": "إم دي إن",
+   "en": "MDN Web Docs",
+   "url": "https://developer.mozilla.org",
+   "section": "DEV",
+   "sub": "تعلم البرمجة من الصفر",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": true,
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": "DEV-0037",
+   "name": "مركز تعلم كلاودفلير",
+   "en": "Cloudflare Learning",
+   "url": "https://www.cloudflare.com/learning/",
+   "section": "DEV",
+   "sub": "الشبكات",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": true,
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": "MKT-0010",
+   "name": "بافر",
+   "en": "Buffer",
+   "url": "https://buffer.com",
+   "section": "MKT",
+   "sub": "السوشيال ميديا",
+   "cost": "free_partial",
+   "cost_ar": "مجاني جزئيًا",
+   "in_canonical": true,
+   "account": "needs_signup",
+   "note": ""
+  },
+  {
+   "eid": "MKT-0012",
+   "name": "ميتريكول",
+   "en": "Metricool",
+   "url": "https://metricool.com/",
+   "section": "MKT",
+   "sub": "السوشيال ميديا",
+   "cost": "free_partial",
+   "cost_ar": "مجاني جزئيًا",
+   "in_canonical": true,
+   "account": "working",
+   "note": "شغال بس محتاج ربط صفحات السوشيال"
+  },
+  {
+   "eid": "MKT-43",
+   "name": "بريفو",
+   "en": "Brevo",
+   "url": "https://www.brevo.com/",
+   "section": "MKT",
+   "sub": "التسويق الإلكتروني",
+   "cost": "free_partial",
+   "cost_ar": "مجاني جزئيًا",
+   "in_canonical": true,
+   "account": "needs_signup",
+   "note": ""
+  },
+  {
+   "eid": "PROD-0036",
+   "name": "Google Alerts",
+   "en": null,
+   "url": "https://www.google.com/alerts",
+   "section": "PROD",
+   "sub": "مصادر القسم",
+   "cost": "unknown",
+   "cost_ar": "غير محدد",
+   "in_canonical": true,
+   "account": "working",
+   "note": "على حساب جوجل الشغال"
+  },
+  {
+   "eid": "PROD-0037",
+   "name": "Feedly",
+   "en": null,
+   "url": "https://feedly.com/",
+   "section": "PROD",
+   "sub": "مصادر القسم",
+   "cost": "unknown",
+   "cost_ar": "غير محدد",
+   "in_canonical": true,
+   "account": "needs_signup",
+   "note": "تسجيل مجاني — للرصد المستمر للمصادر"
+  },
+  {
+   "eid": "AI-119",
+   "name": "دليل There's An AI For That",
+   "en": "There's An AI For That (TAAFT)",
+   "url": "https://theresanaiforthat.com/",
+   "section": "AI",
+   "sub": "أدوات ومساعدات عامة",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": true,
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": "AI-128",
+   "name": "فيوتشر بيديا",
+   "en": "Futurepedia",
+   "url": "https://www.futurepedia.io/",
+   "section": "AI",
+   "sub": "أدوات ومساعدات عامة",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": true,
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Cloudflare Pages",
+   "en": "Cloudflare Pages",
+   "url": "https://developers.cloudflare.com/pages/",
+   "section": "OPS",
+   "sub": "استضافة ونشر",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "استضافة ثابتة على خطة Cloudflare المجانية"
+   },
+   "account": "library_account",
+   "note": "الموقع شغال عليها فعلًا"
+  },
+  {
+   "eid": null,
+   "name": "PWABuilder",
+   "en": "PWABuilder",
+   "url": "https://www.pwabuilder.com/",
+   "section": "OPS",
+   "sub": "تطبيقات",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — بيحوّل الـPWA لحزمة أندرويد/ويندوز/آيفون"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Workbox",
+   "en": "Workbox",
+   "url": "https://developer.chrome.com/docs/workbox",
+   "section": "OPS",
+   "sub": "تطبيقات",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مفتوح المصدر ومجاني — Service Worker وأوفلاين"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Tauri",
+   "en": "Tauri",
+   "url": "https://tauri.app/",
+   "section": "OPS",
+   "sub": "تطبيقات",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مفتوح المصدر ومجاني — تطبيق سطح مكتب صغير الحجم"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "PageSpeed Insights",
+   "en": "PageSpeed Insights",
+   "url": "https://pagespeed.web.dev/",
+   "section": "OPS",
+   "sub": "أداء",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — قياس Core Web Vitals لأي رابط"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Lighthouse",
+   "en": "Lighthouse",
+   "url": "https://developer.chrome.com/docs/lighthouse/overview",
+   "section": "OPS",
+   "sub": "أداء",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مفتوح المصدر ومجاني"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Squoosh",
+   "en": "Squoosh",
+   "url": "https://squoosh.app/",
+   "section": "OPS",
+   "sub": "أداء",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — تصغير الصور من المتصفح"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "TinyPNG",
+   "en": "TinyPNG",
+   "url": "https://tinypng.com/",
+   "section": "OPS",
+   "sub": "أداء",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "٥٠٠ ضغطة مجانية شهريًا (API)، والموقع المجاني بحدود أقل"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "WebPageTest",
+   "en": "WebPageTest",
+   "url": "https://www.webpagetest.org/",
+   "section": "OPS",
+   "sub": "أداء",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "«Run free tests» — اختبارات مجانية"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Cloudflare Web Analytics",
+   "en": "Cloudflare Web Analytics",
+   "url": "https://www.cloudflare.com/web-analytics/",
+   "section": "OPS",
+   "sub": "قياس",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني وبدون كوكيز"
+   },
+   "account": "library_account",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Google Search Console",
+   "en": "Google Search Console",
+   "url": "https://search.google.com/search-console/about",
+   "section": "OPS",
+   "sub": "قياس",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — فهرسة وأخطاء الزحف"
+   },
+   "account": "needs_signup",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "RealFaviconGenerator",
+   "en": "RealFaviconGenerator",
+   "url": "https://realfavicongenerator.net/",
+   "section": "OPS",
+   "sub": "أصول",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — أيقونات الموقع والتطبيق"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Playwright",
+   "en": "Playwright",
+   "url": "https://playwright.dev/",
+   "section": "OPS",
+   "sub": "اختبار",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مفتوح المصدر ومجاني — اختبار آلي للموقع"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "W3C Validator",
+   "en": "W3C Validator",
+   "url": "https://validator.w3.org/",
+   "section": "OPS",
+   "sub": "اختبار",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 403,
+    "free_note": "مجاني — فحص صحة HTML"
+   },
+   "account": "no_account_needed",
+   "note": "الصفحة بترفض البوتات؛ الخدمة مجانية ومفتوحة من المتصفح"
+  },
+  {
+   "eid": null,
+   "name": "Can I Use",
+   "en": "Can I Use",
+   "url": "https://caniuse.com/",
+   "section": "OPS",
+   "sub": "مراجع",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — دعم المتصفحات للميزات"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "GitHub Actions",
+   "en": "GitHub Actions",
+   "url": "https://github.com/features/actions",
+   "section": "OPS",
+   "sub": "أتمتة",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني للمستودعات العامة"
+   },
+   "account": "needs_signup",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "UptimeRobot",
+   "en": "UptimeRobot",
+   "url": "https://uptimerobot.com/",
+   "section": "OPS",
+   "sub": "مراقبة",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "خطة مجانية بـ٥٠ مراقب"
+   },
+   "account": "needs_signup",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Resend",
+   "en": "Resend",
+   "url": "https://resend.com/",
+   "section": "OPS",
+   "sub": "إيميل",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "خطة مجانية ٣٠٠٠ إيميل/شهر (١٠٠/يوم)"
+   },
+   "account": "needs_signup",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Cloudflare Email Routing",
+   "en": "Cloudflare Email Routing",
+   "url": "https://developers.cloudflare.com/email-routing/",
+   "section": "OPS",
+   "sub": "إيميل",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — تحويل إيميل الدومين"
+   },
+   "account": "library_account",
+   "note": ""
+  }
+ ],
+ "report_to_supervisor": {
+  "time": "19:00",
+  "content": [
+   "درجات الأداء لكل صفحة بتاريخ القياس",
+   "أخطاء النشر الجديدة",
+   "المرشحون الجدد للأدوات المجانية",
+   "حالة PWA (تثبيت/أوفلاين)",
+   "اللي مستني موافقة"
+  ]
+ },
+ "rules": [
+  "مفيش أداة مدفوعة",
+  "مفيش نشر من غير موافقة",
+  "مفيش رفع بيانات المكتبة لأي أداة خارجية",
+  "أي رقم أداء لازم يكون مقروء من الأداة بتاريخه"
+ ]
+}

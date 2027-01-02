@@ -1,0 +1,6 @@
+# وركر مستقل للـAPI — النشر من الـCI (tools/../.github/workflows/deploy.yml)
+# الاسم ثابت لأن الصفحات بتعتمد عليه في الـENDPOINT.
+name = "ezz-api"
+main = "index.js"
+compatibility_date = "2027-01-01"
+workers_dev = true

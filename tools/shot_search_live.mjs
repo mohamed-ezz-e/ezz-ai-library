@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1280, height: 1000 }, locale: 'ar-EG' })).newPage();
+const errs=[]; p.on('pageerror', e=>errs.push(String(e).slice(0,120)));
+await p.goto('https://ezz-ai-library.surge.sh/islamic/search.html', { waitUntil: 'domcontentloaded' });
+await p.fill('#sq', 'حديث');
+await p.waitForTimeout(700);
+const stat = await p.innerText('#sstat'); const n = await p.$$eval('#sout .src', e=>e.length);
+await p.screenshot({ path: '/downloads/isl-search-live.png' });
+console.log(JSON.stringify({errs, stat, n}));
+await b.close();

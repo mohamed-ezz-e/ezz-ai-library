@@ -1,0 +1,19 @@
+manual post trigger 2 — 06:15:08Z
+manual post trigger 3 — 12:39:23Z
+manual post trigger 4 — 12:45:52Z
+manual post trigger 5 — 14:13:41Z (slot 16:00 not posted)
+manual post trigger 6 — 14:16:50Z (retry after heartbeat failure)
+manual post trigger 7 — 14:24:22Z
+manual post trigger 8 — 14:27:03Z
+manual post trigger 9 — 14:29:23Z
+manual post trigger 10 — 14:32:10Z
+slot-watch 2026-12-31T06:26:02Z — 1 due: ezz-0800-2026-12-31
+manual post trigger 7 — 2026-12-31T08:28Z (slot 08:00 blocked by the download-stamp gate; fixed in 11152a8)
+slot-watch 2026-12-31T09:37:48Z — 1 due: ezz-tg-lib-2of5-2026-12-31
+slot-watch 2026-12-31T10:26:00Z — trigger for due telegram slot (cron not firing)
+manual post trigger 5 — 14:16:55Z (cron silent 66m)
+slot-watch 2026-12-31T18:00:34Z — 1 due: ezz-2000-2026-12-31
+manual post trigger 7 — 2027-01-01T23:38:00Z (channel photo step)
+manual post trigger 8 — 2027-01-01T23:39:30Z (channel photo step, retry)
+manual post trigger 9 — 2027-01-01T23:41:00Z (channel photo, with diagnostics)
+slot-watch 2027-01-02T08:29:01Z — 1 due: ezz-0800-2027-01-02

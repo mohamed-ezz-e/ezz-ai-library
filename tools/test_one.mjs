@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const BASE = process.argv[2];
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1280, height: 1000 }, locale: 'ar-EG' })).newPage();
+const errs=[]; p.on('pageerror', e=>errs.push(String(e).slice(0,120)));
+await p.goto(BASE + '/islamic/assistant.html', { waitUntil: 'domcontentloaded', timeout: 30000 });
+await p.waitForTimeout(800);
+await p.fill('#aq', 'الصلاة');
+await p.click('#ago');
+await p.waitForFunction(() => { const t = document.getElementById('aout').innerText; return t && !t.includes('جارٍ البحث'); }, { timeout: 20000 });
+await p.waitForTimeout(3000);
+const box = await p.$$eval('.ai-box', e => e.length);
+const txt = (await p.innerText('#aout')).replace(/\s+/g,' ').slice(0, 220);
+console.log(JSON.stringify({ errs, aiBox: box, txt }));
+await b.close();

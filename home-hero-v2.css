@@ -1,0 +1,132 @@
+/* ============================================================
+   ezz-library — هيرو الصفحة الرئيسية v2  (patch للـdeployer)
+   مصمّم من مهندس الديكور. مش منشور.
+   ------------------------------------------------------------
+   اكتشاف مهم أثناء القياس على اللايف:
+   • على الديسكتوب صورة الهيرو مش على .hero نفسه، هي على .hero::before
+     (background-image: url("/img/hero-bg.webp")) — أي محاولة تغيير
+     .hero{background-image} بتفضل تحت الصورة القديمة ومش بتبان.
+   • على الموبايل .hero::before بيكون display:none، والصورة القديمة
+     بتظهر من .hero-band (شريط فوق) — لازم يتعطّل هو كمان.
+   • .hero-band بياخد مساحة في الـlayout، فممنوع display:none عليه
+     (ده بيقصّر الهيرو من 1102 لـ927px) — الصح opacity:0.
+   • نسخة البوابة: التدرّج العلوي اتقل من .48 لـ.62 لأن قوس البوابة فاتح
+     (سماء القمر) وh1 الأبيض كان بيقع على أفتح بقعة. قبل: 3.31 · بعد: 5.24.
+   ============================================================ */
+
+.hero{
+  --hero-home-m: url("/img/hero-home-v2-m.webp");
+  --hero-home-w: url("/img/hero-home-v2-w.webp");
+  background-image: none;
+}
+
+.hero > .hero-band{ opacity: 0; }
+
+.hero::before{
+  display: block;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(180deg, rgba(6,20,36,.62) 0%, rgba(6,20,36,.62) 40%, rgba(6,20,36,0) 60%),
+    linear-gradient(0deg,   rgba(6,20,36,.65) 0%, rgba(6,20,36,.65) 16%, rgba(6,20,36,0) 34%),
+    var(--hero-home-m, url("/img/hero-bg.webp"));
+  background-size: cover, cover, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+}
+
+.hero > .hero-in{ position: relative; z-index: 2; }
+
+@media (min-width: 900px){
+  .hero::before{
+    background-image:
+      linear-gradient(180deg, rgba(6,20,36,.62) 0%, rgba(6,20,36,.62) 40%, rgba(6,20,36,0) 60%),
+      linear-gradient(0deg,   rgba(6,20,36,.65) 0%, rgba(6,20,36,.65) 16%, rgba(6,20,36,0) 34%),
+      var(--hero-home-w, url("/img/hero-bg.webp"));
+  }
+}
+
+/* الصور المطلوب رفعها مع الـpatch:
+   /img/hero-home-v2-m.webp  900x1600    96.4 KB   (البوابة — موبايل)
+   /img/hero-home-v2-w.webp  1920x800  211.1 KB   (البوابة — ديسكتوب)
+   النص «مجانية بالكامل · بل اشتراك ولا رسوم» يفضل HTML كما هو — مش محروق في الصورة. */
+
+/* تفتيح النص الباهت جوه الهيرو بس (قرار محمد ٦:١٧م).
+   لون أفتح للنص الصغير: بيرفع متوسط التباين من 7.2 لـ14.1 وp98 لـ14.4.
+   مقصور على .hero — مش الموقع كله.
+   !important مقصود: .sub و.stat>span ليهم قواعد ألوان في CSS الصفحة بتغلب من غيرها (مقيس). */
+.hero .sub,
+.hero .free-basis,
+.hero .stat > span,
+.hero .stat em{ color: rgb(213, 222, 233) !important; }
+
+/* ——— تعديلات التركيب (المنفّذ) ———
+   ١) index.html فيه قاعدة داخلية @media(max-width:640px) بتخفي ::before،
+      وقاعدة body[data-page="home"] .hero::before بتحط الصورة القديمة.
+      الاتنين بنفس الـspecificity لكن ملفنا بيحمّل بعدهم فيكسب.
+   ٢) لو الشريط القديم فضل ظاهر، الصورة الجديدة تبقى تحت القديمة. */
+@media (max-width: 640px){
+  body[data-page="home"] .hero::before{ display: block; }
+}
+
+body[data-page="home"] .hero::before{
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, rgba(6,20,36,.62) 0%, rgba(6,20,36,.62) 40%, rgba(6,20,36,0) 60%),
+    linear-gradient(0deg,   rgba(6,20,36,.65) 0%, rgba(6,20,36,.65) 16%, rgba(6,20,36,0) 34%),
+    var(--hero-home-m, url("/img/hero-bg.webp"));
+  background-size: cover, cover, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+}
+
+@media (min-width: 900px){
+  body[data-page="home"] .hero::before{
+    background-image:
+      linear-gradient(180deg, rgba(6,20,36,.62) 0%, rgba(6,20,36,.62) 40%, rgba(6,20,36,0) 60%),
+      linear-gradient(0deg,   rgba(6,20,36,.65) 0%, rgba(6,20,36,.65) 16%, rgba(6,20,36,0) 34%),
+      var(--hero-home-w, url("/img/hero-bg.webp"));
+  }
+}
+
+/* ---- mobile v2 (من المصمم، ٢٨ ديسمبر): الصورة على ::after لأن ::before مقفول عند ≤640 ---- */
+/* home-hero-mobile-v2.css  (supersedes v1: kicker + en-sub were 4.11/4.01 at p98) */
+@media (max-width: 640px) {
+  body[data-page="home"] .hero::after {
+    background-image:
+      radial-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px),
+      linear-gradient(rgba(6, 20, 36, .62) 0%, rgba(6, 20, 36, .70) 18%, rgba(6, 20, 36, .70) 45%, rgba(6, 20, 36, 0) 62%),
+      linear-gradient(0deg, rgba(6, 20, 36, .65) 0%, rgba(6, 20, 36, .65) 16%, rgba(6, 20, 36, 0) 34%),
+      url("/img/hero-home-v2-m.webp");
+    background-size: 22px 22px, cover, cover, cover;
+    background-position: 0 0, 50% 50%, 50% 50%, 50% 50%;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+    opacity: 1;
+    z-index: 0;
+  }
+  body[data-page="home"] .hero-in { position: relative; z-index: 3; }
+}
+
+/* (٢ يناير ٢٠٢٧، محمد) «خلي علامة النسبة بنفس حجم الرقم».
+   الكتلة اللي فيها الرقم و٪ بتاخد الحجم واللون مرة واحدة، والاتنين بيورثوا
+   منها — بعد ما قواعد الهيرو القديمة (`.hero .stat > span` بـ!important
+   و`body[data-page="home"] .stat span`) كانت بتكسّر الوراثة: ٪ كانت ١٢px
+   بلون `--c-ink-300` والرقم ٣٢px دهبي. القاعدة هنا بعدهم في الترتيب عشان تكسب. */
+.hero .stat .stat-num,
+body[data-page="home"] .hero .stat .stat-num,
+body[data-lib-shell] .hero .stat .stat-num{
+  font-size: var(--fs-32) !important;
+  color: var(--text-gold-lg, var(--gold-2)) !important;
+}
+.hero .stat .stat-num b,
+.hero .stat .stat-num i.pct{
+  font-size: inherit !important;
+  color: inherit !important;
+}

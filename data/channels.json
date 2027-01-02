@@ -1,0 +1,724 @@
+{
+ "_meta": {
+  "purpose": "سجل واحد لكل قنوات مكتبة عز: الحساب، الإيميل المربوط، الأداة اللي بتنشر، مين بينشر، الحالة، وآخر نشر ناجح. أي وكيل يقرا من هنا بدل ما يسأل أو يخمّن.",
+  "updated_at": "2027-01-02T14:11:00+02:00",
+  "updated_by": "وكيل البناء",
+  "private": true,
+  "privacy": "الملف ده فيه إيميلات وحسابات. ممنوع يظهر على الموقع: functions/_middleware.js بيرد 404 على /data/channels.json، وأي إضافة إيميل جديدة لازم تتأكد إن المسار لسه 404 على الدومين. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة، وبريد المكتبة الرسمي بس هو اللي بنصه لأنه منشور أصلًا في صفحات الموقع. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة. الاستثناء: بريد المكتبة الرسمي (منشور في الموقع) وعناوين إشعارات Meta/Cloudflare.",
+  "rules": [
+   "أي تغيير في حساب أو إيميل أو أداة نشر يتكتب هنا في نفس الدفعة اللي فيها التغيير.",
+   "ممنوع أي مفتاح أو توكن أو كلمة سر في الملف — أسماء الأسرار بس (زي TELEGRAM_BOT_TOKEN).",
+   "الحقل اللي مش متأكد منه = null مع سبب في needs. ممنوع التخمين: قيمة غلط أسوأ من فراغ.",
+   "أرقام التليفون ممنوعة في أي ملف متكومّت: لا القيمة ولا أي جزء منها. السجل بيشاور على الخزنة بالاسم (phone_ref) بس، والبوابة بتفشل لو ظهر أي رقم.",
+   "الإيميل الشخصي زي التليفون: ممنوع العنوان الكامل في أي ملف متكومّت أو في رسالة كوميت (الريبو عام). masked + address_ref، والقيمة في الخزنة. الاستثناء الوحيد بريد المكتبة الرسمي لأنه منشور في صفحات الموقع."
+  ]
+ },
+ "channels": [
+  {
+   "slug": "telegram",
+   "name_ar": "قناة مكتبة عز على تليجرام",
+   "handle": "@Ezz_library",
+   "url": "https://t.me/Ezz_library",
+   "id": null,
+   "email": "غير مربوط",
+   "tool": {
+    "name": "Telegram Bot API",
+    "version": "HTTP API بدون SDK — tools/telegram_publish.py",
+    "auth": "بوت + توكن في أسرار المستودع"
+   },
+   "publisher": {
+    "kind": "repo-workflow",
+    "who": ".github/workflows/telegram-post.yml",
+    "where": "GitHub Actions"
+   },
+   "status": "working",
+   "last_success": {
+    "at": "2027-01-01T08:27:20+02:00",
+    "evidence": "https://t.me/Ezz_library/153 (+ /152) — الصورة والنص، datetime 2027-01-01T06:27:20Z",
+    "verified_at": "2027-01-01T10:43:00+02:00"
+   },
+   "secrets": [
+    "TELEGRAM_BOT_TOKEN",
+    "TELEGRAM_CHAT_ID"
+   ],
+   "conditions": [
+    "الحالة بتتكتب في الطابور بعد الإرسال — البوت بيبعت الأول، فإعادة التشغيل بتبعت تاني"
+   ],
+   "blockers": [
+    "تكرار منشور: /150+/151 و/152+/153 نزلوا مرتين ١ يناير بسبب إرسال قبل تسجيل الحالة. المسح يدوي."
+   ],
+   "needs": [],
+   "verification": {
+    "phone_ref": "vault:verification-phone-sms-012",
+    "receives_sms": true
+   },
+   "evidence": [
+    "تقرير وكيل فتح البوت ٢١ ديسمبر — التوكن في الخزنة باسم «Telegram bot @EzzLibrary_bot API token»؛ محضر BotFather مش مسجّل",
+    "آخر نشر: https://t.me/Ezz_library/153 (2027-01-01T06:27:20Z)"
+   ],
+   "email_status": "مش منطبق — تليجرام بيربط الحساب برقم تليفون مش بإيميل",
+   "telegram_account": {
+    "owner": "محمد",
+    "identifier_ref": "vault:verification-phone-sms-012",
+    "note": "البوت @EzzLibrary_bot متعمل من جوّه تليجرام على حساب محمد؛ مفيش إيميل في الدورة دي أصلاً."
+   }
+  },
+  {
+   "slug": "facebook",
+   "name_ar": "صفحة مكتبة عز للذكاء الاصطناعي",
+   "handle": "مكتبة عز للذكاء الاصطناعي",
+   "url": "https://www.facebook.com/profile.php?id=61598403539150",
+   "id": "61598403539150",
+   "email": "غير مربوط",
+   "tool": {
+    "name": "Facebook Graph API (نشر أصلي من الطابور)",
+    "version": "v21.0 — tools/fb_publish.py",
+    "auth": "FB_PAGE_TOKEN في أسرار المستودع (+ FB_PAGE_ID اختياري لتثبيت الصفحة)"
+   },
+   "official_path": {
+    "name": "Facebook Graph API",
+    "version": "v21.0 (فحص التوكن) — النشر المستهدف v27.0",
+    "auth": "FB_PAGE_TOKEN موجود في الأسرار ومحدش بيقراه",
+    "status": "غير مبني: مفيش كود نشر أصلي في الريبو"
+   },
+   "publisher": {
+    "kind": "repo-workflow",
+    "who": ".github/workflows/post-queue.yml → tools/fb_publish.py",
+    "where": "GitHub Actions"
+   },
+   "status": "broken",
+   "broken_since": "2026-12-30",
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش دليل على مستوى البوست. الفيد سليم (٢٧ عنصر، آخرها 2027-01-01T08:06:57+02:00) فالعطل بعد الفيد، في الزاب.",
+    "verified_at": "2027-01-01T10:38:00+02:00"
+   },
+   "secrets": [
+    "FB_PAGE_TOKEN",
+    "FB_PAGE_ID"
+   ],
+   "conditions": [
+    "مفيش نشر أصلي قبل ما يتأكد إن التوكن حي: fb-token-check.yml عمره ما اشتغل (0 runs)"
+   ],
+   "blockers": [
+    "مفيش توكن صالح: توكن الصفحة القديمة ١٠ بايت وcode 190 (٢٧ ديسمبر)",
+    "توكن الصفحة الجديدة 61598403539150 لسه ما وصلش من وكيل الميديا"
+   ],
+   "needs": [
+    "توكن الصفحة الجديدة في السر FB_PAGE_TOKEN + FB_PAGE_ID=61598403539150 (وكيل الميديا)",
+    "لينك الصفحة الجديدة (مش عندنا)"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-sms-012",
+    "receives_sms": true
+   },
+   "evidence": [
+    "تقرير وكيل الزابير ٢٣ ديسمبر: الزاب «RSS feed to Facebook Pages post» ON، ١٣ run في ٣٠ يوم، خطأين ٢١ ديسمبر، وبوست منشور https://www.facebook.com/61597504927658/posts/122107484367583497/",
+    "٢٧ ديسمبر: توكن الصفحة اللي في الخزنة ١٠ بايت بس، وGraph API بيرد code 190 — مفيش توكن صالح",
+    "١ يناير: الفيد سليم (٢٧ عنصر، آخرها 08:06:57) والصفحة واقفة من ٣٠ ديسمبر",
+    "٢ يناير ٢٠٢٧: محمد وافق على النشر على 61598403539150 فورًا؛ لحد ما التوكن يوصل النشر على القديمة زي ما هو. التحويل بقى تغيير سر مش تغيير كود (FB_PAGE_ID).",
+    "٢ يناير ٢٠٢٧ (تأكيد محمد): 61597504927658 = 1478003895401790، نفس الصفحة القديمة. توكن الصفحة الجديدة واقف على تحقق رقم تليفون في حساب المطور؛ لحد ما يتحل، وكيل الميديا بينشر على الجديدة من المتصفح."
+   ],
+   "email_status": "مش موجود في أي مصدر عندنا — ولا رسالة من فيسبوك في قاعدة الإيميلات المتزامنة",
+   "id_note": "الصفحة الجديدة اللي محمد وافق عليها ٢ يناير ٢٠٢٧: 61598403539150. القديمة: 1478003895401790 = نفس 61597504927658 (الـid اللي في لينك /people/.../61597504927658/ على الموقع؛ Graph API بيديها 1478003895401790) — تأكيد محمد ٢ يناير ٢٠٢٧، مش صفحة تانية.",
+   "previous_ids": [
+    "1478003895401790",
+    "61597504927658"
+   ],
+   "verified_at": "2027-01-02T01:15:00+02:00",
+   "url_note": "فيسبوك بيرد 400 على الطلبات الآلية، فاللينك مأخوذ من أمر محمد (٢ يناير ٢٠٢٧) مش من فحص آلي. الصفحة القديمة: /people/.../61597504927658.",
+   "note": "(٢ يناير ٢٠٢٧) الرابط بقى profile.php?id=61598403539150. الرابط القديم people/…/61597504927658/ كان بيودّي على الصفحة القديمة — **وده مش سبب فشل النشر**: النشر بيستخدم Graph API بالتوكن وبيحدد الصفحة من /me/accounts أو من FB_PAGE_ID، ومش بيقرا الرابط ده أصلًا."
+  },
+  {
+   "slug": "instagram",
+   "name_ar": "إنستجرام مكتبة عز",
+   "handle": "ezzailibrary",
+   "url": "https://www.instagram.com/ezzailibrary",
+   "id": null,
+   "email": "m***@gmail.com",
+   "tool": {
+    "name": "Instagram Graph API (نشر أصلي من الطابور)",
+    "version": "v21.0 — tools/ig_publish.py (جاهز، متخطّي لحد التوكن)",
+    "auth": "IG_ACCESS_TOKEN + IG_USER_ID في أسرار المستودع"
+   },
+   "official_path": {
+    "name": "Instagram Platform API (Unified Login موصى به للجديد، أو Instagram Login)",
+    "version": "Graph API — الصلاحيات instagram_basic + instagram_content_publish",
+    "auth": "تطبيق ميتا + حساب إنستجرام احترافي + توكن",
+    "status": "غير مبني",
+    "note": "المراجعة مش مطلوبة لو التطبيق داخلي (المستخدمين عندهم دور على التطبيق). الملف لازم يكون على سيرفر عام — متوفر."
+   },
+   "publisher": {
+    "kind": "repo-workflow",
+    "who": ".github/workflows/post-queue.yml → tools/ig_publish.py",
+    "where": "GitHub Actions — بيشتغل أول ما التوكن يوصل"
+   },
+   "status": "blocked",
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش تأكيد نشر. اللي بيتسلّم هو الكابشن والصورة (١ يناير ٠٨:٥١) والنشر عليه.",
+    "verified_at": "2027-01-01T10:38:00+02:00"
+   },
+   "secrets": [
+    "IG_ACCESS_TOKEN",
+    "IG_USER_ID"
+   ],
+   "conditions": [
+    "الحساب لازم يبقى احترافي (بيزنس/كريتور) قبل أي API",
+    "أول تشغيل بتوكن بيبدأ العدّ من وقته (ig_since) — ممنوع ينشر الـbacklog كله مرة واحدة"
+   ],
+   "blockers": [
+    "مفيش توكن ولا IG_USER_ID في الأسرار (النشر الآلي متوقّف)",
+    "الحساب الجديد @ezz.ailibrary لسه معلّق — مالوش علاقة بالموقع"
+   ],
+   "needs": [
+    "فتح استئناف الحساب الجديد (محمد)",
+    "توكن + IG_USER_ID للنشر الآلي"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-sms-012",
+    "receives_sms": true
+   },
+   "evidence": [
+    "٢٧ ديسمبر: التوكن المحفوظ «Instagram token — ezzailibrary» ١٦ حرف ومرفوض من Graph API (code 190)",
+    "الهاندل ezzailibrary مأخوذ من لينكات الموقع نفسه (١٩٢٤ ظهور)",
+    "قاعدة الإيميلات: رسائل من noreply@mail.instagram.com وposts-recap@mail.instagram.com على m***@gmail.com — «تمت استعادة حسابك، ezzailibrary» ١٩ ديسمبر، و«تعرف على ما حدث على Instagram» ٢٦ ديسمبر",
+    "٢ يناير ٢٠٢٧: الخطوة مبنية في الطابور (tools/ig_publish.py + خطوة في post-queue). من غير توكن بتتخطّى بصوت عالي وexit 0، فمش بتوقف تليجرام ولا فيسبوك. النشر بيتحقق من media id بعد الإنشاء.",
+    "٢ يناير ٢٠٢٧ (محمد 3389xxxxx): الحساب القديم @ezzailibrary اتربط بالصفحة واتأكد إنه الرسمي → رجعنا كل لينكات الموقع له."
+   ],
+   "email_status": "مؤكد",
+   "broken_since": null,
+   "verified_at": "2027-01-02T02:50:00+02:00",
+   "handle_note": "(٢ يناير ٢٠٢٧) التعارض اتحلّ: محمد أكّد إن @ezzailibrary هو الحساب الرسمي وإنه اتربط بصفحة فيسبوك المكتبة. الموقع كله رجع له. الحساب الجديد @ezz.ailibrary معلّق على استئناف ومش مربوط بأي حاجة — لو فتح يبقى بقرار من محمد.",
+   "handles": {
+    "current": "ezzailibrary",
+    "current_note": "الحساب الرسمي. محمد أكّده وربطه بالصفحة (٢ يناير ٢٠٢٧)، وكل لينكات الموقع (١٩٧٨ صفحة) والمولّدات رجعت له.",
+    "suspended": "ezz.ailibrary",
+    "suspended_note": "حساب اتعمل ٢ يناير ٢٠٢٧ على بريد المكتبة، معلّق على مراجعة استئناف، ومش مربوط بأي نشر ولا بأي لينك على الموقع.",
+    "legacy": "ezzailibrary",
+    "legacy_note": "نفس الحساب الرسمي الحالي — الاسم القديم لسه مستخدم في الكود."
+   }
+  },
+  {
+   "slug": "threads",
+   "name_ar": "ثريدز مكتبة عز",
+   "handle": "غير مربوط",
+   "url": "غير مربوط",
+   "id": null,
+   "email": "غير مربوط",
+   "tool": {
+    "name": "بدون أداة — نشر يدوي",
+    "version": null,
+    "auth": null
+   },
+   "official_path": {
+    "name": "Threads API",
+    "version": "threads_basic + threads_content_publish",
+    "auth": "نفس تطبيق ميتا بمسار Threads + توكن مستخدم (٩٠ يوم، بيتجدد)",
+    "status": "غير مبني",
+    "note": "نفس استثناء المراجعة لو الحساب متضاف كـThreads tester على التطبيق."
+   },
+   "publisher": {
+    "kind": "manual",
+    "who": "محمد",
+    "where": "تليفونه"
+   },
+   "status": "manual",
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش سجل نشر.",
+    "verified_at": "2027-01-01T10:38:00+02:00"
+   },
+   "secrets": [],
+   "conditions": [],
+   "blockers": [
+    "مفيش أداة نشر",
+    "الهاندل نفسه مش معروف"
+   ],
+   "needs": [
+    "اسم الحساب/الهاندل على ثريدز",
+    "الإيميل المربوط"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-sms-012",
+    "receives_sms": true
+   },
+   "evidence": [
+    "٢٧ ديسمبر: مفيش توكن Threads أصلاً — محتاج Threads App Secret + تفويض"
+   ]
+  },
+  {
+   "slug": "tiktok",
+   "name_ar": "تيك توك مكتبة عز",
+   "handle": "@ezzlibrary",
+   "url": "https://www.tiktok.com/@ezzlibrary",
+   "id": null,
+   "email": "m***@gmail.com",
+   "tool": {
+    "name": "متصفح سحابي (جلسة محفوظة) عبر وكيل النشر",
+    "version": "config-c — جلسة واحدة، ماسك واحد",
+    "auth": "تسجيل دخول محفوظ في المتصفح"
+   },
+   "official_path": {
+    "name": "TikTok Content Posting API (Direct Post)",
+    "version": "video.publish + open ID",
+    "auth": "تطبيق مطوّر تيك توك + توكن مستخدم + نطاق متحقَّق للملف",
+    "status": "غير مبني",
+    "note": "لحد ما التطبيق يعدّي تدقيق Content Posting API، كل نشر مباشر بيطلع خاص (private) — يعني الـAPI مش بديل عملي قبل التدقيق."
+   },
+   "publisher": {
+    "kind": "agent",
+    "who": "وكيل النشر (يوتيوب + تيك توك)",
+    "where": "المتصفح السحابي"
+   },
+   "status": "working-fragile",
+   "last_success": {
+    "at": "2026-12-29",
+    "evidence": "https://www.tiktok.com/@ezzlibrary/video/7723545285976149266 (٢١ ثانية) — مذكور في وصف سلوت ٢٩ ديسمبر",
+    "verified_at": "2027-01-01T10:43:00+02:00"
+   },
+   "secrets": [],
+   "conditions": [
+    "جلسة واحدة لكل الحساب — حجز متعارض بيأجل سلوت (حصل ١ يناير: سلوت ٢ يناير ١٠:٠٠)"
+   ],
+   "blockers": [
+    "مفيش كتابة حالة: tiktok_state بيفضل pending بعد النشر",
+    "النشر مش أوتوماتيك من الريبو"
+   ],
+   "needs": [
+    "الإيميل المربوط بحساب تيك توك"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-sms-012",
+    "receives_sms": true
+   },
+   "evidence": [
+    "٢٥ ديسمبر: تسجيل الويب اترفض («Continue on the TikTok app»)، والحساب لازم يتعمل من تطبيق موبايله — تقرير وكيل فتح الحساب",
+    "نفس المحاولة استخدمت m***@gmail.com لقراءة كود التحقق؛ الباسورد محفوظ في الخزنة «TikTok - Ezz AI Library (ezzlibrary)»",
+    "آخر فيديو: https://www.tiktok.com/@ezzlibrary/video/7723545285976149266 (٢٩ ديسمبر)"
+   ],
+   "email_status": "مرجّح — التسجيل بدأ بـmohamedshat.eg والإنشاء اتعمل على تليفونه"
+  },
+  {
+   "slug": "youtube",
+   "name_ar": "قناة مكتبة عز للذكاء الاصطناعي",
+   "handle": "@ezzlibraryai",
+   "url": "https://www.youtube.com/@ezzlibraryai",
+   "id": "UCAlR3wH-3sy4JMoT-virAYA",
+   "email": "m***@gmail.com",
+   "tool": {
+    "name": "متصفح سحابي (جلسة محفوظة) عبر وكيل النشر",
+    "version": "config-c / config-h",
+    "auth": "تسجيل دخول جوجل محفوظ في المتصفح"
+   },
+   "official_path": {
+    "name": "YouTube Data API v3",
+    "version": "youtube.upload",
+    "auth": "مشروع Google Cloud + شاشة موافقة + OAuth",
+    "status": "غير مبني"
+   },
+   "publisher": {
+    "kind": "agent",
+    "who": "وكيل النشر (يوتيوب + تيك توك)",
+    "where": "المتصفح السحابي"
+   },
+   "status": "working-idle",
+   "last_success": {
+    "at": "2026-12-25T20:30:00+02:00",
+    "evidence": "https://www.youtube.com/watch?v=EOJlPoxWrag — «٣ أدوات مجانية بتعمل شغل الأدوات المدفوعة»، منشور 2026-12-25T18:30Z",
+    "verified_at": "2026-12-31T23:02:00+02:00"
+   },
+   "secrets": [],
+   "conditions": [
+    "الرفع مش محتاج تحقق برقم تليفون للفيديوهات أقل من ١٥ دقيقة"
+   ],
+   "blockers": [
+    "مش معروف أنهي حساب جوجل بيملك القناة — ده اللي بيوقف ربط الـAPI"
+   ],
+   "needs": [
+    "الإيميل/حساب جوجل اللي القناة متعملة عليه (سؤال لمحمد)"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-sms-012",
+    "receives_sms": true
+   },
+   "evidence": [
+    "تقرير وكيل فتح القناة ٢٥ ديسمبر ٥:٤٦ م: «الحساب كان مسجل دخول خلاص على m***@gmail.com (اتأكدت من صفحة حساب جوجل قبل ما أبدأ)» — القناة اتعملت على الحساب ده",
+    "Channel ID: UCAlR3wH-3sy4JMoT-virAYA · آخر فيديو EOJlPoxWrag (٢٥ ديسمبر)"
+   ],
+   "email_status": "مؤكد — من تقرير إنشاء القناة ٢٥ ديسمبر",
+   "url_note": "@ezzlibrary و/channel/UCAlR3wH-3sy4JMoT-virAYA بيوصّلوا لنفس القناة (اتأكدوا ٢ يناير ٢٠٢٧). الشكل المعتمد في الإعلانات هو @ezzlibraryai زي ما محمد حدده."
+  },
+  {
+   "slug": "website",
+   "name_ar": "موقع مكتبة عز",
+   "handle": "ezz-library.pages.dev",
+   "url": "https://ezz-library.pages.dev/",
+   "id": "ezz-library (Cloudflare Pages project)",
+   "email": "d***@gmail.com",
+   "tool": {
+    "name": "Cloudflare Pages + wrangler",
+    "version": "wrangler@3 — نشر من GitHub Actions",
+    "auth": "CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID"
+   },
+   "publisher": {
+    "kind": "repo-workflow",
+    "who": ".github/workflows/post-queue.yml (خطوة النشر)",
+    "where": "GitHub Actions"
+   },
+   "status": "working",
+   "last_success": {
+    "at": "2027-01-01T10:36:00+02:00",
+    "evidence": "build-id 5c2272db4-1798792591 على https://ezz-library.pages.dev/build-id.txt",
+    "verified_at": "2027-01-01T10:38:00+02:00"
+   },
+   "secrets": [
+    "CLOUDFLARE_API_TOKEN",
+    "CLOUDFLARE_ACCOUNT_ID"
+   ],
+   "conditions": [
+    "الموقع بينشر جذر الريبو — أي ملف متكومّت بيبقى عام إلا لو الـmiddleware بيحجبه"
+   ],
+   "blockers": [],
+   "needs": [
+    "الإيميل اللي حساب Cloudflare متعمل عليه"
+   ],
+   "verification": {
+    "phone_ref": "vault:verification-phone-account-010",
+    "receives_sms": false,
+    "note": "حساب Cloudflare بيتوثق بالإيميل عادةً؛ الرقم مسجّل للاحتياط."
+   },
+   "evidence": [
+    "DEPLOY.md: النشر على Cloudflare Pages من فرع main عبر wrangler في GitHub Actions",
+    "build-id الحالي 5c2272db4-1798792591",
+    "قاعدة الإيميلات: ٣ رسائل «Your login verification code» من noreply@notify.cloudflare.com على d***@gmail.com — ٢٩/١٢ ٢:١٨م و٢:٤١م، و٣٠/١٢ ٩:٤٨م"
+   ],
+   "email_status": "مؤكد"
+  },
+  {
+   "slug": "whatsapp",
+   "name_ar": "مكتبة عز للذكاء الاصطناعي",
+   "handle": "0029Vb93muy0rGiRNYxEbl0K",
+   "url": "https://whatsapp.com/channel/0029Vb93muy0rGiRNYxEbl0K",
+   "id": "0029Vb93muy0rGiRNYxEbl0K",
+   "email": "غير مربوط",
+   "tool": {
+    "name": "مفيش طريق رسمي — WhatsApp Channels مالهاش API من ميتا",
+    "version": null,
+    "auth": null
+   },
+   "official_path": {
+    "name": "WhatsApp Business Platform (Cloud API)",
+    "version": null,
+    "auth": "توكن ميتا + رقم أعمال",
+    "status": "مالهاش علاقة بالقنوات: الـCloud API بيبعت رسايل لعملاء، مش بوستات على قناة"
+   },
+   "publisher": {
+    "kind": "manual",
+    "who": "محمد",
+    "where": "تليفونه"
+   },
+   "status": "manual",
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش أي دليل نشر من عندنا",
+    "verified_at": "2027-01-02T01:10:00+02:00"
+   },
+   "secrets": [],
+   "conditions": [
+    "النشر الآلي على القناة مش مدعوم رسميًا من ميتا"
+   ],
+   "blockers": [
+    "مفيش API رسمي للقنوات"
+   ],
+   "needs": [],
+   "evidence": [
+    "٢ يناير ٢٠٢٧: بحث — ميتا مابتوفّرش API للقنوات؛ اللي بيوفّرها خدمات غير رسمية (WAHA · Maytapi · Whapi · Unipile) وكلها بتربط رقم واتساب بسيرفر تابع لها ومدفوعة، ومخاطرة حظر على رقم محمد. مفيش طريق آلي آمن من غير كده.",
+    "٢ يناير ٢٠٢٧: اللينك من محمد، والاسم «مكتبة عز للذكاء الاصطناعي» اتقرا من عنوان صفحة القناة نفسها (whatsapp.com/channel/0029Vb93muy0rGiRNYxEbl0K) — مش من تخمين."
+   ],
+   "verified_at": "2027-01-02T01:15:00+02:00"
+  },
+  {
+   "slug": "peerpush",
+   "name_ar": "PeerPush",
+   "handle": "ezzailibrary",
+   "url": "https://peerpush.com/p/ezz-digital-library-mktbh-az",
+   "email": "ezz.ailibrary@gmail.com",
+   "opened_at": "2027-01-02",
+   "publisher": {
+    "kind": "manual",
+    "who": "فريق النشر (بإيميل المكتبة)",
+    "where": "لوحة الموقع نفسه"
+   },
+   "status": "queue",
+   "note": "صفحة مشروع المكتبة على PeerPush",
+   "tool": {
+    "name": "يدوي — فريق النشر",
+    "version": "مفيش API منشور",
+    "auth": "تسجيل دخول بشري بإيميل المكتبة"
+   },
+   "status_note": "طابور #٢٧٤١٦",
+   "id": null,
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش نشر لسه — الحساب مفتوح بس"
+   }
+  },
+  {
+   "slug": "alternativeto",
+   "name_ar": "AlternativeTo",
+   "handle": "ezz-library",
+   "url": "https://alternativeto.net/",
+   "email": "ezz.ailibrary@gmail.com",
+   "opened_at": "2027-01-02",
+   "publisher": {
+    "kind": "manual",
+    "who": "فريق النشر (بإيميل المكتبة)",
+    "where": "لوحة الموقع نفسه"
+   },
+   "status": "review",
+   "note": "اللينك النهائي للصفحة يتسجّل أول ما تتنشر",
+   "tool": {
+    "name": "يدوي — فريق النشر",
+    "version": "مفيش API منشور",
+    "auth": "تسجيل دخول بشري بإيميل المكتبة"
+   },
+   "status_note": "في المراجعة",
+   "id": null,
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش نشر لسه — الحساب مفتوح بس"
+   }
+  },
+  {
+   "slug": "uneed",
+   "name_ar": "Uneed",
+   "handle": "ezz-library",
+   "url": "https://www.uneed.best/edit/waiting-line/105973",
+   "email": "ezz.ailibrary@gmail.com",
+   "opened_at": "2027-01-02",
+   "publisher": {
+    "kind": "manual",
+    "who": "فريق النشر (بإيميل المكتبة)",
+    "where": "لوحة الموقع نفسه"
+   },
+   "status": "queue",
+   "note": "waiting-line 105973",
+   "tool": {
+    "name": "يدوي — فريق النشر",
+    "version": "مفيش API منشور",
+    "auth": "تسجيل دخول بشري بإيميل المكتبة"
+   },
+   "status_note": "طابور مجاني — محتاج دومين خاص",
+   "id": null,
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش نشر لسه — الحساب مفتوح بس"
+   }
+  },
+  {
+   "slug": "hsoub-io",
+   "name_ar": "حسوب I/O",
+   "handle": "ezz_library",
+   "url": "https://io.hsoub.com/u/ezz_library",
+   "email": "ezz.ailibrary@gmail.com",
+   "opened_at": "2027-01-02",
+   "publisher": {
+    "kind": "manual",
+    "who": "فريق النشر (بإيميل المكتبة)",
+    "where": "لوحة الموقع نفسه"
+   },
+   "status": "blocked",
+   "tool": {
+    "name": "يدوي — فريق النشر",
+    "version": "مفيش API منشور",
+    "auth": "تسجيل دخول بشري بإيميل المكتبة"
+   },
+   "status_note": "مسجّل — النشر معلّق (redirect)",
+   "id": null,
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش نشر لسه — الحساب مفتوح بس"
+   }
+  },
+  {
+   "slug": "aosus",
+   "name_ar": "مجتمع أسس",
+   "handle": "ezz_library",
+   "url": "https://discourse.aosus.org/u/ezz_library",
+   "email": "ezz.ailibrary@gmail.com",
+   "opened_at": "2027-01-02",
+   "publisher": {
+    "kind": "manual",
+    "who": "فريق النشر (بإيميل المكتبة)",
+    "where": "لوحة الموقع نفسه"
+   },
+   "status": "blocked",
+   "tool": {
+    "name": "يدوي — فريق النشر",
+    "version": "مفيش API منشور",
+    "auth": "تسجيل دخول بشري بإيميل المكتبة"
+   },
+   "status_note": "مسجّل — النشر بعد رفع الثقة",
+   "id": null,
+   "last_success": {
+    "at": null,
+    "evidence": "مفيش نشر لسه — الحساب مفتوح بس"
+   }
+  }
+ ],
+ "emails": [
+  {
+   "key": "personal-gmail",
+   "owner": "محمد",
+   "used_for": "حساب Gmail الافتراضي في Instinct (Sheets · Docs · Drive · Calendar)",
+   "channels": [],
+   "source": "tools google-workspace list-accounts (2026-12-25)",
+   "verified_at": "2026-12-25T17:46:00+02:00",
+   "address_masked": "d***@gmail.com",
+   "address_ref": "vault:personal-gmail",
+   "needs": [
+    "العنوان الكامل في الخزنة (address_ref) — الريبو عام على github.com فحجب المسار على الدومين مش كفاية."
+   ]
+  },
+  {
+   "key": "tools-gmail",
+   "owner": "محمد",
+   "used_for": "تسجيل أدوات الذكاء الاصطناعي المجانية (ChatGPT · Perplexity · Gemini · Hugging Face …)",
+   "channels": [],
+   "source": "/memory/knowledge/facts/ai-tools-accounts.md",
+   "verified_at": "2026-11-25T16:50:00+02:00",
+   "address_masked": "m***@gmail.com",
+   "address_ref": "vault:tools-gmail",
+   "needs": [
+    "العنوان الكامل في الخزنة (address_ref) — الريبو عام على github.com فحجب المسار على الدومين مش كفاية."
+   ]
+  },
+  {
+   "key": "library-gmail",
+   "address": "ezz.ailibrary@gmail.com",
+   "owner": "مكتبة عز",
+   "used_for": "بريد المكتبة الرسمي — ظاهر على الموقع كوسيلة تواصل، وعليه حسابات: Gmail + 2FA + ChatGPT + Claude + Napkin + Reflex",
+   "channels": [
+    "website"
+   ],
+   "source": "tools/add_contact.py (قرار ٢٧ ديسمبر) + أسماء إدخالات الخزنة",
+   "verified_at": "2026-12-27T00:00:00+02:00"
+  },
+  {
+   "key": "shopping-gmail",
+   "owner": "محمد",
+   "used_for": "حساب جوجل الأساسي اللي اتعملت عليه قناة يوتيوب وحساب تيك توك (وكل أدوات الذكاء الاصطناعي). بريد الاسترداد عليه: بريد الاسترداد (address_ref في الخزنة)",
+   "channels": [
+    "youtube",
+    "tiktok"
+   ],
+   "source": "تقرير وكيل فتح القناة ٢٥ ديسمبر + تقرير وكيل تيك توك",
+   "verified_at": "2026-12-25T17:46:00+02:00",
+   "address_masked": "m***@gmail.com",
+   "address_ref": "vault:shopping-gmail",
+   "needs": [
+    "العنوان الكامل في الخزنة (address_ref) — الريبو عام على github.com فحجب المسار على الدومين مش كفاية."
+   ]
+  },
+  {
+   "key": "shat-gmail",
+   "owner": "محمد",
+   "used_for": "بريد استرداد حساب mohamedoshopping + البريد اللي اتقرأ منه كود تحقق تيك توك. مرجّح إنه إيميل حساب تيك توك.",
+   "channels": [
+    "tiktok"
+   ],
+   "source": "تقرير وكيل تيك توك ٢٥ ديسمبر + صفحة أمان حساب جوجل ٢١ ديسمبر",
+   "verified_at": "2026-12-25T18:01:00+02:00",
+   "address_masked": "m***@gmail.com",
+   "address_ref": "vault:shat-gmail",
+   "needs": [
+    "العنوان الكامل في الخزنة (address_ref) — الريبو عام على github.com فحجب المسار على الدومين مش كفاية."
+   ]
+  }
+ ],
+ "open_gaps": [
+  {
+   "what": "إيميل صفحة فيسبوك (الصفحة نفسها)",
+   "channel": "facebook",
+   "owner": "محمد",
+   "why": "مش في محادثات الوكلاء ولا في الخزنة باسم صريح"
+  },
+  {
+   "what": "حساب ثريدز: الهاندل والإيميل",
+   "channel": "threads",
+   "owner": "محمد",
+   "why": "مفيش أي سجل — الحساب نفسه مش متأكد إنه موجود"
+  },
+  {
+   "what": "هل FB_PAGE_TOKEN في أسرار المستودع حي؟",
+   "channel": "facebook",
+   "owner": "البناء",
+   "how": "تشغيل fb-token-check.yml مرة (عمره ما اشتغل)"
+  },
+  {
+   "what": "حالة الزاب في Zapier بعد ٣٠ ديسمبر",
+   "channel": "facebook",
+   "owner": "محمد",
+   "why": "آخر فحص ٢٣ ديسمبر وكان ON؛ مش قابل للفحص من عندنا"
+  }
+ ],
+ "phone_refs": [
+  {
+   "ref": "vault:verification-phone-account-010",
+   "vault_name": "verification-phone-account-010",
+   "receives_sms": false,
+   "use": "الرقم المؤكد على الحساب. مبيجيش عليه رسائل تأكيد — ميتحطش في أي خطوة توثيق بتستنى كود.",
+   "source": "الرقم المؤكد في ملف محمد (خزنة خاصة، القيمة مش في الريبو)"
+  },
+  {
+   "ref": "vault:verification-phone-sms-012",
+   "vault_name": "verification-phone-sms-012",
+   "receives_sms": true,
+   "use": "رقم استقبال رسائل التأكيد. أي توثيق محتاج SMS يتبعت عليه هو.",
+   "source": "اتجمع من محمد عبر لينك خزنة (١ يناير ٢٠٢٧) — القيمة مش في الريبو"
+  }
+ ],
+ "canonical_links": {
+  "_meta": {
+   "purpose": "الروابط الستة اللي لازم تظهر في أي إعلان أو منشور دعائي يخص المكتبة (أمر محمد، ٢ يناير ٢٠٢٧). أي مولّد إعلان يقرا من هنا بدل ما يكتب اللينكات بإيده.",
+   "updated_at": "2027-01-02T01:50:00+02:00",
+   "source": "رسالة محمد 338542043 — 2027-01-02T01:40:00+02:00",
+   "rule": "الروابط الستة تتحط في أي **إعلان أو منشور دعائي عن المكتبة نفسها** (تعريف بالمكتبة · تهنئة · حملة · إعلان قناة). المنشور اليومي العادي (أداة/محتوى/فرصة) بيفضل زي ما هو — مش إعلان. (محمد، ٢ يناير ٢٠٢٧) (٢ يناير ٢٠٢٧) الروابط القديمة اتشالت من الموقع كله: فيسبوك profile.php?id=61598403539150 · يوتيوب @ezzlibraryai · إنستجرام @ezzailibrary. مجموعة فيسبوك زي ما هي.",
+   "verified_at": "2027-01-02T01:41:00+02:00"
+  },
+  "links": [
+   {
+    "name_ar": "المكتبة",
+    "url": "https://ezz-library.pages.dev",
+    "verified": "200 · ٢ يناير ٢٠٢٧"
+   },
+   {
+    "name_ar": "يوتيوب",
+    "url": "https://www.youtube.com/@ezzlibraryai",
+    "verified": "200 وعنوان القناة «مكتبة عز للذكاء الاصطناعي» · ٢ يناير ٢٠٢٧"
+   },
+   {
+    "name_ar": "تليجرام",
+    "url": "https://t.me/Ezz_library",
+    "verified": "200 · ٢ يناير ٢٠٢٧"
+   },
+   {
+    "name_ar": "تيك توك",
+    "url": "https://www.tiktok.com/@ezzlibrary",
+    "verified": "200 · ٢ يناير ٢٠٢٧"
+   },
+   {
+    "name_ar": "واتساب",
+    "url": "https://whatsapp.com/channel/0029Vb93muy0rGiRNYxEbl0K",
+    "verified": "200 · ٢ يناير ٢٠٢٧"
+   },
+   {
+    "name_ar": "فيسبوك",
+    "url": "https://www.facebook.com/profile.php?id=61598403539150",
+    "verified": "مش متأكد آليًا — فيسبوك بيرد 400 على الطلبات الآلية؛ اللينك من أمر محمد"
+   }
+  ],
+  "pending": []
+ }
+}

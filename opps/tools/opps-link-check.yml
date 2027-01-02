@@ -1,0 +1,15 @@
+name: opps-link-check
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # كل يوم اثنين 06:00 UTC
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: فحص روابط الفرص
+        run: node opps/tools/link-check.mjs

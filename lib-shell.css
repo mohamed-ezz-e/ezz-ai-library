@@ -1,0 +1,34 @@
+/* lib-shell.css — بحث المكتبة الداخلية + بوت المساعد.
+   كل الألوان من توكنز style.css، ومقاسات الديكور المعتمدة. */
+
+/* ---------- خانه البحث داخل المكتبة ---------- */
+.libsearch{margin:var(--sp-4) auto 0;max-width:660px}
+.libsearch .searchbox{display:flex;gap:var(--sp-2);background:var(--bg-surface);border-radius:var(--r-xl);padding:var(--sp-2);box-shadow:0 18px 40px rgba(3,10,22,.35);margin:0}
+.libsearch input{flex:1;border:0;background:transparent;padding:var(--sp-3) var(--sp-4);font-size:var(--fs-16);font-family:inherit;color:var(--ink);min-width:0}
+.libsearch input:focus{outline:none}
+.libsearch button{background:linear-gradient(135deg,var(--gold),var(--c-gold-500));color:var(--text-on-gold);border:0;border-radius:var(--r-md);padding:0 var(--sp-5);font-weight:800;font-size:var(--fs-16);cursor:pointer;white-space:nowrap;min-height:44px}
+.libsearch .libsearch-status{margin:var(--sp-2) 0 0;font-size:var(--fs-12);font-weight:700;color:var(--c-ink-300);text-align:center}
+@media(max-width:520px){.libsearch .searchbox{flex-direction:row;padding:var(--sp-2)}.libsearch button{padding:0 var(--sp-4);font-size:var(--fs-14)}}
+@media(max-width:300px){.libsearch .searchbox{flex-direction:column}.libsearch button{width:100%}}
+
+/* ---------- نتائج البحث في وضع البوابة (بوابة الفرص) ---------- */
+.libresults{margin:var(--sp-3) 0 0;display:grid;gap:var(--sp-2);max-height:60vh;overflow:auto}
+.libresult{display:block;background:var(--bg-surface);border-radius:var(--r-lg);padding:var(--sp-3) var(--sp-4);
+  text-decoration:none;color:var(--ink);border:1px solid rgba(7,24,47,.10);box-shadow:0 6px 16px rgba(3,10,22,.12)}
+.libresult:active{transform:scale(.995)}
+.libresult b{display:block;font-size:var(--fs-15);line-height:1.5;font-weight:800}
+.libresult-org{display:block;margin-top:2px;font-size:var(--fs-12);font-weight:700;color:var(--c-ink-400)}
+.libresult-sum{display:block;margin-top:4px;font-size:var(--fs-13);line-height:1.6;color:var(--c-ink-500)}
+
+/* ---------- زر البوت ---------- */
+/* سطر الروابط الخاصة بالمكتبة (بحث القسم/المساعد/المنهجية) — بره شريط التنقل
+   عشان الشريط يفضل واحد في الـ١٧ مكتبة. */
+
+/* سطر روابط المكتبة (بحث القسم/المساعد/المنهجية) — مفصول بصريًا عن الوصف
+   عشان ميبانش تكملة له (ملاحظة main ٢٩ ديسمبر). */
+.hero-links{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center;
+  margin:.15rem 0 1rem;padding-top:.7rem;font-size:.9rem;
+  border-top:1px solid rgba(231,206,148,.28);max-width:32rem;margin-inline:auto}
+.hero-links::before{content:"روابط المكتبة";color:#E7CE94;font-size:.78rem;opacity:.85}
+.hero-links a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(231,206,148,.5);padding-bottom:1px}
+.hero-links a:hover{color:#E7CE94;border-bottom-color:currentColor}

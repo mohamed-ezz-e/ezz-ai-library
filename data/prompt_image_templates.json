@@ -1,0 +1,118 @@
+{
+ "kind": "ezz-prompt-image-templates",
+ "note": "قوالب برومبت صور منشورات المكتبة — مجرَّبة فعليًا على شات جي بي تي (خطة مجانية) ٢ يناير ٢٠٢٧. كل برومبت بيرجّع بورتريه ١١٢٢×١٤٠٢ → تتصغّر ١٠٨٠×١٣٥٠ → لوجو overlay ٩٦px يمين تحت بهامش ٥٢px. سقف الخطة المجانية ٤ صور/يوم.",
+ "source": "وكيل الميديا — IMAGE-PROMPTS.md (main ٢ يناير ٢٠٢٧)",
+ "common_rules": "RULES: render ONLY the Arabic strings listed below, right-to-left, fully connected letters, correct dots and hamzas, no broken or mirrored glyphs, no gibberish, no extra words, no numbers; all text legible when the image is viewed small; no watermark; no English words except the Latin letters in quoted terms; do not stylize letters into shapes.\nSTYLE: deep navy background (#0E2444) with a subtle gold geometric pattern (#C8A45C), thin gold border frame inset 40px, wide safe margins, premium minimal, high contrast, nothing decorative behind the text.",
+ "numbers_rule": "قاعدة الأرقام: أي رقم في بداية سطر عربي بيتولد في آخر السطر بدل أوله. الحل: اكتب الرقم بالحروف («ثلاث أدوات» مش «3 أدوات»)، أو حُطّه في سطر لوحده.",
+ "review_rule": "مراجعة إلزامية قبل أي استخدام: اقرأ الصورة على دقتها الكاملة حرف بحرف — حروف متصلة · نقط وهمزات · مفيش حرف مقطوع/مقلوب/طلاسم · RTL · الأرقام في مكانها · مقروء على المقاس الصغير. أي خطأ = توليد من جديد، ومتنشرش.",
+ "postprocess": [
+  "تصغير إلى 1080×1350",
+  "لوجو overlay ٩٦px يمين تحت بهامش ٥٢px",
+  "حفظ في assets/social/YYYY-MM-DD-20.jpg"
+ ],
+ "items": [
+  {
+   "n": 1,
+   "slug": "three-tools",
+   "title": "قالب «ثلاث أدوات / ثلاث نقاط»",
+   "goal": "منشور يشرح ٣ أدوات أو ٣ نقاط — الأفضل للقراءة على الموبايل.",
+   "tested": {
+    "on": "chatgpt (free)",
+    "date": "2027-01-02",
+    "result": "نجح",
+    "note": "النص العربي طلع سليم حرف بحرف (صورة منشور ٢٠:٠٠)"
+   },
+   "prompt": "Create a premium Arabic social media post image, portrait 1080x1350, for a free Arabic digital library — announcing three tools that work inside the browser.\nLAYOUT: a large rounded card in the centre that looks like a clean web browser window (thin gold outline, three small dots at its top-left corner, empty window chrome). The headline sits above the card in white. Inside the card, three separate rows separated by thin gold lines; each row starts with a small gold outline icon (an image, a QR-code square, a document) and carries ONE Arabic label in white:\n  row 1: «{row1}»\n  row 2: «{row2}»\n  row 3: «{row3}»\nThe small white line sits at the bottom under the card.\nHEADLINE (white, large, bold Arabic sans-serif, centered above the card): «{headline}»\nBOTTOM LINE (white, small, centered): «{bottom}»\nRULES: render ONLY the Arabic strings listed below, right-to-left, fully connected letters, correct dots and hamzas, no broken or mirrored glyphs, no gibberish, no extra words, no numbers; all text legible when the image is viewed small; no watermark; no English words except the Latin letters in quoted terms; do not stylize letters into shapes.\nSTYLE: deep navy background (#0E2444) with a subtle gold geometric pattern (#C8A45C), thin gold border frame inset 40px, wide safe margins, premium minimal, high contrast, nothing decorative behind the text.",
+   "vars": {
+    "headline": "العنوان",
+    "row1": "البند الأول",
+    "row2": "البند الثاني",
+    "row3": "البند الثالث",
+    "bottom": "السطر السفلي"
+   },
+   "sizes": [
+    "1080×1350 (من 1122×1402)"
+   ]
+  },
+  {
+   "n": 2,
+   "slug": "simple-ad",
+   "title": "قالب «إعلان بسيط» (أيقونة + عنوان + سطر ذهبي)",
+   "goal": "منشور إعلاني بسيط لأداة أو تغريدة واحدة، بأيقونة خطية واحدة.",
+   "tested": {
+    "on": "chatgpt (free)",
+    "date": "2027-01-02",
+    "result": "نجح",
+    "note": "الأصل الدائم evergreen-library-cover اتعمل بالقالب ده"
+   },
+   "prompt": "Create a premium Arabic social media post image, portrait 1080x1350, for a free Arabic digital library.\nLAYOUT: centered composition; a single simple gold line-art icon at the top ({icon}); headline below it; a gold line under the headline; a thin gold divider; the small line at the bottom.\nHEADLINE (white, large, bold Arabic sans-serif, centered): «{headline}»\nGOLD LINE (medium, centered): «{gold}»\nBOTTOM LINE (white, small, centered): «{bottom}»\nRULES: render ONLY the Arabic strings listed below, right-to-left, fully connected letters, correct dots and hamzas, no broken or mirrored glyphs, no gibberish, no extra words, no numbers; all text legible when the image is viewed small; no watermark; no English words except the Latin letters in quoted terms; do not stylize letters into shapes.\nSTYLE: deep navy background (#0E2444) with a subtle gold geometric pattern (#C8A45C), thin gold border frame inset 40px, wide safe margins, premium minimal, high contrast, nothing decorative behind the text.",
+   "vars": {
+    "icon": "وصف الأيقونة",
+    "headline": "العنوان",
+    "gold": "السطر الذهبي",
+    "bottom": "السطر السفلي"
+   },
+   "sizes": [
+    "1080×1350 (من 1122×1402)"
+   ]
+  },
+  {
+   "n": 3,
+   "slug": "big-number",
+   "title": "قالب «إحصائية» (رقم كبير)",
+   "goal": "منشور إحصائية: رقم واحد كبير + شرح قصير. يحتاج حذر مع الأرقام.",
+   "tested": {
+    "on": "chatgpt (free)",
+    "date": "2027-01-02",
+    "result": "نجح بشرط",
+    "note": "لازم الرقم في سطر لوحده — أي رقم جوّه جملة عربية بيتولد في آخرها"
+   },
+   "prompt": "Create a premium Arabic social media post image, portrait 1080x1350, for a free Arabic digital library.\nLAYOUT: one very large gold number in the middle of the image, a white label under it, and the small line at the bottom.\nNUMBER: put the number alone on its own line, never inside an Arabic sentence.\nNUMBER: «{number}»\nLABEL (white, centered, below the number): «{label}»\nBOTTOM LINE (white, small, centered): «{bottom}»\nRULES: render ONLY the Arabic strings listed below, right-to-left, fully connected letters, correct dots and hamzas, no broken or mirrored glyphs, no gibberish, no extra words, no numbers; all text legible when the image is viewed small; no watermark; no English words except the Latin letters in quoted terms; do not stylize letters into shapes.\nSTYLE: deep navy background (#0E2444) with a subtle gold geometric pattern (#C8A45C), thin gold border frame inset 40px, wide safe margins, premium minimal, high contrast, nothing decorative behind the text.",
+   "vars": {
+    "number": "الرقم في سطر لوحده",
+    "label": "الشرح تحت الرقم",
+    "bottom": "السطر السفلي"
+   },
+   "sizes": [
+    "1080×1350 (من 1122×1402)"
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "n": 1,
+   "title": "غلاف دائم — مكتبة عز",
+   "lines": {
+    "headline": "مكتبة عز للذكاء الاصطناعي",
+    "gold": "أكثر من 1,500 سجل في الفهرس الشامل",
+    "bottom": "مجانية بالكامل وبدون تسجيل"
+   },
+   "file": "assets/social/evergreen-library-cover.jpg",
+   "template": "simple-ad"
+  },
+  {
+   "n": 2,
+   "title": "حلقة أدوات المتصفح",
+   "lines": {
+    "headline": "ثلاث أدوات في المتصفح",
+    "row1": "ضغط الصور",
+    "row2": "رمز QR",
+    "row3": "دمج وتقسيم PDF",
+    "bottom": "من غير حساب ولا تسجيل · مكتبة عز للذكاء الاصطناعي"
+   },
+   "file": "assets/social/2027-01-02-20.jpg",
+   "template": "three-tools"
+  },
+  {
+   "n": 3,
+   "title": "أداة اليوم",
+   "lines": {
+    "headline": "أداة اليوم: <اسم الأداة>",
+    "gold": "<فايدة واحدة بسطر>",
+    "bottom": "مجانية · مكتبة عز للذكاء الاصطناعي"
+   },
+   "file": null,
+   "template": "simple-ad"
+  }
+ ]
+}

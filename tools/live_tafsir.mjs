@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1280, height: 1200 }, locale: 'ar-EG' })).newPage();
+const errs=[]; p.on('pageerror', e=>errs.push(String(e).slice(0,140)));
+await p.goto('https://mohamed-ezz-e.github.io/ezz-ai-library/islamic/tafsir.html', { waitUntil: 'domcontentloaded' });
+await p.waitForFunction(() => document.querySelectorAll('#ms option').length > 100, { timeout: 30000 });
+await p.selectOption('#ms','2'); await p.fill('#ma','255'); await p.click('#mgo');
+await p.waitForFunction(() => document.querySelectorAll('.tsf-card').length >= 7, { timeout: 60000 });
+const cards = await p.$$eval('.tsf-card', els => els.map(e => ({ name: e.querySelector('header b').innerText, chars: e.querySelector('.tsf-text').innerText.length, src: e.querySelector('footer a').href })));
+const stat = await p.innerText('#mstat');
+await p.screenshot({ path: '/downloads/tafsir-live.png' });
+console.log(JSON.stringify({ errs, stat, count: cards.length, cards }, null, 1));
+await b.close();

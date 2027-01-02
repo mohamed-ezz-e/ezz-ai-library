@@ -1,0 +1,449 @@
+{
+ "_note": "خطة عمل يومية للمسؤول السيبراني (دور 29). مفيش بيانات شخصية أو أسرار في الملف.",
+ "kind": "ezz-library-security-plan",
+ "version": 1,
+ "updated": "2026-12-25",
+ "timezone": "Africa/Cairo",
+ "role": {
+  "code": "29",
+  "name": "المسؤول السيبراني",
+  "sector": "الجودة والأمان",
+  "engine": "التحقق"
+ },
+ "principle": "المسؤول بيفحص ويبلّغ؛ أي تغيير في الإعدادات أو أي بلاغ خارجي محتاج موافقة المشرف.",
+ "scope": [
+  "الموقع الثابت على Cloudflare Pages",
+  "الإيميل والدومين (SPF/DKIM/DMARC)",
+  "حسابات التواصل (يوتيوب، تيك توك، فيسبوك، إنستجرام، تيليجرام)",
+  "الروابط والأدوات اللي بتتضاف للمكتبة",
+  "الاعتماديات والكود المنشور"
+ ],
+ "daily_cycle": [
+  {
+   "time": "08:00",
+   "task": "فحص الهيدرز وSSL وDNS: securityheaders.com + Mozilla Observatory + DNSSEC Debugger، وتسجيل أي تغيير"
+  },
+  {
+   "time": "10:00",
+   "task": "فحص سمعة الدومين في Google Safe Browsing، وأي رابط جديد في VirusTotal وurlscan.io قبل ما يتنشر"
+  },
+  {
+   "time": "12:00",
+   "task": "مراجعة Dependabot وOSV-Scanner على المستودع، وترتيب أي ثغرة بالخطورة"
+  },
+  {
+   "time": "14:00",
+   "task": "فحص الإيميل: MXToolbox لـSPF/DKIM/DMARC، وmail-tester عند أي إرسال جديد"
+  },
+  {
+   "time": "16:00",
+   "task": "مراجعة محاولات الدخول والسبام والرسائل المشبوهة على حسابات التواصل والإيميل"
+  },
+  {
+   "time": "18:00",
+   "task": "تقرير أمني للمشرف: الحالة، الجديد، المخاطر، واللي مستني موافقة"
+  }
+ ],
+ "weekly": [
+  "فحص شامل للموقع (هيدرز + CSP + SSL + DNS)",
+  "مراجعة كلمات السر والتحقق بخطوتين لكل حساب",
+  "التأكد من نسخة احتياطية سليمة للمستودع",
+  "مراجعة التراخيص مع الدور 11"
+ ],
+ "monthly": [
+  "تقييم SSL Labs كامل وتسجيل الدرجة",
+  "مراجعة تقرير DMARC",
+  "تحديث الاعتماديات وتقييم الثغرات المفتوحة"
+ ],
+ "incident_rules": [
+  "أي اشتباه اختراق: وقف العملية فورًا وبلّغ المشرف قبل أي تصرف تاني",
+  "ممنوع حذف أي أثر قبل تسجيله",
+  "مفيش تصريح بإصلاح من غير تحقق",
+  "أي بلاغ خارجي (جوجل/كلاودفلير) محتاج موافقة"
+ ],
+ "tools": [
+  {
+   "eid": "DEV-0041",
+   "name": "فيروس توتال",
+   "en": "VirusTotal",
+   "url": "https://www.virustotal.com",
+   "section": "DEV",
+   "sub": "الأمن السيبراني والتوعية الرقمية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": true,
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": "DEV-0042",
+   "name": "هاف آي بين باون",
+   "en": "Have I Been Pwned",
+   "url": "https://haveibeenpwned.com",
+   "section": "DEV",
+   "sub": "الأمن السيبراني والتوعية الرقمية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": true,
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": "DEV-0040",
+   "name": "أواسب",
+   "en": "OWASP",
+   "url": "https://owasp.org",
+   "section": "DEV",
+   "sub": "الأمن السيبراني والتوعية الرقمية",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": true,
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": "DEV-0037",
+   "name": "مركز تعلم كلاودفلير",
+   "en": "Cloudflare Learning",
+   "url": "https://www.cloudflare.com/learning/",
+   "section": "DEV",
+   "sub": "الشبكات",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": true,
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": "DEV-0012",
+   "name": "جيت هاب",
+   "en": "GitHub",
+   "url": "https://github.com",
+   "section": "DEV",
+   "sub": "تطوير المواقع والتطبيقات",
+   "cost": "free_partial",
+   "cost_ar": "مجاني جزئيًا",
+   "in_canonical": true,
+   "account": "needs_signup",
+   "note": "مش متسجل (كان اتقرر مش محتاج) — دلوقتي محتاجينه للنشر والنسخ الاحتياطي"
+  },
+  {
+   "eid": "PROD-0038",
+   "name": "changedetection.io",
+   "en": null,
+   "url": "https://www.changedetection.io/",
+   "section": "PROD",
+   "sub": "مصادر القسم",
+   "cost": "unknown",
+   "cost_ar": "غير محدد",
+   "in_canonical": true,
+   "account": "needs_signup",
+   "note": "تسجيل مجاني أو تشغيل ذاتي — لتتبع تغيّر صفحات الأسعار والشروط"
+  },
+  {
+   "eid": null,
+   "name": "Cloudflare Turnstile",
+   "en": "Cloudflare Turnstile",
+   "url": "https://www.cloudflare.com/products/turnstile/",
+   "section": "OPS",
+   "sub": "حماية الموقع",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "كود مجاني بدون بطاقة — بديل الكابتشا"
+   },
+   "account": "library_account",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Cloudflare WAF",
+   "en": "Cloudflare WAF",
+   "url": "https://developers.cloudflare.com/waf/",
+   "section": "OPS",
+   "sub": "حماية الموقع",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "خطة Free فيها Free Managed Ruleset"
+   },
+   "account": "library_account",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Cloudflare Free Plan",
+   "en": "Cloudflare Free Plan",
+   "url": "https://www.cloudflare.com/plans/free/",
+   "section": "OPS",
+   "sub": "حماية الموقع",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "شهادة SSL مجانية + DNSSEC + حماية أساسية"
+   },
+   "account": "library_account",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Security Headers",
+   "en": "Security Headers",
+   "url": "https://securityheaders.com/",
+   "section": "OPS",
+   "sub": "فحص الإعدادات",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — تقييم CSP وHSTS وباقي الهيدرز"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Mozilla Observatory",
+   "en": "Mozilla Observatory",
+   "url": "https://developer.mozilla.org/en-US/observatory",
+   "section": "OPS",
+   "sub": "فحص الإعدادات",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — تقييم أمني شامل للموقع"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Qualys SSL Labs",
+   "en": "Qualys SSL Labs",
+   "url": "https://www.ssllabs.com/ssltest/",
+   "section": "OPS",
+   "sub": "فحص الإعدادات",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "«This free online service» — تقييم SSL"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Google CSP Evaluator",
+   "en": "Google CSP Evaluator",
+   "url": "https://csp-evaluator.withgoogle.com/",
+   "section": "OPS",
+   "sub": "فحص الإعدادات",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — فحص سياسة CSP"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "MXToolbox",
+   "en": "MXToolbox",
+   "url": "https://mxtoolbox.com/SuperTool.aspx",
+   "section": "OPS",
+   "sub": "إيميل",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "فحوصات SPF وDKIM وDMARC مجانية"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "mail-tester",
+   "en": "mail-tester",
+   "url": "https://www.mail-tester.com/",
+   "section": "OPS",
+   "sub": "إيميل",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — تقييم وصول الإيميل (حد الاستخدام اليومي مش ظاهر في الصفحة؛ يتأكد عند أول استخدام)"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Google Safe Browsing — Site Status",
+   "en": "Google Safe Browsing — Site Status",
+   "url": "https://transparencyreport.google.com/safe-browsing/search",
+   "section": "OPS",
+   "sub": "فحص السمعة",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — هل الدومين مصنّف خطر"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "urlscan.io",
+   "en": "urlscan.io",
+   "url": "https://urlscan.io/about/",
+   "section": "OPS",
+   "sub": "فحص السمعة",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "«free service to scan and analyze websites»"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Verisign DNSSEC Debugger",
+   "en": "Verisign DNSSEC Debugger",
+   "url": "https://dnssec-debugger.verisignlabs.com/",
+   "section": "OPS",
+   "sub": "DNS",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مجاني — التحقق من توقيع DNSSEC"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Snyk",
+   "en": "Snyk",
+   "url": "https://snyk.io/plans/",
+   "section": "OPS",
+   "sub": "اعتماديات",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "خطة Free موجودة"
+   },
+   "account": "needs_signup",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "OSV-Scanner",
+   "en": "OSV-Scanner",
+   "url": "https://google.github.io/osv-scanner/",
+   "section": "OPS",
+   "sub": "اعتماديات",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "مفتوح المصدر ومجاني — فحص ثغرات الحزم"
+   },
+   "account": "no_account_needed",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "Bitwarden",
+   "en": "Bitwarden",
+   "url": "https://bitwarden.com/pricing/",
+   "section": "OPS",
+   "sub": "كلمات السر",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "خطة مجانية — إدارة كلمات السر ومشاركتها بأمان"
+   },
+   "account": "needs_signup",
+   "note": ""
+  },
+  {
+   "eid": null,
+   "name": "UptimeRobot",
+   "en": "UptimeRobot",
+   "url": "https://uptimerobot.com/",
+   "section": "OPS",
+   "sub": "مراقبة",
+   "cost": "free",
+   "cost_ar": "مجاني",
+   "in_canonical": false,
+   "verified": {
+    "at": "2026-12-25T19:56+02:00",
+    "http": 200,
+    "free_note": "خطة مجانية بـ٥٠ مراقب"
+   },
+   "account": "needs_signup",
+   "note": ""
+  }
+ ],
+ "report_to_supervisor": {
+  "time": "18:00",
+  "content": [
+   "حالة الهيدرز وSSL وDNS",
+   "أي ثغرة أو تحديث مطلوب بالخطورة",
+   "نتيجة فحص الروابط الجديدة",
+   "حالة الإيميل (SPF/DKIM/DMARC)",
+   "أي محاولة دخول أو رسالة مشبوهة",
+   "اللي مستني موافقة"
+  ]
+ },
+ "rules": [
+  "مفيش تغيير إعدادات أمنية من غير موافقة",
+  "مفيش رفع ملفات المكتبة لأي أداة فحص",
+  "مفيش أسرار (كلمات سر/توكنات) في أي تقرير",
+  "أي نتيجة فحص تتسجل بتاريخها وأداة الفحص"
+ ]
+}

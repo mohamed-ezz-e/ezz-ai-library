@@ -1,0 +1,159 @@
+{
+ "kind": "ezz-opendata-license-attempts",
+ "note": "محاولة واحدة لكل بوابة. «غير محقق» في الكارت معناها إن الترخيص ما اتقريش من مصدره — والملف ده دليل المحاولة، مش ذكرى.",
+ "attempts": [
+  {
+   "eid": [
+    "DATA-0003",
+    "DATA-0004",
+    "DATA-0011"
+   ],
+   "portal": "worldbank.org",
+   "tried": "https://www.worldbank.org/en/about/legal/terms-and-conditions",
+   "at": "2026-12-31",
+   "result": "اتقرأت — شروط استخدام الموقع بس، مفيش ترخيص بيانات مذكور في النص",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0007",
+    "DATA-0014"
+   ],
+   "portal": "who.int",
+   "tried": "https://www.who.int/about/policies/publishing/data-policy",
+   "at": "2026-12-31",
+   "result": "اتقرأت — صفحة سياسة البيانات، مفيش اسم ترخيص في النص المسحوب",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0006"
+   ],
+   "portal": "data.gov.uk",
+   "tried": "https://www.data.gov.uk/licence",
+   "at": "2026-12-31",
+   "result": "404 — المسار مش موجود",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0016"
+   ],
+   "portal": "data.gouv.fr",
+   "tried": "https://www.data.gouv.fr/en/licence",
+   "at": "2026-12-31",
+   "result": "404 — المسار مش موجود (صفحة الشروط الفرنسية اتقرأت قبل كده ومذكرتش ترخيص)",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0005"
+   ],
+   "portal": "data.europa.eu",
+   "tried": "https://data.europa.eu/en/terms",
+   "at": "2026-12-31",
+   "result": "404 — المسار مش موجود",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0017"
+   ],
+   "portal": "data.gov.in",
+   "tried": "https://data.gov.in/government-open-data-license-india",
+   "at": "2026-12-31",
+   "result": "404 — المسار مش موجود",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0001"
+   ],
+   "portal": "idsc.gov.eg",
+   "tried": "https://www.idsc.gov.eg/",
+   "at": "2026-12-31",
+   "result": "الصفحة الرئيسية اتقرأت — مفيش أي ذكر لترخيص البيانات",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0002"
+   ],
+   "portal": "cbe.org.eg",
+   "tried": "https://www.cbe.org.eg/ar",
+   "at": "2026-12-31",
+   "result": "الصفحة الرئيسية اتقرأت — مفيش أي ذكر لترخيص البيانات",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0008"
+   ],
+   "portal": "uis.unesco.org",
+   "tried": "https://uis.unesco.org/en/terms-use",
+   "at": "2026-12-31",
+   "result": "الصفحة مش متاحة للماسح (SOURCE_NOT_AVAILABLE)",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0010"
+   ],
+   "portal": "data.imf.org",
+   "tried": "https://data.imf.org/en/Data-Licensing",
+   "at": "2026-12-31",
+   "result": "404 — المسار مش موجود",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0009"
+   ],
+   "portal": "africaopendata.org",
+   "tried": "https://africaopendata.org/about",
+   "at": "2026-12-31",
+   "result": "نص الصفحة: «CfA content on this site is released under a Creative Commons 4.0 International License» — بيخص محتوى المنصة، مش بالضرورة كل مجموعة بيانات",
+   "license": "Creative Commons 4.0 International — لمحتوى المنصة (نص صفحة About)"
+  },
+  {
+   "eid": [
+    "DATA-0012"
+   ],
+   "portal": "data.afdb.org",
+   "tried": "https://data.afdb.org/",
+   "at": "2026-12-31",
+   "result": "الصفحة الرئيسية اتقرأت — مفيش ذكر لترخيص البيانات",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0013"
+   ],
+   "portal": "data.unescwa.org",
+   "tried": "https://data.unescwa.org/",
+   "at": "2026-12-31",
+   "result": "الصفحة الرئيسية اتقرأت — مفيش ذكر لترخيص البيانات",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0015"
+   ],
+   "portal": "github.com/datasets",
+   "tried": "https://github.com/datasets",
+   "at": "2026-12-31",
+   "result": "صفحة المنظمة اتقرأت — مفيش ترخيص معلن على الصفحة نفسها",
+   "license": null
+  },
+  {
+   "eid": [
+    "DATA-0018"
+   ],
+   "portal": "data.unhabitat.org",
+   "tried": "https://data.unhabitat.org/",
+   "at": "2026-12-31",
+   "result": "الصفحة الرئيسية اتقرأت — مفيش ذكر لترخيص البيانات",
+   "license": null
+  }
+ ]
+}

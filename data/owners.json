@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "updated": "2026-12-30",
+ "note": "الأسماء المعتمدة لوسم الكوميت (Owner). مصدرها مواصفة الوسم المعتمدة من main في ٣٠ ديسمبر ٢٠٢٦. أي اسم مش هنا = مخالف. أتمتة للـheartbeat وإعادة التوليد الآلية بس — أي كوميت بيغيّر حاجة الزائر بيقراها بياخد اسم وكيل.",
+ "owners": [
+  {"name": "main", "type": "human", "paths": []},
+  {"name": "وكيل البناء", "type": "agent", "paths": ["r/", "catalog/", "tools/gen_", "sitemap"]},
+  {"name": "مهندس الديكور", "type": "agent", "paths": ["brand3.css", "style.css", "hero-images", "og-image"]},
+  {"name": "المسؤول التقني", "type": "agent", "paths": ["app.js", "search-ar.js", "data/sa-index.json", "_redirects"]},
+  {"name": "المسؤول السيبراني", "type": "agent", "paths": [".github/workflows/", "_headers", "a11y.js"]},
+  {"name": "وكيل القانون", "type": "agent", "paths": ["laws/", "data/laws"]},
+  {"name": "وكيل المقياس الأسبوعي", "type": "agent", "paths": ["compare", "data/reports/"]},
+  {"name": "أتمتة", "type": "bot", "paths": []}
+ ]
+}

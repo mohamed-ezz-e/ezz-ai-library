@@ -1,0 +1,29 @@
+{
+ "_note": "ملفات البيانات المفتوحة اللي المكتبة بتنشرها في /downloads/. كل ملف بيتولّد من data/canonical.json في السلسلة (tools/gen_dublin_core.py وtools/gen_library_export.py) — مفيش ملف مكتوب بالإيد هنا. الحجم والعدد بيتقاسوا من الملف نفسه وقت التوليد.",
+ "files": [
+  {
+   "path": "data/dublin-core.json",
+   "name": "فهرس المكتبة بمعيار Dublin Core — JSON",
+   "kind": "JSON",
+   "desc": "كل سجل في المكتبة بـ١٥ عنصر Dublin Core، ومعاه مفتاح elements بيقول كل عنصر جاله من فين. العنصر اللي قيمته null مش عندنا في البيانات — مش صفر ومش \"unknown\"."
+  },
+  {
+   "path": "data/dublin-core.csv",
+   "name": "فهرس المكتبة بمعيار Dublin Core — CSV",
+   "kind": "CSV",
+   "desc": "نفس السجلات في جدول CSV يفتح في Excel أو Google Sheets. الأعمدة بنفس أسماء عناصر Dublin Core، والقيم المتعددة مفصولة بـ« ; »."
+  },
+  {
+   "path": "data/library-export.json",
+   "name": "بطاقة المورد لكل سجل — JSON",
+   "kind": "JSON",
+   "desc": "٢٢ حقلًا لكل سجل: المعرّف والقسم والرابط والترخيص وتصنيف المجانية ودليلها وتاريخ آخر فحص للرابط. الحقل غير الموجود = null."
+  },
+  {
+   "path": "data/library-export.csv",
+   "name": "بطاقة المورد لكل سجل — CSV",
+   "kind": "CSV",
+   "desc": "نفس بطاقة المورد في جدول CSV، عمود لكل حقل، صف لكل سجل."
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1280, height: 1000 }, locale: 'ar-EG' })).newPage();
+const errs=[]; p.on('pageerror', e=>errs.push(String(e).slice(0,100)));
+await p.goto('http://localhost:8091/index.html', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(1200);
+const cards = await p.$$eval('#sections .scard', els => els.map(e => ({h: e.querySelector('h3').innerText, href: e.getAttribute('href'), cnt: (e.querySelector('.scnt')||{}).innerText||''})));
+await (await p.$('#sections .grid-sections--home')).screenshot({ path: '/downloads/home-grid-new.png' });
+console.log(JSON.stringify({ errs, count: cards.length, first3: cards.slice(0,3) }, null, 1));
+await b.close();
