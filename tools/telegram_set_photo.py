@@ -103,6 +103,31 @@ def saved():
         return None
 
 
+def photo_sha256():
+    """بصمة الملف اللي بنرفعه.
+
+    (٢ يناير ٢٠٢٧) الحارس القديم كان بيقارن رابط `og:image` من t.me بالرابط
+    المسجّل. تليجرام بيدّي رابط CDN جديد مع كل رفع، ورابط الصفحة نفسها بيتغيّر
+    كمان، فالمقارنة كانت بتفشل حتى لو القناة على نفس الصورة بالحرف — والنتيجة
+    ١٢ نداء `setChatPhoto` في يوم واحد (٠٧:٢٩–١٢:١٦). البصمة بتقيس اللي
+    إحنا بنتحكّم فيه: نفس الملف = مفيش نداء.
+    """
+    import hashlib
+    try:
+        with open(PHOTO, 'rb') as fh:
+            return hashlib.sha256(fh.read()).hexdigest()
+    except OSError:
+        return None
+
+
+def saved_sha():
+    try:
+        with open(STATE, encoding='utf-8') as fh:
+            return (json.load(fh) or {}).get('photo_sha256')
+    except (OSError, ValueError):
+        return None
+
+
 def fail(stage, msg):
     print('FAIL %s: %s' % (stage, msg))
     record({'ok': False, 'stage': stage, 'error': str(msg)[:400]})
@@ -123,6 +148,10 @@ def main():
         print('تنبيه: مقدرتش أقرا صفحة القناة العامة (%s) — هنكمل بالنداء' % perr)
     print('صورة القناة الحالية (عامة): %s' % (before or '(مقروءة)' if perr else (before or '(بدون)')))
     print('photo من getChat: %s' % (bot_photo or '(البوت مش شايفها — متوقع للقنوات)'))
+    if saved_sha() and saved_sha() == photo_sha256():
+        print('OK: نفس ملف البانر اترفع قبل كده — مفيش نداء (بصمة %s)'
+              % (photo_sha256() or '')[:12])
+        return 0
     if before and saved() and saved() == before:
         print('OK: القناة على صورة البانر بالفعل — مفيش نداء')
         return 0
@@ -141,6 +170,7 @@ def main():
         after, aerr = public_photo(chat)
         if after and after != before:
             record({'ok': True, 'og_image': after, 'previous': before,
+                    'photo_sha256': photo_sha256(),
                     'source': 'img/telegram-channel-photo-512.png'})
             print('صورة القناة بعد النداء: %s' % after[:80])
             print('OK: الصورة اتغيّرت واتأكدت من الصفحة العامة')
@@ -148,6 +178,7 @@ def main():
     if perr or not after:
         # مفيش قراءة عامة موثوقة: setChatPhoto رجع ok، بنسجّل إن التأكيد ناقص
         record({'ok': True, 'verified': False, 'note': 'setChatPhoto ok · تأكيد الصفحة العامة متعذّر',
+                'photo_sha256': photo_sha256(),
                 'previous': before})
         print('OK (بلا تأكيد بصري): setChatPhoto رجع ok، والصفحة العامة مش مقروءة')
         return 0
