@@ -69,7 +69,7 @@
       '.ezz-install-card.ezz-dragging{cursor:grabbing}' +
       '.ezz-install-txt{display:block;font-weight:800;color:#fff;margin:0 0 10px}' +
       '.ezz-install-acts{display:flex;gap:8px}' +
-      '.ezz-install-acts button{flex:1 1 0;min-height:42px;border-radius:9px;border:0;font:inherit;' +
+      '.ezz-install-acts button{flex:1 1 0;min-height:44px;border-radius:9px;border:0;font:inherit;' +
       'font-weight:800;cursor:pointer;padding:0 8px}' +
       '.ezz-install-yes{background:#C8A45C;color:#0A1A33}' +
       '.ezz-install-no{background:transparent;color:#C8A45C;border:1px solid rgba(200,164,92,.55)}' +
