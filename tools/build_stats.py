@@ -170,8 +170,11 @@ def main(root):
     # السطر اللي بيشرح الفرق يقول الحقيقة من غير ما يخترع فئة سادسة.
     _cc_blank = sum(1 for r in cat_recs if not str(r.get('cost_class') or '').strip())
     _cc_explicit_unknown = cost_class.get('unknown', 0) - _cc_blank
+    # (٢ يناير ٢٠٢٧، main) قرار محمد: كتب وزارة التربية والتعليم تفضل في المكتبة
+    # بلافتة حقوق، لكنها **مش مصدر حر** — ممنوع تتحسب في أي عدّاد للمجاني.
     _fd = sum(1 for r in cat_recs
-               if (r.get('cost_class') or '') in ('free', 'free_partial'))
+               if (r.get('cost_class') or '') in ('free', 'free_partial')
+               and r.get('license_state') != 'rights_reserved')
     st = collections.Counter(s.get('status') for s in cat_v['sections'])
     m = cat_v['meta']
     out['catalog'] = {
