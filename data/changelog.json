@@ -4,7 +4,7 @@
  "days": [
   {
    "date": "2027-01-02",
-   "count": 5,
+   "count": 28,
    "in_library": 0,
    "items": [
     {
@@ -59,6 +59,83 @@
      "sec": "GAME",
      "secn": 34,
      "sub": "الألعاب",
+     "cost": "مجاني بسقف غير معلن",
+     "lib": false
+    },
+    {
+     "id": "HIST-10",
+     "name": "العصر العتيق — وزارة السياحة والآثار",
+     "en": "Early Dynastic Period — Egyptian Ministry of Tourism and Antiquities",
+     "url": "https://egymonuments.gov.eg/ar/historical-periods/early-dynastic-period",
+     "sec": "HIST",
+     "secn": 33,
+     "sub": "العصر العتيق",
+     "cost": "مجاني بسقف غير معلن",
+     "lib": false
+    },
+    {
+     "id": "HIST-11",
+     "name": "الدولة القديمة — وزارة السياحة والآثار",
+     "en": "Old Kingdom — Egyptian Ministry of Tourism and Antiquities",
+     "url": "https://egymonuments.gov.eg/ar/historical-periods/old-kingdom",
+     "sec": "HIST",
+     "secn": 33,
+     "sub": "الدولة القديمة",
+     "cost": "مجاني بسقف غير معلن",
+     "lib": false
+    },
+    {
+     "id": "HIST-12",
+     "name": "ممفيس ومقبرتها: حقول الأهرام من الجيزة إلى دهشور — يونسكو",
+     "en": "Memphis and its Necropolis — the Pyramid Fields from Giza to Dahshur (UNESCO)",
+     "url": "https://whc.unesco.org/ar/list/86/",
+     "sec": "HIST",
+     "secn": 33,
+     "sub": "الدولة القديمة",
+     "cost": "مجاني بسقف غير معلن",
+     "lib": false
+    },
+    {
+     "id": "HIST-13",
+     "name": "الجيزة الرقمية — مشروع جامعة هارفارد",
+     "en": "Digital Giza — Harvard University",
+     "url": "https://giza.fas.harvard.edu/",
+     "sec": "HIST",
+     "secn": 33,
+     "sub": "الدولة القديمة",
+     "cost": "مجاني بسقف غير معلن",
+     "lib": false
+    },
+    {
+     "id": "HIST-14",
+     "name": "الدولة الوسطى — وزارة السياحة والآثار",
+     "en": "Middle Kingdom — Egyptian Ministry of Tourism and Antiquities",
+     "url": "https://egymonuments.gov.eg/ar/historical-periods/middle-kingdom",
+     "sec": "HIST",
+     "secn": 33,
+     "sub": "الدولة الوسطى",
+     "cost": "مجاني بسقف غير معلن",
+     "lib": false
+    },
+    {
+     "id": "HIST-15",
+     "name": "الدولة الحديثة — وزارة السياحة والآثار",
+     "en": "New Kingdom — Egyptian Ministry of Tourism and Antiquities",
+     "url": "https://egymonuments.gov.eg/ar/historical-periods/new-kingdom",
+     "sec": "HIST",
+     "secn": 33,
+     "sub": "الدولة الحديثة",
+     "cost": "مجاني بسقف غير معلن",
+     "lib": false
+    },
+    {
+     "id": "HIST-16",
+     "name": "طيبة القديمة ومقبرتها — يونسكو",
+     "en": "Ancient Thebes with its Necropolis (UNESCO)",
+     "url": "https://whc.unesco.org/ar/list/87/",
+     "sec": "HIST",
+     "secn": 33,
+     "sub": "الدولة الحديثة",
      "cost": "مجاني بسقف غير معلن",
      "lib": false
     }

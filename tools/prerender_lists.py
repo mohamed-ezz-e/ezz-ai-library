@@ -140,10 +140,20 @@ def cat_card(r):
     else:
         note = ''
     if r.get('evidence_url'):
-        note += ('<div class="rec-arch ev"><a href="%s" target="_blank" rel="noopener nofollow">'
-                 'دليل التحقق: نسخة مؤرشفة%s</a> <small>بتاريخ النسخة — الأرشيف مش دليل إن الرابط شغال دلوقتي</small></div>'
-                 % (esc(r['evidence_url']),
-                    (' (%s)' % esc(ar_date(r['evidence_date']))) if r.get('evidence_date') else ''))
+        # (٢ يناير ٢٠٢٧، main) الوسم كان بيكتب أي دليل كأنه «نسخة مؤرشفة» — وده
+        # كذب على الزائر لسجل دليله صفحة حيّة على موقع المصدر. الأرشيف ليه نصه،
+        # والصفحة الحيّة ليها نصها، والتاريخ هو تاريخ القراءة.
+        _ev = r['evidence_url']
+        _when = r.get('evidence_date') or r.get('evidence_checked') or ''
+        _when_ar = (' (%s)' % esc(ar_date(_when))) if _when else ''
+        if 'web.archive.org' in _ev:
+            note += ('<div class="rec-arch ev"><a href="%s" target="_blank" rel="noopener nofollow">'
+                     'دليل التحقق: نسخة مؤرشفة%s</a> <small>بتاريخ النسخة — الأرشيف مش دليل إن الرابط شغال دلوقتي</small></div>'
+                     % (esc(_ev), _when_ar))
+        else:
+            note += ('<div class="rec-arch ev"><a href="%s" target="_blank" rel="noopener nofollow">'
+                     'دليل التحقق: صفحة من المصدر%s</a> <small>الصفحة اتقرأت من موقع المصدر نفسه — مش نسخة أرشيف</small></div>'
+                     % (esc(_ev), _when_ar))
     # (١ يناير ٢٠٢٧، main) نفس بادج الفهرس بالظبط، من نفس ev_class المحسوب في
     # gen_views — الصفحة اللي بيشوفها الزائر لازم تقول «بلا دليل» على السجل اللي
     # محدش فتحله مصدر، مش تسيبه يبان متحقق.

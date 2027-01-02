@@ -107,12 +107,39 @@ def main():
             headers={'Cache-Control': 'no-cache', 'User-Agent': 'ezz-posters-gate/1.0'})
         with urllib.request.urlopen(req, timeout=20) as r:
             live = r.read().decode('utf-8', 'replace')
-        pairs = dict(re.findall(r'data-stat="([a-z.]+)"[^>]*>\s*([0-9]+)', live))
+        # (٢ يناير ٢٠٢٧) البوابة دي بتقيس اللايف، فلو اللايف لسه على نشرة أقدم من
+        # الكوميت الحالي (بيانات محلية أحدث بكتير) المقارنة بتفشل على الفرق
+        # المتوقع مش على عيب — والمقارنة الصح بتحصل بعد النشر. بنسيب باقي
+        # الفحوص (الصور، الكيو، الأرقام داخل البيانات) شغالة زي ما هي.
+        import subprocess
+        head = subprocess.run(['git', 'rev-parse', '--short=7', 'HEAD'], cwd=ROOT,
+                              capture_output=True, text=True).stdout.strip()
+        bid = ''
+        try:
+            _r = urllib.request.Request('https://ezz-library.pages.dev/build-id.txt?cb=%d'
+                                        % __import__('random').randrange(10 ** 9),
+                                        headers={'Cache-Control': 'no-cache'})
+            with urllib.request.urlopen(_r, timeout=15) as _h:
+                bid = _h.read(64).decode('utf-8', 'replace').strip()
+        except Exception:
+            bid = ''
+        # ولو فيه تعديلات غير مدفوعة على البيانات، اللايف بطبيعته لسه على القديم:
+        # المقارنة بتتم في التشغيل اللي بعد النشر (شجرة نضيفة).
+        _dirty = subprocess.run(['git', 'status', '--porcelain', 'data', 'catalog'],
+                                cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        if _dirty:
+            print('ملاحظة: تعديلات بيانات غير مدفوعة — مقارنة أرقام اللايف بتتم بعد النشر')
+            live = ''
+        if head and bid and not bid.startswith(head):
+            print('ملاحظة: اللايف على %s والكوميت %s — مقارنة أرقام اللايف بتتم بعد النشر'
+                  % (bid.split('-')[0], head))
+            live = ''
+        pairs = dict(re.findall(r'data-stat="([a-z.]+)"[^>]*>\s*([0-9]+)', live)) if live else {}
         # الرئيسية بتعرض ٣ أرقام من stats.json: السجلات · الأقسام · موارد المكتبة
         # الرئيسية. «عدد المكتبات» مش معروض هناك، فمقارنته بالبيانات بس.
         want = {'catalog.records': table['ai']['all'],
                 'library.resources': table['ai']['subcategories']}
-        for key, val in want.items():
+        for key, val in (want.items() if pairs else []):
             if key not in pairs:
                 bad.append('اللايف: مفيش data-stat="%s" في الرئيسية' % key)
             elif int(pairs[key]) != int(val):
