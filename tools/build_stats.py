@@ -394,7 +394,10 @@ def main(root):
         m = re.search(r'<!--laws-stat:start-->(.*?)<!--laws-stat:end-->', lh, re.S)
         if m:
             block = m.group(1)
-        nums = [int(n.replace(',', '')) for n in re.findall(r'<b>([\d,]+)</b>', block)]
+        # (٢ يناير ٢٠٢٧) باتش laws بقى بيحط data-num على <b>، فالوسم مش
+        # `<b>` بالحرف — من غير التعديل ده الرقم مكانش بيتقرأ وstats.laws
+        # بقى None وبوابة الكانونيكال فشلت.
+        nums = [int(n.replace(',', '')) for n in re.findall(r'<b[^>]*>([\d,٠-٩]+)</b>', block)]
         if len(nums) >= 2:
             # official_links مكانه الصفحة قبل كده؛ لو مش معروض فيها بنحافظ على آخر رقم
             # متحقق (مش بنخترع صفر ولا رقم جديد) - والمصدر القانوني بيملك الرقم ده.
