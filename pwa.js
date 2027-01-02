@@ -64,12 +64,12 @@
       'border:1px solid rgba(200,164,92,.65);background:#0A1A33;color:#C8A45C;cursor:pointer;' +
       'display:flex;align-items:center;justify-content:center;padding:0;' +
       'box-shadow:0 8px 20px rgba(10,26,51,.42);' +
-      'right:calc(var(--ezzbot-x,16px) + 64px);bottom:var(--ezzbot-y,24px)}' +
+      'left:calc(var(--ezzbot-x,16px) + 64px);bottom:var(--ezzbot-y,24px)}' +
       '.ezz-install-fab svg{width:22px;height:22px;display:block}' +
       '.ezz-install-fab:focus-visible{outline:3px solid #C8A45C;outline-offset:3px}' +
       '.ezz-pwa-tip{position:fixed;z-index:9998;max-width:260px;padding:10px 12px;border-radius:10px;' +
       'background:#0A1A33;color:#fff;border:1px solid rgba(200,164,92,.55);font-size:13px;line-height:1.6;' +
-      'box-shadow:0 10px 24px rgba(10,26,51,.45);right:calc(var(--ezzbot-x,16px) + 64px);' +
+      'box-shadow:0 10px 24px rgba(10,26,51,.45);left:calc(var(--ezzbot-x,16px) + 64px);' +
       'bottom:calc(var(--ezzbot-y,24px) + 56px)}' +
       '.ezz-pwa-tip b{color:#C8A45C}' +
       '.ezz-install-btn{font:inherit;font-weight:700;cursor:pointer;background:#C8A45C;color:#0A1A33;' +
