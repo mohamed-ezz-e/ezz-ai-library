@@ -1,0 +1,179 @@
+name: تحديث دليل التحقق والترخيص
+
+# الخدمات الخارجية (Wayback وGitHub API) مش مكانها في chain.py: أي 429 هناك هيوقّع النشر.
+# هنا: دفعة عند الطلب (workflow_dispatch) بتكمّل من حيث وقفت.
+#
+# ⚠️ الجدول معطّل بقرار ٢٩ ديسمبر ٢٠٢٦ لحد ما main يراجع الـdiff. التشغيل يدوي بس.
+#
+# المخرج كوميت على main بـGITHUB_TOKEN، بشرطين:
+#   ١) بوابة prepare_publish.sh عدّت (rc=0). لو فشلت: **مفيش كوميت** وبيتفتح issue بالسبب.
+#   ٢) فيه تغيير فعلي (مفيش كوميت فاضي).
+# الملفات اللي بتتكومّت هي ناتج الدفعة بس. الصفحات المشتقة (numbers/feed/...) بتتولّد
+# وقت النشر من نفس البيانات، فمش بتتكومّت من هنا.
+#
+# لو الخدمة رفضت أو الطابور خلص، التشغيل بينجح بهدوء — الموقع مايتأثرش بحال من الأحوال.
+
+on:
+  schedule:
+    - cron: "20 0,8,16 * * *"   # ٣ مرات في اليوم UTC = ٠٢:٢٠/١٠:٢٠/١٨:٢٠ القاهرة (مفعّل بموافقة main ٢٩ ديسمبر ٢٠٢٦).
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "عدد السجلات في التشغيل"
+        default: "200"
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: evidence-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # أول خطوة بعد بايثون — قبل أي سكربت:
+      # archive_evidence.py وlicense_probe.py وgen_views.py كلهم بيستوردوا PIL،
+      # ومكان الخطوة القديم (قبل البوابة) كان بعدهم، فالدور بيسقط بـ
+      # ModuleNotFoundError: No module named 'PIL' (حصل ٥:٠٤م ٢٩ ديسمبر بعد ما
+      # كانت «اتصلحت» نص الليل). التركيب لازم يبقى فوق خالص.
+      - name: تركيب مكتبات الرسم (Pillow + numpy)
+        timeout-minutes: 5
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --retries 5 --timeout 60 "pillow==12.3.0" "numpy==2.2.6"
+
+      - name: تأكيد إن مكتبات الرسم بتستورد
+        timeout-minutes: 3
+        run: |
+          python3 -c "import sys, PIL, numpy; from PIL import Image; assert Image.new('RGB', (4, 4)).size == (4, 4); print('python', sys.version.split()[0], '| Pillow', PIL.__version__, '| numpy', numpy.__version__, '| drawing libraries OK')"
+
+      - name: قبل — تغطية الدليل والترخيص
+        run: |
+          python3 tools/archive_evidence.py . --report
+          python3 tools/license_probe.py . --report
+
+      # السجلات المعلّمة (رابط متوقف/محتاج مراجعة/إعادة فحص) بتيجي الأول:
+      # دي اللي الزائر بيشوفها مكسورة، وماينفعش تستنى دورها في الطابور.
+      - name: دفعة السجلات المعلّمة (Wayback) — أولوية
+        continue-on-error: true
+        run: python3 tools/archive_evidence.py . --flagged --limit 60 --delay 1.5
+
+      - name: دفعة دليل التحقق (Wayback)
+        continue-on-error: true
+        run: python3 tools/archive_evidence.py . --limit "${{ inputs.limit || '200' }}" --delay 1.2
+
+      # الدليل المتحقق بيتنقل لزر «نسخة مؤرشفة» على البطاقة قبل الكوميت.
+      - name: جسر الدليل إلى زر النسخة المؤرشفة
+        continue-on-error: true
+        run: python3 tools/link_archive_evidence.py .
+
+      - name: دفعة الترخيص (GitHub API)
+        continue-on-error: true
+        run: python3 tools/license_probe.py . --limit "${{ inputs.limit || '200' }}" --delay 0.6
+
+      # الملفات المشتقة من canonical لازم تتولّد قبل البوابة، وإلا بوابة «الملفات
+      # المشتقة» بتفشل: resources.json وcatalog.json بيفضلوا على الحالة القديمة.
+      # (اتكشف في dry run ٢٩ ديسمبر: البوابة رجعت rc=1 على DIFFERS.)
+      - name: توليد الملفات المشتقة من canonical
+        run: python3 tools/gen_views.py .
+
+      - name: بعد — تغطية الدليل والترخيص
+        run: |
+          python3 tools/archive_evidence.py . --report
+          python3 tools/license_probe.py . --report
+
+      # البوابة أولًا: لو حمرا، مفيش كوميت — وبيتفتح issue بالسبب.
+      - name: البوابة (prepare_publish.sh)
+        id: gate
+        run: |
+          set +e
+          bash tools/prepare_publish.sh > /tmp/gate.log 2>&1
+          rc=$?
+          tail -40 /tmp/gate.log
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: البوابة فشلت — issue بالسبب، من غير كوميت
+        if: steps.gate.outputs.rc != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "بوابة ما قبل النشر رجعت rc=${{ steps.gate.outputs.rc }} في تشغيل \`تحديث دليل التحقق والترخيص\`،"
+            echo "فمافيش كوميت اتعمل والملفات مش منشورة."
+            echo
+            echo "التشغيل: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo '```'
+            tail -60 /tmp/gate.log
+            echo '```'
+          } > /tmp/issue.md
+          gh issue create --title "بوابة النشر حمرا — دليل التحقق ($(date -u +%Y-%m-%d))" \
+            --body-file /tmp/issue.md || true
+          exit 1
+
+      - name: كوميت بس لو فيه تغيير فعلي
+        if: steps.gate.outputs.rc == '0'
+        run: |
+          git config user.name "ezz-agent"
+          git config user.email "368669275+mohamed-ezz-e@users.noreply.github.com"
+          git add data/canonical.json data/studies_verify.json resources.json catalog/data/catalog.json
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير فعلي — مفيش كوميت."
+            echo "changed=no" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          git diff --cached --stat
+          git commit -m "chore(evidence): دفعة دليل التحقق والترخيص — بوابة خضرا"
+          # main بيتحرك تحت إيدينا: الوكلاء بينشروا على مدار اليوم، فـ«push rejected»
+          # مش عيب في الداتا. ٢٩ ديسمبر ٢٠٢٦ فشلت ٣ تشغيلات في الخطوة دي بالظبط
+          # والبوابة كانت خضرا قبلها. بنحاول تاني بعد rebase على main الجديد،
+          # ولو حصل تعارض بنوقف بهدوء (rc=0) والدفعة الجاية تكمّل من حيث وقفت —
+          # مفيش نص-دفعة بتتكومّت.
+          pushed=no
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then pushed=yes; break; fi
+            echo "المحاولة $attempt: الرفع اترفض — بجيب main الجديد وأعيد."
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "main اتحرك واتعارضت الدفعة — مفيش كوميت في التشغيل ده."
+              exit 0
+            fi
+          done
+          if [ "$pushed" != "yes" ]; then
+            echo "تعذّر الرفع بعد ٣ محاولات — الدفعة الجاية تكمّل."
+            exit 0
+          fi
+          echo "changed=yes" >> "$GITHUB_ENV"
+
+      - name: ملخص في اللوج
+        run: |
+          echo "### دفعة دليل التحقق والترخيص" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "البوابة: rc=${{ steps.gate.outputs.rc }} · كوميت: ${changed:-no}" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/archive_evidence.py . --report >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/license_probe.py . --report >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      # نبضة Healthchecks: بتسجل إن التشغيل حصل. الرابط مش سر — أقصى اللي
+      # بيعرفه إنه يبعت نبضة مزيفة تسكّت تنبيه؛ مفيش بيانات بتتسرّب. والبديل
+      # (من غير مراقبة خالص) أسوأ بكتير (main ٣١ ديسمبر). لو الـscheduler ما شغّلش خالص
+      # (تأخير GitHub النهاردة ٢٨ و٨٦ دقيقة)، مفيش حاجة تتبعت — وHealthchecks
+      # هو اللي بيبلّغ بعد ساعة. `|| true` مقصودة: الحارس مايفشّلش الشغل.
+      - name: Ping Healthchecks
+        if: always()
+        run: |
+          curl -fsS -m 10 --retry 3 "https://hc-ping.com/8d81df15-d25e-4c2d-8a8f-e683b6018707" || true

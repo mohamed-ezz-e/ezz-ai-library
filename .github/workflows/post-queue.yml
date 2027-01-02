@@ -1,0 +1,492 @@
+name: Post queue
+
+# Publishes the due Facebook post slot into facebook-feed.xml. The RSS Zap reads
+# the feed and posts whatever is new, so the whole schedule costs nothing and is
+# not limited by the Zapier task cap.
+#
+# Runs every five minutes, but GitHub sometimes coalesces scheduled runs to about
+# one an hour. A slot is never published before its time: the first run at or after
+# the slot time promotes it, and it stays eligible for late_grace_minutes (90) after
+# the slot, so a late run still publishes it. Past the grace it is reported as
+# MISSED and left pending rather than posted hours late.
+#
+# The commit it makes is derived entirely from data/post_queue.json, which is
+# merged through a PR with its posters and captions. This job flips the slot to
+# published, appends it to data/feed_manual.json and rebuilds the feed - nothing
+# else, and it fails loudly rather than skip a post.
+
+on:
+  schedule:
+    # كل ساعة، مش كل ٥ دقايق: التشغيل الفاشل كل ٥ دقايق كان بيعمل ٧٣ سطر فشل في
+    # اليوم ويجرب نفس العنصر من غير داعي. العنصر اللي بيفشل ٣ مرات بيتحط failed
+    # بسبب، والسلوت اللي عدّى الـgrace بيتحط missed - فمفيش إعادة للأبد.
+    # (٢ يناير ٢٠٢٧، main) جدول واحد بس. كان فيه اتنين (*/10 + 7,17,…) يعني
+    # ١٢ تشغيل في الساعة، وده اللي زوّد احتمال إن GitHub يرمي تشغيلات —
+    # حصل فعلًا ٢ يناير: ١٠:٠٠ و١٠:٠٧ ماتشغلوش. slot-watch كل ١٥ دقيقة
+    # هو شبكة الأمان، ومش محتاجين مضاعفة الجدول.
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-queue
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install the drawing libraries
+        run: python3 -m pip install --quiet pillow==12.3.0 "numpy==2.2.6"
+
+      # main moves under this run when a content PR merges while it is generating,
+      # so it starts from the newest main rather than the commit that triggered it.
+      - name: Sync with main before generating
+        run: git pull --rebase --autostash origin main
+
+      # بوابة ختم التحميل بتقرا الـPDF بـpdftotext، والرنر مافهوش poppler.
+      # من غير السطر ده البوابة بتفشل كل ساعة وتوقف نشر السلوت كله.
+      - name: Install poppler for the PDF stamp check
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      - name: What is queued
+        run: python3 tools/queue_promote.py --status
+
+      # The feed the Zap reads carries each poster and its numbers, so the
+      # images are redrawn first when the data moved, and nothing is promoted
+      # while a number still disagrees with data/stats.json.
+      - name: Generate the posters and the feed, then verify every number
+        run: |
+          # (٣١ ديسمبر ٢٠٢٦) prepare_publish.sh بينادي record_page_generator في
+          # ترتيبه القديم، فبيكتب ٩٩٠ صفحة سجل من غير روابط الأصول اللي خطوات
+          # chain.py اللي بعده بتحقنها — الشجرة تبقى وسخة والنشر يرفض. الترتيب
+          # الوحيد المعتمد بقى chain.py، وبعده بوابة الانحراف نفسها.
+          python3 tools/chain.py
+          bash tools/check_canonical.sh
+
+      # سلوت ٠٨:٠٠ بيلخّص «إضافات أمس»، فما ينفعش يتكتب قبل يومه. قبل كده كان
+      # بيتكتب بكلام عام أو يتأجل، والكيو كان دايمًا واقف عند بكرة. بيتولّد هنا من
+      # data/changelog.json بعد ما prepare_publish يجدده؛ ولو مفيش إضافات أمس
+      # مابيعملش سلوت خالص — صفحة بلا جديد مش عيب، بوست عام كل يوم عيب.
+      - name: Generate today's 08:00 slot from yesterday's additions
+        run: python3 tools/gen_daily_slot.py
+
+      # (١ يناير ٢٠٢٧) تيك توك ويوتيوب شورتس قناتين كاملتين: كل سلوت في النافذة
+      # بياخد فيديو عمودي ١٠٨٠×١٩٢٠ مبني من بوستر السلوت نفسه (media/tiktok/<guid>.mp4)
+      # وكابشن مقصوص من الوصف المعتمد. ffmpeg موجود على ubuntu-latest.
+      # الملفات بتتكومّت لأن الناشر بيقرا الطابور من الدومين ويجيب الأصل بالرابط،
+      # ومن غير كوميت الملف مش موجود على الموقع خالص.
+      # continue-on-error: توليد أصل تيك توك ماينفعش يوقف تليجرام وفيسبوك. لو
+      # الرسم فشل (خط عربي ناقص في الرنر، صورة مفقودة)، السلوت التاني يكمل،
+      # والبوابة في آخر الـjob هي اللي تفشل التشغيل بصوت عالي.
+      - name: Build the vertical video for the slots in the window
+        continue-on-error: true
+        run: python3 tools/gen_tiktok.py --write --prune 4
+
+      - name: Promote the due slot
+        run: python3 tools/queue_promote.py --write
+
+      # A rejected push is how the 2026-12-23 12:00 slot was lost: the promote step
+      # had succeeded, then a content merge landed on main and the push was refused.
+      # The slot state lives only in this commit, so the commit has to land: rebase
+      # onto the newest main and retry instead of failing the run.
+      - name: Commit the feed change
+        run: |
+          git config user.name "ezz-post-queue"
+          git config user.email "post-queue@users.noreply.github.com"
+          git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json media/tiktok
+          # الفحص على اللي هنكومته مش على الشجرة كلها: بعد chain.py الشجرة فيها
+          # ملفات مولّدة مش من ضمن القايمة دي، فـ`git diff --quiet` كانت بترجع
+          # «فيه تغييرات» والكوميت يطلع فاضي ويفشل بلا أي رسالة (٣١ ديسمبر،
+          # تشغيل ٤٩٩: خطوة ١١ وقعت بعد ما كانت خضرا في ٤٩٨).
+          if git diff --cached --quiet; then
+            echo "nothing due - no commit"
+            exit 0
+          fi
+          if ! git commit -m "chore(queue): due slot and/or today 08:00 slot"; then
+            echo "::error::commit failed: $(git status --porcelain | head -3 | tr '\n' ' ')"
+            exit 1
+          fi
+          for attempt in 1 2 3 4 5; do
+            # A rebase conflicts every time here: the telegram agent commits the
+            # same files (data/post_queue.json and fb/ posters) between this run's
+            # checkout and its push, and two edits to the same JSON lines and the
+            # same JPEG cannot merge. Retrying the rebase can never win, so start
+            # again from the newest main and recompute the slot on top of it. The
+            # reset is deliberate: forcing our own copy would erase the slots the
+            # telegram agent already recorded as published, and the queue would
+            # post them a second time.
+            #
+            # Every failing command reports its own error as an annotation: the run
+            # log needs a token to read, the annotations do not, so this is how the
+            # next failure says out loud what broke (30 December: the step failed
+            # five times and the log was unreadable).
+            if ! git pull --rebase --autostash origin main; then
+              git rebase --abort 2>/dev/null || true
+              if ! git fetch -q origin main; then
+                echo "::error::fetch origin main failed: $(git fetch origin main 2>&1 | tail -1)"
+                exit 1
+              fi
+              if ! git reset --hard FETCH_HEAD; then
+                echo "::error::reset --hard FETCH_HEAD failed at $(git rev-parse --short FETCH_HEAD 2>&1 | head -1)"
+                exit 1
+              fi
+              if ! python3 tools/gen_daily_slot.py; then
+                echo "::error::gen_daily_slot.py failed after the resync"
+                exit 1
+              fi
+              if ! python3 tools/queue_promote.py --write; then
+                echo "::error::queue_promote.py --write failed after the resync"
+                exit 1
+              fi
+              git add data/post_queue.json data/feed_manual.json facebook-feed.xml fb/ data/post_images.json media/tiktok
+              if git diff --cached --quiet; then
+                echo "nothing due after the resync onto main - no commit"
+                exit 0
+              fi
+              if ! git commit -m "chore(queue): due slot and/or today 08:00 slot"; then
+                echo "::error::commit failed after the resync: $(git status --porcelain | head -3 | tr '\n' ' ')"
+                exit 1
+              fi
+            fi
+            if push_out=$(git push origin HEAD:main 2>&1); then
+              echo "pushed the promoted slot on attempt $attempt"
+              exit 0
+            fi
+            echo "::warning::push rejected on attempt $attempt: $(echo "$push_out" | tail -1)"
+            sleep $((attempt * 5))
+          done
+          echo "::error::the slot was promoted but could not be pushed after 5 attempts - it is still pending, check the next run"
+          exit 1
+
+      # النشر: المشروع Direct Upload مش متوصل بـGitHub (source = null)، فالـcommit
+      # مابيوصلش للموقع لوحده. والزاب بيقرا الفيد من **الموقع**، فسلوت بيتسجل
+      # published في الريبو وبوسط ماطلعش = سجل بيقول تم وحقيقة بتقول لأ — وده أسوأ
+      # من سلوت فات، لأن الفوت بيبان في السجل ده لأ.
+      # لو السر لسه ما اتضافش، الخطوة بتتخطى بتحذير بدل ما تفشل كل ١٥ دقيقة:
+      # فشل متكرر بلا سبب بيعلم الناس يتجاهلوا التنبيهات. الحماية الحقيقية في
+      # خطوة التحقق اللي بعدها — بتفشل لما سلوت فعلاً اتنشر ومش لاقيه في الفيد.
+      - name: Deploy the site so the feed the Zap reads actually changes
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # (٣٠ ديسمبر ٢٠٢٦) كان هنا `exit 0` مع تحذير: الخطوة كانت «تنجح» والنشر
+          # مش بيحصل خالص، والدومين يفضل على نشرة قديمة شهور. ده اللي خلّى ٨ نشرات
+          # الليلة ترجع success والموقع ما يتغيّرش. دلوقتي بيفشل بصوت عالي.
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::سر CLOUDFLARE_API_TOKEN مش موجود/فاضي — النشر مستحيل. ضيفه في Settings → Secrets and variables → Actions. الموقع مش هيتحدّث لحد ما يتضاف."
+            exit 1
+          fi
+          # (٣٠ ديسمبر ٢٠٢٦) نفس باج الـaccount id اللي في pages-secrets: لو السر
+          # فاضي، wrangler بياخد الحساب الافتراضي من التوكن. لو التوكن شغال على أكتر
+          # من حساب، النشرة بتروح مشروع تاني بنفس الاسم وترجع success والدومين ما
+          # بيتحركش. بنستخدم نفس الـfallback اللي في publish.sh، وبنطبع الطول بس.
+          export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-69ae85861091a430075bed630a3a551b}"
+          echo "account id length: ${#CLOUDFLARE_ACCOUNT_ID}"
+          # build-id.txt بيتكتب في publish.sh بس، والـworkflow بينشر بـwrangler مباشرة،
+          # فمن غير السطر ده الملف المنشور بيفضل على بصمة قديمة وفحص البصمة اللي تحت
+          # هيفشل دايمًا. نفس الصيغة: <sha9>-<epoch>.
+          # (١ يناير ٢٠٢٧) سباق مسارين: deploy.yml بينشر على الدفع، والخطوة دي
+          # بتنشر بـwrangler. تشغيل بدأ قبل كوميت أحدث كان بينشر شجرته القديمة
+          # فوق الأحدث ويرجّع الفيد (اللايف بقى 6d9ecbff0 والكوميت 8b3eed7d9).
+          # الحل: بننشر **أحدث main** مش نسخة التشغيل، وبوابة تمنع النشر فوق
+          # لايف مش من نسل اللي بننشره.
+          if ! git fetch -q origin main; then
+            echo "::error::تعذّر جلب main قبل النشر"
+            exit 1
+          fi
+          git reset -q --hard FETCH_HEAD
+          head_sha=$(git rev-parse --short=9 HEAD)
+          live_id=$(curl -sS -H 'Cache-Control: no-cache' \
+            "https://ezz-library.pages.dev/build-id.txt?cb=$(date +%s%N)" | tr -d '\r\n' || true)
+          live_sha=${live_id%%-*}
+          if [ -n "$live_sha" ] && [ "$live_sha" != "$head_sha" ]; then
+            if git cat-file -e "${live_sha}^{commit}" 2>/dev/null; then
+              if git merge-base --is-ancestor "$live_sha" "$head_sha"; then
+                echo "OK: اللايف $live_sha أقدم من $head_sha — النشر للأمام"
+              else
+                echo "::error::اللايف على $live_sha وهو مش من نسل $head_sha — فيه مسار نشر تاني بيبعت كوميت قديم. مش هننشر فوقه."
+                exit 1
+              fi
+            fi
+          fi
+          printf '%s-%s\n' "$head_sha" "$(date +%s)" > build-id.txt
+          # (٣٠ ديسمبر ٢٠٢٦) نفس قاعدة publish.sh: مفيش نشر من شجرة مش متكومتة.
+          # الملفات اللي بتتغيّر بطبيعتها في كل تشغيل مستثناة.
+          # (٣١ ديسمبر ٢٠٢٦) التوليد بيسيب ملفات مولّدة مش متكومتة (بوسترات ·
+          # كروت · فهرس التصدير). دي مش محتوى: النشر بياخد الكوميت نفسه اللي عدّى
+          # بوابات الانحراف، فبنرجّع الشجرة للكوميت قبل الفحص بدل ما النشر يقع.
+          git checkout -- . 2>/dev/null || true
+          git clean -fdq -e build-id.txt 2>/dev/null || true
+          dirty=$(git status --porcelain | sed -E 's/^.{3}//' | grep -vxE 'build-id.txt|feed\.xml|facebook-feed\.xml|data/post_log\.jsonl' || true)
+          if [ -n "$dirty" ]; then
+            # الملفات نفسها بتطلع annotations — اللوج محتاج توكن، والسبب لازم يبان
+            # من غير ما حد يفتحه (٣١ ديسمبر: الخطوة ١٣ فشلت واللوج مقروءش).
+            while IFS= read -r f; do
+              [ -n "$f" ] && echo "::error title=Dirty::$f"
+            done < <(printf '%s\n' "$dirty" | head -15)
+            echo "::error::الشجرة مش نضيفة — مش هنشر تعديلات مش متكومتة (الأسماء فوق)."
+            exit 1
+          fi
+          # (٢ يناير ٢٠٢٧، main) النشر هنا **اتشال**. السبب مقاس: نشرة من المسار
+          # ده حلت محل نشرة deploy.yml ونزّلت أصول من غير `functions/`، فالفنكشن
+          # اختفت من الإنتاج (`/api/ask` ٤٠٤ و`/api/report` ٤٠٥، والميدلوير نفسه
+          # وقف يحجب) — والبوابة كانت خضرا وقت النشرة الصح. مسار نشر واحد بس:
+          # deploy.yml. الطابور يكومّت، والنشر يحصل من الدفع.
+
+      # (٣٠ ديسمبر ٢٠٢٦) النشر هنا كان بيرجع success والإنتاج بيفضل على نشرة قديمة:
+      # في تشغيل ٤:٢٣م الخطوة ١٣ نجحت والفيد المباشر فضل ٧٨,٤٤٥ بايت (عنصر ١٢:٤٥)
+      # بينما الريبو كان ٧٩,٨٥٢ (عنصر ١٦:٢٤) — يعني سلوت اتسجل published وبوسط ماطلعش.
+      # publish.sh بيتحقق من البصمة على الدومين؛ الـworkflow ماكانش بيعمل كده.
+      # بنقرا build-id.txt من الموقع ونقارنه ببصمة الكوميت، ونفشل لو مختلفين —
+      # الخطأ يبان في نفس التشغيل بدل ما يتكتشف بعد ساعات.
+      - name: Verify production serves this commit (build-id from the domain)
+        run: |
+          set -euo pipefail
+          want="$(git rev-parse --short=9 HEAD)"
+          code=000
+          for i in $(seq 1 10); do
+            live=$(curl -sS -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \
+              "https://ezz-library.pages.dev/build-id.txt?cb=$(date +%s%N)" | tr -d '\r\n' || true)
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Cache-Control: no-cache' \
+              "https://ezz-library.pages.dev/build-id.txt?cb=$(date +%s%N)" || true)
+            echo "attempt $i: live build-id = '${live:-<empty>}' (http $code), want prefix '$want'"
+            if [ -n "$live" ] && [ "${live#$want}" != "$live" ]; then
+              echo "OK: production serves $live"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::النشر رجع success بس الإنتاج مش بيخدم بصمة الكوميت $want (آخر قراءة: '${live:-<empty>}', http $code). الموقع على نشرة قديمة — الفيد اللي الزاب بيقراه مش هيتغير."
+          exit 1
+
+      # (٣٠ ديسمبر ٢٠٢٦) بصمة البيلد بتثبت إن النشرة اتسجلت، مش إن محتواها وصل:
+      # النشر رجع success والدومين فضل بيخدم فيد ٢١ عنصر بينما الريبو ٢٢.
+      - name: Gate — the live files must match the repo
+        run: |
+          set -uo pipefail
+          MISMATCH=0
+          for f in catalog/data/catalog.json data/stats.json data/sa-index.json; do
+            want=$(sha256sum "$f" | cut -d' ' -f1)
+            got=""
+            for i in $(seq 1 6); do
+              got=$(curl -sS -H 'Cache-Control: no-cache' "https://ezz-library.pages.dev/$f?cb=$(date +%s%N)" | sha256sum | cut -d' ' -f1)
+              if [ "$got" = "$want" ]; then break; fi
+              sleep 10
+            done
+            if [ "$got" = "$want" ]; then
+              echo "OK $f"
+            else
+              echo "::error file=$f::الملف على اللايف مختلف عن الريبو (repo $want · live $got)"
+              MISMATCH=1
+            fi
+          done
+          LIVE_ITEMS=$(curl -sS -H 'Cache-Control: no-cache' "https://ezz-library.pages.dev/facebook-feed.xml?cb=$(date +%s%N)" | grep -c '<item>' || true)
+          REPO_ITEMS=$(grep -c '<item>' facebook-feed.xml || true)
+          if [ "$LIVE_ITEMS" != "$REPO_ITEMS" ]; then
+            echo "::error file=facebook-feed.xml::الريبو $REPO_ITEMS عنصر واللايف $LIVE_ITEMS"
+            MISMATCH=1
+          else
+            echo "OK facebook-feed.xml ($REPO_ITEMS عنصر)"
+          fi
+          exit $MISMATCH
+
+      # الحالة النهائية هي الدليل: السلوت مش «published» غير لما الفيد المباشر
+      # يحمله فعلًا. بنقرا الفيد من الموقع بـUser-Agent متصفح.
+      - name: Gate — the assistant functions must be live
+        run: python3 tools/check_api_live.py
+
+      - name: Verify the live feed carries the slot this run promoted
+        run: python3 tools/verify_live_feed.py
+
+      # (١ يناير ٢٠٢٧) فيسبوك بقى بينشر من الطابور مباشرة بدل الزاب اللي كان
+      # بيقرا facebook-feed.xml من الدومين. الزاب قعد ساكت والصفحة معاه أيام
+      # وكل تشغيل بيرجع success — نفس علة «السجل بيقول تم والحقيقة لأ».
+      # الخطوة دي بعد النشر عن قصد: البوسترز بيتولّدوا في نفس الـjob، فالصورة
+      # موجودة على القرص. والسلوت بيتحوّل published بعد ما البوست يتقرا من
+      # الـAPI، مش بعد رد ٢٠٠.
+      - name: Publish the due slot to Facebook (native, no Zap)
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          # (٢ يناير ٢٠٢٧) الصفحة الجديدة 61598403539150 بقت هي الهدف. التحويل
+          # سر مش كود: لو السر فاضي، الصفحة بتتحدد من /me/accounts زي الأول.
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+        run: |
+          set -uo pipefail
+          rc=0
+          python3 tools/fb_publish.py --write || rc=$?
+          if git diff --quiet -- data/post_queue.json data/post_log.jsonl; then
+            echo "nothing to record"
+            exit $rc
+          fi
+          # الحالة لازم تتكومّت: من غيرها التشغيل اللي بعده يبعت نفس السلوت تاني.
+          cp data/post_queue.json /tmp/ours-queue.json
+          git config user.name 'ezz-bot'
+          git config user.email 'bot@ezz.local'
+          git add data/post_queue.json data/post_log.jsonl
+          git commit -q -m "chore(facebook): record the published slot" || true
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then
+              echo "facebook state pushed"
+              exit $rc
+            fi
+            echo "::warning::push rejected on attempt $i"
+            if ! git fetch -q origin main; then
+              echo "::error::fetch origin main failed"
+              exit 1
+            fi
+            if ! git reset --soft FETCH_HEAD; then
+              echo "::error::reset --soft FETCH_HEAD failed"
+              exit 1
+            fi
+            git checkout FETCH_HEAD -- data/post_queue.json data/post_log.jsonl 2>/dev/null || true
+            if ! python3 tools/fb_reapply_marks.py /tmp/ours-queue.json data/post_queue.json; then
+              echo "::error::تعذّر تركيب تعليم فيسبوك على نسخة main — مش هنحاول تاني في التشغيل ده"
+              exit 1
+            fi
+            git add -A
+            git commit -q -m "chore(facebook): record the published slot" || true
+          done
+          echo "::error::فيسبوك اتنشر بس الحالة ماتدفعتش — اتأكد مفيش بوست مكرر قبل التشغيل اللي بعده"
+          exit 1
+
+      # (٢ يناير ٢٠٢٧، محمد) إنستجرام بقى في الطابور: الخطوة جاهزة، وبتتخطّى
+      # بصوت عالي (exit 0) لحد ما الحساب يفتح والتوكن يوصل — قناة مش مربوطة
+      # مايصحّش توقف تليجرام وفيسبوك. أول تشغيل بتوكن بيبدأ العدّ من وقته.
+      - name: Publish the due slot to Instagram (ready, skips until the token lands)
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          set -uo pipefail
+          rc=0
+          python3 tools/ig_publish.py --write || rc=$?
+          if git diff --quiet -- data/post_queue.json data/post_log.jsonl; then
+            echo "nothing to record"
+            exit $rc
+          fi
+          cp data/post_queue.json /tmp/ours-ig-queue.json
+          git config user.name 'ezz-bot'
+          git config user.email 'bot@ezz.local'
+          git add data/post_queue.json data/post_log.jsonl
+          git commit -q -m "chore(instagram): record the published slot" || true
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then
+              echo "instagram state pushed"
+              exit $rc
+            fi
+            echo "::warning::push rejected on attempt $i"
+            if ! git fetch -q origin main; then
+              echo "::error::fetch origin main failed"
+              exit 1
+            fi
+            git reset --soft FETCH_HEAD
+            git checkout FETCH_HEAD -- data/post_queue.json data/post_log.jsonl 2>/dev/null || true
+            if ! python3 tools/ig_reapply_marks.py /tmp/ours-ig-queue.json data/post_queue.json; then
+              echo "::error::تعذّر تركيب تعليم إنستجرام على نسخة main"
+              exit 1
+            fi
+            git add -A
+            git commit -q -m "chore(instagram): record the published slot" || true
+          done
+          echo "::error::إنستجرام اتنشر بس الحالة ماتدفعتش — اتأكد مفيش بوست مكرر قبل التشغيل اللي بعده"
+          exit 1
+
+      # (١ يناير ٢٠٢٧) سجل القنوات فيه إيميلات وحسابات: الموقع بينشر جذر الريبو،
+      # فالملف بيبقى متاح لأي حد على /data/channels.json إلا لو الـmiddleware
+      # حجبه. الفحص على اللايف مش على الكود — الحجب اللي مش متأكد منه على
+      # الدومين مش حجب.
+      # سجل القنوات: صفر أرقام تليفون في أي ملف متكومّت (غير قائمة الأرقام العامة)،
+      # وصفر أسرار، وكل قناة ليها حقولها. الأرقام في الخزنة بس.
+      - name: Gate — the channel registry has no phone numbers and no secrets
+        run: python3 tools/channels.py --check
+
+      - name: Gate — the channel registry is not public
+        run: |
+          set -uo pipefail
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Cache-Control: no-cache' \
+            "https://ezz-library.pages.dev/data/channels.json?cb=$(date +%s%N)" || true)
+          if [ "$code" != "404" ]; then
+            echo "::error file=functions/_middleware.js::/data/channels.json بيرد ${code} — السجل فيه إيميلات وبيبقى عام. اتأكد إن المسار متضاف في BLOCKED."
+            exit 1
+          fi
+          echo "OK: /data/channels.json → 404"
+
+      # (١ يناير ٢٠٢٧) البوابة في آخر الـjob مش في أوله عن قصد: سلوت ناقص الفيديو
+      # لازم يبان بصوت عالي، بس مايوقفش تليجرام وفيسبوك — القناتين دول ليهم
+      # مسارهم المستقل، والناشر بيمنع سلوت تيك توك لوحده لو الأصل ناقص.
+      - name: Gate — every slot in the window has its video asset
+        run: python3 tools/gen_tiktok.py --check
+
+      # (١ يناير ٢٠٢٧) الفحص ده اتأخر لآخر الـjob فعلًا. كان مكتوب في تعليقه إنه
+      # «بيشتغل آخر حاجة عشان طابور قصير مايمنعش السلوت المستحق من النشر»، لكنه
+      # كان محطوط **قبل** خطوات النشر والتحقق وفيسبوك — فطابور أقصر من ٤٨ ساعة
+      # كان بيوقف الـjob كله، وفيسبوك ماكانش بيوصله أبدًا (١ يناير ٢٠٢٧: الطابور
+      # كان ٤٧٫٥ ساعة، والسلوت نزل تليجرام والفيد، وخطوة فيسبوك ماحصلتش خالص).
+      # النشر أولًا، والتحذير بعده بصوت عالي.
+      - name: Fail loudly when the queue is short
+        run: python3 tools/check_queue_depth.py --hours 48
+
+      # نبضة Healthchecks: بتسجل إن التشغيل حصل. الرابط مش سر — أقصى اللي
+      # بيعرفه إنه يبعت نبضة مزيفة تسكّت تنبيه؛ مفيش بيانات بتتسرّب.
+      # (٣١ ديسمبر ٢٠٢٦) كانت محطوطة في job اسمه `alert` وعليه `if: failure()`
+      # — يعني كانت بتتضرب **لما يفشل بس**، والتشغيل الناجح ماكانش بيوصل
+      # نبضة أبدًا. الحارس كان بيقول «مراقبة» وهو مش بيراقب حاجة.
+      # مكانها هنا: آخر خطوة في الـjob الرئيسي، وبتشتغل دايمًا.
+      - name: Ping Healthchecks
+        if: always()
+        run: |
+          curl -fsS -m 10 --retry 3 "https://hc-ping.com/41f54a7b-a8db-4c3e-ba89-000b82ec9db8" || true
+
+  # إشارة واحدة متتكررة لازم يبقى معناها حقيقي: تنبيه واحد بعد ٣ فشل متتالي،
+  # مش تنبيه على كل تشغيل (الإيقاع بقى كل ١٥ دقيقة).
+  alert:
+    needs: promote
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - name: Open one issue after three failures in a row
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # (١ يناير ٢٠٢٧) المهمة دي كانت بتفشل هي نفسها، فالتنبيه ماكانش بيوصل.
+          # السبب: صلاحية contents: read ناقصة تحت permissions مقيّدة، فـgh بيرجع خطأ
+          # والخطأ كان بيقتل الخطوة قبل ما تحسب. بقى الخطأ بيبان في السجل ومش بيقتل
+          # الحساب، والخطوة بتطبع الرقم وبتكتبه في ملخص التشغيل.
+          set +e
+          streak=$(gh run list --workflow post-queue.yml --limit 3 --json conclusion -q '[.[] | select(.conclusion=="failure")] | length' 2>&1)
+          rc=$?
+          # مخرجات التشغيل مش مقروءة من برّه، فالرقم والخطأ بيطلعوا كـannotations.
+          echo "::warning::post-queue streak=$streak rc=$rc"
+          echo "consecutive failures: $streak (rc=$rc)"
+          echo "### post-queue alert: streak=$streak (rc=$rc)" >> "$GITHUB_STEP_SUMMARY"
+          case "$streak" in
+            ''|*[!0-9]*)
+              echo "could not read the failure streak - alert not sent, and this is loud on purpose"
+              echo "ALERT CHECK FAILED: $streak" >> "$GITHUB_STEP_SUMMARY"
+              exit 1;;
+          esac
+          if [ "$streak" -lt 3 ]; then
+            echo "less than 3 - no alert. one signal is not a pattern."
+            exit 0
+          fi
+          open=$(gh issue list --state open --search "post-queue" --json number -q 'length')
+          if [ "$open" != "0" ]; then
+            echo "an open issue already exists - not opening another."
+            exit 0
+          fi
+          gh issue create --title "post-queue: 3 failed runs in a row" --body "The Post queue workflow failed three times in a row, so posts are not going out. Read the failing step in the log before changing anything. Runs: https://github.com/${{ github.repository }}/actions/workflows/post-queue.yml"
+
