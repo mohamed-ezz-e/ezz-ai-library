@@ -252,6 +252,7 @@ STEPS = [
     ['python3', 'tools/page_dates.py'],
     ['python3', 'tools/gen_sitemap.py'],
     # آخر خطوة: البيكون لازم يتحط بعد كل المولّدات اللي بتعيد كتابة الصفحات
+    ['python3', 'tools/dc_meta.py', '.'],       # Dublin Core على كل الصفحات مش السجلات بس (٢ يناير ٢٠٢٧)
     ['python3', 'tools/analytics.py', '.'],
 
 ]

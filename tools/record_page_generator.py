@@ -398,6 +398,13 @@ def page(rid, v, sec_ar, sec_slug, related):
     # 'unknown' تصريح بعدم المعرفة، مش قيمة — مالوش ليبل على الصفحة.
     if _fl and _fl.lower() not in ('unknown', 'غير محدد'):
         rows.append(('حدود الخطة المجانية', esc(_fl)))
+    # (٢ يناير ٢٠٢٧) التقييم كان على البطاقة بس؛ بقى على صفحة السجل كمان،
+    # بنفس الصيغة وبنفس رابط طريقة التقييم. «غير محسوب» تفضل غير محسوب.
+    _sc = v.get('score')
+    if v.get('score_state') == 'computed' and isinstance(_sc, int):
+        _grade = str(v.get('grade_ar') or '').strip()
+        _val = '%d/100' % _sc + (' · %s' % esc(_grade) if _grade else '')
+        rows.append(('التقييم', '<a href="/policies/score-100">%s</a>' % _val))
     if checked: rows.append(('تاريخ آخر فحص للرابط',ardate(checked)))
     facts=''.join(f'<dt>{k}</dt><dd>{v2}</dd>' for k,v2 in rows)
     if is_book:
