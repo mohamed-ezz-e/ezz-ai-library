@@ -134,7 +134,13 @@ jobs:
           done
           for t in 1 2 3; do
             echo "--- محاولة فحص $t"
-            if node tools/check_record_row.js --allow-unmeasured; then
+            set +e
+            node tools/check_record_row.js --allow-unmeasured 2>&1 | tee /tmp/rr.log
+            rc=${PIPESTATUS[0]}
+            set -e
+            # كل سطر قياس بيطلع كـannotation — السجل نفسه مش مقروء من غير توكن.
+            while IFS= read -r l; do echo "::warning::rr| $l"; done < /tmp/rr.log
+            if [ "$rc" = "0" ]; then
               echo "OK: مقاييس صفحة السجل سليمة على النسخة المنشورة"
               exit 0
             fi
