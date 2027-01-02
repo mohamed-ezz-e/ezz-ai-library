@@ -95,3 +95,13 @@ form div[aria-hidden="true"][style*="9999px"]{
 /* patch ١ يناير ٢٠٢٧ (٢) — أزرار الشريط: الافتراضي بقى فاتح لأن الشريط كحلي على كل
    الصفحات اللي مش بتحمّل style.css. الصفحات اللي data-page="home" وشريطها أبيض فعلاً
    بتتحكم من style.css (قاعدة .hdr البيضاء موجودة هناك). */
+
+/* (٢ يناير ٢٠٢٧) CLS: زرّا الهيدر (◐ و«ثبّت المكتبة») بيتحطوا بعد أول رسم،
+   فسطر الهيدر كان بيطول والمحتوى يتحرك (CLS ٠٫١٤٨ على /catalog/ ١٢٠٠px).
+   تثبيت ارتفاع السطر على قيمته النهائية بيمنع أي حركة. */
+@media (min-width:901px){
+  .hdr .hdr-in:has(.nav){height:86px;min-height:86px;align-items:center}
+  .hdr .brand{min-height:44px}
+  .hdr .brand-t{display:flex;flex-direction:column;justify-content:center;min-height:44px}
+  .hdr .brand-t small{min-height:15px;line-height:15px}
+}
