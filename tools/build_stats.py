@@ -527,7 +527,15 @@ def main(root):
         "license_missing": lic_missing,
         "license_basis": ("نسبة الترخيص بتتحسب على السجلات اللي ليها رابط خارجي (%d): %d ترخيصها واضح "
                           "(مكتوب على السجل أو منصوص عليه عند الجهة) و%d ناقص." % (len(url_recs), lic_present, lic_missing)),
+        # (٢ يناير ٢٠٢٧، main) الرقم ٩٩٪ كان مضلّل: أغلب اللي اتعدّ «عنده إشارة
+        # ترخيص» إشارته external-link — يعني إحنا ماقريناش نص ترخيصه. الرقم
+        # بقى بيتباع بالحقيقة جنبه، وممنوع يتنشر لوحده.
         "license_ratio": (int(100.0 * lic_present / len(url_recs)) if url_recs else 0),
+        "license_ratio_reading": ("إشارة ترخيص موجودة على %d سجل — منها %d لم يُقرأ نصها "
+                                  "(external-link). المسمّى فعليًا: %d."
+                                  % (lic_present, lic.get('external-link', 0),
+                                     lic_present - lic.get('external-link', 0))),
+        "license_ratio_publishable": False,
     })
 
     # as_of = تاريخ آخر تغيير فعلي في بيانات الموقع (قرار main ٢٩ ديسمبر).
