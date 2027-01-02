@@ -123,7 +123,10 @@ def ensure_css(h, p):
             raise SystemExit("fonts.css link not found")
         h = h[:m.end()] + '\n<link rel="stylesheet" href="%sstyle.css">' % p + h[m.end():]
     # ستايل وبحث/بوت المكتبة
-    if not re.search(r'href="%slib-shell\.css"' % re.escape(p), h):
+    # (٢ يناير ٢٠٢٧) lib-shell.css بقى في قايمة version_assets، فلينكه بقى
+    # lib-shell.css?v=<hash> — والمقارنة الحرفية كانت بتحقن لينك تاني كل تشغيل
+    # (البوابة: laws/index.html وai.html و١٤ صفحة).
+    if not re.search(r'href="%slib-shell\.css[^"]*"' % re.escape(p), h):
         m = re.search(r'<link rel="stylesheet" href="%sstyle\.css(?:\?v=[^"]*)?">' % re.escape(p), h)
         h = h[:m.end()] + '\n<link rel="stylesheet" href="%slib-shell.css">' % p + h[m.end():]
     # ?v=... جزء من نفس الملف: المقارنة الحرفية كانت بتضيف سكربت تاني فوق

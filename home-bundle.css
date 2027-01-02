@@ -157,7 +157,7 @@
    كل قيمة بتيجي من هنا. لو احتجت قيمة مش موجودة، ضيفها هنا الأول.
 
    كيف يُستخدم: أول سطر في كل ملف CSS في المشروع:
-       @import url("<المسار>/tokens.css");
+       @import url("../tokens.css");   ← المسار نسبي لموقع الملف، ويتكتب أول سطر برّه أي تعليق
    ملفات الأقسام بتستورد "../tokens.css" أو "../../tokens.css" حسب العمق.
 
    التباين (WCAG 2.1 AA):
@@ -515,6 +515,65 @@ button, input, select, textarea { font-size: var(--fs-16); font-family: inherit;
   --grp-title-fs: var(--fs-16);
   --grp-item-fs: calc(var(--fs-16) * .85);
   --grp-item-weight: 600;
+}
+
+/* ==========================================================================
+   لوحة الطبقة الحالية (brand3 + hdr3) — دفعة أ١، ٢ يناير ٢٠٢٧
+   نُقلت قيمها هنا حرفيًا من brand3.css وhdr3.css بدون أي تغيير في الدرجة،
+   عشان tokens.css يبقى المكان الوحيد اللي فيه لون، والشكل ما يتغيّرش.
+   ========================================================================== */
+:root {
+  --b3-c-danger: #b42318;
+  --b3-c-danger-100: #fbeae8;
+  --b3-c-gold-050: #fdf8e8;
+  --b3-c-gold-100: #f4e3ae;
+  --b3-c-gold-200: #edd489;
+  --b3-c-gold-300: #e3c463;
+  --b3-c-gold-400: #d4af37;
+  --b3-c-gold-500: #bfa02f;
+  --b3-c-gold-600: #a9862a;
+  --b3-c-gold-700: #8a6e1c;
+  --b3-c-info-100: #e3fafe;
+  --b3-c-info-200: #b8f0f9;
+  --b3-c-ink-050: #f5f7fa;
+  --b3-c-ink-100: #edf0f5;
+  --b3-c-ink-150: #e3e8ef;
+  --b3-c-ink-200: #dce2ea;
+  --b3-c-ink-250: #c3cbd6;
+  --b3-c-ink-300: #93a0b1;
+  --b3-c-ink-400: #7e8ca0;
+  --b3-c-ink-500: #5b6b80;
+  --b3-c-ink-600: #44546a;
+  --b3-c-ink-700: #2c3e55;
+  --b3-c-ink-800: #1b2c42;
+  --b3-c-navy-500: #163c6b;
+  --b3-c-navy-600: #102f55;
+  --b3-c-navy-700: #0b2340;
+  --b3-c-navy-800: #07182f;
+  --b3-c-navy-850: #061424;
+  --b3-c-navy-900: #04101f;
+  --b3-c-ok: #12805c;
+  --b3-c-ok-100: #e6f4ee;
+  --b3-c-sky-400: #00c9e8;
+  --b3-c-sky-600: #00a6c0;
+  --b3-c-sky-700: #00778c;
+  --b3-c-warn: #b26a00;
+  --b3-c-warn-100: #fdf3e3;
+  --b3-c-white: #ffffff;
+  --b3-c01: #e7ce94;
+  --h3-c01: #dbe2ec;
+  --h3-c02: #0b2545;
+  --h3-c03: #eef2f7;
+  --h3-c04: #1a2740;
+}
+
+/* (٢ يناير ٢٠٢٧) متغيرات كانت مستخدمة وغير معرّفة — بوابة check_token_coverage.py
+   لقطتها. القيم من مقياس النص الحالي: ١٣px و١٥px مش على السلّم (١٢/١٤/١٦) لكنها
+   مستخدمة فعلاً، فبنعرّفها بقيمتها الحالية بدل ما نغيّر شكل أي نص. */
+:root {
+  --fs-13: 13px;
+  --fs-15: 15px;
+  --bg: var(--bg-surface, #FFFFFF);
 }
 
 /* مكتبة عز للذكاء الاصطناعي — Ezz AI Digital Knowledge Library */
@@ -1448,6 +1507,16 @@ form div[aria-hidden="true"][style*="9999px"]{
 /* patch ١ يناير ٢٠٢٧ (٢) — أزرار الشريط: الافتراضي بقى فاتح لأن الشريط كحلي على كل
    الصفحات اللي مش بتحمّل style.css. الصفحات اللي data-page="home" وشريطها أبيض فعلاً
    بتتحكم من style.css (قاعدة .hdr البيضاء موجودة هناك). */
+
+/* (٢ يناير ٢٠٢٧) CLS: زرّا الهيدر (◐ و«ثبّت المكتبة») بيتحطوا بعد أول رسم،
+   فسطر الهيدر كان بيطول والمحتوى يتحرك (CLS ٠٫١٤٨ على /catalog/ ١٢٠٠px).
+   تثبيت ارتفاع السطر على قيمته النهائية بيمنع أي حركة. */
+@media (min-width:901px){
+  .hdr .hdr-in:has(.nav){height:86px;min-height:86px;align-items:center}
+  .hdr .brand{min-height:44px}
+  .hdr .brand-t{display:flex;flex-direction:column;justify-content:center;min-height:44px}
+  .hdr .brand-t small{min-height:15px;line-height:15px}
+}
 
 /* ==== brand3.css ==== */
 /* ============================================================================
