@@ -112577,7 +112577,7 @@
    "cost_evidence": "",
    "cost_checked": "2027-01-02",
    "notes": "اتفتح ٢ يناير ٢٠٢٧: الموقع شغال وبعنوان «Egyptian Freelancers Hub» وعليه شعار وزارة الاتصالات. المجانية مش مكتوبة بجملة.",
-   "review_level": "source_opened",
+   "review_level": "link_checked",
    "review_method": "automated",
    "card_required_source": "https://freelancer.eg/",
    "card_required_checked": "2027-01-02",
@@ -112587,8 +112587,8 @@
    "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
    "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني».",
    "eid": "EARN-48",
-   "evidence_url": "https://freelancer.eg/about",
-   "evidence_excerpt": "At Freelancer.eg, we believe in the power of freelancing to drive economic empowerment and innovation. Join us today and be part of a vibrant community of freelancers shaping the future of work in Egypt and beyond. Let’s unleash your potential together!",
+   "evidence_url": "https://freelancer.eg/about/",
+   "evidence_excerpt": "At Freelancer.eg, we are committed to empowering Egyptian youth and professional freelancers alike through our innovative platform.",
    "evidence_checked": "2027-01-02",
    "evidence_title": "فريلانسر مصر",
    "reviewed_by": "وكيل المصادر",
@@ -112639,6 +112639,7 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
+   "evidence_weak": "المقتطف القديم كان من نسخة قديمة — اتستبدل بنص الصفحة الحالية",
    "ev_class": "shallow",
    "ev_reason": "فيه رقم وnumber_matched مش متحقق"
   },
@@ -125452,7 +125453,7 @@
    "evidence_checked": "2027-01-02",
    "evidence_title": "المكتبة الشاملة",
    "reviewed_by": "وكيل المصادر",
-   "url": "https://shamela.ws/",
+   "url": "https://shamela.ws/page/download",
    "id": "BOOK-142",
    "secn": 17,
    "tags": [
@@ -125500,7 +125501,7 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "shallow",
-   "ev_reason": "فيه رقم وnumber_matched مش متحقق"
+   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل"
   },
   {
    "country": "global",
@@ -126136,7 +126137,7 @@
    "evidence_checked": "2027-01-02",
    "evidence_title": "شبكة ستاك إكستشينج",
    "reviewed_by": "وكيل المصادر",
-   "url": "https://stackexchange.com/",
+   "url": "https://stackexchange.com/tour",
    "id": "DEV-137",
    "secn": 2,
    "tags": [
@@ -126185,7 +126186,7 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "ev_class": "shallow",
-   "ev_reason": "فيه رقم وnumber_matched مش متحقق"
+   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل"
   },
   {
    "country": "global",

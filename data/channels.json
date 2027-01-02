@@ -1,7 +1,7 @@
 {
  "_meta": {
   "purpose": "سجل واحد لكل قنوات مكتبة عز: الحساب، الإيميل المربوط، الأداة اللي بتنشر، مين بينشر، الحالة، وآخر نشر ناجح. أي وكيل يقرا من هنا بدل ما يسأل أو يخمّن.",
-  "updated_at": "2027-01-02T02:05:00+02:00",
+  "updated_at": "2027-01-02T13:46:00+02:00",
   "updated_by": "وكيل البناء",
   "private": true,
   "privacy": "الملف ده فيه إيميلات وحسابات. ممنوع يظهر على الموقع: functions/_middleware.js بيرد 404 على /data/channels.json، وأي إضافة إيميل جديدة لازم تتأكد إن المسار لسه 404 على الدومين. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة، وبريد المكتبة الرسمي بس هو اللي بنصه لأنه منشور أصلًا في صفحات الموقع. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة. الاستثناء: بريد المكتبة الرسمي (منشور في الموقع) وعناوين إشعارات Meta/Cloudflare.",
@@ -437,6 +437,59 @@
     "٢ يناير ٢٠٢٧: اللينك من محمد، والاسم «مكتبة عز للذكاء الاصطناعي» اتقرا من عنوان صفحة القناة نفسها (whatsapp.com/channel/0029Vb93muy0rGiRNYxEbl0K) — مش من تخمين."
    ],
    "verified_at": "2027-01-02T01:15:00+02:00"
+  },
+  {
+   "slug": "peerpush",
+   "name_ar": "PeerPush",
+   "handle": "ezzailibrary",
+   "url": "https://peerpush.com/p/ezz-digital-library-mktbh-az",
+   "email": "ezz.ailibrary@gmail.com",
+   "opened_at": "2027-01-02",
+   "publisher": "فريق النشر (بإيميل المكتبة)",
+   "status": "مفتوح",
+   "note": "صفحة مشروع المكتبة على PeerPush"
+  },
+  {
+   "slug": "alternativeto",
+   "name_ar": "AlternativeTo",
+   "handle": "ezz-library",
+   "url": "https://alternativeto.net/",
+   "email": "ezz.ailibrary@gmail.com",
+   "opened_at": "2027-01-02",
+   "publisher": "فريق النشر (بإيميل المكتبة)",
+   "status": "مفتوح",
+   "note": "اللينك النهائي للصفحة يتسجّل أول ما تتنشر"
+  },
+  {
+   "slug": "uneed",
+   "name_ar": "Uneed",
+   "handle": "ezz-library",
+   "url": "https://www.uneed.best/edit/waiting-line/105973",
+   "email": "ezz.ailibrary@gmail.com",
+   "opened_at": "2027-01-02",
+   "publisher": "فريق النشر (بإيميل المكتبة)",
+   "status": "في قائمة الانتظار",
+   "note": "waiting-line 105973"
+  },
+  {
+   "slug": "hsoub-io",
+   "name_ar": "حسوب I/O",
+   "handle": "ezz_library",
+   "url": "https://io.hsoub.com/u/ezz_library",
+   "email": "ezz.ailibrary@gmail.com",
+   "opened_at": "2027-01-02",
+   "publisher": "فريق النشر (بإيميل المكتبة)",
+   "status": "مفتوح"
+  },
+  {
+   "slug": "aosus",
+   "name_ar": "مجتمع أسس",
+   "handle": "ezz_library",
+   "url": "https://discourse.aosus.org/u/ezz_library",
+   "email": "ezz.ailibrary@gmail.com",
+   "opened_at": "2027-01-02",
+   "publisher": "فريق النشر (بإيميل المكتبة)",
+   "status": "مفتوح"
   }
  ],
  "emails": [
