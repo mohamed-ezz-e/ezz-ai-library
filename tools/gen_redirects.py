@@ -151,7 +151,14 @@ def build():
     for pat in INTERNAL_DENY:
         deny.append('%s /404.html 404' % pat)
     deny.append('')
-    keep = ['/googlea0a53bc22ed3a2c7.html /googlea0a53bc22ed3a2c7 200', '']
+    keep = ['/googlea0a53bc22ed3a2c7.html /googlea0a53bc22ed3a2c7 200']
+    # (٢ يناير ٢٠٢٧) البوت: `functions/api/ask` مش بيتنفّذ على المشروع ده، فالـAPI
+    # بقى وركر مستقل (ezz-api). بدل ما نوسّع CSP في كل صفحة ونغيّر ENDPOINT،
+    # بنعمل بروكسي 200 من نفس الأصل — الصفحة بتكلّم /api/ask زي ما هي، والسيرفر
+    # بيودّي للوركر. الحاجات دي بتفشل بصمت لو الوركر وقع، فـcheck_api_live بيقيسها.
+    keep.append('/api/ask https://ezz-api.dmohamedomar7.workers.dev/ask 200')
+    keep.append('/api/ask/ https://ezz-api.dmohamedomar7.workers.dev/ask 200')
+    keep.append('')
     return '\n'.join(header + rules + deny + keep) + '\n'
 
 
