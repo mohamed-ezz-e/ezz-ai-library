@@ -93,10 +93,13 @@ def numbers():
     table['opps'] = {'inside': len(kinds),
                      'verified': next(b['resources'] for b in opps if b['id'] == 'opps'),
                      'inside_label': 'أنواع الفرص'}
+    # (٢ يناير ٢٠٢٧، main) البوستر كان بياخد أرقامه من مجاميع المكتبات الـ١٧
+    # (١١٠٤ / ١٧ / ١٥٣) والموقع بيقول ١٥٠٣ سجل · ٣٤ قسم · ٧٨٧ مورد. رقمين
+    # لنفس الحاجة ممنوعين: البوستر بياخد نفس أرقام الرئيسية من stats.json.
     for entry in table.values():
-        entry['all'] = libs['resources']
-        entry['libraries'] = libs['count']
-        entry['subcategories'] = libs['subcategories']
+        entry['all'] = stats['catalog']['records']       # سجلًا في الفهرس الشامل
+        entry['libraries'] = libs['count']               # مكتبة متخصصة (شبكة البوستر)
+        entry['subcategories'] = stats['library']['resources']   # موردًا في المكتبة الرئيسية
     return table
 
 
@@ -259,7 +262,7 @@ def add_date_strip(img, text=None):
     return out
 
 
-LABELS = (None, 'مكتبة متخصصة', 'تصنيفًا فرعيًا')   # card 1 keeps its own baked label
+LABELS = ('سجلًا في الفهرس الشامل', 'مكتبة متخصصة', 'موردًا في المكتبة الرئيسية')
 
 # ختم المكتبة على البوستر نفسه (اسم + رابط) — قرار main ٢٠٢٦-١٢-٢٨:
 # القاعدة تتضاف دلوقتي وتتنفّذ على الجيل الجاي بس. البوسترات الحالية منشورة
@@ -437,7 +440,7 @@ def build(write=True):
         # (٢ يناير ٢٠٢٧) الشبكة بقت ١٧ مكتبة (ضفت lit). الأرقام ما اتغيّرتش،
         # فالسجل كان بيعتبر الصور «حالية» ويسيبها بشبكة ١٦. النسخة دي بتجبر
         # إعادة الرسم مرة واحدة عند أي تغيير في الشبكة.
-        meta['render'] = 'grid-17'
+        meta['render'] = 'grid-17-live-numbers'
         done = current(path, meta)
         if done:
             registry['images'][path] = done

@@ -96,6 +96,30 @@ def main():
             bad.append('%s: صورة في قائمة ممنوع النشر (%s) — السبب: %s — البديل: %s'
                        % (slot.get('guid', '?'), img, a.get('reason', ''), a.get('replacement', '')))
 
+    # 5. (٢ يناير ٢٠٢٧، main) الأرقام اللي على البوستر لازم تطابق اللي على اللايف
+    #    نفسه. البوابة كانت بتقارن السجل بالبيانات وبس، فبوستر بأرقام قديمة
+    #    عدّى وهي «خضرا» — يعني مش بتقيس اللي الزائر بيشوفه.
+    try:
+        import re
+        import urllib.request
+        req = urllib.request.Request(
+            'https://ezz-library.pages.dev/?cb=%d' % __import__('random').randrange(10 ** 9),
+            headers={'Cache-Control': 'no-cache', 'User-Agent': 'ezz-posters-gate/1.0'})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            live = r.read().decode('utf-8', 'replace')
+        pairs = dict(re.findall(r'data-stat="([a-z.]+)"[^>]*>\s*([0-9]+)', live))
+        # الرئيسية بتعرض ٣ أرقام من stats.json: السجلات · الأقسام · موارد المكتبة
+        # الرئيسية. «عدد المكتبات» مش معروض هناك، فمقارنته بالبيانات بس.
+        want = {'catalog.records': table['ai']['all'],
+                'library.resources': table['ai']['subcategories']}
+        for key, val in want.items():
+            if key not in pairs:
+                bad.append('اللايف: مفيش data-stat="%s" في الرئيسية' % key)
+            elif int(pairs[key]) != int(val):
+                bad.append('اللايف %s = %s · البوستر/البيانات = %s' % (key, pairs[key], val))
+    except Exception as e:
+        print('تحذير: مش قادر أقرا أرقام اللايف (%s) — الفحص اللايفي اتخطى' % type(e).__name__)
+
     queue = subprocess.run([sys.executable, ROOT + '/tools/sync_queue_numbers.py', '--check'],
                            cwd=ROOT, capture_output=True, text=True)
     if queue.returncode != 0:
