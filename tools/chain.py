@@ -60,6 +60,9 @@ STEPS = [
     # الأرقام/الشرائح بتمنع أي كارت قديم.
     ['python3', 'tools/gen_section_cards_all.py'],
     ['python3', 'tools/check_section_cards.py'],
+    # (٢ يناير ٢٠٢٧، main — قرار «أ») الـguid معرّف ثابت مش وقت. تنبيه بس،
+    # مش فشل: الوقت المعتمد الوحيد هو `slot`، والتحذير بيمنع قراءة الاسم كموعد.
+    ['python3', 'tools/check_guid_slot.py', '.'],
     ['python3', 'tools/sync_queue_numbers.py'],
     ['python3', 'tools/gen_feed_xml.py'],
     ['python3', 'tools/gen_feed.py'],
