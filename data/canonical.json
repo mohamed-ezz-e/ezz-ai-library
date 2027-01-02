@@ -122691,8 +122691,8 @@
      "evidence_http": 200,
      "evidence_checked": "2027-01-02",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "NVD - Home",
-     "evidence_by": "browser-agent",
+     "evidence_excerpt": "",
+     "evidence_by": "cleared-bad-excerpt",
      "evidence_browser": true,
      "review_method": "automated",
      "score": null,
@@ -122736,7 +122736,7 @@
      "ev_class": "shallow",
      "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
      "evidence_state": "unreachable",
-     "evidence_reason": "no_readable_text"
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
     }
    },
    "links": [
@@ -181484,7 +181484,7 @@
      "evidence_verdict": "متحقق",
      "cost_checked": "2027-01-01",
      "evidence_browser": true,
-     "evidence_by": "browser-check",
+     "evidence_by": "cleared-bad-excerpt",
      "sec": "ART",
      "sub": "الثقافة والحضارة",
      "name": "موسوعة تاريخ العالم",
@@ -181497,7 +181497,7 @@
      "link_detail": "اتفتح ١ يناير ٢٠٢٧ بمتصفح حقيقي (الموقع بيرد ٤٠٣ على الروبوت) · World History Encyclopedia",
      "evidence_url": "https://www.worldhistory.org/",
      "evidence_title": "World History Encyclopedia",
-     "evidence_excerpt": "World History Encyclopedia — history is a public good",
+     "evidence_excerpt": "",
      "cost_source": "https://www.worldhistory.org/",
      "cost_reason": "صفحة رسمية مفتوحة للجميع — اتأكدت بمتصفح",
      "cost_evidence": "World History Encyclopedia — history is a public good",
@@ -181557,7 +181557,7 @@
      "ev_class": "shallow",
      "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
      "evidence_state": "unreachable",
-     "evidence_reason": "http_403",
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر",
      "cost_cap": "unstated"
     }
    },
@@ -189459,7 +189459,7 @@
      "evidence_http": 200,
      "evidence_checked": "2027-01-02",
      "evidence_verdict": "متحقق",
-     "evidence_by": "browser-check",
+     "evidence_by": "cleared-bad-excerpt",
      "cost_checked": "2027-01-01",
      "sec": "JOB",
      "sub": "فرص وتطوع",
@@ -189473,7 +189473,7 @@
      "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · IFRC",
      "evidence_url": "https://www.ifrc.org/",
      "evidence_title": "IFRC",
-     "evidence_excerpt": "The International Federation of Red Cross and Red Crescent Societies (IFRC) is the world’s largest humanitarian network.",
+     "evidence_excerpt": "",
      "cost_source": "https://www.ifrc.org/",
      "cost_reason": "صفحة رسمية على نفس الموقع — الوصول مجاني",
      "cost_evidence": "The International Federation of Red Cross and Red Crescent Societies (IFRC) is the world’s largest humanitarian network.",
@@ -189533,7 +189533,7 @@
      "ev_class": "shallow",
      "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
      "evidence_state": "unreachable",
-     "evidence_reason": "http_403",
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر",
      "cost_cap": "unstated"
     }
    },
@@ -190525,8 +190525,8 @@
      "evidence_http": 200,
      "evidence_checked": "2027-01-02",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "مركز المعلومات ودعم اتخاذ القرار",
-     "evidence_by": "browser-agent",
+     "evidence_excerpt": "",
+     "evidence_by": "cleared-bad-excerpt",
      "evidence_browser": false,
      "review_method": "automated",
      "score": null,
@@ -190571,7 +190571,7 @@
      "ev_class": "shallow",
      "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
      "evidence_state": "unreachable",
-     "evidence_reason": "no_readable_text"
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
     }
    },
    "links": [
@@ -191392,8 +191392,8 @@
       "evidence_excerpt": ""
      },
      "note_fix": "https://africaopendata.org/ بيرجع 403 للروبوت وبيحوّل لـopen.africa — اتأكد بمتصفح حقيقي 2026-12-31",
-     "evidence_excerpt": "Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access open.africa Why have I been blocked? This website is using a security service to protect i",
-     "evidence_by": "browser-agent",
+     "evidence_excerpt": "",
+     "evidence_by": "cleared-bad-excerpt",
      "review_method": "automated",
      "score": null,
      "grade_ar": null,
@@ -191437,7 +191437,7 @@
      "ev_class": "shallow",
      "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
      "evidence_state": "unreachable",
-     "evidence_reason": "http_403"
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
     }
    },
    "links": [
@@ -191608,8 +191608,8 @@
      "evidence_http": 200,
      "evidence_checked": "2027-01-02",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Find answers to common questions about the World Bank Data Catalog.",
-     "evidence_by": "browser-agent",
+     "evidence_excerpt": "",
+     "evidence_by": "cleared-bad-excerpt",
      "evidence_browser": true,
      "review_method": "automated",
      "score": null,
@@ -191653,7 +191653,7 @@
      "ev_class": "real",
      "ev_reason": "مقتطف + رابط أعمق",
      "evidence_state": "unreachable",
-     "evidence_reason": "no_readable_text"
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
     }
    },
    "links": [
@@ -191715,8 +191715,8 @@
      "evidence_http": 200,
      "evidence_checked": "2027-01-02",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Data Browser An error occurred while contacting the server.",
-     "evidence_by": "browser-agent",
+     "evidence_excerpt": "",
+     "evidence_by": "cleared-bad-excerpt",
      "evidence_browser": false,
      "review_method": "automated",
      "score": null,
@@ -191760,7 +191760,7 @@
      "ev_class": "shallow",
      "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
      "evidence_state": "unreachable",
-     "evidence_reason": "http_502"
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
     }
    },
    "links": [
@@ -191822,8 +191822,8 @@
      "evidence_http": 200,
      "evidence_checked": "2027-01-02",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Select a country to find relevant tools and portals.",
-     "evidence_by": "browser-agent",
+     "evidence_excerpt": "",
+     "evidence_by": "cleared-bad-excerpt",
      "evidence_browser": false,
      "review_method": "automated",
      "score": null,
@@ -191867,7 +191867,7 @@
      "ev_class": "real",
      "ev_reason": "مقتطف + رابط أعمق",
      "evidence_state": "unreachable",
-     "evidence_reason": "no_readable_text"
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
     }
    },
    "links": [
@@ -192250,8 +192250,8 @@
      "evidence_http": 200,
      "evidence_checked": "2027-01-02",
      "evidence_verdict": "متحقق",
-     "evidence_excerpt": "Open Government Data Platform (OGD) India is a single-point of access to Datasets/Apps in open format published by Ministries/Departments. Details of Events, Visualizations, Blogs, infographs.",
-     "evidence_by": "browser-agent",
+     "evidence_excerpt": "",
+     "evidence_by": "cleared-bad-excerpt",
      "evidence_browser": false,
      "review_method": "automated",
      "score": null,
@@ -192295,7 +192295,7 @@
      "ev_class": "shallow",
      "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
      "evidence_state": "unreachable",
-     "evidence_reason": "http_403"
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
     }
    },
    "links": [
@@ -194156,7 +194156,7 @@
      "evidence_verdict": "متحقق",
      "cost_checked": "2027-01-01",
      "evidence_browser": true,
-     "evidence_by": "browser-check",
+     "evidence_by": "cleared-bad-excerpt",
      "sec": "MEDIA",
      "sub": "التصوير والصور المجانية",
      "name": "أوبن فيرس",
@@ -194169,7 +194169,7 @@
      "link_detail": "اتفتح ١ يناير ٢٠٢٧ بمتصفح حقيقي (الموقع بيرد ٤٠٣ على الروبوت) · Openly Licensed Images, Audio and More | Openverse",
      "evidence_url": "https://openverse.org/",
      "evidence_title": "Openly Licensed Images, Audio and More | Openverse",
-     "evidence_excerpt": "Openverse — openly licensed images, audio and more",
+     "evidence_excerpt": "",
      "cost_source": "https://openverse.org/",
      "cost_reason": "صفحة رسمية مفتوحة للجميع — اتأكدت بمتصفح",
      "cost_evidence": "Openverse — openly licensed images, audio and more",
@@ -194228,7 +194228,7 @@
      "ev_class": "shallow",
      "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
      "evidence_state": "unreachable",
-     "evidence_reason": "http_403",
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر",
      "cost_cap": "unstated"
     }
    },
@@ -195916,7 +195916,7 @@
      "evidence_verdict": "متحقق",
      "cost_checked": "2027-01-01",
      "evidence_browser": true,
-     "evidence_by": "browser-check",
+     "evidence_by": "cleared-bad-excerpt",
      "sec": "DEV",
      "sub": "أدوات مفتوحة المصدر",
      "name": "ألترناتيف تو",
@@ -195929,7 +195929,7 @@
      "link_detail": "اتفتح ١ يناير ٢٠٢٧ بمتصفح حقيقي (الموقع بيرد ٤٠٣ على الروبوت) · AlternativeTo - Crowdsourced software recommendations | AlternativeTo",
      "evidence_url": "https://alternativeto.net/",
      "evidence_title": "AlternativeTo - Crowdsourced software recommendations | AlternativeTo",
-     "evidence_excerpt": "AlternativeTo — crowdsourced software recommendations",
+     "evidence_excerpt": "",
      "cost_source": "https://alternativeto.net/",
      "cost_reason": "صفحة رسمية مفتوحة للجميع — اتأكدت بمتصفح",
      "cost_evidence": "AlternativeTo — crowdsourced software recommendations",
@@ -195988,7 +195988,7 @@
      "ev_class": "shallow",
      "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
      "evidence_state": "unreachable",
-     "evidence_reason": "http_403",
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر",
      "cost_cap": "unstated"
     }
    },
@@ -196579,7 +196579,7 @@
      "evidence_verdict": "متحقق",
      "cost_checked": "2027-01-01",
      "evidence_browser": true,
-     "evidence_by": "browser-check",
+     "evidence_by": "cleared-bad-excerpt",
      "sec": "AI",
      "sub": "أدوات ومساعدات عامة",
      "name": "توليفاي",
@@ -196592,7 +196592,7 @@
      "link_detail": "اتفتح ١ يناير ٢٠٢٧ بمتصفح حقيقي (الموقع بيرد ٤٠٣ على الروبوت) · Best AI Tools Directory & AI Tools List - Toolify",
      "evidence_url": "https://www.toolify.ai/",
      "evidence_title": "Best AI Tools Directory & AI Tools List - Toolify",
-     "evidence_excerpt": "Toolify — best AI tools directory and AI tools list",
+     "evidence_excerpt": "",
      "cost_source": "https://www.toolify.ai/",
      "cost_reason": "صفحة رسمية مفتوحة للجميع — اتأكدت بمتصفح",
      "cost_evidence": "Toolify — best AI tools directory and AI tools list",
@@ -196651,7 +196651,7 @@
      "ev_class": "shallow",
      "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
      "evidence_state": "unreachable",
-     "evidence_reason": "http_403",
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر",
      "cost_cap": "unstated"
     }
    },
@@ -197102,7 +197102,7 @@
      "evidence_http": 200,
      "evidence_checked": "2027-01-02",
      "evidence_verdict": "متحقق",
-     "evidence_by": "http-check",
+     "evidence_by": "cleared-bad-excerpt",
      "cost_checked": "2027-01-01",
      "sec": "LANG",
      "secn": 16,
@@ -197115,7 +197115,7 @@
      "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «English For You - YouTube» · ٢٫٢٦M مشترك · ٦٢٨ فيديو · دليل أعمق: https://www.youtube.com/@EnglishForYouTV/about",
      "evidence_url": "https://www.youtube.com/@EnglishForYouTV/about",
      "evidence_title": "English For You - YouTube",
-     "evidence_excerpt": "Englishforyoutv is a free Channel for English learners.",
+     "evidence_excerpt": "",
      "cost_source": "https://www.youtube.com/@EnglishForYouTV",
      "cost_reason": "القناة بتوصف نفسها بأنها مجانية لمتعلمي الإنجليزية وبثلاثة مستويات",
      "cost_evidence": "Englishforyoutv is a free Channel for English learners.",
@@ -197175,7 +197175,7 @@
      "ev_class": "real",
      "ev_reason": "مقتطف + رابط أعمق",
      "evidence_state": "unreachable",
-     "evidence_reason": "no_readable_text",
+     "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر",
      "cost_cap": "unstated"
     }
    },

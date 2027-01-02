@@ -6,7 +6,7 @@
   "built": "2027-01-02",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
   "total": 1571,
-  "verified": 102,
+  "verified": 99,
   "checked": 136,
   "sections_live": 37,
   "sections_partial": 0,
@@ -280,8 +280,8 @@
     "reason": "الموقع ردّ 404 ومكتوب عليه «This app isn't live yet» — المنتج نفسه مش منشور؛ اتشال من الفهرس في ٢٠٢٦-١٢-٢١ بقرار المالك. لو رجع اشتغل يتضاف تاني بنفس المعرف."
    }
   ],
-  "shallow": 1041,
-  "no_evidence": 428
+  "shallow": 1031,
+  "no_evidence": 441
  },
  "sections": [
   {
@@ -299,8 +299,8 @@
    "cert_warn": 0,
    "pending": 1,
    "status": "live",
-   "shallow": 192,
-   "no_evidence": 41
+   "shallow": 191,
+   "no_evidence": 42
   },
   {
    "n": 2,
@@ -317,8 +317,8 @@
    "cert_warn": 0,
    "pending": 2,
    "status": "live",
-   "shallow": 114,
-   "no_evidence": 14
+   "shallow": 113,
+   "no_evidence": 15
   },
   {
    "n": 3,
@@ -335,8 +335,8 @@
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 16,
-   "no_evidence": 3
+   "shallow": 15,
+   "no_evidence": 4
   },
   {
    "n": 4,
@@ -443,8 +443,8 @@
    "cert_warn": 1,
    "pending": 8,
    "status": "live",
-   "shallow": 19,
-   "no_evidence": 4
+   "shallow": 18,
+   "no_evidence": 5
   },
   {
    "n": 10,
@@ -566,13 +566,13 @@
     20
    ],
    "count": 74,
-   "verified": 10,
+   "verified": 9,
    "checked": 4,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
    "shallow": 50,
-   "no_evidence": 14
+   "no_evidence": 15
   },
   {
    "n": 17,
@@ -625,8 +625,8 @@
    "cert_warn": 0,
    "pending": 4,
    "status": "live",
-   "shallow": 65,
-   "no_evidence": 10
+   "shallow": 64,
+   "no_evidence": 11
   },
   {
    "n": 20,
@@ -712,8 +712,8 @@
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 28,
-   "no_evidence": 8
+   "shallow": 27,
+   "no_evidence": 9
   },
   {
    "n": 25,
@@ -755,13 +755,13 @@
    "desc": "بوابات بيانات مفتوحة وإحصاءات رسمية: مصر وأفريقيا والأمم المتحدة والاتحاد الأوروبي والبنك الدولي، بملفات قابلة للتحميل ومصادر موثقة.",
    "chapters": [],
    "count": 21,
-   "verified": 4,
+   "verified": 2,
    "checked": 8,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 15,
-   "no_evidence": 2
+   "shallow": 11,
+   "no_evidence": 8
   },
   {
    "n": 28,
@@ -79390,8 +79390,8 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_excerpt": "NVD - Home",
-   "evidence_by": "browser-agent",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_browser": true,
    "review_method": "automated",
    "score": null,
@@ -79432,10 +79432,10 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "no_readable_text"
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
   },
   {
    "sec": "SEC",
@@ -114850,7 +114850,7 @@
    "evidence_verdict": "متحقق",
    "cost_checked": "2027-01-01",
    "evidence_browser": true,
-   "evidence_by": "browser-check",
+   "evidence_by": "cleared-bad-excerpt",
    "sec": "ART",
    "sub": "الثقافة والحضارة",
    "name": "موسوعة تاريخ العالم",
@@ -114863,7 +114863,7 @@
    "link_detail": "اتفتح ١ يناير ٢٠٢٧ بمتصفح حقيقي (الموقع بيرد ٤٠٣ على الروبوت) · World History Encyclopedia",
    "evidence_url": "https://www.worldhistory.org/",
    "evidence_title": "World History Encyclopedia",
-   "evidence_excerpt": "World History Encyclopedia — history is a public good",
+   "evidence_excerpt": "",
    "cost_source": "https://www.worldhistory.org/",
    "cost_reason": "صفحة رسمية مفتوحة للجميع — اتأكدت بمتصفح",
    "cost_evidence": "World History Encyclopedia — history is a public good",
@@ -114920,10 +114920,10 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "http_403",
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر",
    "cost_cap": "unstated"
   },
   {
@@ -119930,7 +119930,7 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_by": "browser-check",
+   "evidence_by": "cleared-bad-excerpt",
    "cost_checked": "2027-01-01",
    "sec": "JOB",
    "sub": "فرص وتطوع",
@@ -119944,7 +119944,7 @@
    "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · IFRC",
    "evidence_url": "https://www.ifrc.org/",
    "evidence_title": "IFRC",
-   "evidence_excerpt": "The International Federation of Red Cross and Red Crescent Societies (IFRC) is the world’s largest humanitarian network.",
+   "evidence_excerpt": "",
    "cost_source": "https://www.ifrc.org/",
    "cost_reason": "صفحة رسمية على نفس الموقع — الوصول مجاني",
    "cost_evidence": "The International Federation of Red Cross and Red Crescent Societies (IFRC) is the world’s largest humanitarian network.",
@@ -120001,10 +120001,10 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "http_403",
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر",
    "cost_cap": "unstated"
   },
   {
@@ -120866,8 +120866,8 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_excerpt": "مركز المعلومات ودعم اتخاذ القرار",
-   "evidence_by": "browser-agent",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_browser": false,
    "review_method": "automated",
    "score": null,
@@ -120909,10 +120909,10 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "no_readable_text"
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
   },
   {
    "sec": "DATA",
@@ -121629,8 +121629,8 @@
     "evidence_excerpt": ""
    },
    "note_fix": "https://africaopendata.org/ بيرجع 403 للروبوت وبيحوّل لـopen.africa — اتأكد بمتصفح حقيقي 2026-12-31",
-   "evidence_excerpt": "Attention Required! | Cloudflare Please enable cookies. Sorry, you have been blocked You are unable to access open.africa Why have I been blocked? This website is using a security service to protect i",
-   "evidence_by": "browser-agent",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "review_method": "automated",
    "score": null,
    "grade_ar": null,
@@ -121671,10 +121671,10 @@
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
    "review_note": "الموقع بيرفض الفحص الآلي — مقدرناش نقيس",
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "http_403"
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
   },
   {
    "sec": "DATA",
@@ -121819,8 +121819,8 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_excerpt": "Find answers to common questions about the World Bank Data Catalog.",
-   "evidence_by": "browser-agent",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_browser": true,
    "review_method": "automated",
    "score": null,
@@ -121861,10 +121861,10 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "real",
-   "ev_reason": "مقتطف + رابط أعمق",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "no_readable_text"
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
   },
   {
    "sec": "DATA",
@@ -121913,8 +121913,8 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_excerpt": "Data Browser An error occurred while contacting the server.",
-   "evidence_by": "browser-agent",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_browser": false,
    "review_method": "automated",
    "score": null,
@@ -121955,10 +121955,10 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "http_502"
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
   },
   {
    "sec": "DATA",
@@ -122007,8 +122007,8 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_excerpt": "Select a country to find relevant tools and portals.",
-   "evidence_by": "browser-agent",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_browser": false,
    "review_method": "automated",
    "score": null,
@@ -122049,10 +122049,10 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "real",
-   "ev_reason": "مقتطف + رابط أعمق",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "no_readable_text"
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
   },
   {
    "sec": "DATA",
@@ -122383,8 +122383,8 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_excerpt": "Open Government Data Platform (OGD) India is a single-point of access to Datasets/Apps in open format published by Ministries/Departments. Details of Events, Visualizations, Blogs, infographs.",
-   "evidence_by": "browser-agent",
+   "evidence_excerpt": "",
+   "evidence_by": "cleared-bad-excerpt",
    "evidence_browser": false,
    "review_method": "automated",
    "score": null,
@@ -122425,10 +122425,10 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "http_403"
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر"
   },
   {
    "sec": "DATA",
@@ -124055,7 +124055,7 @@
    "evidence_verdict": "متحقق",
    "cost_checked": "2027-01-01",
    "evidence_browser": true,
-   "evidence_by": "browser-check",
+   "evidence_by": "cleared-bad-excerpt",
    "sec": "MEDIA",
    "sub": "التصوير والصور المجانية",
    "name": "أوبن فيرس",
@@ -124068,7 +124068,7 @@
    "link_detail": "اتفتح ١ يناير ٢٠٢٧ بمتصفح حقيقي (الموقع بيرد ٤٠٣ على الروبوت) · Openly Licensed Images, Audio and More | Openverse",
    "evidence_url": "https://openverse.org/",
    "evidence_title": "Openly Licensed Images, Audio and More | Openverse",
-   "evidence_excerpt": "Openverse — openly licensed images, audio and more",
+   "evidence_excerpt": "",
    "cost_source": "https://openverse.org/",
    "cost_reason": "صفحة رسمية مفتوحة للجميع — اتأكدت بمتصفح",
    "cost_evidence": "Openverse — openly licensed images, audio and more",
@@ -124124,10 +124124,10 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "http_403",
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر",
    "cost_cap": "unstated"
   },
   {
@@ -125701,7 +125701,7 @@
    "evidence_verdict": "متحقق",
    "cost_checked": "2027-01-01",
    "evidence_browser": true,
-   "evidence_by": "browser-check",
+   "evidence_by": "cleared-bad-excerpt",
    "sec": "DEV",
    "sub": "أدوات مفتوحة المصدر",
    "name": "ألترناتيف تو",
@@ -125714,7 +125714,7 @@
    "link_detail": "اتفتح ١ يناير ٢٠٢٧ بمتصفح حقيقي (الموقع بيرد ٤٠٣ على الروبوت) · AlternativeTo - Crowdsourced software recommendations | AlternativeTo",
    "evidence_url": "https://alternativeto.net/",
    "evidence_title": "AlternativeTo - Crowdsourced software recommendations | AlternativeTo",
-   "evidence_excerpt": "AlternativeTo — crowdsourced software recommendations",
+   "evidence_excerpt": "",
    "cost_source": "https://alternativeto.net/",
    "cost_reason": "صفحة رسمية مفتوحة للجميع — اتأكدت بمتصفح",
    "cost_evidence": "AlternativeTo — crowdsourced software recommendations",
@@ -125770,10 +125770,10 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "http_403",
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر",
    "cost_cap": "unstated"
   },
   {
@@ -126381,7 +126381,7 @@
    "evidence_verdict": "متحقق",
    "cost_checked": "2027-01-01",
    "evidence_browser": true,
-   "evidence_by": "browser-check",
+   "evidence_by": "cleared-bad-excerpt",
    "sec": "AI",
    "sub": "أدوات ومساعدات عامة",
    "name": "توليفاي",
@@ -126394,7 +126394,7 @@
    "link_detail": "اتفتح ١ يناير ٢٠٢٧ بمتصفح حقيقي (الموقع بيرد ٤٠٣ على الروبوت) · Best AI Tools Directory & AI Tools List - Toolify",
    "evidence_url": "https://www.toolify.ai/",
    "evidence_title": "Best AI Tools Directory & AI Tools List - Toolify",
-   "evidence_excerpt": "Toolify — best AI tools directory and AI tools list",
+   "evidence_excerpt": "",
    "cost_source": "https://www.toolify.ai/",
    "cost_reason": "صفحة رسمية مفتوحة للجميع — اتأكدت بمتصفح",
    "cost_evidence": "Toolify — best AI tools directory and AI tools list",
@@ -126450,10 +126450,10 @@
    "score_missing": [
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "http_403",
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر",
    "cost_cap": "unstated"
   },
   {
@@ -126839,7 +126839,7 @@
    "evidence_http": 200,
    "evidence_checked": "2027-01-02",
    "evidence_verdict": "متحقق",
-   "evidence_by": "http-check",
+   "evidence_by": "cleared-bad-excerpt",
    "cost_checked": "2027-01-01",
    "sec": "LANG",
    "secn": 16,
@@ -126852,7 +126852,7 @@
    "link_detail": "اتفتح ١ يناير ٢٠٢٧: HTTP 200 · العنوان «English For You - YouTube» · ٢٫٢٦M مشترك · ٦٢٨ فيديو · دليل أعمق: https://www.youtube.com/@EnglishForYouTV/about",
    "evidence_url": "https://www.youtube.com/@EnglishForYouTV/about",
    "evidence_title": "English For You - YouTube",
-   "evidence_excerpt": "Englishforyoutv is a free Channel for English learners.",
+   "evidence_excerpt": "",
    "cost_source": "https://www.youtube.com/@EnglishForYouTV",
    "cost_reason": "القناة بتوصف نفسها بأنها مجانية لمتعلمي الإنجليزية وبثلاثة مستويات",
    "cost_evidence": "Englishforyoutv is a free Channel for English learners.",
@@ -126909,10 +126909,10 @@
    ],
    "license": "external-link",
    "license_note": "محتوى على يوتيوب بشروط يوتيوب نفسها — القناة مجانية للمشاهدة ومفيش ترخيص مفتوح معلن للحلقات.",
-   "ev_class": "real",
-   "ev_reason": "مقتطف + رابط أعمق",
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt",
    "evidence_state": "unreachable",
-   "evidence_reason": "no_readable_text",
+   "evidence_reason": "مقتطف مسار المتصفح اتشال: عنوان/شعار/صفحة حجب — مش جملة من متن المصدر",
    "cost_cap": "unstated"
   },
   {
