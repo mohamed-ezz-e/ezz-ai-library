@@ -298,6 +298,10 @@ STEPS = [
     ['python3', 'tools/page_dates.py'],         # بصمة الصفحات بعد آخر تعديل
     ['python3', 'tools/gen_sitemap.py'],        # الخريطة من البصمة النهائية
 
+    # (٢ يناير ٢٠٢٧، main) **آخر خطوة**: أي مولّد بعد version_assets كان بيرجّع
+    # الصفحة من قالبه من غير `?v=`، فصفحات كتير كانت بتخدم CSS قديم من الكاش.
+    ['python3', 'tools/version_assets.py', '.'],
+    ['python3', 'tools/version_assets.py', '.', '--check'],
 ]
 
 
@@ -309,12 +313,7 @@ def main():
         print('%-34s rc=%d %s' % (' '.join(cmd[1:2]), r.returncode, tail))
         if r.returncode:
             bad += 1
-            print((r.stderr or r.stdout)[-400:    # (٢ يناير ٢٠٢٧، main) **آخر خطوة**: أي مولّد بعد version_assets كان
-    # بيرجّع الصفحة من قالبه من غير `?v=`، ف١٩٩٨ صفحة كانت بتخدم CSS قديم
-    # من الكاش. البصمة بتتثبت في الآخر، والفحص بعدها بوابة.
-    ['python3', 'tools/version_assets.py', '.'],
-    ['python3', 'tools/version_assets.py', '.', '--check'],
-])
+            print((r.stderr or r.stdout)[-400:])
     return 1 if bad else 0
 
 
