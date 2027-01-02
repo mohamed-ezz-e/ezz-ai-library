@@ -1,0 +1,89 @@
+{
+ "build_id": "8cbcc7a6b-1798914737",
+ "measured_at": "2027-01-02T20:33:26+0200",
+ "method": "curl: TTFB/total/bytes + عدد CSS/JS من HTML اللايف",
+ "pages": {
+  "/": {
+   "ttfb_ms": 64,
+   "total_ms": 64,
+   "html_bytes": 57849,
+   "status": 200,
+   "css": 1,
+   "js": 10
+  },
+  "/catalog/": {
+   "ttfb_ms": 61,
+   "total_ms": 61,
+   "html_bytes": 45544,
+   "status": 200,
+   "css": 14,
+   "js": 9
+  },
+  "/catalog/s/ai": {
+   "ttfb_ms": 124,
+   "total_ms": 129,
+   "html_bytes": 491970,
+   "status": 200,
+   "css": 14,
+   "js": 7
+  },
+  "/lit/": {
+   "ttfb_ms": 63,
+   "total_ms": 66,
+   "html_bytes": 205249,
+   "status": 200,
+   "css": 6,
+   "js": 8
+  },
+  "/laws/": {
+   "ttfb_ms": 69,
+   "total_ms": 72,
+   "html_bytes": 57632,
+   "status": 200,
+   "css": 18,
+   "js": 10
+  },
+  "/life/": {
+   "ttfb_ms": 100,
+   "total_ms": 101,
+   "html_bytes": 26158,
+   "status": 200,
+   "css": 8,
+   "js": 7
+  },
+  "/books/": {
+   "ttfb_ms": 186,
+   "total_ms": 186,
+   "html_bytes": 30557,
+   "status": 200,
+   "css": 17,
+   "js": 9
+  },
+  "/numbers/": {
+   "ttfb_ms": 197,
+   "total_ms": 197,
+   "html_bytes": 24273,
+   "status": 200,
+   "css": 14,
+   "js": 9
+  },
+  "/compare/": {
+   "ttfb_ms": 179,
+   "total_ms": 179,
+   "html_bytes": 27499,
+   "status": 200,
+   "css": 14,
+   "js": 9
+  },
+  "/search-advanced.html": {
+   "ttfb_ms": 191,
+   "total_ms": 191,
+   "html_bytes": 27693,
+   "status": 200,
+   "css": 5,
+   "js": 9
+  }
+ },
+ "note_ar": "خط أساس قبل التصميم الجديد. الأرقام دي مقاسة بـcurl من اللايف (TTFB · الزمن الكلي · بايت HTML · عدد ملفات CSS/JS). درجات Lighthouse (LCP/CLS/TBT) بتيجي من workflow «الأداء (Lighthouse)» وبتتكتب في lh_scores لما يخلص.",
+ "lh_scores": null
+}
