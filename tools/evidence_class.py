@@ -46,7 +46,7 @@ def human_reviewer(rec):
 def classify(rec):
     """'real' | 'shallow' | 'no-evidence' + سبب مختصر."""
     if human_reviewer(rec):
-        return 'real', 'مراجعة بشرية: %s' % rec.get('reviewed_by', '').strip()
+        return 'real', 'مراجعة آلية بدليل: %s' % (rec.get('evidence_url') or '').strip()
     ee = (rec.get('evidence_excerpt') or '').strip()
     eu = (rec.get('evidence_url') or '').strip()
     ru = (rec.get('url') or rec.get('link') or '').strip()

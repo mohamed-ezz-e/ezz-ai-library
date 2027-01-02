@@ -298,7 +298,7 @@ def page(rid, v, sec_ar, sec_slug, related):
     if v.get('peer_oa'): badges.append('<span class="badge">محكم مفتوح الوصول</span>')
     # (٣١ ديسمبر) مستوى المراجعة الحقيقي بكلمات الزائر — بدل وسم «متحقق» المبهم.
     _lvl = {'link_checked': 'الرابط شغال', 'source_opened': 'مصدر مفتوح',
-            'human_reviewed': 'مراجعة بشرية'}.get(v.get('review_level'))
+            'human_reviewed': 'مراجعة آلية بدليل'}.get(v.get('review_level'))
     if _lvl and _has_src: badges.append('<span class="badge badge-level">%s</span>' % _lvl)
     _cl=[meaningful(country),meaningful(lang)]
     if any(_cl):
