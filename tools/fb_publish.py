@@ -186,6 +186,24 @@ def _graph(token, method, fields=None, files=None, get=False):
         raise SystemExit('facebook %s failed: %s' % (method, e.reason))
 
 
+OFFICIAL_FILE = os.path.join(ROOT, 'data/fb_page.json')
+
+
+def official_page():
+    """الصفحة الرسمية من إعداد الريبو (`data/fb_page.json`) — مش سر ومش رقم في الكود.
+
+    (٢ يناير ٢٠٢٧، main) البوست نزل على الصفحة القديمة ١٤٧٨٠٠٣٨٩٥٤٠١٧٩٠ لأن
+    /me/accounts رجّع صفحة واحدة والناشر خدها بـsource=single. القاعدة الجديدة:
+    الصفحة الرسمية مثبّتة في الملف ده، ولو مش في حسابات التوكن **مفيش نشر على
+    أي صفحة تانية**.
+    """
+    try:
+        with open(OFFICIAL_FILE, encoding='utf-8') as f:
+            return str((json.load(f) or {}).get('page_id') or '').strip()
+    except (OSError, ValueError):
+        return ''
+
+
 def resolve_page(token):
     """الصفحة اللي هننشر عليها، من /me/accounts — مش رقم ثابت في الكود.
 
@@ -212,6 +230,24 @@ def resolve_page(token):
     # جديدة (٦١٥٩٨٤٠٣٥٣٩١٥٠) والنشر هيتحوّل عليها لما توكنها يوصل. من غير التثبيت،
     # توكن مستخدم شايف أكتر من صفحة بيوقّف النشر بـ«مش هنخمّن» — وده مقصود، بس
     # التثبيت بيخلي التحويل صريح ومتحقق منه بدل ما يكون تخمين.
+    official = official_page()
+    if official:
+        match = [p for p in data if str(p.get('id')) == official]
+        if not match:
+            diag['official_page_id'] = official
+            diag['blocked'] = 'official_page_missing'
+            raise SystemExit(
+                'WRONG_PAGE_HELD: الصفحة الرسمية %s مش في حسابات التوكن (%s) — '
+                'مفيش نشر على أي صفحة تانية' % (official, listing))
+        page, diag['source'] = match[0], 'official'
+        diag['official_page_id'] = official
+        if not page.get('access_token'):
+            raise SystemExit('الصفحة الرسمية %s من غير access_token — التوكن مش عنده صلاحية نشر'
+                             % official)
+        PAGE_ID = str(page.get('id'))
+        diag['page_found'] = True
+        diag['page_link'] = (page.get('link') or '')[:120]
+        return page['access_token'], (page.get('name') or ''), diag
     want = os.environ.get('FB_PAGE_ID', '').strip()
     if want:
         match = [p for p in data if str(p.get('id')) == want]
@@ -301,8 +337,38 @@ def verify(token, post_id):
 
 # ------------------------------------------------------------------- the run
 
+def check_page(token):
+    """بوابة: الصفحة الرسمية لازم تكون في حسابات التوكن. ١ = لأ.
+
+    مش بتتحقق من «شايف صفحة واحدة» ولا من الاسم — بالمعرّف بس، عشان توكن شايف
+    الصفحتين ما يخليش الناشر يختار لوحده.
+    """
+    official = official_page()
+    if not official:
+        print('::error::مفيش صفحة رسمية في data/fb_page.json — مفيش مرجع أتحقق منه')
+        return 1
+    try:
+        _token, name, diag = resolve_page(token)
+    except SystemExit as e:
+        print('::error::%s' % e)
+        return 1
+    ids = diag.get('page_ids') or []
+    if official not in ids:
+        print('::error::الصفحة الرسمية %s مش في حسابات التوكن (شايف: %s)'
+              % (official, ', '.join(ids) or 'مفيش'))
+        return 1
+    print('OK: الصفحة الرسمية %s موجودة (%s) · التوكن شايف %d صفحة'
+          % (official, name or '?', len(ids)))
+    return 0
+
+
 def main(argv):
     token = os.environ.get('FB_PAGE_TOKEN', '').strip()
+    if '--check-page' in argv:
+        if not token:
+            print('::error::FB_PAGE_TOKEN مش موجود — مش قادر أتحقق من الصفحة')
+            return 1
+        return check_page(token)
     write = '--write' in argv
     dry = '--dry-run' in argv or not write
     force = '--force' in argv
@@ -384,7 +450,26 @@ def main(argv):
                   % type(e).__name__)
 
     if not dry:
-        token, page_name, diag = resolve_page(token)
+        try:
+            token, page_name, diag = resolve_page(token)
+        except SystemExit as e:
+            msg = str(e)
+            if 'WRONG_PAGE_HELD' in msg:
+                # مفيش نشر على صفحة مش رسمية — والحالة بتتسجل عشان تبان في
+                # --status بدل ما السلوت يفضل pending للأبد أو يتحسب missed.
+                print('::warning::%s' % msg)
+                print('HELD %s — مفيش نشر على فيسبوك لحد ما الصفحة الرسمية تشتغل'
+                      % slot['guid'])
+                if write:
+                    slot['fb_state'] = 'held_wrong_page'
+                    slot['fb_held_reason'] = msg[:300]
+                    slot['fb_diag'] = {'accounts_call': 'ok',
+                                       'official_page_id': official_page(),
+                                       'blocked': 'official_page_missing',
+                                       'at': now.strftime('%Y-%m-%dT%H:%M:%SZ')}
+                    save_queue(queue)
+                return 0
+            raise
         print('facebook page: %s (%s) · source %s'
               % (page_name or '?', PAGE_ID, diag.get('source')))
         slot['fb_diag'] = dict(diag, at=now.strftime('%Y-%m-%dT%H:%M:%SZ'))

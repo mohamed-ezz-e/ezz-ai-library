@@ -21,6 +21,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+      # (٢ يناير ٢٠٢٧، main) بوابة الصفحة الرسمية: التوكن ممكن يكون حي وبرضه
+      # بيشوف الصفحة القديمة بس — وده اللي حصل (البوست نزل على ١٤٧٨…). الفحص
+      # ده بيسأل سؤال مختلف: هل الصفحة الرسمية ٦١٥٩٨٤٠٣٥٣٩١٥٠ في حساباته؟
+      # المرجع `data/fb_page.json` (إعداد مستودع، مش سر).
+      - name: هل التوكن شايف الصفحة الرسمية؟
+        if: always()
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 tools/fb_publish.py --check-page
       - name: Ask Graph API who this token is
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
