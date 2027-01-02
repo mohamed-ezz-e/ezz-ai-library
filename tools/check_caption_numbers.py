@@ -145,8 +145,10 @@ def stale_counts():
     bad = []
     paths = sorted(glob.glob(ROOT + '/video/*.txt'))
     paths += sorted(glob.glob(ROOT + '/*.txt'))
-    paths += [ROOT + '/data/feed_manual.json', ROOT + '/post_queue.json',
-              ROOT + '/data/post_queue.json']
+    # (٢ يناير ٢٠٢٧) الكيو وfeed_manual.json مش هنا: كابشناتهم فيها أرقام
+    # **قسم واحد** («٦ أقسام» في مكتبة التصميم) مش إجمالي الفهرس، وفحصهم
+    # بالقاعدة دي كان بيطلّع ٦ إنذارات كاذبة. الكيو ليه قواعده فوق
+    # (APPROVED_LINE و«N مورد» بسياق القسم). هنا: نصوص النشر الحرة بس.
     seen = set()
     for path in paths:
         if path in seen or not os.path.isfile(path):
@@ -157,6 +159,12 @@ def stale_counts():
         except OSError:
             continue
         base = os.path.basename(path)
+        # (٢ يناير ٢٠٢٧) الأرقام في ملفات الوصف كتير منها **لقسم واحد** مش
+        # للفهرس كله (١٢٦ إنذار كاذب في أول تشغيل). بنقيس **سطر العنوان** بس:
+        # سطر فيه «قسم» و«سجل» مع بعض — ده اللي بيقول رقم المكتبة الكلي.
+        head = '\n'.join(l for l in text.splitlines()
+                          if 'قسم' in l and 'سجل' in l)
+        text = head
         for m in re.finditer(NUM + r'\s*قسم(?:ًا|ا)?', text):
             n = ar2int(m.group(1))
             floor = 'أكثر من' in text[max(0, m.start() - 12):m.start()]
