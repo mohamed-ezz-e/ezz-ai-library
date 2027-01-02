@@ -103,11 +103,21 @@ jobs:
           # (٢ يناير ٢٠٢٧، main) الربط التلقائي لـ`functions/` مابقاش بيرفع حاجة:
           # الأصول بتنزل والفنكشن لأ (GET /api/ask = ٤٠٤ ستاتيك). الحل الرسمي:
           # نبني الفنكشن ونحطها `_worker.js/` جوه مجلد النشر (advanced mode).
-          rm -rf /tmp/fbuild _public/_worker.js
-          if npx --yes wrangler@3 pages functions build --outdir /tmp/fbuild > /tmp/fb.log 2>&1; then
-            mkdir -p _public/_worker.js
-            cp -r /tmp/fbuild/. _public/_worker.js/
-            echo "::warning::functions bundle: $(find _public/_worker.js -type f | wc -l) ملف"
+          rm -rf /tmp/fbuild _public/_worker.js _public/_worker.js.map
+          if timeout 240 npx --yes wrangler@3 pages functions build --outdir /tmp/fbuild > /tmp/fb.log 2>&1; then
+            echo "::warning::fb| files=$(find /tmp/fbuild -type f | wc -l) | $(find /tmp/fbuild -maxdepth 1 -type f -printf '%f ' 2>/dev/null)"
+            # (٢ يناير ٢٠٢٧، main) ملف واحد `_worker.js` — الشكل اللي Pages بياخده
+            # في advanced mode. المجلد `_worker.js/` اترفع قبل كده والفنكشن
+            # مظهرتش، فبنجرب الملف الواحد وبنطبع اسم الحزمة.
+            if [ -f /tmp/fbuild/index.js ]; then
+              cp /tmp/fbuild/index.js _public/_worker.js
+            elif [ -f /tmp/fbuild/_worker.js ]; then
+              cp /tmp/fbuild/_worker.js _public/_worker.js
+            else
+              mkdir -p _public/_worker.js
+              cp -r /tmp/fbuild/. _public/_worker.js/
+            fi
+            echo "::warning::worker_js| $(ls -la _public/_worker.js 2>/dev/null | head -3 | tr '\n' ' | ')"
           else
             echo "::error::فشل بناء الفنكشن — wrangler $(npx --yes wrangler@3 --version 2>&1 | tail -1)"
             sed -e 's/\x1b\[[0-9;]*[a-zA-Z]//g' /tmp/fb.log | tail -20 | while IFS= read -r l; do echo "::error::fb| $l"; done
