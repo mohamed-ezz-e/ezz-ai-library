@@ -54,11 +54,11 @@
    "weight": 5
   }
  ],
- "records": 1526,
- "scored": 1524,
+ "records": 1528,
+ "scored": 1526,
  "unscored": 2,
  "bands": {
-  "90-100": 870,
+  "90-100": 872,
   "75-89": 549,
   "60-74": 104,
   "0-59": 1
@@ -7186,6 +7186,26 @@
    ]
   },
   {
+   "id": "ENV-25",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
    "id": "FIN-0001",
    "score": 100,
    "points": 5,
@@ -11467,6 +11487,26 @@
   },
   {
    "id": "LAW-47",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
+   "id": "LAW-48",
    "score": 100,
    "points": 5,
    "possible": 5,

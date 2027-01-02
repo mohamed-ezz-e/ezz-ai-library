@@ -4,9 +4,20 @@
  "days": [
   {
    "date": "2027-01-02",
-   "count": 28,
+   "count": 30,
    "in_library": 0,
    "items": [
+    {
+     "id": "ENV-25",
+     "name": "SimScale — محاكاة هندسية سحابية",
+     "en": "SimScale",
+     "url": "https://www.simscale.com/",
+     "sec": "ENV",
+     "secn": 22,
+     "sub": "أدوات هندسية",
+     "cost": "مجاني",
+     "lib": false
+    },
     {
      "id": "GAME-11",
      "name": "بلايبر جيمز — شطرنج",
@@ -122,17 +133,6 @@
      "name": "الدولة الحديثة — وزارة السياحة والآثار",
      "en": "New Kingdom — Egyptian Ministry of Tourism and Antiquities",
      "url": "https://egymonuments.gov.eg/ar/historical-periods/new-kingdom",
-     "sec": "HIST",
-     "secn": 33,
-     "sub": "الدولة الحديثة",
-     "cost": "مجاني بسقف غير معلن",
-     "lib": false
-    },
-    {
-     "id": "HIST-16",
-     "name": "طيبة القديمة ومقبرتها — يونسكو",
-     "en": "Ancient Thebes with its Necropolis (UNESCO)",
-     "url": "https://whc.unesco.org/ar/list/87/",
      "sec": "HIST",
      "secn": 33,
      "sub": "الدولة الحديثة",

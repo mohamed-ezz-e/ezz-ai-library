@@ -3,7 +3,7 @@
  "standard": "Dublin Core — 15 Core Elements (DCMI) + ezz:* local extension",
  "license_note": "الميتاداتا دي من إنتاج مكتبة عز للذكاء الاصطناعي، ومتاحة للاستخدام مع الإشارة للمصدر. المكتبة بتفهرس وبتدل على موارد غيرها ومش بتملك حقوقها؛ حقوق كل مورد عند صاحبه.",
  "note": "العنصر اللي قيمته null مش عندنا في البيانات — مش صفر ومش \"unknown\". مفتاح elements بيقول كل عنصر جاله من فين.",
- "count": 1526,
+ "count": 1528,
  "elements": {
   "dc:title": "اسم المورد بالعربي — catalog.name",
   "dc:creator": "المُنشئ الأصلي للمورد — مش مسجّل عندنا، فبيطلع null دايمًا",
@@ -27193,6 +27193,36 @@
    "ezz:recheck_by": "2027-04-01"
   },
   {
+   "dc:title": "SimScale — محاكاة هندسية سحابية",
+   "dc:creator": null,
+   "dc:subject": [
+    "أدوات هندسية",
+    "منصة",
+    "مجاني بسقف معلن"
+   ],
+   "dc:description": "محاكاة هندسية في المتصفح: إنشائي وحراري وموائع، بخطة مجانية للتعلم والتجربة (١٠ محاكاكات و٢٠٠٠ ساعة نواة) من غير ما تنزّل برنامج.",
+   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
+   "dc:contributor": null,
+   "dc:date": "2027-01-02",
+   "dc:type": "منصة",
+   "dc:format": null,
+   "dc:identifier": "https://www.simscale.com/",
+   "dc:source": "https://www.simscale.com/",
+   "dc:language": "en",
+   "dc:relation": null,
+   "dc:coverage": "global",
+   "dc:rights": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ ٢٠٢٧-٠١-٠٢",
+   "ezz:record_id": "ENV-25",
+   "ezz:library": null,
+   "ezz:license_code": "external-link",
+   "ezz:cost_class": null,
+   "ezz:cost_ar": "مجاني",
+   "ezz:link_status": "works",
+   "ezz:last_checked": "2027-01-02",
+   "ezz:evidence_date": null,
+   "ezz:recheck_by": "2027-04-01"
+  },
+  {
    "dc:title": "البنك المركزي المصري",
    "dc:creator": null,
    "dc:subject": [
@@ -35742,6 +35772,36 @@
    "ezz:cost_ar": "مجاني بسقف غير معلن",
    "ezz:link_status": "works",
    "ezz:last_checked": "2027-01-01",
+   "ezz:evidence_date": null,
+   "ezz:recheck_by": "2027-04-01"
+  },
+  {
+   "dc:title": "EUR-Lex — بوابة قانون الاتحاد الأوروبي",
+   "dc:creator": null,
+   "dc:subject": [
+    "مصادر التشريع والنشر",
+    "مصدر تشريعي",
+    "مجاني بسقف غير معلن"
+   ],
+   "dc:description": "البوابة الرسمية لقانون الاتحاد الأوروبي: المعاهدات والتشريعات والأحكام والاتفاقيات بـ٢٤ لغة، تُحدَّث يوميًا وتديرها مكتب منشورات الاتحاد.",
+   "dc:publisher": "مكتبة عز للذكاء الاصطناعي",
+   "dc:contributor": null,
+   "dc:date": "2027-01-02",
+   "dc:type": "مصدر تشريعي",
+   "dc:format": null,
+   "dc:identifier": "https://eur-lex.europa.eu/",
+   "dc:source": "https://eur-lex.europa.eu/",
+   "dc:language": "en",
+   "dc:relation": null,
+   "dc:coverage": "الاتحاد الأوروبي",
+   "dc:rights": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ ٢٠٢٧-٠١-٠٢",
+   "ezz:record_id": "LAW-48",
+   "ezz:library": null,
+   "ezz:license_code": "external-link",
+   "ezz:cost_class": null,
+   "ezz:cost_ar": "مجاني بسقف غير معلن",
+   "ezz:link_status": "works",
+   "ezz:last_checked": "2027-01-02",
    "ezz:evidence_date": null,
    "ezz:recheck_by": "2027-04-01"
   },

@@ -43,11 +43,16 @@
     "evidence_excerpt_date": "2027-01-02",
     "review_method": "automated",
     "review_level": "source_opened",
-    "review_checks": {"source_opened": true, "number_matched": true},
+    "review_checks": {
+     "source_opened": true,
+     "number_matched": true
+    },
     "checked": "2027-01-02",
     "added": "2027-01-02",
     "recheck_by": "2027-04-01",
-    "notes": "اتفتح ٢ يناير ٢٠٢٧: البوابة الرسمية شغالة بلا تسجيل. الحساب (EU Login) اختياري للبحث المحفوظ والتنبيهات بس."
+    "notes": "اتفتح ٢ يناير ٢٠٢٧: البوابة الرسمية شغالة بلا تسجيل. الحساب (EU Login) اختياري للبحث المحفوظ والتنبيهات بس.",
+    "source_url": "https://eur-lex.europa.eu/",
+    "license_url": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html"
    }
   }
  ]

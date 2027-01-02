@@ -1,0 +1,58 @@
+{
+ "items": [
+  {
+   "url": "https://eur-lex.europa.eu/",
+   "lib": null,
+   "cat": {
+    "sec": "LAW",
+    "sub": "مصادر التشريع والنشر",
+    "name": "EUR-Lex — بوابة قانون الاتحاد الأوروبي",
+    "en": "EUR-Lex — Access to European Union law",
+    "desc": "البوابة الرسمية لقانون الاتحاد الأوروبي: المعاهدات والتشريعات والأحكام والاتفاقيات بـ٢٤ لغة، تُحدَّث يوميًا وتديرها مكتب منشورات الاتحاد.",
+    "url": "https://eur-lex.europa.eu/",
+    "type": "مصدر تشريعي",
+    "cost": "free",
+    "cost_cap": "unstated",
+    "cost_ar": "مجاني بسقف غير معلن",
+    "cost_note": "الصفحة مفتوحة للقراءة بدون تسجيل ولا بطاقة، ومفيش أي سعر أو اشتراك مذكور عليها.",
+    "cost_reason": "فحص ٢٠٢٧-٠١-٠٢: صفحة «About EUR-Lex» مفتوحة للقراءة مجانًا بدون تسجيل ولا دفع.",
+    "cost_source": "https://eur-lex.europa.eu/content/welcome/about.html",
+    "cost_checked": "2027-01-02",
+    "country": "eu",
+    "country_ar": "الاتحاد الأوروبي",
+    "lang": "en",
+    "lang_ar": "الإنجليزية",
+    "license": "external-link",
+    "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ ٢٠٢٧-٠١-٠٢",
+    "status3": "works",
+    "link": "works",
+    "tier": "link-ok",
+    "tier_ar": "رابط شغال",
+    "tier_kind": "unknown",
+    "card_required": "unknown",
+    "card_required_checked": "2027-01-02",
+    "card_required_source": "https://eur-lex.europa.eu/content/welcome/about.html",
+    "signup_required": "no",
+    "signup_required_checked": "2027-01-02",
+    "signup_required_source": "https://eur-lex.europa.eu/",
+    "evidence_url": "https://eur-lex.europa.eu/content/welcome/about.html",
+    "evidence_excerpt": "EUR-Lex is your online gateway to EU law. It provides the official and most comprehensive access to EU legal documents.",
+    "evidence_by": "fetch-script",
+    "evidence_checked": "2027-01-02",
+    "evidence_excerpt_date": "2027-01-02",
+    "review_method": "automated",
+    "review_level": "source_opened",
+    "review_checks": {
+     "source_opened": true,
+     "number_matched": true
+    },
+    "checked": "2027-01-02",
+    "added": "2027-01-02",
+    "recheck_by": "2027-04-01",
+    "notes": "اتفتح ٢ يناير ٢٠٢٧: البوابة الرسمية شغالة بلا تسجيل. الحساب (EU Login) اختياري للبحث المحفوظ والتنبيهات بس.",
+    "source_url": "https://eur-lex.europa.eu/",
+    "license_url": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html"
+   }
+  }
+ ]
+}

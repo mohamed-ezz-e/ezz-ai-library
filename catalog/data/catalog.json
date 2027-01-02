@@ -5,8 +5,8 @@
   "version": "1.0",
   "built": "2027-01-02",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-  "total": 1526,
-  "verified": 100,
+  "total": 1528,
+  "verified": 102,
   "checked": 136,
   "sections_live": 34,
   "sections_partial": 0,
@@ -474,8 +474,8 @@
     14,
     35
    ],
-   "count": 45,
-   "verified": 0,
+   "count": 46,
+   "verified": 1,
    "checked": 8,
    "cert_warn": 3,
    "pending": 1,
@@ -671,9 +671,11 @@
    "slug": "environment",
    "title": "البيئة والطاقة والزراعة والاستدامة",
    "desc": "البيئة والطاقة والزراعة والاستدامة: جهات رسمية وبيانات وتمويل مناخي.",
-   "chapters": [],
-   "count": 24,
-   "verified": 3,
+   "chapters": [
+    "أدوات هندسية"
+   ],
+   "count": 25,
+   "verified": 4,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
@@ -41797,6 +41799,105 @@
    "cost_cap": "unstated"
   },
   {
+   "sec": "LAW",
+   "sub": "مصادر التشريع والنشر",
+   "name": "EUR-Lex — بوابة قانون الاتحاد الأوروبي",
+   "en": "EUR-Lex — Access to European Union law",
+   "desc": "البوابة الرسمية لقانون الاتحاد الأوروبي: المعاهدات والتشريعات والأحكام والاتفاقيات بـ٢٤ لغة، تُحدَّث يوميًا وتديرها مكتب منشورات الاتحاد.",
+   "url": "https://eur-lex.europa.eu/",
+   "type": "مصدر تشريعي",
+   "cost": "free",
+   "cost_cap": "unstated",
+   "cost_ar": "مجاني بسقف غير معلن",
+   "cost_note": "الصفحة مفتوحة للقراءة بدون تسجيل ولا بطاقة، ومفيش أي سعر أو اشتراك مذكور عليها.",
+   "cost_reason": "فحص ٢٠٢٧-٠١-٠٢: صفحة «About EUR-Lex» مفتوحة للقراءة مجانًا بدون تسجيل ولا دفع.",
+   "cost_source": "https://eur-lex.europa.eu/content/welcome/about.html",
+   "cost_checked": "2027-01-02",
+   "country": "eu",
+   "country_ar": "الاتحاد الأوروبي",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ ٢٠٢٧-٠١-٠٢",
+   "status3": "works",
+   "link": "works",
+   "tier": "link-ok",
+   "tier_ar": "رابط شغال",
+   "tier_kind": "unknown",
+   "card_required": "unknown",
+   "card_required_checked": "2027-01-02",
+   "card_required_source": "https://eur-lex.europa.eu/content/welcome/about.html",
+   "signup_required": "no",
+   "signup_required_checked": "2027-01-02",
+   "signup_required_source": "https://eur-lex.europa.eu/",
+   "evidence_url": "https://eur-lex.europa.eu/content/welcome/about.html",
+   "evidence_excerpt": "EUR-Lex is your online gateway to EU law. It provides the official and most comprehensive access to EU legal documents.",
+   "evidence_by": "fetch-script",
+   "evidence_checked": "2027-01-02",
+   "evidence_excerpt_date": "2027-01-02",
+   "review_method": "automated",
+   "review_level": "source_opened",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true
+   },
+   "checked": "2027-01-02",
+   "added": "2027-01-02",
+   "recheck_by": "2027-04-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: البوابة الرسمية شغالة بلا تسجيل. الحساب (EU Login) اختياري للبحث المحفوظ والتنبيهات بس.",
+   "source_url": "https://eur-lex.europa.eu/",
+   "license_url": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html",
+   "id": "LAW-48",
+   "secn": 11,
+   "tags": [
+    "مصادر التشريع والنشر",
+    "مصدر تشريعي",
+    "مجاني بسقف غير معلن"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 30,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 20,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "signup_required_evidence": "الصفحة بتفتح وتشتغل من غير تسجيل",
+   "cost_evidence": "https://eur-lex.europa.eu/content/welcome/about.html",
+   "ev_class": "real",
+   "ev_reason": "مقتطف + رابط أعمق"
+  },
+  {
    "sec": "GOV",
    "sub": "مصادر القسم",
    "name": "الهيئة العامة للاستعلامات",
@@ -67838,6 +67939,105 @@
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt_date": "2027-01-02",
    "cost_cap": "unstated"
+  },
+  {
+   "sec": "ENV",
+   "sub": "أدوات هندسية",
+   "name": "SimScale — محاكاة هندسية سحابية",
+   "en": "SimScale",
+   "desc": "محاكاة هندسية في المتصفح: إنشائي وحراري وموائع، بخطة مجانية للتعلم والتجربة (١٠ محاكاكات و٢٠٠٠ ساعة نواة) من غير ما تنزّل برنامج.",
+   "url": "https://www.simscale.com/",
+   "type": "منصة",
+   "cost": "free",
+   "cost_cap": "١٠ محاكاكات غير مقيدة + ٢٠٠٠ ساعة نواة شهريًا في خطة Community",
+   "cost_ar": "مجاني",
+   "cost_note": "خطة Community مجانية للتعلم والتجربة: ١٠ محاكاكات غير مقيدة وحتى ٢٠٠٠ ساعة نواة. الخطط المدفوعة للمشروعات الخاصة والتحليلات الكاملة.",
+   "cost_reason": "فحص ٢٠٢٧-٠١-٠٢: صفحة الأسعار الرسمية بتعلن خطة Community بـFree وبسقف مكتوب.",
+   "cost_source": "https://www.simscale.com/product/pricing/",
+   "cost_checked": "2027-01-02",
+   "country": "global",
+   "country_ar": "عالمي / غير محدد",
+   "lang": "en",
+   "lang_ar": "الإنجليزية",
+   "license": "external-link",
+   "license_url": "https://www.simscale.com/terms-and-conditions/",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ ٢٠٢٧-٠١-٠٢",
+   "status3": "works",
+   "link": "works",
+   "tier": "link-ok",
+   "tier_ar": "رابط شغال",
+   "tier_kind": "permanent",
+   "card_required": "no",
+   "card_required_checked": "2027-01-02",
+   "card_required_source": "https://www.simscale.com/signup/",
+   "signup_required": "yes",
+   "signup_required_checked": "2027-01-02",
+   "signup_required_source": "https://www.simscale.com/signup/",
+   "source_url": "https://www.simscale.com/",
+   "evidence_url": "https://www.simscale.com/product/pricing/",
+   "evidence_excerpt": "Free for testing & learning — Community — Free — Selected analysis types 10 unrestricted simulations Up to 2000 core hours",
+   "evidence_by": "fetch-script",
+   "evidence_checked": "2027-01-02",
+   "evidence_excerpt_date": "2027-01-02",
+   "review_method": "automated",
+   "review_level": "source_opened",
+   "review_checks": {
+    "source_opened": true,
+    "number_matched": true
+   },
+   "checked": "2027-01-02",
+   "added": "2027-01-02",
+   "recheck_by": "2027-04-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الحساب اتعمل على إيميل المكتبة بلا بطاقة، والداشبورد بيفتح. بروفايل الموقع بيطلب رقم موبايل اختياري ومالوش لازمة للاستخدام.",
+   "id": "ENV-25",
+   "secn": 22,
+   "tags": [
+    "أدوات هندسية",
+    "منصة",
+    "مجاني بسقف معلن"
+   ],
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 22,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 20,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "signup_required_evidence": "التسجيل مطلوب قبل الاستخدام حسب صفحة التسجيل الرسمية",
+   "cost_evidence": "https://www.simscale.com/product/pricing/",
+   "ev_class": "real",
+   "ev_reason": "مقتطف + رابط أعمق"
   },
   {
    "sec": "TRAV",
