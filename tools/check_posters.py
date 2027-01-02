@@ -43,6 +43,10 @@ def main():
                     if entry.get('sha1') and h != entry['sha1']:
                         bad.append('%s: بصمة الصورة اتغيرت (الملف اتعدّل بلا تسجيل)' % path)
             continue
+        # (٢ يناير ٢٠٢٧) صور السوشيال (assets/social/…) مسجّلة في نفس الجدول
+        # ومش من نوع fb/lib-<قسم>.jpg — تتخطى بدل ما تكسر الفحص بـIndexError.
+        if 'lib-' not in path:
+            continue
         section = path.split('lib-')[1].split('.jpg')[0]
         want = table.get(section)
         if not want:
@@ -77,7 +81,10 @@ def main():
         if hit:
             bad.append('%s: عنصر طابور فيه محتوى متقاعد (%s)' % (slot.get('guid', '?'), '، '.join(hit)))
         img = slot.get('image')
-        if img and not img.startswith('fb/') or (img and img not in registry):
+        # (٢ يناير ٢٠٢٧) صور السوشيال المولّدة (assets/social/…) بديل معتمد لسلوت ٢٠:٠٠
+        # في الناشرين — لازم البوابة تقبلها زي fb/.
+        ok_prefix = img and (img.startswith('fb/') or img.startswith('assets/social/'))
+        if not ok_prefix or (img and img not in registry):
             bad.append('%s: صورة الطابور غير مسجّلة (%s)' % (slot.get('guid', '?'), img))
 
     # 4. (٢ يناير ٢٠٢٧) قائمة «ممنوع النشر»: أصل يدوي أو متجمّد بأرقام قديمة ميتنشرش
