@@ -67,15 +67,21 @@
   var POS_KEY = 'ezzbot-pos';
   var root = document.documentElement;
   function btnSize() { var r = btn.getBoundingClientRect(); return { w: r.width || 56, h: r.height || 56 }; }
-  function clampPos(right, bottom) {
+  /* x = المسافة من الشمال، b = المسافة من تحت (نفس اللي في CSS) */
+  function clampPos(x, bottom) {
     var s = btnSize();
-    var maxR = Math.max(8, window.innerWidth - s.w - 8);
+    var maxX = Math.max(8, window.innerWidth - s.w - 8);
     var maxB = Math.max(8, window.innerHeight - s.h - 8);
-    return { r: Math.min(Math.max(8, right), maxR), b: Math.min(Math.max(8, bottom), maxB) };
+    return { r: Math.min(Math.max(8, x), maxX), b: Math.min(Math.max(8, bottom), maxB) };
   }
   function applyPos(p) {
     root.style.setProperty('--ezzbot-x', p.r + 'px');
     root.style.setProperty('--ezzbot-y', p.b + 'px');
+    /* زرار التثبيت يفضل جنب البوت: على شماله، ولو البوت قرب من حرف الشمال
+       يتحوّل على يمينه بدل ما يطلع بره الشاشة. */
+    var fabX = p.r + 64;
+    if (fabX + 48 > window.innerWidth - 8) fabX = Math.max(8, p.r - 48 - 8);
+    root.style.setProperty('--ezzbot-fab-x', fabX + 'px');
   }
   function savedPos() {
     try { var v = JSON.parse(localStorage.getItem(POS_KEY) || 'null'); return v && typeof v.r === 'number' ? v : null; }
@@ -86,7 +92,7 @@
     btn.addEventListener('pointerdown', function (e) {
       if (e.button !== undefined && e.button !== 0) return;
       var cs = getComputedStyle(btn);
-      origR = parseFloat(cs.right) || 0;
+      origR = parseFloat(cs.left) || 0;
       origB = parseFloat(cs.bottom) || 0;
       startX = e.clientX; startY = e.clientY; dragging = true; moved = false;
       if (btn.setPointerCapture) { try { btn.setPointerCapture(e.pointerId); } catch (err) {} }
@@ -96,14 +102,14 @@
       var dx = e.clientX - startX, dy = e.clientY - startY;
       if (!moved && Math.abs(dx) + Math.abs(dy) < 6) return;
       moved = true;
-      applyPos(clampPos(origR - dx, origB - dy));
+      applyPos(clampPos(origR + dx, origB - dy));
     });
     function endDrag() {
       if (!dragging) return;
       dragging = false;
       if (!moved) return;
       var cs = getComputedStyle(btn);
-      var p = clampPos(parseFloat(cs.right) || 0, parseFloat(cs.bottom) || 0);
+      var p = clampPos(parseFloat(cs.left) || 0, parseFloat(cs.bottom) || 0);
       applyPos(p);
       try { localStorage.setItem(POS_KEY, JSON.stringify(p)); } catch (err) {}
     }
