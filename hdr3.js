@@ -184,10 +184,31 @@
  acts.insertBefore(b, acts.firstChild);
  }
 
+ /* (٢ يناير ٢٠٢٧، main) صفحات الكتالوج مكانش فيها زرار قائمة خالص: الـnav
+    كان ظاهر مفتوح على الموبايل ومفيش طريقة تقفله. الزرار بيتصنع هنا لو مش
+    موجود، وبيفتح/يقفل .nav بنفس سلوك باقي الصفحات (aria-expanded + .open). */
+ function ensureMenuBtn(hdr, nav) {
+ if (!nav || hdr.querySelector('.menu-btn')) return;
+ var b = document.createElement('button');
+ b.className = 'icon-btn menu-btn';
+ b.type = 'button';
+ b.setAttribute('aria-label', 'القائمة');
+ b.setAttribute('aria-expanded', 'false');
+ b.setAttribute('aria-controls', 'nav');
+ b.textContent = '\u2630';
+ b.addEventListener('click', function () {
+ var open = nav.classList.toggle('open');
+ b.setAttribute('aria-expanded', open ? 'true' : 'false');
+ });
+ var acts = hdr.querySelector('.hdr-actions') || hdr.querySelector('.hdr-in');
+ if (acts) acts.insertBefore(b, acts.firstChild);
+ }
+
  function run() {
  var hdr = document.querySelector('header.hdr');
  if (!hdr) return;
  var nav = hdr.querySelector('nav.nav');
+ ensureMenuBtn(hdr, nav);
  if (nav && !nav.getAttribute('data-hdr3')) buildNav(nav);
  translateNav(hdr);
  buildThemeBtn(hdr);
