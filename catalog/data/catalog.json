@@ -7,7 +7,7 @@
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
   "total": 1571,
   "verified": 94,
-  "checked": 136,
+  "checked": 135,
   "sections_live": 37,
   "sections_partial": 0,
   "sections_empty": 0,
@@ -476,7 +476,7 @@
    ],
    "count": 46,
    "verified": 1,
-   "checked": 8,
+   "checked": 7,
    "cert_warn": 3,
    "pending": 1,
    "status": "live",
@@ -9581,7 +9581,7 @@
    "lang": "en",
    "type": "دورة",
    "cost": "free_partial",
-   "checked": "2026-12-29",
+   "checked": "2027-01-02",
    "link": "carried",
    "tier": "link-ok",
    "en": "Codecademy",
@@ -9591,7 +9591,7 @@
    "country_ar": "عالمي / غير محدد",
    "lang_ar": "الإنجليزية",
    "tier_ar": "رابط شغال",
-   "status3": "review",
+   "status3": "works",
    "tags": [
     "تعلم البرمجة من الصفر",
     "دورة",
@@ -9609,8 +9609,8 @@
    "evidence_status": "200",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-29",
-   "link_detail": "الصفحة بترد «We'll be back soon» — صيانة من عندهم (٢٩ ديسمبر ٢٠٢٦). مش رابط ميت، وبيتفحص كل مرور.",
+   "recheck_by": "2027-04-02",
+   "link_detail": "",
    "notes": "الصفحة بترد «We'll be back soon» — صيانة من عندهم (٢٩ ديسمبر ٢٠٢٦). مش رابط ميت، وبيتفحص كل مرور.",
    "review_level": "link_checked",
    "review_method": "automated",
@@ -9643,7 +9643,7 @@
      "state": "scored"
     },
     "link_continuity": {
-     "earned": 2,
+     "earned": 5,
      "weight": 5,
      "state": "scored"
     }
@@ -33160,10 +33160,10 @@
   {
    "sec": "CRS",
    "sub": "منصات دورات مجانية",
-   "checked": "2026-12-31",
+   "checked": "2027-01-02",
    "link": "works",
    "tier": "link-ok",
-   "status3": "down",
+   "status3": "works",
    "tier_ar": "رابط شغال",
    "license": "external-link",
    "name": "أكاديمية مهارات المستقبل",
@@ -33190,9 +33190,9 @@
    "added": "2026-12-30",
    "card_required": "unknown",
    "tier_kind": "unknown",
-   "recheck_by": "2027-03-31",
+   "recheck_by": "2027-04-02",
    "review_level": "source_opened",
-   "link_detail": "الصفحة بترد 404 «Page not found» — اتأكدنا بمتصفح حقيقي في ٣١ ديسمبر ٢٠٢٦، مش الفاحص الآلي بس. الرابط مسجّل زي ما هو ومحتاج بديل من مصدره.",
+   "link_detail": "الصفحة رجعت تعمل ٢ يناير ٢٠٢٧ — اتأكدنا بمتصفح حقيقي وظهر محتوى الأكاديمية.",
    "evidence_url": "https://www.knowledge4all.com/ar/future-skills-academy-landing",
    "evidence_title": "أكاديمية مهارات المستقبل - Knowledge4All",
    "evidence_http": 200,
@@ -33236,7 +33236,7 @@
      "state": "scored"
     },
     "link_continuity": {
-     "earned": 0,
+     "earned": 5,
      "weight": 5,
      "state": "scored"
     }
@@ -41232,18 +41232,18 @@
    "type": "مصدر تشريعي",
    "cost": "unknown",
    "accr": "جهة حكومية",
-   "checked": "2026-12-16",
+   "checked": "2027-01-02",
    "link": "cert",
    "title": "مجلس النواب المصرى",
-   "tier": "checked",
+   "tier": "link-ok",
    "id": "LAW-0040",
    "secn": 11,
    "cost_ar": "",
    "country_ar": "مصر",
    "lang_ar": "غير محدد",
-   "tier_ar": "مصدر لم يُتحقق بعد",
-   "status3": "review",
-   "link_detail": "يعمل لكن شهادة الأمان غير صالحة",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "link_detail": "",
    "tags": [
     "مصادر التشريع والنشر",
     "مصدر تشريعي",
@@ -41265,14 +41265,14 @@
    "evidence_status": "200",
    "card_required": "unknown",
    "cost_state": "U",
-   "recheck_by": "2027-03-16",
+   "recheck_by": "2027-04-02",
    "review_level": "link_checked",
    "review_method": "automated",
    "score": null,
    "grade_ar": null,
    "score_parts": {
     "reliability": {
-     "earned": 21,
+     "earned": 24,
      "weight": 30,
      "state": "scored"
     },
@@ -41297,7 +41297,7 @@
      "state": "scored"
     },
     "link_continuity": {
-     "earned": 2,
+     "earned": 5,
      "weight": 5,
      "state": "scored"
     }
@@ -43398,7 +43398,7 @@
    "type": "خدمة حكومية",
    "cost": "free",
    "accr": "وزارة التنمية المحلية — جهة حكومية",
-   "checked": "2026-12-25",
+   "checked": "2027-01-02",
    "link": "cert",
    "title": "وزارة التنمية المحلية - الصفحة الc",
    "tier": "link-ok",
@@ -43410,8 +43410,8 @@
    "lang_ar": "غير محدد",
    "tier_ar": "رابط شغال",
    "provider": "التنمية المحلية",
-   "status3": "review",
-   "link_detail": "شهادة الموقع منتهية — المتصفح هيعرض تحذير أمان قبل ما الصفحة تفتح",
+   "status3": "works",
+   "link_detail": "",
    "tags": [
     "مصادر القسم",
     "خدمة حكومية",
@@ -43433,11 +43433,11 @@
    "evidence_status": "200",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-25",
+   "recheck_by": "2027-04-02",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 74,
-   "grade_ar": "مقبول",
+   "score": 77,
+   "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
      "earned": 16,
@@ -43465,7 +43465,7 @@
      "state": "scored"
     },
     "link_continuity": {
-     "earned": 2,
+     "earned": 5,
      "weight": 5,
      "state": "scored"
     }
@@ -43588,7 +43588,7 @@
    "cost": "free",
    "accr": "بوابة مصر لجميع الخدمات الحكومية — جهة حكومية",
    "terms": "البحث عن الخدمة بالمحافظة أو التصنيف أو مرحلة الحياة، ثم قراءة وصف الخدمة والجهة ومتطلباتها والانتقال لرابط الجهة",
-   "checked": "2026-12-25",
+   "checked": "2027-01-02",
    "link": "cert",
    "title": "بوابة مصر لجميع الخدمات الحكومية - دليل الخدمات العامة",
    "tier": "link-ok",
@@ -43603,8 +43603,8 @@
    "lang_ar": "غير محدد",
    "tier_ar": "رابط شغال",
    "provider": "دليل الخدمات العامة",
-   "status3": "review",
-   "link_detail": "شهادة الموقع منتهية — المتصفح هيعرض تحذير أمان قبل ما الصفحة تفتح",
+   "status3": "works",
+   "link_detail": "",
    "tags": [
     "مصادر القسم",
     "خدمة حكومية",
@@ -43626,10 +43626,10 @@
    "evidence_status": "200",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-25",
+   "recheck_by": "2027-04-02",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 78,
+   "score": 81,
    "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
@@ -43658,7 +43658,7 @@
      "state": "scored"
     },
     "link_continuity": {
-     "earned": 2,
+     "earned": 5,
      "weight": 5,
      "state": "scored"
     }
@@ -87070,7 +87070,7 @@
    "lang": "ar",
    "type": "خدمة حكومية",
    "cost": "free",
-   "checked": "2026-12-25",
+   "checked": "2027-01-02",
    "link": "cert",
    "tier": "link-ok",
    "notes": "موقع رسمي حكومي يفتح، ويعرض منحًا تدريبية مجانية؛ تُستخدم للتحقق من البرامج الرسمية المتاحة لذوي الإعاقة السمعية وغيرهم. شهادة أمان الموقع منتهية؛ هتشوف تحذير في المتصفح قبل ما الصفحة تفتح.",
@@ -87081,7 +87081,7 @@
    "country_ar": "مصر",
    "lang_ar": "العربية",
    "tier_ar": "رابط شغال",
-   "status3": "review",
+   "status3": "works",
    "tags": [
     "لغة الإشارة",
     "خدمة حكومية",
@@ -87093,7 +87093,7 @@
    "source_url": "https://naid.gov.eg/",
    "license": "حقوق محفوظة (افتراض قانوني)",
    "tier_kind": "unknown",
-   "link_detail": "شهادة الموقع منتهية — المتصفح هيعرض تحذير أمان قبل ما الصفحة تفتح",
+   "link_detail": "",
    "license_note": "افتراض قانوني: أعمال حكومية — حقوق محفوظة (مفيش نص في الصفحة) — فحص 2027-01-02",
    "cost_class": "free",
    "cost_class_evidence": null,
@@ -87105,10 +87105,10 @@
    "evidence_status": "200",
    "card_required": "unknown",
    "cost_state": "A",
-   "recheck_by": "2027-03-25",
+   "recheck_by": "2027-04-02",
    "review_level": "link_checked",
    "review_method": "automated",
-   "score": 83,
+   "score": 86,
    "grade_ar": "جيد جدًا",
    "score_parts": {
     "reliability": {
@@ -87137,7 +87137,7 @@
      "state": "scored"
     },
     "link_continuity": {
-     "earned": 2,
+     "earned": 5,
      "weight": 5,
      "state": "scored"
     }
