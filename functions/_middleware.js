@@ -61,6 +61,18 @@ function notFound() {
 export async function onRequest(context) {
   const path = new URL(context.request.url).pathname;
 
+  // (٢ يناير ٢٠٢٧) ملف توثيق ملكية الموقع في Yandex Webmaster. مش صفحة محتوى:
+  // مفيش زائر بيوصله، ومكانه مش الريبو كصفحة (كان بيكسر بوابات الصفحات —
+  // canonical · هيكل الصفحة · idempotency · خريطة الموقع). بيتخدم من هنا بس
+  // بالكود اللي Yandex أداه بالحرف.
+  if (path === '/yandex_7324ab136404dd82.html' || path === '/yandex_7324ab136404dd82') {
+    return new Response(
+      '<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">' +
+      '</head><body>Verification: 7324ab136404dd82</body></html>',
+      { status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+  }
+
   for (const prefix of BLOCKED_PREFIX) {
     if (path === prefix.slice(0, -1) || path.startsWith(prefix)) {
       if (prefix === '/data/' && DATA_ALLOWED.has(path)) break;  // مسموح
