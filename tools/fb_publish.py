@@ -288,7 +288,26 @@ def message_for(slot):
     return text[:MESSAGE_LIMIT]
 
 
+def social_image(slot):
+    """صورة جاهزة من وكيل الميديا تغلب صورة الطابور المولّدة.
+
+    (٢ يناير ٢٠٢٧، main) محمد: صور المنشورات بتتولّد بالنص جواها وبتتراجع قبل
+    النشر. وكيل الميديا بيحطها في `assets/social/YYYY-MM-DD-20.jpg` قبل ١٩:٤٥،
+    والناشر بيستخدمها بدل الصورة المولّدة. الاسم مربوط بسلوت الساعة ٢٠:٠٠ —
+    فمش بنحط صورة سلوت ٢٠:٠٠ على منشور تاني في نفس اليوم.
+    """
+    raw = (slot.get('slot') or '').strip()
+    if len(raw) < 13 or raw[11:13] != '20':
+        return None
+    day = raw[:10]
+    p = os.path.join(ROOT, 'assets', 'social', '%s-20.jpg' % day)
+    return p if os.path.exists(p) else None
+
+
 def image_path(slot):
+    over = social_image(slot)
+    if over:
+        return over
     rel = (slot.get('image') or '').strip()
     if not rel:
         return None

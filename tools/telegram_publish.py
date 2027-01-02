@@ -245,6 +245,20 @@ def call(token, method, fields, files=None):
     return payload['result']
 
 
+def social_image(slot):
+    """صورة وكيل الميديا الجاهزة تغلب صورة الطابور المولّدة (٢ يناير ٢٠٢٧، main).
+
+    `assets/social/YYYY-MM-DD-20.jpg` — لسلوت الساعة ٢٠:٠٠ بس، عشان صورة
+    السلوت المسائي ماتطلعش على منشور تاني في نفس اليوم.
+    """
+    raw = (slot.get('slot') or '').strip()
+    if len(raw) < 13 or raw[11:13] != '20':
+        return None
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    p = os.path.join(root, 'assets', 'social', '%s-20.jpg' % raw[:10])
+    return p if os.path.exists(p) else None
+
+
 def send_photo(token, chat_id, path, caption, dry):
     if dry:
         print('[dry] sendPhoto %s (%d bytes) caption %d chars'
@@ -436,7 +450,8 @@ def main(argv):
     if write and not dry:
         save_queue(queue)
 
-    photo = send_photo(token, chat_id, slot['image'], cap, dry)
+    _img = social_image(slot) or slot['image']
+    photo = send_photo(token, chat_id, _img, cap, dry)
     # الحالة الأول، والحفظ فورًا: اللي بيبعت لازم يسجّل إنه بعت قبل أي حاجة
     # تانية ممكن تفشل. أي كود تشخيصي (سجل/طباعة) بييجي بعده.
     slot['telegram_state'] = 'published'
