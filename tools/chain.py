@@ -251,6 +251,9 @@ STEPS = [
     ['python3', 'tools/brand_titles.py', '--check'],
     ['python3', 'tools/page_dates.py'],
     ['python3', 'tools/gen_sitemap.py'],
+    # آخر خطوة: البيكون لازم يتحط بعد كل المولّدات اللي بتعيد كتابة الصفحات
+    ['python3', 'tools/analytics.py', '.'],
+
 ]
 
 
