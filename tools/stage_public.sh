@@ -88,4 +88,18 @@ cat > "$OUT/_routes.json" <<'ROUTES'
 {"version": 1, "include": ["/*"], "exclude": []}
 ROUTES
 echo "_routes.json مكتوب: كل المسارات تعدي على الـFunctions (الميدلوير هو اللي بيحجب)"
+
+# (٢ يناير ٢٠٢٧، main) حماية مؤقتة مش محتاجة Functions: الميدلوير واقع،
+# و`/data/canonical.json` (٦٫٧ ميجا) و`AGENTS.md` كانوا مكشوفين للعامة.
+# `_redirects` بيتنفّذ قبل الأصول الثابتة، فبنوجّه الملفين دول لـ404 — من غير
+# ما نكسر باقي `/data/` اللي الصفحات بتناده (stats · sa-index · life_services).
+{
+  echo ""
+  echo "# (٢ يناير ٢٠٢٧، main) حجب مؤقت لحين رجوع الـFunctions — مش بديل عن الميدلوير."
+  echo "/data/canonical.json  /404.html  302"
+  echo "/data/library-export.json  /404.html  302"
+  echo "/data/library-export.csv  /404.html  302"
+  echo "/AGENTS.md  /404.html  302"
+} >> "$OUT/_redirects"
+echo "حجب مؤقت في _redirects: canonical · library-export · AGENTS.md (dublin-core وopen-data فاضلين مفتوحين — الموقع بيوعد بيهم)"
 echo "staged: $(find "$OUT" -type f | wc -l) ملف · $(du -sh "$OUT" | cut -f1)"
