@@ -207,6 +207,17 @@ def main():
         if new != slot['description']:
             changed += 1
             slot['description'] = new
+        # (٢ يناير ٢٠٢٧، مراجعة الميديا) وصف يوتيوب كان بيتنشر بأرقام قديمة:
+        # ٦ سجلات لسه بتقول «المكتبة كلها: 1105 موردًا … 17 مكتبة … 153 تصنيفًا»
+        # بينما الكابشن بيقول السطر المعتمد. الرقم على قناة تانية برضه رقم منشور،
+        # فبيتزامن من نفس المصدر — بلا بلوك الروابط (ده خاص بالفيسبوك).
+        yt = slot.get('youtube_description')
+        if yt:
+            newyt = with_date_line(rewrite(rewrite_section(yt, slug, counts), n),
+                                   slot.get('slot', '')[:10])
+            if newyt != yt:
+                changed += 1
+                slot['youtube_description'] = newyt
     judged = sum(1 for slot in data['slots'] if slot.get('description'))
     if judged == 0:
         print('FAIL: مفيش كابشنات في الكيو — الفحص على صفر مدخلات مش نجاح', file=sys.stderr)
