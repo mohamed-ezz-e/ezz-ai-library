@@ -236,9 +236,10 @@ html[dir="ltr"] .crumb,html[dir="ltr"] .rcard h3 small{text-align:start}
 /* (٢ يناير ٢٠٢٧، محمد) «المجموعات المعرفية»: كل مجموعة مربع بشكل زرار مستطيل
    مش قايمة روابط مسطّرة. نفس المقاس لكل المجموعات — الفرق لون الهوية بس. */
 .kgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:10px}
-.kgrid a{display:flex;align-items:center;gap:8px;height:76px;padding:10px 12px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-page);text-decoration:none;color:var(--text-strong);font-weight:700;font-size:15px;line-height:1.35}
-/* كل المربعات بنفس المقاس بالظبط — العنوان الطويل بيتقصّر على سطرين. */
-.kgrid a>span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kgrid a{display:flex;align-items:center;gap:8px;min-height:84px;height:auto;padding:10px 12px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-page);text-decoration:none;color:var(--text-strong);font-weight:700;font-size:13px;line-height:1.45}
+/* (٢ يناير ٢٠٢٧، محمد) مفيش عنوان مقطوع بحرف: العنوان كامل، وبسطرين
+   أساسًا، ولو لسه محتاج سطر تالت ياخده — المربع بيكبر مش بيقص. */
+.kgrid a>span:last-child{display:block;overflow:visible;-webkit-line-clamp:none}
 .kgrid a:hover,.kgrid a:focus-visible{border-color:var(--gold);background:var(--bg-surface)}
 .kgrid .knum{color:var(--text-muted);font-size:12px;font-weight:800;flex:0 0 auto}
 @media (max-width:420px){.kgrid{grid-template-columns:1fr 1fr}}
