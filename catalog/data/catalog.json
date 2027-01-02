@@ -5,7 +5,7 @@
   "version": "1.0",
   "built": "2027-01-02",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-  "total": 1568,
+  "total": 1571,
   "verified": 102,
   "checked": 136,
   "sections_live": 37,
@@ -280,7 +280,7 @@
     "reason": "الموقع ردّ 404 ومكتوب عليه «This app isn't live yet» — المنتج نفسه مش منشور؛ اتشال من الفهرس في ٢٠٢٦-١٢-٢١ بقرار المالك. لو رجع اشتغل يتضاف تاني بنفس المعرف."
    }
   ],
-  "shallow": 1038,
+  "shallow": 1041,
   "no_evidence": 428
  },
  "sections": [
@@ -311,13 +311,13 @@
    "chapters": [
     5
    ],
-   "count": 132,
+   "count": 133,
    "verified": 5,
    "checked": 10,
    "cert_warn": 0,
    "pending": 2,
    "status": "live",
-   "shallow": 113,
+   "shallow": 114,
    "no_evidence": 14
   },
   {
@@ -583,13 +583,13 @@
    "chapters": [
     21
    ],
-   "count": 130,
+   "count": 131,
    "verified": 4,
    "checked": 26,
    "cert_warn": 0,
    "pending": 3,
    "status": "live",
-   "shallow": 84,
+   "shallow": 85,
    "no_evidence": 42
   },
   {
@@ -738,13 +738,13 @@
    "title": "طرق الربح من الإنترنت",
    "desc": "طرق حقيقية للربح من الإنترنت: منصات عمل حر وبيع معرفة ومحتوى ووظائف عن بُعد، بشرح إزاي كل طريقة بتشتغل وروابط متحقَّقة — بلا وعود أرباح.",
    "chapters": [],
-   "count": 42,
+   "count": 43,
    "verified": 1,
    "checked": 0,
    "cert_warn": 0,
    "pending": 0,
    "status": "live",
-   "shallow": 26,
+   "shallow": 27,
    "no_evidence": 15
   },
   {
@@ -112385,6 +112385,100 @@
    "cost_cap": "unstated"
   },
   {
+   "sec": "EARN",
+   "sub": "العمل الحر",
+   "name": "فريلانسر مصر",
+   "en": "Freelancer.eg",
+   "desc": "منصة مصرية للعمل الحر تجمع المستقلين وأصحاب المشروعات في مصر، بمسارات تدريب وفرص ومحتوى مهني.",
+   "country": "eg",
+   "lang": "en",
+   "type": "منصة عمل حر",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "غير محدد",
+   "country_ar": "مصر",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://freelancer.eg/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://freelancer.eg/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الموقع شغال وبعنوان «Egyptian Freelancers Hub» وعليه شعار وزارة الاتصالات. المجانية مش مكتوبة بجملة.",
+   "review_level": "source_opened",
+   "review_method": "automated",
+   "card_required_source": "https://freelancer.eg/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://freelancer.eg/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني».",
+   "eid": "EARN-48",
+   "evidence_url": "https://freelancer.eg/about",
+   "evidence_excerpt": "At Freelancer.eg, we believe in the power of freelancing to drive economic empowerment and innovation. Join us today and be part of a vibrant community of freelancers shaping the future of work in Egypt and beyond. Let’s unleash your potential together!",
+   "evidence_checked": "2027-01-02",
+   "evidence_title": "فريلانسر مصر",
+   "reviewed_by": "وكيل المصادر",
+   "url": "https://freelancer.eg/",
+   "id": "EARN-48",
+   "secn": 26,
+   "tags": [
+    "العمل الحر",
+    "منصة عمل حر",
+    "غير محدد"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 16,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "shallow",
+   "ev_reason": "فيه رقم وnumber_matched مش متحقق"
+  },
+  {
    "sec": "PROD",
    "sub": "قوالب Excel",
    "name": "Exceljet",
@@ -125095,6 +125189,100 @@
    "evidence_reason": "no_readable_text"
   },
   {
+   "sec": "BOOK",
+   "sub": "قواعد البيانات المفتوحة",
+   "name": "المكتبة الشاملة",
+   "en": "Al-Maktaba Al-Shamela",
+   "desc": "الموقع الرسمي لمشروع المكتبة الشاملة: كتب العلوم الشرعية واللغة العربية والتاريخ بنصوص كاملة قابلة للبحث والنسخ والتحميل.",
+   "country": "sa",
+   "lang": "ar",
+   "type": "مكتبة نصوص عربية",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "غير محدد",
+   "country_ar": "السعودية",
+   "lang_ar": "العربية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://shamela.ws/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://shamela.ws/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الموقع الرسمي للمشروع، النصوص الكاملة معروضة للقراءة والبحث بلا تسجيل. مفيش جملة مجانية صريحة على الصفحة.",
+   "review_level": "source_opened",
+   "review_method": "automated",
+   "card_required_source": "https://shamela.ws/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://shamela.ws/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني».",
+   "eid": "BOOK-142",
+   "evidence_url": "https://shamela.ws/page/download",
+   "evidence_excerpt": "يهدف المشروع لجمع ما يحتاجه طالب العلم من كتب وبحوث، في العلوم الشرعية وما يتعلق بها من علوم الآلة، في صيغة نصية قابلة للبحث والنسخ.",
+   "evidence_checked": "2027-01-02",
+   "evidence_title": "المكتبة الشاملة",
+   "reviewed_by": "وكيل المصادر",
+   "url": "https://shamela.ws/",
+   "id": "BOOK-142",
+   "secn": 17,
+   "tags": [
+    "قواعد البيانات المفتوحة",
+    "مكتبة نصوص عربية",
+    "غير محدد"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 16,
+     "weight": 30,
+     "state": "scored"
+    },
+    "content": {
+     "earned": 20,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 15,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "shallow",
+   "ev_reason": "فيه رقم وnumber_matched مش متحقق"
+  },
+  {
    "country": "global",
    "country_ar": "عالمي / غير محدد",
    "lang": "en",
@@ -125679,6 +125867,101 @@
    "evidence_url": "https://internxt.com/",
    "evidence_by": "fetch-script",
    "evidence_excerpt_date": "2027-01-02"
+  },
+  {
+   "sec": "DEV",
+   "sub": "مصادر القسم",
+   "name": "شبكة ستاك إكستشينج",
+   "en": "Stack Exchange",
+   "desc": "شبكة أسئلة وأجوبة تضم أكثر من ١٨٠ مجتمعًا متخصصًا في البرمجة والعلوم والإحصاء وغيرها، بأسئلة وأجوبة قابلة للبحث.",
+   "country": "global",
+   "lang": "en",
+   "type": "شبكة أسئلة وأجوبة",
+   "cost": "unknown",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "link-ok",
+   "cost_ar": "غير محدد",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://stackexchange.com/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "no_price_listed",
+   "cost_source": "https://stackexchange.com/",
+   "cost_evidence": "",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتقول «A home for every niche… There's 183 distinct communities here». المحتوى مقروء بلا تسجيل؛ التسجيل مطلوب للسؤال والتصويت بس.",
+   "review_level": "source_opened",
+   "review_method": "automated",
+   "card_required_source": "https://stackexchange.com/",
+   "card_required_checked": "2027-01-02",
+   "signup_required": false,
+   "signup_required_source": "https://stackexchange.com/",
+   "signup_required_checked": "2027-01-02",
+   "cost_reason": "الموقع مش بيذكر سعرًا — الصفحة بتفتح كاملة بدون تسجيل وبدون بطاقة (فحص 2027-01-02)",
+   "cost_note": "حالة المجانية «غير معلنة»: مش «مدفوع» ومش «مجاني».",
+   "eid": "DEV-137",
+   "evidence_url": "https://stackexchange.com/tour",
+   "evidence_excerpt": "Contribute your insights and experience by answering questions and replying to topics you know about. All sites rely on this community spirit to keep our content accurate and easy to read.",
+   "evidence_checked": "2027-01-02",
+   "evidence_title": "شبكة ستاك إكستشينج",
+   "reviewed_by": "وكيل المصادر",
+   "url": "https://stackexchange.com/",
+   "id": "DEV-137",
+   "secn": 2,
+   "tags": [
+    "مصادر القسم",
+    "شبكة أسئلة وأجوبة",
+    "غير محدد"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "shallow",
+   "ev_reason": "فيه رقم وnumber_matched مش متحقق"
   },
   {
    "country": "global",

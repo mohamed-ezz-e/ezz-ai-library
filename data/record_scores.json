@@ -54,11 +54,11 @@
    "weight": 5
   }
  ],
- "records": 1568,
- "scored": 1566,
+ "records": 1571,
+ "scored": 1569,
  "unscored": 2,
  "bands": {
-  "90-100": 912,
+  "90-100": 915,
   "75-89": 549,
   "60-74": 104,
   "0-59": 1
@@ -2446,6 +2446,26 @@
    ]
   },
   {
+   "id": "BOOK-142",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
    "id": "BOOK-92",
    "score": 100,
    "points": 50,
@@ -3986,6 +4006,26 @@
    ]
   },
   {
+   "id": "DEV-137",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
+    "usability"
+   ]
+  },
+  {
    "id": "DIS-0001",
    "score": 100,
    "points": 5,
@@ -4522,6 +4562,26 @@
     "mobile",
     "practical",
     "privacy",
+    "usability"
+   ]
+  },
+  {
+   "id": "EARN-48",
+   "score": 100,
+   "points": 5,
+   "possible": 5,
+   "measured": [
+    "license"
+   ],
+   "not_measured": [
+    "arabic_fit",
+    "content",
+    "continuity",
+    "free_value",
+    "mobile",
+    "practical",
+    "privacy",
+    "reliability",
     "usability"
    ]
   },
