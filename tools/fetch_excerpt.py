@@ -120,8 +120,12 @@ def main(argv):
     todo = [r for r in recs if (r.get('url') or '').startswith('http')
             and not (r.get('evidence_excerpt') or '').strip()]
     if refresh:
+        # إعادة سحب كل مقتطف موجود (مش fetch-script بس) عشان تاريخ السحب
+        # يبقى حقيقي لكل بلوك، مش تاريخ فحص قديم.
         todo = [r for r in recs if (r.get('url') or '').startswith('http')
-                and r.get('evidence_by') == 'fetch-script']
+                and (r.get('evidence_excerpt') or '').strip()]
+        if '--missing-date' in argv:
+            todo = [r for r in todo if not (r.get('evidence_excerpt_date') or '').strip()]
     print('تغطية: %d من %d · طابور: %d' % (have, len(recs), len(todo)))
     if report:
         return 0
@@ -142,6 +146,9 @@ def main(argv):
                 rec['evidence_reason'] = reason or 'no_readable_text'
                 continue
             rec['evidence_excerpt'] = ex
+            # (٢ يناير ٢٠٢٧) تاريخ سحب الاقتباس غير تاريخ فحص الرابط:
+            # البلوك على الصفحة لازم يقول اليوم اللي الاقتباس اتسحب فيه فعلًا.
+            rec['evidence_excerpt_date'] = today()
             rec['evidence_url'] = final or rec['url']
             rec['evidence_by'] = 'fetch-script'
             rec.pop('evidence_state', None)

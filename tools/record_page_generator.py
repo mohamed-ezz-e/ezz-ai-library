@@ -432,7 +432,8 @@ def page(rid, v, sec_ar, sec_slug, related):
                    '<h2>قيد التأكد</h2>'
                    '<p class="src-line">لسه مفيش مقتطف من المصدر: %s.</p></section>' % esc(_why))
     elif _ex and _eu.startswith('http'):
-        _edtxt = (' · اتفحص في %s' % ardate(_ed)) if _ed else ''
+        _edx = (v.get('evidence_excerpt_date') or '').strip()
+        _edtxt = (' · الاقتباس مسحوب من الصفحة في %s' % ardate(_edx)) if _edx else ''
         evblock = ('<section class="from-src" aria-label="من المصدر">'
                    '<h2>من المصدر</h2>'
                    '<blockquote>«%s»</blockquote>'
