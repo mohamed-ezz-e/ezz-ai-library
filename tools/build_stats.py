@@ -571,6 +571,30 @@ def main(root):
     if out['as_of']:
         out['library']['updated'] = out['as_of']
 
+    # (٢ يناير ٢٠٢٧، main) اتجاه واحد للأرقام: record_scores.json ← stats.json ←
+    # numbers.html. قبل كده numbers.html كان بيقرا record_scores مباشرة وstats.json
+    # مفيهوش قسم تقييم، فأي تغيير في التقييم كان بيخلّي الصفحة والبوابة يتعارضوا.
+    scores_src = 'data/record_scores.json'
+    if os.path.exists(scores_src):
+        with open(scores_src, encoding='utf-8') as fh:
+            sd = json.load(fh)
+        measured = set()
+        for r in sd.get('rows', []):
+            measured.update(r.get('measured') or [])
+        out['scores'] = {
+            'source': scores_src,
+            'as_of': sd.get('as_of'),
+            'records': sd.get('records'),
+            'scored': sd.get('scored'),
+            'unscored': sd.get('unscored'),
+            'bands': sd.get('bands', {}),
+            'max_possible_measured': sd.get('max_possible_measured'),
+            'criteria': [{'key': c['key'], 'name': c['name'],
+                          'weight': c['weight'],
+                          'measured': c['key'] in measured}
+                         for c in sd.get('criteria', [])],
+        }
+
     with open('data/stats.json', 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     print(json.dumps({k: out[k] for k in ('library', 'catalog', 'reconcile', 'pulse', 'edu')},

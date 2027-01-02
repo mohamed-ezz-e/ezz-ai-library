@@ -235,5 +235,81 @@
       "scholarship"
     ],
     "source": "catalog/paths/*"
+  },
+  "scores": {
+    "source": "data/record_scores.json",
+    "as_of": "2026-12-31",
+    "records": 1569,
+    "scored": 1567,
+    "unscored": 2,
+    "bands": {
+      "90-100": 915,
+      "75-89": 549,
+      "60-74": 102,
+      "0-59": 1
+    },
+    "max_possible_measured": 70,
+    "criteria": [
+      {
+        "key": "reliability",
+        "name": "الموثوقية",
+        "weight": 20,
+        "measured": true
+      },
+      {
+        "key": "content",
+        "name": "جودة المحتوى",
+        "weight": 15,
+        "measured": true
+      },
+      {
+        "key": "free_value",
+        "name": "القيمة المجانية",
+        "weight": 15,
+        "measured": true
+      },
+      {
+        "key": "usability",
+        "name": "سهولة الاستخدام",
+        "weight": 10,
+        "measured": false
+      },
+      {
+        "key": "arabic_fit",
+        "name": "ملاءمة الجمهور العربي",
+        "weight": 10,
+        "measured": true
+      },
+      {
+        "key": "privacy",
+        "name": "الخصوصية والأمان",
+        "weight": 10,
+        "measured": false
+      },
+      {
+        "key": "continuity",
+        "name": "الاستمرارية",
+        "weight": 5,
+        "measured": true
+      },
+      {
+        "key": "license",
+        "name": "وضوح الترخيص",
+        "weight": 5,
+        "measured": true
+      },
+      {
+        "key": "mobile",
+        "name": "توافق الهاتف",
+        "weight": 5,
+        "measured": false
+      },
+      {
+        "key": "practical",
+        "name": "القيمة العملية",
+        "weight": 5,
+        "measured": false
+      }
+    ]
   }
 }

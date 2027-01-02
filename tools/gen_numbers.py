@@ -232,12 +232,18 @@ def score_section():
     فعلًا من ١٠٠. المعيار اللي مالهوش حقل بيانات مكتوب «غير مقيمة» ومش محسوب
     بصفر (قرار main ٣١ ديسمبر).
     """
+    # (٢ يناير ٢٠٢٧، main) اتجاه واحد: record_scores.json ← stats.json ← الصفحة.
+    # الصفحة كانت بتقرا record_scores مباشرة، والبوابة بتقارن بـstats.json، فأي
+    # تغيير في التقييم كان بيعمل تعارض بينهم. القسم ده بقى بياخد أرقامه من
+    # stats.json زي باقي أقسام الصفحة.
     path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                        'data', 'record_scores.json')
+                        'data', 'stats.json')
     if not os.path.exists(path):
         return ''
     with open(path, encoding='utf-8') as fh:
-        d = json.load(fh)
+        d = (json.load(fh) or {}).get('scores') or {}
+    if not d:
+        return ''
     out = ['<section class="block"><div class="wrap">']
     out.append('<div class="sec-head"><h2>تقييم الموارد: المنهجية والتوزيع</h2></div>')
     out.append('<p class="lede">كل مورد في المكتبة ليه تقييم داخلي من ١٠٠ نقطة '
@@ -247,13 +253,10 @@ def score_section():
                'المعايير اللي مالهاش حقل بيانات مكتوب عليها «غير مقيمة» '
                'ومش محسوبة بصفر، والنتيجة متطبّعة على اللي اتقاس.</p>'
                % num(d.get('max_possible_measured', 0)))
-    measured = set()
-    for r in d.get('rows', []):
-        measured.update(r.get('measured') or [])
     out.append('<table class="num-table"><thead><tr><th>المعيار</th><th>الوزن</th>'
                '<th>الحالة</th></tr></thead><tbody>')
     for c in d.get('criteria', []):
-        state = 'مقيس' if c['key'] in measured else 'غير مقيمة'
+        state = 'مقيس' if c.get('measured') else 'غير مقيمة'
         out.append('<tr><td>%s</td><td>%s</td><td>%s</td></tr>'
                    % (c['name'], num(c['weight']), state))
     out.append('</tbody></table>')
@@ -264,8 +267,8 @@ def score_section():
     for label, key in (('من ٩٠ إلى ١٠٠', '90-100'), ('من ٧٥ إلى ٨٩', '75-89'),
                        ('من ٦٠ إلى ٧٤', '60-74'), ('أقل من ٦٠', '0-59')):
         out.append('<div class="stat"><b>%s</b><span>%s</span>'
-                   '<small class="num-src">data/record_scores.json</small></div>'
-                   % (num(b.get(key, 0)), label))
+                   '<small class="num-src">%s</small></div>'
+                   % (num(b.get(key, 0)), label, src_label('data/stats.json')))
     out.append('</div>')
     out.append('<p class="muted">سجلات اتقيّمت: %s · بلا تقييم: %s</p>'
                % (num(d.get('scored', 0)), num(d.get('unscored', 0))))
@@ -334,6 +337,17 @@ def build():
                   lambda m: m.group(1) + TITLE + m.group(2), html, count=1)
     html = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
                   lambda m: m.group(1) + DESC + m.group(2), html, count=1)
+
+    # (٢ يناير ٢٠٢٧) نفس قصة og/JSON-LD: القالب about.html بيحمل وسوم Dublin Core
+    # بتوع «عن المكتبة»، وgen_dublin_core بيصلّحها قبل المولّد ده في السلسلة،
+    # والمولّد كان بيرجّعها غلط تاني — فبوابة numbers --check تفضل حمرا.
+    html = re.sub(r'(<meta name="DC\.title" content=")[^"]*(")',
+                  lambda m: m.group(1) + TITLE + m.group(2),
+                  html, count=1)
+    html = re.sub(r'(<meta name="DC\.description" content=")[^"]*(")',
+                  lambda m: m.group(1) + DESC + m.group(2), html, count=1)
+    html = re.sub(r'(<meta name="DC\.identifier" content=")[^"]*(")',
+                  lambda m: m.group(1) + CANON + m.group(2), html, count=1)
 
     start = html.index('<main id="main">') + len('<main id="main">')
     end = html.index('</main>')
