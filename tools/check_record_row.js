@@ -165,6 +165,11 @@ const JS = `(() => {
     if (ALLOW_UNMEASURED) { console.error('(اتخطّت: --allow-unmeasured)'); process.exit(0); }
     process.exit(3);
   }
+  const WARN_ONLY = process.argv.includes('--warn-only');
+  if (failures.length && WARN_ONLY) {
+    console.log('WARN (مش حاجز): ' + failures.length + ' صفحة — الفحص ده بيقيس اللايف، ومكانه بعد النشر.');
+    process.exit(0);
+  }
   if (failures.length) {
     console.error('\nالبوابة اتكسرت — مقاييس صفحة السجل اتغيّرت:\n' + failures.join('\n'));
     process.exit(1);

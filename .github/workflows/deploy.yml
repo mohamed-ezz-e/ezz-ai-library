@@ -104,6 +104,15 @@ jobs:
           sed -e 's/\x1b\[[0-9;]*[a-zA-Z]//g' -e 's/^[^A-Za-z0-9]*//' /tmp/deploy.log | grep -v '^$' | tail -25 | while IFS= read -r l; do echo "::warning::dep| $l"; done
           exit $rc
 
+      # (٢ يناير ٢٠٢٧) مقاييس صفحة السجل بتتقاس على النسخة اللي اتpublished
+      # نفسها — الفاحص ده بيقرأ اللايف، فمكانه هنا مش قبل النشر (قبل كده كان
+      # بيمنع نشر الإصلاح اللي هو نفسه بيصلح العيب).
+      - name: تحقق بعد النشر — مقاييس صفحة السجل على اللايف
+        run: |
+          sleep 30
+          node tools/check_record_row.js --allow-unmeasured || \
+            (sleep 45 && node tools/check_record_row.js --allow-unmeasured)
+
       # (١ يناير ٢٠٢٧) وركر مستقل للـAPI: Pages Functions مش بتتنفّذ على المشروع
       # ده خالص (دالة جديدة /api/ping ردّت ٤٠٤)، فالبوت والفورم واقعين. الوركر
       # مش بيعتمد على plumbing المشروع. النشر هنا عشان الـtoken موجود في الـCI بس.
