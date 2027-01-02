@@ -3,7 +3,7 @@
   "title": "مكتبة عز للذكاء الاصطناعي",
   "version": "1.0",
   "updated": "2026-12-28",
-  "count": 787
+  "count": 786
  },
  "sections": [
   {
@@ -53,7 +53,7 @@
      "title": "هندسة الأوامر"
     }
    ],
-   "count": 184
+   "count": 183
   },
   {
    "id": "design",
@@ -4427,69 +4427,6 @@
    "arch": "https://web.archive.org/web/20261222193153/https://gamma.app/",
    "arch_at": "2026-12-22",
    "chk": "2027-01-01",
-   "rl": "link_checked",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "missing"
-    },
-    "arabic": {
-     "earned": 0,
-     "weight": 15,
-     "state": "missing"
-    },
-    "license": {
-     "earned": 0,
-     "weight": 10,
-     "state": "missing"
-    },
-    "link_continuity": {
-     "earned": 0,
-     "weight": 5,
-     "state": "missing"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل",
-    "القيمة المجانية: حالة التكلفة مش مسجّلة",
-    "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة",
-    "وضوح الترخيص: الترخيص مش مسجّل",
-    "استمرارية الرابط: حالة الرابط مش مسجّلة"
-   ]
-  },
-  {
-   "id": "tome-app",
-   "n": "توم",
-   "e": "Tome",
-   "s": "ai",
-   "c": "slides",
-   "d": "بناء عروض سردية سريعة من فكرة أو مستند.",
-   "u": "https://tome.app",
-   "t": "أداة",
-   "l": "إنجليزي",
-   "f": "خطة مجانية",
-   "r": true,
-   "v": "2026-12-15",
-   "st": "تم التحقق",
-   "hot": false,
-   "arch": "https://web.archive.org/web/20250607075715/https://tome.app/",
-   "arch_at": "2025-06-07",
-   "notes": "الموقع اتوقف: الصفحة ترد 404 (DEPLOYMENT_NOT_FOUND). **الرابط متوقف ومش بننصح بيه.** البديل المتحقق: جاما — https://gamma.app/ (فُتح وتحقّق ٢٠ ديسمبر ٢٠٢٦).",
-   "chk": "2026-12-31",
    "rl": "link_checked",
    "score": null,
    "grade_ar": null,

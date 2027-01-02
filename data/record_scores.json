@@ -54,13 +54,13 @@
    "weight": 5
   }
  ],
- "records": 1571,
- "scored": 1569,
+ "records": 1570,
+ "scored": 1568,
  "unscored": 2,
  "bands": {
   "90-100": 915,
   "75-89": 549,
-  "60-74": 104,
+  "60-74": 103,
   "0-59": 1
  },
  "max_possible_measured": 70,
@@ -29827,26 +29827,6 @@
   },
   {
    "id": "AI-0068",
-   "score": 72,
-   "points": 47,
-   "possible": 65,
-   "measured": [
-    "arabic_fit",
-    "content",
-    "continuity",
-    "free_value",
-    "reliability"
-   ],
-   "not_measured": [
-    "license",
-    "mobile",
-    "practical",
-    "privacy",
-    "usability"
-   ]
-  },
-  {
-   "id": "AI-0070",
    "score": 72,
    "points": 47,
    "possible": 65,
