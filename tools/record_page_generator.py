@@ -320,13 +320,14 @@ def page(rid, v, sec_ar, sec_slug, related):
     if meaningful(country): rows.append(('الدولة',esc(meaningful(country))))
     if meaningful(lang): rows.append(('اللغة',esc(meaningful(lang))))
     if dom: rows.append(('الرابط الرسمي',esc(dom)))
-    # (٢ يناير ٢٠٢٧، main) الخدمة/الأداة مالهاش «ترخيص» — ليها «شروط استخدام».
-    # عرض «ترخيص: غير معلن» على أداة AI تضليل: ٠ من ٢٤ أداة عندها ترخيص،
-    # والصح إن الصف يقول النوع الصح، والقيمة الطبيعية «غير قابل للتطبيق».
+    # (٢ يناير ٢٠٢٧، main) الخدمة/الأداة ليها «شروط استخدام»؛ المحتوى ليه
+    # «ترخيص». وممنوع سجل يفضل من غير الصف: قيمة أو «غير معلن». و`license_note`
+    # (المكتبة بتشاور على الموقع ومش بتستضيف نسخة) لازم يبان للزائر تحت الصف —
+    # ده أهم سطر لسجل حقوقه محفوظة.
     _svc = str(typ or '').strip() in ('أداة', 'خدمة', 'أدوات', 'خدمات', 'منصة', 'تطبيق')
     _lic_lbl = 'شروط الاستخدام' if _svc else 'الترخيص'
     _NA = 'غير قابل للتطبيق — خدمة بشروط استخدام'
-    # قيم داخلية (مش نص للزائر) ممنوع تطلع في الصفحة: كانت بتطبع «external-link».
+    _UNSTATED = 'غير معلن — الجهة مش بتعلن ترخيص'
     _SENTINEL = {'external-link', 'external', 'unstated', 'unknown', 'none', 'n/a', '-'}
     _lic_val = str(v.get('license') or '').strip()
     if _lic_val.lower() in _SENTINEL:
@@ -334,9 +335,14 @@ def page(rid, v, sec_ar, sec_slug, related):
     if v.get('license_url') and _lic_val:
         rows.append((_lic_lbl, '<a href="%s" target="_blank" rel="nofollow noopener">%s</a>'
                      % (esc(v['license_url']), esc(_lic_val))))
-    elif _svc or _lic_val.startswith('غير قابل للتطبيق'):
-        # حالة طبيعية مش خطأ ومش فراغ: بتتعرض كنص عادي من غير أي وسم تحذير.
+    elif _svc:
+        # حالة طبيعية مش خطأ ومش فراغ.
         rows.append((_lic_lbl, esc(_lic_val or _NA)))
+    else:
+        rows.append((_lic_lbl, esc(_lic_val or _UNSTATED)))
+    _lnote = str(v.get('license_note') or '').strip()
+    if _lnote:
+        rows.append(('ملاحظة الترخيص', esc(_lnote)))
     # إعادة الاستخدام ≠ المجانية: بوابة ممكن تكون مجانية القراءة وترخيصها
     # يمنع النشر التجاري. الحقل ده بيقول مسموح إيه فعلًا، و«غير محقق» لما
     # الترخيص ما اتقريش من صفحته (main ٣١ ديسمبر ٢٠٢٦).
