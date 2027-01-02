@@ -419,14 +419,7 @@ def page(rid, v, sec_ar, sec_slug, related):
     _eu = (v.get('evidence_url') or '').strip()
     _ed = (v.get('evidence_checked') or '').strip()
     evblock = ''
-    # بوابة صيغة التاريخ بترفض أي تاريخ خام على الصفحة، والمقتطف لازم يفضل زي
-    # ما هو من المصدر — فالسجل اللي مقتطفه فيه تاريخ خام مايتعرضش بلوكه لحد ما
-    # يتقرر استثناء الاقتباس الحرفي في البوابة (سؤال مفتوح لمحمد).
-    _DATE_RE = re.compile(r'(\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b|'
-                          r'\b(?:January|February|March|April|May|June|July|August|September|'
-                          r'October|November|December)\s+\d{1,2},?\s*\d{4}\b)')
-    _raw_date = bool(_DATE_RE.search(_ex))
-    if _ex and _eu.startswith('http') and not _raw_date:
+    if _ex and _eu.startswith('http'):
         _edtxt = (' · اتفحص في %s' % ardate(_ed)) if _ed else ''
         evblock = ('<section class="from-src" aria-label="من المصدر">'
                    '<h2>من المصدر</h2>'

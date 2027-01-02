@@ -41,6 +41,19 @@ RAW = [
 
 ]
 TAG = re.compile(r'<[^>]+>')
+
+# (٢ يناير ٢٠٢٧، main) استثناء ضيّق: الاقتباس الحرفي في بلوك «من المصدر» على
+# صفحة السجل هو نص المصدر مش نصنا، فتاريخه مايتغيّرش ولا يتصلّح. الاستثناء
+# على `blockquote` **جوه `section.from-src` في صفحات /r/ بس** — أي blockquote
+# تاني أو أي تاريخ خام في نصنا بيفضل FAIL زي ما هو.
+SRC_SECTION = re.compile(r'<section class="from-src".*?</section>', re.S)
+SRC_QUOTE = re.compile(r'<blockquote>.*?</blockquote>', re.S)
+
+
+def strip_source_quotes(html):
+    def _sec(m):
+        return SRC_QUOTE.sub('<blockquote></blockquote>', m.group(0))
+    return SRC_SECTION.sub(_sec, html)
 # محتوى مش ظاهر للزائر: سكربتات وأنماط
 HIDDEN = re.compile(r'<(script|style)\b[^>]*>.*?</\1>', re.S | re.I)
 
@@ -148,7 +161,10 @@ def main(root, argv):
             p = os.path.join(base, f)
             rel = os.path.relpath(p, root).replace(os.sep, '/')
             try:
-                txt = visible(open(p, encoding='utf-8', errors='ignore').read())
+                _html = open(p, encoding='utf-8', errors='ignore').read()
+                if rel.startswith('r/'):
+                    _html = strip_source_quotes(_html)
+                txt = visible(_html)
             except OSError:
                 continue
             scanned += 1
