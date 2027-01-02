@@ -3,6 +3,68 @@
  "note": "كل يوم وعدد اللي اتضاف فيه؛ المصدر: data/canonical.json (حقل added).",
  "days": [
   {
+   "date": "2027-01-02",
+   "count": 5,
+   "in_library": 0,
+   "items": [
+    {
+     "id": "GAME-11",
+     "name": "بلايبر جيمز — شطرنج",
+     "en": "Papergames Chess",
+     "url": "https://papergames.io/en/chess",
+     "sec": "GAME",
+     "secn": 34,
+     "sub": "الألعاب",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "GAME-12",
+     "name": "شيس بيس بلاي",
+     "en": "ChessBase Play",
+     "url": "https://play.chessbase.com/",
+     "sec": "GAME",
+     "secn": 34,
+     "sub": "الألعاب",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "GAME-13",
+     "name": "خادم الشطرنج المجاني على الإنترنت",
+     "en": "Free Internet Chess Server (FICS)",
+     "url": "https://www.freechess.org/",
+     "sec": "GAME",
+     "secn": 34,
+     "sub": "الألعاب",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "GAME-14",
+     "name": "سبارك شيس",
+     "en": "SparkChess",
+     "url": "https://www.sparkchess.com/",
+     "sec": "GAME",
+     "secn": 34,
+     "sub": "الألعاب",
+     "cost": "مجاني",
+     "lib": false
+    },
+    {
+     "id": "GAME-15",
+     "name": "شيس كيد",
+     "en": "ChessKid",
+     "url": "https://www.chesskid.com/",
+     "sec": "GAME",
+     "secn": 34,
+     "sub": "الألعاب",
+     "cost": "مجاني",
+     "lib": false
+    }
+   ]
+  },
+  {
    "date": "2027-01-01",
    "count": 122,
    "in_library": 0,
@@ -1498,46 +1560,6 @@
      "sub": "مصادر مكتبة الدراسات",
      "cost": "مجاني",
      "lib": false
-    }
-   ]
-  },
-  {
-   "date": "2026-12-19",
-   "count": 3,
-   "in_library": 3,
-   "items": [
-    {
-     "id": "AI-110",
-     "name": "فنار",
-     "en": "Fanar",
-     "url": "https://chat.fanar.qa/",
-     "sec": "AI",
-     "secn": 1,
-     "sub": "أدوات ومساعدات عامة",
-     "cost": "مجاني",
-     "lib": true
-    },
-    {
-     "id": "LANG-039",
-     "name": "بالمصري",
-     "en": "BelMasry",
-     "url": "https://belmasry.aic.gov.eg/",
-     "sec": "LANG",
-     "secn": 16,
-     "sub": "الترجمة",
-     "cost": "مجاني",
-     "lib": true
-    },
-    {
-     "id": "SEC-0015",
-     "name": "الأمن السيبراني والخصوصية — مجلة محكّمة (MDPI)",
-     "en": "Journal of Cybersecurity and Privacy (MDPI)",
-     "url": "https://www.mdpi.com/journal/jcp",
-     "sec": "SEC",
-     "secn": 3,
-     "sub": "مصادر مكتبة الدراسات",
-     "cost": "مجاني",
-     "lib": true
     }
    ]
   }

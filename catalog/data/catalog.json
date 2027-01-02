@@ -3,9 +3,9 @@
   "title": "المكتبة الإلكترونية الشاملة — الفهرس الشامل",
   "subtitle": "المعرفة · التعليم · التدريب · المنح · الوظائف · القانون · الاستثمار",
   "version": "1.0",
-  "built": "2027-01-01",
+  "built": "2027-01-02",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-  "total": 1498,
+  "total": 1503,
   "verified": 50,
   "checked": 136,
   "sections_live": 34,
@@ -281,7 +281,7 @@
    }
   ],
   "shallow": 77,
-  "no_evidence": 1371
+  "no_evidence": 1376
  },
  "sections": [
   {
@@ -866,10 +866,10 @@
    "desc": "ألعاب مجانية وأدوات صناعتها: منصات لعب أونلاين ومحركات مفتوحة المصدر وأصول فنية حرة.",
    "chapters": [],
    "status": "live",
-   "count": 10,
+   "count": 15,
    "verified": 0,
    "shallow": 0,
-   "no_evidence": 10,
+   "no_evidence": 15,
    "checked": 0,
    "cert_warn": 0
   }
@@ -126300,6 +126300,441 @@
     "الموثوقية: نوع الجهة غير مسجّل",
     "القيمة المجانية: حالة التكلفة مش مسجّلة"
    ]
+  },
+  {
+   "sec": "GAME",
+   "sub": "الألعاب",
+   "name": "بلايبر جيمز — شطرنج",
+   "en": "Papergames Chess",
+   "desc": "شطرنج أونلاين في المتصفح: ضد صديق أو لاعب عشوائي أو ضد الكمبيوتر، بلا تحميل وبلا حساب.",
+   "country": "global",
+   "lang": "en",
+   "type": "شطرنج أونلاين",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "verified",
+   "cost_ar": "مجاني",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://papergames.io/en/chess",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://papergames.io/en/chess",
+   "cost_evidence": "Is chess free on papergames.io? Yes, 100% free. You play directly in your browser, on desktop or mobile, and you can play as a guest without creating an account.",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتقول صريح «١٠٠٪ مجاني» واللعب كضيف بدون حساب.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "free_facts": {
+    "free": "لعب كضيف بلا حساب ولا تحميل",
+    "src": "https://papergames.io/en/chess",
+    "checked": "2027-01-02"
+   },
+   "url": "https://papergames.io/en/chess",
+   "id": "GAME-11",
+   "secn": 34,
+   "tags": [
+    "الألعاب",
+    "شطرنج أونلاين",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "GAME",
+   "sub": "الألعاب",
+   "name": "شيس بيس بلاي",
+   "en": "ChessBase Play",
+   "desc": "منصة شطرنج أونلاين من ChessBase: لعب مباريات مصنّفة وودّية وضد الكمبيوتر في المتصفح.",
+   "country": "de",
+   "lang": "en",
+   "type": "شطرنج أونلاين",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "verified",
+   "cost_ar": "مجاني",
+   "country_ar": "ألمانيا",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://play.chessbase.com/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://play.chessbase.com/",
+   "cost_evidence": "Play Chess Online for free ... Just start playing as a guest. Creating an account is free.",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتقول اللعب مجاني والبدء كضيف، وإنشاء حساب مجاني.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "free_facts": {
+    "free": "لعب كضيف + حساب مجاني",
+    "src": "https://play.chessbase.com/",
+    "checked": "2027-01-02"
+   },
+   "url": "https://play.chessbase.com/",
+   "id": "GAME-12",
+   "secn": 34,
+   "tags": [
+    "الألعاب",
+    "شطرنج أونلاين",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "GAME",
+   "sub": "الألعاب",
+   "name": "خادم الشطرنج المجاني على الإنترنت",
+   "en": "Free Internet Chess Server (FICS)",
+   "desc": "خادم شطرنج مجاني يعمل من التسعينيات: لعب مباشر ومباريات مصنّفة ومجموعة أشكال (variants) عبر الويب أو برامج العميل.",
+   "country": "global",
+   "lang": "en",
+   "type": "شطرنج أونلاين",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "verified",
+   "cost_ar": "مجاني",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.freechess.org/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://www.freechess.org/",
+   "cost_evidence": "here you can play chess over the internet for free",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتقول إن اللعب على الخادم مجاني.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "free_facts": {
+    "free": "لعب شطرنج مجاني على الخادم",
+    "src": "https://www.freechess.org/",
+    "checked": "2027-01-02"
+   },
+   "url": "https://www.freechess.org/",
+   "id": "GAME-13",
+   "secn": 34,
+   "tags": [
+    "الألعاب",
+    "شطرنج أونلاين",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "GAME",
+   "sub": "الألعاب",
+   "name": "سبارك شيس",
+   "en": "SparkChess",
+   "desc": "لعبة شطرنج مجانية في المتصفح: لعب ضد الكمبيوتر بمستويات صعوبة مختلفة أو ضد لاعبين أونلاين.",
+   "country": "global",
+   "lang": "en",
+   "type": "شطرنج أونلاين",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "verified",
+   "cost_ar": "مجاني",
+   "country_ar": "عالمي / غير محدد",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.sparkchess.com/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://www.sparkchess.com/",
+   "cost_evidence": "SparkChess is a free online chess game that allows you to practice chess against the computer and to engage in multiplayer online challenges",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: الصفحة بتوصف اللعبة بأنها «free online chess game».",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "free_facts": {
+    "free": "لعب ضد الكمبيوتر وأونلاين",
+    "src": "https://www.sparkchess.com/",
+    "checked": "2027-01-02"
+   },
+   "url": "https://www.sparkchess.com/",
+   "id": "GAME-14",
+   "secn": 34,
+   "tags": [
+    "الألعاب",
+    "شطرنج أونلاين",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
+  },
+  {
+   "sec": "GAME",
+   "sub": "الألعاب",
+   "name": "شيس كيد",
+   "en": "ChessKid",
+   "desc": "منصة شطرنج للأطفال: دروس تفاعلية ولعب آمن ومتابعة تقدم، بواجهة مبسّطة لمنع المحادثات المفتوحة.",
+   "country": "us",
+   "lang": "en",
+   "type": "شطرنج للأطفال",
+   "cost": "free",
+   "checked": "2027-01-02",
+   "link": "works",
+   "tier": "verified",
+   "cost_ar": "مجاني",
+   "country_ar": "الولايات المتحدة",
+   "lang_ar": "الإنجليزية",
+   "tier_ar": "رابط شغال",
+   "status3": "works",
+   "card_required": "unknown",
+   "tier_kind": "unknown",
+   "recheck_by": "2027-04-02",
+   "source_url": "https://www.chesskid.com/",
+   "license": "external-link",
+   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2027-01-02",
+   "cost_class": "free",
+   "cost_source": "https://www.chesskid.com/",
+   "cost_evidence": "Chess Online For Kids - 100% Safe and Free",
+   "cost_checked": "2027-01-02",
+   "notes": "اتفتح ٢ يناير ٢٠٢٧: عنوان الصفحة «Chess Online For Kids - 100% Safe and Free»؛ فيه عضوية مدفوعة اختيارية (Gold) مش مقروءة في الفحص.",
+   "review_level": "source_opened",
+   "review_method": "human",
+   "free_facts": {
+    "free": "لعب ودروس مجانية للأطفال",
+    "src": "https://www.chesskid.com/",
+    "checked": "2027-01-02"
+   },
+   "url": "https://www.chesskid.com/",
+   "id": "GAME-15",
+   "secn": 34,
+   "tags": [
+    "الألعاب",
+    "شطرنج للأطفال",
+    "مجاني"
+   ],
+   "added": "2027-01-02",
+   "score": null,
+   "grade_ar": null,
+   "score_parts": {
+    "reliability": {
+     "earned": 0,
+     "weight": 30,
+     "state": "missing"
+    },
+    "content": {
+     "earned": 16,
+     "weight": 20,
+     "state": "scored"
+    },
+    "free": {
+     "earned": 0,
+     "weight": 20,
+     "state": "missing"
+    },
+    "arabic": {
+     "earned": 10,
+     "weight": 15,
+     "state": "scored"
+    },
+    "license": {
+     "earned": 10,
+     "weight": 10,
+     "state": "scored"
+    },
+    "link_continuity": {
+     "earned": 5,
+     "weight": 5,
+     "state": "scored"
+    }
+   },
+   "score_state": "not_computed",
+   "score_missing": [
+    "الموثوقية: نوع الجهة غير مسجّل",
+    "القيمة المجانية: حالة التكلفة مش مسجّلة"
+   ],
+   "ev_class": "no-evidence",
+   "ev_reason": "مفيش evidence_excerpt"
   }
  ]
 }
