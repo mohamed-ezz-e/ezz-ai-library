@@ -536,3 +536,12 @@ body .hdr .nav-more-btn,body .hdr .theme-btn{color:var(--hdr-fg,var(--c-ink-200)
 #main .num-why li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .65rem}
 #main .num-why li>p{flex-basis:100%}
 #main .num-why span{margin-inline-start:0}
+
+/* (٢ يناير ٢٠٢٧، محمد) «أقسام المكتبة» بنفس خط عناوين المجموعات (نفس العائلة،
+   نفس الوزن ٩٠٠) وبحجم أصغر شوية من عنوان القسم. */
+.sec-index-list{font-family:var(--font);font-weight:900;font-size:clamp(15px,2.05vw,17px);line-height:1.85}
+
+/* (٢ يناير ٢٠٢٧، محمد) الفاصل الفاضي الكبير اللي كان بين آخر كارت في «ماذا تريد
+   أن تتعلم» وقسم «كل الأقسام»: كان ٤٨+٤٨+٢٤=١٢٠px، بقى ٥٦px. */
+#start{padding-bottom:var(--sp-1)}
+#static-index{padding-top:var(--sp-4)}

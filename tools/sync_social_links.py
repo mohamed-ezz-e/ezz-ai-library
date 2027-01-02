@@ -16,7 +16,7 @@ import sys
 
 QUEUE = 'data/post_queue.json'
 FEED = 'data/feed_manual.json'
-INSTA = 'https://www.instagram.com/ezz.ailibrary'
+INSTA = 'https://www.instagram.com/ezzailibrary'
 YOUTUBE = 'https://www.youtube.com/@ezzlibraryai'
 TIKTOK = 'https://www.tiktok.com/@ezzlibrary'
 

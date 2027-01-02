@@ -16,16 +16,17 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {'.git', 'node_modules', '_public', '.wrangler'}
 
-# القديم = فشل لو ظهر. الجديد = لازم يظهر في نفس الملف اللي فيه البلوك.
+# القديم = فشل لو ظهر. (٢ يناير ٢٠٢٧) الحساب الرسمي بقى @ezzailibrary (مربوط بالصفحة،
+# أمر محمد)، والحساب الجديد @ezz.ailibrary معلّق على استئناف — أي لينك ليه = فشل. الجديد = لازم يظهر في نفس الملف اللي فيه البلوك.
 OLD = {
     'facebook-old': '61597504927658',
     'facebook-old-url': 'facebook.com/people/',
-    'instagram-old': 'instagram.com/ezzailibrary',
+    'instagram-old': 'instagram.com/ezz.ailibrary',
     'youtube-old': 'youtube.com/@ezzlibrary',
 }
 NEW = {
     'facebook': 'facebook.com/profile.php?id=61598403539150',
-    'instagram': 'instagram.com/ezz.ailibrary',
+    'instagram': 'instagram.com/ezzailibrary',
     'youtube': 'youtube.com/@ezzlibraryai',
 }
 # مجموعة فيسبوك بتفضل زي ما هي — مش صفحة

@@ -53,15 +53,17 @@ def title_of(path, fallback):
     return s or fallback
 
 
-def block(title, lead, more, items, aria):
+def block(title, lead, more, items, aria, cls=''):
     lis = ''.join('<li><a href="%s">%s</a></li>' % (h, html.escape(t)) for h, t in items)
+    ul_attr = (' class="%s"' % cls) if cls else ''
+    ul_style = UL_STYLE if not cls else UL_STYLE.replace('font-size:15px;', '')
     more_html = ('<a class="more" href="%s">%s ←</a>' % (more[0], html.escape(more[1]))) if more else ''
     return ('<section class="block" id="static-index">\n  <div class="wrap">\n'
             '    <div class="sec-head sec-head--home">\n      <div>\n'
             '        <h2>%s</h2>\n        <p class="muted">%s</p>\n      </div>\n      %s\n'
-            '    </div>\n    <nav aria-label="%s"><ul style="%s">%s</ul></nav>\n'
+            '    </div>\n    <nav aria-label="%s"><ul%s style="%s">%s</ul></nav>\n'
             '  </div>\n</section>'
-            % (html.escape(title), html.escape(lead), more_html, html.escape(aria), UL_STYLE, lis))
+            % (html.escape(title), html.escape(lead), more_html, html.escape(aria), ul_attr, ul_style, lis))
 
 
 def sections_block():
@@ -72,7 +74,7 @@ def sections_block():
         items.append(('/assistants/', 'مساعدو المكتبة — ١٤ مساعدًا متخصصًا'))
     return block('كل الأقسام (%s)' % ar(len(secs)),
                  'فهرس كامل: كل قسم بصفحته، ومن صفحة القسم توصل لكل سجلاته.',
-                 ('/sections', 'فهرس الأقسام الكامل'), items, 'كل الأقسام')
+                 ('/sections', 'فهرس الأقسام الكامل'), items, 'كل الأقسام', cls='sec-index-list')
 
 
 def dir_block(page_dir, label, lead, skip=()):
