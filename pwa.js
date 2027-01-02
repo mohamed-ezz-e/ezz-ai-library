@@ -60,17 +60,23 @@
     s.textContent =
       // (٢ يناير ٢٠٢٧، محمد) التثبيت بقى علامة عائمة زي الأول، جنب زرار البوت
       // ومربوط بنفس متغيّرين مكانه (--ezzbot-x/y) — لو البوت اتحرك، التثبيت يتحرك معاه.
-      '.ezz-install-fab{position:fixed;z-index:9998;width:48px;height:48px;border-radius:50%;' +
-      'border:1px solid rgba(200,164,92,.65);background:#0A1A33;color:#C8A45C;cursor:pointer;' +
-      'display:flex;align-items:center;justify-content:center;padding:0;' +
-      'box-shadow:0 8px 20px rgba(10,26,51,.42);' +
-      'left:var(--ezzbot-fab-x,80px);bottom:var(--ezzbot-y,24px)}' +
-      '.ezz-install-fab svg{width:22px;height:22px;display:block}' +
-      '.ezz-install-fab:focus-visible{outline:3px solid #C8A45C;outline-offset:3px}' +
+      '.ezz-install-card{position:fixed;z-index:9998;width:min(250px,calc(100vw - 32px));' +
+      'left:var(--ezz-install-x,16px);bottom:var(--ezz-install-y,104px);' +
+      'background:#0A1A33;color:#fff;border:1px solid rgba(200,164,92,.65);border-radius:14px;' +
+      'padding:12px 12px 10px;box-shadow:0 10px 26px rgba(10,26,51,.45);cursor:grab;' +
+      'touch-action:none;-webkit-user-select:none;user-select:none;' +
+      'font-family:inherit;font-size:14px;line-height:1.6;text-align:center}' +
+      '.ezz-install-card.ezz-dragging{cursor:grabbing}' +
+      '.ezz-install-txt{display:block;font-weight:800;color:#fff;margin:0 0 10px}' +
+      '.ezz-install-acts{display:flex;gap:8px}' +
+      '.ezz-install-acts button{flex:1 1 0;min-height:42px;border-radius:9px;border:0;font:inherit;' +
+      'font-weight:800;cursor:pointer;padding:0 8px}' +
+      '.ezz-install-yes{background:#C8A45C;color:#0A1A33}' +
+      '.ezz-install-no{background:transparent;color:#C8A45C;border:1px solid rgba(200,164,92,.55)}' +
       '.ezz-pwa-tip{position:fixed;z-index:9998;max-width:260px;padding:10px 12px;border-radius:10px;' +
       'background:#0A1A33;color:#fff;border:1px solid rgba(200,164,92,.55);font-size:13px;line-height:1.6;' +
-      'box-shadow:0 10px 24px rgba(10,26,51,.45);left:var(--ezzbot-fab-x,80px);' +
-      'bottom:calc(var(--ezzbot-y,24px) + 56px)}' +
+      'box-shadow:0 10px 24px rgba(10,26,51,.45);left:var(--ezz-install-x,16px);' +
+      'bottom:calc(var(--ezz-install-y,104px) + 132px)}' +
       '.ezz-pwa-tip b{color:#C8A45C}' +
       '.ezz-install-btn{font:inherit;font-weight:700;cursor:pointer;background:#C8A45C;color:#0A1A33;' +
       'border:0;border-radius:10px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;gap:6px}' +
@@ -127,11 +133,12 @@
     for (var i = 0; i < els.length; i++) remove(els[i].parentNode && els[i].parentNode.className === 'ezz-install-li' ? els[i].parentNode : els[i]);
   }
 
-  // (٢ يناير ٢٠٢٧، محمد) علامة التثبيت العائمة: دايرة جنب زرار البوت، ثابتة مع
-  // التمرير، وبتفتح فقاعة إرشاد بدل الشريط اللي كان تحت.
+  // (٢ يناير ٢٠٢٧، محمد) علامة التثبيت العائمة بقت كارت: نص واضح وزرارين،
+  // بيتسحب زي زرار البوت، ومكانه بيتحفظ.
   var fab = null;
   var tip = null;
-  var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>';
+  var INSTALL_KEY = 'ezz-install-pos';
+  var rootEl = document.documentElement;
 
   function dropTip() { remove(tip); tip = null; }
 
@@ -145,27 +152,95 @@
     setTimeout(dropTip, 9000);
   }
 
+  function clampInstall(x, b) {
+    var w = fab ? fab.getBoundingClientRect().width : 250;
+    var h = fab ? fab.getBoundingClientRect().height : 110;
+    var maxX = Math.max(8, window.innerWidth - w - 8);
+    var maxB = Math.max(8, window.innerHeight - h - 8);
+    return { x: Math.min(Math.max(8, x), maxX), b: Math.min(Math.max(8, b), maxB) };
+  }
+
+  function applyInstall(p) {
+    rootEl.style.setProperty('--ezz-install-x', p.x + 'px');
+    rootEl.style.setProperty('--ezz-install-y', p.b + 'px');
+  }
+
+  function savedInstall() {
+    try { var v = JSON.parse(localStorage.getItem(INSTALL_KEY) || 'null'); return v && typeof v.x === 'number' ? v : null; }
+    catch (e) { return null; }
+  }
+
+  function wireInstallDrag() {
+    var sx = 0, sy = 0, ox = 0, ob = 0, on = false, moved = false;
+    fab.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.button !== undefined && e.button !== 0) return;
+      var cs = getComputedStyle(fab);
+      ox = parseFloat(cs.left) || 0;
+      ob = parseFloat(cs.bottom) || 0;
+      sx = e.clientX; sy = e.clientY; on = true; moved = false;
+      fab.classList.add('ezz-dragging');
+      if (fab.setPointerCapture) { try { fab.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    fab.addEventListener('pointermove', function (e) {
+      if (!on) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+      moved = true;
+      applyInstall(clampInstall(ox + dx, ob - dy));
+    });
+    function end() {
+      if (!on) return;
+      on = false;
+      fab.classList.remove('ezz-dragging');
+      if (!moved) return;
+      var cs = getComputedStyle(fab);
+      var p = clampInstall(parseFloat(cs.left) || 0, parseFloat(cs.bottom) || 0);
+      applyInstall(p);
+      try { localStorage.setItem(INSTALL_KEY, JSON.stringify(p)); } catch (err) {}
+    }
+    fab.addEventListener('pointerup', end);
+    fab.addEventListener('pointercancel', end);
+    window.addEventListener('resize', function () {
+      var p = savedInstall();
+      if (p) applyInstall(clampInstall(p.x, p.b));
+    });
+    var p0 = savedInstall();
+    if (p0) applyInstall(clampInstall(p0.x, p0.b));
+  }
+
   function showStrip(force) {
-    if (fab && fab.parentNode) { fab.style.display = 'flex'; return; }
+    if (fab && fab.parentNode) { fab.style.display = 'block'; return; }
     css();
-    fab = document.createElement('button');
-    fab.type = 'button';
-    fab.className = 'ezz-install-fab';
-    fab.setAttribute('aria-label', 'ثبّت المكتبة');
-    fab.title = 'ثبّت المكتبة';
-    fab.innerHTML = ICON;
-    fab.addEventListener('click', function () {
+    fab = document.createElement('div');
+    fab.className = 'ezz-install-card';
+    fab.setAttribute('role', 'region');
+    fab.setAttribute('aria-label', 'تثبيت المكتبة');
+    fab.innerHTML =
+      '<span class="ezz-install-txt">تثبيت المكتبة للموبايل أو الكمبيوتر</span>' +
+      '<div class="ezz-install-acts">' +
+      '<button class="ezz-install-yes" type="button">موافق</button>' +
+      '<button class="ezz-install-no" type="button">ليس الآن</button>' +
+      '</div>';
+    fab.querySelector('.ezz-install-yes').addEventListener('click', function () {
       if (deferred) {
         deferred.prompt();
         deferred.userChoice.then(function () { deferred = null; dropEntry(); remove(fab); });
         return;
       }
       showTip(isIOS
-        ? '<b>ثبّت المكتبة على الآيفون</b><br>زرار المشاركة ← «إضافة إلى الشاشة الرئيسية» ← «إضافة»'
-        : '<b>ثبّت المكتبة</b><br>من قائمة المتصفح: «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
+        ? '<b>تثبيت المكتبة على الآيفون</b><br>زرار المشاركة ← «إضافة إلى الشاشة الرئيسية» ← «إضافة»'
+        : '<b>تثبيت المكتبة</b><br>من قائمة المتصفح: «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
+    });
+    fab.querySelector('.ezz-install-no').addEventListener('click', function () {
+      remember(KEY_HIDE);
+      remove(fab);
+      fab = null;
     });
     document.body.appendChild(fab);
+    wireInstallDrag();
   }
+
 
 
   // 2) أندرويد / كروم / إيدج — المتصفح بيقول إن التثبيت متاح
