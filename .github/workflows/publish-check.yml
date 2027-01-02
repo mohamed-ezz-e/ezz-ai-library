@@ -1,0 +1,67 @@
+name: فحص ما قبل النشر
+
+# بوابة نشر حقيقية: أي فشل هنا بيمنع الدمج/النشر.
+# (كان continue-on-error: true — تحذير. اتشال بعد ما الفحص ثبت.)
+#
+# وظيفتان:
+#   gate  — tools/check_publish.py: sitemap مقابل canonical، بطاقات HTML، أرقام الرئيسية، سجلات بلا رابط
+#   tests — pytest على ثوابت البيانات والسكربتات (tests/test_pipeline.py)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "catalog/data/**"
+      - "data/**"
+      - "tools/**"
+      - "tests/**"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "catalog/data/**"
+      - "data/**"
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: بوابة النشر
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: الفحص الذاتي للأداة
+        run: python3 tools/check_publish.py --selftest
+      - name: المساعد الإسلامي لازم يمر على /api/ask
+        run: python3 tools/check_endpoints.py
+      - name: الفحص على المستودع
+        run: python3 tools/check_publish.py
+      - name: بوابة الهيكس الخام في CSS
+        run: python3 tools/check_css_hex.py
+      # chain.py بيشغّل مولّدات محتاجة Pillow (og/poster) وnumpy وpypdf.
+      # من غيرهم الخطوة بتفشل بـ ModuleNotFoundError — وده اللي كان بيخلي البوابة
+      # حمرا على main (١٧٠) من غير ما حد يعرف السبب. النسخ مثبّتة زي المحلي.
+      - name: تثبيت اعتماديات المولّدات
+        run: python3 -m pip install --quiet "pillow==12.3.0" "numpy==2.2.6" "pypdf==7.3.1"
+      - name: بوابة idempotency — تشغيلين من chain.py لازم يطلعوا نفس الشجر
+        run: python3 tools/check_chain_idempotent.py
+
+  tests:
+    name: اختبارات الانحدار
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: تثبيت pytest
+        run: python3 -m pip install --quiet pytest
+      - name: تشغيل الاختبارات
+        run: python3 -m pytest -q
