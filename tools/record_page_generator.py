@@ -132,7 +132,11 @@ header.top{border-bottom:1px solid rgba(200,164,92,.25);padding:16px 0;margin-bo
 .brand span.sub{color:#9FB0C7;font-weight:400;font-size:14px}
 nav.crumb{font-size:14px;color:#9FB0C7;margin-bottom:18px}nav.crumb a{color:#9FB0C7;text-decoration:none}nav.crumb a:hover{color:#C8A45C}
 h1{font-size:30px;line-height:1.5;margin:6px 0 10px}.en{color:#9FB0C7;font-size:15px;margin-bottom:18px}
-.rights-banner{background:rgba(201,162,39,.14);border:1px solid var(--gold2x);border-radius:12px;padding:12px 14px;margin:14px 0;display:flex;flex-direction:column;gap:6px;font-weight:700}.rights-banner span{font-weight:500;font-size:14px;opacity:.85}@media (prefers-color-scheme:dark){.rights-banner{background:rgba(201,162,39,.18)}}.warn-block{margin:14px 0;padding:12px 14px;border-radius:12px;background:rgba(201,162,39,.10);border:1px solid var(--hairline2)}
+.rights-banner{background:rgba(201,162,39,.14);border:1px solid var(--gold2x);border-radius:12px;padding:12px 14px;margin:14px 0;display:flex;flex-direction:column;gap:6px;font-weight:700}.rights-banner span{font-weight:500;font-size:14px;opacity:.85}@media (prefers-color-scheme:dark){.rights-banner{background:rgba(201,162,39,.18)}}.text-status{margin:14px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--hairline2);background:rgba(201,162,39,.06)}
+.text-status h2{font-size:15px;margin:0 0 8px}
+.text-status .ts-line{margin:0 0 6px;font-size:13px;opacity:.85}
+.text-status blockquote{margin:0;font-size:14px;line-height:1.8}
+.warn-block{margin:14px 0;padding:12px 14px;border-radius:12px;background:rgba(201,162,39,.10);border:1px solid var(--hairline2)}
 .warn-block h2{font-size:15px;margin:0 0 8px}
 .warn-block ul{margin:0;padding-inline-start:18px;font-size:14px;line-height:1.8}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
@@ -534,6 +538,28 @@ def page(rid, v, sec_ar, sec_slug, related):
                      '<h2>قبل ما تستخدمه</h2><ul>'
                      + ''.join('<li>%s</li>' % esc(w['text_ar']) for w in _warns)
                      + '</ul></section>')
+    # (٢ يناير ٢٠٢٧، main) حالة النص القانوني: ساري/معدَّل بمصدره وتاريخه ومقتطفه،
+    # واللي مش متحقق بيفضل «لم يُتحقق منها من مصدر رسمي» — أمانة مش عيب.
+    _ts = str(v.get('text_status') or '').strip()
+    statusblock = ''
+    if _ts:
+        _tsd = str(v.get('text_status_checked') or '').strip()
+        _tss = str(v.get('text_status_source_name') or '').strip()
+        _tsx = str(v.get('text_status_excerpt') or '').strip()
+        _tsu = str(v.get('text_status_source') or '').strip()
+        statusblock = ('<section class="text-status" aria-label="حالة النص">'
+                       '<h2>حالة النص: %s</h2>'
+                       '<p class="ts-line">%s%s</p>'
+                       '%s'
+                       '</section>'
+                       % (esc(_ts),
+                          ('الجهة: %s' % esc(_tss)) if _tss else '',
+                          (' · آخر تحقق: %s' % ardate(_tsd)) if _tsd else '',
+                          ('<blockquote>«%s»</blockquote>' % esc(_tsx)) if _tsx else ''))
+        if _tsu.startswith('http'):
+            statusblock = statusblock.replace('</section>',
+                '<p class="ts-line"><a href="%s" target="_blank" rel="nofollow noopener">المصدر الرسمي</a></p></section>'
+                % esc(_tsu))
     _share_txt = esc(name) + ' — مكتبة عز للذكاء الاصطناعي'
     _share_msg = _share_txt + '\n' + canonical
     _wa = 'https://wa.me/?text=' + quote(_share_msg)
@@ -615,6 +641,7 @@ def page(rid, v, sec_ar, sec_slug, related):
 <div class="badges">{''.join(badges)}</div>
 {f'<div class="desc">{esc(desc)}</div>' if desc else ''}
 {_rights}
+{statusblock}
 {warnblock}
 <dl class="facts">{facts}</dl>
 {cta}
