@@ -45,11 +45,13 @@ def probe(path):
     })
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
-            return r.status, r.headers.get("Content-Type", ""), r.headers.get("Content-Length")
+            return (r.status, r.headers.get("Content-Type", ""),
+                    r.headers.get("Content-Length"), r.headers.get("Location") or "")
     except urllib.error.HTTPError as e:
-        return e.code, e.headers.get("Content-Type", ""), e.headers.get("Content-Length")
+        return (e.code, e.headers.get("Content-Type", ""),
+                e.headers.get("Content-Length"), e.headers.get("Location") or "")
     except Exception as e:  # شبكة
-        return 0, "error:%s" % e, None
+        return 0, "error:%s" % e, None, ""
 
 
 def forbidden_samples():
@@ -80,19 +82,24 @@ def main():
     paths = allowed_paths()
     bad = []
     for p in paths:
-        code, ctype, clen = probe(p)
-        ok = code == 200 and any(t in ctype for t in OK_TYPES)
-        print("%s  %s  %s  %s" % ("PASS" if ok else "FAIL", code, ctype.split(";")[0] or "-", p))
+        code, ctype, clen, loc = probe(p)
+        # (٢ يناير ٢٠٢٧، main) `_redirects` بتحجب ملف بـ302 → /404.html، وده
+        # **حجب صح** مش ٢٠٠. البوابة كانت بتعدّه فشل، فالنشر بيفشل بعد ما
+        # الحجب بيشتغل. ٣٠٢ لمكان تاني مش حجب — لسه فشل.
+        blocked = code == 302 and str(loc).endswith("/404.html")
+        ok = (code == 200 and any(t in ctype for t in OK_TYPES)) or blocked
+        print("%s  %s  %s  %s%s" % ("PASS" if ok else "FAIL", code,
+              ctype.split(";")[0] or "-", p, "  (محجوب→404)" if blocked else ""))
         if not ok:
             bad.append("%s -> %s %s" % (p, code, ctype))
     for p in forbidden_samples():
-        code, ctype, _ = probe(p)
+        code, ctype, _, _ = probe(p)
         ok = code in (403, 404)
         print("%s  %s  (ممنوع يظهر)  %s" % ("PASS" if ok else "FAIL", code, p))
         if not ok:
             bad.append("مكشوف %s -> %s" % (p, code))
     for p in CANARY_INTERNAL:
-        code, ctype, _ = probe(p)
+        code, ctype, _, _ = probe(p)
         ok = code == 404
         print("%s  %s  (لازم ٤٠٤)  %s" % ("PASS" if ok else "FAIL", code, p))
         if not ok:
