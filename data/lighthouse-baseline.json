@@ -85,5 +85,41 @@
   }
  },
  "note_ar": "خط أساس قبل التصميم الجديد. الأرقام دي مقاسة بـcurl من اللايف (TTFB · الزمن الكلي · بايت HTML · عدد ملفات CSS/JS). درجات Lighthouse (LCP/CLS/TBT) بتيجي من workflow «الأداء (Lighthouse)» وبتتكتب في lh_scores لما يخلص.",
- "lh_scores": null
+ "lh_scores": {
+  "https://ezz-library.pages.dev/catalog/s/ai": {
+   "runs": 3,
+   "performance": 0.73,
+   "lcp_ms": 3756.44,
+   "cls": 0.001,
+   "tbt_ms": 560.136
+  },
+  "https://ezz-library.pages.dev/": {
+   "runs": 3,
+   "performance": 0.81,
+   "lcp_ms": 4576.44,
+   "cls": 0.016,
+   "tbt_ms": 26
+  },
+  "https://ezz-library.pages.dev/catalog/": {
+   "runs": 3,
+   "performance": 0.76,
+   "lcp_ms": 2989.7,
+   "cls": 0.335,
+   "tbt_ms": 30
+  }
+ },
+ "lh_budget": {
+  "lcp_ms_max": 2500,
+  "cls_max": 0.1,
+  "tbt_ms_max": 300,
+  "source": ".github/lighthouse-budget.json"
+ },
+ "lh_run": {
+  "workflow": "الأداء (Lighthouse)",
+  "run_id": 53339957066,
+  "date": "2027-01-02",
+  "runs_per_page": 3,
+  "result": "budget-fail"
+ },
+ "lh_verdict_ar": "خط الأساس: التلات صفحات كلهم فوق حد LCP (2500ms) — / = 4576ms · /catalog/ = 2990ms · /catalog/s/ai = 3756ms. /catalog/ CLS = 0.335 (الحد 0.1) · /catalog/s/ai TBT = 560ms (الحد 300). دي حالة ما قبل التصميم الجديد، وبتتقاس عليها التحسينات."
 }
