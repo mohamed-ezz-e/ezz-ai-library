@@ -446,7 +446,9 @@ def page(rid, v, sec_ar, sec_slug, related):
             {'@type':'ListItem','position':4,'name':name,'item':canonical}]}]}
     ld={k:v2 for k,v2 in ld.items()}
     ld['@graph'][1]={k:v2 for k,v2 in ld['@graph'][1].items() if v2 is not None}
-    rating = rating_html(rid)
+    # (٢ يناير ٢٠٢٧، main) قرار: حقل واحد للتقييم — 73/100 بتاع البطاقة.
+    # «التقييم الجزئي» (record_scores.json) اتشال من الصفحة نهائيًا.
+    rating = ''
     fav = ('<div class="favwrap"><button class="favbtn" type="button" data-fav="%s" '
            'aria-pressed="false"><span class="favstar">☆</span> أضف للمفضلة</button>'
            '<span class="favhint">المفضلة بتتحفظ على المتصفح ده بس — زي صفحة المفضلة.</span></div>'
