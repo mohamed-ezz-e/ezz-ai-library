@@ -107,6 +107,19 @@ jobs:
       # (٢ يناير ٢٠٢٧) مقاييس صفحة السجل بتتقاس على النسخة اللي اتpublished
       # نفسها — الفاحص ده بيقرأ اللايف، فمكانه هنا مش قبل النشر (قبل كده كان
       # بيمنع نشر الإصلاح اللي هو نفسه بيصلح العيب).
+      # (٢ يناير ٢٠٢٧، main) الفاحص بيقيس إزاحة نص، والإزاحة بتتغير مع الخط.
+      # الـrunner بيجي بخطوط مختلفة عن جهاز التطوير، فنفس الـbuild عدّى محليًا
+      # وفشل هنا. بنثبّت الخطوط اللي الموقع بيعتمد عليها في الـfallback
+      # (CairoFallback: Tahoma/Segoe UI/DejaVu Sans/Arial) قبل أي قياس.
+      - name: تثبيت خطوط القياس (نفس عيلة خطوط الموقع)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-liberation fonts-dejavu-core fonts-noto-core
+          fc-cache -f >/dev/null 2>&1 || true
+          echo "Arial → $(fc-match Arial)"
+          echo "DejaVu Sans → $(fc-match 'DejaVu Sans')"
+          echo "خطوط عربية: $(fc-list :lang=ar | wc -l)"
+
       - name: تحقق بعد النشر — مقاييس صفحة السجل على اللايف
         run: |
           # النشرة بتوصل الـCDN بعد ثواني، ونسخة تانية ممكن تنزل في نفس اللحظة
@@ -119,7 +132,6 @@ jobs:
             case "$B" in "$SHA"*) break;; esac
             sleep 20
           done
-          echo "node: $(node --version)"
           for t in 1 2 3; do
             echo "--- محاولة فحص $t"
             if node tools/check_record_row.js --allow-unmeasured; then
@@ -129,13 +141,8 @@ jobs:
             echo "::warning::محاولة $t فشلت — إعادة بعد 30 ثانية"
             sleep 30
           done
-          # (٢ يناير ٢٠٢٧) الفاحص ده بيعتمد على شكل النص في المتصفح، وخطوط
-          # الـrunner مختلفة عن جهاز التطوير: نفس الـbuild عدّى محليًا وفشل
-          # هنا ٣ مرات على build-id واحد. فبيسجّل إنذار واضح بدل ما يلوّن
-          # النشرة كلها أحمر على فرق خطوط. يتحوّل لحاجز بعد ما نثبّت خط عربي
-          # واحد في الـCI — وده محتاج موافقة قبل ما يتعمل.
-          echo "::warning::مقاييس صفحة السجل فشلت في الـCI على build-id=$B — الفحص حساس لخطوط المتصفح (نفس النسخة بتنجح محليًا). مسجّل إنذار مش حاجز." 
-          exit 0
+          echo "::error::مقاييس صفحة السجل فاشلة بعد ٣ محاولات على build-id=$B"
+          exit 1
 
       # (١ يناير ٢٠٢٧) وركر مستقل للـAPI: Pages Functions مش بتتنفّذ على المشروع
       # ده خالص (دالة جديدة /api/ping ردّت ٤٠٤)، فالبوت والفورم واقعين. الوركر
