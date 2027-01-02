@@ -86,7 +86,7 @@ def main():
         # (٢ يناير ٢٠٢٧، main) `_redirects` بتحجب ملف بـ302 → /404.html، وده
         # **حجب صح** مش ٢٠٠. البوابة كانت بتعدّه فشل، فالنشر بيفشل بعد ما
         # الحجب بيشتغل. ٣٠٢ لمكان تاني مش حجب — لسه فشل.
-        blocked = code == 302 and str(loc).endswith("/404.html")
+        blocked = code == 302 and "/404.html" in str(loc).split("?")[0]
         ok = (code == 200 and any(t in ctype for t in OK_TYPES)) or blocked
         print("%s  %s  %s  %s%s" % ("PASS" if ok else "FAIL", code,
               ctype.split(";")[0] or "-", p, "  (محجوب→404)" if blocked else ""))

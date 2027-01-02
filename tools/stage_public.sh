@@ -85,7 +85,7 @@ PY
 # مابيتنفّذش. الملف ده بيقول لـPages أي مسارات تعدي على الـFunctions. مكتوب هنا
 # (مولَّد) مش في الريبو، عشان يفضل مربوط بمجلد النشر.
 cat > "$OUT/_routes.json" <<'ROUTES'
-{"version": 1, "include": ["/api/*"], "exclude": []}
+{"version": 1, "include": ["/api/*", "/tools/*", "/data/*", "/.github/*", "/.git/*", "/tests/*", "/opps/tools/*", "/node_modules/*", "/.wrangler/*"], "exclude": []}
 ROUTES
 echo "_routes.json مكتوب: /api/* بس تعدي على الـFunctions"
 
