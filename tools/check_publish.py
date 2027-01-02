@@ -165,7 +165,15 @@ def check(root):
         for val, label in checks:
             if val is None:
                 continue
-            if str(val) not in html:
+            # (٢ يناير ٢٠٢٧، main) الصفحة بتكتب الرقم بفاصلة آلاف («1,570»)
+            # وأحيانًا بأرقام هندية؛ المقارنة كانت بـ`str(val)` الخام فبتفشل
+            # على نفس الرقم. بنقبل أي شكل من أشكاله — والرقم نفسه لسه من
+            # stats.json، مش مكتوب في البوابة.
+            forms = set()
+            for base in (str(val), '{:,}'.format(val)):
+                forms.add(base)
+                forms.add(''.join('٠١٢٣٤٥٦٧٨٩'[int(c)] if c.isdigit() else c for c in base))
+            if not any(f in html for f in forms):
                 fails.append("index.html: الرقم %s غير موجود في HTML الثابت (%s)" % (val, label))
 
     # 5) وسم تحقق Google Search Console في <head> الصفحة الرئيسية.
