@@ -15,6 +15,11 @@ STEPS = [
     # محلي وحتمي وبلا شبكة: يضمن إن كل سجل عنده card_required/tier_kind/recheck_by
     # قبل أي توليد. الأرشيف واستخراج الرخصة **مش** هنا — دول بيكلموا خدمات خارجية
     # ومكانهم .github/workflows/evidence-refresh.yml عشان 429 مايوقفش النشر.
+    # (٢ يناير ٢٠٢٧، main — مراجعة المحتوى) «مجاني» لازم معاها حدّها. الحقل
+    # المخزّن بيتزامن مع اللابل اللي بيتعرض، وبعدها البوابة بتقيس — عشان
+    # البوابة تقيس حقيقة واحدة مش نسختين.
+    ['python3', 'tools/set_cost_cap.py', '.', '--sync-label', '--apply'],
+    ['python3', 'tools/check_free_claims.py', '.'],
     ['python3', 'tools/free_terms.py', '.', '--backfill-unknown'],
     ['python3', 'tools/gen_free_alt.py'],
     # جسر دليل الأرشيف → زر «نسخة مؤرشفة» (قبل gen_views عشان البطاقة تطلع بيه)

@@ -50,6 +50,10 @@ for e in entries:
     if code == 'unknown':
         continue
     allowed = COST_AR_ALIASES.get(code, (want,))
+    # (٢ يناير ٢٠٢٧) «مجاني» لازم معاها حدّها. السجل اللي سقفه مش منشور لابله
+    # «مجاني بسقف غير معلن» — والاسم ده مسموح بكود free بشرط cost_cap=unstated.
+    if code == 'free' and str(v.get('cost_cap') or '').strip() == 'unstated':
+        allowed = tuple(allowed) + ('مجاني بسقف غير معلن',)
     if got and got not in allowed:
         bad.append((v.get('id'), 'cost_ar', got, 'لازم يكون %s' % (' أو '.join(a for a in allowed if a) or '(فاضي)')))
 

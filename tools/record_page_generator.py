@@ -249,6 +249,14 @@ def page(rid, v, sec_ar, sec_slug, related):
     cost_ar = COST_AR.get((v.get('cost') or 'unknown'), '')
     if not cost_ar:
         cost_ar = COST_STATE_AR.get(v.get('cost_state'), '')
+    # (٢ يناير ٢٠٢٧، main — مراجعة المحتوى) صفة «مجاني» لوحدها ادعاء ناقص:
+    # لازم معاها حدّها (سقف/خطة/شرط). `cost_cap` هو الحقل الواحد للحدّ:
+    #   'unstated' = الصفحة اتقرت ومفيش سقف منشور → اللابل بيقول ده صريح
+    #   أي نص    = الحدّ نفسه، بيتعرض في سطر «حدّ المجانية» تحت
+    # سجل `cost=free` بلا `cost_cap` = عيب، وبوابة check_free_claims بتمسكه.
+    _cap = str(v.get('cost_cap') or '').strip()
+    if (v.get('cost') or '') == 'free' and _cap == 'unstated':
+        cost_ar = 'مجاني بسقف غير معلن'
     cost=v.get('cost') or ''
     checked=v.get('checked') or ''
     url=v.get('url') or v.get('source_url') or ''
@@ -307,6 +315,8 @@ def page(rid, v, sec_ar, sec_slug, related):
     if meaningful(sub): rows.append(('التصنيف',esc(meaningful(sub))))
     if meaningful(typ): rows.append(('النوع',esc(meaningful(typ))))
     if meaningful(cost_ar): rows.append(('التكلفة',esc(meaningful(cost_ar))))
+    if (v.get('cost') or '') == 'free' and _cap and _cap != 'unstated':
+        rows.append(('حدّ المجانية', esc(_cap)))
     if meaningful(country): rows.append(('الدولة',esc(meaningful(country))))
     if meaningful(lang): rows.append(('اللغة',esc(meaningful(lang))))
     if dom: rows.append(('الرابط الرسمي',esc(dom)))
