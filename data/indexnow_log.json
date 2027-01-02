@@ -1,8 +1,8 @@
 {
- "at": "2027-01-02T10:30:11Z",
+ "at": "2027-01-02T10:43:46Z",
  "key": "0f538ee74410d6f1e285800663abce01",
- "sent": 1979,
- "accepted": 1979,
+ "sent": 2022,
+ "accepted": 2022,
  "rejected": 0,
  "skipped_already_today": 0,
  "note": "IndexNow بيبلّغ Bing وYandex وSeznam — مش جوجل",
@@ -27,7 +27,13 @@
   },
   {
    "batch": 4,
-   "urls": 479,
+   "urls": 500,
+   "http": 200,
+   "error": ""
+  },
+  {
+   "batch": 5,
+   "urls": 22,
    "http": 200,
    "error": ""
   }
