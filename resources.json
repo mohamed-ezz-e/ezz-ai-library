@@ -3,7 +3,7 @@
   "title": "مكتبة عز للذكاء الاصطناعي",
   "version": "1.0",
   "updated": "2026-12-28",
-  "count": 786
+  "count": 785
  },
  "sections": [
   {
@@ -53,7 +53,7 @@
      "title": "هندسة الأوامر"
     }
    ],
-   "count": 183
+   "count": 182
   },
   {
    "id": "design",
@@ -1930,68 +1930,6 @@
    "hot": false,
    "arch": "https://web.archive.org/web/20261222163514/https://ideogram.ai/",
    "arch_at": "2026-12-22",
-   "chk": "2027-01-01",
-   "rl": "link_checked",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 0,
-     "weight": 30,
-     "state": "missing"
-    },
-    "content": {
-     "earned": 0,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "missing"
-    },
-    "arabic": {
-     "earned": 0,
-     "weight": 15,
-     "state": "missing"
-    },
-    "license": {
-     "earned": 0,
-     "weight": 10,
-     "state": "missing"
-    },
-    "link_continuity": {
-     "earned": 0,
-     "weight": 5,
-     "state": "missing"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "الموثوقية: نوع الجهة غير مسجّل",
-    "القيمة المجانية: حالة التكلفة مش مسجّلة",
-    "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة",
-    "وضوح الترخيص: الترخيص مش مسجّل",
-    "استمرارية الرابط: حالة الرابط مش مسجّلة"
-   ]
-  },
-  {
-   "id": "playground-com",
-   "n": "بلاي جراوند",
-   "e": "Playground AI",
-   "s": "ai",
-   "c": "images",
-   "d": "توليد وتحرير صور مع ترخيص استخدام تجاري.",
-   "u": "https://playground.com",
-   "t": "أداة",
-   "l": "إنجليزي",
-   "f": "خطة مجانية",
-   "r": true,
-   "v": "2026-12-15",
-   "st": "تم التحقق",
-   "hot": false,
-   "arch": "https://web.archive.org/web/20260706025040/https://playground.com/",
-   "arch_at": "2026-07-06",
    "chk": "2027-01-01",
    "rl": "link_checked",
    "score": null,
