@@ -113,3 +113,20 @@ body[data-page="home"] .hero::before{
   }
   body[data-page="home"] .hero-in { position: relative; z-index: 3; }
 }
+
+/* (٢ يناير ٢٠٢٧، محمد) «خلي علامة النسبة بنفس حجم الرقم».
+   الكتلة اللي فيها الرقم و٪ بتاخد الحجم واللون مرة واحدة، والاتنين بيورثوا
+   منها — بعد ما قواعد الهيرو القديمة (`.hero .stat > span` بـ!important
+   و`body[data-page="home"] .stat span`) كانت بتكسّر الوراثة: ٪ كانت ١٢px
+   بلون `--c-ink-300` والرقم ٣٢px دهبي. القاعدة هنا بعدهم في الترتيب عشان تكسب. */
+.hero .stat .stat-num,
+body[data-page="home"] .hero .stat .stat-num,
+body[data-lib-shell] .hero .stat .stat-num{
+  font-size: var(--fs-32) !important;
+  color: var(--text-gold-lg, var(--gold-2)) !important;
+}
+.hero .stat .stat-num b,
+.hero .stat .stat-num i.pct{
+  font-size: inherit !important;
+  color: inherit !important;
+}
