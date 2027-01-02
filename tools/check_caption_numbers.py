@@ -133,6 +133,47 @@ def legacy_claims():
 
 
 
+def stale_counts():
+    """أي «N قسمًا» أو «N سجل في الفهرس» مكتوب بالإيد في نص بينشر.
+
+    (٢ يناير ٢٠٢٧، main) نصوص النشر كانت بتقول «٣٤ قسمًا» والداتا بتقول ٣٧،
+    والرقم كان مكتوب في ملفات وصف الفيديو مش في مولّد. القاعدة: أي رقم من
+    النوعين في نص بينشر لازم يساوي `stats.json` — وإلا البوابة تفشل.
+    «أكثر من N» حد أدنى: لازم يكون أصغر من الحقيقي وقريب منه (مضاعف واحد).
+    """
+    cat = load(ROOT + '/data/stats.json')['catalog']
+    bad = []
+    paths = sorted(glob.glob(ROOT + '/video/*.txt'))
+    paths += sorted(glob.glob(ROOT + '/*.txt'))
+    paths += [ROOT + '/data/feed_manual.json', ROOT + '/post_queue.json',
+              ROOT + '/data/post_queue.json']
+    seen = set()
+    for path in paths:
+        if path in seen or not os.path.isfile(path):
+            continue
+        seen.add(path)
+        try:
+            text = open(path, encoding='utf-8').read()
+        except OSError:
+            continue
+        base = os.path.basename(path)
+        for m in re.finditer(NUM + r'\s*قسم(?:ًا|ا)?', text):
+            n = ar2int(m.group(1))
+            floor = 'أكثر من' in text[max(0, m.start() - 12):m.start()]
+            # «أكثر من N»: الحد الأدنى صح ما دام الرقم الحقيقي فوقه ومش
+            # بعيد عنه بالضعف — الحد الأدنى القديم جدًا (١٠٠ مقابل ٣٧) فشل.
+            ok = (n <= cat['sections'] <= n * 2) if floor else (n == cat['sections'])
+            if not ok:
+                bad.append((base, 'أقسام', m.group(1), cat['sections']))
+        for m in re.finditer(NUM + r'\s*سجل\s*في\s*الفهرس', text):
+            n = ar2int(m.group(1))
+            floor = 'أكثر من' in text[max(0, m.start() - 12):m.start()]
+            ok = (n <= cat['records'] <= n * 2) if floor else (n == cat['records'])
+            if not ok:
+                bad.append((base, 'سجل في الفهرس', m.group(1), cat['records']))
+    return bad
+
+
 def link_claims():
     """كل منشور لازم يودّي على صفحة محددة بلينك كامل — مش الرئيسية ومش بدون لينك.
 
@@ -346,6 +387,13 @@ def main():
         print('FAIL: %d رقم قديم لسه في نصوص بتتبعت:' % len(legacy))
         for f, n in legacy[:8]:
             print('  %s: %s' % (f, n))
+        return 1
+    stale = stale_counts()
+    if stale:
+        print('FAIL: %d رقم أقسام/سجلات مكتوب بالإيد في نص بينشر ومختلف عن stats.json:'
+              % len(stale), file=sys.stderr)
+        for f, what, got, want in stale[:12]:
+            print('  %s · %s: النص %s والبيانات %s' % (f, what, got, want), file=sys.stderr)
         return 1
     print('OK كل أرقام الكابشنات مطابقة للبيانات (%d كابشن)' %
           len([s for s in queue['slots'] if s.get('description')]))
