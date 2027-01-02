@@ -85,6 +85,10 @@ def main():
             hit = None
             for m in LINK.finditer(new):
                 q = local_path(m.group(1))
+                # (٢ يناير ٢٠٢٧) الحزمة نفسها ملف .css موجود — من غير السطر ده
+                # الحلقة بتشيل الرابط اللي لسه كتبته، فالصفحة تطلع بلا أي CSS.
+                if q == OUT:
+                    continue
                 if q.endswith('.css') and os.path.exists(q):
                     hit = m
                     break
