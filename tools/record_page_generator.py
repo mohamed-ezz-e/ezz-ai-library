@@ -479,6 +479,13 @@ def page(rid, v, sec_ar, sec_slug, related):
         _val = '%d/100' % _sc + (' · %s' % esc(_grade) if _grade else '')
         rows.append(('التقييم', '<a href="/policies/score-100">%s</a>' % _val))
     if checked: rows.append(('تاريخ آخر فحص للرابط',ardate(checked)))
+    # (٢ يناير ٢٠٢٧، main) سياسة النشر بتوعد بمستوى مراجعة مكتوب على كل سجل.
+    _RL = {'link_checked': 'فحص آلي للرابط', 'source_opened': 'مراجعة آلية بدليل',
+           'human_reviewed': 'مراجعة تحريرية', 'browser_checked': 'فحص متصفح'}
+    _rdec = str(v.get('review_decision') or '').strip()
+    _rl = _RL.get(str(v.get('review_level') or '').strip())
+    if _rdec or _rl:
+        rows.append(('مستوى المراجعة', esc(_rdec or _rl)))
     facts=''.join(f'<dt>{k}</dt><dd>{v2}</dd>' for k,v2 in rows)
     # (٢ يناير ٢٠٢٧، main) بلوك «من المصدر»: المقتطف زي ما هو من الصفحة بين
     # علامتي اقتباس + لينك المصدر + تاريخ الفحص. شرط محمد: مفيش مقتطف حقيقي
