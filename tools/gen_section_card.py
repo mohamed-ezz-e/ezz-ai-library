@@ -115,6 +115,19 @@ def center_mixed(d, y, text, size, fill, x0=0, x1=W):
         d.text((x, y), chunk, font=f, fill=fill, **kw)
 
 
+def mixed_w(d, text, size):
+    """عرض نص مختلط (عربي + لاتيني) عند مقاس معيّن — بنفس اللي center_mixed بيرسمه."""
+    return sum(_run_w(d, chunk, kind, size)[0] for kind, chunk in _runs(text))
+
+
+def fit_size(d, text, size, max_w, floor=16):
+    """(٢ يناير ٢٠٢٧) أصغر مقاس يمشي النص جوّه الشريحة. قبل كده الأسماء الطويلة
+    زي «إنتاج الفيديو والموشن مفتوح المصدر» (٤٣٠px) كانت بتطلع بره المستطيل (٤٣٠px عرضه)."""
+    while size > floor and mixed_w(d, text, size) > max_w:
+        size -= 1
+    return size
+
+
 def main():
     slug = sys.argv[1] if len(sys.argv) > 1 else 'templates'
     out = sys.argv[2] if len(sys.argv) > 2 else 'fb/section-%s.png' % slug
@@ -176,16 +189,35 @@ def main():
         print('تحذير: نصوص فيها لاتيني — بترسم بالرسم المختلط (خط عربي + خط لاتيني): %s'
               % ' · '.join(latin_texts))
     center_ar(d, 636, 'التصنيفات', f_ar(32), MUTED)
-    y = 692
-    for i in range(0, len(subs), 2):
-        row = subs[i:i + 2]
+    # (٢ يناير ٢٠٢٧) عدد التصنيفات بيختلف من قسم لقسم (٦ لحد ٢٠). الأعمدة
+    # والارتفاع كانوا ثابتين، فأي قسم عنده أكتر من ٧ صفوف كان بيطلع بره
+    # الكارت ويدوس على اللينك والتاريخ — اتشاف بالعين على كارت lit (١٩ تصنيفًا).
+    # دلوقتي: المساحة المتاحة بتتحسب، ولو مش مكفية بنزوّد عمود تالت بدل ما
+    # نصغّر الخط لدرجة مش مقروءة.
+    TOP, BOTTOM = 692, 1152
+    GAP = 10
+    LEFT, RIGHT = 90, 990
+    # عدد الأعمدة: ٢، ولو الصفوف أكتر من ٧ بنستخدم ٣ عشان الكارت مايتعداش
+    # ارتفاعه. (جرّبت ٢ بعمود أضيق: النص طلع بره الإطار على كارت lit، لأن
+    # عرض النص المقيس أقل من اللي بيترسم فعلًا — العين هي اللي مسكتها.)
+    cols = 2
+    while cols < 3 and (len(subs) + cols - 1) // cols > 7:
+        cols += 1
+    rows = max(1, (len(subs) + cols - 1) // cols)
+    step = min(76, (BOTTOM - TOP) // rows)
+    box_h = step - 14
+    box_w = ((RIGHT - LEFT) - (cols - 1) * GAP) // cols
+    y = TOP
+    for i in range(0, len(subs), cols):
+        row = subs[i:i + cols]
         for j, name in enumerate(row):
-            # جوّه الإطار: العمود اليمين ٥٦٠–٩٩٠، والشمال ٩٠–٥٢٠
-            x1 = 990 - j * 470
-            x0 = x1 - 430
-            d.rounded_rectangle([x0, y, x1, y + 62], radius=16, fill=(30, 48, 80), outline=GOLD, width=2)
-            center_mixed(d, y + 14, name, 27, WHITE, x0, x1)
-        y += 76
+            # من اليمين للشمال: أول عمود على اليمين
+            x1 = RIGHT - j * (box_w + GAP)
+            x0 = x1 - box_w
+            d.rounded_rectangle([x0, y, x1, y + box_h], radius=16, fill=(30, 48, 80), outline=GOLD, width=2)
+            size = fit_size(d, name, min(27, box_h - 8), box_w - 24, floor=13)
+            center_mixed(d, y + (box_h - int(size * 1.2)) // 2, name, size, WHITE, x0, x1)
+        y += step
 
     d.line([(120, 1176), (W - 120, 1176)], fill=GOLD, width=2)
     # اللينك من القسم نفسه — قبل كده كان مكتوب /templates على كل كارت،
