@@ -50,7 +50,9 @@ def figures():
         if b.get('id') == 'opps':
             opps = b.get('resources') or 0
     return {'res': cat['records'], 'libs': cat['sections'],
-            'subs': lib['subcategories'], 'opps': opps}
+            'subs': lib['subcategories'], 'opps': opps,
+            # (٢ يناير ٢٠٢٧) المجاني بنص موثّق من stats — مش من عدّاد قديم.
+            'free_documented': cat.get('free_documented', 0)}
 
 
 FULL = 'مكتبة عز للذكاء الاصطناعي'
@@ -60,13 +62,16 @@ def pages(n):
     # (٢ يناير ٢٠٢٧) brand_titles.py بيلزم كل عنوان يبدأ بالاسم الكامل، وبيلغي
     # لاحقة «| Ezz Library» من twitter:title. الأداة دي بقت بتكتب نفس الشكل
     # النهائي، وإلا --check كان بيفشل على عنوان صح (وده اللي وقّع نشر e2a811a3).
-    home_title = ('%s — %s سجلًا مجانيًا في %s قسمًا'
+    # (٢ يناير ٢٠٢٧، main) الإكسل اتصلّح: اللي مجانيته مش موثّقة مابقاش مجاني.
+    # «سجلًا مجانيًا» في العنوان كان ادعاء غلط على ١١٩٨ سجل — بيتشال.
+    home_title = ('%s — %s سجلًا في %s قسمًا'
                   % (FULL, num(n['res']), num(n['libs'])))
-    home_desc = ('مكتبة عربية مجانية بلا تسجيل: %s سجلًا في الذكاء الاصطناعي '
-                 'والبرمجة والتصميم والبحث العلمي، و%s فرصة تدريب ومنحة ووظيفة بروابط رسمية.'
-                 % (num(n['res']), num(n['opps'])))
+    home_desc = ('مكتبة عربية بلا تسجيل: %s سجلًا في الذكاء الاصطناعي '
+                 'والبرمجة والتصميم والبحث العلمي، و%s فرصة تدريب ومنحة ووظيفة بروابط رسمية. '
+                 'المجاني بنص موثّق: %s سجلًا، والباقي غير مقيس.'
+                 % (num(n['res']), num(n['opps']), num(n['free_documented'])))
     opps_title = '%s — بوابة عز للفرص — منح ودورات ووظائف بروابط رسمية' % FULL
-    cat_title = ('%s — كتالوج مكتبة عز — %s سجلًا مجانيًا مصنّفًا في %s تصنيفًا'
+    cat_title = ('%s — كتالوج مكتبة عز — %s سجلًا مصنّفًا في %s تصنيفًا'
                  % (FULL, num(n['res']), num(n['subs'])))
     return [
         ('index.html', home_title, home_desc),

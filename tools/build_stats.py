@@ -170,6 +170,8 @@ def main(root):
     # السطر اللي بيشرح الفرق يقول الحقيقة من غير ما يخترع فئة سادسة.
     _cc_blank = sum(1 for r in cat_recs if not str(r.get('cost_class') or '').strip())
     _cc_explicit_unknown = cost_class.get('unknown', 0) - _cc_blank
+    _fd = sum(1 for r in cat_recs
+               if (r.get('cost_class') or '') in ('free', 'free_partial'))
     st = collections.Counter(s.get('status') for s in cat_v['sections'])
     m = cat_v['meta']
     out['catalog'] = {
@@ -239,15 +241,18 @@ def main(root):
                            "فمجموعهم %d — مش تناقض."
                            % (link.get('review', 0), len(url_recs), link_all.get('review', 0), len(cat_recs),
                               link_all.get('review', 0) - link.get('review', 0), link_all.get('review', 0))),
-        # (١ يناير ٢٠٢٧، main) قاعدة النسبة: كل سجل فيه أي استخدام مجاني بيتحسب
-        # مجاني — free + free_partial + conditional، والـunknown محسوب مجاني
-        # مؤقتًا لحد ما يخلص طابوره. الوصف على السجل بيفضل زي ما هو؛ اللي
-        # بيتغيّر هو الحساب بس. المدفوع اللي بلا خطة مجانية بيتشال من الفهرس.
-        "free_share": (100 if len(cat_recs) and (len(cat_recs) - cost.get('paid', 0)) == len(cat_recs)
-                       else int(100.0 * (len(cat_recs) - cost.get('paid', 0)) / len(cat_recs)) if cat_recs else 0),
-        "free_share_basis": ("نسبة المجاني = (كل السجلات − المدفوع اللي بلا خطة مجانية) ÷ كل السجلات. "
-                             "«مجاني بحدود/بشروط/جزئيًا» و«غير محدد» محسوبين مجانيين: الأولين فيهم استخدام "
-                             "مجاني فعلًا، والتالت لسه في طابور التحقق."),
+        # (٢ يناير ٢٠٢٧، main) الإكسل اتصلّح: اللي مجانيته مش موثّقة مابقاش
+        # «مجاني» — بقى «غير مقيس». القاعدة الوحيدة الباقية:
+        #   مجاني بنص موثّق = cost_class في {free, free_partial}  (٣٧٣ من ١٥٧١)
+        #   غير مقيس        = الباقي كله                            (١١٩٨)
+        # نسبة المجاني = الموثّق ÷ كل السجلات. ممنوع أي نسبة تفترض إن
+        # «غير المحدد» مجاني — ده اللي كان بيطلّع ١٠٠٪.
+        "free_documented": _fd,
+        "cost_unmeasured": len(cat_recs) - _fd,
+        "free_share": (int(1000.0 * _fd / len(cat_recs)) / 10.0 if cat_recs else 0),
+        "free_share_basis": ("نسبة المجاني = المجاني بنص موثّق ÷ كل السجلات. "
+                             "«مجاني بنص موثّق» = تصنيف التكلفة free أو free_partial بس. "
+                             "أي سجل مجانيته مش موثّقة بيتحسب «غير مقيس» ومش داخل النسبة."),
         "cost_free": cost.get('free', 0),
         "cost_free_partial": cost.get('free_partial', 0),
         "cost_paid": cost.get('paid', 0),

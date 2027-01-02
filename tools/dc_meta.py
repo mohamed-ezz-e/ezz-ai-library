@@ -57,7 +57,21 @@ def main(root='.'):
                 continue
             p = os.path.join(base, f)
             s = open(p, encoding='utf-8', errors='replace').read()
-            if 'DC.title' in s or '</head>' not in s or 'http-equiv="refresh"' in s:
+            if '</head>' not in s or 'http-equiv="refresh"' in s:
+                continue
+            # (٢ يناير ٢٠٢٧، main) كان بيتخطى أي صفحة فيها DC.title، فالوسوم
+            # القديمة قعدت سنين: «1,503 سجلًا مجانيًا في 34 قسمًا» على الرئيسية.
+            # بقى يحدّثها من العنوان والوصف الحاليين بدل ما يتخطاها.
+            if 'DC.title' in s:
+                _b = block(s, p)
+                if _b:
+                    _s2 = re.sub(r'<meta name="DC\.[a-z]+" content="[^"]*">\s*', '', s)
+                    if _b not in _s2:
+                        if not check:
+                            _s2 = _s2.replace('</head>', _b + '\n</head>', 1)
+                            open(p, 'w', encoding='utf-8').write(_s2)
+                        bad.append(os.path.relpath(p, root).replace(os.sep, '/'))
+                        total += 1
                 continue
             total += 1
             b = block(s, p)

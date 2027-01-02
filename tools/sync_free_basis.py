@@ -34,6 +34,10 @@ def build(root):
             continue  # النسبة دي عن المكتبة الرئيسية، مش عن الفهرس كله
         if r.get('cost') not in FREE:
             continue
+        # (٢ يناير ٢٠٢٧، main) الإكسل اتصلّح: اللي مجانيته مش موثّقة مابقاش
+        # مجاني. العدّ هنا بيقيس المجاني بنص موثّق بس (free / free_partial).
+        if (r.get('cost_class') or '') not in ('free', 'free_partial'):
+            continue
         free_total += 1
         a = (r.get('accr') or '').strip()
         if not a:
@@ -55,8 +59,9 @@ def build(root):
     parts = ['%s %s' % (k, ar(counts[k])) for k in order if counts.get(k)]
     if not parts:
         return ''
-    text = ('حسب تصنيف الجهة: %s — من %s سجلًا مجانيًا تصنيف جهته مسجّل، '
-            'من أصل %s سجلًا مجانيًا في المكتبة الرئيسية.' % (' · '.join(parts), ar(with_accr), ar(free_total)))
+    text = ('حسب تصنيف الجهة: %s — من %s سجلًا مجانيًا بنص موثّق تصنيف جهته مسجّل، '
+            'من أصل %s سجلًا مجانيًا بنص موثّق في المكتبة الرئيسية.'
+            % (' · '.join(parts), ar(with_accr), ar(free_total)))
     return text
 
 
