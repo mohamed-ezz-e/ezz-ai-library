@@ -5,7 +5,7 @@
   "version": "1.0",
   "built": "2027-01-02",
   "doc": "المكتبة الإلكترونية الشاملة — التصور الكامل، ١٥ ديسمبر ٢٠٢٦ (٣٥ فصلًا)",
-  "total": 1570,
+  "total": 1569,
   "verified": 94,
   "checked": 135,
   "sections_live": 37,
@@ -280,7 +280,7 @@
     "reason": "الموقع ردّ 404 ومكتوب عليه «This app isn't live yet» — المنتج نفسه مش منشور؛ اتشال من الفهرس في ٢٠٢٦-١٢-٢١ بقرار المالك. لو رجع اشتغل يتضاف تاني بنفس المعرف."
    }
   ],
-  "shallow": 1006,
+  "shallow": 1005,
   "no_evidence": 470
  },
  "sections": [
@@ -293,13 +293,13 @@
    "chapters": [
     4
    ],
-   "count": 241,
+   "count": 240,
    "verified": 8,
    "checked": 19,
    "cert_warn": 0,
    "pending": 1,
    "status": "live",
-   "shallow": 190,
+   "shallow": 189,
    "no_evidence": 43
   },
   {
@@ -2889,95 +2889,6 @@
    "ev_class": "shallow",
    "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
    "evidence_excerpt": "Ideogram is a generative media platform for AI image generation and editing. Use its AI image generator, editing apps and video models in the app or through one API.",
-   "evidence_by": "fetch-script",
-   "evidence_excerpt_date": "2027-01-02"
-  },
-  {
-   "sec": "AI",
-   "sub": "إنشاء الصور",
-   "name": "بلاي جراوند",
-   "url": "https://playground.com",
-   "desc": "توليد وتحرير صور مع ترخيص استخدام تجاري.",
-   "country": "global",
-   "lang": "en",
-   "type": "أداة",
-   "cost": "free_partial",
-   "checked": "2027-01-01",
-   "link": "carried",
-   "tier": "link-ok",
-   "en": "Playground AI",
-   "id": "AI-0025",
-   "secn": 1,
-   "cost_ar": "مجاني جزئيًا",
-   "country_ar": "عالمي / غير محدد",
-   "lang_ar": "الإنجليزية",
-   "tier_ar": "رابط شغال",
-   "status3": "works",
-   "tags": [
-    "إنشاء الصور",
-    "أداة",
-    "مجاني جزئيًا"
-   ],
-   "added": "2026-12-15",
-   "source_url": "https://playground.com",
-   "license": "external-link",
-   "tier_kind": "unknown",
-   "evidence_checked": "2027-01-02",
-   "evidence_url": "https://playgroundai.com/",
-   "evidence_date": "2026-07-06",
-   "evidence_status": "200",
-   "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-   "cost_class": "no_price_listed",
-   "cost_reason": "غير معلن — الصفحة اتقرت ومفيش فيها جملة تسعير",
-   "cost_source": "https://playgroundai.com/",
-   "cost_checked": "2026-12-30",
-   "cost_evidence": null,
-   "card_required": "unknown",
-   "cost_state": "U",
-   "recheck_by": "2027-04-01",
-   "review_level": "link_checked",
-   "review_method": "automated",
-   "score": null,
-   "grade_ar": null,
-   "score_parts": {
-    "reliability": {
-     "earned": 22,
-     "weight": 30,
-     "state": "scored"
-    },
-    "content": {
-     "earned": 12,
-     "weight": 20,
-     "state": "scored"
-    },
-    "free": {
-     "earned": 0,
-     "weight": 20,
-     "state": "missing"
-    },
-    "arabic": {
-     "earned": 10,
-     "weight": 15,
-     "state": "scored"
-    },
-    "license": {
-     "earned": 10,
-     "weight": 10,
-     "state": "scored"
-    },
-    "link_continuity": {
-     "earned": 5,
-     "weight": 5,
-     "state": "scored"
-    }
-   },
-   "score_state": "not_computed",
-   "score_missing": [
-    "القيمة المجانية: حالة التكلفة مش مسجّلة"
-   ],
-   "ev_class": "shallow",
-   "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-   "evidence_excerpt": "The AI design studio for everyone. Turn any idea into stickers, merch, posters, and anything you can dream up.",
    "evidence_by": "fetch-script",
    "evidence_excerpt_date": "2027-01-02"
   },

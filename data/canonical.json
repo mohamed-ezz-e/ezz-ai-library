@@ -637,7 +637,6 @@
     "AI-0022",
     "AI-0023",
     "AI-0024",
-    "AI-0025",
     "AI-0026",
     "AI-0027",
     "AI-0028",
@@ -2353,7 +2352,6 @@
     "AI-0022",
     "AI-0023",
     "AI-0024",
-    "AI-0025",
     "AI-0026",
     "AI-0027",
     "AI-0028",
@@ -7544,171 +7542,6 @@
    "order": {
     "catalog": 21,
     "library": 21
-   }
-  },
-  {
-   "eid": "AI-0025",
-   "origin": "catalog",
-   "match": "exact",
-   "views": {
-    "catalog": {
-     "sec": "AI",
-     "sub": "إنشاء الصور",
-     "name": "بلاي جراوند",
-     "url": "https://playground.com",
-     "desc": "توليد وتحرير صور مع ترخيص استخدام تجاري.",
-     "country": "global",
-     "lang": "en",
-     "type": "أداة",
-     "cost": "free_partial",
-     "checked": "2027-01-01",
-     "link": "carried",
-     "tier": "link-ok",
-     "en": "Playground AI",
-     "id": "AI-0025",
-     "secn": 1,
-     "cost_ar": "مجاني جزئيًا",
-     "country_ar": "عالمي / غير محدد",
-     "lang_ar": "الإنجليزية",
-     "tier_ar": "رابط شغال",
-     "status3": "works",
-     "tags": [
-      "إنشاء الصور",
-      "أداة",
-      "مجاني جزئيًا"
-     ],
-     "added": "2026-12-15",
-     "source_url": "https://playground.com",
-     "license": "external-link",
-     "tier_kind": "unknown",
-     "evidence_checked": "2027-01-02",
-     "evidence_url": "https://playgroundai.com/",
-     "evidence_date": "2026-07-06",
-     "evidence_status": "200",
-     "license_note": "إحنا بنربط بالموقع ومش بنستضيف ولا نعيد توزيع محتواه — اتفحص بتاريخ 2026-12-25",
-     "cost_class": "no_price_listed",
-     "cost_reason": "غير معلن — الصفحة اتقرت ومفيش فيها جملة تسعير",
-     "cost_source": "https://playgroundai.com/",
-     "cost_checked": "2026-12-30",
-     "cost_evidence": null,
-     "card_required": "unknown",
-     "cost_state": "U",
-     "recheck_by": "2027-04-01",
-     "review_level": "link_checked",
-     "review_method": "automated",
-     "score": null,
-     "grade_ar": null,
-     "score_parts": {
-      "reliability": {
-       "earned": 22,
-       "weight": 30,
-       "state": "scored"
-      },
-      "content": {
-       "earned": 12,
-       "weight": 20,
-       "state": "scored"
-      },
-      "free": {
-       "earned": 0,
-       "weight": 20,
-       "state": "missing"
-      },
-      "arabic": {
-       "earned": 10,
-       "weight": 15,
-       "state": "scored"
-      },
-      "license": {
-       "earned": 10,
-       "weight": 10,
-       "state": "scored"
-      },
-      "link_continuity": {
-       "earned": 5,
-       "weight": 5,
-       "state": "scored"
-      }
-     },
-     "score_state": "not_computed",
-     "score_missing": [
-      "القيمة المجانية: حالة التكلفة مش مسجّلة"
-     ],
-     "ev_class": "shallow",
-     "ev_reason": "الرابط جذر النطاق أو نفس رابط السجل",
-     "evidence_excerpt": "The AI design studio for everyone. Turn any idea into stickers, merch, posters, and anything you can dream up.",
-     "evidence_by": "fetch-script",
-     "evidence_excerpt_date": "2027-01-02"
-    },
-    "library": {
-     "id": "playground-com",
-     "n": "بلاي جراوند",
-     "e": "Playground AI",
-     "s": "ai",
-     "c": "images",
-     "d": "توليد وتحرير صور مع ترخيص استخدام تجاري.",
-     "u": "https://playground.com",
-     "t": "أداة",
-     "l": "إنجليزي",
-     "f": "خطة مجانية",
-     "r": true,
-     "v": "2026-12-15",
-     "st": "تم التحقق",
-     "hot": false,
-     "arch": "https://web.archive.org/web/20260706025040/https://playground.com/",
-     "arch_at": "2026-07-06",
-     "chk": "2027-01-01",
-     "rl": "link_checked",
-     "score": null,
-     "grade_ar": null,
-     "score_parts": {
-      "reliability": {
-       "earned": 0,
-       "weight": 30,
-       "state": "missing"
-      },
-      "content": {
-       "earned": 0,
-       "weight": 20,
-       "state": "scored"
-      },
-      "free": {
-       "earned": 0,
-       "weight": 20,
-       "state": "missing"
-      },
-      "arabic": {
-       "earned": 0,
-       "weight": 15,
-       "state": "missing"
-      },
-      "license": {
-       "earned": 0,
-       "weight": 10,
-       "state": "missing"
-      },
-      "link_continuity": {
-       "earned": 0,
-       "weight": 5,
-       "state": "missing"
-      }
-     },
-     "score_state": "not_computed",
-     "score_missing": [
-      "الموثوقية: نوع الجهة غير مسجّل",
-      "القيمة المجانية: حالة التكلفة مش مسجّلة",
-      "ملاءمة الجمهور العربي: لغة المورد مش مسجّلة",
-      "وضوح الترخيص: الترخيص مش مسجّل",
-      "استمرارية الرابط: حالة الرابط مش مسجّلة"
-     ]
-    }
-   },
-   "links": [
-    "playground.com"
-   ],
-   "order": {
-    "catalog": 22,
-    "library": 22
    }
   },
   {
@@ -212812,10 +212645,10 @@
   }
  ],
  "counts": {
-  "entries": 1570,
-  "library_records": 786,
-  "catalog_records": 1570,
-  "matched_exact": 781,
+  "entries": 1569,
+  "library_records": 785,
+  "catalog_records": 1569,
+  "matched_exact": 780,
   "matched_by_name": 5,
   "library_only": 0,
   "shared_link_groups": 5
