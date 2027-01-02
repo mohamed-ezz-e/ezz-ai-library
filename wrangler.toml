@@ -1,0 +1,6 @@
+# (٢ يناير ٢٠٢٧، main) الفنكشن مش بتترفع مع `wrangler pages deploy _public`.
+# الشكل الرسمي: wrangler.toml بيقول مجلد الأصول، والدفع من جذر الريبو — فـwrangler
+# بيبني `functions/` جنبها ويرفعها. بوابة check_functions_live.py هي الحكم.
+name = "ezz-library"
+pages_build_output_dir = "_public"
+compatibility_date = "2026-12-01"
