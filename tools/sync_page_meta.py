@@ -53,15 +53,21 @@ def figures():
             'subs': lib['subcategories'], 'opps': opps}
 
 
+FULL = 'مكتبة عز للذكاء الاصطناعي'
+
+
 def pages(n):
-    home_title = ('مكتبة عز للذكاء الاصطناعي — %s سجلًا مجانيًا في %s قسمًا'
-                  % (num(n['res']), num(n['libs'])))
+    # (٢ يناير ٢٠٢٧) brand_titles.py بيلزم كل عنوان يبدأ بالاسم الكامل، وبيلغي
+    # لاحقة «| Ezz Library» من twitter:title. الأداة دي بقت بتكتب نفس الشكل
+    # النهائي، وإلا --check كان بيفشل على عنوان صح (وده اللي وقّع نشر e2a811a3).
+    home_title = ('%s — %s سجلًا مجانيًا في %s قسمًا'
+                  % (FULL, num(n['res']), num(n['libs'])))
     home_desc = ('مكتبة عربية مجانية بلا تسجيل: %s سجلًا في الذكاء الاصطناعي '
                  'والبرمجة والتصميم والبحث العلمي، و%s فرصة تدريب ومنحة ووظيفة بروابط رسمية.'
                  % (num(n['res']), num(n['opps'])))
-    opps_title = 'بوابة عز للفرص — منح ودورات ووظائف بروابط رسمية'
-    cat_title = ('كتالوج مكتبة عز — %s سجلًا مجانيًا مصنّفًا في %s تصنيفًا'
-                 % (num(n['res']), num(n['subs'])))
+    opps_title = '%s — بوابة عز للفرص — منح ودورات ووظائف بروابط رسمية' % FULL
+    cat_title = ('%s — كتالوج مكتبة عز — %s سجلًا مجانيًا مصنّفًا في %s تصنيفًا'
+                 % (FULL, num(n['res']), num(n['subs'])))
     return [
         ('index.html', home_title, home_desc),
         ('opps/index.html', opps_title, None),
@@ -85,7 +91,7 @@ def rewrite(html, title, desc):
     html = OG_DESC.sub('<meta property="og:description" content="%s">' % desc_text, html, count=1)
 
     # twitter: العنوان بالإنجليزي جواه عشان البحث بالإنجليزي يلقط الصفحة.
-    tw_title = '%s | Ezz Library' % title
+    tw_title = title
     if TW_TITLE.search(html):
         html = TW_TITLE.sub('<meta name="twitter:title" content="%s">' % tw_title, html, count=1)
     else:
