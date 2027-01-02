@@ -140,6 +140,11 @@ STEPS = [
     ['python3', 'tools/apply_ezzbot.py', '.'],
     ['python3', 'tools/apply_ezzbot.py', '.', '--check'],
     ['python3', 'tools/add_follow_block.py'],
+    # (٢ يناير ٢٠٢٧، main) بلوك المجموعات لازم يبقى آخر حاجة قبل الفوتر، وده
+    # بيتم بعد add_follow_block (اللي بيحط قسم community في الآخر) وإلا البلوك
+    # بيقع فوقه. الأداة idempotent و--check بيحمي الترتيب.
+    ['python3', 'tools/kgrid_last.py'],
+    ['python3', 'tools/kgrid_last.py', '--check'],
     ['python3', 'tools/add_pwa.py'],  # manifest + apple-touch + /pwa.js على كل صفحة (بعد المولّدات)
     ['python3', 'tools/check_endpoints.py', '.'],  # المساعد لازم يمر على /api/ask — يفشل بدل ما يرجع للرابط القديم
     ['python3', 'tools/preload_fonts.py', '.'],
