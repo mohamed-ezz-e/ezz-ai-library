@@ -33,6 +33,11 @@ STEPS = [
     # build_stats (اللي بيقراه) وقبل unify_library_shell (اللي بيكتبه في الهيرو).
     ['python3', 'tools/sync_library_check_dates.py'],
     ['python3', 'tools/build_stats.py', '.'],
+    # (٢ يناير ٢٠٢٧، main — نتايج مجلس الذكاء الاصطناعي) خطة تغطية الحقول بتتولّد من
+    # الداتا مش بتتكتب بالإيد: أي رقم في docs/DATA-COVERAGE.md بيتحسب هنا، والبوابة
+    # بتمنع الملف يقدم عن الداتا.
+    ['python3', 'tools/gen_coverage.py', '.'],
+    ['python3', 'tools/gen_coverage.py', '.', '--check'],
     ['python3', 'tools/apply_stats.py', '.'],
     ['python3', 'tools/sync_numbers.py', '.'],
     # (١ يناير ٢٠٢٧، main) /status كانت بتشيل أرقام إمبارح: stats.json بيتولّد في

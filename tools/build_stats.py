@@ -165,6 +165,11 @@ def main(root):
     cost_class = collections.Counter(str(r.get('cost_class') or 'unknown') for r in cat_recs)
     tiers = collections.Counter(r.get('tier') for r in cat_recs)
     _ev = evidence_class.counts(cat_recs)
+    # (٢ يناير ٢٠٢٧، main — مراجعة مجلس الذكاء الاصطناعي) ٥٥ سجل بلا حقل cost_class
+    # خالص، والعدّاد بيحسبهم 'unknown' مع اللي متصنّفين unknown صريح. بنفصلهم عشان
+    # السطر اللي بيشرح الفرق يقول الحقيقة من غير ما يخترع فئة سادسة.
+    _cc_blank = sum(1 for r in cat_recs if not str(r.get('cost_class') or '').strip())
+    _cc_explicit_unknown = cost_class.get('unknown', 0) - _cc_blank
     st = collections.Counter(s.get('status') for s in cat_v['sections'])
     m = cat_v['meta']
     out['catalog'] = {
@@ -210,6 +215,19 @@ def main(root):
                        "فمش داخلين في أي نسبة روابط. "
                        "link_* = على السجلات اللي ليها رابط خارجي · *_badges = على كل السجلات."
                        % (len(url_recs), len(cat_recs), len(cat_recs) - len(url_recs))),
+        # (٢ يناير ٢٠٢٧، main) «verified» كان بيبان بمعنيين: تصنيف الدليل (catalog.verified)
+        # وحالة الرابط (حقل tier). اللابل اللي الزائر بيشوفه من tier هو «رابط شغال»،
+        # لكن الاسم في الداتا كان واحد — فالسطرين دول بيفصلوا المعنيين صريح.
+        "verified_meaning_ar": ("«متحقق» في stats = تصنيف الدليل real بس: مقتطف غير فاضي + رابط أعمق "
+                               "من جذر النطاق + الأرقام متطابقة. مش حالة الرابط، ومش حقل tier."),
+        "link_tier_verified": tiers.get('verified', 0),
+        "link_tier_basis_ar": ("حقل tier في السجل = حالة الرابط (شغال/متحقق آليًا) — مقياس تاني خالص، "
+                               "وممنوع يتجمع مع verified. اللي بيظهر للزائر منه لابل «رابط شغال»."),
+        "review_math_ar": ("link_review (%d) بيتعدّ على السجلات اللي ليها رابط خارجي (%d) · review_badges (%d) "
+                           "بيتعدّ على كل السجلات (%d). الفرق %d سجل بلا رابط خارجي حالته review، "
+                           "فمجموعهم %d — مش تناقض."
+                           % (link.get('review', 0), len(url_recs), link_all.get('review', 0), len(cat_recs),
+                              link_all.get('review', 0) - link.get('review', 0), link_all.get('review', 0))),
         # (١ يناير ٢٠٢٧، main) قاعدة النسبة: كل سجل فيه أي استخدام مجاني بيتحسب
         # مجاني — free + free_partial + conditional، والـunknown محسوب مجاني
         # مؤقتًا لحد ما يخلص طابوره. الوصف على السجل بيفضل زي ما هو؛ اللي
@@ -226,6 +244,10 @@ def main(root):
         "cost_unknown": cost.get('unknown', 0),
         "cost_class_unknown": cost_class.get('unknown', 0),
         "cost_raw_unknown": cost.get('unknown', 0),
+        "cost_class_note_ar": ("cost_class_unknown عدّاد مش فئة سادسة: %d سجل متصنّف unknown صريح + "
+                               "%d سجل بلا تصنيف = %d. الفئات بتتعدّ من الحقل الخام cost، "
+                               "ومجموعها = كل السجلات (%d). ممنوع جمع العدّاد مع الفئات."
+                               % (_cc_explicit_unknown, _cc_blank, cost_class.get('unknown', 0), len(cat_recs))),
         # الرقم بيتحسب من الأقسام نفسها: كان مكتوب بالإيد «٢٦ قسمًا»، وأول ما
         # اتضاف قسم «بيانات مفتوحة» بقى الـscope في `stats.json` بيكدب، والكابشن
         # المولّد منه بيكدب معاه (بوابة الكابشنات مسكتها ٣١ ديسمبر).
