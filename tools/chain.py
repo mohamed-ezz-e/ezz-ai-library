@@ -73,6 +73,10 @@ STEPS = [
     ['python3', 'tools/gen_free_books.py', '.'],
     # صفحات المراجع (/refs/): بتتولّد من data/refs.json، ومفيش صف مكتوب بالإيد
     ['python3', 'tools/gen_refs.py', '.'],
+    # (٢ يناير ٢٠٢٧، main — أمر محمد) كل برومبتات المكتبة في ملف واحد للنقل لكلود.
+    # بيتولّد من نفس البيانات، فالبرومبت الجديد بيدخل الملف لوحده.
+    ['python3', 'tools/gen_prompts_library.py', '.'],
+    ['python3', 'tools/gen_prompts_library.py', '.', '--check'],
     ['python3', 'tools/prerender_lists.py'],
     # /new كان بيتولّد بالإيد برّه السلسلة، ففضل متجمّد على ٢٠ ديسمبر ٨ أيام
     # بينما الفهرس بيعدّ إضافات ٢٢–٢٨. نفس نمط /r/ و sa-index.
