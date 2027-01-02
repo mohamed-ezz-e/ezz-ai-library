@@ -90,10 +90,17 @@ html,body{overflow-x:clip}
 .stat b{display:block;font-size:var(--fs-24);color:var(--gold-2);font-weight:900;line-height:1.2}
 /* (١ يناير ٢٠٢٧، main) ٪ ملزوقة بالرقم: كانت <i> منفصلة بخط تاني فبتنزل سطر
    وبتطلع بلون أفتح. دلوقتي الرقم والنسبة كتلة واحدة بنفس اللون والحجم. */
-.stat .stat-num{display:block;line-height:1.15;color:var(--gold-2)}
-.stat .stat-num b{display:inline;font-size:var(--fs-20,1.2rem);color:inherit}
-.stat .stat-num i.pct{font-size:inherit;font-family:inherit;font-weight:inherit;color:inherit;
-  font-style:normal;margin:0;letter-spacing:0;vertical-align:baseline}
+/* (٢ يناير ٢٠٢٧، محمد) «خلي علامة النسبة بنفس حجم الرقم»: الحجم واللون بقوا
+   على الكتلة `.stat-num` مرة واحدة، والرقم و٪ بيورثوا منه — مش قيمتين ممكن
+   يختلفوا. قبل كده ٪ كانت بتورث ١٢px من `.stat span` والرقم ٣٢px. */
+.stat .stat-num{display:block;line-height:1.15;font-size:var(--fs-24);font-weight:900;
+  color:var(--text-gold-lg,var(--gold-2))}
+.stat .stat-num b,
+.stat .stat-num i.pct{display:inline;font-size:inherit !important;color:inherit !important;
+  font-weight:inherit;font-style:normal;margin:0;letter-spacing:0;vertical-align:baseline}
+.stat .stat-num i.pct{font-family:var(--font-en)}
+body[data-page="home"] .stat .stat-num,
+body[data-lib-shell] .stat .stat-num{font-size:var(--fs-32)}
 .stat span{font-size:var(--fs-12);color:var(--c-ink-300)}
 
 /* ---------- generic sections ---------- */
