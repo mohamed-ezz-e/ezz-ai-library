@@ -20,6 +20,12 @@ ROOT = __file__.rsplit('/tools/', 1)[0]
 AR = '٠١٢٣٤٥٦٧٨٩'
 
 
+APPROVED_LINE = re.compile(
+    r'المكتبة:\s*أكثر من\s*([0-9٠-٩,،]+)\s*سجل في الفهرس الشامل\s*·\s*'
+    r'([0-9٠-٩]+)\s*قسمًا\s*·\s*([0-9٠-٩]+)\s*موردًا في المكتبة الرئيسية\.?')
+AR2EN = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+
+
 def ar2int(tok):
     return int(''.join(str(AR.index(c)) if c in AR else c for c in tok))
 
@@ -176,6 +182,26 @@ def main():
         # the link ends in `<section>.html`; without stripping it the slug never
         # matched a section id and both tools silently judged nothing.
         slug = (slot.get('link') or '').rstrip('/').split('/')[-1].replace('.html', '')
+
+        # (٢ يناير ٢٠٢٧، محمد) السطر المعتمد لأرقام المكتبة:
+        # «المكتبة: أكثر من 1,400 سجل في الفهرس الشامل · 34 قسمًا · 787 موردًا
+        # في المكتبة الرئيسية.» — جملة واحدة بأرقام من الداتا. البوابة بتفحصها
+        # هي بنفسها (٣ أرقام)، وبتشيلها من النص قبل بقية القواعد عشان ما تتقراش
+        # على قسم الكابشن (اللي هو ٣٤ قسمًا في الفهرس، مش في القسم اللي اللينك
+        # بيودي له) ولا على إجمالي ١٧ مكتبة.
+        main_lib = stats['library']
+        cat = stats['catalog']
+        for m in re.finditer(APPROVED_LINE, text):
+            rec = int(m.group(1).replace(',', '').replace('،', '').translate(AR2EN))
+            sec = int(m.group(2).translate(AR2EN))
+            res = int(m.group(3).translate(AR2EN))
+            if not (rec < cat['records'] <= rec + 99):
+                sp.append((title, 'السطر المعتمد: سجل في الفهرس', m.group(1), cat['records']))
+            if sec != cat['sections']:
+                sp.append((title, 'السطر المعتمد: أقسام', m.group(2), cat['sections']))
+            if res != main_lib['resources']:
+                sp.append((title, 'السطر المعتمد: المكتبة الرئيسية', m.group(3), main_lib['resources']))
+        text = APPROVED_LINE.sub('', text)
 
         # one pass over every «N مورد» claim: the library total, a section, or a
         # bare «✅ N مورد.» line. A claim the tool cannot judge is a failure, not a

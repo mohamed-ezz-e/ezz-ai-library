@@ -36,8 +36,10 @@ def numbers():
     return {
         'isl_verified': isl['totals']['verified'],
         'isl_subs': len(isl['subsections']),
+        'catalog_records': stats['catalog']['records'],
+        'catalog_sections': stats['catalog']['sections'],
         'libraries': stats['libraries']['count'],
-        'resources': stats['libraries']['resources'],
+        'resources': stats['library']['resources'],   # ٧٨٧ — المكتبة الرئيسية (الأرقام المعتمدة، ٢ يناير ٢٠٢٧)
         'subs': stats['libraries']['subcategories'],
         'opps_total': sum(kinds.values()),
         'opps_kinds': len(kinds),
@@ -47,6 +49,32 @@ def numbers():
         'internship': kinds.get('internship', 0),
         'job': kinds.get('job', 0),
     }
+
+
+def library_line(n):
+    """السطر المعتمد لأرقام المكتبة (أمر محمد، ٢ يناير ٢٠٢٧): الفهرس الشامل أولًا
+    بعدد تقريبي لأعلى رقم مئوي تحته، وبعده عدد الأقسام، وبعده المكتبة الرئيسية.
+    الأرقام كلها من data/stats.json مش مكتوبة بالإيد."""
+    rec = int(n['catalog_records'])
+    approx = (rec // 100) * 100
+    return ('المكتبة: أكثر من %s سجل في الفهرس الشامل · %s قسمًا · %s موردًا في المكتبة الرئيسية.'
+            % ('{:,}'.format(approx), n['catalog_sections'], n['resources']))
+
+
+def links_block():
+    """بلوك الروابط الستة من data/channels.json — للإعلانات والمنشورات الدعائية
+    بس (قاعدة محمد: المنشور اليومي العادي بيفضل زي ما هو)."""
+    try:
+        d = load(ROOT + '/data/channels.json')
+    except OSError:
+        return ''
+    links = (d.get('canonical_links') or {}).get('links') or []
+    if len(links) < 6:
+        return ''
+    out = ['🔗 المكتبة على كل المنصات:']
+    for l in links:
+        out.append('• %s: %s' % (l['name_ar'], l['url']))
+    return '\n'.join(out)
 
 
 def rewrite(text, n):
@@ -60,11 +88,14 @@ def rewrite(text, n):
     t = re.sub(r'✅ \d+ مورد(ًا)?( موثقًا)? في مكتبة عز كلها', f"✅ {n['resources']} مورد في مكتبة عز كلها", t)
     t = re.sub(r'✅ \d+ مورد(ًا)?( موثقًا)?\.', f"✅ {n['resources']} مورد.", t)
     t = re.sub(r'\d+ تصنيفًا فرعيًا', f"{n['subs']} تصنيفًا فرعيًا", t)
-    # the whole-library line (used by the telegram-only captions)
-    t = re.sub(
-        r'المكتبة كلها:\s*\d+ مورد(?:ًا)?(?: موثقًا)? في \d+ مكتبة متخصصة،\s*و\d+ تصنيفًا فرعيًا',
-        f"المكتبة كلها: {n['resources']} موردًا موثقًا في {n['libraries']} مكتبة متخصصة، و{n['subs']} تصنيفًا فرعيًا",
-        t)
+    # (٢ يناير ٢٠٢٧) السطر القديم «N موردًا في N مكتبة متخصصة، وN تصنيفًا فرعيًا»
+    # اتشال بالكامل — الأرقام المعتمدة بقت سطر واحد من library_line().
+    t = re.sub(r'المكتبة كلها:\s*[^\n]*', library_line(n), t)
+    # سطر «✅ N مورد في مكتبة عز كلها، في N مكتبة متخصصة.» — نفس الأرقام القديمة
+    t = re.sub(r'✅[^\n]*مكتبة عز كلها[^\n]*', library_line(n), t)
+    # «✅ N تصنيفًا فرعيًا في المكتبة كلها.» — التصنيفات مش من الأرقام المعتمدة
+    t = re.sub(r'✅[^\n]*تصنيفًا فرعيًا[^\n]*', library_line(n), t)
+    t = re.sub(r'المكتبة:\s*أكثر من[^\n]*', library_line(n), t)
     # القسم الإسلامي: الكابشن كان بيقول «١٢٨ مورد في ٢٠ تصنيف» — «مورد» مش
     # «مصدر متحقق»، و«تصنيف» مش «قسم». الصفحة بتقول «١٢٨ مصدرًا متحققًا في ٢٠
     # قسمًا»، فالكابشن بياخد نفس الصياغة ونفس الأرقام من الداتا (٣١ ديسمبر ٢٠٢٦).
@@ -167,6 +198,12 @@ def main():
         slug = (slot.get('link') or '').rstrip('/').split('/')[-1].replace('.html', '')
         text = rewrite_section(slot['description'], slug, counts)
         new = with_date_line(rewrite(text, n), slot.get('slot', '')[:10])
+        # (٢ يناير ٢٠٢٧) بلوك الروابط الستة للمنشورات الدعائية بس — منشور
+        # «مكتبة X» التعريفي إعلان، ومنشور «أداة اليوم» مش إعلان فبيفضل زي ما هو.
+        if 'مش مجرد مكتبة إلكترونية' in new and 'youtube.com/@ezzlibraryai' not in new:
+            blk = links_block()
+            if blk:
+                new = new.rstrip() + '\n\n' + blk + '\n'
         if new != slot['description']:
             changed += 1
             slot['description'] = new
