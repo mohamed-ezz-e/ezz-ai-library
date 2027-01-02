@@ -48,6 +48,9 @@ const DATA_ALLOWED = new Set([
   '/data/canonical.json',       // الفهرس المفتوح (٥٫٦ ميجا) — المكتبة بتوعد بيه
   '/data/open-data.json',       // إعلان البيانات المفتوحة نفسه
   '/data/team_roles.json',      // أدوار الفريق
+  // (٢ يناير ٢٠٢٧، main) صفحة /team بتقراه وكان ٤٠٤. اتفحص: صفر إيميل شخصي
+  // وصفر رقم تليفون — عدّادات وحالات أدوار بس.
+  '/data/team_status.json',
   '/data/discovery_sources.json',
 ]);
 
