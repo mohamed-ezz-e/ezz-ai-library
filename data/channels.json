@@ -1,7 +1,7 @@
 {
  "_meta": {
   "purpose": "سجل واحد لكل قنوات مكتبة عز: الحساب، الإيميل المربوط، الأداة اللي بتنشر، مين بينشر، الحالة، وآخر نشر ناجح. أي وكيل يقرا من هنا بدل ما يسأل أو يخمّن.",
-  "updated_at": "2027-01-02T14:09:00+02:00",
+  "updated_at": "2027-01-02T14:11:00+02:00",
   "updated_by": "وكيل البناء",
   "private": true,
   "privacy": "الملف ده فيه إيميلات وحسابات. ممنوع يظهر على الموقع: functions/_middleware.js بيرد 404 على /data/channels.json، وأي إضافة إيميل جديدة لازم تتأكد إن المسار لسه 404 على الدومين. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة، وبريد المكتبة الرسمي بس هو اللي بنصه لأنه منشور أصلًا في صفحات الموقع. (١ يناير ٢٠٢٧) الريبو نفسه عام على github.com، فحجب المسار على الدومين مش كفاية للإيميلات: كل إيميل شخصي masked + address_ref والقيمة في الخزنة. الاستثناء: بريد المكتبة الرسمي (منشور في الموقع) وعناوين إشعارات Meta/Cloudflare.",
@@ -20,7 +20,7 @@
    "handle": "@Ezz_library",
    "url": "https://t.me/Ezz_library",
    "id": null,
-   "email": null,
+   "email": "غير مربوط",
    "tool": {
     "name": "Telegram Bot API",
     "version": "HTTP API بدون SDK — tools/telegram_publish.py",
@@ -69,7 +69,7 @@
    "handle": "مكتبة عز للذكاء الاصطناعي",
    "url": "https://www.facebook.com/profile.php?id=61598403539150",
    "id": "61598403539150",
-   "email": null,
+   "email": "غير مربوط",
    "tool": {
     "name": "Facebook Graph API (نشر أصلي من الطابور)",
     "version": "v21.0 — tools/fb_publish.py",
@@ -202,10 +202,10 @@
   {
    "slug": "threads",
    "name_ar": "ثريدز مكتبة عز",
-   "handle": null,
-   "url": null,
+   "handle": "غير مربوط",
+   "url": "غير مربوط",
    "id": null,
-   "email": null,
+   "email": "غير مربوط",
    "tool": {
     "name": "بدون أداة — نشر يدوي",
     "version": null,
@@ -401,7 +401,7 @@
    "handle": "0029Vb93muy0rGiRNYxEbl0K",
    "url": "https://whatsapp.com/channel/0029Vb93muy0rGiRNYxEbl0K",
    "id": "0029Vb93muy0rGiRNYxEbl0K",
-   "email": null,
+   "email": "غير مربوط",
    "tool": {
     "name": "مفيش طريق رسمي — WhatsApp Channels مالهاش API من ميتا",
     "version": null,
