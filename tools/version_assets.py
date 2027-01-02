@@ -17,7 +17,8 @@ import sys
 
 ASSETS = ['opps.js', 'ezzbot.js', 'ezzbot.css', 'i18n.js', 'hero-images.css', 'hdr3.js', 'hdr3.css', 'brand3.css', 'app.js', 'a11y.js', 'count.js',
           'pwa.js', 'soc.css', 'style.css', 'fonts.css', 'search-ar.js', 'readmode.js', 'readmode.css',
-          'catalog.css', 'edu.css', 'opps.css', 'islamic.css', 'lib-shell.css', 'lit.css', 'life.css', 'studies.css']
+          'catalog.css', 'edu.css', 'opps.css', 'islamic.css', 'lib-shell.css', 'lit.css', 'life.css', 'studies.css',
+          'edu.js', 'catalog.js', 'stats.js', 'menu-mobile.js', 'lib-shell.js', 'lit.js']
 SKIP_DIRS = {'.git', 'node_modules', 'pagefind', 'tools', 'data', 'img', 'fonts'}
 
 
@@ -30,7 +31,10 @@ def hashes(root):
              'islamic.css': 'islamic/islamic.css',
              'lit.css': 'lit/lit.css',
              'life.css': 'life/life.css',
-             'studies.css': 'studies/studies.css'}
+             'studies.css': 'studies/studies.css',
+             'edu.js': 'edu/assets/edu.js',
+             'catalog.js': 'catalog/assets/catalog.js',
+             'lit.js': 'lit/lit.js'}
     for a in ASSETS:
         p = os.path.join(root, extra.get(a, a))
         if os.path.exists(p):
