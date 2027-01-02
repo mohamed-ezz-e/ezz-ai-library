@@ -16,13 +16,21 @@ import re
 import sys
 
 ASSETS = ['opps.js', 'ezzbot.js', 'ezzbot.css', 'i18n.js', 'hero-images.css', 'hdr3.js', 'hdr3.css', 'brand3.css', 'app.js', 'a11y.js', 'count.js',
-          'pwa.js', 'soc.css', 'style.css', 'fonts.css', 'search-ar.js', 'readmode.js', 'readmode.css']
+          'pwa.js', 'soc.css', 'style.css', 'fonts.css', 'search-ar.js', 'readmode.js', 'readmode.css',
+          'catalog.css', 'edu.css', 'opps.css', 'islamic.css', 'lib-shell.css', 'lit.css', 'life.css', 'studies.css']
 SKIP_DIRS = {'.git', 'node_modules', 'pagefind', 'tools', 'data', 'img', 'fonts'}
 
 
 def hashes(root):
     out = {}
-    extra = {'opps.js': 'opps/assets/opps.js'}
+    extra = {'opps.js': 'opps/assets/opps.js',
+             'catalog.css': 'catalog/assets/catalog.css',
+             'edu.css': 'edu/assets/edu.css',
+             'opps.css': 'opps/assets/opps.css',
+             'islamic.css': 'islamic/islamic.css',
+             'lit.css': 'lit/lit.css',
+             'life.css': 'life/life.css',
+             'studies.css': 'studies/studies.css'}
     for a in ASSETS:
         p = os.path.join(root, extra.get(a, a))
         if os.path.exists(p):
