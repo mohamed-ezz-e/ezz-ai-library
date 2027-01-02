@@ -90,13 +90,15 @@ def main():
     desc = (
         '🆕 إضافات جديدة في مكتبة عز\n\n'
         'إضافات أمس (%s) — %s مورد:\n\n%s\n\n'
-        'المكتبة: أكثر من %s سجل في الفهرس الشامل · %s قسمًا · %s موردًا في المكتبة الرئيسية.\n'
+        'المكتبة: أكثر من %s سجل في الفهرس الشامل · أكثر من %s قسمًا · أكثر من %s موردًا في المكتبة الرئيسية.\n'
         '🆓 مجانية بالكامل وبدون تسجيل.\n'
         'أرقام المكتبة بتاريخ %s %s %s\n\n'
         '🌐 https://ezz-library.pages.dev/catalog/\n\n'
         '#مكتبة_عز #إضافات_جديدة\n'
     ) % (yesterday, ar(total), '\n'.join(lines),
-         ar((st['catalog']['records'] // 100) * 100), ar(st['catalog']['sections']), ar(libs['resources']),
+         ar(((st['catalog']['records'] - 1) // 100) * 100),
+         ar(((st['catalog']['sections'] - 1) // 10) * 10),
+         ar(((libs['resources'] - 1) // 100) * 100),
          ar(d.day), AR_MONTHS[d.month - 1], ar(d.year))
 
     slot = {

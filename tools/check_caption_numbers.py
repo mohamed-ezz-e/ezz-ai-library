@@ -22,7 +22,8 @@ AR = '٠١٢٣٤٥٦٧٨٩'
 
 APPROVED_LINE = re.compile(
     r'المكتبة:\s*أكثر من\s*([0-9٠-٩,،]+)\s*سجل في الفهرس الشامل\s*·\s*'
-    r'([0-9٠-٩]+)\s*قسمًا\s*·\s*([0-9٠-٩]+)\s*موردًا في المكتبة الرئيسية\.?')
+    r'(?P<sec_floor>أكثر من\s*)?([0-9٠-٩]+)\s*قسمًا\s*·\s*'
+    r'(?P<res_floor>أكثر من\s*)?([0-9٠-٩]+)\s*موردًا في المكتبة الرئيسية\.?')
 AR2EN = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 
 
@@ -193,14 +194,22 @@ def main():
         cat = stats['catalog']
         for m in re.finditer(APPROVED_LINE, text):
             rec = int(m.group(1).replace(',', '').replace('،', '').translate(AR2EN))
-            sec = int(m.group(2).translate(AR2EN))
-            res = int(m.group(3).translate(AR2EN))
+            sec = int(m.group(3).translate(AR2EN))
+            res = int(m.group(5).translate(AR2EN))
+            # (٢ يناير ٢٠٢٧) «أكثر من» مسموحة على الأقسام والموارد كمان: الحد
+            # لازم يكون أصغر من الرقم الحقيقي وقريب منه (مضاعف واحد قبله).
             if not (rec < cat['records'] <= rec + 99):
                 sp.append((title, 'السطر المعتمد: سجل في الفهرس', m.group(1), cat['records']))
-            if sec != cat['sections']:
-                sp.append((title, 'السطر المعتمد: أقسام', m.group(2), cat['sections']))
-            if res != main_lib['resources']:
-                sp.append((title, 'السطر المعتمد: المكتبة الرئيسية', m.group(3), main_lib['resources']))
+            if m.group('sec_floor'):
+                if not (sec < cat['sections'] <= sec + 10):
+                    sp.append((title, 'السطر المعتمد: أقسام (أكثر من)', m.group(3), cat['sections']))
+            elif sec != cat['sections']:
+                sp.append((title, 'السطر المعتمد: أقسام', m.group(3), cat['sections']))
+            if m.group('res_floor'):
+                if not (res < main_lib['resources'] <= res + 100):
+                    sp.append((title, 'السطر المعتمد: المكتبة الرئيسية (أكثر من)', m.group(5), main_lib['resources']))
+            elif res != main_lib['resources']:
+                sp.append((title, 'السطر المعتمد: المكتبة الرئيسية', m.group(5), main_lib['resources']))
         text = APPROVED_LINE.sub('', text)
 
         # one pass over every «N مورد» claim: the library total, a section, or a
