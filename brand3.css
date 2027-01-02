@@ -232,3 +232,7 @@ body .h1en{display:none !important}
 /* patch ١ يناير ٢٠٢٧ (٢) — placeholder: الصفحات اللي مش بتحمّل style.css كانت بتاخد
    رمادي المتصفح الافتراضي (4.34:1 و2.92:1). مربوط بالوضع الفاتح بس. */
 html:not([data-theme="dark"]) ::placeholder{color:var(--c-ink-500);opacity:1}
+/* (٢ يناير ٢٠٢٧، محمد) كلمات الأرقام تحت الرقم تبقى في الوسط مش على الشمال —
+   القاعدة دي بتغلب أي محاذاة جايه من حاوية أعرض. */
+.hero .stats .stat,section.hero .stats .stat{text-align:center;align-items:center}
+.hero .stats .stat span,section.hero .stats .stat span{display:block;width:100%;text-align:center;margin-inline:auto}
