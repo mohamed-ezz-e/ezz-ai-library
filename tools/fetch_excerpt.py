@@ -83,13 +83,16 @@ def fetch(url):
         cand = title
     if len(cand) < 40:
         return final, None
-    ex = (title + ' — ' + cand) if title and not cand.startswith(title[:20]) else cand
-    return final, ex[:240]
+    # المقتطف = نص الصفحة نفسه بس. العنوان مش جزء من الاقتباس: البلوك على
+    # صفحة السجل بيعرض المقتطف بين علامتي اقتباس، فلازم يكون كلام الصفحة
+    # زي ما هو من غير أي تجميع من عندنا.
+    return final, cand[:240]
 
 
 def main(argv):
     root = '.'
     limit = 200
+    refresh = '--refresh' in argv
     dry = '--dry-run' in argv
     report = '--report' in argv
     for i, a in enumerate(argv):
@@ -107,6 +110,9 @@ def main(argv):
     have = sum(1 for r in recs if (r.get('evidence_excerpt') or '').strip())
     todo = [r for r in recs if (r.get('url') or '').startswith('http')
             and not (r.get('evidence_excerpt') or '').strip()]
+    if refresh:
+        todo = [r for r in recs if (r.get('url') or '').startswith('http')
+                and r.get('evidence_by') == 'fetch-script']
     print('تغطية: %d من %d · طابور: %d' % (have, len(recs), len(todo)))
     if report:
         return 0
@@ -120,7 +126,7 @@ def main(argv):
         return rec, final, ex
 
     got = 0
-    with ThreadPoolExecutor(max_workers=16) as pool:
+    with ThreadPoolExecutor(max_workers=24) as pool:
         for rec, final, ex in pool.map(work, batch):
             rec['evidence_checked'] = today()
             if not ex:

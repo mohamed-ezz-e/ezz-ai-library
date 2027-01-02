@@ -105,7 +105,7 @@ h1{font-size:30px;line-height:1.5;margin:6px 0 10px}.en{color:#9FB0C7;font-size:
 .badge{background:#0E2444;border:1px solid rgba(200,164,92,.35);border-radius:999px;padding:6px 14px;font-size:14px}
 .badge.free{border-color:#C8A45C;color:#C8A45C}.badge.warn{border-color:#E0B33A;color:#E0B33A}.badge.bad{border-color:#D9534F;color:#D9534F}
 .desc{background:#0E2444;border-radius:14px;padding:20px;margin-bottom:22px;font-size:18px}
-dl.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0 0 26px;font-size:15px}
+section.from-src{margin:0 0 26px;padding:14px 16px;border-inline-start:4px solid var(--gold2x);background:rgba(201,162,39,.07);border-radius:10px}\nsection.from-src h2{font-size:15px;margin:0 0 8px;color:var(--gold2x)}\nsection.from-src blockquote{margin:0 0 8px;font-size:15px;line-height:1.75}\nsection.from-src .src-line{margin:0;font-size:13px;opacity:.8}\nsection.from-src .src-line a{color:var(--gold2x)}\ndl.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0 0 26px;font-size:15px}
 dl.facts dt{color:#9FB0C7}dl.facts dd{margin:0}
 dl.facts dt,dl.facts dd{line-height:1.6}
 .cta{display:inline-block;background:#C8A45C;color:#0A1A33;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:12px;margin-bottom:8px}
@@ -412,6 +412,27 @@ def page(rid, v, sec_ar, sec_slug, related):
         rows.append(('التقييم', '<a href="/policies/score-100">%s</a>' % _val))
     if checked: rows.append(('تاريخ آخر فحص للرابط',ardate(checked)))
     facts=''.join(f'<dt>{k}</dt><dd>{v2}</dd>' for k,v2 in rows)
+    # (٢ يناير ٢٠٢٧، main) بلوك «من المصدر»: المقتطف زي ما هو من الصفحة بين
+    # علامتي اقتباس + لينك المصدر + تاريخ الفحص. شرط محمد: مفيش مقتطف حقيقي
+    # = مفيش بلوك خالص (ممنوع بلوك فاضي أو نص مولّد)، ومفيش تحرير ولا تلخيص.
+    _ex = (v.get('evidence_excerpt') or '').strip()
+    _eu = (v.get('evidence_url') or '').strip()
+    _ed = (v.get('evidence_checked') or '').strip()
+    evblock = ''
+    # بوابة صيغة التاريخ بترفض أي تاريخ خام على الصفحة، والمقتطف لازم يفضل زي
+    # ما هو من المصدر — فالسجل اللي مقتطفه فيه تاريخ خام مايتعرضش بلوكه لحد ما
+    # يتقرر استثناء الاقتباس الحرفي في البوابة (سؤال مفتوح لمحمد).
+    _DATE_RE = re.compile(r'(\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b|'
+                          r'\b(?:January|February|March|April|May|June|July|August|September|'
+                          r'October|November|December)\s+\d{1,2},?\s*\d{4}\b)')
+    _raw_date = bool(_DATE_RE.search(_ex))
+    if _ex and _eu.startswith('http') and not _raw_date:
+        _edtxt = (' · اتفحص في %s' % ardate(_ed)) if _ed else ''
+        evblock = ('<section class="from-src" aria-label="من المصدر">'
+                   '<h2>من المصدر</h2>'
+                   '<blockquote>«%s»</blockquote>'
+                   '<p class="src-line"><a href="%s" target="_blank" rel="nofollow noopener">المصدر</a>%s</p>'
+                   '</section>' % (esc(_ex), esc(_eu), _edtxt))
     if is_book:
         cta = f'<a class="cta" href="{esc(url)}" target="_blank" rel="nofollow noopener">اقرأ أو حمّل من المصدر</a>\n<div class="hint">الرابط بيوديك لصفحة الكتاب عند مصدره. المكتبة مش بتستضيف أي ملف ومش بتعيد توزيعه.</div>' if url else ''
     else:
@@ -497,7 +518,7 @@ def page(rid, v, sec_ar, sec_slug, related):
 {f'<div class="en">{esc(en)}</div>' if en else ''}
 <div class="badges">{''.join(badges)}</div>
 {f'<div class="desc">{esc(desc)}</div>' if desc else ''}
-<dl class="facts">{facts}</dl>
+{evblock}<dl class="facts">{facts}</dl>
 {cta}
 {rating}
 {fav}
